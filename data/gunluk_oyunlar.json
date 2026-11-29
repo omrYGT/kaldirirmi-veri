@@ -1,0 +1,236 @@
+[
+ {
+  "appid": 4080220,
+  "ad": "EA SPORTS FC™ 27",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "24 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 16196,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1793610006",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10/11 - 64-Bit (Latest Update).\nProcessor: AMD Ryzen 5 1600 or Intel Core i5 6600k\nMemory: DDR4 Dual Channel 8 GB RAM\nGraphics: AMD RX 570 or Nvidia GTX 1050 Ti\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 100 GB available space\nAdditional Notes: Estimated performance when set to \"\"Low\"\" preset: 1280x720 @ 60 FPS SSD Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 - 64-Bit (Latest Update).",
+     "islemci": "AMD Ryzen 5 1600 or Intel Core i5 6600k",
+     "ram": "DDR4 Dual Channel 8 GB RAM",
+     "ekran_karti": "AMD RX 570 or Nvidia GTX 1050 Ti",
+     "directx": "Version 12",
+     "depolama": "100 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/11 - 64-Bit (Latest Update).\nProcessor: AMD Ryzen 7 2700X or Intel Core i7 6700\nMemory: Dual Channel 12 GB RAM\nGraphics: AMD RX 5600 XT or Nvidia GTX 1660\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 100 GB available space\nAdditional Notes: Estimated performance when set to \"\"Medium\"\" preset: 1920x1080 @ 60 FPS SSD Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 - 64-Bit (Latest Update).",
+     "islemci": "AMD Ryzen 7 2700X or Intel Core i7 6700",
+     "ram": "Dual Channel 12 GB RAM",
+     "ekran_karti": "AMD RX 5600 XT or Nvidia GTX 1660",
+     "directx": "Version 12",
+     "depolama": "100 GB available space"
+    }
+   }
+  },
+  "pop": 14.026,
+  "eklenme": "2026-11-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4530370,
+  "ad": "Football Manager 27",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Sports",
+   "Strategy"
+  ],
+  "cikis_tarihi": "10 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 3440,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1795582514",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or 11 with all updates\nProcessor: Desktop: Intel Core i3-530 or AMD FX-4100 Laptop: Intel Core i3-330M or AMD A6-5200 Requires SSE4.2 & SSSE3\nMemory: 6 GB RAM\nGraphics: Desktop: NVIDIA GeForce GTX 960 or AMD Radeon R9 380 or Intel HD 530 Laptop: NVIDIA GeForce GTX 960M or AMD Radeon R9 M375 or Intel HD 530 1 GiB VRAM Requires Shader Model 5.0\nDirectX: Version 11\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or 11 with all updates",
+     "islemci": "Desktop: Intel Core i3-530 or AMD FX-4100 Laptop: Intel Core i3-330M or AMD A6-5200 Requires SSE4.2 & SSSE3",
+     "ram": "6 GB RAM",
+     "ekran_karti": "Desktop: NVIDIA GeForce GTX 960 or AMD Radeon R9 380 or Intel HD 530 Laptop: NVIDIA GeForce GTX 960M or AMD Radeon R9 M375 or Intel HD 530 1 GiB VRAM Requires Shader Model 5.0",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 with all updates - 64 bit\nProcessor: Desktop: Intel Core i5-9600 or AMD Ryzen 5 2600 Laptop: Intel Core i5-1035G7 or AMD Ryzen 7 3750H\nMemory: 12 GB RAM\nGraphics: Desktop: NVIDIA GeForce RTX 2060 or AMD Radeon RX 5600 XT Laptop: NVIDIA GeForce RTX 2060 Mobile or AMD Radeon RX 6600M 2 GiB VRAM\nDirectX: Version 11\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 with all updates - 64 bit",
+     "islemci": "Desktop: Intel Core i5-9600 or AMD Ryzen 5 2600 Laptop: Intel Core i5-1035G7 or AMD Ryzen 7 3750H",
+     "ram": "12 GB RAM",
+     "ekran_karti": "Desktop: NVIDIA GeForce RTX 2060 or AMD Radeon RX 5600 XT Laptop: NVIDIA GeForce RTX 2060 Mobile or AMD Radeon RX 6600M 2 GiB VRAM",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 12.008,
+  "eklenme": "2026-11-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3768760,
+  "ad": "007 First Light",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "26 May, 2026",
+  "yakinda": false,
+  "inceleme": 39825,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/be65391533f072e79699be70ef2d47b7b2ac57ee/header_alt_assets_5.jpg?t=1795703859",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: MICROSOFT WINDOWS 10/11, 64-BIT\nProcessor: INTEL CORE i5 9500, AMD RYZEN 5 3500\nMemory: 16 GB RAM\nGraphics: NVIDIA GFORCE GTX 1660, AMD RX 5700, INTEL DISCRETE GPU EQUIVALENT\nStorage: 80 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "MICROSOFT WINDOWS 10/11, 64-BIT",
+     "islemci": "INTEL CORE i5 9500, AMD RYZEN 5 3500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GFORCE GTX 1660, AMD RX 5700, INTEL DISCRETE GPU EQUIVALENT",
+     "depolama": "80 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: MICROSOFT WINDOWS 10/11, 64-BIT\nProcessor: INTEL CORE i5 13500, AMD RYZEN 5 7600\nMemory: 16 GB RAM\nGraphics: NVIDIA GEFORCE RTX 3060 TI, AMD RX 6700 XT, INTEL DISCRETE GPU EQUIVALENT\nStorage: 80 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "MICROSOFT WINDOWS 10/11, 64-BIT",
+     "islemci": "INTEL CORE i5 13500, AMD RYZEN 5 7600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GEFORCE RTX 3060 TI, AMD RX 6700 XT, INTEL DISCRETE GPU EQUIVALENT",
+     "depolama": "80 GB available space"
+    }
+   }
+  },
+  "pop": 15.198,
+  "eklenme": "2026-11-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2483190,
+  "ad": "Forza Horizon 6",
+  "ucretsiz": false,
+  "turler": [
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "18 May, 2026",
+  "yakinda": false,
+  "inceleme": 101872,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/c53fe3362cc3267a5d34aca3e796b90963e0e23f/header_alt_assets_6.jpg?t=1795104806",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 22H2 (version 19045) or higher\nProcessor: Intel i5-8400 OR AMD Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 1650 OR AMD RX 6500 XT OR Intel Arc A380\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 167 GB available space\nAdditional Notes: SSD Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 22H2 (version 19045) or higher",
+     "islemci": "Intel i5-8400 OR AMD Ryzen 5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 1650 OR AMD RX 6500 XT OR Intel Arc A380",
+     "directx": "Version 12",
+     "depolama": "167 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 22H2 (version 19045) or higher\nProcessor: Intel i5-12400F OR AMD Ryzen 5 5600X\nMemory: 16 GB RAM\nGraphics: NVIDIA RTX 3060 Ti OR AMD RX 6700 XT OR Intel Arc A580\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 167 GB available space\nAdditional Notes: SSD Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 22H2 (version 19045) or higher",
+     "islemci": "Intel i5-12400F OR AMD Ryzen 5 5600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA RTX 3060 Ti OR AMD RX 6700 XT OR Intel Arc A580",
+     "directx": "Version 12",
+     "depolama": "167 GB available space"
+    }
+   }
+  },
+  "pop": 16.422,
+  "eklenme": "2026-11-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3425460,
+  "ad": "Console Shop Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "28 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 533,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3425460/76b141c90b2c6e9453659d34e029eec62c926290/header.jpg?t=1795886684",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows (64-bit)\nProcessor: i5 3550 / RYZEN 5 2500X\nMemory: 4 GB RAM\nGraphics: NVIDIA GTX 1050 / AMD R9 270X\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows (64-bit)",
+     "islemci": "i5 3550 / RYZEN 5 2500X",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1050 / AMD R9 270X",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows (64-bit)\nProcessor: i5 7600K / Ryzen 5 2600x\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 2060 / AMD RX 580\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows (64-bit)",
+     "islemci": "i5 7600K / Ryzen 5 2600x",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 2060 / AMD RX 580",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 9.58,
+  "eklenme": "2026-11-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1046930,
+  "ad": "Dota Underlords",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "20 Jun, 2019",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1046930/header.jpg?t=1745368592",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: 64-bit Windows 7 / 8 / 10\nProcessor: Intel i5, 2.4 Ghz or better\nMemory: 4 GB RAM\nGraphics: Integrated HD Graphics 520 w/128 MB or better\nNetwork: Broadband Internet connection\nStorage: 7 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 7 / 8 / 10",
+     "islemci": "Intel i5, 2.4 Ghz or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Integrated HD Graphics 520 w/128 MB or better",
+     "depolama": "7 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-11-29",
+  "kaynak": "gunluk"
+ }
+]
