@@ -127,6 +127,39 @@ ESKI_ADLAR = {
 }
 
 
+def yeni_parcalar():
+    """data/yeni_parcalar.json (haftalık kontrolün ya da elle eklenen parçalar). Yoksa boş."""
+    yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "yeni_parcalar.json")
+    if not os.path.exists(yol):
+        return {"gpu": [], "cpu": []}
+    with open(yol, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _uygulama_kaydi(p, gpu):
+    """yeni_parcalar.json'daki bir kaydı uygulamanın parça biçimine çevirir (ek bilgiler atılır)."""
+    k = {"ad": p["ad"], "marka": p["marka"], "puan": p["puan"], "laptop": bool(p.get("laptop"))}
+    if gpu:
+        k["vram"] = p.get("vram", 0)
+        if p.get("dahili"):
+            k["dahili"] = True
+    if p.get("watt"):
+        k["watt"] = p["watt"]
+    return k
+
+
+def _yenileri_ekle(out, kayitlar, gpu):
+    """Yeni parçaları listeye ekler. Aynı adda parça varsa puanını (düzeltme) günceller."""
+    sira = {x["ad"]: i for i, x in enumerate(out)}
+    for p in kayitlar:
+        k = _uygulama_kaydi(p, gpu)
+        if k["ad"] in sira:
+            out[sira[k["ad"]]].update(k)
+        else:
+            out.insert(0, k)  # yeniler listenin başına (en güncel parçalar üstte)
+    return out
+
+
 def gpular():
     out = []
     for ad, p, v in NV_MASAUSTU:
@@ -143,7 +176,7 @@ def gpular():
         out.append({"ad": ad, "marka": "Intel", "puan": p, "vram": v, "laptop": True, "watt": w})
     for ad, p, m in DAHILI:
         out.append({"ad": ad, "marka": m, "puan": p, "vram": 0, "laptop": False, "dahili": True})
-    return out
+    return _yenileri_ekle(out, yeni_parcalar().get("gpu", []), True)
 
 
 # =====================================================================  İŞLEMCİLER
@@ -347,7 +380,7 @@ def cpular():
         if c["ad"] not in gorulen:
             gorulen.add(c["ad"])
             tekil.append(c)
-    return tekil
+    return _yenileri_ekle(tekil, yeni_parcalar().get("cpu", []), False)
 
 
 # Seçim listesinde en üstte gösterilen yaygın modeller (genel pazar bilgisine dayalı, yaklaşık)
@@ -390,7 +423,8 @@ def isaretle(gpu_listesi, cpu_listesi):
     assert not eksik, f"Listede olmayan işaretli parça: {eksik}"
 
 
-if __name__ == "__main__":
+def yaz(klasor=None):
+    """parcalar.json'u yazar (varsayılan: flutter/assets/data). Yazılan dosyanın yolunu döndürür."""
     g, c = gpular(), cpular()
     isaretle(g, c)
     for liste, tur in ((g, "GPU"), (c, "CPU")):
@@ -399,7 +433,17 @@ if __name__ == "__main__":
         assert not tekrar, f"Tekrarlanan {tur}: {tekrar}"
     gadlar = {x["ad"] for x in g}
     assert all(v in gadlar for v in ESKI_ADLAR.values()), [v for v in ESKI_ADLAR.values() if v not in gadlar]
-    hedef = os.path.join(os.path.dirname(__file__), "..", "flutter", "assets", "data", "parcalar.json")
+    klasor = klasor or os.path.join(os.path.dirname(__file__), "..", "flutter", "assets", "data")
+    os.makedirs(klasor, exist_ok=True)
+    hedef = os.path.join(klasor, "parcalar.json")
     with open(hedef, "w", encoding="utf-8") as f:
         json.dump({"gpu": g, "cpu": c, "eskiAdlar": ESKI_ADLAR}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(g)} ekran kartı, {len(c)} işlemci yazıldı -> {os.path.abspath(hedef)}")
+    return hedef
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Uygulamanın parça listesini (parcalar.json) üretir")
+    ap.add_argument("--cikti", help="parcalar.json bu klasöre yazılır (varsayılan: flutter/assets/data)")
+    yaz(ap.parse_args().cikti)

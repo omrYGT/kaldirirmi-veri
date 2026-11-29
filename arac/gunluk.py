@@ -12,8 +12,11 @@ Ne yapar?
      oynananlar listesine bakar. Listemizde olmayan oyunların sistem gereksinimlerini Steam'den çeker,
      yeterince ilgi gören (en az 100 inceleme ya da çok satanlarda) oyunları data/gunluk_oyunlar.json'a ekler.
   3. DLSS / FSR destek listesini yeni oyunlarla yeniden eşleştirir.
-  4. Uygulamanın indirdiği yayin/oyunlar.json ve yayin/surum.json dosyalarını üretir.
-     Liste değişmediyse sürüm numarası da değişmez, uygulama boşuna indirme yapmaz.
+  4. Uygulamanın indirdiği yayin/oyunlar.json, yayin/parcalar.json ve yayin/surum.json dosyalarını üretir.
+     Parça listesine data/yeni_parcalar.json'daki parçalar da eklenir.
+     Listeler değişmediyse sürüm numarası da değişmez, uygulama boşuna indirme yapmaz.
+  5. Gereksinimlerde geçip listemizde olmayan parçaları data/rapor/eksik_parcalar.json'a yazar.
+     Haftalık kontrol bu rapora bakıp eksik parçaları data/yeni_parcalar.json'a ekler.
 """
 import datetime
 import json
@@ -27,6 +30,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, KOK)
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import olcekleme_eslestir  # noqa: E402
+import parca_uret  # noqa: E402
 import steam_veri as S  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
@@ -143,16 +147,23 @@ def main():
     eklenen = yeni_oyunlari_topla(bugun)
 
     os.makedirs(YAYIN, exist_ok=True)
+    parca_uret.yaz(YAYIN)
     uygulama_verisi.main(YAYIN)
     olcekleme_eslestir.main(os.path.join(YAYIN, "oyunlar.json"), ayrinti=False)
-    uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
+    rapor = uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
+    os.makedirs(os.path.join(DATA, "rapor"), exist_ok=True)
+    yaz(os.path.join(DATA, "rapor", "eksik_parcalar.json"), rapor)
+    taninmayan_yeni = [x["ad"] for x in rapor["parcalar"] if x["durum"] == "taninmadi" and x["yeni"]]
 
     surum = oku(os.path.join(YAYIN, "surum.json"), {})
     ozet = [
         f"## Günlük güncelleme ({bugun})",
         f"- Supabase: {'yanıt verdi' if supabase else 'ulaşılamadı ya da atlandı'}",
         f"- Yeni eklenen oyun: {len(eklenen)}" + (f" ({', '.join(eklenen[:20])})" if eklenen else ""),
-        f"- Listedeki oyun: {surum.get('sayi')}, sürüm: {surum.get('surum')}",
+        f"- Listedeki oyun: {surum.get('sayi')}, parça: {surum.get('parcaSayi')}, sürüm: {surum.get('surum')}",
+        f"- Yeni oyunlarda tanınmayan parça: {len(taninmayan_yeni)}"
+        + (f" ({', '.join(taninmayan_yeni[:20])})" if taninmayan_yeni else ""),
+        f"- Yeni oyunlarda okunamayan gereksinim satırı: {len(rapor['okunamayan'])}",
     ]
     print("\n".join(ozet))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

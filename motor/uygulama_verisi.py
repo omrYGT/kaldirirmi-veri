@@ -161,6 +161,9 @@ def main(cikti=None):
     olc_destek = json.load(open(olc_yol, encoding='utf-8')) if os.path.exists(olc_yol) else {}
 
     out = []
+    # Gereksinimlerde tanınmayan ya da formülle tahmin edilen parçalar ve hiç okunamayan gereksinimler (günlük rapor)
+    parca_olay = {}   # (tür, durum, ad) -> {"sayi": n, "oyunlar": [...], "yeni": bool}
+    okunamayan = []
     for i, g in enumerate(d):
         if set(g['turler']) & YAZILIM or not g['turler']:
             continue
@@ -168,8 +171,25 @@ def main(cikti=None):
             continue
         mn_a = alanlari_ayir(g['gereksinim']['minimum']['ham'])
         on_a = alanlari_ayir(g['gereksinim']['onerilen']['ham'])
-        mn = paketle(P.gereksinim_cozumle(mn_a)) if mn_a else None
-        on = paketle(P.gereksinim_cozumle(on_a)) if on_a else None
+        P.OLAYLAR.clear()
+        mn_c = P.gereksinim_cozumle(mn_a) if mn_a else None
+        on_c = P.gereksinim_cozumle(on_a) if on_a else None
+        mn = paketle(mn_c)
+        on = paketle(on_c)
+        yeni_oyun = g.get('kaynak') == 'gunluk'
+        for olay in set(P.OLAYLAR):
+            k = parca_olay.setdefault(olay, {'sayi': 0, 'oyunlar': [], 'yeni': False})
+            k['sayi'] += 1
+            k['yeni'] = k['yeni'] or yeni_oyun
+            if len(k['oyunlar']) < 5:
+                k['oyunlar'].append(g['ad'])
+        for etiket, alanlar, c in (('minimum', mn_a, mn_c), ('önerilen', on_a, on_c)):
+            if not alanlar:
+                continue
+            for alan, anahtar in (('ekran_karti', 'gpu'), ('islemci', 'cpu')):
+                if (alanlar.get(alan) or '').strip() and (c is None or c.get(anahtar) is None):
+                    okunamayan.append({'oyun': g['ad'], 'id': g['appid'], 'yeni': yeni_oyun, 'gereksinim': etiket,
+                                       'alan': anahtar, 'metin': alanlar[alan][:200]})
         if mn is None and mn_a:
             mn = {'ram': P.ram_bul(mn_a.get('ram', '') or '')}
         on = celiskiyi_duzelt(mn, on)
@@ -209,29 +229,51 @@ def main(cikti=None):
     os.makedirs(klasor, exist_ok=True)
     yol = os.path.join(klasor, 'oyunlar.json')
     yeni = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-    eski = open(yol, 'rb').read() if os.path.exists(yol) else b''
+    with open(yol, 'wb') as f:
+        f.write(yeni)
+    # Parça listesi (motor/parca_uret.py aynı klasöre yazar) de sürüme dahil: biri değişince sürüm büyür
+    parca_yol = os.path.join(klasor, 'parcalar.json')
+    parca = open(parca_yol, 'rb').read() if os.path.exists(parca_yol) else b''
+    ozet = hashlib.sha256(yeni + b'\n' + parca).hexdigest()
     surum_yol = os.path.join(klasor, 'surum.json')
-    if yeni != eski or not os.path.exists(surum_yol):
-        with open(yol, 'wb') as f:
-            f.write(yeni)
+    try:
+        eski = json.load(open(surum_yol, encoding='utf-8'))
+    except (OSError, ValueError):
+        eski = {}
+    if eski.get('sha256') != ozet:
         # Uygulama bu dosyaya bakıp yeni liste olup olmadığını anlar. surum: YYYYAAGGSS (UTC)
         simdi = datetime.datetime.now(datetime.timezone.utc)
-        try:
-            eski_surum = json.load(open(surum_yol, encoding='utf-8')).get('surum', 0)
-        except (OSError, ValueError):
-            eski_surum = 0
         # Aynı saat içinde ikinci kez değişirse de sürüm büyüsün (uygulama sadece büyük sürümü indirir)
-        surum = {'surum': max(int(simdi.strftime('%Y%m%d%H')), eski_surum + 1), 'sema': VERI_SEMASI, 'sayi': len(out),
-                 'tarih': simdi.date().isoformat(), 'sha256': hashlib.sha256(yeni).hexdigest()}
+        surum = {'surum': max(int(simdi.strftime('%Y%m%d%H')), eski.get('surum', 0) + 1), 'sema': VERI_SEMASI,
+                 'sayi': len(out), 'tarih': simdi.date().isoformat(), 'sha256': ozet}
+        if parca:
+            p = json.loads(parca)
+            surum['parcaSayi'] = len(p['gpu']) + len(p['cpu'])
         with open(surum_yol, 'w', encoding='utf-8') as f:
             json.dump(surum, f, ensure_ascii=False, indent=1)
         print(f"Yeni liste yazıldı, sürüm {surum['surum']}")
     else:
         print('Liste değişmedi, sürüm aynı kaldı')
+    # data/yeni_parcalar.json'daki "yoksay" listesi: incelenip bilerek eklenmeyen adlar (çok eski kartlar, yazım hataları)
+    yp_yol = os.path.join(KOK, 'data', 'yeni_parcalar.json')
+    yoksay = set(json.load(open(yp_yol, encoding='utf-8')).get('yoksay', [])) if os.path.exists(yp_yol) else set()
+    rapor = {
+        'aciklama': 'Günlük işin ürettiği rapor. "parcalar": gereksinimlerde geçip listemizde olmayan (taninmadi) ya da '
+                    'formülle puanlanan (tahmin) parçalar; "yeni": günlük işin eklediği bir oyunda geçiyor. '
+                    '"okunamayan": günlük işin eklediği oyunlarda ekran kartı / işlemci satırı okunamayanlar.',
+        'parcalar': sorted(
+            ({'tur': t, 'durum': du, 'ad': a, **v} for (t, du, a), v in parca_olay.items() if a not in yoksay),
+            key=lambda x: (not x['yeni'], x['durum'] != 'taninmadi', -x['sayi'], x['ad'])),
+        'okunamayan': [x for x in okunamayan if x['yeni']],
+        'okunamayan_toplam': len(okunamayan),
+    }
     gpu_yok = sum(1 for o in out if not (o['min'] or {}).get('gpu') and not (o['oner'] or {}).get('gpu'))
     olc_var = sum(1 for o in out if o.get('olc'))
     print(f"{len(out)} oyun yazıldı | ekran kartı bilgisi olmayan: {gpu_yok} | popülerlik verisi: {'var' if ist else 'yok'}"
           f" | ölçekleme desteği bilinen: {olc_var}")
+    taninmayan = [x for x in rapor['parcalar'] if x['durum'] == 'taninmadi']
+    print(f"Tanınmayan parça adı: {len(taninmayan)} | okunamayan gereksinim: {len(okunamayan)}")
+    return rapor
 
 
 if __name__ == '__main__':

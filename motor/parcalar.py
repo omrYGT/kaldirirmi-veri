@@ -5,7 +5,13 @@ PUANLAR: Göreli oyun performansı. Ekran kartında masaüstü RTX 3060 = 100,
 işlemcide Ryzen 5 5600 = 100. Değerler, bağımsız testlerin genel eğilimine
 göre elle verilmiş YAKLAŞIK değerlerdir; kullanıcı FPS verisiyle düzeltilecek.
 """
+import json
+import os
 import re
+
+# Eşleştirme sırasında tanınmayan ya da formülle tahmin edilen parça adları: [(tür, durum, ad)].
+# uygulama_verisi.py her oyundan önce temizler, sonra okur ve günlük rapora (data/rapor/eksik_parcalar.json) yazar.
+OLAYLAR = []
 
 # ---------------------------------------------------------------- EKRAN KARTLARI
 # anahtar: normalize ad  ->  (puan, VRAM GB)
@@ -172,6 +178,25 @@ _RYZEN_SEVIYE = {3: 0.82, 5: 1.0, 7: 1.06, 9: 1.1}
 _uygulama_tablosunu_ekle()
 
 
+def _yeni_parcalari_ekle():
+    """data/yeni_parcalar.json: sonradan eklenen parçalar (haftalık kontrol ya da elle).
+    Her parçanın "eslesme" listesi, gereksinim metinlerinde nasıl geçtiğidir (büyük harfle, ör. "RTX 5050")."""
+    yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "yeni_parcalar.json")
+    if not os.path.exists(yol):
+        return
+    with open(yol, encoding="utf-8") as f:
+        veri = json.load(f)
+    for g in veri.get("gpu", []):
+        for e in g.get("eslesme") or [g["ad"].upper()]:
+            GPU[e.upper()] = (g["puan"], g.get("vram", 0))
+    for c in veri.get("cpu", []):
+        for e in c.get("eslesme") or []:
+            CPU[e.upper()] = c["puan"]
+
+
+_yeni_parcalari_ekle()
+
+
 def _norm(metin):
     t = metin.upper()
     t = re.sub(r"[®™()]|\(R\)|\(TM\)", " ", t)
@@ -281,6 +306,8 @@ def gpu_bul(metin):
                     ad = takas
             if ad in GPU and ad not in [b[0] for b in bulunan]:
                 bulunan.append((ad, GPU[ad][0]))
+            elif ad not in GPU:
+                OLAYLAR.append(("gpu", "taninmadi", ad))
     return bulunan
 
 
@@ -299,6 +326,9 @@ def cpu_bul(metin):
         if nesil in _INTEL_NESIL:
             puan = _INTEL_NESIL[nesil] * _INTEL_SEVIYE[seviye] * (1.08 if "K" in ek else 1) * (0.85 if "H" in ek or "U" in ek else 1)
             bulunan.append((ad, round(puan), True))
+            OLAYLAR.append(("cpu", "tahmin", ad))
+        else:
+            OLAYLAR.append(("cpu", "taninmadi", ad))
     for m in re.finditer(r"\bRYZEN\s?([3579])\s?(\d{4})\s?([A-Z0-9]{0,3})\b", t):
         seviye, no, ek = int(m.group(1)), m.group(2), m.group(3).replace(" ", "")
         ad = f"RYZEN {seviye} {no}{ek}"
@@ -310,10 +340,15 @@ def cpu_bul(metin):
         if nesil in _RYZEN_NESIL:
             puan = _RYZEN_NESIL[nesil] * _RYZEN_SEVIYE[seviye] * (1.25 if "X3D" in ek else 1)
             bulunan.append((ad, round(puan), True))
+            OLAYLAR.append(("cpu", "tahmin", ad))
+        else:
+            OLAYLAR.append(("cpu", "taninmadi", ad))
     for m in re.finditer(r"\bULTRA\s?([579])\s?(\d{3})([A-Z]{0,2})\b", t):
         ad = f"ULTRA {m.group(1)} {m.group(2)}{m.group(3)}"
         if ad in CPU:
             bulunan.append((ad, CPU[ad], False))
+        else:
+            OLAYLAR.append(("cpu", "taninmadi", ad))
     for m in re.finditer(r"\bFX[\s-]?(\d{4})\b", t):
         ad = f"FX-{m.group(1)}"
         bulunan.append((ad, CPU.get(ad, 25), ad not in CPU))

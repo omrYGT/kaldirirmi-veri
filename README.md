@@ -6,7 +6,7 @@ Bu depoda Kaldırır Mı? Android uygulamasının oyun listesi ve bu listeyi ür
 
 ## Uygulama nereden indiriyor?
 
-Uygulama en fazla 12 saatte bir `yayin/surum.json` dosyasına bakar. Sürüm numarası telefondakinden büyükse `yayin/oyunlar.json` dosyasını indirir. İnternet yoksa uygulamanın içindeki liste kullanılır.
+Uygulama en fazla 12 saatte bir `yayin/surum.json` dosyasına bakar. Sürüm numarası telefondakinden büyükse `yayin/oyunlar.json` ve `yayin/parcalar.json` dosyalarını indirir. İnternet yoksa uygulamanın içindeki liste kullanılır.
 
 ## Günlük iş
 
@@ -15,7 +15,12 @@ Uygulama en fazla 12 saatte bir `yayin/surum.json` dosyasına bakar. Sürüm num
 1. Supabase'e küçük bir sorgu atar. Böylece ücretsiz plandaki proje duraklatılmaz.
 2. Steam'in "Yeni çıkanlar" ve "Çok satanlar" listelerine, SteamSpy'ın son iki haftanın en çok oynananlar listesine bakar. Listede olmayan ve yeterince ilgi gören oyunları `data/gunluk_oyunlar.json` dosyasına ekler.
 3. DLSS / FSR destek listesini yeniden eşleştirir.
-4. `yayin/oyunlar.json` ve `yayin/surum.json` dosyalarını yeniler. Liste değişmediyse sürüm de değişmez.
+4. `yayin/oyunlar.json`, `yayin/parcalar.json` ve `yayin/surum.json` dosyalarını yeniler. Listeler değişmediyse sürüm de değişmez.
+5. Gereksinimlerde geçip listemizde olmayan parçaları `data/rapor/eksik_parcalar.json` dosyasına yazar.
+
+## Yeni parça eklemek
+
+Yeni çıkan bir ekran kartı ya da işlemci `data/yeni_parcalar.json` dosyasına eklenir. Ertesi günkü iş onu hem oyun gereksinimlerinin eşleştirmesine hem de uygulamanın parça listesine (PC'm ekranı) ekler. Dosyanın başındaki açıklama alanları anlatıyor. Bilerek eklenmeyen eski ya da hatalı adlar `yoksay` listesine yazılır, raporda bir daha görünmez.
 
 İşin sonucunu görmek için **Actions** sekmesine gir. Elle çalıştırmak için de oradan **Günlük güncelleme > Run workflow**'a bas.
 
@@ -25,7 +30,9 @@ GitHub, 60 gün boyunca hiçbir değişiklik olmayan depolarda zamanlanmış iş
 
 | Klasör / dosya | Ne işe yarar |
 | --- | --- |
-| `yayin/` | Uygulamanın indirdiği liste (`oyunlar.json`) ve sürüm bilgisi (`surum.json`) |
+| `yayin/` | Uygulamanın indirdiği oyun listesi (`oyunlar.json`), parça listesi (`parcalar.json`) ve sürüm bilgisi (`surum.json`) |
+| `data/yeni_parcalar.json` | Sonradan eklenen ekran kartları ve işlemciler |
+| `data/rapor/eksik_parcalar.json` | Günlük işin raporu: tanınmayan parçalar ve okunamayan gereksinimler |
 | `arac/gunluk.py` | Günlük iş |
 | `motor/uygulama_verisi.py` | Oyun listelerini birleştirir, uygulamanın okuduğu listeyi üretir (`--cikti klasör`) |
 | `motor/parcalar.py`, `motor/parca_uret.py` | Gereksinimlerdeki donanım adlarını eşleştirir, parça listesini üretir |
@@ -38,4 +45,4 @@ GitHub, 60 gün boyunca hiçbir değişiklik olmayan depolarda zamanlanmış iş
 
 ## Uygulamaya yeni liste koymak
 
-Yeni bir uygulama sürümü yayınlanırken `yayin/oyunlar.json` ve `yayin/surum.json`, Flutter projesindeki `assets/data/` klasörüne kopyalanır. Böylece uygulamanın içindeki liste de güncel olur.
+Yeni bir uygulama sürümü yayınlanırken `yayin/` klasöründeki üç dosya, Flutter projesindeki `assets/data/` klasörüne kopyalanır. Böylece uygulamanın içindeki liste de güncel olur.
