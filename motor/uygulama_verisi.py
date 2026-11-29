@@ -199,7 +199,9 @@ def main(cikti=None):
         out.append({
             'id': g['appid'], 'ad': g['ad'], 'ucretsiz': g['ucretsiz'],
             '_pop': pop if pop is not None else -1, '_steamSira': i,
-            'tur': [TR[t] for t in g['turler'] if t in TR and t != 'Indie'][:2] or ['Oyun'],
+            # "Bağımsız" (Indie) çoğu oyunda var, o yüzden sadece başka türü olmayan oyunlarda yazılır
+            'tur': [TR[t] for t in g['turler'] if t in TR and t != 'Indie'][:2]
+                   or (['Bağımsız'] if 'Indie' in g['turler'] else ['Oyun']),
             'min': mn or {}, 'oner': on,
             'minYazi': {k: mn_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')},
             'onerYazi': {k: on_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')} if on_a else None,
