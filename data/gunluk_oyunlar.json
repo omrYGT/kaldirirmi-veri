@@ -232,5 +232,42 @@
   "pop": 0.0,
   "eklenme": "2026-11-29",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4435490,
+  "ad": "Call of Duty®: Modern Warfare® 4",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "22 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 12973,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1794873974",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows® 10 64 Bit (latest update)*\nProcessor: AMD Ryzen™ 5 1400 or Intel® Core™ i5-6600\nMemory: 8 GB RAM\nGraphics: AMD Radeon™ RX 470, NVIDIA® GeForce® GTX 970 / 1060 or Intel® Arc™ A580\nNetwork: Broadband Internet connection\nStorage: 115 GB available space\nSound Card: DirectX compatible\nAdditional Notes: *Trial, Beta or Insider versions of compatible Windows® operating systems may not be supported. SSD with 115 GB available space at launch.",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10 64 Bit (latest update)*",
+     "islemci": "AMD Ryzen™ 5 1400 or Intel® Core™ i5-6600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "AMD Radeon™ RX 470, NVIDIA® GeForce® GTX 970 / 1060 or Intel® Arc™ A580",
+     "depolama": "115 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows® 11 64 Bit (latest update)*\nProcessor: AMD Ryzen™ 5 3600 or Intel® Core™ i7-8700K\nMemory: 16 GB RAM\nGraphics: AMD Radeon™ RX 6600XT, NVIDIA® GeForce® RTX 3060 or Intel® Arc™ B580\nNetwork: Broadband Internet connection\nStorage: 115 GB available space\nSound Card: DirectX compatible\nAdditional Notes: *Trial, Beta or Insider versions of compatible Windows® operating systems may not be supported. SSD with 115 GB available space at launch.",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 11 64 Bit (latest update)*",
+     "islemci": "AMD Ryzen™ 5 3600 or Intel® Core™ i7-8700K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "AMD Radeon™ RX 6600XT, NVIDIA® GeForce® RTX 3060 or Intel® Arc™ B580",
+     "depolama": "115 GB available space"
+    }
+   }
+  },
+  "pop": 13.737,
+  "eklenme": "2026-11-29",
+  "kaynak": "gunluk"
  }
 ]
