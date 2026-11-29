@@ -1,0 +1,47 @@
+# Kaldırır Mı? - Günlük güncelleme
+# Her gün Türkiye saatiyle 04:17'de çalışır. "Actions" sekmesinden "Run workflow" ile elle de çalıştırılabilir.
+# Yeni Steam oyunlarını ekler, yayin/oyunlar.json ve yayin/surum.json dosyalarını yeniler,
+# Supabase projesinin duraklatılmaması için her gün bir sorgu atar.
+name: Günlük güncelleme
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gunluk
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Yeni oyunları topla ve listeyi üret
+        env:
+          # Uygulamadaki herkese açık (publishable) anahtar. Gizli (secret) anahtar buraya ASLA yazılmaz.
+          SUPABASE_URL: https://esripzpafrwdqnhotfaq.supabase.co
+          SUPABASE_KEY: sb_publishable_O2Euz4dRvfgVN6N_-gsdhQ_uc1WhId6
+        run: python arac/gunluk.py
+
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data yayin
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "Günlük güncelleme $(date -u +%F)"
+            git push
+          fi
