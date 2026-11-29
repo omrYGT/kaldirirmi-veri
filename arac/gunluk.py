@@ -1,0 +1,164 @@
+"""
+Kaldırır Mı? - Günlük güncelleme
+--------------------------------
+GitHub Actions bunu her gün kendiliğinden çalıştırır (.github/workflows/gunluk.yml).
+Elle de çalıştırılabilir:  python arac/gunluk.py
+
+Ne yapar?
+  1. Supabase'e küçük bir sorgu atar. Ücretsiz plandaki proje 1 hafta kullanılmayınca duraklatılıyor;
+     her gün bir sorgu gelince bu hiç olmaz. (SUPABASE_URL ve SUPABASE_KEY ortam değişkenleri gerekir.
+     Anahtar, uygulamadaki herkese açık "publishable" anahtardır, gizli anahtar asla kullanılmaz.)
+  2. Steam'in "Yeni çıkanlar" ve "Çok satanlar" listeleriyle SteamSpy'ın son 2 haftanın en çok
+     oynananlar listesine bakar. Listemizde olmayan oyunların sistem gereksinimlerini Steam'den çeker,
+     yeterince ilgi gören (en az 100 inceleme ya da çok satanlarda) oyunları data/gunluk_oyunlar.json'a ekler.
+  3. DLSS / FSR destek listesini yeni oyunlarla yeniden eşleştirir.
+  4. Uygulamanın indirdiği yayin/oyunlar.json ve yayin/surum.json dosyalarını üretir.
+     Liste değişmediyse sürüm numarası da değişmez, uygulama boşuna indirme yapmaz.
+"""
+import datetime
+import json
+import math
+import os
+import sys
+import time
+import urllib.request
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, KOK)
+sys.path.insert(0, os.path.join(KOK, "motor"))
+import olcekleme_eslestir  # noqa: E402
+import steam_veri as S  # noqa: E402
+import uygulama_verisi  # noqa: E402
+
+DATA = os.path.join(KOK, "data")
+YAYIN = os.path.join(KOK, "yayin")
+GUNLUK = os.path.join(DATA, "gunluk_oyunlar.json")
+ATLANAN = os.path.join(DATA, "gunluk_atlanan.json")
+
+EN_FAZLA_ISTEK = 80     # bir günde en fazla bu kadar oyunun ayrıntısı çekilir (Steam'i yormamak için)
+EN_AZ_INCELEME = 100    # çok satanlarda olmayan yeni bir oyunun listeye girmesi için gereken inceleme sayısı
+BEKLEME = 1.5
+
+
+def oku(yol, bos):
+    if not os.path.exists(yol):
+        return bos
+    with open(yol, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def yaz(yol, veri):
+    with open(yol, "w", encoding="utf-8") as f:
+        json.dump(veri, f, ensure_ascii=False, indent=1)
+
+
+def supabase_uyandir():
+    adres = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    anahtar = os.environ.get("SUPABASE_KEY", "")
+    if not adres or not anahtar:
+        print("Supabase: adres ya da anahtar verilmedi, atlandı")
+        return False
+    if not anahtar.startswith("sb_publishable_"):
+        print("Supabase: sadece herkese açık (publishable) anahtar kullanılır, atlandı")
+        return False
+    istek = urllib.request.Request(
+        f"{adres}/rest/v1/rpc/fps_ozeti2",
+        data=json.dumps({"p_oyun_id": 730}).encode("utf-8"),
+        headers={"apikey": anahtar, "Content-Type": "application/json", "User-Agent": S.USER_AGENT},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(istek, timeout=30) as r:
+            print(f"Supabase: yanıt verdi (kod {r.status})")
+            return True
+    except Exception as e:  # iş durmasın; ertesi gün tekrar denenir
+        print(f"Supabase: ulaşılamadı ({e})")
+        return False
+
+
+def adaylar():
+    """Bakılacak oyunlar: {appid: kaynak}. Kaynak "cok_satan" / "steamspy" ise inceleme şartı aranmaz."""
+    sonuc = {}
+    v = S.indir("https://store.steampowered.com/api/featuredcategories/?cc=tr&l=english") or {}
+    for anahtar, kaynak in (("top_sellers", "cok_satan"), ("new_releases", "yeni"), ("specials", "indirim")):
+        for oge in (v.get(anahtar) or {}).get("items", []) or []:
+            if oge.get("type", 0) != 0 or not oge.get("id"):
+                continue  # 0 = oyun; paketler ve diğerleri atlanır
+            appid = int(oge["id"])
+            if sonuc.get(appid) != "cok_satan":
+                sonuc[appid] = kaynak
+    time.sleep(BEKLEME)
+    v = S.indir("https://steamspy.com/api.php?request=top100in2weeks") or {}
+    for anahtar in v:
+        if str(anahtar).isdigit():
+            sonuc.setdefault(int(anahtar), "steamspy")
+    return sonuc
+
+
+def populerlik(inceleme):
+    """uygulama_verisi.populerlik_puani'nın inceleme sayısından kaba bir karşılığı
+    (SteamSpy verisi olmayan yeni oyunlar için; sahip sayısı ~25 x inceleme sayılır)."""
+    inceleme = max(0, int(inceleme or 0))
+    return math.log10(inceleme + 1) * 2 + math.log10(inceleme * 25 + 1)
+
+
+def yeni_oyunlari_topla(bugun):
+    bilinen = {int(g["appid"]) for g in oku(os.path.join(DATA, "oyunlar.json"), [])}
+    bilinen |= {int(g["appid"]) for g in oku(os.path.join(DATA, "ek_steam_oyunlari.json"), [])}
+    gunluk = oku(GUNLUK, [])
+    bilinen |= {int(g["appid"]) for g in gunluk}
+    atlanan = {int(k): v for k, v in oku(ATLANAN, {}).items()}
+
+    aday = adaylar()
+    yeni_aday = [a for a in aday if a not in bilinen and a not in atlanan]
+    print(f"Aday: {len(aday)}, listede olmayan: {len(yeni_aday)}")
+
+    eklenen = []
+    for appid in yeni_aday[:EN_FAZLA_ISTEK]:
+        time.sleep(BEKLEME)
+        o = S.oyun_detayi(appid)
+        if o is None or not (o["gereksinim"]["minimum"]["ham"] or o["gereksinim"]["onerilen"]["ham"]):
+            atlanan[appid] = bugun  # oyun değil ya da sistem gereksinimi yok: bir daha bakılmaz
+            continue
+        if o.get("yakinda"):
+            continue  # henüz çıkmadı; çıkınca yine listelerde görünür
+        if aday[appid] not in ("cok_satan", "steamspy") and (o.get("inceleme") or 0) < EN_AZ_INCELEME:
+            continue  # şimdilik az ilgi görüyor; listelerde kalırsa sonraki günlerde tekrar bakılır
+        o["pop"] = round(populerlik(o.get("inceleme")), 3)
+        o["eklenme"] = bugun
+        o["kaynak"] = "gunluk"
+        gunluk.append(o)
+        eklenen.append(o["ad"])
+        print(f"  + {o['ad']} ({appid})")
+
+    yaz(GUNLUK, gunluk)
+    yaz(ATLANAN, {str(k): v for k, v in sorted(atlanan.items())})
+    return eklenen
+
+
+def main():
+    bugun = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    print(f"Günlük güncelleme: {bugun}")
+    supabase = supabase_uyandir()
+    eklenen = yeni_oyunlari_topla(bugun)
+
+    os.makedirs(YAYIN, exist_ok=True)
+    uygulama_verisi.main(YAYIN)
+    olcekleme_eslestir.main(os.path.join(YAYIN, "oyunlar.json"), ayrinti=False)
+    uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
+
+    surum = oku(os.path.join(YAYIN, "surum.json"), {})
+    ozet = [
+        f"## Günlük güncelleme ({bugun})",
+        f"- Supabase: {'yanıt verdi' if supabase else 'ulaşılamadı ya da atlandı'}",
+        f"- Yeni eklenen oyun: {len(eklenen)}" + (f" ({', '.join(eklenen[:20])})" if eklenen else ""),
+        f"- Listedeki oyun: {surum.get('sayi')}, sürüm: {surum.get('surum')}",
+    ]
+    print("\n".join(ozet))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write("\n".join(ozet) + "\n")
+
+
+if __name__ == "__main__":
+    main()

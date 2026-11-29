@@ -1,0 +1,372 @@
+[
+ {
+  "appid": -1,
+  "ad": "VALORANT",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 21.5,
+  "takma": [
+   "valo"
+  ],
+  "kaynak": "https://support.riotgames.com/en-us/valorant/support-tools/minimum-recommended-pc-specs",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-540 / AMD Athlon 200GE\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics 4000 / AMD Radeon R5 220 (1 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i3-4150 / AMD Ryzen 3 1200\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GT 730 / AMD Radeon R7 240 (1 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod8u8.jpg"
+ },
+ {
+  "appid": -2,
+  "ad": "League of Legends",
+  "ucretsiz": true,
+  "turler": [
+   "Strategy"
+  ],
+  "pop": 21.5,
+  "takma": [
+   "lol",
+   "league"
+  ],
+  "kaynak": "https://support.riotgames.com/en-us/league-of-legends/performance/minimum-and-recommended-system-requirements-league-of-legends",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-530 / AMD FX-4100\nMemory: 2 GB RAM\nGraphics: NVIDIA GeForce GT 440 / AMD Radeon HD 6570 / Intel HD Graphics 4600 (1 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-8250U / AMD Ryzen 3 1200\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 560 / AMD Radeon HD 6950 / Intel UHD Graphics 630 (2 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc99o.jpg"
+ },
+ {
+  "appid": -3,
+  "ad": "Fortnite",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 21.5,
+  "takma": [
+   "fn"
+  ],
+  "kaynak": "https://www.epicgames.com/help/c-34254770/a16548002",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-3225 3.3 GHz\nMemory: 8 GB RAM\nGraphics: Intel HD Graphics 4000 / AMD Radeon Vega 8"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-7300U / AMD Ryzen 3 3300U\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 960 / AMD Radeon R9 280 (2 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coda0c.jpg"
+ },
+ {
+  "appid": -4,
+  "ad": "Minecraft: Java Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Simulation"
+  ],
+  "pop": 22.0,
+  "takma": [
+   "mc",
+   "minecraft"
+  ],
+  "kaynak": "https://www.minecraft.net/en-us/article/minecraft-java-edition-system-requirements",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-10100 / AMD Ryzen 3 3100\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 950 / AMD Radeon RX 460 / Intel Arc A310 (2 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-12400 / AMD Ryzen 5 5600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600 XT / Intel Arc A580 (6 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
+  "not": "Bu sayfa güncel sürümler (1.18 – 26.x) içindir. 1.8.9, 1.12 – 1.17 ve shader'lı oyun için ayrı sayfalar var. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü."
+ },
+ {
+  "appid": -11,
+  "ad": "Minecraft: Java Edition 1.8.9 (PvP)",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Simulation"
+  ],
+  "pop": 18.8,
+  "takma": [
+   "mc 1.8",
+   "mc 1.8.9",
+   "minecraft 1.8",
+   "minecraft 1.8.9",
+   "minecraft pvp",
+   "hypixel"
+  ],
+  "kaynak": "https://www.minecraft.net/en-us/article/minecraft-java-edition-system-requirements (gereksinimler güncel sürüm için; sürüm farkı yaklaşık katsayıyla)",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-10100 / AMD Ryzen 3 3100\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 950 / AMD Radeon RX 460 / Intel Arc A310 (2 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-12400 / AMD Ryzen 5 5600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600 XT / Intel Arc A580 (6 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
+  "not": "Hypixel gibi PvP sunucularında en çok kullanılan, en hafif sürüm. Resmî sistem gereksinimleri güncel sürüm içindir. Bu sayfadaki tahminler sürüm farkına göre yaklaşık olarak ayarlandı; FPS bildirildikçe düzelecek. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü.",
+  "ek": {
+   "tum": 2.2
+  }
+ },
+ {
+  "appid": -12,
+  "ad": "Minecraft: Java Edition 1.12 – 1.17",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Simulation"
+  ],
+  "pop": 18.6,
+  "takma": [
+   "mc 1.12",
+   "mc 1.16",
+   "minecraft 1.12",
+   "minecraft 1.12.2",
+   "minecraft 1.16",
+   "minecraft 1.16.5",
+   "minecraft modlu"
+  ],
+  "kaynak": "https://www.minecraft.net/en-us/article/minecraft-java-edition-system-requirements (gereksinimler güncel sürüm için; sürüm farkı yaklaşık katsayıyla)",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-10100 / AMD Ryzen 3 3100\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 950 / AMD Radeon RX 460 / Intel Arc A310 (2 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-12400 / AMD Ryzen 5 5600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600 XT / Intel Arc A580 (6 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
+  "not": "1.12.2 ve 1.16.5 gibi mod paketlerinin çok kullandığı sürümler. Bu sayfa modsuz ya da hafif modlu oyun içindir; büyük mod paketleri FPS'i çok düşürebilir. Resmî sistem gereksinimleri güncel sürüm içindir. Bu sayfadaki tahminler sürüm farkına göre yaklaşık olarak ayarlandı; FPS bildirildikçe düzelecek. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü.",
+  "ek": {
+   "tum": 1.4
+  }
+ },
+ {
+  "appid": -13,
+  "ad": "Minecraft: Java Edition + Shader",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Simulation"
+  ],
+  "pop": 18.4,
+  "takma": [
+   "mc shader",
+   "minecraft shader",
+   "minecraft shaders",
+   "complementary",
+   "bsl"
+  ],
+  "kaynak": "https://www.minecraft.net/en-us/article/minecraft-java-edition-system-requirements (gereksinimler güncel sürüm için; sürüm farkı yaklaşık katsayıyla)",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-10100 / AMD Ryzen 3 3100\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 950 / AMD Radeon RX 460 / Intel Arc A310 (2 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-12400 / AMD Ryzen 5 5600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600 XT / Intel Arc A580 (6 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
+  "not": "Güncel sürüm, Complementary veya BSL gibi popüler bir shader paketiyle (orta ayarlarda). Shader ekran kartını çok zorlar; ağır shader paketlerinde FPS daha da düşer. Resmî sistem gereksinimleri güncel sürüm içindir. Bu sayfadaki tahminler sürüm farkına göre yaklaşık olarak ayarlandı; FPS bildirildikçe düzelecek. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü.",
+  "ek": {
+   "gpu": 0.35
+  }
+ },
+ {
+  "appid": -10,
+  "ad": "Minecraft: Bedrock Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Simulation"
+  ],
+  "pop": 21.0,
+  "takma": [
+   "mc bedrock",
+   "minecraft windows",
+   "bedrock"
+  ],
+  "kaynak": "https://www.minecraft.net (Windows sürümü mağaza sayfası)",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Celeron J4105 / AMD FX-4100\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics 4000 / AMD Radeon R5"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7-6500U / AMD A8-6600K\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce 940M / AMD Radeon HD 8570D"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fu7.jpg",
+  "not": "Bedrock'ta da Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + süslü grafikler kapalı, Orta = 12 chunk + süslü grafikler kapalı, Yüksek = 12 chunk + süslü grafikler açık, Ultra = 16 chunk ve üstü + süslü grafikler açık."
+ },
+ {
+  "appid": -5,
+  "ad": "Genshin Impact",
+  "ucretsiz": true,
+  "turler": [
+   "RPG",
+   "Adventure"
+  ],
+  "pop": 20.0,
+  "takma": [
+   "genshin"
+  ],
+  "kaynak": "https://genshin.hoyoverse.com",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5-6400\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GT 1030 (2 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7-7700 / AMD Ryzen 5 5600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB"
+   }
+  }
+ },
+ {
+  "appid": -6,
+  "ad": "Roblox",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Adventure"
+  ],
+  "pop": 21.0,
+  "takma": [],
+  "kaynak": "https://en.help.roblox.com/hc/articles/203312800",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: 1.6 GHz\nMemory: 1 GB RAM\nGraphics: Intel HD Graphics 4000"
+   },
+   "onerilen": {
+    "ham": ""
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cociyw.jpg"
+ },
+ {
+  "appid": -7,
+  "ad": "World of Warcraft",
+  "ucretsiz": false,
+  "turler": [
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "pop": 19.0,
+  "takma": [
+   "wow"
+  ],
+  "kaynak": "https://us.support.blizzard.com/en/article/380065",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5-9600K / AMD Ryzen 5 3600\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 5500 XT (4 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core Ultra 7 265K / AMD Ryzen 7 9700X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 4060 / AMD Radeon RX 7600 (8 GB VRAM)"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l7z.jpg"
+ },
+ {
+  "appid": -8,
+  "ad": "Honkai: Star Rail",
+  "ucretsiz": true,
+  "turler": [
+   "RPG",
+   "Strategy"
+  ],
+  "pop": 18.5,
+  "takma": [
+   "hsr",
+   "star rail"
+  ],
+  "kaynak": "https://hsr.hoyoverse.com",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-6100\nMemory: 6 GB RAM\nGraphics: NVIDIA GeForce GTX 650"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7-7700\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB"
+   }
+  }
+ },
+ {
+  "appid": -9,
+  "ad": "Zenless Zone Zero",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "pop": 18.0,
+  "takma": [
+   "zzz"
+  ],
+  "kaynak": "https://zenless.hoyoverse.com",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5-7400\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 970"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7-10700\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1660"
+   }
+  },
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocnek.jpg"
+ },
+ {
+  "appid": 252950,
+  "ad": "Rocket League",
+  "ucretsiz": true,
+  "turler": [
+   "Sports",
+   "Racing"
+  ],
+  "pop": 20.0,
+  "takma": [
+   "rl"
+  ],
+  "kaynak": "https://www.epicgames.com/help/c-37599050/c-42869540/a10011593",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: 2.5 GHz Dual Core\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 760 / AMD Radeon R9 270X"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: 3.0 GHz Quad Core\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 / AMD Radeon RX 470"
+   }
+  }
+ },
+ {
+  "appid": 550900,
+  "ad": "Metin2",
+  "ucretsiz": true,
+  "turler": [
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "pop": 17.0,
+  "takma": [
+   "metin"
+  ],
+  "kaynak": "https://store.steampowered.com/app/550900",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-2100\nMemory: 1 GB RAM\nGraphics: Graphics device with 512MB RAM"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i3-7100\nMemory: 2 GB RAM\nGraphics: Graphics device with 1GB RAM"
+   }
+  }
+ }
+]

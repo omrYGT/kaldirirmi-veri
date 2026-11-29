@@ -1,0 +1,240 @@
+"""
+Kaldırır mı? – Uygulama verisi hazırlayıcı (v0.2)
+
+Girdi:  data/oyunlar.json          (steam_veri.py çıktısı)
+        data/istatistik.json       (isteğe bağlı, steamspy_istatistik.py çıktısı: popülerlik)
+Çıktı:  flutter/assets/data/oyunlar.json
+
+v0.2 değişiklikleri
+  * Gereksinim alanları Steam'in ham metninden yeniden ayrılır: "Video:", "Graphics Card:",
+    tek satırlık "Minimum: 1.7 GHz, 512MB RAM, DirectX 8.1 ..." gibi biçimler de okunur.
+  * Ekran kartı satırı yoksa DirectX sürümü kaba bir ölçü olarak kullanılır.
+  * Minimum > önerilen çelişkileri düzeltilir (önerilen, minimumdan düşük olamaz).
+  * Steam'in verdiği gerçek kapak adresi (kapakUrl) yedek görsel olarak eklenir.
+  * istatistik.json varsa oyunlar olumlu inceleme sayısına göre popülerlik sırasına konur.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+import parcalar as P  # noqa: E402
+
+KOK = os.path.join(os.path.dirname(__file__), "..")
+YAZILIM = {'Animation & Modeling', 'Design & Illustration', 'Utilities', 'Photo Editing', 'Video Production',
+           'Audio Production', 'Game Development', 'Software Training', 'Web Publishing', 'Education'}
+YETISKIN = {'Sexual Content', 'Nudity'}
+TR = {'Action': 'Aksiyon', 'Adventure': 'Macera', 'Indie': 'Bağımsız', 'Simulation': 'Simülasyon', 'RPG': 'RPG',
+      'Strategy': 'Strateji', 'Massively Multiplayer': 'MMO', 'Casual': 'Gündelik', 'Racing': 'Yarış', 'Sports': 'Spor'}
+
+# Aramada kullanılan yaygın takma adlar (Steam uygulama numarasına göre)
+TAKMA = {
+    730: ["csgo", "cs go", "cs"], 359550: ["r6", "rainbow six", "siege"], 3240220: ["gta 5", "gta v", "gta"],
+    271590: ["gta 5", "gta v", "gta"], 1172470: ["apex"], 381210: ["dbd"], 227300: ["ets", "euro truck"],
+    578080: ["pubg"], 1245620: ["er", "elden"], 2358720: ["wukong"], 1086940: ["bg3", "baldurs gate"],
+    1091500: ["cp2077", "cyberpunk"], 1174180: ["rdr2", "rdr 2", "red dead"], 570: ["dota"], 440: ["tf2"],
+    1938090: ["cod", "call of duty", "warzone"], 2357570: ["ow", "ow2"], 1085660: ["d2"], 413150: ["sdv"],
+    1771300: ["kcd2", "kingdom come"],
+}
+
+ETIKETLER = {
+    "islemci": r"(?:Processor|CPU|İşlemci)",
+    "ram": r"(?:Memory|RAM|Bellek|System Memory)",
+    "ekran_karti": r"(?:Graphics(?:\s+Card|\s+Processor)?|Video(?:\s+Card)?|GPU|Ekran Kartı)",
+    "directx": r"(?:DirectX|DirectX Version)",
+}
+
+
+def alanlari_ayir(ham):
+    """Ham gereksinim metnini alanlara ayırır. Etiketli satırlar yoksa tek satırlık metinden çıkarır."""
+    alanlar = {}
+    if not ham:
+        return alanlar
+    for satir in ham.splitlines():
+        for alan, etiket in ETIKETLER.items():
+            m = re.match(rf"^\s*{etiket}\s*\*?\s*:\s*(.+)$", satir, flags=re.I)
+            if m and alan not in alanlar:
+                alanlar[alan] = m.group(1).strip()
+    duz = " ".join(ham.splitlines())
+    # Tek satırlık biçim: "Minimum: 1.7 GHz Processor, 512MB RAM, DirectX® 8.1 level Graphics Card ..."
+    if "ram" not in alanlar:
+        m = re.search(r"(\d+(?:[.,]\d+)?)\s?(GB|MB)\s*(?:of\s+)?(?:RAM|system memory|memory)\b", duz, flags=re.I)
+        if m:
+            alanlar["ram"] = m.group(0)
+    if "islemci" not in alanlar:
+        parcalar = [x for x in re.split(r",|\n", duz) if re.search(r"GHz|processor|i[3579]-|Ryzen|Pentium|Athlon|FX-", x, re.I)]
+        if parcalar:
+            alanlar["islemci"] = parcalar[0].replace("Minimum:", "").replace("Recommended:", "").strip()
+    if "ekran_karti" not in alanlar:
+        parcalar = [x for x in re.split(r",|\n", duz) if re.search(r"graphics|video card|GeForce|Radeon|GTX|RTX", x, re.I)]
+        if parcalar:
+            alanlar["ekran_karti"] = parcalar[0].replace("Minimum:", "").replace("Recommended:", "").strip()
+        elif "directx" in alanlar:
+            alanlar["ekran_karti"] = "DirectX " + alanlar["directx"]
+        else:
+            m = re.search(r"DirectX\W*\s*(?:Version\s*)?(\d+(?:\.\d+)?)", duz, flags=re.I)
+            if m:
+                alanlar["ekran_karti"] = f"DirectX {m.group(1)}"
+    return alanlar
+
+
+VERI_SEMASI = 1  # uygulamanın okuduğu veri biçimi; uyumsuz bir değişiklikte artırılır (uygulamadaki CanliVeri.sema ile aynı olmalı)
+AYLAR = {a: i + 1 for i, a in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+
+
+def cikis_tarihi(metin):
+    """Steam'in İngilizce çıkış tarihini (21 Aug, 2012 / Aug 21, 2012) 2012-08-21 yapar. Gün yoksa None."""
+    if not metin:
+        return None
+    m = re.match(r"^\s*(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})\s*$", metin) or None
+    if m:
+        gun, ay, yil = m.group(1), m.group(2), m.group(3)
+    else:
+        m = re.match(r"^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\s*$", metin)
+        if not m:
+            return None
+        ay, gun, yil = m.group(1), m.group(2), m.group(3)
+    ay_no = AYLAR.get(ay.lower())
+    if not ay_no:
+        return None
+    try:
+        return datetime.date(int(yil), ay_no, int(gun)).isoformat()
+    except ValueError:
+        return None
+
+
+def paketle(r):
+    if not r:
+        return None
+    # Sıfır ya da negatif değerler okuma hatasıdır: bilinmiyor say
+    temiz = {k: (round(r[k], 2) if isinstance(r.get(k), float) else r.get(k)) for k in ('gpu', 'cpu', 'ram', 'vram')}
+    temiz = {k: (v if isinstance(v, (int, float)) and v > 0 else None) for k, v in temiz.items()}
+    if not (temiz['gpu'] or temiz['cpu']):
+        return None
+    return temiz
+
+
+def celiskiyi_duzelt(mn, on):
+    """Önerilen sistem minimumdan zayıf olamaz; öyle yazılmışsa minimuma eşitle."""
+    if not mn or not on:
+        return on
+    for k in ('gpu', 'cpu', 'ram', 'vram'):
+        if mn.get(k) is not None and on.get(k) is not None and on[k] < mn[k]:
+            on[k] = mn[k]
+    return on
+
+
+def populerlik_puani(ist):
+    """Olumlu inceleme sayısı ana ölçü; sahip sayısı yardımcı. Anlık oyuncu sayısı (bot şişirmesine açık) kullanılmaz."""
+    if not ist:
+        return None
+    olumlu = ist.get('olumlu', 0) or 0
+    sahip = ist.get('sahip', 0) or 0
+    return math.log10(olumlu + 1) * 2 + math.log10(sahip + 1)
+
+
+def main(cikti=None):
+    d = json.load(open(os.path.join(KOK, 'data', 'oyunlar.json'), encoding='utf-8'))
+    # Ek kaynaklar: SteamSpy listesinde görünmeyen Steam oyunları ve Steam dışı oyunlar (elle girilmiş,
+    # resmi destek sayfalarından). Steam dışı oyunların numarası eksi sayıdır.
+    gorulen = {g['appid'] for g in d}
+    # gunluk_oyunlar.json: GitHub'daki günlük işin (arac/gunluk.py) bulduğu yeni Steam oyunları
+    for ek_dosya in ('ek_steam_oyunlari.json', 'gunluk_oyunlar.json', 'elle_oyunlar.json'):
+        yol_ek = os.path.join(KOK, 'data', ek_dosya)
+        if os.path.exists(yol_ek):
+            for g in json.load(open(yol_ek, encoding='utf-8')):
+                if g['appid'] not in gorulen:
+                    d.append(g)
+                    gorulen.add(g['appid'])
+    # Gerçek ölçümlerden türetilmiş oyun katsayıları (kalibrasyon/oyun_katsayi.py)
+    kat_yol = os.path.join(KOK, 'data', 'oyun_katsayilari.json')
+    katsayi = json.load(open(kat_yol)) if os.path.exists(kat_yol) else {}
+    ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
+    ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
+    # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}
+    olc_yol = os.path.join(KOK, 'data', 'olcekleme', 'destek.json')
+    olc_destek = json.load(open(olc_yol, encoding='utf-8')) if os.path.exists(olc_yol) else {}
+
+    out = []
+    for i, g in enumerate(d):
+        if set(g['turler']) & YAZILIM or not g['turler']:
+            continue
+        if set(g['turler']) & YETISKIN:   # Play Store içerik politikası: yetişkin içerikli oyunlar listelenmez
+            continue
+        mn_a = alanlari_ayir(g['gereksinim']['minimum']['ham'])
+        on_a = alanlari_ayir(g['gereksinim']['onerilen']['ham'])
+        mn = paketle(P.gereksinim_cozumle(mn_a)) if mn_a else None
+        on = paketle(P.gereksinim_cozumle(on_a)) if on_a else None
+        if mn is None and mn_a:
+            mn = {'ram': P.ram_bul(mn_a.get('ram', '') or '')}
+        on = celiskiyi_duzelt(mn, on)
+        pop = populerlik_puani(ist.get(str(g['appid'])))
+        if pop is None:
+            pop = g.get('pop')
+        out.append({
+            'id': g['appid'], 'ad': g['ad'], 'ucretsiz': g['ucretsiz'],
+            '_pop': pop if pop is not None else -1, '_steamSira': i,
+            'tur': [TR[t] for t in g['turler'] if t in TR and t != 'Indie'][:2] or ['Oyun'],
+            'min': mn or {}, 'oner': on,
+            'minYazi': {k: mn_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')},
+            'onerYazi': {k: on_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')} if on_a else None,
+            'kapakUrl': g.get('kapak'),
+            'takma': TAKMA.get(g['appid'], []) + [t for t in g.get('takma', []) if t not in TAKMA.get(g['appid'], [])],
+        })
+        if str(g['appid']) in katsayi:
+            out[-1]['k'] = katsayi[str(g['appid'])]
+        if g.get('ek'):   # elle eklenen sürüm farkı katsayısı (tahmin; ölçüm değil): {"gpu": x, "tum": y}
+            out[-1]['ek'] = g['ek']
+        if g.get('not'):  # oyun sayfasında gösterilecek bilgi notu
+            out[-1]['not'] = g['not']
+        if olc_destek.get(str(g['appid'])):
+            out[-1]['olc'] = olc_destek[str(g['appid'])]
+        cikis = g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))
+        if cikis:  # "Yeni çıkanlar" bölümü için (2026-11-04 biçiminde)
+            out[-1]['cikis'] = cikis
+
+    # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
+    if ist:
+        out.sort(key=lambda o: (-o['_pop'], o['_steamSira']))
+    for sira, o in enumerate(out):
+        o['sira'] = sira
+        del o['_pop'], o['_steamSira']
+
+    klasor = cikti or os.path.join(KOK, 'flutter', 'assets', 'data')
+    os.makedirs(klasor, exist_ok=True)
+    yol = os.path.join(klasor, 'oyunlar.json')
+    yeni = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    eski = open(yol, 'rb').read() if os.path.exists(yol) else b''
+    surum_yol = os.path.join(klasor, 'surum.json')
+    if yeni != eski or not os.path.exists(surum_yol):
+        with open(yol, 'wb') as f:
+            f.write(yeni)
+        # Uygulama bu dosyaya bakıp yeni liste olup olmadığını anlar. surum: YYYYAAGGSS (UTC)
+        simdi = datetime.datetime.now(datetime.timezone.utc)
+        try:
+            eski_surum = json.load(open(surum_yol, encoding='utf-8')).get('surum', 0)
+        except (OSError, ValueError):
+            eski_surum = 0
+        # Aynı saat içinde ikinci kez değişirse de sürüm büyüsün (uygulama sadece büyük sürümü indirir)
+        surum = {'surum': max(int(simdi.strftime('%Y%m%d%H')), eski_surum + 1), 'sema': VERI_SEMASI, 'sayi': len(out),
+                 'tarih': simdi.date().isoformat(), 'sha256': hashlib.sha256(yeni).hexdigest()}
+        with open(surum_yol, 'w', encoding='utf-8') as f:
+            json.dump(surum, f, ensure_ascii=False, indent=1)
+        print(f"Yeni liste yazıldı, sürüm {surum['surum']}")
+    else:
+        print('Liste değişmedi, sürüm aynı kaldı')
+    gpu_yok = sum(1 for o in out if not (o['min'] or {}).get('gpu') and not (o['oner'] or {}).get('gpu'))
+    olc_var = sum(1 for o in out if o.get('olc'))
+    print(f"{len(out)} oyun yazıldı | ekran kartı bilgisi olmayan: {gpu_yok} | popülerlik verisi: {'var' if ist else 'yok'}"
+          f" | ölçekleme desteği bilinen: {olc_var}")
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description='Uygulamanın oyun listesini üretir')
+    ap.add_argument('--cikti', help='oyunlar.json ve surum.json bu klasöre yazılır (varsayılan: flutter/assets/data)')
+    main(ap.parse_args().cikti)

@@ -1,0 +1,1304 @@
+[
+ {
+  "appid": 892970,
+  "ad": "Valheim",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "9 Sep, 2026",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/df65cafab20dae97a243c7cc988e8bf959e4b906/header.jpg?t=1791544831",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or later\nProcessor: 2.6 GHz Quad Core or similar\nMemory: 8 GB RAM\nGraphics: GeForce GTX 950 or Radeon HD 7970\nDirectX: Version 11\nStorage: 1 GB available space\nAdditional Notes: The following languages have been partially translated by the community: Svenska, Italiano, Romanian, български, македонски, Suomi, Dansk, íslenska, Lietuvių kalba, čeština, Magyar nyelv, Português europeu, 한국어 (불완전한), Norsk, ภาษาไทย, ქართული ენა, Abenaki, Slovenčina",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later",
+     "islemci": "2.6 GHz Quad Core or similar",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 950 or Radeon HD 7970",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or later\nProcessor: i5 3GHz or Ryzen 5 3GHz\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1060 or Radeon RX 580\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later",
+     "islemci": "i5 3GHz or Ryzen 5 3GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce GTX 1060 or Radeon RX 580",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 18.01
+ },
+ {
+  "appid": 990080,
+  "ad": "Hogwarts Legacy",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "10 Feb, 2023",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10\nProcessor: Intel Core i5-6600 (3.3Ghz) or AMD Ryzen 5 1400 (3.2Ghz)\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 960 4GB or AMD Radeon RX 470 4GB\nDirectX: Version 12\nStorage: 85 GB available space\nAdditional Notes: SSD (Preferred), HDD (Supported), 720p/30 fps, Low Quality Settings",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10",
+     "islemci": "Intel Core i5-6600 (3.3Ghz) or AMD Ryzen 5 1400 (3.2Ghz)",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 960 4GB or AMD Radeon RX 470 4GB",
+     "directx": "Version 12",
+     "depolama": "85 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10\nProcessor: Intel Core i7-8700 (3.2Ghz) or AMD Ryzen 5 3600 (3.6 Ghz)\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce 1080 Ti or AMD Radeon RX 5700 XT or INTEL Arc A770\nDirectX: Version 12\nStorage: 85 GB available space\nAdditional Notes: SSD, 1080p/60 fps, High Quality Settings",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10",
+     "islemci": "Intel Core i7-8700 (3.2Ghz) or AMD Ryzen 5 3600 (3.6 Ghz)",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce 1080 Ti or AMD Radeon RX 5700 XT or INTEL Arc A770",
+     "directx": "Version 12",
+     "depolama": "85 GB available space"
+    }
+   }
+  },
+  "pop": 17.05
+ },
+ {
+  "appid": 949230,
+  "ad": "Cities: Skylines II",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation"
+  ],
+  "cikis_tarihi": "24 Oct, 2023",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/949230/header.jpg?t=1794506466",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows® 10 Home 64 Bit\nProcessor: Intel® Core™ i7-6700K | AMD® Ryzen™ 5 2600X\nMemory: 8 GB RAM\nGraphics: Nvidia® GeForce™ GTX 970 (4 GB)  | AMD® Radeon™ RX 480 (8 GB)\nStorage: 60 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10 Home 64 Bit",
+     "islemci": "Intel® Core™ i7-6700K | AMD® Ryzen™ 5 2600X",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia® GeForce™ GTX 970 (4 GB)  | AMD® Radeon™ RX 480 (8 GB)",
+     "depolama": "60 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows® 10 Home 64 Bit | Windows® 11\nProcessor: Intel® Core™ i5-12600K | AMD® Ryzen™ 7 5800X\nMemory: 16 GB RAM\nGraphics: Nvidia® GeForce™ RTX 3080 (10 GB) | AMD® Radeon™ RX 6800 XT (16 GB)\nStorage: 60 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10 Home 64 Bit | Windows® 11",
+     "islemci": "Intel® Core™ i5-12600K | AMD® Ryzen™ 7 5800X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia® GeForce™ RTX 3080 (10 GB) | AMD® Radeon™ RX 6800 XT (16 GB)",
+     "depolama": "60 GB available space"
+    }
+   }
+  },
+  "pop": 16.79
+ },
+ {
+  "appid": 977400,
+  "ad": "Cell to Singularity - Evolution Never Ends",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "3 Nov, 2021",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977400/18df06775ff7263f490958666e07d99240799cce/header.jpg?t=1794435777",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7\nProcessor: 1 gigahertz (GHz) or faster\nMemory: 1 GB RAM\nGraphics: Low budget 3D graphics card\nStorage: 150 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "1 gigahertz (GHz) or faster",
+     "ram": "1 GB RAM",
+     "ekran_karti": "Low budget 3D graphics card",
+     "depolama": "150 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 16.06
+ },
+ {
+  "appid": 960090,
+  "ad": "Bloons TD 6",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "17 Dec, 2018",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg?t=1782123772",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64bit)\nProcessor: 1.5Ghz or better (x86-64)\nMemory: 4096 MB RAM\nGraphics: OpenGL 2.0 compatible, ATI, Nvidia or Intel HD\nStorage: 2048 MB available space\nSound Card: Windows compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64bit)",
+     "islemci": "1.5Ghz or better (x86-64)",
+     "ram": "4096 MB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible, ATI, Nvidia or Intel HD",
+     "depolama": "2048 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64bit)\nProcessor: 2Ghz or better (x86-64)\nMemory: 8192 MB RAM\nGraphics: OpenGL 2.0 compatible, ATI, Nvidia or Intel HD\nStorage: 4096 MB available space\nSound Card: Windows compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64bit)",
+     "islemci": "2Ghz or better (x86-64)",
+     "ram": "8192 MB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible, ATI, Nvidia or Intel HD",
+     "depolama": "4096 MB available space"
+    }
+   }
+  },
+  "pop": 16.36
+ },
+ {
+  "appid": 945360,
+  "ad": "Among Us",
+  "ucretsiz": false,
+  "turler": [
+   "Casual"
+  ],
+  "cikis_tarihi": "16 Nov, 2018",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/d611f3f87743b5121532023b1d3ee2dd0e96e772/header.jpg?t=1793821899",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 x32bit\nProcessor: INTEL i3-4330\nMemory: 1 GB RAM\nGraphics: INTEL HD Graphics 4600",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x32bit",
+     "islemci": "INTEL i3-4330",
+     "ram": "1 GB RAM",
+     "ekran_karti": "INTEL HD Graphics 4600"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 x64bit\nProcessor: INTEL i3-4330\nMemory: 4 GB RAM\nGraphics: Nvidia GTX 650",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64bit",
+     "islemci": "INTEL i3-4330",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia GTX 650"
+    }
+   }
+  },
+  "pop": 16.44
+ },
+ {
+  "appid": 962130,
+  "ad": "Grounded",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "27 Sep, 2022",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64bit\nProcessor: Intel Core i3-3225\nMemory: 4 GB RAM\nGraphics: Nvidia GTX 650 Ti\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64bit",
+     "islemci": "Intel Core i3-3225",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia GTX 650 Ti",
+     "depolama": "8 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64bit\nProcessor: Intel Core i7-7700K or Ryzen 5 1600\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1060 6GB or Radeon RX 470\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64bit",
+     "islemci": "Intel Core i7-7700K or Ryzen 5 1600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 1060 6GB or Radeon RX 470",
+     "depolama": "8 GB available space"
+    }
+   }
+  },
+  "pop": 16.1
+ },
+ {
+  "appid": 976730,
+  "ad": "Halo: The Master Chief Collection",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "3 Dec, 2019",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976730/header.jpg?t=1791569963",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7\nProcessor: AMD Phenom II X4 960T ; Intel i3550\nGraphics: AMD HD 6850 ; NVIDIA GeForce GTS 450\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 43 GB available space\nAdditional Notes: Direct3D feature Level 11.1",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "AMD Phenom II X4 960T ; Intel i3550",
+     "ekran_karti": "AMD HD 6850 ; NVIDIA GeForce GTS 450",
+     "directx": "Version 11",
+     "depolama": "43 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 16.73
+ },
+ {
+  "appid": 933110,
+  "ad": "Age of Empires III: Definitive Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "15 Oct, 2020",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/933110/0f85493ce793ef403f8619e5a0e1406f0c9058b2/header.jpg?t=1789060107",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 version 18362.0 or higher\nProcessor: Intel i3-2105 @ 3.1GHz or AMD Phenom II X4 973 with an average CPU Passmark score of 1830 or better\nMemory: 8 GB RAM\nGraphics: GeForce GT 430, Radeon HD 5570, or Intel HD 4400 with an average Passmark G3D Mark of 570 or better @720p\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 42 GB available space\nAdditional Notes: 2 GB VRAM",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 version 18362.0 or higher",
+     "islemci": "Intel i3-2105 @ 3.1GHz or AMD Phenom II X4 973 with an average CPU Passmark score of 1830 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GT 430, Radeon HD 5570, or Intel HD 4400 with an average Passmark G3D Mark of 570 or better @720p",
+     "directx": "Version 11",
+     "depolama": "42 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 version 18362.0 or higher\nProcessor: Intel i5-3300 @ 3.0GHz or AMD FX-8350 or equivalent with an average CPU Passmark score of 4100 or better\nMemory: 16 GB RAM\nGraphics: GeForce GTX 980 or Radeon R9 Fury or equivalent with an average Passmark G3D Mark of 9500 or better @1080p\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 42 GB available space\nAdditional Notes: 4 GB VRAM",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 version 18362.0 or higher",
+     "islemci": "Intel i5-3300 @ 3.0GHz or AMD FX-8350 or equivalent with an average CPU Passmark score of 4100 or better",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce GTX 980 or Radeon R9 Fury or equivalent with an average Passmark G3D Mark of 9500 or better @1080p",
+     "directx": "Version 11",
+     "depolama": "42 GB available space"
+    }
+   }
+  },
+  "pop": 16.13
+ },
+ {
+  "appid": 1057090,
+  "ad": "Ori and the Will of the Wisps",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "10 Mar, 2020",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1057090/header.jpg?t=1759530749",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 Version 18362.0 or higher\nProcessor: AMD Athlon X4 | Intel Core i5 4460\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 950 | AMD R7 370\nDirectX: Version 11\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 Version 18362.0 or higher",
+     "islemci": "AMD Athlon X4 | Intel Core i5 4460",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 950 | AMD R7 370",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 Version 18362.0 or higher\nProcessor: AMD Ryzen 3 | Intel i5 Skylake\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 970 | AMD RX 570\nDirectX: Version 11\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 Version 18362.0 or higher",
+     "islemci": "AMD Ryzen 3 | Intel i5 Skylake",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 970 | AMD RX 570",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 15.88
+ },
+ {
+  "appid": 1062090,
+  "ad": "Timberborn",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "12 Mar, 2026",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/eeb2babf15cbf4ebc175316a5d3e42a060f3d97c/header.jpg?t=1788438437",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or newer\nProcessor: 4-core 1.7 GHz or better\nMemory: 8 GB RAM\nGraphics: GeForce GTX 950, Radeon R9 380 or similar\nDirectX: Version 11\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or newer",
+     "islemci": "4-core 1.7 GHz or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 950, Radeon R9 380 or similar",
+     "directx": "Version 11",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 or newer\nProcessor: 4-core 2.9 GHz or better\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2070, Radeon RX 5700 or similar\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 or newer",
+     "islemci": "4-core 2.9 GHz or better",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce RTX 2070, Radeon RX 5700 or similar",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 15.88
+ },
+ {
+  "appid": 883710,
+  "ad": "Resident Evil 2",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "24 Jan, 2019",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg?t=1779433152",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: WINDOWS® 10 (64-BIT Required)\nProcessor: Intel® Core™ i5-4460 or AMD FX™-6300 or better\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 or AMD Radeon™ RX 460\nDirectX: Version 12\nStorage: 26 GB available space\nAdditional Notes: This game is expected to run at 1080p/30 FPS. If you have don't have enough graphics memory to run the game at your selected texture quality, you must go to Options > Graphics and lower the texture quality or shadow quality, or decrease the resolution. An internet connection is required for product activation. (Network connectivity uses Steam® developed by Valve® Corporation.)",
+    "alanlar": {
+     "isletim_sistemi": "WINDOWS® 10 (64-BIT Required)",
+     "islemci": "Intel® Core™ i5-4460 or AMD FX™-6300 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 960 or AMD Radeon™ RX 460",
+     "directx": "Version 12",
+     "depolama": "26 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: WINDOWS® 10 (64-BIT Required)\nProcessor: Intel® Core™ i7-3770 or AMD FX™-9590 or better\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 1060 or AMD Radeon™ RX 480  with 3GB VRAM\nDirectX: Version 12\nStorage: 26 GB available space\nAdditional Notes: This game is expected to run at 1080p/60 FPS. An internet connection is required for product activation. (Network connectivity uses Steam® developed by Valve® Corporation.)",
+    "alanlar": {
+     "isletim_sistemi": "WINDOWS® 10 (64-BIT Required)",
+     "islemci": "Intel® Core™ i7-3770 or AMD FX™-9590 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 1060 or AMD Radeon™ RX 480  with 3GB VRAM",
+     "directx": "Version 12",
+     "depolama": "26 GB available space"
+    }
+   }
+  },
+  "pop": 15.26
+ },
+ {
+  "appid": 880940,
+  "ad": "Pummel Party",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "20 Sep, 2018",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/header.jpg?t=1725311353",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: Dual Core 2.4Ghz\nMemory: 3 GB RAM\nGraphics: GeForce 8800 GT / AMD HD 6850 / Intel HD Graphics 4400 or above\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Dual Core 2.4Ghz",
+     "ram": "3 GB RAM",
+     "ekran_karti": "GeForce 8800 GT / AMD HD 6850 / Intel HD Graphics 4400 or above",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 15.01
+ },
+ {
+  "appid": 916440,
+  "ad": "Anno 1800",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "16 Apr, 2019",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916440/5700506bb522c60ca89754d3d887833d52debd65/header.jpg?t=1791465786",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10(64-bit versions only)\nProcessor: Intel i5 3470, AMD FX 6350\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce 670 GTX or AMD Radeon R9 285 (2 GB of VRAM, Shader Model 5.0)\nDirectX: Version 11\nStorage: 60 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10(64-bit versions only)",
+     "islemci": "Intel i5 3470, AMD FX 6350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce 670 GTX or AMD Radeon R9 285 (2 GB of VRAM, Shader Model 5.0)",
+     "directx": "Version 11",
+     "depolama": "60 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10(64-bit versions only)\nProcessor: Intel i5 4690k, AMD Ryzen 5 1400\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce 970 GTX or AMD Radeon RX 480 (4 GB of VRAM, Shader Model 5.1)\nDirectX: Version 12\nStorage: 60 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10(64-bit versions only)",
+     "islemci": "Intel i5 4690k, AMD Ryzen 5 1400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce 970 GTX or AMD Radeon RX 480 (4 GB of VRAM, Shader Model 5.1)",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   }
+  },
+  "pop": 16.1
+ },
+ {
+  "appid": 1066780,
+  "ad": "Transport Fever 2",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "11 Dec, 2019",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1066780/header.jpg?t=1727104059",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7, 8 or 10 (64-bit)\nProcessor: Intel i5-2300 or AMD FX-6300\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 560 or AMD Radeon HD 7850, 2 GB VRAM",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8 or 10 (64-bit)",
+     "islemci": "Intel i5-2300 or AMD FX-6300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 560 or AMD Radeon HD 7850, 2 GB VRAM"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7, 8 or 10 (64-bit)\nProcessor: Intel i7-4770k or AMD Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 or AMD Radeon RX 580, 4 GB VRAM",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8 or 10 (64-bit)",
+     "islemci": "Intel i7-4770k or AMD Ryzen 5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580, 4 GB VRAM"
+    }
+   }
+  },
+  "pop": 15.25
+ },
+ {
+  "appid": 977950,
+  "ad": "A Dance of Fire and Ice",
+  "ucretsiz": false,
+  "turler": [
+   "Indie"
+  ],
+  "cikis_tarihi": "24 Jan, 2019",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977950/header.jpg?t=1793318010",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 or later\nMemory: 2 GB RAM\nGraphics: Intel Graphics 4000, 2GB VRAM\nStorage: 1500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Intel Graphics 4000, 2GB VRAM",
+     "depolama": "1500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 15.6
+ },
+ {
+  "appid": 1029690,
+  "ad": "Sniper Elite 5",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "25 May, 2022",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1029690/header.jpg?t=1770633150",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel CPU Core i3-8100 or equivalent\nMemory: 8 GB RAM\nGraphics: DirectX12 capable GPU with 4GB VRAM\nStorage: 85 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel CPU Core i3-8100 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "DirectX12 capable GPU with 4GB VRAM",
+     "depolama": "85 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel CPU Core i5-8400 or equivalent\nMemory: 16 GB RAM\nGraphics: DirectX12 capable GPU with 6GB VRAM\nStorage: 85 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel CPU Core i5-8400 or equivalent",
+     "ram": "16 GB RAM",
+     "ekran_karti": "DirectX12 capable GPU with 6GB VRAM",
+     "depolama": "85 GB available space"
+    }
+   }
+  },
+  "pop": 16.02
+ },
+ {
+  "appid": 934700,
+  "ad": "Dead Island 2",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "22 Apr, 2024",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/934700/header.jpg?t=1790170542",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: AMD FX-9590 / Intel Core i7-7700HQ\nMemory: 10 GB RAM\nGraphics: Radeon R9 390X (8192 VRAM) / GeForce GTX 1060 (6144 VRAM)\nDirectX: Version 12\nStorage: 70 GB GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "AMD FX-9590 / Intel Core i7-7700HQ",
+     "ram": "10 GB RAM",
+     "ekran_karti": "Radeon R9 390X (8192 VRAM) / GeForce GTX 1060 (6144 VRAM)",
+     "directx": "Version 12",
+     "depolama": "70 GB GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Ryzen 5 5600X / Intel Core i9-9900k\nMemory: 10 GB RAM\nGraphics: Radeon RX 6800 XT (16384 VRAM) / GeForce RTX 2070 Super (8192 MB)\nDirectX: Version 12\nStorage: 70 GB GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Ryzen 5 5600X / Intel Core i9-9900k",
+     "ram": "10 GB RAM",
+     "ekran_karti": "Radeon RX 6800 XT (16384 VRAM) / GeForce RTX 2070 Super (8192 MB)",
+     "directx": "Version 12",
+     "depolama": "70 GB GB available space"
+    }
+   }
+  },
+  "pop": 15.55
+ },
+ {
+  "appid": 899770,
+  "ad": "Last Epoch",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "21 Feb, 2024",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/899770/3640a35d7cb9775cde6d9bfe23f1b1d8bab6fe17/header_alt_assets_2.jpg?t=1792426633",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 2500 or AMD FX-4350\nMemory: 8 GB RAM\nGraphics: nVidia GTX 1060 / AMD RX 580 with 6GB of VRAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 22 GB available space\nAdditional Notes: SSD strongly recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 2500 or AMD FX-4350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "nVidia GTX 1060 / AMD RX 580 with 6GB of VRAM",
+     "directx": "Version 11",
+     "depolama": "22 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 6500 or AMD Ryzen 3 1200\nMemory: 16 GB RAM\nGraphics: nVidia RTX 3060 or AMD RX 6600-XT with 6GB+ GB of VRAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 22 GB available space\nAdditional Notes: SSD strongly recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 6500 or AMD Ryzen 3 1200",
+     "ram": "16 GB RAM",
+     "ekran_karti": "nVidia RTX 3060 or AMD RX 6600-XT with 6GB+ GB of VRAM",
+     "directx": "Version 11",
+     "depolama": "22 GB available space"
+    }
+   }
+  },
+  "pop": 15.46
+ },
+ {
+  "appid": 881100,
+  "ad": "Noita",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG",
+   "Simulation"
+  ],
+  "cikis_tarihi": "15 Oct, 2020",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/881100/header.jpg?t=1675987871",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows Vista, 7, 8/8.1, 10\nProcessor: Dual Core CPU, Intel i5 or better\nMemory: 4 GB RAM\nGraphics: 512MB VRAM, OpenGL 3.0 support\nStorage: 1600 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista, 7, 8/8.1, 10",
+     "islemci": "Dual Core CPU, Intel i5 or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "512MB VRAM, OpenGL 3.0 support",
+     "depolama": "1600 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows Vista, 7, 8/8.1, 10\nProcessor: The more cores the better\nMemory: 8 GB RAM\nGraphics: 1024MB VRAM, OpenGL 3.0 support\nStorage: 2500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista, 7, 8/8.1, 10",
+     "islemci": "The more cores the better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "1024MB VRAM, OpenGL 3.0 support",
+     "depolama": "2500 MB available space"
+    }
+   }
+  },
+  "pop": 15.96
+ },
+ {
+  "appid": 881020,
+  "ad": "Granblue Fantasy: Relink",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "31 Jan, 2024",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/881020/header.jpg?t=1792403376",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows® 11 (64-bit Required)\nProcessor: Intel® Core™ i3-9100 / AMD Ryzen™ 3 3200G\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce GTX™ 1060 6GB / AMD Radeon™ RX 580 8GB\nDirectX: Version 11\nStorage: 90 GB available space\nAdditional Notes: SSD recommended (Capable of 1080p/30fps when graphics are set to Standard.)",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 11 (64-bit Required)",
+     "islemci": "Intel® Core™ i3-9100 / AMD Ryzen™ 3 3200G",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce GTX™ 1060 6GB / AMD Radeon™ RX 580 8GB",
+     "directx": "Version 11",
+     "depolama": "90 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows® 11 (64-bit Required)\nProcessor: Intel® Core™ i7-8700 / AMD Ryzen™ 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce RTX™ 2080 8GB / AMD Radeon™ RX 6700 XT 8GB\nDirectX: Version 11\nStorage: 90 GB available space\nAdditional Notes: SSD recommended (Capable of 1080p/60fps when graphics are set to Ultra.)",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 11 (64-bit Required)",
+     "islemci": "Intel® Core™ i7-8700 / AMD Ryzen™ 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce RTX™ 2080 8GB / AMD Radeon™ RX 6700 XT 8GB",
+     "directx": "Version 11",
+     "depolama": "90 GB available space"
+    }
+   }
+  },
+  "pop": 15.89
+ },
+ {
+  "appid": 1044720,
+  "ad": "Farthest Frontier",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "23 Oct, 2025",
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1044720/67e7cd8fa5e23c5ec2704b2cc194dc6d09e5db0d/header.jpg?t=1774274689",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or later (64bit versions only)\nProcessor: Processor: Intel Core i5 3470 @ 3.2 GHz | AMD FX 8120 @ 3.9 GHz\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 780 | AMD R9 290, with 3 GB VRAM or better\nDirectX: Version 11\nStorage: 11 GB available space\nSound Card: DirectX-compatible using the latest drivers",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later (64bit versions only)",
+     "islemci": "Processor: Intel Core i5 3470 @ 3.2 GHz | AMD FX 8120 @ 3.9 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 780 | AMD R9 290, with 3 GB VRAM or better",
+     "directx": "Version 11",
+     "depolama": "11 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or later (64bit versions only)\nProcessor: Processor: Intel Core i5 7600 @ 3.5 GHz | AMD Ryzen 5 2600 @ 3.4 GHz\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 980 | AMD RX 590, with 4GB VRAM or better\nDirectX: Version 11\nStorage: 11 GB available space\nSound Card: DirectX-compatible using the latest drivers",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later (64bit versions only)",
+     "islemci": "Processor: Intel Core i5 7600 @ 3.5 GHz | AMD Ryzen 5 2600 @ 3.4 GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 980 | AMD RX 590, with 4GB VRAM or better",
+     "directx": "Version 11",
+     "depolama": "11 GB available space"
+    }
+   }
+  },
+  "pop": 15.28
+ },
+ {
+  "appid": 1938090,
+  "ad": "Call of Duty®: Warzone™",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 20.2,
+  "takma": [
+   "cod",
+   "call of duty",
+   "warzone",
+   "wz"
+  ],
+  "kaynak": "support.activision.com (Warzone/Black Ops 7 PC specs), store.steampowered.com/app/1938090",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/1938090/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 1400 or Intel Core i5-6600\nMemory: 8 GB RAM\nGraphics: AMD Radeon RX 470 or NVIDIA GeForce GTX 970 / GTX 1060 or Intel Arc A580 (3 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 5 1600X or Intel Core i7-6700K\nMemory: 12 GB RAM\nGraphics: AMD Radeon RX 6600XT, NVIDIA GeForce RTX 3060 or Intel Arc B580"
+   }
+  }
+ },
+ {
+  "appid": 3606480,
+  "ad": "Call of Duty®: Black Ops 7",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "pop": 18.4,
+  "takma": [
+   "bo7",
+   "black ops 7",
+   "cod"
+  ],
+  "kaynak": "support.activision.com/black-ops-7, store.steampowered.com/app/3606480",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3606480/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 1400 or Intel Core i5-6600\nMemory: 8 GB RAM\nGraphics: AMD Radeon RX 470 or NVIDIA GeForce GTX 970 / GTX 1060 or Intel Arc A580 (3 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 5 1600X or Intel Core i7-6700K\nMemory: 12 GB RAM\nGraphics: AMD Radeon RX 6600XT, NVIDIA GeForce RTX 3060 or Intel Arc B580"
+   }
+  }
+ },
+ {
+  "appid": 2357570,
+  "ad": "Overwatch® 2",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 19.5,
+  "takma": [
+   "ow",
+   "ow2",
+   "overwatch"
+  ],
+  "kaynak": "support.blizzard.com/article/65159",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/2357570/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3 or AMD Phenom X3 8650\nMemory: 6 GB RAM\nGraphics: NVIDIA GeForce GTX 600 series, AMD Radeon HD 7000 series"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7 or AMD Ryzen 5\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 / GeForce GTX 1650 or AMD R9 380 / AMD RX 6400 or Intel Arc A770"
+   }
+  }
+ },
+ {
+  "appid": 2807960,
+  "ad": "Battlefield™ 6",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "pop": 19.4,
+  "takma": [
+   "bf6",
+   "bf 6",
+   "battlefield"
+  ],
+  "kaynak": "store.steampowered.com/app/2807960",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/2807960/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 2600 / Intel Core i5-8400\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 5600 XT 6GB / NVIDIA GeForce RTX 2060 6GB / Intel Arc A380 6GB"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 7 3700X / Intel Core i7-10700\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 6700 XT / NVIDIA GeForce RTX 3060 Ti / Intel Arc B580"
+   }
+  }
+ },
+ {
+  "appid": 3405690,
+  "ad": "EA SPORTS FC™ 26",
+  "ucretsiz": false,
+  "turler": [
+   "Sports"
+  ],
+  "pop": 18.9,
+  "takma": [
+   "fc26",
+   "fc 26",
+   "fifa",
+   "fifa 26",
+   "ea fc"
+  ],
+  "kaynak": "store.steampowered.com/app/3405690",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3405690/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 1600 or Intel Core i5 6600k\nMemory: 8 GB RAM\nGraphics: AMD RX 570 or Nvidia GTX 1050 Ti"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 7 2700X or Intel Core i7 6700\nMemory: 12 GB RAM\nGraphics: AMD RX 5600 XT or Nvidia GTX 1660"
+   }
+  }
+ },
+ {
+  "appid": 1808500,
+  "ad": "ARC Raiders",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "pop": 19.6,
+  "takma": [
+   "arc",
+   "arc raiders"
+  ],
+  "kaynak": "store.steampowered.com/app/1808500",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/1808500/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5-6600K or AMD Ryzen R5 1600\nMemory: 12 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 Ti or AMD Radeon RX 580 or Intel Arc A380"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-9600K or AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2070 or AMD Radeon RX 5700 XT or Intel Arc B570"
+   }
+  }
+ },
+ {
+  "appid": 2073850,
+  "ad": "THE FINALS",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 18.8,
+  "takma": [
+   "finals",
+   "the finals"
+  ],
+  "kaynak": "Steam (shacknews/corsair özetleri)",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/2073850/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5-6600K or AMD Ryzen R5 1600\nMemory: 12 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 Ti or AMD Radeon RX 580"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-9600K or AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2070 or AMD Radeon RX 5700 XT"
+   }
+  }
+ },
+ {
+  "appid": 1097150,
+  "ad": "Fall Guys",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Action"
+  ],
+  "pop": 18.7,
+  "takma": [
+   "fall guys"
+  ],
+  "kaynak": "epicgames.com/help (Fall Guys minimum specs)",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/1097150/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5 or AMD equivalent\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 660 or AMD Radeon HD 7950"
+   },
+   "onerilen": {
+    "ham": ""
+   }
+  }
+ },
+ {
+  "appid": 2507950,
+  "ad": "Delta Force",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 18.8,
+  "takma": [
+   "df",
+   "delta",
+   "hawk ops"
+  ],
+  "kaynak": "store.steampowered.com/app/2507950",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/2507950/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-4150 / AMD FX-6300\nMemory: 12 GB RAM\nGraphics: Nvidia Geforce GTX 960 / AMD R9 380 / Intel Arc A380"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-6500 / AMD Ryzen 5 1500x\nMemory: 16 GB RAM\nGraphics: Nvidia Geforce GTX 1060 5G / AMD RX5500 XT / Intel Arc A580"
+   }
+  }
+ },
+ {
+  "appid": 3932890,
+  "ad": "Escape from Tarkov",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "pop": 18.5,
+  "takma": [
+   "eft",
+   "tarkov"
+  ],
+  "kaynak": "store.steampowered.com/app/3932890",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3932890/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 3600 or similar\nMemory: 16 GB RAM\nGraphics: GTX 1660 or similar"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nMemory: 64 GB RAM\nGraphics: NVIDIA GeForce RTX 4070"
+   }
+  }
+ },
+ {
+  "appid": 1030300,
+  "ad": "Hollow Knight: Silksong",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "pop": 19.0,
+  "takma": [
+   "silksong",
+   "hollow knight 2"
+  ],
+  "kaynak": "store.steampowered.com/app/1030300",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/1030300/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i3-3240 / AMD FX-4300\nMemory: 4 GB RAM\nGraphics: GeForce GTX 560 Ti 1GB / Radeon HD 7750 1GB"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5-3470\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1050 2GB / Radeon R9 380 2GB"
+   }
+  }
+ },
+ {
+  "appid": 3527290,
+  "ad": "PEAK",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "pop": 19.0,
+  "takma": [
+   "peak"
+  ],
+  "kaynak": "store.steampowered.com/app/3527290",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3527290/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5 @ 2.5 GHz or equivalent\nMemory: 8 GB RAM\nGraphics: GTX 1060 or RX 6600 XT"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5 @ 3.0 GHz or AMD Ryzen 5 or equivalent\nMemory: 16 GB RAM\nGraphics: RTX 2060 or RX 7600xt or equivalent"
+   }
+  }
+ },
+ {
+  "appid": 2073620,
+  "ad": "Arena Breakout: Infinite",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 17.8,
+  "takma": [
+   "abi",
+   "arena breakout"
+  ],
+  "kaynak": "store.steampowered.com/app/2073620",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/2073620/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5-7500 or AMD Ryzen 5 1400\nMemory: 12 GB RAM\nGraphics: NVIDIA GTX 960 2G or AMD Radeon RX 5500 or Intel Arc A380"
+   },
+   "onerilen": {
+    "ham": ""
+   }
+  }
+ },
+ {
+  "appid": 3513350,
+  "ad": "Wuthering Waves",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "pop": 17.9,
+  "takma": [
+   "ww",
+   "wuwa"
+  ],
+  "kaynak": "Kuro Games resmi PC gereksinimleri (beebom/charlieintel özetleri)",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3513350/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5 (9th Gen) / AMD Ryzen 7 2700\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 / AMD Radeon RX 570 (3 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7 (9th Gen) / AMD Ryzen 7 3700\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 / AMD Radeon RX 5700 XT"
+   }
+  }
+ },
+ {
+  "appid": 714210,
+  "ad": "Zula",
+  "ucretsiz": true,
+  "turler": [
+   "Action"
+  ],
+  "pop": 18.3,
+  "takma": [
+   "zula"
+  ],
+  "kaynak": "donanimhaber.com, tamindir.com (Zula sistem gereksinimleri)",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/714210/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Dual Core 2.4 GHz\nMemory: 2 GB RAM\nGraphics: Intel HD Graphics 4000 / AMD Radeon R5 M320"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Dual Core 3.0 GHz\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics 520 / AMD Radeon R7 M260"
+   }
+  }
+ },
+ {
+  "appid": 389430,
+  "ad": "Knight Online",
+  "ucretsiz": true,
+  "turler": [
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "pop": 17.6,
+  "takma": [
+   "ko",
+   "knight"
+  ],
+  "kaynak": "store.steampowered.com/app/389430",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/389430/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Pentium 3 600MHz or better\nMemory: 512 MB RAM\nGraphics: 3D Acceleration"
+   },
+   "onerilen": {
+    "ham": ""
+   }
+  }
+ },
+ {
+  "appid": 2933620,
+  "ad": "Call of Duty®: Black Ops 6",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "pop": 18.5,
+  "takma": [
+   "bo6",
+   "black ops 6",
+   "cod"
+  ],
+  "kaynak": "support.activision.com (Black Ops 6 PC specs)",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/2933620/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 1400 or Intel Core i5-6600\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 960 or GTX 1650 or AMD Radeon RX 470"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 5 1600X or Intel Core i7-6700K\nMemory: 12 GB RAM\nGraphics: AMD Radeon RX 6600XT or NVIDIA GeForce RTX 3060"
+   }
+  }
+ },
+ {
+  "appid": 1285190,
+  "ad": "Borderlands® 4",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "pop": 18.6,
+  "takma": [
+   "bl4",
+   "borderlands"
+  ],
+  "kaynak": "store.steampowered.com/app/1285190",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/1285190/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i7-9700 / AMD Ryzen 7 2700X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2070 / AMD Radeon RX 5700 XT / Intel Arc A580 (8 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7-12700 / AMD Ryzen 7 5800X\nMemory: 32 GB RAM\nGraphics: NVIDIA GeForce RTX 3080 / AMD Radeon RX 6800 XT / Intel Arc B580 (12 GB VRAM)"
+   }
+  }
+ },
+ {
+  "appid": 3159330,
+  "ad": "Assassin's Creed Shadows",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "pop": 18.4,
+  "takma": [
+   "acs",
+   "ac shadows",
+   "assassins creed"
+  ],
+  "kaynak": "Ubisoft resmi PC özellikleri (1080p 30/60 FPS kademeleri)",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3159330/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i7 8700k / AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce GTX 1070 8GB / AMD Radeon RX 5700 8GB / Intel Arc A580 8GB"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i5 11600k / AMD Ryzen 5 5600x\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce RTX 2070 8GB / AMD Radeon RX 6700 XT 12GB / Intel Arc B580 12GB"
+   }
+  }
+ },
+ {
+  "appid": 1449110,
+  "ad": "The Outer Worlds 2",
+  "ucretsiz": false,
+  "turler": [
+   "RPG",
+   "Action"
+  ],
+  "pop": 18.2,
+  "takma": [
+   "tow2",
+   "outer worlds"
+  ],
+  "kaynak": "Steam (game8/corsair özetleri)",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/1449110/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 2600 / Intel i5-8400\nMemory: 16 GB RAM\nGraphics: AMD RX 5700 / Nvidia GTX 1070 / Intel Arc A580 (8 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 5 5600X / Intel Core i7-10700K\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 6800 XT / Nvidia RTX 3080"
+   }
+  }
+ },
+ {
+  "appid": 3059520,
+  "ad": "F1® 25",
+  "ucretsiz": false,
+  "turler": [
+   "Racing",
+   "Sports"
+  ],
+  "pop": 17.9,
+  "takma": [
+   "f1",
+   "f1 25",
+   "formula 1"
+  ],
+  "kaynak": "ea.com/games/f1/f1-25/system-requirements",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3059520/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 3 1200 / Intel Core i5-6400\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 1060 / AMD RX 470 / Intel Arc A380 (6 GB VRAM)"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 5 2600X / Intel Core i5-9600k\nMemory: 16 GB RAM\nGraphics: NVIDIA RTX 2070 / AMD RX 6600 XT / Intel Arc A580 (8 GB VRAM)"
+   }
+  }
+ },
+ {
+  "appid": 3764200,
+  "ad": "Resident Evil Requiem",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "pop": 19.2,
+  "takma": [
+   "re9",
+   "re requiem",
+   "resident evil 9"
+  ],
+  "kaynak": "store.steampowered.com/app/3764200",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3764200/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: Intel Core i5-8500 / AMD Ryzen 5 3500\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1660 6GB / Radeon RX 5500 XT 8GB"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: Intel Core i7-8700 / AMD Ryzen 5 5500\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2060 Super 8GB / Radeon RX 6600 8GB"
+   }
+  }
+ },
+ {
+  "appid": 3321460,
+  "ad": "Crimson Desert",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "pop": 19.1,
+  "takma": [
+   "crimson"
+  ],
+  "kaynak": "store.steampowered.com/app/3321460",
+  "kapak": "https://cdn.akamai.steamstatic.com/steam/apps/3321460/header.jpg",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nProcessor: AMD Ryzen 5 2600X / Intel Core i5-8500\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce GTX 1060 / AMD Radeon RX 6500 XT"
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor: AMD Ryzen 5 5600 / Intel Core i5-11600K\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce RTX 2080 / AMD Radeon RX 6700 XT"
+   }
+  }
+ }
+]

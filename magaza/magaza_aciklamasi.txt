@@ -1,0 +1,25 @@
+Bilgisayarın o oyunu kaldırır mı? Ekran kartını, işlemcini ve RAM'ini bir kez seç; Kaldırır Mı? 1500'den fazla PC oyununun bilgisayarında nasıl çalışacağını anında göstersin.
+
+NELER YAPABİLİRSİN?
+
+• Oyun uyumluluğu: Her oyun için "Ultra", "Yüksek", "Orta", "Düşük" ya da "Kaldırmaz" sonucunu gör.
+• FPS tahmini: Düşük, Orta, Yüksek ve Ultra ayarlarda 1080p'de yaklaşık kaç FPS alacağını öğren.
+• DLSS / FSR / XeSS: Ölçekleme açıkken FPS'in ne kadar artacağını gör. Ekran kartına göre doğru teknoloji otomatik seçilir.
+• Laptop desteği: Laptop ekran kartlarının watt değerini gir, tahminler senin laptopuna göre hesaplansın.
+• Yükseltme önerisi: Hangi ekran kartı ya da ne kadar RAM ile kaç oyunun daha rahat çalışacağını gör.
+• Gerçek oyuncu ölçümleri: Kendi FPS'ini bildir; aynı ekran kartını kullanan oyuncuların ölçümleri tahminleri düzeltsin.
+• Steam dışı oyunlar: VALORANT, League of Legends, Fortnite, Minecraft ve Roblox da listede.
+
+GENİŞ DONANIM LİSTESİ
+
+360'tan fazla ekran kartı ve 500'den fazla işlemci: NVIDIA GeForce, AMD Radeon ve Intel Arc masaüstü ve laptop kartları, dahili grafikler ve Steam Deck gibi el konsolları.
+
+HESAP YOK, REKLAM YOK
+
+Kayıt olmadan hemen kullanmaya başla. Bilgisayar profilin telefonunda saklanır. FPS bildirimlerini paylaşmak tamamen isteğe bağlıdır ve anonimdir.
+
+NASIL ÇALIŞIR?
+
+Tahminler, oyunların yayıncılar tarafından açıklanan sistem gereksinimleri ile senin donanımının karşılaştırılmasıyla hesaplanır ve gerçek test sonuçlarıyla ayarlanmıştır. Sonuçlar yaklaşıktır; oyun sürümü, sürücüler ve arka plan uygulamaları gerçek FPS'i etkileyebilir. Gerçek ölçümler arttıkça tahminler daha da isabetli hale gelir.
+
+Kaldırır Mı? bağımsız bir uygulamadır; Valve, Steam ya da oyun yapımcılarıyla bağlantılı değildir. Oyun adları ve görselleri sahiplerine aittir.

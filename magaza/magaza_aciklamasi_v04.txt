@@ -1,0 +1,36 @@
+Bilgisayarın o oyunu kaldırır mı? Ekran kartını, işlemcini ve RAM'ini bir kez seç; Kaldırır Mı? 1500'den fazla PC oyununun bilgisayarında hangi ayarda, kaç FPS'le çalışacağını göstersin.
+
+NELER YAPABİLİRSİN?
+
+• Oyun uyumluluğu: Her oyun için "Ultra", "Yüksek", "Orta", "Düşük" ya da "Kaldırmaz" sonucunu anında gör.
+• FPS tahmini: 1080p'de Düşük, Orta, Yüksek ve Ultra ayarlarda kaç FPS alacağını bir aralık olarak gör (örneğin 75-115 FPS).
+• Güven seviyesi: Her tahminin ne kadar güvenilir olduğunu gör. Popüler oyunların birçoğu gerçek FPS ölçümleriyle ayarlandı.
+• DLSS / FSR / XeSS: Görüntü ölçekleme açıkken FPS'in ne kadar artacağını gör. Ekran kartına uygun teknoloji otomatik seçilir.
+• Sistem gereksinimleri: Oyunun minimum ve önerilen gereksinimlerini donanımınla yan yana karşılaştır. Ekran belleği (VRAM) yetmiyorsa uyarı al.
+• Laptop desteği: Laptop ekran kartının güç limitini (watt) gir, tahminler senin laptopuna göre hesaplansın.
+• Yükseltme önerisi: Yeni bir ekran kartı, işlemci ya da daha fazla RAM ile kaç oyunu daha rahat oynayacağını ve FPS'in ne kadar artacağını gör.
+• Gerçek oyuncu ölçümleri: Oynadığın oyundaki FPS'ini bildir. Aynı ekran kartını kullanan oyuncuların ölçümleri arttıkça tahminler daha isabetli olur.
+• Donanım rehberi: Bilgisayarında hangi ekran kartı, işlemci ve RAM olduğunu adım adım öğren.
+• Arama ve filtreler: Oyunları ada, türe ve sonuca göre ("Rahat oynar", "Ayar düşürerek") listele.
+
+POPÜLER OYUNLAR
+
+Counter-Strike 2, VALORANT, League of Legends, Fortnite, Minecraft, PUBG: BATTLEGROUNDS, Zula, Knight Online, Cyberpunk 2077 ve 1500'den fazla oyun daha.
+
+GENİŞ DONANIM LİSTESİ
+
+360'tan fazla ekran kartı ve 500'den fazla işlemci: NVIDIA GeForce, AMD Radeon ve Intel Arc masaüstü ve laptop kartları, dahili grafikler ve Steam Deck.
+
+HESAP YOK, REKLAM YOK
+
+Kayıt olmadan hemen kullanmaya başla. Bilgisayar profilin telefonunda saklanır. FPS bildirmek tamamen isteğe bağlı ve anonimdir; bildirdiğin verileri istediğin zaman uygulamadan silebilirsin.
+
+NASIL ÇALIŞIR?
+
+Tahminler, oyunların resmî sistem gereksinimleri ile senin donanımının karşılaştırılmasıyla hesaplanır. Birçok popüler oyunun tahmini gerçek FPS ölçümleriyle ayarlanmıştır. Sonuçlar yaklaşıktır: oyun sürümü, sürücüler, sahne ve arka planda çalışan uygulamalar gerçek FPS'i etkileyebilir. Oyuncu ölçümleri arttıkça tahminler daha isabetli hale gelir.
+
+GERİ BİLDİRİM
+
+Bir hata mı buldun, ya da listede olmayan bir oyun veya donanım mı var? Uygulamadaki Geri bildirim butonundan ya da kaldirirmiapp@gmail.com adresinden yaz.
+
+Kaldırır Mı? bağımsız bir uygulamadır; Valve, Steam, NVIDIA, AMD, Intel ya da oyun yapımcılarıyla bağlantılı değildir. Oyun adları ve görselleri sahiplerine aittir.

@@ -1,0 +1,102 @@
+# NVIDIA DLSS SDK kullanan Steam oyunları (SteamDB'nin gösterdiği ilk 100 ürün)
+# Kaynak: https://steamdb.info/tech/SDK/NVIDIA_DLSS/ (28 Kasım 2026'da okundu). Biçim: appid | ad
+284160 | BeamNG.drive
+526870 | Satisfactory
+548430 | Deep Rock Galactic
+1086940 | Baldur's Gate 3
+1966720 | Lethal Company
+2358720 | Black Myth: Wukong
+292030 | The Witcher 3: Wild Hunt — Remastered
+3764200 | Resident Evil Requiem
+3357650 | PRAGMATA
+1817230 | Hi-Fi RUSH
+3404260 | Dead as Disco
+1817070 | Marvel's Spider-Man Remastered
+1593500 | God of War
+3763830 | Dead as Disco Demo
+1167630 | Teardown
+230290 | Universe Sandbox
+3447040 | Sora no Kiseki the 1st
+1903340 | Clair Obscur: Expedition 33
+3124540 | Far Far West
+2532550 | LIZARDS MUST DIE
+1623730 | Palworld
+1269640 | Beacon Pines
+3280350 | DEATH STRANDING 2: ON THE BEACH
+1836730 | Echo Point Nova
+552100 | Brick Rigs
+2215200 | LEGO® Batman™: Legacy of the Dark Knight
+3265060 | Touhou Dystopian
+2124490 | SILENT HILL 2
+391220 | Rise of the Tomb Raider™
+1657630 | Slime Rancher 2
+2940200 | Haste Demo
+1771300 | Kingdom Come: Deliverance II
+813630 | Supraland
+4630570 | RUNNING TRAIN | 走ル列車！
+2215430 | Ghost of Tsushima DIRECTOR'S CUT
+1227690 | Severed Steel
+2375550 | Like a Dragon Gaiden: The Man Who Erased His Name
+1522870 | Supraland Six Inches Under
+3489700 | Stellar Blade™
+2585830 | Promise Mascot Agency
+2663530 | POOLS
+1682970 | Uncrashed : FPV Drone Simulator
+2416450 | MOUSE: P.I. For Hire
+1174180 | Red Dead Redemption 2
+1088850 | Marvel's Guardians of the Galaxy
+835960 | The Talos Principle 2
+2929250 | over the hill
+3615160 | Teddy's Haven
+3345950 | Capote
+1080110 | F1® 2020
+1190460 | DEATH STRANDING
+3375780 | Trails in the Sky 1st Chapter
+1817190 | Marvel's Spider-Man: Miles Morales
+293760 | Automation - The Car Company Tycoon Game
+1248130 | Farming Simulator 22
+223850 | 3DMark Application
+1648390 | ScooterFlow
+2384580 | DYNASTY WARRIORS: ORIGINS
+2058180 | Judgment
+1304930 | The Outlast Trials
+286690 | METRO 2033 Redux
+805550 | Assetto Corsa Competizione
+2634950 | Tokyo Xtreme Racer
+4275420 | 93, Kuindzhi
+2958130 | Jurassic World Evolution 3
+2058190 | Lost Judgment
+1934570 | South of Midnight
+1299690 | Gori: Cuddly Carnage
+1850570 | DEATH STRANDING DIRECTOR'S CUT
+3669870 | CONTROL Resonant
+4326150 | Dead Watch Demo
+4019420 | REANIMAL Demo
+1164940 | Trepang2
+2668510 | Red Dead Redemption
+1962700 | Subnautica 2
+1592360 | Kitten Burst
+2541530 | AETHUS
+1723780 | Finnish Cottage Simulator
+2464530 | VOIN
+1627720 | Lies of P
+782330 | DOOM Eternal
+673130 | AMID EVIL
+2585890 | Demon Tides
+1425980 | Stone Simulator – Just Be a Rock
+2407270 | AI LIMIT
+4627010 | Militsioner Demo
+1674170 | Sprocket
+3107800 | LIZARDS MUST DIE 2
+287390 | METRO Last Light Redux
+3768760 | 007 First Light
+1178830 | Bright Memory: Infinite
+2713000 | Resonance: A Plague Tale Legacy
+1796470 | Haste
+2138710 | Sifu
+1954200 | Kena: Bridge of Spirits
+2163330 | Yet Another Zombie Survivors
+1139900 | Ghostrunner
+1977170 | Jusant
+2488370 | Cash Cleaner Simulator
+2840000 | Lumina Veil
