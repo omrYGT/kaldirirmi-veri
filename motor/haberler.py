@@ -67,7 +67,7 @@ def _oku(yol, bos):
 
 _BBCODE_IMG = re.compile(r"\[img[^\]]*\].*?\[/img\]", re.I | re.S)
 _BBCODE_VIDEO = re.compile(r"\[(previewyoutube|video)[^\]]*\].*?\[/\1\]", re.I | re.S)
-_BBCODE = re.compile(r"\[/?[a-z0-9*]+(=[^\]]*)?\]", re.I)
+_BBCODE = re.compile(r"\[/?[a-z][a-z0-9*]*(?:[ =][^\]]*)?\]", re.I)  # [b], [url=...], [p align="start"]
 _HTML = re.compile(r"<[^>]+>")
 _STEAM_RESIM = re.compile(r"\{STEAM_CLAN_IMAGE\}\S*", re.I)
 _ADRES = re.compile(r"https?://\S+")
@@ -84,6 +84,8 @@ def temizle(metin, en_fazla=230):
     m = _BBCODE.sub(" ", m)
     m = _ADRES.sub(" ", m)
     m = html.unescape(m)
+    m = m.replace("\\[", "[").replace("\\]", "]")  # Steam düz köşeli parantezi \[ diye kaçırıyor
+    m = re.sub(r"\\+(?=\s|$)", " ", m)  # tek başına kalan ters bölüler
     m = re.sub(r"\s+", " ", m).strip()
     if len(m) <= en_fazla:
         return m
@@ -265,8 +267,8 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
             time.sleep(bekle)
 
     haberler = birlestir(eski, yeni, simdi)
-    eski_kimlikler = [h["id"] for h in eski]
-    if [h["id"] for h in haberler] != eski_kimlikler or not os.path.exists(yol):
+    # Başlık ya da özet değiştiyse de (ör. temizleme düzeldiyse) dosya yeniden yazılır
+    if haberler != eski or not os.path.exists(yol):
         os.makedirs(cikti, exist_ok=True)
         gecici = yol + ".gecici"
         with open(gecici, "w", encoding="utf-8") as f:
