@@ -44,6 +44,18 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I5-2550K",
+   "sayi": 3,
+   "oyunlar": [
+    "DREDGE",
+    "Trepang2",
+    "Mafia: Definitive Edition"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-330M",
    "sayi": 1,
    "oyunlar": [
@@ -1130,17 +1142,6 @@
    "oyunlar": [
     "Action Taimanin",
     "BLEACH Brave Souls"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I5-2550K",
-   "sayi": 2,
-   "oyunlar": [
-    "DREDGE",
-    "Trepang2"
    ],
    "yeni": false
   },
