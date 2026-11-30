@@ -17,6 +17,9 @@ Ne yapar?
      Listeler değişmediyse sürüm numarası da değişmez, uygulama boşuna indirme yapmaz.
   5. Gereksinimlerde geçip listemizde olmayan parçaları data/rapor/eksik_parcalar.json'a yazar.
      Haftalık kontrol bu rapora bakıp eksik parçaları data/yeni_parcalar.json'a ekler.
+  6. Haberler sekmesi için yayin/haberler.json'u üretir (NVIDIA sürücüsü, oyunların resmî Steam
+     duyuruları, data/duyurular.json). Ayrıntılar motor/haberler.py'de. Haberlerde bir sorun olursa
+     oyun listesi yine de güncellenir.
 """
 import datetime
 import json
@@ -29,6 +32,7 @@ import urllib.request
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, KOK)
 sys.path.insert(0, os.path.join(KOK, "motor"))
+import haberler  # noqa: E402
 import olcekleme_eslestir  # noqa: E402
 import parca_uret  # noqa: E402
 import steam_veri as S  # noqa: E402
@@ -161,6 +165,13 @@ def main():
     yaz(os.path.join(DATA, "rapor", "eksik_parcalar.json"), rapor)
     taninmayan_yeni = [x["ad"] for x in rapor["parcalar"] if x["durum"] == "taninmadi" and x["yeni"]]
 
+    try:
+        haber = haberler.uret(YAYIN)
+        haber_satiri = (f"- Haberler: {haber['toplam']} haber (bugün bulunan oyun duyurusu: {haber['oyun']}; "
+                        f"sürücü: {haber['surucu'] or 'ulaşılamadı'})")
+    except Exception as e:  # noqa: BLE001 - haberler hiçbir zaman oyun listesini durdurmamalı
+        haber_satiri = f"- Haberler: üretilemedi ({e})"
+
     surum = oku(os.path.join(YAYIN, "surum.json"), {})
     ozet = [
         f"## Günlük güncelleme ({bugun})",
@@ -170,6 +181,7 @@ def main():
         f"- Yeni oyunlarda tanınmayan parça: {len(taninmayan_yeni)}"
         + (f" ({', '.join(taninmayan_yeni[:20])})" if taninmayan_yeni else ""),
         f"- Yeni oyunlarda okunamayan gereksinim satırı: {len(rapor['okunamayan'])}",
+        haber_satiri,
     ]
     print("\n".join(ozet))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
