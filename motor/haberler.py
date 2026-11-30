@@ -11,12 +11,17 @@ Kaynaklar (hepsi resmî ve herkese açık):
      tamamı için Steam'deki duyuruya gidilir. Bu duyurular İngilizcedir.
   3. Kaldırır Mı? duyuruları: data/duyurular.json'a elle yazılanlar (ör. "0.7.0 çıktı").
 
+Çeviri: İngilizce duyuruların başlığı ve özeti DeepL ile Türkçeye çevrilir. Anahtar GitHub'da gizli olarak
+(Settings > Secrets and variables > Actions > DEEPL_KEY) durur, depoya asla yazılmaz. Her metin bir kez
+çevrilir ve data/ceviri_onbellek.json'da saklanır; anahtar yoksa ya da DeepL'e ulaşılamazsa haber İngilizce kalır.
+
 Bir kaynak o gün ulaşılamazsa önceki dosyadaki haberleri kaybolmaz: eski ve yeni haberler birleştirilir,
 sadece süresi dolanlar (oyun haberleri 21 gün, diğerleri 45 gün) düşer.
 
 Elle denemek için:  python motor/haberler.py yayin
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -47,6 +52,7 @@ STEAM_HABER = (
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUYURULAR = os.path.join(KOK, "data", "duyurular.json")
+CEVIRI_ONBELLEK = os.path.join(KOK, "data", "ceviri_onbellek.json")
 
 
 def _indir(adres, zaman_asimi=25):
@@ -228,6 +234,81 @@ def elle_duyurular():
     return sonuc
 
 
+# ---------------------------------------------------------------- çeviri
+
+def _anahtar(metin):
+    return hashlib.sha1(metin.encode("utf-8")).hexdigest()
+
+
+def deepl_cevir(metinler, anahtar, gonder=None):
+    """Metinleri DeepL ile Türkçeye çevirir (sırası korunur). Olmazsa None.
+    Ücretsiz anahtarlar ":fx" ile biter ve ayrı adrese gider."""
+    adres = ("https://api-free.deepl.com/v2/translate" if anahtar.endswith(":fx")
+             else "https://api.deepl.com/v2/translate")
+
+    def _gonder(govde):
+        istek = urllib.request.Request(adres, data=json.dumps(govde).encode("utf-8"), method="POST", headers={
+            "Authorization": f"DeepL-Auth-Key {anahtar}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        })
+        with urllib.request.urlopen(istek, timeout=40) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    gonder = gonder or _gonder
+    sonuc = []
+    for i in range(0, len(metinler), 40):  # tek istekte en fazla 50 metin kabul ediliyor
+        parca = metinler[i:i + 40]
+        try:
+            cevap = gonder({"text": parca, "source_lang": "EN", "target_lang": "TR"})
+            ceviriler = [t["text"] for t in cevap["translations"]]
+        except Exception as e:  # noqa: BLE001 - kota dolduysa ya da ulaşılamadıysa haberler İngilizce kalır
+            print(f"  DeepL çevirisi yapılamadı: {e}")
+            return None
+        if len(ceviriler) != len(parca):
+            return None
+        sonuc.extend(ceviriler)
+    return sonuc
+
+
+def cevir(haberler, anahtar=None, gonder=None, onbellek_yolu=CEVIRI_ONBELLEK):
+    """İngilizce haberlerin başlığını ve özetini Türkçeye çevirir. Kaç metnin yeni çevrildiğini döndürür.
+    Önceden çevrilmiş metinler önbellekten gelir; DeepL'e sadece yeni metinler gider."""
+    anahtar = anahtar if anahtar is not None else os.environ.get("DEEPL_KEY", "").strip()
+    onbellek = _oku(onbellek_yolu, {})
+    kayitli = dict(onbellek)  # dosyadaki hali (değiştiyse yeniden yazılır)
+    bekleyen = [h for h in haberler if h.get("dil") == "en"]
+    metinler = []
+    for h in bekleyen:
+        for alan in ("baslik", "ozet"):
+            m = h.get(alan) or ""
+            if m and _anahtar(m) not in onbellek and m not in metinler:
+                metinler.append(m)
+    yeni_cevrilen = 0
+    if metinler and anahtar:
+        ceviriler = deepl_cevir(metinler, anahtar, gonder)
+        if ceviriler:
+            for m, c in zip(metinler, ceviriler):
+                onbellek[_anahtar(m)] = c
+            yeni_cevrilen = len(ceviriler)
+    kullanilan = {}
+    for h in bekleyen:
+        alanlar = [h.get(a) or "" for a in ("baslik", "ozet")]
+        if all(not m or _anahtar(m) in onbellek for m in alanlar):
+            for a, m in zip(("baslik", "ozet"), alanlar):
+                if m:
+                    kullanilan[_anahtar(m)] = onbellek[_anahtar(m)]
+                    h[a] = onbellek[_anahtar(m)]
+            h["dil"] = "tr"
+            h["ceviri"] = True
+    # Önbellekte sadece listede hâlâ duran haberlerin çevirileri kalır (dosya büyümez)
+    if kullanilan != kayitli and (kullanilan or os.path.exists(onbellek_yolu)):
+        os.makedirs(os.path.dirname(onbellek_yolu), exist_ok=True)
+        with open(onbellek_yolu, "w", encoding="utf-8") as f:
+            json.dump(kullanilan, f, ensure_ascii=False, indent=0)
+    return yeni_cevrilen
+
+
 # ---------------------------------------------------------------- birleştirme
 
 def birlestir(eski, yeni, simdi):
@@ -267,6 +348,7 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
             time.sleep(bekle)
 
     haberler = birlestir(eski, yeni, simdi)
+    cevrilen = cevir(haberler)
     # Başlık ya da özet değiştiyse de (ör. temizleme düzeldiyse) dosya yeniden yazılır
     if haberler != eski or not os.path.exists(yol):
         os.makedirs(cikti, exist_ok=True)
@@ -275,7 +357,8 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
             json.dump({"sema": SEMA, "tarih": bugun.isoformat(), "haberler": haberler}, f,
                       ensure_ascii=False, indent=1)
         os.replace(gecici, yol)
-    return {"toplam": len(haberler), "surucu": surucu["baslik"] if surucu else None, "oyun": oyun_sayisi}
+    return {"toplam": len(haberler), "surucu": surucu["baslik"] if surucu else None, "oyun": oyun_sayisi,
+            "cevrilen": cevrilen, "ingilizce": sum(1 for h in haberler if h.get("dil") == "en")}
 
 
 if __name__ == "__main__":
