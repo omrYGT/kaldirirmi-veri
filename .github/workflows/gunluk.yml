@@ -6,8 +6,9 @@ name: Günlük güncelleme
 
 on:
   schedule:
-    - cron: "17 1 * * *"
-  workflow_dispatch:
+    - cron: "17 1 * * *"  
+    - cron: "17 13 * * *"
+workflow_dispatch:
 
 permissions:
   contents: write
