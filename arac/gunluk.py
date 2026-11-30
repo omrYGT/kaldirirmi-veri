@@ -80,16 +80,22 @@ def supabase_uyandir():
         return False
 
 
+ELLE = os.path.join(DATA, "elle_eklenecek.json")
+
+
 def adaylar():
-    """Bakılacak oyunlar: {appid: kaynak}. Kaynak "cok_satan" / "steamspy" ise inceleme şartı aranmaz."""
+    """Bakılacak oyunlar: {appid: kaynak}. Kaynak "elle" / "cok_satan" / "steamspy" ise inceleme şartı aranmaz.
+    data/elle_eklenecek.json'daki oyunlar (istenen oyunlar) en başa konur, böylece günlük sınıra takılmaz."""
     sonuc = {}
+    for appid in oku(ELLE, {}).get("oyunlar", []):
+        sonuc[int(appid)] = "elle"
     v = S.indir("https://store.steampowered.com/api/featuredcategories/?cc=tr&l=english") or {}
     for anahtar, kaynak in (("top_sellers", "cok_satan"), ("new_releases", "yeni"), ("specials", "indirim")):
         for oge in (v.get(anahtar) or {}).get("items", []) or []:
             if oge.get("type", 0) != 0 or not oge.get("id"):
                 continue  # 0 = oyun; paketler ve diğerleri atlanır
             appid = int(oge["id"])
-            if sonuc.get(appid) != "cok_satan":
+            if sonuc.get(appid) not in ("cok_satan", "elle"):
                 sonuc[appid] = kaynak
     time.sleep(BEKLEME)
     v = S.indir("https://steamspy.com/api.php?request=top100in2weeks") or {}
@@ -126,7 +132,7 @@ def yeni_oyunlari_topla(bugun):
             continue
         if o.get("yakinda"):
             continue  # henüz çıkmadı; çıkınca yine listelerde görünür
-        if aday[appid] not in ("cok_satan", "steamspy") and (o.get("inceleme") or 0) < EN_AZ_INCELEME:
+        if aday[appid] not in ("elle", "cok_satan", "steamspy") and (o.get("inceleme") or 0) < EN_AZ_INCELEME:
             continue  # şimdilik az ilgi görüyor; listelerde kalırsa sonraki günlerde tekrar bakılır
         o["pop"] = round(populerlik(o.get("inceleme")), 3)
         o["eklenme"] = bugun
