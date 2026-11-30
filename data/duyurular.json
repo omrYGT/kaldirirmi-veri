@@ -1,0 +1,7 @@
+{
+ "aciklama": "Uygulamanın Haberler sekmesinde 'Kaldırır Mı?' duyurusu olarak görünür. Yeni duyuru eklemek için listeye bir satır ekle: id benzersiz olmalı, tarih YIL-AY-GÜN biçiminde. url boş bırakılabilir. Silinen duyuru ertesi gün uygulamadan da kalkar.",
+ "duyurular": [
+  {"id": "windows-store", "tarih": "2026-11-30", "baslik": "Kaldırır Mı? artık Windows'ta", "ozet": "Windows sürümü Microsoft Store'da yayında. Geniş ekran için yan menülü görünümüyle, telefondaki aynı oyun listesi ve tahminlerle.", "url": ""},
+  {"id": "surum-0-6-0", "tarih": "2026-11-30", "baslik": "0.6.0 yayında: liste artık her gün güncelleniyor", "ozet": "Yeni çıkan oyunlar ve ekran kartları uygulama güncellemesi beklemeden geliyor. Yeni çıkanlar bölümü, paylaşma ve kapağı büyütme de eklendi.", "url": ""}
+ ]
+}
