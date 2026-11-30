@@ -459,5 +459,45 @@
   "pop": 16.265,
   "eklenme": "2026-11-30",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1594320,
+  "ad": "Captain of Industry",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Strategy",
+   "Early Access"
+  ],
+  "cikis_tarihi": "31 May, 2022",
+  "yakinda": false,
+  "inceleme": 11444,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1594320/9a604b771ff99f83f21020ac2c0a2a54a7d18627/header.jpg?t=1794024921",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or newer\nProcessor: Dual-core CPU @3.0 GHz\nMemory: 4 GB RAM\nGraphics: Dedicated graphics card, GTX 770 2GB\nStorage: 3 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or newer",
+     "islemci": "Dual-core CPU @3.0 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Dedicated graphics card, GTX 770 2GB",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or newer\nProcessor: Quad-core CPU @4.0 GHz\nMemory: 8 GB RAM\nGraphics: Dedicated graphics card, GTX 1660 6GB\nStorage: 4 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or newer",
+     "islemci": "Quad-core CPU @4.0 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Dedicated graphics card, GTX 1660 6GB",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 13.574,
+  "eklenme": "2026-11-30",
+  "kaynak": "gunluk"
  }
 ]
