@@ -33,6 +33,7 @@ jobs:
           # Uygulamadaki herkese açık (publishable) anahtar. Gizli (secret) anahtar buraya ASLA yazılmaz.
           SUPABASE_URL: https://esripzpafrwdqnhotfaq.supabase.co
           SUPABASE_KEY: sb_publishable_O2Euz4dRvfgVN6N_-gsdhQ_uc1WhId6
+          DEEPL_KEY: ${{ secrets.DEEPL_KEY }}
         run: python arac/gunluk.py
 
       - name: Değişiklik varsa kaydet
