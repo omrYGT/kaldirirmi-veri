@@ -250,7 +250,7 @@ def main():
         haber = haberler.uret(YAYIN)
         haber_satiri = (f"- Haberler: {haber['toplam']} haber (bugün bulunan oyun duyurusu: {haber['oyun']}; "
                         f"sürücü: {haber['surucu'] or 'ulaşılamadı'}; yeni çevrilen metin: {haber['cevrilen']}; "
-                        f"çevrilemeyen haber: {haber['ingilizce']})")
+                        f"çevrilemeyen haber: {haber['ingilizce']}; başlığı eksik dil: {haber['eksik']})")
     except Exception as e:  # noqa: BLE001 - haberler hiçbir zaman oyun listesini durdurmamalı
         haber_satiri = f"- Haberler: üretilemedi ({e})"
 
