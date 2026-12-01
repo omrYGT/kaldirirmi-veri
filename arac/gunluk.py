@@ -26,7 +26,9 @@ import json
 import math
 import os
 import sys
+import re
 import time
+import urllib.parse
 import urllib.request
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -85,13 +87,87 @@ def supabase_uyandir():
 
 
 ELLE = os.path.join(DATA, "elle_eklenecek.json")
+ISTEKLER = os.path.join(DATA, "oyun_istekleri.json")
+ISTEK_RAPORU = {"istek": 0, "eslesen": 0, "aranan": 0}
 
 
-def adaylar():
+def _supabase_cagir(fonksiyon, govde):
+    """Supabase'deki izinli bir fonksiyonu herkese açık anahtarla çağırır. Olmazsa None."""
+    adres = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    anahtar = os.environ.get("SUPABASE_KEY", "")
+    if not adres or not anahtar.startswith("sb_publishable_"):
+        return None
+    istek = urllib.request.Request(
+        f"{adres}/rest/v1/rpc/{fonksiyon}",
+        data=json.dumps(govde).encode("utf-8"),
+        headers={"apikey": anahtar, "Content-Type": "application/json", "User-Agent": S.USER_AGENT},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(istek, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8") or "null")
+    except Exception as e:  # noqa: BLE001 - iş durmasın
+        print(f"Supabase {fonksiyon}: ulaşılamadı ({e})")
+        return None
+
+
+def _sadele(metin):
+    """Karşılaştırma için: küçük harf, sadece harf ve rakam, tek boşluk ("Hollow Knight™: Silksong" -> "hollow knight silksong")."""
+    m = (metin or "").lower().replace("™", "").replace("®", "")
+    m = re.sub(r"[^\w\s]", " ", m)
+    return re.sub(r"\s+", " ", m).strip()
+
+
+def istenen_oyunlar(bugun):
+    """Uygulamadaki "Oyun iste" isteklerini Steam'de arar, bulunanların appid'lerini döndürür.
+    Bulunan eşleşmeler data/oyun_istekleri.json'da saklanır; bulunamayan bir ada 7 gün sonra tekrar bakılır."""
+    kayit = oku(ISTEKLER, {})
+    cozulen = kayit.setdefault("cozulen", {})
+    bulunamayan = kayit.setdefault("bulunamayan", {})
+    ozet = _supabase_cagir("oyun_istekleri_ozeti", {"p_gun": 30}) or []
+    bulunan, aranan = [], 0
+    for satir in ozet:
+        metin = (satir or {}).get("metin") or ""
+        if not metin:
+            continue
+        if metin in cozulen:
+            bulunan.append(int(cozulen[metin]))
+            continue
+        son = bulunamayan.get(metin)
+        if son and (datetime.date.fromisoformat(bugun) - datetime.date.fromisoformat(son)).days < 7:
+            continue
+        if aranan >= 25:  # günde en fazla 25 arama
+            break
+        aranan += 1
+        time.sleep(BEKLEME)
+        v = S.indir("https://store.steampowered.com/api/storesearch/?term="
+                    + urllib.parse.quote(metin) + "&l=english&cc=TR") or {}
+        aranan_ad = _sadele(metin)
+        secilen = None
+        for oge in (v.get("items") or [])[:5]:
+            ad = _sadele(oge.get("name", ""))
+            if oge.get("type") == "app" and oge.get("id") and aranan_ad and (ad == aranan_ad or aranan_ad in ad):
+                secilen = int(oge["id"])
+                break
+        if secilen:
+            cozulen[metin] = secilen
+            bulunamayan.pop(metin, None)
+            bulunan.append(secilen)
+        else:
+            bulunamayan[metin] = bugun
+    if ozet or os.path.exists(ISTEKLER):
+        yaz(ISTEKLER, kayit)
+    ISTEK_RAPORU.update(istek=len(ozet), eslesen=len(bulunan), aranan=aranan)
+    print(f"Oyun istekleri: {len(ozet)} istek, Steam'de eşleşen: {len(bulunan)}, bugün aranan: {aranan}")
+    return bulunan
+
+
+def adaylar(istenen=()):
     """Bakılacak oyunlar: {appid: kaynak}. Kaynak "elle" / "cok_satan" / "steamspy" ise inceleme şartı aranmaz.
-    data/elle_eklenecek.json'daki oyunlar (istenen oyunlar) en başa konur, böylece günlük sınıra takılmaz."""
+    data/elle_eklenecek.json'daki ve uygulamadan "Oyun iste" ile istenen oyunlar en başa konur,
+    böylece günlük sınıra takılmaz."""
     sonuc = {}
-    for appid in oku(ELLE, {}).get("oyunlar", []):
+    for appid in list(oku(ELLE, {}).get("oyunlar", [])) + list(istenen):
         sonuc[int(appid)] = "elle"
     v = S.indir("https://store.steampowered.com/api/featuredcategories/?cc=tr&l=english") or {}
     for anahtar, kaynak in (("top_sellers", "cok_satan"), ("new_releases", "yeni"), ("specials", "indirim")):
@@ -123,7 +199,12 @@ def yeni_oyunlari_topla(bugun):
     bilinen |= {int(g["appid"]) for g in gunluk}
     atlanan = {int(k): v for k, v in oku(ATLANAN, {}).items()}
 
-    aday = adaylar()
+    try:
+        istenen = istenen_oyunlar(bugun)
+    except Exception as e:  # noqa: BLE001 - istekler hiçbir zaman günlük işi durdurmamalı
+        print(f"Oyun istekleri okunamadı: {e}")
+        istenen = []
+    aday = adaylar(istenen)
     yeni_aday = [a for a in aday if a not in bilinen and a not in atlanan]
     print(f"Aday: {len(aday)}, listede olmayan: {len(yeni_aday)}")
 
@@ -182,6 +263,7 @@ def main():
         f"- Yeni oyunlarda tanınmayan parça: {len(taninmayan_yeni)}"
         + (f" ({', '.join(taninmayan_yeni[:20])})" if taninmayan_yeni else ""),
         f"- Yeni oyunlarda okunamayan gereksinim satırı: {len(rapor['okunamayan'])}",
+        f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}",
         haber_satiri,
     ]
     print("\n".join(ozet))
