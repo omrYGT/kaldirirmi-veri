@@ -214,6 +214,8 @@ def main(cikti=None):
             out[-1]['ek'] = g['ek']
         if g.get('not'):  # oyun sayfasında gösterilecek bilgi notu
             out[-1]['not'] = g['not']
+        if g.get('notlar'):  # notun diğer dillerdeki hali: {"en": "...", "es": "...", ...} (0.8.0+)
+            out[-1]['notlar'] = g['notlar']
         if olc_destek.get(str(g['appid'])):
             out[-1]['olc'] = olc_destek[str(g['appid'])]
         cikis = g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))
