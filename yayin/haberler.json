@@ -1,7 +1,308 @@
 {
  "sema": 1,
- "tarih": "2026-12-01",
+ "tarih": "2026-12-02",
  "haberler": [
+  {
+   "id": "steam-1851095567567731",
+   "tur": "oyun",
+   "baslik": "3 Aralık Planlı Bakım",
+   "ozet": "Merhaba, biz SUPERCAT. Desktop Wallet Heroes'da planlı bir bakım çalışması gerçekleştirilecektir. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki ayrıntıları ve zaman çizelgesini inceleyin. ⏰ Bakım Zaman Çizelgesi - 3 Aralık 2026 10:00 ~ 12:00…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567731",
+   "tarih": 1796204231,
+   "kaynak": "Desktop Wallet Heroes",
+   "oyunId": 5052450,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "12/3 Scheduled Maintenance",
+     "ozet": "Hello, this is SUPERCAT. Desktop Wallet Heroes will undergo scheduled maintenance. The game will be unavailable during maintenance, so please check the details and schedule below. ⏰ Maintenance Schedule - 2026/12/3 10:00 ~ 12:00…"
+    },
+    "tr": {
+     "baslik": "3 Aralık Planlı Bakım",
+     "ozet": "Merhaba, biz SUPERCAT. Desktop Wallet Heroes'da planlı bir bakım çalışması gerçekleştirilecektir. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki ayrıntıları ve zaman çizelgesini inceleyin. ⏰ Bakım Zaman Çizelgesi - 3 Aralık 2026 10:00 ~ 12:00…"
+    },
+    "es": {
+     "baslik": "3 de diciembre: mantenimiento programado",
+     "ozet": "Hola, somos SUPERCAT. «Desktop Wallet Heroes» va a someterse a un mantenimiento programado. El juego no estará disponible durante el mantenimiento, así que consulta los detalles y el horario a continuación. ⏰ Horario de mantenimiento: 3 de diciembre de 2026, de 10:00 a 12:00…"
+    },
+    "pt": {
+     "baslik": "3/12 Manutenção programada",
+     "ozet": "Olá, aqui é a SUPERCAT. O jogo “Desktop Wallet Heroes” passará por uma manutenção programada. O jogo ficará indisponível durante a manutenção; portanto, verifique os detalhes e o cronograma abaixo. ⏰ Cronograma de manutenção – 3 de dezembro de 2026, das 10h às 12h…"
+    },
+    "de": {
+     "baslik": "03.12. Geplante Wartungsarbeiten",
+     "ozet": "Hallo, hier ist SUPERCAT. Bei „Desktop Wallet Heroes“ finden planmäßige Wartungsarbeiten statt. Das Spiel wird während der Wartungsarbeiten nicht verfügbar sein. Bitte beachtet daher die unten stehenden Details und den Zeitplan. ⏰ Wartungszeitplan – 3. Dezember 2026, 10:00 Uhr bis 12:00 Uhr…"
+    },
+    "fr": {
+     "baslik": "3 décembre : maintenance programmée",
+     "ozet": "Bonjour, ici SUPERCAT. « Desktop Wallet Heroes » fera l'objet d'une maintenance programmée. Le jeu ne sera pas disponible pendant la maintenance ; veuillez donc consulter les détails et le calendrier ci-dessous. ⏰ Calendrier de maintenance - 3 décembre 2026, de 10 h à 12 h…"
+    },
+    "ru": {
+     "baslik": "3 декабря — Плановое техническое обслуживание",
+     "ozet": "Здравствуйте, это SUPERCAT. В игре «Desktop Wallet Heroes» будут проводиться плановые технические работы. Во время технических работ игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с подробностями и расписанием ниже. ⏰ Расписание технических работ — 3 декабря 2026 г., с 10:00 до 12:00…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567567499",
+   "tur": "oyun",
+   "baslik": "PGC 2026: Hayatta Kalma Aşaması 1. Gün CANLI!",
+   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567499",
+   "tarih": 1796200516,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "PGC 2026: Survival Stage Day 1 is LIVE!",
+     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
+    },
+    "tr": {
+     "baslik": "PGC 2026: Hayatta Kalma Aşaması 1. Gün CANLI!",
+     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
+    },
+    "es": {
+     "baslik": "PGC 2026: ¡Ya está en directo el primer día de la fase de supervivencia!",
+     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
+    },
+    "pt": {
+     "baslik": "PGC 2026: O primeiro dia da Fase de Sobrevivência está AO VIVO!",
+     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
+    },
+    "de": {
+     "baslik": "PGC 2026: Tag 1 der Survival-Phase ist LIVE!",
+     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
+    },
+    "fr": {
+     "baslik": "PGC 2026 : la première journée de la phase « Survival » est EN DIRECT !",
+     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
+    },
+    "ru": {
+     "baslik": "PGC 2026: 1-й день этапа «Survival» — прямо сейчас!",
+     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567567272",
+   "tur": "oyun",
+   "baslik": "[Bakım Duyurusu] Planlı Bakım – 3 Aralık",
+   "ozet": "Herkese merhaba! DPS’nin sorunsuz çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 3 Aralık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567272",
+   "tarih": 1796196105,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "[Maintenance Notice] Scheduled Maintenance – Dec 3",
+     "ozet": "Hey everyone! We'll be performing server maintenance tomorrow to help keep DPS running smoothly. The game will be unavailable during maintenance, so please check the schedule below. ■ Maintenance Schedule Date & Time: December 3…"
+    },
+    "tr": {
+     "baslik": "[Bakım Duyurusu] Planlı Bakım – 3 Aralık",
+     "ozet": "Herkese merhaba! DPS’nin sorunsuz çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 3 Aralık…"
+    },
+    "es": {
+     "baslik": "[Aviso de mantenimiento] Mantenimiento programado – 3 de diciembre",
+     "ozet": "¡Hola a todos! Mañana realizaremos un mantenimiento del servidor para garantizar el buen funcionamiento de DPS. El juego no estará disponible durante el mantenimiento, así que consultad el horario que aparece a continuación. ■ Horario de mantenimiento Fecha y hora: 3 de diciembre…"
+    },
+    "pt": {
+     "baslik": "[Aviso de manutenção] Manutenção programada – 3 de dezembro",
+     "ozet": "Olá a todos! Amanhã realizaremos uma manutenção nos servidores para garantir o bom funcionamento do DPS. O jogo ficará indisponível durante a manutenção, portanto, verifiquem a programação abaixo. ■ Programação da manutenção Data e horário: 3 de dezembro…"
+    },
+    "de": {
+     "baslik": "[Wartungshinweis] Geplante Wartungsarbeiten – 3. Dezember",
+     "ozet": "Hallo zusammen! Morgen führen wir Serverwartungsarbeiten durch, um einen reibungslosen Betrieb von DPS zu gewährleisten. Während der Wartungsarbeiten ist das Spiel nicht verfügbar. Bitte beachtet den unten stehenden Zeitplan. ■ Zeitplan für die Wartungsarbeiten Datum und Uhrzeit: 3. Dezember…"
+    },
+    "fr": {
+     "baslik": "[Avis de maintenance] Maintenance programmée – 3 décembre",
+     "ozet": "Salut à tous ! Nous effectuerons demain une maintenance des serveurs afin d'assurer le bon fonctionnement de DPS. Le jeu ne sera pas accessible pendant la maintenance ; veuillez donc consulter le calendrier ci-dessous. ■ Calendrier de maintenance Date et heure : 3 décembre…"
+    },
+    "ru": {
+     "baslik": "[Уведомление о техническом обслуживании] Плановое техническое обслуживание — 3 декабря",
+     "ozet": "Привет всем! Завтра мы проведем техническое обслуживание серверов, чтобы обеспечить бесперебойную работу DPS. Во время технического обслуживания игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с расписанием ниже. ■ Расписание технического обслуживания Дата и время: 3 декабря…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567567218",
+   "tur": "oyun",
+   "baslik": "PUBG: BATTLEGROUNDS Haftalık Yasaklama Duyurusu (23 Kasım – 29 Kasım)",
+   "ozet": "Duyurunun tamamını buradan okuyun!",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567218",
+   "tarih": 1796194822,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
+     "ozet": "Read the full announcement here!"
+    },
+    "tr": {
+     "baslik": "PUBG: BATTLEGROUNDS Haftalık Yasaklama Duyurusu (23 Kasım – 29 Kasım)",
+     "ozet": "Duyurunun tamamını buradan okuyun!"
+    },
+    "es": {
+     "baslik": "Aviso sobre las suspensiones semanales de PUBG: BATTLEGROUNDS (del 23 al 29 de noviembre)",
+     "ozet": "¡Lee aquí el comunicado completo!"
+    },
+    "pt": {
+     "baslik": "Aviso sobre suspensões semanais do PUBG: BATTLEGROUNDS (23/11 a 29/11)",
+     "ozet": "Leia o comunicado completo aqui!"
+    },
+    "de": {
+     "baslik": "PUBG: BATTLEGROUNDS – Mitteilung zu den wöchentlichen Sperren (23.11. bis 29.11.)",
+     "ozet": "Lesen Sie hier die vollständige Ankündigung!"
+    },
+    "fr": {
+     "baslik": "PUBG: BATTLEGROUNDS – Avis concernant les suspensions hebdomadaires (du 23 au 29 novembre)",
+     "ozet": "Lisez l'annonce complète ici !"
+    },
+    "ru": {
+     "baslik": "PUBG: BATTLEGROUNDS — Еженедельное уведомление о блокировках (23–29 ноября)",
+     "ozet": "Ознакомьтесь с полным текстом объявления здесь!"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567566683",
+   "tur": "oyun",
+   "baslik": "OWCS Dünya Finalleri | Guangzhou 2026",
+   "ozet": "Bir yıl süren rekabetin ardından işte bu an geldi: 2026 OWCS Dünya Finalleri CANLI olarak başlıyor! Beş gün sürecek efsanevi mücadeleler, özel duyurular ve daha fazlası için bizi izleyin! Tarih San Francisco (PST) New York (EST) Londra (GMT) Guangzhou (CST) 1. Gün…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567566683",
+   "tarih": 1796178315,
+   "kaynak": "Overwatch® 2",
+   "oyunId": 2357570,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "OWCS World Finals | Guangzhou 2026",
+     "ozet": "A full year of competition has led to this - the 2026 OWCS World Finals are LIVE! Tune in for five days of epic competition, special reveals, and more! Date San Francisco (PST) New York (EST) London (GMT) Guangzhou (CST) Day 1…"
+    },
+    "tr": {
+     "baslik": "OWCS Dünya Finalleri | Guangzhou 2026",
+     "ozet": "Bir yıl süren rekabetin ardından işte bu an geldi: 2026 OWCS Dünya Finalleri CANLI olarak başlıyor! Beş gün sürecek efsanevi mücadeleler, özel duyurular ve daha fazlası için bizi izleyin! Tarih San Francisco (PST) New York (EST) Londra (GMT) Guangzhou (CST) 1. Gün…"
+    },
+    "es": {
+     "baslik": "Finales mundiales de la OWCS | Guangzhou 2026",
+     "ozet": "Tras un año entero de competición, por fin ha llegado este momento: ¡ya están en marcha las Finales Mundiales de la OWCS 2026! ¡No te pierdas estos cinco días de competición épica, revelaciones especiales y mucho más! Fecha San Francisco (PST) Nueva York (EST) Londres (GMT) Guangzhou (CST) Día 1…"
+    },
+    "pt": {
+     "baslik": "Finais Mundiais da OWCS | Guangzhou 2026",
+     "ozet": "Um ano inteiro de competições nos trouxe até aqui — as Finais Mundiais do OWCS 2026 estão AO VIVO! Acompanhe cinco dias de competições épicas, revelações especiais e muito mais! Data São Francisco (PST) Nova York (EST) Londres (GMT) Guangzhou (CST) Dia 1…"
+    },
+    "de": {
+     "baslik": "OWCS-Weltfinale | Guangzhou 2026",
+     "ozet": "Ein ganzes Jahr voller Wettkämpfe hat dazu geführt – das OWCS-Weltfinale 2026 ist LIVE! Seid dabei und erlebt fünf Tage voller epischer Wettkämpfe, besonderer Enthüllungen und vieles mehr! Datum San Francisco (PST) New York (EST) London (GMT) Guangzhou (CST) Tag 1…"
+    },
+    "fr": {
+     "baslik": "Finales mondiales de l'OWCS | Guangzhou 2026",
+     "ozet": "Une année entière de compétition a mené à ce moment : la finale mondiale de l'OWCS 2026 est EN DIRECT ! Ne manquez pas ces cinq jours de compétition épique, de révélations exceptionnelles et bien plus encore ! Date San Francisco (PST) New York (EST) Londres (GMT) Guangzhou (CST) Jour 1…"
+    },
+    "ru": {
+     "baslik": "Мировой финал OWCS | Гуанчжоу 2026",
+     "ozet": "Целый год соревнований привел к этому — мировой финал OWCS 2026 уже в эфире! Присоединяйтесь к нам, чтобы увидеть пять дней грандиозных соревнований, специальных анонсов и многого другого! Дата Сан-Франциско (PST) Нью-Йорк (EST) Лондон (GMT) Гуанчжоу (CST) День 1…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1850460853005024",
+   "tur": "oyun",
+   "baslik": "1.0.11 Güncellemesi",
+   "ozet": "Herkes benimle birlikte söylesin. John Gleep. Değişiklik Günlüğü Ayarlamalar Açık Değişiklikleri [*]Açıklarda Nüfus / Ekonomi / Savunma unsurları arasındaki karşılıklı bağımlılık etkileri kaldırıldı [*]Zorluk Seviyesi Açıkları artık nüfusu veya gelirleri etkilemiyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853005024",
+   "tarih": 1796156952,
+   "kaynak": "JOHN GLEEP",
+   "oyunId": 4739500,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Patch 1.0.11",
+     "ozet": "Everyone say it with me. John Gleep. Changelog Adjustments Exploit Changes [*]Removed the interdependency effects of Population / Economy / Defenses in Exploits [*]Difficulty Exploits no longer modify population or earnings…"
+    },
+    "tr": {
+     "baslik": "1.0.11 Güncellemesi",
+     "ozet": "Herkes benimle birlikte söylesin. John Gleep. Değişiklik Günlüğü Ayarlamalar Açık Değişiklikleri [*]Açıklarda Nüfus / Ekonomi / Savunma unsurları arasındaki karşılıklı bağımlılık etkileri kaldırıldı [*]Zorluk Seviyesi Açıkları artık nüfusu veya gelirleri etkilemiyor…"
+    },
+    "es": {
+     "baslik": "Parche 1.0.11",
+     "ozet": "Repetid todos conmigo: John Gleep. Cambios en el registro de modificaciones: ajustes en los exploits [*]Se han eliminado los efectos de interdependencia entre población, economía y defensas en los exploits [*]Los exploits de dificultad ya no modifican la población ni los ingresos…"
+    },
+    "pt": {
+     "baslik": "Atualização 1.0.11",
+     "ozet": "Todo mundo repita comigo. John Gleep. Ajustes no histórico de alterações: Mudanças nas falhas de jogo [*]Removidos os efeitos de interdependência entre População / Economia / Defesas nas falhas de jogo [*]As falhas de jogo relacionadas à dificuldade não alteram mais a população nem os ganhos…"
+    },
+    "de": {
+     "baslik": "Patch 1.0.11",
+     "ozet": "Sagt es alle mit mir zusammen: John Gleep. Änderungen im Changelog – Anpassungen bei Exploits [*]Die Wechselwirkungen zwischen Bevölkerung, Wirtschaft und Verteidigung bei Exploits wurden entfernt [*]Exploits im Schwierigkeitsmodus verändern nun weder die Bevölkerungszahl noch die Einnahmen…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 1.0.11",
+     "ozet": "Répétez tous après moi : John Gleep. Journal des modifications : ajustements et modifications apportées aux exploits [*]Suppression des effets d'interdépendance entre la population, l'économie et les défenses dans les exploits [*]Les exploits liés à la difficulté ne modifient plus la population ni les revenus…"
+    },
+    "ru": {
+     "baslik": "Обновление 1.0.11",
+     "ozet": "Все вместе повторяйте за мной: Джон Глип. Изменения в журнале обновлений: корректировки в эксплойтах [*]Устранены эффекты взаимозависимости показателей «Население», «Экономика» и «Оборона» в эксплойтах [*]Эксплойты уровня сложности больше не влияют на численность населения и доходы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1850460853004828",
+   "tur": "oyun",
+   "baslik": "Tennobaum 2026",
+   "ozet": "Diğer Tenno’larınız ve onların Yoldaşlarıyla tatil neşesini paylaşın! Yoldaş Takvimi Yarışması’na katılın ve 100.000 oyun içi hediye göndererek kilidi açma hedefimize ulaşmamıza yardımcı olarak Londra ve Middlesex Hayvanları Koruma Derneği’ni destekleyin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004828",
+   "tarih": 1796152706,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Tennobaum 2026",
+     "ozet": "Share some holiday cheer with your fellow Tenno and their Companions! Join the Companion Calendar Contest and support the Humane Society of London and Middlesex by helping us reach our goal of 100,000 in-game gifts sent to unlock…"
+    },
+    "tr": {
+     "baslik": "Tennobaum 2026",
+     "ozet": "Diğer Tenno’larınız ve onların Yoldaşlarıyla tatil neşesini paylaşın! Yoldaş Takvimi Yarışması’na katılın ve 100.000 oyun içi hediye göndererek kilidi açma hedefimize ulaşmamıza yardımcı olarak Londra ve Middlesex Hayvanları Koruma Derneği’ni destekleyin…"
+    },
+    "es": {
+     "baslik": "Tennobaum 2026",
+     "ozet": "¡Comparte el espíritu navideño con tus compañeros Tenno y sus mascotas! Participa en el Concurso del Calendario de Mascotas y colabora con la Sociedad Protectora de Animales de Londres y Middlesex ayudándonos a alcanzar nuestro objetivo de enviar 100 000 regalos dentro del juego para desbloquear…"
+    },
+    "pt": {
+     "baslik": "Tennobaum 2026",
+     "ozet": "Compartilhe um pouco da alegria do Natal com seus colegas Tenno e seus Companheiros! Participe do Concurso do Calendário dos Companheiros e apoie a Humane Society of London and Middlesex, ajudando-nos a atingir nossa meta de 100.000 presentes no jogo enviados para desbloquear…"
+    },
+    "de": {
+     "baslik": "Tennobaum 2026",
+     "ozet": "Verbreiten Sie etwas Weihnachtsstimmung unter Ihren Tenno-Freunden und deren Begleitern! Nehmen Sie am Begleiter-Kalender-Wettbewerb teil und unterstützen Sie die Humane Society of London and Middlesex, indem Sie uns helfen, unser Ziel von 100.000 im Spiel versendeten Geschenken zu erreichen, um … freizuschalten."
+    },
+    "fr": {
+     "baslik": "Tennobaum 2026",
+     "ozet": "Partagez la joie des fêtes avec vos camarades Tenno et leurs compagnons ! Participez au concours du calendrier des compagnons et soutenez la Humane Society of London and Middlesex en nous aidant à atteindre notre objectif de 100 000 cadeaux envoyés dans le jeu pour débloquer…"
+    },
+    "ru": {
+     "baslik": "Теннобаум 2026",
+     "ozet": "Поделитесь праздничным настроением со своими товарищами-Тенно и их питомцами! Примите участие в конкурсе «Календарь питомцев» и поддержите Общество защиты животных Лондона и Мидлсекса, помогая нам достичь цели — отправить 100 000 внутриигровых подарков, чтобы разблокировать…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1850460853004646",
    "tur": "oyun",
@@ -4711,92 +5012,6 @@
     "ru": {
      "baslik": "Начались распродажи в «Чёрную пятницу»",
      "ozet": "Скидки на наборы в «Чёрную пятницу» Наступила «Чёрная пятница» — отличный повод пополнить свою коллекцию в Overwatch. Сэкономьте 20 % на четырёх выбранных наборах: от очаровательной Бригитты из «Конфетного королевства» до набора «Классическая богиня», вдохновлённого образами богинь…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849192144178073",
-   "tur": "oyun",
-   "baslik": "Özgürlükten Yoksun: 7.2.3",
-   "ozet": "Selamlar, Helldivers. Bugünkü acil düzeltme paketi, oyun çökme sorunlarını ve hataları gidermenin yanı sıra bazı kozmetik modların işlevselliğini geri getiriyor. 🤝 Topluluk Geri Bildirimlerine Dayalı Değişiklikler [*] Bazı kozmetik modların çalışmamasına neden olan bir sorun giderildi. [/*] 🔧…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144178073",
-   "tarih": 1794392410,
-   "kaynak": "HELLDIVERS™ 2",
-   "oyunId": 553850,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Devoid of Liberty: 7.2.3",
-     "ozet": "Greetings, Helldivers. Today's hotfix tackles crash and bug fixes as well as restoring function for some cosmetic mods. 🤝 Community Feedback Changes [*] Fixed an issue preventing certain cosmetic mods from functioning. [/*] 🔧…"
-    },
-    "tr": {
-     "baslik": "Özgürlükten Yoksun: 7.2.3",
-     "ozet": "Selamlar, Helldivers. Bugünkü acil düzeltme paketi, oyun çökme sorunlarını ve hataları gidermenin yanı sıra bazı kozmetik modların işlevselliğini geri getiriyor. 🤝 Topluluk Geri Bildirimlerine Dayalı Değişiklikler [*] Bazı kozmetik modların çalışmamasına neden olan bir sorun giderildi. [/*] 🔧…"
-    },
-    "es": {
-     "baslik": "Sin libertad: 7.2.3",
-     "ozet": "Saludos, Helldivers. La actualización de hoy corrige fallos y errores, además de restablecer el funcionamiento de algunas modificaciones cosméticas. 🤝 Cambios a raíz de los comentarios de la comunidad [*] Se ha solucionado un problema que impedía que funcionaran ciertas modificaciones cosméticas. [/*] 🔧…"
-    },
-    "pt": {
-     "baslik": "Privados de liberdade: 7.2.3",
-     "ozet": "Saudações, Helldivers. A correção de hoje resolve falhas e erros, além de restaurar o funcionamento de alguns mods cosméticos. 🤝 Alterações com base no feedback da comunidade [*] Corrigimos um problema que impedia que certos mods cosméticos funcionassem. [/*] 🔧…"
-    },
-    "de": {
-     "baslik": "Ohne Freiheit: 7.2.3",
-     "ozet": "Seid gegrüßt, Helldivers. Der heutige Hotfix behebt Abstürze und Fehler und stellt zudem die Funktion einiger kosmetischer Mods wieder her. 🤝 Änderungen aufgrund von Community-Feedback [*] Ein Problem wurde behoben, das die Funktion bestimmter kosmetischer Mods verhinderte. [/*] 🔧…"
-    },
-    "fr": {
-     "baslik": "Privés de liberté : 7.2.3",
-     "ozet": "Bonjour à tous, Helldivers. Le correctif d'aujourd'hui corrige des plantages et des bugs, et rétablit le fonctionnement de certains mods cosmétiques. 🤝 Modifications suite aux retours de la communauté [*] Correction d'un problème qui empêchait certains mods cosmétiques de fonctionner. [/*] 🔧…"
-    },
-    "ru": {
-     "baslik": "Лишенные свободы: 7.2.3",
-     "ozet": "Привет, «Адские дайверы»! В сегодняшнем исправлении устранены сбои и ошибки, а также восстановлена работа некоторых косметических модификаций. 🤝 Изменения по отзывам сообщества [*] Исправлена проблема, из-за которой некоторые косметические модификации не работали. [/*] 🔧…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849192144177360",
-   "tur": "oyun",
-   "baslik": "11 Kasım 2026 tarihli yeni güncelleme",
-   "ozet": "Yeni Güncelleme Yeni ayarlar eklendi: [*] Artık fare hassasiyetini ve ekran çözünürlüğünü ayarlayabilirsiniz. [*] Grafikler ve özel efektler optimize edildi. [*] Görsel hatalar düzeltildi. [*] Koşular artık daha tehlikeli hale geldi: [*] Hava savunma silahları (AA) eklendi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144177360",
-   "tarih": 1794375251,
-   "kaynak": "Дорога Жизни",
-   "oyunId": 4693550,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "New patch 11/11/2026",
-     "ozet": "New Patch Added new settings: [*] You can now adjust mouse sensitivity and screen resolution. [*] Optimized graphics and special effects. [*] Fixed visual bugs. [*] Runs just got more dangerous: [*] Added anti-aircraft (AA)…"
-    },
-    "tr": {
-     "baslik": "11 Kasım 2026 tarihli yeni güncelleme",
-     "ozet": "Yeni Güncelleme Yeni ayarlar eklendi: [*] Artık fare hassasiyetini ve ekran çözünürlüğünü ayarlayabilirsiniz. [*] Grafikler ve özel efektler optimize edildi. [*] Görsel hatalar düzeltildi. [*] Koşular artık daha tehlikeli hale geldi: [*] Hava savunma silahları (AA) eklendi…"
-    },
-    "es": {
-     "baslik": "Nueva actualización del 11/11/2026",
-     "ozet": "Nueva actualización: se han añadido nuevos ajustes: [*] Ahora puedes ajustar la sensibilidad del ratón y la resolución de pantalla. [*] Se han optimizado los gráficos y los efectos especiales. [*] Se han corregido errores visuales. [*] Las carreras son ahora más peligrosas: [*] Se han añadido armas antiaéreas (AA)…"
-    },
-    "pt": {
-     "baslik": "Nova atualização em 11/11/2026",
-     "ozet": "Nova atualização: foram adicionadas novas configurações: [*] Agora é possível ajustar a sensibilidade do mouse e a resolução da tela. [*] Otimização dos gráficos e efeitos especiais. [*] Correção de erros visuais. [*] As corridas ficaram ainda mais perigosas: [*] Adicionada defesa antiaérea (AA)…"
-    },
-    "de": {
-     "baslik": "Neuer Patch vom 11.11.2026",
-     "ozet": "Neues Update: Neue Einstellungen hinzugefügt: [*] Du kannst nun die Mausempfindlichkeit und die Bildschirmauflösung anpassen. [*] Grafik und Spezialeffekte wurden optimiert. [*] Grafische Fehler wurden behoben. [*] Die Läufe sind jetzt noch gefährlicher geworden: [*] Flugabwehr (AA) hinzugefügt…"
-    },
-    "fr": {
-     "baslik": "Nouvelle mise à jour du 11/11/2026",
-     "ozet": "Nouvelle mise à jour : ajout de nouveaux paramètres : [*] Vous pouvez désormais régler la sensibilité de la souris et la résolution de l'écran. [*] Optimisation des graphismes et des effets spéciaux. [*] Correction de bugs visuels. [*] Les courses sont désormais encore plus dangereuses : [*] Ajout de la défense antiaérienne (AA)…"
-    },
-    "ru": {
-     "baslik": "Новый патч от 11.11.2026",
-     "ozet": "Новое обновление. Добавлены новые настройки: [*] Теперь можно настраивать чувствительность мыши и разрешение экрана. [*] Оптимизирована графика и спецэффекты. [*] Исправлены визуальные ошибки. [*] Прохождение стало ещё опаснее: [*] Добавлена зенитная артиллерия (ЗА)…"
     }
    },
    "ceviri": true

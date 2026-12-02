@@ -540,5 +540,46 @@
   "pop": 8.064,
   "eklenme": "2026-12-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1647220,
+  "ad": "Once,in Times of Chaos",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "1 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 423,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1647220/924e72565c1a6d2fa0317f75c26c305f9dce6c01/header.jpg?t=1796199257",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: Intel Core i3\nMemory: 4 GB RAM\nGraphics: Dedicated graphics card\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 75 GB available space\nAdditional Notes: A dedicated graphics card is recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i3",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Dedicated graphics card",
+     "directx": "Version 11",
+     "depolama": "75 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/Windows 11\nProcessor: Intel Core i5 or AMD equivalent or above\nMemory: 6 GB RAM\nGraphics: Dedicated graphics card\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 75 GB available space\nAdditional Notes: A dedicated graphics card is recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/Windows 11",
+     "islemci": "Intel Core i5 or AMD equivalent or above",
+     "ram": "6 GB RAM",
+     "ekran_karti": "Dedicated graphics card",
+     "directx": "Version 11",
+     "depolama": "75 GB available space"
+    }
+   }
+  },
+  "pop": 9.279,
+  "eklenme": "2026-12-02",
+  "kaynak": "gunluk"
  }
 ]

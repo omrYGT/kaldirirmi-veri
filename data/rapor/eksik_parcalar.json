@@ -1640,7 +1640,23 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "Requires a 64-bit processor and operating system"
+  },
+  {
+   "oyun": "Once,in Times of Chaos",
+   "id": 1647220,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel Core i3"
+  },
+  {
+   "oyun": "Once,in Times of Chaos",
+   "id": 1647220,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Intel Core i5 or AMD equivalent or above"
   }
  ],
- "okunamayan_toplam": 640
+ "okunamayan_toplam": 642
 }
