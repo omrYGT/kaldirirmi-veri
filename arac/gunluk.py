@@ -17,7 +17,9 @@ Ne yapar?
      Listeler değişmediyse sürüm numarası da değişmez, uygulama boşuna indirme yapmaz.
   5. Gereksinimlerde geçip listemizde olmayan parçaları data/rapor/eksik_parcalar.json'a yazar.
      Haftalık kontrol bu rapora bakıp eksik parçaları data/yeni_parcalar.json'a ekler.
-  6. Haberler sekmesi için yayin/haberler.json'u üretir (NVIDIA sürücüsü, oyunların resmî Steam
+  6. Kapak adresi tahmin edilmiş ya da eksik Steam oyunlarının gerçek kapak adresini Steam'den sorar
+     (motor/kapak_duzelt.py, data/kapak_duzeltme.json).
+  7. Haberler sekmesi için yayin/haberler.json'u üretir (NVIDIA sürücüsü, oyunların resmî Steam
      duyuruları, data/duyurular.json). Ayrıntılar motor/haberler.py'de. Haberlerde bir sorun olursa
      oyun listesi yine de güncellenir.
 """
@@ -35,6 +37,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, KOK)
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import haberler  # noqa: E402
+import kapak_duzelt  # noqa: E402
 import olcekleme_eslestir  # noqa: E402
 import parca_uret  # noqa: E402
 import steam_veri as S  # noqa: E402
@@ -237,6 +240,12 @@ def main():
     supabase = supabase_uyandir()
     eklenen = yeni_oyunlari_topla(bugun)
 
+    try:
+        kapak = kapak_duzelt.calistir(bugun, S.indir)
+        kapak_satiri = f"- Kapak düzeltme: {kapak['yeni']} yeni düzeltildi ({kapak['sorulan']} oyun soruldu), hâlâ kapaksız: {kapak['eksik']}"
+    except Exception as e:  # noqa: BLE001 - kapaklar oyun listesini durdurmamalı
+        kapak_satiri = f"- Kapak düzeltme: yapılamadı ({e})"
+
     os.makedirs(YAYIN, exist_ok=True)
     parca_uret.yaz(YAYIN)
     uygulama_verisi.main(YAYIN)
@@ -264,6 +273,7 @@ def main():
         + (f" ({', '.join(taninmayan_yeni[:20])})" if taninmayan_yeni else ""),
         f"- Yeni oyunlarda okunamayan gereksinim satırı: {len(rapor['okunamayan'])}",
         f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}",
+        kapak_satiri,
         haber_satiri,
     ]
     print("\n".join(ozet))
