@@ -1656,7 +1656,23 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "Intel Core i5 or AMD equivalent or above"
+  },
+  {
+   "oyun": "Froguelike",
+   "id": 2315020,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Requires a 64-bit processor and operating system OS: Windows 10"
+  },
+  {
+   "oyun": "Froguelike",
+   "id": 2315020,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Requires a 64-bit processor and operating system"
   }
  ],
- "okunamayan_toplam": 642
+ "okunamayan_toplam": 644
 }
