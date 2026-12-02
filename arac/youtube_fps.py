@@ -12,7 +12,7 @@ başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalı
 
 Çıktılar:
   data/youtube/olcumler.json   ölçümler (video + bölüm başına bir kayıt)
-  data/youtube/islenen.json    işlenen video kimlikleri (tekrar işlenmesin)
+  data/youtube/islenen2.json   Gemini'ye okutulmuş video kimlikleri (tekrar işlenmesin)
   data/youtube/butce.json      Gemini'nin günlük ücretsiz video süresi sayacı
 Kullanım: python arac/youtube_fps.py [video_sayisi]      (varsayılan 3)
 """
@@ -29,7 +29,7 @@ import urllib.request
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KLASOR = os.path.join(KOK, "data", "youtube")
 OLCUMLER = os.path.join(KLASOR, "olcumler.json")
-ISLENEN = os.path.join(KLASOR, "islenen.json")
+ISLENEN = os.path.join(KLASOR, "islenen2.json")
 BUTCE = os.path.join(KLASOR, "butce.json")
 
 # Kanal kimlikleri (isimle değil kimlikle eşleşir; kopya kanallar karışmasın)
@@ -165,6 +165,47 @@ class Eslestirici:
         self.gpu = sorted(((_parca_normal(g["ad"]), g) for g in parcalar["gpu"]), key=lambda x: -len(x[0]))
         self.cpu = sorted(((_parca_normal(c["ad"]), c) for c in parcalar["cpu"]), key=lambda x: -len(x[0]))
 
+    def oyun_basliktan(self, baslik):
+        """Başlığın herhangi bir yerinde geçen en uzun oyun adı (kelime sınırlarıyla)."""
+        t = " " + normal(baslik) + " "
+        en = None
+        for k, v in self.oyun.items():
+            if len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0]):
+                en = (len(k), v)
+        if en:
+            return en[1]
+        # "The Witcher 3: Wild Hunt" gibi listedeki adın başı geçiyorsa (tek aday)
+        for parca in re.split(r"\s+[-–—|]\s+|[!?(]", baslik):
+            v = self.oyun_bul(parca) if len(normal(parca)) >= 8 else None
+            if v:
+                return v
+        return None
+
+    def gpu_basliktan(self, baslik):
+        """Başlığın herhangi bir yerinde geçen ekran kartı. Konsol videoları (PS5/Xbox) None döner."""
+        if re.search(r"\b(ps5|ps4|xbox|switch|steam deck)\b", baslik, re.I) and not re.search(
+                r"\b(rtx|gtx|rx|arc)\b", baslik, re.I):
+            return None
+        laptop = bool(re.search(r"\b(laptop|mobile|max-?q|notebook)\b", baslik, re.I))
+        t = " " + _parca_normal(re.sub(r"\b(laptop|mobile|max-?q|notebook)\b", " ", baslik, flags=re.I)) + " "
+        adaylar = []
+        for ad, p in self.gpu:
+            if bool(p.get("laptop")) != laptop:
+                continue
+            a = re.sub(r"\s+", " ", re.sub(r"\blaptop\b", " ", ad)).strip()
+            for anahtar, bellek in ((a, 2), (re.sub(r" \d+ ?gb$", "", a), 1)):
+                i = t.find(" " + anahtar + " ")
+                if i < 0 or not anahtar:
+                    continue
+                sonra = t[i + len(anahtar) + 2:].split(" ", 1)[0]
+                if re.fullmatch(r"ti|super|xtx|xt|gre|s", sonra):     # 'RTX 4060 Ti' 'RTX 4060' değildir
+                    continue
+                if bellek == 1 and re.fullmatch(r"\d+ ?gb", sonra) and sonra.replace(" ", "") not in a.replace(" ", ""):
+                    continue                                          # başlıkta başka bellek yazıyor
+                adaylar.append((len(anahtar), bellek, p.get("vram") or 0, p["ad"]))
+                break
+        return max(adaylar)[3] if adaylar else None
+
     def oyun_bul(self, ad):
         n = normal(ad)
         if n in self.oyun:
@@ -267,6 +308,52 @@ class Gemini:
                 adaylar.append((float(v.group(1)) if v else 0, "latest" not in ad, -len(ad), ad))
         return max(adaylar)[3] if adaylar else "gemini-2.5-flash"
 
+    def _sor(self, video_id, istem):
+        govde = {
+            "contents": [{"parts": [
+                {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={video_id}"}},
+                {"text": istem}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+        }
+        r = _istek(GEM + f"models/{self.model}:generateContent", govde,
+                   baslik={"x-goog-api-key": self.anahtar}, zaman=900)
+        metin = "".join(p.get("text", "") for c in r.get("candidates", [])
+                        for p in c.get("content", {}).get("parts", []))
+        return json.loads(re.search(r"\{.*\}", metin, re.S).group(0))
+
+    def bul_ve_oku(self, video_id):
+        istem = (
+            "This is a PC game benchmark video. Find every segment where the game is tested with a specific "
+            "resolution and graphics preset (the video usually shows the settings menu or a text label before each "
+            "test). For each segment give start and end seconds, the resolution (e.g. 1080p, 1440p, 4K), the preset "
+            "name exactly as shown (e.g. Low, Medium, High, Very High, Ultra), the upscaler and its mode if any "
+            "(e.g. DLSS Quality, FSR Balanced, or none), and whether frame generation is on. Then read the FPS from "
+            "the performance overlay (MSI Afterburner / RivaTuner) at 5 different moments inside the segment, plus "
+            "'1% low' if shown. Only report what you can actually read; use null otherwise. Never estimate or guess. "
+            "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
+            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": 30, "son": 200, '
+            '"etiket": "1080p Ultra DLSS Quality FG", "okumalar": [{"t": 75, "fps": 61, "low1": 48}]}]}'
+        )
+        return self._sor(video_id, istem)
+
+    @staticmethod
+    def bolumler_cevaptan(cevap, sure):
+        """bul_ve_oku cevabındaki bölümleri, açıklamadan çıkarılmış gibi bölüm listesine çevirir."""
+        bolumler = []
+        for i, b in enumerate(cevap.get("bolumler", [])):
+            b["bolum"] = i
+            try:
+                bas, son = int(b["bas"]), int(b.get("son") or sure)
+            except (KeyError, TypeError, ValueError):
+                bolumler.append(None)
+                continue
+            etiket = bolum_etiketi(str(b.get("etiket") or ""))
+            if etiket and etiket["ayar"] == "cok_yuksek":
+                etiket["ayar"] = "ultra"   # emin değil; sıra kontrolü ve elle kontrol yakalar
+            bolumler.append({"bas": bas, "son": son, "ad_ham": str(b.get("etiket"))[:60], **etiket}
+                            if etiket else None)
+        return bolumler
+
     def oku(self, video_id, bolumler):
         liste = "\n".join(f'- bolum {i}: {b["bas"]}s - {b["son"]}s ("{b["ad_ham"]}")' for i, b in enumerate(bolumler))
         istem = (
@@ -280,17 +367,7 @@ class Gemini:
             'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": '
             '[{"t": 75, "fps": 61, "low1": 48}]}]}'
         )
-        govde = {
-            "contents": [{"parts": [
-                {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={video_id}"}},
-                {"text": istem}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
-        }
-        r = _istek(GEM + f"models/{self.model}:generateContent", govde,
-                   baslik={"x-goog-api-key": self.anahtar}, zaman=900)
-        metin = "".join(p.get("text", "") for c in r.get("candidates", [])
-                        for p in c.get("content", {}).get("parts", []))
-        return json.loads(re.search(r"\{.*\}", metin, re.S).group(0))
+        return self._sor(video_id, istem)
 
 
 # ------------------------------------------------------------------ doğrulama
@@ -349,30 +426,29 @@ def calistir(adet=3):
                 break
             vid, sn = v["id"], v["snippet"]
             sure = sure_saniye(v["contentDetails"]["duration"])
-            gpu_ham, oyun_ham = baslik_ayir(sn["title"])
-            gpu, oyun_id = (esl.gpu_bul(gpu_ham), esl.oyun_bul(oyun_ham)) if gpu_ham else (None, None)
+            gpu, oyun_id = esl.gpu_basliktan(sn["title"]), esl.oyun_basliktan(sn["title"])
             cpu_ham, ram = sistem_bilgisi(sn.get("description"))
             cpu = esl.cpu_bul(cpu_ham)
             bolumler = bolumleri_ayir(sn.get("description"), sure)
             baslik = f"## [{sn['title']}](https://youtu.be/{vid})"
             sorun = []
             if not gpu:
-                sorun.append(f"ekran kartı eşleşmedi ({gpu_ham!r})")
+                sorun.append("ekran kartı bulunamadı")
             if not oyun_id:
-                sorun.append(f"oyun eşleşmedi ({oyun_ham!r})")
-            if not bolumler:
-                sorun.append("açıklamada çözünürlük/ayar bölümü yok")
-            if sorun:
-                islenen.add(vid)       # bir daha denenmesin (kota harcamasın)
+                sorun.append("oyun listede yok ya da bulunamadı")
+            if sorun:   # kalıcı işaretlenmez: eşleştirme ileride iyileşirse tekrar denenir (sadece 1 kota birimi)
                 rapor += [f"- atlandı: [{sn['title'][:80]}](https://youtu.be/{vid}) — {'; '.join(sorun)}"]
                 continue
             if butce["saniye"] + sure > GUNLUK_VIDEO_SANIYE:
                 rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
                 break
-            rapor += ["", baslik, f"Kart: **{gpu}** · İşlemci: {cpu or cpu_ham or '?'} · RAM: {ram or '?'} GB",
+            rapor += ["", baslik, f"Kart: **{gpu}** · İşlemci: {cpu or cpu_ham or '?'} · RAM: {ram or '?'} GB"
+                      + ("" if bolumler else " · _bölümleri Gemini videodan buldu_"),
                       "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
             try:
-                cevap = gem.oku(vid, bolumler)
+                cevap = gem.oku(vid, bolumler) if bolumler else gem.bul_ve_oku(vid)
+                if not bolumler:
+                    bolumler = gem.bolumler_cevaptan(cevap, sure)
             except Exception as e:  # noqa: BLE001
                 rapor.append(f"| — | Gemini hatası: {e} | | | |")
                 continue
@@ -383,6 +459,8 @@ def calistir(adet=3):
                 try:
                     b = bolumler[int(b_cevap["bolum"])]
                 except (KeyError, ValueError, IndexError, TypeError):
+                    continue
+                if not b:
                     continue
                 d = degerlendir(b_cevap.get("okumalar") or [])
                 if not d:
@@ -397,7 +475,7 @@ def calistir(adet=3):
                 yeni.append(kayit)
             sira_kontrol([k for k in yeni if k["video"] == vid])
             for k in [k for k in yeni if k["video"] == vid]:
-                ad = next(b["ad_ham"] for b in bolumler if b["bas"] == k["bas"])
+                ad = next((b["ad_ham"] for b in bolumler if b and b["bas"] == k["bas"]), "?")
                 rapor.append(f"| {ad} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
                              f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
 
