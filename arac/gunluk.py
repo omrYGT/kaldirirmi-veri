@@ -256,7 +256,7 @@ def main():
     try:
         kal = topluluk_kalibrasyon.calistir(lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": 3}), YAYIN)
         kal_satiri = (f"- Topluluk kalibrasyonu: {kal['oyun']} oyunun katsayısı kullanıcı bildirimlerinden "
-                      f"({kal['grup']} grup)" if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
+                      f"({kal['grup']} grup, {kal.get('harita', 0)} harita)" if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     rapor = uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
