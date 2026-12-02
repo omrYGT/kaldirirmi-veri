@@ -22,6 +22,7 @@ import os
 import re
 import statistics
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -39,6 +40,7 @@ KANALLAR = {
 GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
 YT = "https://www.googleapis.com/youtube/v3/"
 GEM = "https://generativelanguage.googleapis.com/v1beta/"
+YEDEK_MODEL = "gemini-2.5-flash"      # asıl model meşgulse (503) son deneme bununla
 
 
 # ------------------------------------------------------------------ yardımcılar
@@ -90,9 +92,9 @@ AYAR = [  # sıra önemli: önce uzun ifadeler
     (r"\b(medium|med|original|normal)\b", "orta"),
     (r"\b(low|lowest|very low)\b", "dusuk"),
 ]
-OLCEK = [(r"\bdlss\b", "dlss"), (r"\bfsr\b", "fsr"), (r"\bxess\b", "xess")]
-OLCEK_MOD = [(r"ultra ?performance", "ultraPerformans"), (r"performance", "performans"),
-             (r"balanced", "dengeli"), (r"quality", "kalite")]
+OLCEK = [(r"\bdlss ?\d?(\.\d)?\b", "dlss"), (r"\bfsr ?\d?(\.\d)?\b", "fsr"), (r"\bxess ?\d?\b", "xess")]
+OLCEK_MOD = [(r"ultra ?performance|\bup\b", "ultraPerformans"), (r"performance|\bp\b", "performans"),
+             (r"balanced|\bb\b", "dengeli"), (r"quality|\bq\b", "kalite")]
 BOLUM_RE = [re.compile(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–—:|]?\s*(.+?)\s*$"),     # 0:28 1080p Low
             re.compile(r"^\s*(.+?)\s*[-–—|]\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*$")]    # 1080p Low - 0:28
 
@@ -315,8 +317,16 @@ class Gemini:
                 {"text": istem}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
-        r = _istek(GEM + f"models/{self.model}:generateContent", govde,
-                   baslik={"x-goog-api-key": self.anahtar}, zaman=900)
+        r = None
+        for deneme, model in enumerate([self.model, self.model, self.model, YEDEK_MODEL]):
+            try:
+                r = _istek(GEM + f"models/{model}:generateContent", govde,
+                           baslik={"x-goog-api-key": self.anahtar}, zaman=900)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 500, 502, 503, 504) or deneme == 3:
+                    raise
+                time.sleep(30 * (deneme + 1))   # Google meşgul: 30, 60, 90 sn bekle, sonra yedek model
         metin = "".join(p.get("text", "") for c in r.get("candidates", [])
                         for p in c.get("content", {}).get("parts", []))
         return json.loads(re.search(r"\{.*\}", metin, re.S).group(0))
@@ -394,7 +404,7 @@ def sira_kontrol(kayitlar):
     for g in gruplar.values():
         g.sort(key=lambda k: SIRA[k["ayar"]])
         for a, b in zip(g, g[1:]):
-            if b["fps"] > a["fps"] * 1.05:
+            if a["ayar"] != b["ayar"] and b["fps"] > a["fps"] * 1.05:
                 a["durum"] = b["durum"] = "kontrol"
                 a.setdefault("not", "ayar sırası tutarsız")
                 b.setdefault("not", "ayar sırası tutarsız")
