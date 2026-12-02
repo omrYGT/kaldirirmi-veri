@@ -25,6 +25,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import parcalar as P  # noqa: E402
 import kapak_duzelt  # noqa: E402
+import topluluk_kalibrasyon  # noqa: E402
 
 KOK = os.path.join(os.path.dirname(__file__), "..")
 YAZILIM = {'Animation & Modeling', 'Design & Illustration', 'Utilities', 'Photo Editing', 'Video Production',
@@ -155,6 +156,8 @@ def main(cikti=None):
     # Gerçek ölçümlerden türetilmiş oyun katsayıları (kalibrasyon/oyun_katsayi.py)
     kat_yol = os.path.join(KOK, 'data', 'oyun_katsayilari.json')
     katsayi = json.load(open(kat_yol)) if os.path.exists(kat_yol) else {}
+    # Kullanıcı FPS bildirimlerinden gelen katsayılar (motor/topluluk_kalibrasyon.py) elle ölçülmüşlerin yerine geçer
+    katsayi.update(topluluk_kalibrasyon.katsayilar())
     ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
     ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
     # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}
