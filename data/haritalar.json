@@ -1,0 +1,12 @@
+{
+ "_aciklama": "Harita bazlı FPS. c = o haritadaki FPS / oyunun genel tahmini. Başlangıç değerleri tahmindir; motor/topluluk_kalibrasyon.py kullanıcı bildirimleriyle günceller. Havuz değişince sadece bu listeyi düzenle (sıra = uygulamadaki sıra).",
+ "730": [
+  {"id": "ancient", "ad": "Ancient", "c": 0.92},
+  {"id": "anubis", "ad": "Anubis", "c": 0.94},
+  {"id": "cache", "ad": "Cache", "c": 1.0},
+  {"id": "dust2", "ad": "Dust II", "c": 1.08},
+  {"id": "inferno", "ad": "Inferno", "c": 0.95},
+  {"id": "mirage", "ad": "Mirage", "c": 1.06},
+  {"id": "nuke", "ad": "Nuke", "c": 1.02}
+ ]
+}
