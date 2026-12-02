@@ -158,6 +158,10 @@ def main(cikti=None):
     katsayi = json.load(open(kat_yol)) if os.path.exists(kat_yol) else {}
     # Kullanıcı FPS bildirimlerinden gelen katsayılar (motor/topluluk_kalibrasyon.py) elle ölçülmüşlerin yerine geçer
     katsayi.update(topluluk_kalibrasyon.katsayilar())
+    # Harita bazlı FPS (ör. CS2): data/haritalar.json + kullanıcı bildirimlerinden düzeltilen katsayılar
+    har_yol = os.path.join(KOK, 'data', 'haritalar.json')
+    harita_listesi = json.load(open(har_yol, encoding='utf-8')) if os.path.exists(har_yol) else {}
+    harita_topluluk = topluluk_kalibrasyon.harita_katsayilari()
     ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
     ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
     # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}
@@ -222,6 +226,11 @@ def main(cikti=None):
             out[-1]['not'] = g['not']
         if g.get('notlar'):  # notun diğer dillerdeki hali: {"en": "...", "es": "...", ...} (0.8.0+)
             out[-1]['notlar'] = g['notlar']
+        hl = harita_listesi.get(str(g['appid']))
+        if isinstance(hl, list) and hl:  # [{"id": "mirage", "ad": "Mirage", "c": 1.06}, ...] (0.9.0+)
+            top = harita_topluluk.get(str(g['appid']), {})
+            out[-1]['haritalar'] = [{'id': h['id'], 'ad': h['ad'], 'c': top.get(h['id'], h.get('c', 1.0))}
+                                    for h in hl]
         if olc_destek.get(str(g['appid'])):
             out[-1]['olc'] = olc_destek[str(g['appid'])]
         cikis = g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))

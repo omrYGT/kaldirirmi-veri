@@ -15,7 +15,12 @@ Nasıl çalışır:
   3. Oyunun katsayısı, elle ölçülmüş katsayı (data/oyun_katsayilari.json) ön bilgi kabul edilerek
      cihaz sayısıyla ağırlıklı ortalanır. Az bildirim varken katsayı fazla oynamaz; bildirim arttıkça
      topluluğun ölçümü ağır basar. Sınırlar: 0.35 – 3.0.
-Çıktı: data/topluluk_katsayilari.json  {"appid": {"k": 1.23, "cihaz": 7, "grup": 2}}
+  4. Haritalı oyunlarda (data/haritalar.json, ör. CS2) bildirim haritayla gelir. Oyun katsayısı
+     hesaplanırken harita etkisi çıkarılır; sonra her harita için ölçülen / (tahmin x oyun katsayısı)
+     oranından harita katsayısı "c" bulunur (ön bilgi: haritalar.json'daki tahmin, 3 cihaz ağırlığında).
+     Sınırlar: 0.6 – 1.6.
+Çıktı: data/topluluk_katsayilari.json
+  {"appid": {"k": 1.23, "cihaz": 7, "grup": 2, "haritalar": {"mirage": {"c": 1.05, "cihaz": 4}}}}
 uygulama_verisi.py bu dosyadaki katsayıyı elle ölçülmüş olanın yerine kullanır.
 """
 import json
@@ -25,11 +30,14 @@ import os
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "data", "topluluk_katsayilari.json")
 ELLE = os.path.join(KOK, "data", "oyun_katsayilari.json")
+HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 
 SINIR = (0.35, 3.0)
 ORAN_SINIRI = (0.2, 5.0)     # bundan uç oranlar bozuk/şakadan bildirim sayılır, grup atlanır
 ON_AGIRLIK_ELLE = 6          # elle ölçülmüş katsayı = 6 cihazlık bilgi
 ON_AGIRLIK_YOK = 3           # ölçüm yoksa ön bilgi 1.0 = 3 cihazlık bilgi
+HARITA_SINIR = (0.6, 1.6)
+ON_AGIRLIK_HARITA = 3        # haritalar.json'daki tahmini harita katsayısı = 3 cihazlık bilgi
 
 # --- FPS motoru (fps_motoru.dart ile aynı; 1080p, ölçekleme kapalı) -----------------------------
 AYAR = {"dusuk": 1.5, "orta": 1.2, "yuksek": 1.0, "ultra": 0.83}
@@ -90,13 +98,30 @@ def ham_tahmin(o, p, ayar):
 
 
 # --- Katsayı hesabı -----------------------------------------------------------------------------
-def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle):
-    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", "cihaz", "grup"}}"""
+def harita_tablosu(yol=HARITALAR):
+    """{"appid": {"harita_id": c_tahmin}} (sıra korunmaz, sadece katsayılar)"""
+    try:
+        d = json.load(open(yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {a: {h["id"]: float(h.get("c", 1.0)) for h in v}
+            for a, v in d.items() if not a.startswith("_") and isinstance(v, list)}
+
+
+def _agirlikli(on_deger, on_agirlik, liste):
+    pay = on_agirlik * math.log(on_deger) + sum(l * n for l, n in liste)
+    return math.exp(pay / (on_agirlik + sum(n for _, n in liste)))
+
+
+def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None):
+    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", "cihaz", "grup", ["haritalar"]}}"""
+    haritalar = haritalar or {}
     gpu = {g["ad"]: g for g in parcalar.get("gpu", [])}
     cpu = {c["ad"]: c for c in parcalar.get("cpu", [])}
     eski = parcalar.get("eskiAdlar", {}) or {}
     oyun = {o["id"]: o for o in oyunlar}
-    toplam = {}  # appid -> [(log oran, cihaz)]
+    toplam = {}   # appid -> [(log oran, cihaz)]          (harita etkisi çıkarılmış)
+    harita = {}   # appid -> harita -> [(log ham oran, cihaz)]
     for s in gruplar:
         try:
             o = oyun.get(int(s["oyun_id"]))
@@ -114,15 +139,31 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle):
         oran = fps / tahmin
         if not ORAN_SINIRI[0] <= oran <= ORAN_SINIRI[1]:
             continue
+        h = (s.get("harita") or "").strip()
+        tablo = haritalar.get(str(o["id"]), {})
+        if h:
+            if h not in tablo:      # bilinmeyen / havuzdan çıkmış harita: kullanılmaz
+                continue
+            harita.setdefault(o["id"], {}).setdefault(h, []).append((math.log(oran), n))
+            oran /= tablo[h]        # oyun katsayısı için harita etkisini çıkar
         toplam.setdefault(o["id"], []).append((math.log(oran), n))
     sonuc = {}
     for appid, liste in toplam.items():
         k0 = elle.get(str(appid))
-        w0 = ON_AGIRLIK_ELLE if k0 else ON_AGIRLIK_YOK
-        pay = w0 * math.log(k0 or 1.0) + sum(l * n for l, n in liste)
-        cihaz = sum(n for _, n in liste)
-        k = math.exp(pay / (w0 + cihaz))
-        sonuc[str(appid)] = {"k": round(min(SINIR[1], max(SINIR[0], k)), 3), "cihaz": cihaz, "grup": len(liste)}
+        k = _agirlikli(k0 or 1.0, ON_AGIRLIK_ELLE if k0 else ON_AGIRLIK_YOK, liste)
+        k = min(SINIR[1], max(SINIR[0], k))
+        kayit = {"k": round(k, 3), "cihaz": sum(n for _, n in liste), "grup": len(liste)}
+        tablo = haritalar.get(str(appid), {})
+        hs = {}
+        for h, hl in harita.get(appid, {}).items():
+            # ham oran = k x c  ->  c = ham oran / k
+            hl2 = [(l - math.log(k), n) for l, n in hl]
+            c = _agirlikli(tablo[h], ON_AGIRLIK_HARITA, hl2)
+            hs[h] = {"c": round(min(HARITA_SINIR[1], max(HARITA_SINIR[0], c)), 3),
+                     "cihaz": sum(n for _, n in hl)}
+        if hs:
+            kayit["haritalar"] = hs
+        sonuc[str(appid)] = kayit
     return sonuc
 
 
@@ -136,12 +177,13 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI):
     with open(os.path.join(yayin_klasoru, "parcalar.json"), encoding="utf-8") as f:
         parcalar = json.load(f)
     elle = json.load(open(ELLE, encoding="utf-8")) if os.path.exists(ELLE) else {}
-    sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle)
+    sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu())
     eski = json.load(open(cikti, encoding="utf-8")) if os.path.exists(cikti) else None
     if sonuc != eski:
         with open(cikti, "w", encoding="utf-8") as f:
             json.dump(sonuc, f, indent=1, sort_keys=True)
-    return {"durum": "tamam", "oyun": len(sonuc), "grup": len(gruplar)}
+    return {"durum": "tamam", "oyun": len(sonuc), "grup": len(gruplar),
+            "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values())}
 
 
 def katsayilar(yol=CIKTI):
@@ -151,4 +193,15 @@ def katsayilar(yol=CIKTI):
     try:
         return {a: v["k"] for a, v in json.load(open(yol, encoding="utf-8")).items()}
     except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def harita_katsayilari(yol=CIKTI):
+    """uygulama_verisi.py için: {"appid": {"harita_id": c}} (sadece topluluktan gelenler)"""
+    if not os.path.exists(yol):
+        return {}
+    try:
+        return {a: {h: x["c"] for h, x in v.get("haritalar", {}).items()}
+                for a, v in json.load(open(yol, encoding="utf-8")).items() if v.get("haritalar")}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return {}
