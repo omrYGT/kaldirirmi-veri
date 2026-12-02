@@ -3,6 +3,49 @@
  "tarih": "2026-12-02",
  "haberler": [
   {
+   "id": "steam-1851095567570472",
+   "tur": "oyun",
+   "baslik": "PGC 2026: Hayatta Kalma Aşaması 2. Gün CANLI!",
+   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570472",
+   "tarih": 1796248748,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "PGC 2026: Survival Stage Day 2 is LIVE!",
+     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
+    },
+    "tr": {
+     "baslik": "PGC 2026: Hayatta Kalma Aşaması 2. Gün CANLI!",
+     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
+    },
+    "es": {
+     "baslik": "PGC 2026: ¡Ya está en directo el segundo día de la fase de supervivencia!",
+     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
+    },
+    "pt": {
+     "baslik": "PGC 2026: O segundo dia da Fase de Sobrevivência está AO VIVO!",
+     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
+    },
+    "de": {
+     "baslik": "PGC 2026: Tag 2 der Survival-Phase ist LIVE!",
+     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
+    },
+    "fr": {
+     "baslik": "PGC 2026 : la deuxième journée de la phase « Survival » est EN DIRECT !",
+     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
+    },
+    "ru": {
+     "baslik": "PGC 2026: второй день этапа «Survival» — прямо сейчас!",
+     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567569924",
    "tur": "oyun",
    "baslik": "Call of Duty: Warzone 1. Sezon Reloaded Güncelleme Notları",
@@ -5101,49 +5144,6 @@
     }
    },
    "orijinal": "tr"
-  },
-  {
-   "id": "steam-1849192144180448",
-   "tur": "oyun",
-   "baslik": "Bu Gaziler Günü’nde Çağrıya Yanıt Verin",
-   "ozet": "ABD’de Gaziler Günü’nü ve dünya çapında Anma Günü’nü anarken, Call of Duty Endowment 17. yıl dönümünü kutlamaktan gurur duyuyor ve ABD ile Birleşik Krallık’ta 180.000’den fazla gazinin kaliteli işlere yerleştirildiğini duyuruyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144180448",
-   "tarih": 1794431243,
-   "kaynak": "Call of Duty®: Warzone™",
-   "oyunId": 1938090,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Answer the Call This Veterans Day",
-     "ozet": "As we honor Veterans Day in the U.S. and Remembrance Day globally, the Call of Duty Endowment is proud to celebrate its 17th anniversary and announce more than 180,000 veterans placed into high-quality jobs in the U.S. and U.K…"
-    },
-    "tr": {
-     "baslik": "Bu Gaziler Günü’nde Çağrıya Yanıt Verin",
-     "ozet": "ABD’de Gaziler Günü’nü ve dünya çapında Anma Günü’nü anarken, Call of Duty Endowment 17. yıl dönümünü kutlamaktan gurur duyuyor ve ABD ile Birleşik Krallık’ta 180.000’den fazla gazinin kaliteli işlere yerleştirildiğini duyuruyor…"
-    },
-    "es": {
-     "baslik": "Responde a la llamada este Día de los Veteranos",
-     "ozet": "Mientras conmemoramos el Día de los Veteranos en Estados Unidos y el Día del Recuerdo en todo el mundo, la fundación Call of Duty Endowment se enorgullece de celebrar su 17.º aniversario y anunciar que ha ayudado a más de 180 000 veteranos a encontrar empleos de alta calidad en Estados Unidos y el Reino Unido…"
-    },
-    "pt": {
-     "baslik": "Responda ao chamado neste Dia dos Veteranos",
-     "ozet": "Ao celebrarmos o Dia dos Veteranos nos EUA e o Dia da Memória em todo o mundo, a Call of Duty Endowment tem o orgulho de comemorar seu 17º aniversário e anunciar que mais de 180 mil veteranos foram colocados em empregos de alta qualidade nos EUA e no Reino Unido…"
-    },
-    "de": {
-     "baslik": "Folgt dem Ruf an diesem Veterans Day",
-     "ozet": "Anlässlich des Veterans Day in den USA und des Remembrance Day weltweit ist die Call of Duty Endowment stolz darauf, ihr 17-jähriges Jubiläum zu feiern und bekannt zu geben, dass mehr als 180.000 Veteranen in den USA und Großbritannien in hochwertige Arbeitsplätze vermittelt wurden…"
-    },
-    "fr": {
-     "baslik": "Réponds à l'appel en cette Journée des anciens combattants",
-     "ozet": "Alors que nous célébrons la Journée des anciens combattants aux États-Unis et le Jour du Souvenir dans le monde entier, la fondation Call of Duty Endowment est fière de fêter son 17e anniversaire et d’annoncer que plus de 180 000 anciens combattants ont trouvé un emploi de qualité aux États-Unis et au Royaume-Uni…"
-    },
-    "ru": {
-     "baslik": "Откликнитесь на призыв в этот День ветеранов",
-     "ozet": "В то время как в США отмечается День ветеранов, а во всем мире — День памяти, фонд Call of Duty Endowment с гордостью отмечает свою 17-ю годовщину и объявляет, что более 180 000 ветеранов получили высокооплачиваемые рабочие места в США и Великобритании…"
-    }
-   },
-   "ceviri": true
   }
  ]
 }
