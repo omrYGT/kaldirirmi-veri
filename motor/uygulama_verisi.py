@@ -24,6 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import parcalar as P  # noqa: E402
+import kapak_duzelt  # noqa: E402
 
 KOK = os.path.join(os.path.dirname(__file__), "..")
 YAZILIM = {'Animation & Modeling', 'Design & Illustration', 'Utilities', 'Photo Editing', 'Video Production',
@@ -157,6 +158,8 @@ def main(cikti=None):
     ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
     ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
     # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}
+    # Açılmayan ya da eksik kapak adreslerinin düzeltilmiş hali (motor/kapak_duzelt.py)
+    kapak_duzelt_adresleri = kapak_duzelt.adresler()
     olc_yol = os.path.join(KOK, 'data', 'olcekleme', 'destek.json')
     olc_destek = json.load(open(olc_yol, encoding='utf-8')) if os.path.exists(olc_yol) else {}
 
@@ -205,7 +208,7 @@ def main(cikti=None):
             'min': mn or {}, 'oner': on,
             'minYazi': {k: mn_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')},
             'onerYazi': {k: on_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')} if on_a else None,
-            'kapakUrl': g.get('kapak'),
+            'kapakUrl': kapak_duzelt_adresleri.get(str(g['appid'])) or g.get('kapak'),
             'takma': TAKMA.get(g['appid'], []) + [t for t in g.get('takma', []) if t not in TAKMA.get(g['appid'], [])],
         })
         if str(g['appid']) in katsayi:
