@@ -610,5 +610,44 @@
   "pop": 8.11,
   "eklenme": "2026-12-02",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2101960,
+  "ad": "Cronos: The New Dawn",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "5 Sep, 2025",
+  "yakinda": false,
+  "inceleme": 8339,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2101960/d1dc7b5559d7ed576e5b094fe57fdb9c78a607cb/header_alt_assets_5.jpg?t=1794824819",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64\nProcessor: Intel Core i5-8400F, Intel Core I5-8600K | Amd Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce® GTX 1080, or AMD Radeon™ RX 5700-XT, or Intel® Arc™ A770\nDirectX: Version 12\nStorage: 30 GB available space\nSound Card: Windows compatible Audio Device",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64",
+     "islemci": "Intel Core i5-8400F, Intel Core I5-8600K | Amd Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 1080, or AMD Radeon™ RX 5700-XT, or Intel® Arc™ A770",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64\nProcessor: Intel Core i7-10700K | Amd Ryzen 5 3600X\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce®RTX 3080, or AMD Radeon™ RX6800 -XT, or Intel® Arc™ B580 (allows for gameplay in 1080p)\nDirectX: Version 12\nStorage: 30 GB available space\nSound Card: Windows compatible Audio Device",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64",
+     "islemci": "Intel Core i7-10700K | Amd Ryzen 5 3600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce®RTX 3080, or AMD Radeon™ RX6800 -XT, or Intel® Arc™ B580 (allows for gameplay in 1080p)",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   }
+  },
+  "pop": 13.161,
+  "eklenme": "2026-12-02",
+  "kaynak": "gunluk"
  }
 ]

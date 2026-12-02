@@ -3,6 +3,49 @@
  "tarih": "2026-12-02",
  "haberler": [
   {
+   "id": "steam-1851095567569924",
+   "tur": "oyun",
+   "baslik": "Call of Duty: Warzone 1. Sezon Reloaded Güncelleme Notları",
+   "ozet": "CALL OF DUTY: WARZONE ETKİNLİKLERİ Noel Savaşı Bu büyük topluluk etkinliğinde tatili kutlayın; etkinliğin “Planlı Operasyonlar” kapsamında tatil dönemi boyunca yeni oyun özellikleri sunulurken, temalı ödüller de kazanın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567569924",
+   "tarih": 1796238762,
+   "kaynak": "Call of Duty®: Warzone™",
+   "oyunId": 1938090,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Call of Duty: Warzone Season 1 Reloaded Patch Notes",
+     "ozet": "CALL OF DUTY: WARZONE EVENTS War on Christmas Celebrate the holidays in this major community event, dropping new gameplay features throughout the holidays as part of the event’s Scheduled Operations, while earning themed rewards…"
+    },
+    "tr": {
+     "baslik": "Call of Duty: Warzone 1. Sezon Reloaded Güncelleme Notları",
+     "ozet": "CALL OF DUTY: WARZONE ETKİNLİKLERİ Noel Savaşı Bu büyük topluluk etkinliğinde tatili kutlayın; etkinliğin “Planlı Operasyonlar” kapsamında tatil dönemi boyunca yeni oyun özellikleri sunulurken, temalı ödüller de kazanın…"
+    },
+    "es": {
+     "baslik": "Notas del parche de la temporada 1 «Reloaded» de Call of Duty: Warzone",
+     "ozet": "EVENTOS DE CALL OF DUTY: WARZONE — Guerra en Navidad: Celebra las fiestas con este gran evento comunitario, en el que se irán incorporando nuevas funciones de juego a lo largo de las fiestas como parte de las «Operaciones programadas» del evento, al tiempo que consigues recompensas temáticas…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização da 1ª Temporada Reloaded de Call of Duty: Warzone",
+     "ozet": "EVENTOS DE CALL OF DUTY: WARZONE – Guerra no Natal Comemore as festas de fim de ano neste grande evento comunitário, que trará novos recursos de jogabilidade ao longo das festas como parte das Operações Programadas do evento, enquanto você ganha recompensas temáticas…"
+    },
+    "de": {
+     "baslik": "Call of Duty: Warzone – Saison 1 „Reloaded“ – Patch-Hinweise",
+     "ozet": "CALL OF DUTY: WARZONE – EVENTS „War on Christmas“ Feiere die Feiertage bei diesem großen Community-Event, bei dem im Rahmen der geplanten Operationen des Events während der gesamten Feiertage neue Gameplay-Features veröffentlicht werden und du thematische Belohnungen verdienen kannst…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de Call of Duty : Warzone – Saison 1 Reloaded",
+     "ozet": "CALL OF DUTY : WARZONE – ÉVÉNEMENTS « War on Christmas » Célébrez les fêtes de fin d’année lors de cet événement communautaire majeur, qui proposera de nouvelles fonctionnalités de jeu tout au long des fêtes dans le cadre des « Opérations programmées » de l’événement, tout en vous permettant de remporter des récompenses sur le thème des fêtes…"
+    },
+    "ru": {
+     "baslik": "Call of Duty: Warzone — Сезон 1 «Reloaded»: список изменений",
+     "ozet": "CALL OF DUTY: WARZONE — СОБЫТИЯ «Война на Рождество» Отпразднуйте праздники в рамках этого крупного сообщества, в ходе которого в течение всего праздничного периода будут появляться новые игровые возможности в рамках запланированных операций, а также можно будет заработать тематические награды…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567568690",
    "tur": "oyun",
    "baslik": "Ejderha Tankı: T-34-85 (TPO-50) — Alevler!",
@@ -5098,49 +5141,6 @@
     "ru": {
      "baslik": "Откликнитесь на призыв в этот День ветеранов",
      "ozet": "В то время как в США отмечается День ветеранов, а во всем мире — День памяти, фонд Call of Duty Endowment с гордостью отмечает свою 17-ю годовщину и объявляет, что более 180 000 ветеранов получили высокооплачиваемые рабочие места в США и Великобритании…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849192144180213",
-   "tur": "oyun",
-   "baslik": "Black Friday İndirimleri Başladı",
-   "ozet": "Black Friday Paket İndirimleri: Overwatch koleksiyonunuzu bir üst seviyeye taşımanın basit bir yoluyla Black Friday geldi. Candy Kingdom Brigitte’in sevimli cazibesinden Classic Divinity’nin tanrıçalardan ilham alan tasarımlarına kadar, seçili dört pakette %20 indirimden yararlanın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144180213",
-   "tarih": 1794427028,
-   "kaynak": "Overwatch® 2",
-   "oyunId": 2357570,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Black Friday Savings Are Here",
-     "ozet": "Black Friday Bundle Savings Black Friday has arrived with a simple way to level up your Overwatch collection. Save 20% on four select bundles, from the sweet charm of Candy Kingdom Brigitte to Classic Divinity’s goddess-inspired…"
-    },
-    "tr": {
-     "baslik": "Black Friday İndirimleri Başladı",
-     "ozet": "Black Friday Paket İndirimleri: Overwatch koleksiyonunuzu bir üst seviyeye taşımanın basit bir yoluyla Black Friday geldi. Candy Kingdom Brigitte’in sevimli cazibesinden Classic Divinity’nin tanrıçalardan ilham alan tasarımlarına kadar, seçili dört pakette %20 indirimden yararlanın…"
-    },
-    "es": {
-     "baslik": "Ya están aquí las ofertas del Black Friday",
-     "ozet": "Ofertas en paquetes del Black Friday: El Black Friday ya está aquí y te ofrece una forma sencilla de ampliar tu colección de Overwatch. Ahorra un 20 % en cuatro paquetes seleccionados, desde el encantador estilo de Brigitte «Candy Kingdom» hasta el look inspirado en las diosas de «Classic Divinity»…"
-    },
-    "pt": {
-     "baslik": "As promoções da Black Friday já chegaram",
-     "ozet": "Promoções dos pacotes da Black Friday A Black Friday chegou com uma maneira simples de ampliar sua coleção de Overwatch. Economize 20% em quatro pacotes selecionados, desde o charme adorável da Brigitte do Candy Kingdom até a Classic Divinity, inspirada em uma deusa…"
-    },
-    "de": {
-     "baslik": "Die Black-Friday-Schnäppchen sind da",
-     "ozet": "Black Friday-Bundle-Rabatte Der Black Friday ist da und bietet dir eine einfache Möglichkeit, deine „Overwatch“-Sammlung zu erweitern. Erhalte 20 % Rabatt auf vier ausgewählte Bundles, von der bezaubernden Brigitte aus „Candy Kingdom“ bis hin zu den von Göttinnen inspirierten Outfits aus „Classic Divinity“ …"
-    },
-    "fr": {
-     "baslik": "Les promotions du Black Friday sont là !",
-     "ozet": "Offres spéciales « Black Friday » : le Black Friday est là et vous propose un moyen simple d’enrichir votre collection Overwatch. Bénéficiez de 20 % de réduction sur quatre packs sélectionnés, allant du charme irrésistible de Brigitte « Candy Kingdom » à la collection « Classic Divinity » inspirée des déesses…"
-    },
-    "ru": {
-     "baslik": "Начались распродажи в «Чёрную пятницу»",
-     "ozet": "Скидки на наборы в «Чёрную пятницу» Наступила «Чёрная пятница» — отличный повод пополнить свою коллекцию в Overwatch. Сэкономьте 20 % на четырёх выбранных наборах: от очаровательной Бригитты из «Конфетного королевства» до набора «Классическая богиня», вдохновлённого образами богинь…"
     }
    },
    "ceviri": true
