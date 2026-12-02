@@ -1,0 +1,420 @@
+"""
+Kaldırır Mı? - YouTube benchmark videolarından FPS okuma (deneme sürümü)
+------------------------------------------------------------------------
+1. YouTube Data API (resmi, YT_API_KEY): seçili kanalların son videolarını bulur. Başlıktan oyun ve
+   ekran kartını, açıklamadaki bölümlerden (chapter) çözünürlük ve ayarı, açıklamadan işlemci ve RAM'i çıkarır.
+2. Gemini API (GEMINI_API_KEY): videonun YouTube linkini verir, her bölümde ekrandaki FPS sayacını
+   (MSI Afterburner / RTSS) 5 farklı anda okutur. Video indirilmez; Google kendisi izler.
+3. Okumaların ortancası alınır, tutarsız olanlar "kontrol" diye işaretlenir.
+
+Kalıcı olarak sadece kendi çıkardığımız sayılar ve video kimliği saklanır (YouTube API kuralları:
+başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalıştırma raporunda görünür.
+
+Çıktılar:
+  data/youtube/olcumler.json   ölçümler (video + bölüm başına bir kayıt)
+  data/youtube/islenen.json    işlenen video kimlikleri (tekrar işlenmesin)
+  data/youtube/butce.json      Gemini'nin günlük ücretsiz video süresi sayacı
+Kullanım: python arac/youtube_fps.py [video_sayisi]      (varsayılan 3)
+"""
+import datetime
+import json
+import os
+import re
+import statistics
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KLASOR = os.path.join(KOK, "data", "youtube")
+OLCUMLER = os.path.join(KLASOR, "olcumler.json")
+ISLENEN = os.path.join(KLASOR, "islenen.json")
+BUTCE = os.path.join(KLASOR, "butce.json")
+
+# Kanal kimlikleri (isimle değil kimlikle eşleşir; kopya kanallar karışmasın)
+KANALLAR = {
+    "UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming",
+}
+GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
+YT = "https://www.googleapis.com/youtube/v3/"
+GEM = "https://generativelanguage.googleapis.com/v1beta/"
+
+
+# ------------------------------------------------------------------ yardımcılar
+def _istek(url, veri=None, baslik=None, zaman=600):
+    req = urllib.request.Request(url, data=json.dumps(veri).encode() if veri is not None else None,
+                                 headers={"Content-Type": "application/json", **(baslik or {})})
+    with urllib.request.urlopen(req, timeout=zaman) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def _oku(yol, bos):
+    try:
+        return json.load(open(yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        return bos
+
+
+def _yaz(yol, veri):
+    os.makedirs(os.path.dirname(yol), exist_ok=True)
+    with open(yol, "w", encoding="utf-8") as f:
+        json.dump(veri, f, ensure_ascii=False, indent=1)
+
+
+def normal(s):
+    s = (s or "").lower().replace("™", "").replace("®", "").replace("’", "'")
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def sure_saniye(iso):
+    """PT1H2M3S -> 3723"""
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    if not m:
+        return 0
+    d, h, mi, s = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + s
+
+
+def zaman_saniye(t):
+    p = [int(x) for x in t.split(":")]
+    return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
+
+
+# ------------------------------------------------------------------ etiketleme (başlık + açıklama)
+COZ = [(r"\b(2160p|4k)\b", 2160), (r"\b1440p\b", 1440), (r"\b1080p\b", 1080), (r"\b(900p|720p)\b", None)]
+AYAR = [  # sıra önemli: önce uzun ifadeler
+    (r"\b(very high|v\.? ?high|vhigh)\b", "cok_yuksek"),
+    (r"\b(ultra|epic|max(imum)?|extreme|insane|cinematic)\b", "ultra"),
+    (r"\bhigh\b", "yuksek"),
+    (r"\b(medium|med|original|normal)\b", "orta"),
+    (r"\b(low|lowest|very low)\b", "dusuk"),
+]
+OLCEK = [(r"\bdlss\b", "dlss"), (r"\bfsr\b", "fsr"), (r"\bxess\b", "xess")]
+OLCEK_MOD = [(r"ultra ?performance", "ultraPerformans"), (r"performance", "performans"),
+             (r"balanced", "dengeli"), (r"quality", "kalite")]
+BOLUM_RE = [re.compile(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–—:|]?\s*(.+?)\s*$"),     # 0:28 1080p Low
+            re.compile(r"^\s*(.+?)\s*[-–—|]\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*$")]    # 1080p Low - 0:28
+
+
+def bolum_etiketi(metin):
+    """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, fg, rt} ya da None"""
+    m = metin.lower()
+    coz = next((c for r, c in COZ if re.search(r, m)), "yok")
+    if coz is None or coz == "yok":
+        return None
+    ayar = next((a for r, a in AYAR if re.search(r, m)), None)
+    if not ayar:
+        return None
+    olc = next((o for r, o in OLCEK if re.search(r, m)), None)
+    mod = next((o for r, o in OLCEK_MOD if re.search(r, m)), None) if olc else None
+    return {"cozunurluk": coz, "ayar": ayar, "olcekleme": (mod or "kalite") if olc else "kapali",
+            "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
+            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m))}
+
+
+def bolumleri_ayir(aciklama, sure):
+    satirlar = []
+    for satir in (aciklama or "").splitlines():
+        for rx in BOLUM_RE:
+            m = rx.match(satir)
+            if m:
+                t, ad = (m.group(1), m.group(2)) if rx is BOLUM_RE[0] else (m.group(2), m.group(1))
+                satirlar.append((zaman_saniye(t), ad))
+                break
+    satirlar.sort()
+    bolumler = []
+    for i, (bas, ad) in enumerate(satirlar):
+        son = satirlar[i + 1][0] if i + 1 < len(satirlar) else sure
+        etiket = bolum_etiketi(ad)
+        if etiket and son - bas >= 20:
+            bolumler.append({"bas": bas, "son": son, "ad_ham": ad, **etiket})
+    # "Very High" sadece videoda Ultra yoksa Ultra sayılır; varsa atlanır (uygulamada 4 seviye var)
+    for coz in {b["cozunurluk"] for b in bolumler}:
+        ayni = [b for b in bolumler if b["cozunurluk"] == coz]
+        ultra_var = any(b["ayar"] == "ultra" for b in ayni)
+        for b in ayni:
+            if b["ayar"] == "cok_yuksek":
+                b["ayar"] = None if ultra_var else "ultra"
+    return [b for b in bolumler if b["ayar"]]
+
+
+def sistem_bilgisi(aciklama):
+    a = aciklama or ""
+    cpu = re.search(r"(?:cpu|processor)\s*[:\-–]\s*([^\n|]+)", a, re.I)
+    if not cpu:
+        cpu = re.search(r"\b((?:AMD )?Ryzen \d \d{4,5}\w*|(?:Intel )?Core (?:i\d|Ultra \d)[ -]\d{3,5}\w*)", a, re.I)
+    ram = re.search(r"(\d{1,3})\s*GB\s*(?:of\s*)?(?:DDR\d|RAM)", a, re.I) or \
+        re.search(r"RAM\s*[:\-–]\s*(?:DDR\d\s*)?(\d{1,3})\s*GB", a, re.I)
+    return (cpu.group(1).strip()[:60] if cpu else None), (int(ram.group(1)) if ram else None)
+
+
+# ------------------------------------------------------------------ eşleştirme (oyun, ekran kartı, işlemci)
+def _parca_normal(s):
+    s = normal(s)
+    s = re.sub(r"\b(nvidia|geforce|amd|radeon|intel|arc|graphics|gpu|desktop)\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+class Eslestirici:
+    def __init__(self, oyunlar, parcalar):
+        self.oyun = {}
+        for o in oyunlar:
+            for ad in [o["ad"]] + (o.get("takma") or []):
+                self.oyun.setdefault(normal(ad), o["id"])
+        self.gpu = sorted(((_parca_normal(g["ad"]), g) for g in parcalar["gpu"]), key=lambda x: -len(x[0]))
+        self.cpu = sorted(((_parca_normal(c["ad"]), c) for c in parcalar["cpu"]), key=lambda x: -len(x[0]))
+
+    def oyun_bul(self, ad):
+        n = normal(ad)
+        if n in self.oyun:
+            return self.oyun[n]
+        # sondaki yıl / "remastered" vb. eklerle tekrar dene; en uzun ön ek eşleşmesi
+        aday = [(len(k), v) for k, v in self.oyun.items() if len(k) >= 4 and (n.startswith(k + " ") or n == k)]
+        if aday:
+            return max(aday)[1]
+        # videodaki ad, listedeki adın başı ise ("The Witcher 3: Wild Hunt" -> "... Wild Hunt — Remastered"):
+        # sadece tek aday varsa kabul et
+        aday = {v for k, v in self.oyun.items() if len(n) >= 8 and k.startswith(n + " ")}
+        return aday.pop() if len(aday) == 1 else None
+
+    def _parca(self, liste, metin, laptop=None):
+        n = " " + _parca_normal(metin) + " "
+        for ad, p in liste:
+            if ad and " " + ad + " " in n:
+                if laptop is not None and bool(p.get("laptop")) != laptop:
+                    continue
+                return p["ad"]
+        return None
+
+    def gpu_bul(self, metin):
+        """Başlıktaki kart adı ('RTX 3060', 'RX 7600 XT 16GB', 'RTX 4060 Laptop') -> parcalar.json adı.
+        'RTX 4060 Ti' asla 'RTX 4060' ile eşleşmez; bellek yazmıyorsa en çok bellekli sürüm alınır."""
+        laptop = bool(re.search(r"\b(laptop|mobile|max-?q|notebook)\b", metin or "", re.I))
+        n = _parca_normal(re.sub(r"\b(laptop|mobile|max-?q|notebook)\b", " ", metin or "", flags=re.I))
+        n = re.sub(r"\bin 20\d\d\b.*$", "", n).strip()
+        adaylar = []
+        for ad, p in self.gpu:
+            if bool(p.get("laptop")) != laptop:
+                continue
+            a = re.sub(r"\blaptop\b", " ", ad)
+            a = re.sub(r"\s+", " ", a).strip()
+            if a == n:
+                return p["ad"]
+            kalan_a = a[len(n):].strip() if a.startswith(n + " ") else None
+            if kalan_a and re.fullmatch(r"\d+ ?gb", kalan_a):          # 'rtx 3060' -> 'rtx 3060 12gb'
+                adaylar.append((1, p.get("vram") or 0, p["ad"]))
+            kalan_n = n[len(a):].strip() if n.startswith(a + " ") else None
+            if kalan_n and not re.match(r"(ti|super|xtx|xt|gre|s)\b", kalan_n):   # 'rx 6600 8gb' -> 'rx 6600'
+                adaylar.append((0, len(a), p["ad"]))
+        return max(adaylar)[2] if adaylar else None
+
+    def cpu_bul(self, metin):
+        return self._parca(self.cpu, metin or "")
+
+
+def baslik_ayir(baslik):
+    """zWORMz kalıbı: 'RTX 3050 6GB | Cyberpunk 2077 - 1080p, 1440p - Low, Medium' -> (gpu kısmı, oyun kısmı)"""
+    if "|" not in baslik:
+        return None, None
+    gpu, geri = baslik.split("|", 1)
+    oyun = re.split(r"\s+[-–—]\s+|\s+\(|\s+\d{3,4}p\b|\s+4k\b", geri.strip(), maxsplit=1, flags=re.I)[0]
+    oyun = re.sub(r"\s+(benchmark|test(ed)?|gameplay)\b.*$", "", oyun, flags=re.I)
+    return gpu.strip(), oyun.strip(" -–—:")
+
+
+# ------------------------------------------------------------------ YouTube Data API
+class YouTube:
+    def __init__(self, anahtar):
+        self.anahtar = anahtar
+        self.birim = 0
+
+    def _get(self, yol, **p):
+        self.birim += 1
+        p["key"] = self.anahtar
+        return _istek(YT + yol + "?" + urllib.parse.urlencode(p), zaman=60)
+
+    def son_videolar(self, kanal_id, adet):
+        uploads = "UU" + kanal_id[2:]          # kanalın "yüklemeler" listesi
+        r = self._get("playlistItems", part="contentDetails", playlistId=uploads, maxResults=min(50, adet))
+        return [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+
+    def detaylar(self, ids):
+        if not ids:
+            return []
+        r = self._get("videos", part="snippet,contentDetails", id=",".join(ids[:50]))
+        return r.get("items", [])
+
+
+# ------------------------------------------------------------------ Gemini
+class Gemini:
+    def __init__(self, anahtar, model=None):
+        self.anahtar = anahtar
+        self.model = model or os.environ.get("GEMINI_MODEL") or self._model_sec()
+
+    def _model_sec(self):
+        """Hesapta kullanılabilen en yeni 'flash' modeli (lite/tts/image/live hariç)."""
+        try:
+            r = _istek(GEM + "models?pageSize=200", baslik={"x-goog-api-key": self.anahtar}, zaman=60)
+        except urllib.error.URLError:
+            return "gemini-2.5-flash"
+        adaylar = []
+        for m in r.get("models", []):
+            ad = m["name"].split("/")[-1]
+            if ("generateContent" in m.get("supportedGenerationMethods", []) and "flash" in ad
+                    and not re.search(r"lite|tts|image|live|audio|exp|preview|thinking", ad)):
+                v = re.search(r"gemini-(\d+(?:\.\d+)?)", ad)
+                adaylar.append((float(v.group(1)) if v else 0, "latest" not in ad, -len(ad), ad))
+        return max(adaylar)[3] if adaylar else "gemini-2.5-flash"
+
+    def oku(self, video_id, bolumler):
+        liste = "\n".join(f'- bolum {i}: {b["bas"]}s - {b["son"]}s ("{b["ad_ham"]}")' for i, b in enumerate(bolumler))
+        istem = (
+            "This is a PC game benchmark video. A performance overlay (MSI Afterburner / RivaTuner) shows the "
+            "current FPS on screen, often also '1% low'. For EACH segment below, read the FPS shown in the overlay "
+            "at 5 different moments spread across the segment (skip the first 5 seconds of each segment, menus "
+            "and loading screens). Only report numbers you can actually read; if the overlay is not readable, use "
+            "null. Never estimate or guess.\n"
+            "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
+            f"Segments:\n{liste}\n"
+            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": '
+            '[{"t": 75, "fps": 61, "low1": 48}]}]}'
+        )
+        govde = {
+            "contents": [{"parts": [
+                {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={video_id}"}},
+                {"text": istem}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+        }
+        r = _istek(GEM + f"models/{self.model}:generateContent", govde,
+                   baslik={"x-goog-api-key": self.anahtar}, zaman=900)
+        metin = "".join(p.get("text", "") for c in r.get("candidates", [])
+                        for p in c.get("content", {}).get("parts", []))
+        return json.loads(re.search(r"\{.*\}", metin, re.S).group(0))
+
+
+# ------------------------------------------------------------------ doğrulama
+def degerlendir(okumalar):
+    fps = [float(o["fps"]) for o in okumalar if isinstance(o.get("fps"), (int, float)) and 1 <= o["fps"] <= 1000]
+    low = [float(o["low1"]) for o in okumalar if isinstance(o.get("low1"), (int, float)) and 1 <= o["low1"] <= 1000]
+    if len(fps) < 3:
+        return None
+    ort = statistics.median(fps)
+    yayilim = (max(fps) - min(fps)) / ort if ort else 9
+    return {"fps": round(ort, 1), "low1": round(statistics.median(low), 1) if len(low) >= 3 else None,
+            "okuma": len(fps), "yayilim": round(yayilim, 2),
+            "durum": "otomatik" if yayilim <= 0.25 else "kontrol"}
+
+
+SIRA = {"dusuk": 0, "orta": 1, "yuksek": 2, "ultra": 3}
+
+
+def sira_kontrol(kayitlar):
+    """Aynı video + çözünürlük + ölçekleme içinde Düşük ≥ Orta ≥ Yüksek ≥ Ultra (±%5) olmalı."""
+    gruplar = {}
+    for k in kayitlar:
+        gruplar.setdefault((k["video"], k["cozunurluk"], k["olcekleme"], k["fg"]), []).append(k)
+    for g in gruplar.values():
+        g.sort(key=lambda k: SIRA[k["ayar"]])
+        for a, b in zip(g, g[1:]):
+            if b["fps"] > a["fps"] * 1.05:
+                a["durum"] = b["durum"] = "kontrol"
+                a.setdefault("not", "ayar sırası tutarsız")
+                b.setdefault("not", "ayar sırası tutarsız")
+        if len(g) >= 3 and max(k["fps"] for k in g) - min(k["fps"] for k in g) <= 1:
+            for k in g:   # bütün ayarlarda aynı FPS: oyun FPS sınırına takılı
+                k["sinirli"] = True
+
+
+# ------------------------------------------------------------------ ana akış
+def calistir(adet=3):
+    yt_anahtar, gem_anahtar = os.environ.get("YT_API_KEY"), os.environ.get("GEMINI_API_KEY")
+    if not yt_anahtar or not gem_anahtar:
+        sys.exit("YT_API_KEY ve GEMINI_API_KEY gerekli (GitHub Secrets).")
+    yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar)
+    esl = Eslestirici(_oku(os.path.join(KOK, "yayin", "oyunlar.json"), []),
+                      _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
+    olcumler, islenen = _oku(OLCUMLER, []), set(_oku(ISLENEN, []))
+    bugun = datetime.date.today().isoformat()
+    butce = _oku(BUTCE, {})
+    if butce.get("tarih") != bugun:
+        butce = {"tarih": bugun, "saniye": 0}
+
+    rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}`", ""]
+    yeni = []
+    for kanal_id, kanal_ad in KANALLAR.items():
+        ids = [i for i in yt.son_videolar(kanal_id, 50) if i not in islenen]
+        for v in yt.detaylar(ids):
+            if len([1 for r in rapor if r.startswith("## ")]) >= adet:
+                break
+            vid, sn = v["id"], v["snippet"]
+            sure = sure_saniye(v["contentDetails"]["duration"])
+            gpu_ham, oyun_ham = baslik_ayir(sn["title"])
+            gpu, oyun_id = (esl.gpu_bul(gpu_ham), esl.oyun_bul(oyun_ham)) if gpu_ham else (None, None)
+            cpu_ham, ram = sistem_bilgisi(sn.get("description"))
+            cpu = esl.cpu_bul(cpu_ham)
+            bolumler = bolumleri_ayir(sn.get("description"), sure)
+            baslik = f"## [{sn['title']}](https://youtu.be/{vid})"
+            sorun = []
+            if not gpu:
+                sorun.append(f"ekran kartı eşleşmedi ({gpu_ham!r})")
+            if not oyun_id:
+                sorun.append(f"oyun eşleşmedi ({oyun_ham!r})")
+            if not bolumler:
+                sorun.append("açıklamada çözünürlük/ayar bölümü yok")
+            if sorun:
+                islenen.add(vid)       # bir daha denenmesin (kota harcamasın)
+                rapor += [f"- atlandı: [{sn['title'][:80]}](https://youtu.be/{vid}) — {'; '.join(sorun)}"]
+                continue
+            if butce["saniye"] + sure > GUNLUK_VIDEO_SANIYE:
+                rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
+                break
+            rapor += ["", baslik, f"Kart: **{gpu}** · İşlemci: {cpu or cpu_ham or '?'} · RAM: {ram or '?'} GB",
+                      "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
+            try:
+                cevap = gem.oku(vid, bolumler)
+            except Exception as e:  # noqa: BLE001
+                rapor.append(f"| — | Gemini hatası: {e} | | | |")
+                continue
+            butce["saniye"] += sure
+            islenen.add(vid)
+            cok_gpu = bool(cevap.get("birden_fazla_gpu"))
+            for b_cevap in cevap.get("bolumler", []):
+                try:
+                    b = bolumler[int(b_cevap["bolum"])]
+                except (KeyError, ValueError, IndexError, TypeError):
+                    continue
+                d = degerlendir(b_cevap.get("okumalar") or [])
+                if not d:
+                    rapor.append(f"| {b['ad_ham']} | okunamadı | | | |")
+                    continue
+                kayit = {"video": vid, "kanal": kanal_id, "bas": b["bas"], "oyun_id": oyun_id, "gpu": gpu,
+                         "cpu": cpu, "ram": ram, "cozunurluk": b["cozunurluk"], "ayar": b["ayar"],
+                         "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
+                         **d, "tarih": bugun, "model": gem.model}
+                if cok_gpu:
+                    kayit["durum"], kayit["not"] = "kontrol", "ekranda birden fazla kart"
+                yeni.append(kayit)
+            sira_kontrol([k for k in yeni if k["video"] == vid])
+            for k in [k for k in yeni if k["video"] == vid]:
+                ad = next(b["ad_ham"] for b in bolumler if b["bas"] == k["bas"])
+                rapor.append(f"| {ad} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
+                             f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
+
+    eski = {(k["video"], k["bas"]) for k in yeni}
+    olcumler = [k for k in olcumler if (k["video"], k["bas"]) not in eski] + yeni
+    _yaz(OLCUMLER, olcumler)
+    _yaz(ISLENEN, sorted(islenen))
+    _yaz(BUTCE, butce)
+    rapor += ["", f"Yeni ölçüm: **{len(yeni)}** (otomatik onay: {sum(k['durum'] == 'otomatik' for k in yeni)}, "
+                  f"kontrol: {sum(k['durum'] == 'kontrol' for k in yeni)}) · Toplam: {len(olcumler)} · "
+                  f"YouTube kota: {yt.birim} birim · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk"]
+    metin = "\n".join(rapor)
+    print(metin)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(metin + "\n")
+
+
+if __name__ == "__main__":
+    calistir(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
