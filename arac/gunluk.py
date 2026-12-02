@@ -19,7 +19,9 @@ Ne yapar?
      Haftalık kontrol bu rapora bakıp eksik parçaları data/yeni_parcalar.json'a ekler.
   6. Kapak adresi tahmin edilmiş ya da eksik Steam oyunlarının gerçek kapak adresini Steam'den sorar
      (motor/kapak_duzelt.py, data/kapak_duzeltme.json).
-  7. Haberler sekmesi için yayin/haberler.json'u üretir (NVIDIA sürücüsü, oyunların resmî Steam
+  7. Kullanıcıların FPS bildirimlerinden oyun katsayılarını günceller (motor/topluluk_kalibrasyon.py):
+     böylece bildirilen FPS herkesin (telefon ve bilgisayar) tahminini düzeltir.
+  8. Haberler sekmesi için yayin/haberler.json'u üretir (NVIDIA sürücüsü, oyunların resmî Steam
      duyuruları, data/duyurular.json). Ayrıntılar motor/haberler.py'de. Haberlerde bir sorun olursa
      oyun listesi yine de güncellenir.
 """
@@ -38,6 +40,7 @@ sys.path.insert(0, KOK)
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import haberler  # noqa: E402
 import kapak_duzelt  # noqa: E402
+import topluluk_kalibrasyon  # noqa: E402
 import olcekleme_eslestir  # noqa: E402
 import parca_uret  # noqa: E402
 import steam_veri as S  # noqa: E402
@@ -250,6 +253,12 @@ def main():
     parca_uret.yaz(YAYIN)
     uygulama_verisi.main(YAYIN)
     olcekleme_eslestir.main(os.path.join(YAYIN, "oyunlar.json"), ayrinti=False)
+    try:
+        kal = topluluk_kalibrasyon.calistir(lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": 3}), YAYIN)
+        kal_satiri = (f"- Topluluk kalibrasyonu: {kal['oyun']} oyunun katsayısı kullanıcı bildirimlerinden "
+                      f"({kal['grup']} grup)" if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
+    except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
+        kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     rapor = uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
     os.makedirs(os.path.join(DATA, "rapor"), exist_ok=True)
     yaz(os.path.join(DATA, "rapor", "eksik_parcalar.json"), rapor)
@@ -274,6 +283,7 @@ def main():
         f"- Yeni oyunlarda okunamayan gereksinim satırı: {len(rapor['okunamayan'])}",
         f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}",
         kapak_satiri,
+        kal_satiri,
         haber_satiri,
     ]
     print("\n".join(ozet))
