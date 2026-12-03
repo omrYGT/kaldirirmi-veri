@@ -1,0 +1,11 @@
+{
+ "_aciklama": "DLSS 5 (3D-Guided Neural Rendering). Maliyeti sabit bir süredir: FPS_dlss5 = 1000 / (1000/FPS + ms). ms çıkış çözünürlüğünün piksel sayısıyla orantılı (1440p = 4K x 0.444, 1080p = 4K x 0.25); ölçekleme (DLSS Kalite vb.) bu süreyi değiştirmez. Sadece RTX 50 serisi (masaüstü + laptop). 'oyunlar': resmi DLSS 5 desteği olan oyunların Steam appid'leri (modlar sayılmaz) — yeni oyun gelince buraya ekle. 'ms_4k': TechSpot ölçümü, NBA 2K27, Ekim 2026 modeli. Listede olmayan RTX 50 kartları (laptoplar) için ms = 20515 x puan^-1.381 (bu tabloya uydurulmuş formül).",
+ "model": "2026-10",
+ "oyunlar": [990080, 236390],
+ "oyun_notlari": {"990080": "Hogwarts Legacy (5 Kasım 2026)", "236390": "War Thunder (Kasım 2026)", "NBA 2K27": "listede yok", "Where Winds Meet": "listede yok (24 Kasım 2026)"},
+ "ms_4k": {
+  "RTX 5090": 3.8, "RTX 5080": 7.4, "RTX 5070 Ti": 9.3, "RTX 5070": 12.0,
+  "RTX 5060 Ti 16GB": 17.9, "RTX 5060 Ti 8GB": 17.9, "RTX 5060": 21.5, "RTX 5050": 30.6
+ },
+ "formul": {"a": 20515.3, "b": -1.381}
+}
