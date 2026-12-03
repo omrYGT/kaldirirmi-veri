@@ -1,7 +1,394 @@
 {
  "sema": 1,
- "tarih": "2026-12-02",
+ "tarih": "2026-12-03",
  "haberler": [
+  {
+   "id": "steam-1851095567572569",
+   "tur": "oyun",
+   "baslik": "[10 Aralık Güncelleme Önizlemesi] Noel Etkinliği Aşamaları Geliyor!",
+   "ozet": "Herkese merhaba! 10 Aralık (Perşembe) günü DPS’ye yeni bir özellik geliyor: Etkinlik Aşamaları! Noel de yaklaştığı için, şenlikli bir temayla başlıyoruz! İşte sizi nelerin beklediğine dair küçük bir ön izleme…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572569",
+   "tarih": 1796297097,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "[Dec 10 Update Preview] Christmas Event Stages Are Coming!",
+     "ozet": "Hey everyone! We've got something new coming to DPS on December 10 (Thursday): Event Stages! And since Christmas is just around the corner, we're kicking things off with a festive theme! Here's a little preview of what to expect…"
+    },
+    "tr": {
+     "baslik": "[10 Aralık Güncelleme Önizlemesi] Noel Etkinliği Aşamaları Geliyor!",
+     "ozet": "Herkese merhaba! 10 Aralık (Perşembe) günü DPS’ye yeni bir özellik geliyor: Etkinlik Aşamaları! Noel de yaklaştığı için, şenlikli bir temayla başlıyoruz! İşte sizi nelerin beklediğine dair küçük bir ön izleme…"
+    },
+    "es": {
+     "baslik": "[Avance de la actualización del 10 de diciembre] ¡Ya llegan las fases del evento de Navidad!",
+     "ozet": "¡Hola a todos! El 10 de diciembre (jueves) llega una novedad a DPS: ¡las fases de evento! Y como la Navidad está a la vuelta de la esquina, ¡empezamos con una temática festiva! Aquí tenéis un pequeño adelanto de lo que podéis esperar…"
+    },
+    "pt": {
+     "baslik": "[Prévia da atualização de 10 de dezembro] As fases do evento de Natal estão chegando!",
+     "ozet": "Olá, pessoal! Temos uma novidade chegando ao DPS no dia 10 de dezembro (quinta-feira): as Fases de Evento! E como o Natal está chegando, vamos começar com um tema festivo! Aqui vai uma prévia do que vocês podem esperar…"
+    },
+    "de": {
+     "baslik": "[Vorschau auf das Update vom 10. Dezember] Die Weihnachts-Event-Stufen kommen!",
+     "ozet": "Hallo zusammen! Am 10. Dezember (Donnerstag) gibt es bei DPS etwas Neues: Event-Level! Und da Weihnachten schon vor der Tür steht, starten wir gleich mit einem festlichen Thema! Hier ist schon mal ein kleiner Vorgeschmack darauf, was euch erwartet…"
+    },
+    "fr": {
+     "baslik": "[Aperçu de la mise à jour du 10 décembre] Les niveaux de l'événement de Noël arrivent bientôt !",
+     "ozet": "Salut à tous ! Une nouveauté arrive sur DPS le 10 décembre (jeudi) : les niveaux événementiels ! Et comme Noël approche à grands pas, on commence avec un thème festif ! Voici un petit aperçu de ce qui vous attend…"
+    },
+    "ru": {
+     "baslik": "[Предварительный обзор обновления от 10 декабря] Скоро появятся уровни рождественского события!",
+     "ozet": "Привет всем! 10 декабря (четверг) в DPS появится новинка: событийные уровни! А поскольку Рождество уже не за горами, мы начнём с праздничной тематики! Вот небольшой анонс того, что вас ждёт…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567572532",
+   "tur": "oyun",
+   "baslik": "Ön sipariş: Mirage 2000-9EAD",
+   "ozet": "Bugün, Fransız Mirage 2000-9EAD için ön siparişler başladı! Ön Sipariş - Mirage 2000-9EAD Paketi Steam üzerinden Gaijin Store'a ulaşmak için oyun içi hangara gidin > Mağaza > Çevrimiçi Mağaza. Bu paket şunları içerir: [*] Mirage 2000-9EAD…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572532",
+   "tarih": 1796296260,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Pre-order: Mirage 2000-9EAD",
+     "ozet": "Today, pre-orders for the French Mirage 2000-9EAD have started! Pre-order - Mirage 2000-9EAD Pack To get to the Gaijin Store through Steam, go to the in-game hangar > Shop > Online Store. This pack includes: [*] Mirage 2000-9EAD…"
+    },
+    "tr": {
+     "baslik": "Ön sipariş: Mirage 2000-9EAD",
+     "ozet": "Bugün, Fransız Mirage 2000-9EAD için ön siparişler başladı! Ön Sipariş - Mirage 2000-9EAD Paketi Steam üzerinden Gaijin Store'a ulaşmak için oyun içi hangara gidin > Mağaza > Çevrimiçi Mağaza. Bu paket şunları içerir: [*] Mirage 2000-9EAD…"
+    },
+    "es": {
+     "baslik": "Reserva: Mirage 2000-9EAD",
+     "ozet": "¡Hoy han comenzado las reservas del Mirage 2000-9EAD francés! Reserva: paquete Mirage 2000-9EAD. Para acceder a la tienda de Gaijin a través de Steam, ve al hangar del juego > Tienda > Tienda online. Este paquete incluye: [*] Mirage 2000-9EAD…"
+    },
+    "pt": {
+     "baslik": "Pré-venda: Mirage 2000-9EAD",
+     "ozet": "Hoje começaram as pré-vendas do Mirage 2000-9EAD francês! Pré-venda – Pacote Mirage 2000-9EAD Para acessar a Loja Gaijin pelo Steam, vá até o hangar no jogo > Loja > Loja Online. Este pacote inclui: [*] Mirage 2000-9EAD…"
+    },
+    "de": {
+     "baslik": "Vorbestellung: Mirage 2000-9EAD",
+     "ozet": "Ab heute können Vorbestellungen für die französische Mirage 2000-9EAD aufgegeben werden! Vorbestellung – Mirage 2000-9EAD-Paket Um über Steam zum Gaijin Store zu gelangen, geht im Spiel in den Hangar > Shop > Online-Store. Dieses Paket enthält: [*] Mirage 2000-9EAD…"
+    },
+    "fr": {
+     "baslik": "Précommande : Mirage 2000-9EAD",
+     "ozet": "Les précommandes du Mirage 2000-9EAD français ont commencé aujourd'hui ! Précommande - Pack Mirage 2000-9EAD Pour accéder à la boutique Gaijin via Steam, rendez-vous dans le hangar du jeu > Boutique > Boutique en ligne. Ce pack comprend : [*] Mirage 2000-9EAD…"
+    },
+    "ru": {
+     "baslik": "Предзаказ: Mirage 2000-9EAD",
+     "ozet": "Сегодня начался прием предзаказов на французский истребитель Mirage 2000-9EAD! Предзаказ — набор «Mirage 2000-9EAD». Чтобы перейти в магазин Gaijin Store через Steam, откройте ангар в игре > Магазин > Интернет-магазин. В этот набор входит: [*] Mirage 2000-9EAD…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567572347",
+   "tur": "oyun",
+   "baslik": "Hotfix #7 için Değişiklik Günlüğü: v1.0.2.3",
+   "ozet": "Hotfix 1.0.2.3 Sürümü için Değişiklik Günlüğü: 1317040 Değişiklik Günlüğü [*] 16 oyuncunun bir arada oynadığı durumlarda meydana gelebilen bir çökme sorunu giderildi. [/*][*] Kontrolcü kullanılırken tabelaya yazı yazıldığında meydana gelen çökme sorunu giderildi. [/*][*] Şu sorun giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572347",
+   "tarih": 1796292681,
+   "kaynak": "Enshrouded",
+   "oyunId": 1203620,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Changelog for Hotfix #7: v1.0.2.3",
+     "ozet": "Changelog for Hotfix 1.0.2.3 Version is: 1317040 Changelog [*] Fixed a crash that could occur when 16 players played together. [/*][*] Fixed a crash when typing into the signpost prop while using a controller. [/*][*] Fixed an…"
+    },
+    "tr": {
+     "baslik": "Hotfix #7 için Değişiklik Günlüğü: v1.0.2.3",
+     "ozet": "Hotfix 1.0.2.3 Sürümü için Değişiklik Günlüğü: 1317040 Değişiklik Günlüğü [*] 16 oyuncunun bir arada oynadığı durumlarda meydana gelebilen bir çökme sorunu giderildi. [/*][*] Kontrolcü kullanılırken tabelaya yazı yazıldığında meydana gelen çökme sorunu giderildi. [/*][*] Şu sorun giderildi…"
+    },
+    "es": {
+     "baslik": "Registro de cambios de la corrección n.º 7: v1.0.2.3",
+     "ozet": "Registro de cambios de la revisión 1.0.2.3. Versión: 1317040. Registro de cambios [*] Se ha corregido un fallo que podía producirse cuando jugaban juntos 16 jugadores. [/*][*] Se ha corregido un fallo que se producía al escribir en el letrero mientras se utilizaba un mando. [/*][*] Se ha corregido un…"
+    },
+    "pt": {
+     "baslik": "Registro de alterações da correção #7: v1.0.2.3",
+     "ozet": "Registro de alterações da correção 1.0.2.3. Versão: 1317040 Registro de alterações [*] Corrigida uma falha que podia ocorrer quando 16 jogadores jogavam juntos. [/*][*] Corrigida uma falha ao digitar no objeto “placa de sinalização” ao usar um controle. [/*][*] Corrigida uma…"
+    },
+    "de": {
+     "baslik": "Änderungsprotokoll für Hotfix Nr. 7: v1.0.2.3",
+     "ozet": "Änderungsprotokoll für Hotfix 1.0.2.3 Version: 1317040 Änderungsprotokoll [*] Ein Absturz wurde behoben, der auftreten konnte, wenn 16 Spieler gemeinsam spielten. [/*][*] Ein Absturz wurde behoben, der auftrat, wenn bei Verwendung eines Controllers Text in das Wegweiser-Requisit eingegeben wurde. [/*][*] Ein…"
+    },
+    "fr": {
+     "baslik": "Journal des modifications du correctif n° 7 : v1.0.2.3",
+     "ozet": "Journal des modifications du correctif 1.0.2.3. Version : 1317040 Journal des modifications [*] Correction d'un plantage pouvant survenir lorsque 16 joueurs jouaient ensemble. [/*][*] Correction d'un plantage survenant lors de la saisie de texte dans l'objet « panneau indicateur » à l'aide d'une manette. [/*][*] Correction d'un…"
+    },
+    "ru": {
+     "baslik": "Список изменений для исправления № 7: версия 1.0.2.3",
+     "ozet": "Список изменений для исправления 1.0.2.3. Версия: 1317040 Список изменений [*] Исправлен сбой, который мог возникать при игре 16 игроков одновременно. [/*][*] Исправлен сбой, возникавший при вводе текста в реквизит «указатель» при использовании контроллера. [/*][*] Исправлена…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567572341",
+   "tur": "oyun",
+   "baslik": "💀 [Yama Notları] v1.0.9 Güncelleme Notları - Minos İstatistik Sorunu ve Geri Alma",
+   "ozet": "Merhaba arkadaşlar, v1.0.8 sürümünde ortaya çıkan bir sorun nedeniyle özür dileriz. Güncelleme sırasında, henüz tamamlanmamış bir karakter seviye atlama revizyonunun bir kısmı yanlışlıkla oyunun canlı sürümüne dahil edildi. Bunun bazı sorunlara yol açmış olabileceğinin farkındayız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572341",
+   "tarih": 1796292640,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "💀 [Patch Notes] v1.0.9 Update Notes - Minos Stat Issue & Rollback",
+     "ozet": "Hey everyone, We want to apologize for an issue introduced in v1.0.8. During the update, part of an unfinished character leveling rework was accidentally included in the live version of the game. We know this may have caused some…"
+    },
+    "tr": {
+     "baslik": "💀 [Yama Notları] v1.0.9 Güncelleme Notları - Minos İstatistik Sorunu ve Geri Alma",
+     "ozet": "Merhaba arkadaşlar, v1.0.8 sürümünde ortaya çıkan bir sorun nedeniyle özür dileriz. Güncelleme sırasında, henüz tamamlanmamış bir karakter seviye atlama revizyonunun bir kısmı yanlışlıkla oyunun canlı sürümüne dahil edildi. Bunun bazı sorunlara yol açmış olabileceğinin farkındayız…"
+    },
+    "es": {
+     "baslik": "💀 [Notas del parche] Notas de la actualización v1.0.9: problema con las estadísticas de Minos y reversión",
+     "ozet": "Hola a todos: Queremos pedir disculpas por un problema que se produjo en la versión 1.0.8. Durante la actualización, se incluyó por error en la versión activa del juego parte de una revisión del sistema de subida de nivel de los personajes que aún no estaba terminada. Sabemos que esto puede haber causado algunos…"
+    },
+    "pt": {
+     "baslik": "💀 [Notas da atualização] Notas da atualização v1.0.9 – Problema nas estatísticas do Minos e reversão",
+     "ozet": "Olá a todos, gostaríamos de pedir desculpas por um problema que surgiu na versão 1.0.8. Durante a atualização, parte de uma reformulação do sistema de nivelamento de personagens, que ainda não estava concluída, foi acidentalmente incluída na versão ativa do jogo. Sabemos que isso pode ter causado alguns…"
+    },
+    "de": {
+     "baslik": "💀 [Patch-Hinweise] Update-Hinweise zu Version 1.0.9 – Problem mit den Werten von Minos & Rollback",
+     "ozet": "Hallo zusammen, wir möchten uns für ein Problem entschuldigen, das mit Version 1.0.8 aufgetreten ist. Bei der Aktualisierung wurde versehentlich ein Teil einer noch nicht fertiggestellten Überarbeitung des Charakter-Levelsystems in die Live-Version des Spiels übernommen. Wir wissen, dass dies möglicherweise zu einigen…"
+    },
+    "fr": {
+     "baslik": "💀 [Notes de mise à jour] Notes de mise à jour v1.0.9 – Problème lié aux statistiques de Minos et retour en arrière",
+     "ozet": "Bonjour à tous, nous tenons à nous excuser pour un problème apparu dans la version 1.0.8. Lors de la mise à jour, une partie d'une refonte inachevée du système de progression des personnages a été intégrée par erreur dans la version actuelle du jeu. Nous sommes conscients que cela a pu causer quelques…"
+    },
+    "ru": {
+     "baslik": "💀 [Информация об обновлении] Заметки к обновлению v1.0.9 — проблема со статистикой Миноса и откат",
+     "ozet": "Привет всем! Мы хотим извиниться за проблему, возникшую в версии 1.0.8. В ходе обновления часть незавершённой переработки системы прокачки персонажей случайно попала в рабочую версию игры. Мы понимаем, что это могло вызвать некоторые…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567572273",
+   "tur": "oyun",
+   "baslik": "12.6.0 Güncellemesi",
+   "ozet": "YENİLMEZ The Arena, bu yılın şampiyonu NTMR’yi taçlandırdı! TGM26’dan sonra bu güncellemeyle biraz nefes alıp enerji toplarken, şimdiden önümüzdeki haftaya hazırlanıyoruz! Bu yıl size kömür yok. MAĞAZA | GLADIUS OPERANDI SETİ…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572273",
+   "tarih": 1796291959,
+   "kaynak": "THE FINALS",
+   "oyunId": 2073850,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Update 12.6.0",
+     "ozet": "UNDEFEATED The Arena crowned this year’s Champions, NTMR! While we sit and recoup some energy from TGM26 with this update, we’re already gearing up for the upcoming week! No coal for you this year. STORE | GLADIUS OPERANDI SET…"
+    },
+    "tr": {
+     "baslik": "12.6.0 Güncellemesi",
+     "ozet": "YENİLMEZ The Arena, bu yılın şampiyonu NTMR’yi taçlandırdı! TGM26’dan sonra bu güncellemeyle biraz nefes alıp enerji toplarken, şimdiden önümüzdeki haftaya hazırlanıyoruz! Bu yıl size kömür yok. MAĞAZA | GLADIUS OPERANDI SETİ…"
+    },
+    "es": {
+     "baslik": "Actualización 12.6.0",
+     "ozet": "¡INVICTOS! ¡The Arena ha coronado a los campeones de este año, NTMR! Mientras nos tomamos un respiro para recuperar fuerzas tras el TGM26 con esta actualización, ¡ya nos estamos preparando para la próxima semana! Este año no habrá carbón para vosotros. TIENDA | CONJUNTO GLADIUS OPERANDI…"
+    },
+    "pt": {
+     "baslik": "Atualização 12.6.0",
+     "ozet": "INVICTO! A Arena coroou os campeões deste ano: o NTMR! Enquanto descansamos e recuperamos um pouco de energia após o TGM26 com esta atualização, já estamos nos preparando para a próxima semana! Este ano, nada de carvão para vocês. LOJA | CONJUNTO GLADIUS OPERANDI…"
+    },
+    "de": {
+     "baslik": "Update 12.6.0",
+     "ozet": "UNDEFEATED Die Arena hat die diesjährigen Champions, NTMR, gekürt! Während wir uns mit diesem Update erst einmal von TGM26 erholen, bereiten wir uns bereits auf die kommende Woche vor! Dieses Jahr gibt’s keine Kohle für euch. SHOP | GLADIUS OPERANDI SET…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 12.6.0",
+     "ozet": "UNDEFEATED L’Arena a couronné les champions de cette année : NTMR ! Alors que nous prenons le temps de reprendre des forces après le TGM26 avec cette mise à jour, nous nous préparons déjà pour la semaine à venir ! Pas de charbon pour vous cette année. BOUTIQUE | ENSEMBLE GLADIUS OPERANDI…"
+    },
+    "ru": {
+     "baslik": "Обновление 12.6.0",
+     "ozet": "UNDEFEATED The Arena объявила чемпионов этого года — NTMR! Пока мы отдыхаем и восстанавливаем силы после TGM26, готовя это обновление, мы уже настраиваемся на предстоящую неделю! В этом году вам не достанется угля. МАГАЗИН | НАБОР GLADIUS OPERANDI…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567572088",
+   "tur": "oyun",
+   "baslik": "[YENİDEN İZLE] “Operation Vital Signal” görevinde Doc’un yeni İyileştirme Aletini inceleyin",
+   "ozet": "Rainbow Six Siege'in en son Twitch yayınının tekrar yayınını kaçırmayın! Bu yayında Doc'un yeni İyileştirme Gadget'ını ve en son sezon olan Operation Vital Signal'ı ele alıyoruz; ayrıca bir geliştirici konuğumuz da bize katılıyor!",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572088",
+   "tarih": 1796287978,
+   "kaynak": "Tom Clancy's Rainbow Six Siege",
+   "oyunId": 359550,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "[REPLAY] Check out Doc's new Healing Gadget in Operation Vital Signal",
+     "ozet": "Join us for a rebroadcast of the latest Rainbow Six Siege Twitch stream, where we go over Doc's new Healing Gadget, the latest season Operation Vital Signal, and we're joined by a developer guest!"
+    },
+    "tr": {
+     "baslik": "[YENİDEN İZLE] “Operation Vital Signal” görevinde Doc’un yeni İyileştirme Aletini inceleyin",
+     "ozet": "Rainbow Six Siege'in en son Twitch yayınının tekrar yayınını kaçırmayın! Bu yayında Doc'un yeni İyileştirme Gadget'ını ve en son sezon olan Operation Vital Signal'ı ele alıyoruz; ayrıca bir geliştirici konuğumuz da bize katılıyor!"
+    },
+    "es": {
+     "baslik": "[REPETICIÓN] Echa un vistazo al nuevo artilugio curativo de Doc en «Operación Señal Vital»",
+     "ozet": "¡Acompáñanos en la retransmisión de la última sesión en directo de Rainbow Six Siege en Twitch, donde analizaremos el nuevo dispositivo curativo de Doc, la última temporada, «Operación Señal Vital», y contaremos con la presencia de un desarrollador como invitado!"
+    },
+    "pt": {
+     "baslik": "[REPLAY] Confira o novo dispositivo de cura do Doc na Operação Sinal Vital",
+     "ozet": "Junte-se a nós para uma reprise da última transmissão do Rainbow Six Siege no Twitch, onde falaremos sobre o novo Gadget de Cura do Doc, a mais recente temporada, “Operação Sinal Vital”, e teremos a participação de um desenvolvedor convidado!"
+    },
+    "de": {
+     "baslik": "[WIEDERHOLUNG] Schau dir Docs neues Heilungsgerät in „Operation Vital Signal“ an",
+     "ozet": "Seid dabei bei der Wiederholung des neuesten „Rainbow Six Siege“-Twitch-Streams, in dem wir Docs neues Heilungs-Gadget und die aktuelle Saison „Operation Vital Signal“ besprechen – und einen Entwickler als Gast begrüßen dürfen!"
+    },
+    "fr": {
+     "baslik": "[REDIFFUSION] Découvrez le nouveau gadget de soins de Doc dans « Opération Signal vital »",
+     "ozet": "Rejoignez-nous pour une rediffusion du dernier stream Rainbow Six Siege sur Twitch, au cours duquel nous passerons en revue le nouveau gadget de soins de Doc, la dernière saison « Opération Signal vital », et où nous recevrons un développeur en invité !"
+    },
+    "ru": {
+     "baslik": "[ПОВТОР] Посмотрите на новый лечебный гаджет Дока в операции «Жизненный сигнал»",
+     "ozet": "Присоединяйтесь к нам, чтобы посмотреть повтор последнего стрима по Rainbow Six Siege на Twitch, в котором мы расскажем о новом лечебном гаджете Дока, новом сезоне «Операция „Жизненный сигнал“», а также к нам присоединится гость из команды разработчиков!"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567572007",
+   "tur": "oyun",
+   "baslik": "Marvel Rivals Sürüm 20261203 Güncelleme Notları",
+   "ozet": "Selamlar, Rakipler! 3 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - İnsan…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572007",
+   "tarih": 1796286178,
+   "kaynak": "Marvel Rivals",
+   "oyunId": 2767030,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Marvel Rivals Version 20261203 Patch Notes",
+     "ozet": "Greetings, Rivals! We're thrilled to announce the upcoming patch drops on December 3rd, 2026, at 09 : 00 : 00 (UTC) ! No server downtime; just patch and play! Here's what's coming your way: All-New Content New In Store - Human…"
+    },
+    "tr": {
+     "baslik": "Marvel Rivals Sürüm 20261203 Güncelleme Notları",
+     "ozet": "Selamlar, Rakipler! 3 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - İnsan…"
+    },
+    "es": {
+     "baslik": "Notas del parche de Marvel Rivals, versión 20261203",
+     "ozet": "¡Hola, rivales! ¡Estamos encantados de anunciar que la próxima actualización se lanzará el 3 de diciembre de 2026 a las 09:00:00 (UTC)! No habrá interrupción del servicio; ¡solo tendrás que actualizar y jugar! Esto es lo que te espera: Contenido totalmente nuevo. Novedades en la tienda: Humano…"
+    },
+    "pt": {
+     "baslik": "Notas de atualização do Marvel Rivals, versão 20261203",
+     "ozet": "Olá, rivais! Estamos muito animados em anunciar que a próxima atualização será lançada no dia 3 de dezembro de 2026, às 09:00:00 (UTC)! Sem interrupção no servidor; basta atualizar e jogar! Veja o que está por vir: Conteúdo totalmente novo Novidades na loja - Humano…"
+    },
+    "de": {
+     "baslik": "Marvel Rivals Version 20261203 – Patch-Hinweise",
+     "ozet": "Hallo, Rivalen! Wir freuen uns riesig, euch mitteilen zu können, dass der nächste Patch am 3. Dezember 2026 um 09:00:00 Uhr (UTC) erscheint! Keine Serverausfälle – einfach patchen und loslegen! Das erwartet euch: Brandneue Inhalte Neu im Shop – Mensch…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261203",
+     "ozet": "Bonjour à tous, rivaux ! Nous sommes ravis de vous annoncer la sortie prochaine de la mise à jour, le 3 décembre 2026 à 09 h 00 min 00 s (UTC) ! Pas d'indisponibilité des serveurs : installez la mise à jour et jouez ! Voici ce qui vous attend : Du contenu inédit Nouveautés dans la boutique - Humain…"
+    },
+    "ru": {
+     "baslik": "Marvel Rivals, версия 20261203: список изменений",
+     "ozet": "Привет, соперники! Мы рады объявить о выходе нового обновления 3 декабря 2026 года в 09:00:00 (UTC)! Серверы не будут отключаться — просто установите обновление и играйте! Вот что вас ждёт: Совершенно новый контент Новинки в магазине — Человек…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567571084",
+   "tur": "oyun",
+   "baslik": "3 Aralık Güncelleme Notları",
+   "ozet": "Merhaba, ben SUPERCAT. Aşağıdaki güncellemeler uygulandı. 📌 Ayrıntılar ■ Dünya Bossu 1) Yeni İçerik: Dünya Bossu - Dünya Bossu içeriği, 3-5. Aşamayı tamamladıktan sonra açılır ve şu yoldan erişilebilir: . - Dünya Bossu, haftalık bir moddur…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567571084",
+   "tarih": 1796264284,
+   "kaynak": "Desktop Wallet Heroes",
+   "oyunId": 5052450,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "12/3 Patch Notes",
+     "ozet": "Hello, this is SUPERCAT. Updates have been applied as below. 📌 Details ■ World Boss 1) New Content: World Boss - World Boss content is unlocked after clearing Stage 3-5 and can be accessed via . - World Boss is a weekly mode in…"
+    },
+    "tr": {
+     "baslik": "3 Aralık Güncelleme Notları",
+     "ozet": "Merhaba, ben SUPERCAT. Aşağıdaki güncellemeler uygulandı. 📌 Ayrıntılar ■ Dünya Bossu 1) Yeni İçerik: Dünya Bossu - Dünya Bossu içeriği, 3-5. Aşamayı tamamladıktan sonra açılır ve şu yoldan erişilebilir: . - Dünya Bossu, haftalık bir moddur…"
+    },
+    "es": {
+     "baslik": "Notas del parche del 3 de diciembre",
+     "ozet": "Hola, aquí SUPERCAT. Se han aplicado las siguientes actualizaciones. 📌 Detalles ■ Jefe mundial 1) Nuevo contenido: Jefe mundial - El contenido del Jefe mundial se desbloquea tras completar la fase 3-5 y se puede acceder a él a través de . - El Jefe mundial es un modo semanal en…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização de 3/12",
+     "ozet": "Olá, aqui é o SUPERCAT. As atualizações aplicadas são as seguintes. 📌 Detalhes ■ Chefe Mundial 1) Novo conteúdo: Chefe Mundial - O conteúdo do Chefe Mundial é desbloqueado após a conclusão da Fase 3-5 e pode ser acessado por meio de . - O Chefe Mundial é um modo semanal em…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise vom 3.12.",
+     "ozet": "Hallo, hier ist SUPERCAT. Es wurden folgende Updates vorgenommen. 📌 Details ■ Weltboss 1) Neuer Inhalt: Weltboss – Der Weltboss-Inhalt wird nach Abschluss von Level 3-5 freigeschaltet und kann über … aufgerufen werden. – Der Weltboss ist ein wöchentlicher Modus in…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour du 3 décembre",
+     "ozet": "Bonjour, ici SUPERCAT. Les mises à jour suivantes ont été appliquées. 📌 Détails ■ Boss mondial 1) Nouveau contenu : Boss mondial - Le contenu « Boss mondial » est débloqué après avoir terminé le niveau 3-5 et est accessible via . - Le « Boss mondial » est un mode hebdomadaire dans…"
+    },
+    "ru": {
+     "baslik": "Изменения в обновлении от 3 декабря",
+     "ozet": "Здравствуйте, это SUPERCAT. Обновления приведены ниже. 📌 Подробности ■ Мировой босс 1) Новый контент: Мировой босс — контент «Мировой босс» открывается после прохождения уровня 3-5, и доступ к нему можно получить через . — «Мировой босс» — это еженедельный режим в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567570780",
+   "tur": "oyun",
+   "baslik": "Karanlık Karnaval Geri Dönüyor: Kozmik Kaos Başladı",
+   "ozet": "Hepiniz sabırla beklediniz — en azından çoğunuz; sen değil, evet sen, seni görüyoruz, kıpırdamayı kes — ve artık nihayet o sabırlı bekleyişe son verebilir ve KENDİNİZİ SORGULAMAK gibi çok daha az keyifli bir işe başlayabilirsiniz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570780",
+   "tarih": 1796257501,
+   "kaynak": "Dota 2",
+   "oyunId": 570,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "The Dark Carnival Returns: Cosmic Chaos is Here",
+     "ozet": "You've all waited patiently -- most of you, anyway, not you, yes you, we see you, stop fidgeting -- and now you can finally stop all that patient waiting and begin the considerably less pleasant business of QUESTIONING YOUR OWN…"
+    },
+    "tr": {
+     "baslik": "Karanlık Karnaval Geri Dönüyor: Kozmik Kaos Başladı",
+     "ozet": "Hepiniz sabırla beklediniz — en azından çoğunuz; sen değil, evet sen, seni görüyoruz, kıpırdamayı kes — ve artık nihayet o sabırlı bekleyişe son verebilir ve KENDİNİZİ SORGULAMAK gibi çok daha az keyifli bir işe başlayabilirsiniz…"
+    },
+    "es": {
+     "baslik": "Vuelve «The Dark Carnival»: «Cosmic Chaos» ya está aquí",
+     "ozet": "Todos habéis esperado pacientemente —la mayoría de vosotros, al menos; tú no, sí, tú, te vemos, deja de moverlas de un lado a otro— y ahora por fin podéis dejar de lado toda esa espera paciente y empezar con la tarea, considerablemente menos agradable, de CUESTIONAR VUESTRO PROPIO…"
+    },
+    "pt": {
+     "baslik": "O Dark Carnival está de volta: o Caos Cósmico chegou",
+     "ozet": "Todos vocês esperaram pacientemente — a maioria de vocês, pelo menos; não você, sim, você, estamos de olho em você, pare de se mexer — e agora podem finalmente deixar de lado toda essa espera paciente e começar a tarefa consideravelmente menos agradável de QUESTIONAR SEUS PRÓPRIOS…"
+    },
+    "de": {
+     "baslik": "Der „Dark Carnival“ kehrt zurück: „Cosmic Chaos“ ist da",
+     "ozet": "Ihr habt alle geduldig gewartet – zumindest die meisten von euch, nicht du, ja, du, wir haben dich gesehen, hör auf, herumzuzappeln – und jetzt könnt ihr endlich mit dem geduldigen Warten aufhören und mit der deutlich unangenehmeren Aufgabe beginnen, EURE EIGENEN…"
+    },
+    "fr": {
+     "baslik": "Le retour du Dark Carnival : le chaos cosmique est là",
+     "ozet": "Vous avez tous attendu patiemment — la plupart d’entre vous, en tout cas, pas toi, oui toi, on te voit, arrête de gigoter — et maintenant, vous pouvez enfin mettre fin à toute cette attente patiente et vous lancer dans cette tâche nettement moins agréable qui consiste à REMETTRE EN QUESTION VOTRE PROPRE…"
+    },
+    "ru": {
+     "baslik": "«Тёмный карнавал» возвращается: наступил «Космический хаос»",
+     "ozet": "Вы все терпеливо ждали — по крайней мере, большинство из вас, а не ты, да, именно ты, мы тебя видим, хватит ерзать — и теперь вы, наконец, можете положить конец всему этому терпеливому ожиданию и приступить к гораздо менее приятному делу — ПОДВЕРГНУТЬ СОМНЕНИЮ СВОИ СОБСТВЕННЫЕ…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851095567570472",
    "tur": "oyun",
@@ -220,8 +607,8 @@
   {
    "id": "steam-1851095567567731",
    "tur": "oyun",
-   "baslik": "3 Aralık Planlı Bakım",
-   "ozet": "Merhaba, biz SUPERCAT. Desktop Wallet Heroes'da planlı bir bakım çalışması gerçekleştirilecektir. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki ayrıntıları ve zaman çizelgesini inceleyin. ⏰ Bakım Zaman Çizelgesi - 3 Aralık 2026 10:00 ~ 12:00…",
+   "baslik": "3 Aralık Planlı Bakım (Tamamlandı)",
+   "ozet": "Merhaba, ben SUPERCAT. Bakım çalışmaları tamamlandı ve oyun artık oynanabilir durumda! Merhaba, ben SUPERCAT. Desktop Wallet Heroes'da planlı bir bakım çalışması yapılacak. Bakım süresince oyuna erişim mümkün olmayacak, bu nedenle lütfen…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567731",
    "tarih": 1796204231,
    "kaynak": "Desktop Wallet Heroes",
@@ -230,32 +617,32 @@
    "orijinal": "en",
    "diller": {
     "en": {
-     "baslik": "12/3 Scheduled Maintenance",
-     "ozet": "Hello, this is SUPERCAT. Desktop Wallet Heroes will undergo scheduled maintenance. The game will be unavailable during maintenance, so please check the details and schedule below. ⏰ Maintenance Schedule - 2026/12/3 10:00 ~ 12:00…"
+     "baslik": "12/3 Scheduled Maintenance (Complete)",
+     "ozet": "Hello, this is SUPERCAT. Maintenance has been completed, and the game is now available! Hello, this is SUPERCAT. Desktop Wallet Heroes will undergo scheduled maintenance. The game will be unavailable during maintenance, so please…"
     },
     "tr": {
-     "baslik": "3 Aralık Planlı Bakım",
-     "ozet": "Merhaba, biz SUPERCAT. Desktop Wallet Heroes'da planlı bir bakım çalışması gerçekleştirilecektir. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki ayrıntıları ve zaman çizelgesini inceleyin. ⏰ Bakım Zaman Çizelgesi - 3 Aralık 2026 10:00 ~ 12:00…"
+     "baslik": "3 Aralık Planlı Bakım (Tamamlandı)",
+     "ozet": "Merhaba, ben SUPERCAT. Bakım çalışmaları tamamlandı ve oyun artık oynanabilir durumda! Merhaba, ben SUPERCAT. Desktop Wallet Heroes'da planlı bir bakım çalışması yapılacak. Bakım süresince oyuna erişim mümkün olmayacak, bu nedenle lütfen…"
     },
     "es": {
-     "baslik": "3 de diciembre: mantenimiento programado",
-     "ozet": "Hola, somos SUPERCAT. «Desktop Wallet Heroes» va a someterse a un mantenimiento programado. El juego no estará disponible durante el mantenimiento, así que consulta los detalles y el horario a continuación. ⏰ Horario de mantenimiento: 3 de diciembre de 2026, de 10:00 a 12:00…"
+     "baslik": "3 de diciembre: Mantenimiento programado (finalizado)",
+     "ozet": "Hola, soy SUPERCAT. ¡El mantenimiento ha finalizado y el juego ya está disponible! Hola, soy SUPERCAT. «Desktop Wallet Heroes» va a someterse a un mantenimiento programado. El juego no estará disponible durante el mantenimiento, así que por favor…"
     },
     "pt": {
-     "baslik": "3/12 Manutenção programada",
-     "ozet": "Olá, aqui é a SUPERCAT. O jogo “Desktop Wallet Heroes” passará por uma manutenção programada. O jogo ficará indisponível durante a manutenção; portanto, verifique os detalhes e o cronograma abaixo. ⏰ Cronograma de manutenção – 3 de dezembro de 2026, das 10h às 12h…"
+     "baslik": "3/12 Manutenção programada (concluída)",
+     "ozet": "Olá, aqui é a SUPERCAT. A manutenção foi concluída, e o jogo já está disponível! Olá, aqui é a SUPERCAT. O Desktop Wallet Heroes passará por uma manutenção programada. O jogo ficará indisponível durante a manutenção, portanto, por favor…"
     },
     "de": {
-     "baslik": "03.12. Geplante Wartungsarbeiten",
-     "ozet": "Hallo, hier ist SUPERCAT. Bei „Desktop Wallet Heroes“ finden planmäßige Wartungsarbeiten statt. Das Spiel wird während der Wartungsarbeiten nicht verfügbar sein. Bitte beachtet daher die unten stehenden Details und den Zeitplan. ⏰ Wartungszeitplan – 3. Dezember 2026, 10:00 Uhr bis 12:00 Uhr…"
+     "baslik": "03.12. Geplante Wartungsarbeiten (abgeschlossen)",
+     "ozet": "Hallo, hier ist SUPERCAT. Die Wartungsarbeiten sind abgeschlossen, und das Spiel ist nun wieder verfügbar! Hallo, hier ist SUPERCAT. Bei „Desktop Wallet Heroes“ finden planmäßige Wartungsarbeiten statt. Das Spiel ist während der Wartungsarbeiten nicht verfügbar, daher bitten wir euch…"
     },
     "fr": {
-     "baslik": "3 décembre : maintenance programmée",
-     "ozet": "Bonjour, ici SUPERCAT. « Desktop Wallet Heroes » fera l'objet d'une maintenance programmée. Le jeu ne sera pas disponible pendant la maintenance ; veuillez donc consulter les détails et le calendrier ci-dessous. ⏰ Calendrier de maintenance - 3 décembre 2026, de 10 h à 12 h…"
+     "baslik": "3 décembre : maintenance programmée (terminée)",
+     "ozet": "Bonjour, ici SUPERCAT. La maintenance est terminée, et le jeu est à nouveau disponible ! Bonjour, ici SUPERCAT. Desktop Wallet Heroes va faire l'objet d'une maintenance programmée. Le jeu ne sera pas disponible pendant la maintenance, alors veuillez…"
     },
     "ru": {
-     "baslik": "3 декабря — Плановое техническое обслуживание",
-     "ozet": "Здравствуйте, это SUPERCAT. В игре «Desktop Wallet Heroes» будут проводиться плановые технические работы. Во время технических работ игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с подробностями и расписанием ниже. ⏰ Расписание технических работ — 3 декабря 2026 г., с 10:00 до 12:00…"
+     "baslik": "3 декабря — Плановое техническое обслуживание (завершено)",
+     "ozet": "Здравствуйте, это SUPERCAT. Техническое обслуживание завершено, и игра снова доступна! Здравствуйте, это SUPERCAT. В игре «Desktop Wallet Heroes» будет проводиться плановое техническое обслуживание. Во время технического обслуживания игра будет недоступна, поэтому, пожалуйста…"
     }
    },
    "ceviri": true
@@ -4760,390 +5147,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1849458702694565",
-   "tur": "oyun",
-   "baslik": "Y11S4 TASARIMCININ NOTLARI",
-   "ozet": "Y11S4 TASARIMCI NOTLARI Tasarımcı Notları’nın bu son sayısında, “Operation Vital Signal” güncellemesiyle getirilen dengeleme değişikliklerini daha ayrıntılı olarak inceleyeceğiz. WIN DELTA VS. PRESENCE VE EN İYİ OPERATÖRLERİN YASAKLARI WIN DELTA VS. PRESENCE WIN…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702694565",
-   "tarih": 1794935638,
-   "kaynak": "Tom Clancy's Rainbow Six Siege",
-   "oyunId": 359550,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Y11S4 DESIGNER'S NOTES",
-     "ozet": "Y11S4 DESIGNER'S NOTES In this latest edition of Designer’s Notes, we'll take a deeper dive into the balancing changes introduced in Operation Vital Signal. WIN DELTA VS. PRESENCE AND TOP OPERATOR BANS WIN DELTA VS. PRESENCE WIN…"
-    },
-    "tr": {
-     "baslik": "Y11S4 TASARIMCININ NOTLARI",
-     "ozet": "Y11S4 TASARIMCI NOTLARI Tasarımcı Notları’nın bu son sayısında, “Operation Vital Signal” güncellemesiyle getirilen dengeleme değişikliklerini daha ayrıntılı olarak inceleyeceğiz. WIN DELTA VS. PRESENCE VE EN İYİ OPERATÖRLERİN YASAKLARI WIN DELTA VS. PRESENCE WIN…"
-    },
-    "es": {
-     "baslik": "NOTAS DEL DISEÑADOR DEL MODELO Y11S4",
-     "ozet": "NOTAS DEL DISEÑADOR DE Y11S4: En esta última edición de «Notas del diseñador», analizaremos en profundidad los cambios de equilibrio introducidos en la Operación «Vital Signal». WIN DELTA VS. PRESENCE Y PROHIBICIONES DE LOS MEJORES OPERADORES WIN DELTA VS. PRESENCE WIN…"
-    },
-    "pt": {
-     "baslik": "NOTAS DO DESIGNER DO Y11S4",
-     "ozet": "NOTAS DO DESENHISTA Y11S4 Nesta última edição das Notas do Desenhista, vamos nos aprofundar nas mudanças de equilíbrio introduzidas na Operação Sinal Vital. WIN DELTA VS. PRESENCE E PROIBIÇÕES DOS MELHORES OPERADORES WIN DELTA VS. PRESENCE WIN…"
-    },
-    "de": {
-     "baslik": "Y11S4 – ANMERKUNGEN DES DESIGNERS",
-     "ozet": "Y11S4 DESIGNER’S NOTES In dieser neuesten Ausgabe von „Designer’s Notes“ werden wir uns eingehender mit den in „Operation Vital Signal“ eingeführten Änderungen am Balancing befassen. WIN DELTA VS. PRESENCE UND DIE SPITZEN-OPERATOR-SPERREN WIN DELTA VS. PRESENCE WIN…"
-    },
-    "fr": {
-     "baslik": "Y11S4 : NOTES DU CRÉATEUR",
-     "ozet": "Y11S4 NOTES DU CONCEPTEUR Dans cette nouvelle édition des « Notes du concepteur », nous allons examiner plus en détail les modifications d’équilibrage introduites dans l’opération « Vital Signal ». WIN DELTA CONTRE PRESENCE ET INTERDICTIONS DES MEILLEURS OPÉRATEURS WIN DELTA CONTRE PRESENCE WIN…"
-    },
-    "ru": {
-     "baslik": "Y11S4: ЗАМЕТКИ ДИЗАЙНЕРА",
-     "ozet": "Y11S4 ЗАМЕТКИ РАЗРАБОТЧИКОВ В этом новом выпуске «Заметок разработчиков» мы подробнее рассмотрим изменения баланса, введенные в обновлении «Операция „Жизненный сигнал“». «WIN DELTA» ПРОТИВ «PRESENCE» И ЗАПРЕТЫ НА ЛУЧШИХ ОПЕРАТОРОВ «WIN DELTA» ПРОТИВ «PRESENCE» «WIN»…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849458702694300",
-   "tur": "oyun",
-   "baslik": "Battlefield Topluluk Anketi – Casino Heist",
-   "ozet": "Şu anda yayında olan düzenli Topluluk Anketimiz aracılığıyla, Battlefield 6’nın en son aşaması olan “Casino Heist” ile ilgili deneyimlerinizi öğrenmek istiyoruz. Bu anketler, Battlefield oynama deneyiminin genelini anlamamıza yardımcı oluyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702694300",
-   "tarih": 1794931695,
-   "kaynak": "Battlefield™ 6",
-   "oyunId": 2807960,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Battlefield Community Survey – Casino Heist",
-     "ozet": "We'd like to hear how your experience has been with Battlefield 6's latest phase, Casino Heist, via our regular Community Survey, which is now live. These surveys help us understand the overall experience of playing Battlefield…"
-    },
-    "tr": {
-     "baslik": "Battlefield Topluluk Anketi – Casino Heist",
-     "ozet": "Şu anda yayında olan düzenli Topluluk Anketimiz aracılığıyla, Battlefield 6’nın en son aşaması olan “Casino Heist” ile ilgili deneyimlerinizi öğrenmek istiyoruz. Bu anketler, Battlefield oynama deneyiminin genelini anlamamıza yardımcı oluyor…"
-    },
-    "es": {
-     "baslik": "Encuesta a la comunidad de Battlefield: «Casino Heist»",
-     "ozet": "Nos gustaría saber cómo ha sido tu experiencia con la última fase de Battlefield 6, «Casino Heist», a través de nuestra encuesta habitual a la comunidad, que ya está disponible. Estas encuestas nos ayudan a comprender la experiencia general de jugar a Battlefield…"
-    },
-    "pt": {
-     "baslik": "Pesquisa com a Comunidade do Battlefield – Casino Heist",
-     "ozet": "Gostaríamos de saber como tem sido a sua experiência com a fase mais recente do Battlefield 6, “Casino Heist”, por meio da nossa pesquisa de comunidade regular, que já está disponível. Essas pesquisas nos ajudam a entender a experiência geral de jogar o Battlefield…"
-    },
-    "de": {
-     "baslik": "Battlefield-Community-Umfrage – Casino-Raubüberfall",
-     "ozet": "Wir würden gerne erfahren, wie euch die neueste Phase von „Battlefield 6“, „Casino Heist“, gefallen hat. Dazu könnt ihr an unserer regelmäßigen Community-Umfrage teilnehmen, die ab sofort verfügbar ist. Diese Umfragen helfen uns dabei, ein Bild vom Gesamterlebnis beim Spielen von „Battlefield“ zu gewinnen …"
-    },
-    "fr": {
-     "baslik": "Enquête auprès de la communauté Battlefield – Le braquage du casino",
-     "ozet": "Nous aimerions connaître votre avis sur la dernière phase de Battlefield 6, « Casino Heist », dans le cadre de notre enquête communautaire régulière, désormais disponible. Ces enquêtes nous aident à mieux comprendre l'expérience globale offerte par Battlefield…"
-    },
-    "ru": {
-     "baslik": "Опрос сообщества Battlefield — «Ограбление казино»",
-     "ozet": "Мы хотели бы узнать, как вам понравился последний этап Battlefield 6 — «Ограбление казино» — в рамках нашего регулярного опроса сообщества, который уже запущен. Эти опросы помогают нам понять, какое общее впечатление оставляет игра в Battlefield…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849458702691162",
-   "tur": "oyun",
-   "baslik": "Operasyon Duyurusu 1.0.2: Steam Deck ve Demo Güncellemesi",
-   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.2 ve demo güncellemesi Sayın Envanter Sorumlusu, bu güncellemeyle birlikte Steam Deck’teki ve oyun kumandalarıyla yapılan kontroller çok daha sorunsuz çalışıyor. Ayrıca toplar artık…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702691162",
-   "tarih": 1794859383,
-   "kaynak": "Playrooms",
-   "oyunId": 5037510,
-   "dil": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "Operasyon Duyurusu 1.0.2: Steam Deck ve Demo Güncellemesi",
-     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.2 ve demo güncellemesi Sayın Envanter Sorumlusu, bu güncellemeyle birlikte Steam Deck’teki ve oyun kumandalarıyla yapılan kontroller çok daha sorunsuz çalışıyor. Ayrıca toplar artık…"
-    },
-    "en": {
-     "baslik": "Operation Announcement 1.0.2: Steam Deck and Demo Update",
-     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.2, and demo update Dear Inventory Manager, With this update, controls on the Steam Deck and with game controllers work much more smoothly. Also, the balls now…"
-    },
-    "es": {
-     "baslik": "Anuncio de la operación 1.0.2: Actualización de Steam Deck y la demo",
-     "ozet": "Remitente: Gestión de instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.2 y actualización de la demo Estimado responsable de inventario: con esta actualización, los controles en Steam Deck y con los mandos de videojuegos funcionan mucho mejor. Además, las bolas ahora…"
-    },
-    "pt": {
-     "baslik": "Anúncio de Operação 1.0.2: Atualização para o Steam Deck e a versão demo",
-     "ozet": "Remetente: Administração das Instalações Assunto: Trabalhos de manutenção, versão 1.0.2 e atualização da versão demo Prezado Responsável pelo Inventário, com esta atualização, os controles no Steam Deck e aqueles realizados com os controles de videogame funcionam de maneira muito mais suave. Além disso, as bolas agora…"
-    },
-    "de": {
-     "baslik": "Ankündigung zur Version 1.0.2: Steam Deck und Demo-Update",
-     "ozet": "Absender: Anlagenverwaltung Betreff: Wartungsarbeiten, Version 1.0.2 und Demo-Update Sehr geehrter Inventarverantwortlicher, mit diesem Update funktionieren die Steuerungen auf dem Steam Deck und über die Gamepads wesentlich reibungsloser. Außerdem rollen die Bälle nun…"
-    },
-    "fr": {
-     "baslik": "Annonce de mise à jour 1.0.2 : mise à jour concernant le Steam Deck et la démo",
-     "ozet": "Expéditeur : Gestion des installations Objet : Travaux de maintenance, version 1.0.2 et mise à jour de la démo Cher responsable des stocks, grâce à cette mise à jour, les commandes sur Steam Deck et celles effectuées à l'aide des manettes de jeu fonctionnent désormais de manière beaucoup plus fluide. De plus, les balles…"
-    },
-    "ru": {
-     "baslik": "Объявление об обновлении 1.0.2: обновление для Steam Deck и демо-версии",
-     "ozet": "Отправитель: Управление объектом Тема: Работы по техническому обслуживанию, версия 1.0.2 и обновление демо-версии Уважаемый ответственный за инвентарь! Благодаря этому обновлению управление на Steam Deck и с помощью игровых контроллеров работает гораздо более стабильно. Кроме того, шары теперь…"
-    }
-   },
-   "orijinal": "tr"
-  },
-  {
-   "id": "steam-1849458702691114",
-   "tur": "oyun",
-   "baslik": "PEAK ÜRÜN İNDİRİMİ",
-   "ozet": "Selam İzciler!! Umarız konsollarda tüm arkadaşlarınızla çapraz platform oyun keyfini yaşıyorsunuzdur. Arkadaşlarınızı uçurumdan aşağı ittiğiniz pek çok video gördük, bu da her şeyin yolunda gittiğini gösteriyor. Tatil sezonu yaklaşırken, biz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702691114",
-   "tarih": 1794858212,
-   "kaynak": "PEAK",
-   "oyunId": 3527290,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "PEAK MERCH SALE",
-     "ozet": "Hey Scouts!! We hope you've been enjoying crossplay with all of your friends on consoles. We've seen a lot of clips of you kicking your fellow scouts off cliffs so we can tell it's going well. As the holiday season approaches, we…"
-    },
-    "tr": {
-     "baslik": "PEAK ÜRÜN İNDİRİMİ",
-     "ozet": "Selam İzciler!! Umarız konsollarda tüm arkadaşlarınızla çapraz platform oyun keyfini yaşıyorsunuzdur. Arkadaşlarınızı uçurumdan aşağı ittiğiniz pek çok video gördük, bu da her şeyin yolunda gittiğini gösteriyor. Tatil sezonu yaklaşırken, biz…"
-    },
-    "es": {
-     "baslik": "REBAJAS DE PEAK MERCH",
-     "ozet": "¡¡Hola, Scouts!! Esperamos que hayáis estado disfrutando del juego cruzado con todos vuestros amigos en las consolas. Hemos visto un montón de vídeos en los que empujáis a vuestros compañeros Scouts por los acantilados, así que sabemos que todo va bien. Ahora que se acercan las fiestas, nosotros…"
-    },
-    "pt": {
-     "baslik": "PROMOÇÃO DE PRODUTOS DA PEAK",
-     "ozet": "E aí, escoteiros!! Esperamos que vocês estejam curtindo o crossplay com todos os seus amigos nos consoles. Vimos vários vídeos de vocês jogando seus colegas escoteiros de penhascos, então dá pra perceber que tá tudo indo bem. Com a aproximação das festas de fim de ano, nós…"
-    },
-    "de": {
-     "baslik": "PEAK MERCH-SALE",
-     "ozet": "Hallo Scouts!! Wir hoffen, ihr habt Spaß am Crossplay mit all euren Freunden auf den Konsolen. Wir haben viele Clips gesehen, in denen ihr eure Scout-Kollegen von Klippen stoßt – daran erkennen wir, dass es gut läuft. Da die Weihnachtszeit näher rückt, werden wir…"
-    },
-    "fr": {
-     "baslik": "SOLDES EXCEPTIONNELS PEAK MERCH",
-     "ozet": "Salut les Scouts !! On espère que vous profitez bien du crossplay avec tous vos amis sur consoles. On a vu plein de vidéos où vous poussez vos camarades Scouts du haut des falaises, donc on voit bien que ça se passe bien. À l'approche des fêtes de fin d'année, on…"
-    },
-    "ru": {
-     "baslik": "РАСПРОДАЖА ТОВАРОВ PEAK MERCH",
-     "ozet": "Привет, скауты!! Надеемся, вам нравится кроссплатформенная игра со всеми вашими друзьями на консолях. Мы видели много роликов, где вы сбрасываете своих товарищей-скаутов со скал, так что можно сказать, что всё идёт хорошо. В преддверии праздников мы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849458702687588",
-   "tur": "oyun",
-   "baslik": "Not: Aralık Ayı Nöbet Çizelgesi",
-   "ozet": "Gönderen: Vardiya Şefi Wendberger Konu: İşgücü Hedefi Değerlendirmesi Sayın Envanter Bakım Uzmanı, işgücü hedefi değerlendirilmiştir. Lütfen dikkate alınız. Sonuçlar [*] Hedef: 20 milyar top [/*][*] Depolanan: 12…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702687588",
-   "tarih": 1794783946,
-   "kaynak": "Playrooms",
-   "oyunId": 5037510,
-   "dil": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "Not: Aralık Ayı Nöbet Çizelgesi",
-     "ozet": "Gönderen: Vardiya Şefi Wendberger Konu: İşgücü Hedefi Değerlendirmesi Sayın Envanter Bakım Uzmanı, işgücü hedefi değerlendirilmiştir. Lütfen dikkate alınız. Sonuçlar [*] Hedef: 20 milyar top [/*][*] Depolanan: 12…"
-    },
-    "en": {
-     "baslik": "Note: December Duty Schedule",
-     "ozet": "From: Shift Supervisor Wendberger Subject: Workforce Target Assessment Dear Inventory Maintenance Specialist, the workforce target has been assessed. Please take note. Results [*] Target: 20 billion balls [/*][*] Stocked: 12…"
-    },
-    "es": {
-     "baslik": "Nota: Horario de guardias del mes de diciembre",
-     "ozet": "Remitente: Jefe de turno Wendberger Asunto: Evaluación del objetivo de plantilla Estimado especialista en mantenimiento de inventario: se ha evaluado el objetivo de plantilla. Por favor, téngalo en cuenta. Resultados [*] Objetivo: 20 000 millones de bolas [/*][*] Almacenadas: 12…"
-    },
-    "pt": {
-     "baslik": "Nota: Tabela de plantões do mês de dezembro",
-     "ozet": "Remetente: Chefe de Turno Wendberger Assunto: Avaliação da Meta de Mão de Obra Prezado Especialista em Manutenção de Estoque, a meta de mão de obra foi avaliada. Por favor, tome conhecimento. Resultados [*] Meta: 20 bilhões de bolas [/*][*] Estocadas: 12…"
-    },
-    "de": {
-     "baslik": "Hinweis: Dienstplan für den Monat Dezember",
-     "ozet": "Absender: Schichtleiter Wendberger Betreff: Bewertung des Personalbedarfs Sehr geehrter Inventar- und Wartungsspezialist, der Personalbedarf wurde bewertet. Bitte beachten Sie dies. Ergebnisse [*] Ziel: 20 Milliarden Kugeln [/*][*] Lagerbestand: 12…"
-    },
-    "fr": {
-     "baslik": "Remarque : Tableau des permanences du mois de décembre",
-     "ozet": "Expéditeur : Chef d'équipe Wendberger Objet : Évaluation des objectifs en matière d'effectifs Cher spécialiste de la gestion des stocks, l'évaluation des objectifs en matière d'effectifs a été effectuée. Veuillez en prendre connaissance. Résultats [*] Objectif : 20 milliards de balles [/*][*] Stock : 12…"
-    },
-    "ru": {
-     "baslik": "Примечание: График дежурств на декабрь",
-     "ozet": "Отправитель: Начальник смены Вендбергер Тема: Оценка плановых показателей по численности персонала Уважаемый специалист по инвентаризации и техническому обслуживанию, проведена оценка плановых показателей по численности персонала. Просьба принять это к сведению. Результаты [*] Цель: 20 миллиардов шаров [/*][*] На складе: 12…"
-    }
-   },
-   "orijinal": "tr"
-  },
-  {
-   "id": "steam-1849458702686619",
-   "tur": "oyun",
-   "baslik": "“Vital Signal” Operasyonu Ortaya Çıktı",
-   "ozet": "Daha Güçlü Bir Siege Deneyimi: “Operation Vital Signal” güncellemesi, Siege’de önemli iyileştirmeler getiriyor. Yeniden düzenlenmiş Doc’u, Solo/Duo ve Flex Sıralamalı oyun listelerini, yeni MBZ-19’u, Banka güncellemesini, modernize edilmiş haritaları ve daha fazlasını keşfedin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702686619",
-   "tarih": 1794758428,
-   "kaynak": "Tom Clancy's Rainbow Six Siege",
-   "oyunId": 359550,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Operation Vital Signal Revealed",
-     "ozet": "A Stronger Siege Experience Operation Vital Signal delivers meaningful improvements across Siege. Discover the Doc remaster, Solo/Duo and Flex Ranked playlists, the new MBZ-19, a Bank update, modernized maps, and more arriving on…"
-    },
-    "tr": {
-     "baslik": "“Vital Signal” Operasyonu Ortaya Çıktı",
-     "ozet": "Daha Güçlü Bir Siege Deneyimi: “Operation Vital Signal” güncellemesi, Siege’de önemli iyileştirmeler getiriyor. Yeniden düzenlenmiş Doc’u, Solo/Duo ve Flex Sıralamalı oyun listelerini, yeni MBZ-19’u, Banka güncellemesini, modernize edilmiş haritaları ve daha fazlasını keşfedin…"
-    },
-    "es": {
-     "baslik": "Se desvela la operación «Vital Signal»",
-     "ozet": "Una experiencia de «Siege» más intensa: la operación «Vital Signal» aporta mejoras significativas en todo el modo «Siege». Descubre la versión remasterizada de «Doc», las listas de juego clasificatorias «Solo», «Duo» y «Flex», el nuevo MBZ-19, una actualización del «Bank», mapas modernizados y mucho más, que llegarán el…"
-    },
-    "pt": {
-     "baslik": "Operação “Sinal Vital” revelada",
-     "ozet": "Uma experiência de Siege ainda mais intensa: a Operação Vital Signal traz melhorias significativas em todo o Siege. Descubra a versão remasterizada do Doc, as listas de jogo ranqueadas Solo/Duo e Flex, o novo MBZ-19, uma atualização do Banco, mapas modernizados e muito mais, chegando em…"
-    },
-    "de": {
-     "baslik": "Operation „Vital Signal“ enthüllt",
-     "ozet": "Ein noch intensiveres „Siege“-Erlebnis: „Operation Vital Signal“ bringt bedeutende Verbesserungen für den gesamten „Siege“-Modus. Entdeckt die überarbeitete „Doc“-Karte, die Ranglisten-Spiellisten „Solo“, „Duo“ und „Flex“, den neuen MBZ-19, ein Update für die Bank, modernisierte Karten und vieles mehr – ab …"
-    },
-    "fr": {
-     "baslik": "L'opération « Vital Signal » dévoilée",
-     "ozet": "Une expérience « Siège » encore plus intense : l’opération « Vital Signal » apporte des améliorations significatives à l’ensemble du mode « Siège ». Découvrez la version remasterisée de « Doc », les listes de jeu classées Solo/Duo et Flex, le nouveau MBZ-19, une mise à jour de la Banque, des cartes modernisées et bien d’autres nouveautés à découvrir dès…"
-    },
-    "ru": {
-     "baslik": "Раскрыты подробности операции «Vital Signal»",
-     "ozet": "Еще более захватывающий игровой процесс в режиме «Осада». Операция «Vital Signal» приносит значительные улучшения во всех аспектах режима «Осада». Откройте для себя обновленную версию «Doc», рейтинговые списки «Solo», «Duo» и «Flex», новый танк MBZ-19, обновление «Bank», модернизированные карты и многое другое, что появится…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849192144187890",
-   "tur": "oyun",
-   "baslik": "70.000'den Fazla Satılan Kopya ve Kesinlikle Beğeneceğiniz Bir Paket!",
-   "ozet": "Selam yeni üyeler! 70.000’den fazla kopya satıldı. YEDİMİSYAT BİN! 🔥 Bizimle birlikte paketleri açtığınız için çok teşekkür ederiz! Rip It! Card Collector, 13-20 Kasım tarihleri arasında düzenlenen Tidy Up Showcase etkinliğinin bir parçası! Düzen ve temizliğin her yönünü kutlamak için…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144187890",
-   "tarih": 1794585569,
-   "kaynak": "Rip It! Card Collector",
-   "oyunId": 5088440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "70K+ Copies Sold & A Bundle You'll Dig!",
-     "ozet": "Hey recruits! 70,000+ copies sold. SEVENTY. THOUSAND! 🔥 Thank you so much for opening packs with us! Rip It! Card Collector is part of the Tidy Up Showcase , running from November 13-20th! To celebrate all things neat and tidy…"
-    },
-    "tr": {
-     "baslik": "70.000'den Fazla Satılan Kopya ve Kesinlikle Beğeneceğiniz Bir Paket!",
-     "ozet": "Selam yeni üyeler! 70.000’den fazla kopya satıldı. YEDİMİSYAT BİN! 🔥 Bizimle birlikte paketleri açtığınız için çok teşekkür ederiz! Rip It! Card Collector, 13-20 Kasım tarihleri arasında düzenlenen Tidy Up Showcase etkinliğinin bir parçası! Düzen ve temizliğin her yönünü kutlamak için…"
-    },
-    "es": {
-     "baslik": "¡Más de 70 000 ejemplares vendidos y un pack que te va a encantar!",
-     "ozet": "¡Hola, novatos! Más de 70 000 ejemplares vendidos. ¡SETENTA MIL! 🔥 ¡Muchísimas gracias por abrir sobres con nosotros! «Rip It! Card Collector» forma parte del «Tidy Up Showcase», que se celebra del 13 al 20 de noviembre. Para celebrar todo lo relacionado con el orden y la limpieza…"
-    },
-    "pt": {
-     "baslik": "Mais de 70 mil exemplares vendidos e um pacote que você vai adorar!",
-     "ozet": "E aí, novatos! Mais de 70.000 exemplares vendidos. SETENTA MIL! 🔥 Muito obrigado por abrirem pacotes conosco! O “Rip It! Card Collector” faz parte da Tidy Up Showcase, que acontece de 13 a 20 de novembro! Para comemorar tudo o que é organizado e arrumado…"
-    },
-    "de": {
-     "baslik": "Über 70.000 verkaufte Exemplare – und ein Paket, das dir gefallen wird!",
-     "ozet": "Hallo, ihr Neulinge! Über 70.000 verkaufte Exemplare. SIEBZIGTAUSEND! 🔥 Vielen Dank, dass ihr mit uns die Päckchen öffnet! „Rip It! Card Collector“ ist Teil des „Tidy Up Showcase“, der vom 13. bis 20. November stattfindet! Um alles zu feiern, was ordentlich und aufgeräumt ist…"
-    },
-    "fr": {
-     "baslik": "Plus de 70 000 exemplaires vendus et un pack qui va vous plaire !",
-     "ozet": "Salut les recrues ! Plus de 70 000 exemplaires vendus. SOIXANTE-DIX MILLE ! 🔥 Un grand merci d’avoir ouvert des paquets avec nous ! « Rip It ! Card Collector » fait partie de la vitrine « Tidy Up », qui se déroule du 13 au 20 novembre ! Pour célébrer tout ce qui est propre et bien rangé…"
-    },
-    "ru": {
-     "baslik": "Продано более 70 тысяч экземпляров — и набор, который вам понравится!",
-     "ozet": "Привет, новички! Продано более 70 000 экземпляров. СЕМЬДЕСЯТ ТЫСЯЧ! 🔥 Огромное спасибо, что открываете пачки вместе с нами! Rip It! Card Collector — часть акции «Tidy Up Showcase», которая проходит с 13 по 20 ноября! Чтобы отпраздновать всё, что связано с порядком и чистотой…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849192144184520",
-   "tur": "oyun",
-   "baslik": "3.26.3.15 Güncelleme Notları",
-   "ozet": "Düzeltildi [*] Hile yapanların, uyumlu kalibreye sahip silah eklentilerini yanlış türdeki yuvalara yerleştirmesini engellendi. (Teşekkürler Jdance ve Karma!) [/*] Hatırlatmak isteriz ki, beklenmedik sunucu davetlerini kabul ederken veya sunuculara katılırken lütfen dikkatli olun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144184520",
-   "tarih": 1794515744,
-   "kaynak": "Unturned",
-   "oyunId": 304930,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "3.26.3.15 Patch Notes",
-     "ozet": "Fixed [*] Prevent cheats from moving gun attachments of compatible caliber into slots of wrong type. (Thanks Jdance and Karma!) [/*] As a reminder, please use caution when accepting unexpected server invites or joining servers…"
-    },
-    "tr": {
-     "baslik": "3.26.3.15 Güncelleme Notları",
-     "ozet": "Düzeltildi [*] Hile yapanların, uyumlu kalibreye sahip silah eklentilerini yanlış türdeki yuvalara yerleştirmesini engellendi. (Teşekkürler Jdance ve Karma!) [/*] Hatırlatmak isteriz ki, beklenmedik sunucu davetlerini kabul ederken veya sunuculara katılırken lütfen dikkatli olun…"
-    },
-    "es": {
-     "baslik": "3.26.3.15 Notas de la actualización",
-     "ozet": "Corregido [*] Se ha evitado que los tramposos coloquen accesorios de armas de calibre compatible en ranuras del tipo incorrecto. (¡Gracias, Jdance y Karma!) [/*] Os recordamos que debéis tener cuidado al aceptar invitaciones inesperadas a servidores o al uniros a ellos…"
-    },
-    "pt": {
-     "baslik": "3.26.3.15 Notas da atualização",
-     "ozet": "Corrigido [*] Impede que trapaceiros coloquem acessórios de armas de calibre compatível em slots do tipo errado. (Obrigado, Jdance e Karma!) [/*] Lembramos que é preciso ter cuidado ao aceitar convites inesperados para servidores ou ao entrar em servidores…"
-    },
-    "de": {
-     "baslik": "3.26.3.15 Patch-Hinweise",
-     "ozet": "Behoben [*] Es wird nun verhindert, dass Cheater Waffenaufsätze kompatiblen Kalibers in Slots falscher Art verschieben. (Danke an Jdance und Karma!) [/*] Zur Erinnerung: Seid bitte vorsichtig, wenn ihr unerwartete Server-Einladungen annehmt oder Servern beitretet…"
-    },
-    "fr": {
-     "baslik": "3.26.3.15 Notes de mise à jour",
-     "ozet": "Corrigé [*] Empêche les tricheurs de placer des accessoires d'arme de calibre compatible dans des emplacements de type incorrect. (Merci à Jdance et Karma !) [/*] Pour rappel, faites preuve de prudence lorsque vous acceptez des invitations inattendues à rejoindre un serveur ou lorsque vous rejoignez des serveurs…"
-    },
-    "ru": {
-     "baslik": "3.26.3.15 Сведения об обновлении",
-     "ozet": "Исправлено [*] Предотвращено использование читов для перемещения насадок на оружие соответствующего калибра в слоты несоответствующего типа. (Спасибо, Jdance и Karma!) [/*] Напоминаем: будьте осторожны при принятии неожиданных приглашений на сервер или при входе на серверы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849192144184005",
-   "tur": "oyun",
-   "baslik": "Yakında Çıkacak Ücretsiz Güncellemeler: Neler Beklenebilir?",
-   "ozet": "Merhaba millet! Yol haritamızın biraz belirsiz olduğu yönündeki geri bildirimlerinizi aldık; işte yaklaşan güncellemelerle ilgili ayrıntılar: Aralık ortası güncellemesi [*] Junker başlangıç senaryosu; Junker ile ilgili bir başlangıç avantajı ve yeni…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144184005",
-   "tarih": 1794506392,
-   "kaynak": "Probably Stolen - Cyberpunk Shopkeeper Sim",
-   "oyunId": 4348910,
-   "dil": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "Yakında Çıkacak Ücretsiz Güncellemeler: Neler Beklenebilir?",
-     "ozet": "Merhaba millet! Yol haritamızın biraz belirsiz olduğu yönündeki geri bildirimlerinizi aldık; işte yaklaşan güncellemelerle ilgili ayrıntılar: Aralık ortası güncellemesi [*] Junker başlangıç senaryosu; Junker ile ilgili bir başlangıç avantajı ve yeni…"
-    },
-    "en": {
-     "baslik": "Upcoming Free Updates: What Can We Expect?",
-     "ozet": "Hi, everyone! We’ve received your feedback that our roadmap is a bit unclear; here are the details on the upcoming updates: Mid-December update [*] Junker starting scenario; a starting advantage related to Junker and new…"
-    },
-    "es": {
-     "baslik": "Próximas actualizaciones gratuitas: ¿qué podemos esperar?",
-     "ozet": "¡Hola a todos! Hemos recibido vuestros comentarios sobre que nuestra hoja de ruta resulta un poco imprecisa; aquí tenéis los detalles sobre las próximas actualizaciones: Actualización de mediados de diciembre [*] Escenario inicial de Junker; una ventaja inicial relacionada con Junker y nuevas…"
-    },
-    "pt": {
-     "baslik": "Atualizações gratuitas que serão lançadas em breve: o que podemos esperar?",
-     "ozet": "Olá, pessoal! Recebemos seus comentários de que nosso roteiro estava um pouco vago; aqui estão os detalhes sobre as atualizações que estão por vir: Atualização de meados de dezembro [*] Cenário inicial do Junker; uma vantagem inicial relacionada ao Junker e novas…"
-    },
-    "de": {
-     "baslik": "Demnächst erscheinende kostenlose Updates: Was ist zu erwarten?",
-     "ozet": "Hallo zusammen! Wir haben euer Feedback erhalten, dass unser Fahrplan etwas unklar sei; hier sind die Details zu den bevorstehenden Updates: Update Mitte Dezember [*] Junker-Startszenario; ein Startvorteil in Bezug auf Junker und neue…"
-    },
-    "fr": {
-     "baslik": "Mises à jour gratuites à venir : à quoi faut-il s'attendre ?",
-     "ozet": "Salut tout le monde ! Nous avons pris note de vos commentaires selon lesquels notre feuille de route manquait un peu de clarté ; voici les détails concernant les mises à jour à venir : mise à jour de mi-décembre [*] scénario de départ Junker ; un avantage de départ lié à Junker et de nouvelles…"
-    },
-    "ru": {
-     "baslik": "Предстоящие бесплатные обновления: чего стоит ожидать?",
-     "ozet": "Привет, ребята! Мы получили ваши отзывы о том, что наш план действий выглядит немного неопределённо; вот подробности о предстоящих обновлениях: обновление в середине декабря [*] — стартовый сценарий с Юнкером; стартовое преимущество, связанное с Юнкером, и новые…"
-    }
-   },
-   "orijinal": "tr"
   }
  ]
 }
