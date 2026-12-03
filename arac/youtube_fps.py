@@ -40,7 +40,6 @@ KANALLAR = {
 GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
 YT = "https://www.googleapis.com/youtube/v3/"
 GEM = "https://generativelanguage.googleapis.com/v1beta/"
-YEDEK_MODEL = "gemini-2.5-flash"      # asıl model meşgulse (503) son deneme bununla
 
 
 # ------------------------------------------------------------------ yardımcılar
@@ -102,6 +101,8 @@ BOLUM_RE = [re.compile(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–—:|]?\s*(.+?)\s
 def bolum_etiketi(metin):
     """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, fg, rt} ya da None"""
     m = metin.lower()
+    if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr|resolution scale \d{3})", m):
+        return None   # Ultra + MSAA gibi uygulamada olmayan ayarlar kullanılmaz
     coz = next((c for r, c in COZ if re.search(r, m)), "yok")
     if coz is None or coz == "yok":
         return None
@@ -293,14 +294,16 @@ class YouTube:
 class Gemini:
     def __init__(self, anahtar, model=None):
         self.anahtar = anahtar
-        self.model = model or os.environ.get("GEMINI_MODEL") or self._model_sec()
+        liste = self._modeller()
+        self.model = model or os.environ.get("GEMINI_MODEL") or (liste[0] if liste else "gemini-flash-latest")
+        self.yedek = next((m for m in liste if m != self.model), "gemini-flash-latest")
 
-    def _model_sec(self):
-        """Hesapta kullanılabilen en yeni 'flash' modeli (lite/tts/image/live hariç)."""
+    def _modeller(self):
+        """Hesapta kullanılabilen 'flash' modelleri, en yeniden eskiye (lite/tts/image/live hariç)."""
         try:
             r = _istek(GEM + "models?pageSize=200", baslik={"x-goog-api-key": self.anahtar}, zaman=60)
         except urllib.error.URLError:
-            return "gemini-2.5-flash"
+            return []
         adaylar = []
         for m in r.get("models", []):
             ad = m["name"].split("/")[-1]
@@ -308,7 +311,7 @@ class Gemini:
                     and not re.search(r"lite|tts|image|live|audio|exp|preview|thinking", ad)):
                 v = re.search(r"gemini-(\d+(?:\.\d+)?)", ad)
                 adaylar.append((float(v.group(1)) if v else 0, "latest" not in ad, -len(ad), ad))
-        return max(adaylar)[3] if adaylar else "gemini-2.5-flash"
+        return [a[3] for a in sorted(adaylar, reverse=True)]
 
     def _sor(self, video_id, istem):
         govde = {
@@ -318,7 +321,7 @@ class Gemini:
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
         r = None
-        for deneme, model in enumerate([self.model, self.model, self.model, YEDEK_MODEL]):
+        for deneme, model in enumerate([self.model, self.model, self.model, self.yedek]):
             try:
                 r = _istek(GEM + f"models/{model}:generateContent", govde,
                            baslik={"x-goog-api-key": self.anahtar}, zaman=900)
@@ -326,6 +329,7 @@ class Gemini:
             except urllib.error.HTTPError as e:
                 if e.code not in (429, 500, 502, 503, 504) or deneme == 3:
                     raise
+                print(f"   Google meşgul ({e.code}), {30 * (deneme + 1)} sn bekleniyor...", flush=True)
                 time.sleep(30 * (deneme + 1))   # Google meşgul: 30, 60, 90 sn bekle, sonra yedek model
         metin = "".join(p.get("text", "") for c in r.get("candidates", [])
                         for p in c.get("content", {}).get("parts", []))
@@ -413,6 +417,17 @@ def sira_kontrol(kayitlar):
                 k["sinirli"] = True
 
 
+def tekillestir(kayitlar):
+    """Aynı videoda aynı ayar birden fazla ölçüldüyse (ör. Ultra ve Ultra + MSAA) en yüksek FPS'li kalır;
+    ek ağır seçenekler (MSAA vb.) hep FPS'i düşürdüğü için standart ayar en yüksek olandır."""
+    en = {}
+    for k in kayitlar:
+        a = (k["video"], k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"])
+        if a not in en or k["fps"] > en[a]["fps"]:
+            en[a] = k
+    return sorted(en.values(), key=lambda k: (k["video"], k["bas"]))
+
+
 # ------------------------------------------------------------------ ana akış
 def calistir(adet=3):
     yt_anahtar, gem_anahtar = os.environ.get("YT_API_KEY"), os.environ.get("GEMINI_API_KEY")
@@ -427,7 +442,7 @@ def calistir(adet=3):
     if butce.get("tarih") != bugun:
         butce = {"tarih": bugun, "saniye": 0}
 
-    rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}`", ""]
+    rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`)", ""]
     yeni = []
     for kanal_id, kanal_ad in KANALLAR.items():
         ids = [i for i in yt.son_videolar(kanal_id, 50) if i not in islenen]
@@ -455,6 +470,8 @@ def calistir(adet=3):
             rapor += ["", baslik, f"Kart: **{gpu}** · İşlemci: {cpu or cpu_ham or '?'} · RAM: {ram or '?'} GB"
                       + ("" if bolumler else " · _bölümleri Gemini videodan buldu_"),
                       "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
+            print(f">> {sum(r.startswith('## ') for r in rapor)}/{adet} okunuyor: {sn['title'][:70]} "
+                  f"({sure // 60} dk)", flush=True)
             try:
                 cevap = gem.oku(vid, bolumler) if bolumler else gem.bul_ve_oku(vid)
                 if not bolumler:
@@ -490,7 +507,7 @@ def calistir(adet=3):
                              f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
 
     eski = {(k["video"], k["bas"]) for k in yeni}
-    olcumler = [k for k in olcumler if (k["video"], k["bas"]) not in eski] + yeni
+    olcumler = tekillestir([k for k in olcumler if (k["video"], k["bas"]) not in eski] + yeni)
     _yaz(OLCUMLER, olcumler)
     _yaz(ISLENEN, sorted(islenen))
     _yaz(BUTCE, butce)
