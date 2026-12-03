@@ -50,7 +50,8 @@ M = {
         "guven_tahmin": "Tahmini · sistem gereksinimlerinden",
         "guven_aciklama": "Tahminler sistem gereksinimlerinden hesaplanır; gerçek ölçümü olan oyunlarda kullanıcıların FPS bildirimleri, benchmark videoları ve geliştirici ölçümleriyle her gün düzeltilir.",
         "cta_baslik": "Kendi bilgisayarın için tam sonuç", "cta_metin": "Kendi ekran kartın, işlemcin, RAM'in ve laptop watt değerinle; DLSS/FSR, 1440p ve yükseltme simülasyonu dahil. Ücretsiz, reklamsız, hesap gerektirmez.",
-        "play": "Google Play'den indir", "ms": "Microsoft Store'dan indir",
+        "play": "Google Play'den indir", "ms": "Microsoft Store'dan indir (Windows)",
+        "play_yakinda": "Android · Google Play'de yakında",
         "benzer": "Benzer oyunlar", "diger_kartlar": "Diğer ekran kartları",
         "kart_baslik": "{kart} Hangi Oyunları Kaldırır? {n} Oyunda FPS",
         "kart_h1": "{kart} hangi oyunları kaldırır?",
@@ -85,7 +86,8 @@ M = {
         "guven_tahmin": "Estimated · from system requirements",
         "guven_aciklama": "Estimates are calculated from system requirements and, for games with real measurements, corrected daily using players' FPS reports, benchmark videos and developer measurements.",
         "cta_baslik": "Exact result for your own PC", "cta_metin": "With your own graphics card, CPU, RAM and laptop power limit; including DLSS/FSR, 1440p and upgrade simulation. Free, no ads, no account.",
-        "play": "Get it on Google Play", "ms": "Get it from Microsoft Store",
+        "play": "Get it on Google Play", "ms": "Get it from Microsoft Store (Windows)",
+        "play_yakinda": "Android · Coming soon to Google Play",
         "benzer": "Similar games", "diger_kartlar": "Other graphics cards",
         "kart_baslik": "What Games Can {kart} Run? FPS in {n} Games",
         "kart_h1": "What games can {kart} run?",
@@ -112,9 +114,7 @@ a{color:var(--metin)}a:hover{color:var(--yesil)}
 .sar{max-width:960px;margin:0 auto;padding:0 18px}
 header{border-bottom:1px solid var(--secili)}header .sar{display:flex;align-items:center;gap:12px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
-.logo i{width:30px;height:30px;border-radius:8px;background:#fff;position:relative;display:inline-block}
-.logo i:before{content:"K";position:absolute;left:7px;top:1px;color:#09090A;font:900 22px/28px system-ui;font-style:normal}
-.logo i:after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--yesil)}
+.logo img{border-radius:8px;box-shadow:0 0 0 1px var(--secili)}
 header nav{margin-left:auto;font-size:14px}header nav a{color:var(--soluk);text-decoration:none}
 h1{font-size:30px;line-height:1.2;margin:28px 0 8px;letter-spacing:-.02em}h2{font-size:20px;margin:32px 0 12px}
 p{color:var(--soluk)}b{color:var(--metin)}
@@ -133,7 +133,8 @@ p{color:var(--soluk)}b{color:var(--metin)}
 .ikili dl{margin:0}.ikili dt{color:var(--silik);font-size:13px;margin-top:8px}.ikili dd{margin:2px 0 0}
 .dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .dugme{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--metin);color:var(--bg);text-decoration:none;font-weight:700}
-.dugme.ikincil{background:var(--secili);color:var(--metin)}.dugme:hover{color:var(--bg);opacity:.9}.dugme.ikincil:hover{color:var(--metin)}
+.dugme.ikincil{background:var(--secili);color:var(--metin)}
+.dugme.pasif{background:transparent;border:1px dashed var(--secili);color:var(--soluk);font-weight:600;cursor:default}.dugme:hover{color:var(--bg);opacity:.9}.dugme.ikincil:hover{color:var(--metin)}
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:0;list-style:none}
 .izgara a{display:block;padding:10px 12px;background:var(--yuzey);border-radius:10px;text-decoration:none;font-size:15px}
 .izgara a:hover{background:var(--secili)}
@@ -237,10 +238,12 @@ class Site:
     def magaza(self, dil):
         m = M[dil]
         d = []
-        if self.ayar.get("play"):
-            d.append(f'<a class="dugme" href="{e(self.ayar["play"])}" rel="nofollow">{m["play"]}</a>')
         if self.ayar.get("ms_store"):
-            d.append(f'<a class="dugme ikincil" href="{e(self.ayar["ms_store"])}" rel="nofollow">{m["ms"]}</a>')
+            d.append(f'<a class="dugme" href="{e(self.ayar["ms_store"])}" rel="nofollow">{m["ms"]}</a>')
+        if self.ayar.get("play_yakinda"):
+            d.append(f'<span class="dugme pasif">{m["play_yakinda"]}</span>')
+        elif self.ayar.get("play"):
+            d.append(f'<a class="dugme ikincil" href="{e(self.ayar["play"])}" rel="nofollow">{m["play"]}</a>')
         if not d:
             return ""
         return (f'<div class="kutu"><h2>{m["cta_baslik"]}</h2><p>{m["cta_metin"]}</p>'
@@ -267,11 +270,15 @@ class Site:
 <meta property="og:type" content="website">
 <meta property="og:url" content="{self.tam(yol)}">
 <meta name="theme-color" content="#09090A">
+<link rel="icon" href="{self.taban}/ikon.svg" type="image/svg+xml">
+<link rel="icon" href="{self.taban}/ikon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{self.taban}/ikon-180.png">
+<meta property="og:image" content="{self.url}/ikon-512.png">
 <link rel="stylesheet" href="{self.taban}/stil.css">
 {ld}
 </head>
 <body>
-<header><div class="sar"><a class="logo" href="{self.yol(dil)}"><i></i>{m['ad']}</a>
+<header><div class="sar"><a class="logo" href="{self.yol(dil)}"><img src="{self.taban}/ikon.svg" width="32" height="32" alt="">{m['ad']}</a>
 <nav><a href="{diger_yol}" hreflang="{diger}">{m['diger_dil']}</a></nav></div></header>
 <main class="sar">
 {govde}
@@ -426,6 +433,9 @@ class Site:
             f.write(CSS.strip())
         with open(os.path.join(self.cikti, ".nojekyll"), "w") as f:
             f.write("")
+        burasi = os.path.dirname(os.path.abspath(__file__))
+        for ad in ("ikon.svg", "ikon-32.png", "ikon-180.png", "ikon-512.png"):
+            shutil.copy(os.path.join(burasi, ad), os.path.join(self.cikti, ad))
         # arama listesi (ad + takma adlar)
         with open(os.path.join(self.cikti, "ara.json"), "w", encoding="utf-8") as f:
             json.dump([{"a": o["ad"], "s": o["_slug"], **({"t": " ".join(o["takma"])} if o.get("takma") else {})}
