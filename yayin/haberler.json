@@ -3,6 +3,49 @@
  "tarih": "2026-12-03",
  "haberler": [
   {
+   "id": "steam-1851095567573178",
+   "tur": "oyun",
+   "baslik": "Savaş Öncesi Tank Mühimmat Yüklemelerinde Yapılan İyileştirmeler!",
+   "ozet": "Bugün, savaş öncesi mühimmat seçim sürecindeki iyileştirmeleri ele alacağız; bu kapsamda, kullanılacak en uygun mermiler, önerilen mermi sayıları ve X-ray özelliğini kullanarak bunları aracınızın mühimmat raflarına nasıl dağıtacağınız konusunda ipuçları da vereceğiz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573178",
+   "tarih": 1796306697,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Improvements to Tank Ammunition Loadouts Before Battle!",
+     "ozet": "Today, we’re covering improvements to the pre-battle ammunition selection process, including tips on the best shells to use, recommended shell counts, and how to distribute them across your vehicle’s ammo racks using the X-ray…"
+    },
+    "tr": {
+     "baslik": "Savaş Öncesi Tank Mühimmat Yüklemelerinde Yapılan İyileştirmeler!",
+     "ozet": "Bugün, savaş öncesi mühimmat seçim sürecindeki iyileştirmeleri ele alacağız; bu kapsamda, kullanılacak en uygun mermiler, önerilen mermi sayıları ve X-ray özelliğini kullanarak bunları aracınızın mühimmat raflarına nasıl dağıtacağınız konusunda ipuçları da vereceğiz…"
+    },
+    "es": {
+     "baslik": "¡Mejoras en la carga de munición de los tanques antes de la batalla!",
+     "ozet": "Hoy vamos a hablar de las mejoras introducidas en el proceso de selección de munición antes de la batalla, incluyendo consejos sobre los mejores proyectiles que puedes usar, el número recomendado de proyectiles y cómo distribuirlos entre los compartimentos de munición de tu vehículo utilizando la función de rayos X…"
+    },
+    "pt": {
+     "baslik": "Melhorias na carga de munição dos tanques antes da batalha!",
+     "ozet": "Hoje, vamos abordar as melhorias no processo de seleção de munição antes da batalha, incluindo dicas sobre os melhores projéteis a serem usados, quantidades recomendadas de projéteis e como distribuí-los pelos compartimentos de munição do seu veículo usando o raio-X…"
+    },
+    "de": {
+     "baslik": "Verbesserungen bei der Munitionsbeladung der Panzer vor dem Gefecht!",
+     "ozet": "Heute befassen wir uns mit Verbesserungen beim Auswahlprozess der Munition vor dem Gefecht, einschließlich Tipps zu den besten Granaten, empfohlenen Granatenzahlen und dazu, wie man diese mithilfe der Röntgenansicht auf die Munitionsregale des Fahrzeugs verteilt…"
+    },
+    "fr": {
+     "baslik": "Améliorations apportées au chargement des munitions des chars avant le combat !",
+     "ozet": "Aujourd’hui, nous allons aborder les améliorations apportées au processus de sélection des munitions avant le combat, notamment des conseils sur les obus les plus adaptés, le nombre d’obus recommandé et la manière de les répartir dans les râteliers de votre véhicule à l’aide de la fonction « rayons X »…"
+    },
+    "ru": {
+     "baslik": "Улучшения в комплектации боеприпасов для танков перед боем!",
+     "ozet": "Сегодня мы расскажем об усовершенствованиях в процессе выбора боеприпасов перед боем, включая советы по выбору оптимальных снарядов, рекомендуемое количество снарядов и о том, как распределить их по боевым ящикам вашей машины с помощью рентгена…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567572569",
    "tur": "oyun",
    "baslik": "[10 Aralık Güncelleme Önizlemesi] Noel Etkinliği Aşamaları Geliyor!",
@@ -5101,49 +5144,6 @@
     "ru": {
      "baslik": "7.42 Обновление игрового процесса",
      "ozet": "Вышел патч 7.42, с описанием изменений можно ознакомиться здесь. Кроме того, мы внесли следующие улучшения и исправили следующие ошибки: [*] Добавлена возможность назначать горячие клавиши для отдельных способностей в наборе «Invoked Spells» у Invoker…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110423622",
-   "tur": "oyun",
-   "baslik": "19 Kasım (Perşembe) Sürüm 8.7 2. Güncelleme İçeriği",
-   "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. * Bu duyuruda yer alan güncelleme detayları, 19 Kasım (Perşembe) tarihli bakımın ardından oyuna uygulanacak ve her bir içerik takvimi duyurulduğu şekilde devam edecektir. Güncelleme detayları ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110423622",
-   "tarih": 1794997855,
-   "kaynak": "Epic Seven",
-   "oyunId": 5019180,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "11/19 (Thu) Version 8.7 2nd Update Content",
-     "ozet": "Hello, Heirs. This is GM Dominiel. * The update details provided in this notice will be applied in-game after the maintenance on 11/19 (Thu), with each content schedule proceeding as announced. Please note that update details and…"
-    },
-    "tr": {
-     "baslik": "19 Kasım (Perşembe) Sürüm 8.7 2. Güncelleme İçeriği",
-     "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. * Bu duyuruda yer alan güncelleme detayları, 19 Kasım (Perşembe) tarihli bakımın ardından oyuna uygulanacak ve her bir içerik takvimi duyurulduğu şekilde devam edecektir. Güncelleme detayları ve…"
-    },
-    "es": {
-     "baslik": "19/11 (jueves) Contenido de la segunda actualización de la versión 8.7",
-     "ozet": "Hola, herederos. Soy GM Dominiel. * Los detalles de la actualización que se indican en este aviso se aplicarán en el juego tras el mantenimiento del jueves 19 de noviembre, y el calendario de cada contenido se desarrollará tal y como se ha anunciado. Tened en cuenta que los detalles de la actualización y…"
-    },
-    "pt": {
-     "baslik": "19/11 (qui) Conteúdo da 2ª atualização da versão 8.7",
-     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. * Os detalhes da atualização fornecidos neste aviso serão aplicados no jogo após a manutenção do dia 19/11 (qui), com cada cronograma de conteúdo ocorrendo conforme anunciado. Observe que os detalhes da atualização e…"
-    },
-    "de": {
-     "baslik": "19.11. (Do) Inhalt des zweiten Updates für Version 8.7",
-     "ozet": "Hallo, Erben. Hier spricht GM Dominiel. * Die in dieser Mitteilung genannten Update-Details werden nach der Wartung am 19.11. (Do) im Spiel umgesetzt, wobei der Zeitplan für die einzelnen Inhalte wie angekündigt abläuft. Bitte beachtet, dass die Update-Details und…"
-    },
-    "fr": {
-     "baslik": "19/11 (jeu.) Contenu de la 2e mise à jour de la version 8.7",
-     "ozet": "Bonjour à tous, chers héritiers. Ici GM Dominiel. * Les détails de la mise à jour fournis dans cette annonce seront appliqués dans le jeu après la maintenance du jeudi 19 novembre, et le calendrier de chaque contenu se déroulera comme prévu. Veuillez noter que les détails de la mise à jour et…"
-    },
-    "ru": {
-     "baslik": "19.11 (чт) Содержание второго обновления версии 8.7",
-     "ozet": "Здравствуйте, Наследники. Это GM Dominiel. * Сведения об обновлении, приведенные в этом уведомлении, будут внедрены в игру после технического обслуживания 19 ноября (четверг), при этом график появления каждого элемента контента будет соблюдаться в соответствии с анонсом. Обратите внимание, что сведения об обновлении и…"
     }
    },
    "ceviri": true
