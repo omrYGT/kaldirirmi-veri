@@ -31,6 +31,9 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "data", "topluluk_katsayilari.json")
 ELLE = os.path.join(KOK, "data", "oyun_katsayilari.json")
 HARITALAR = os.path.join(KOK, "data", "haritalar.json")
+YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
+YT_AYAR = os.path.join(KOK, "data", "youtube", "ayar.json")
+YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
 
 SINIR = (0.35, 3.0)
 ORAN_SINIRI = (0.2, 5.0)     # bundan uç oranlar bozuk/şakadan bildirim sayılır, grup atlanır
@@ -167,11 +170,35 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None):
     return sonuc
 
 
+def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
+    """data/youtube/olcumler.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
+    Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
+    kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış ölçümler."""
+    try:
+        if not json.load(open(ayar_yol, encoding="utf-8")).get("kalibrasyona_kat"):
+            return []
+        olcumler = json.load(open(olcum_yol, encoding="utf-8"))
+    except (OSError, ValueError, AttributeError):
+        return []
+    gruplar = []
+    for k in olcumler:
+        if (k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+                and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
+                and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in AYAR):
+            gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],
+                            "ram": k.get("ram") or 16, "ayar": k["ayar"], "harita": "", "fps": k["fps"],
+                            "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube"})
+    return gruplar
+
+
 def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI):
-    """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür."""
+    """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür.
+    Kullanıcı bildirimlerine ek olarak YouTube benchmark ölçümleri de kullanılır (anahtar açıksa)."""
     gruplar = ozet_getir()
-    if gruplar is None:
+    yt = youtube_gruplari()
+    if gruplar is None and not yt:
         return {"durum": "Supabase'e ulaşılamadı, eski katsayılar kullanıldı", "oyun": None}
+    gruplar = (gruplar or []) + yt
     with open(os.path.join(yayin_klasoru, "oyunlar.json"), encoding="utf-8") as f:
         oyunlar = json.load(f)
     with open(os.path.join(yayin_klasoru, "parcalar.json"), encoding="utf-8") as f:
@@ -182,7 +209,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI):
     if sonuc != eski:
         with open(cikti, "w", encoding="utf-8") as f:
             json.dump(sonuc, f, indent=1, sort_keys=True)
-    return {"durum": "tamam", "oyun": len(sonuc), "grup": len(gruplar),
+    return {"durum": "tamam", "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
             "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values())}
 
 

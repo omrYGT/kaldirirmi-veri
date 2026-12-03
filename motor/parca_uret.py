@@ -423,6 +423,21 @@ def isaretle(gpu_listesi, cpu_listesi):
     assert not eksik, f"Listede olmayan işaretli parça: {eksik}"
 
 
+def dlss5_ekle(gpular):
+    """RTX 50 serisi kartlara "dlss5Ms": DLSS 5'in 4K'daki kare başı maliyeti (ms). data/dlss5.json'dan;
+    tabloda yoksa (laptoplar) puandan formülle. Uygulama: FPS = 1000 / (1000/FPS + ms x piksel/4K piksel)."""
+    yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "dlss5.json")
+    try:
+        d = json.load(open(yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    tablo, f = d.get("ms_4k", {}), d.get("formul", {"a": 20515.3, "b": -1.381})
+    for k in gpular:
+        if k.get("marka") == "NVIDIA" and re.match(r"RTX 50\d0", k["ad"]):
+            ms = tablo.get(k["ad"]) or f["a"] * k["puan"] ** f["b"]
+            k["dlss5Ms"] = round(ms, 1)
+
+
 def yaz(klasor=None):
     """parcalar.json'u yazar (varsayılan: flutter/assets/data). Yazılan dosyanın yolunu döndürür."""
     g, c = gpular(), cpular()
@@ -436,6 +451,7 @@ def yaz(klasor=None):
     klasor = klasor or os.path.join(os.path.dirname(__file__), "..", "flutter", "assets", "data")
     os.makedirs(klasor, exist_ok=True)
     hedef = os.path.join(klasor, "parcalar.json")
+    dlss5_ekle(g)
     with open(hedef, "w", encoding="utf-8") as f:
         json.dump({"gpu": g, "cpu": c, "eskiAdlar": ESKI_ADLAR}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(g)} ekran kartı, {len(c)} işlemci yazıldı -> {os.path.abspath(hedef)}")

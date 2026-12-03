@@ -162,6 +162,9 @@ def main(cikti=None):
     har_yol = os.path.join(KOK, 'data', 'haritalar.json')
     harita_listesi = json.load(open(har_yol, encoding='utf-8')) if os.path.exists(har_yol) else {}
     harita_topluluk = topluluk_kalibrasyon.harita_katsayilari()
+    # Resmi DLSS 5 desteği olan oyunlar (data/dlss5.json)
+    d5_yol = os.path.join(KOK, 'data', 'dlss5.json')
+    dlss5_oyunlar = set(json.load(open(d5_yol, encoding='utf-8')).get('oyunlar', [])) if os.path.exists(d5_yol) else set()
     ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
     ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
     # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}
@@ -226,6 +229,8 @@ def main(cikti=None):
             out[-1]['not'] = g['not']
         if g.get('notlar'):  # notun diğer dillerdeki hali: {"en": "...", "es": "...", ...} (0.8.0+)
             out[-1]['notlar'] = g['notlar']
+        if g['appid'] in dlss5_oyunlar:
+            out[-1]['dlss5'] = True   # 0.9.0+: oyunda ayrı "DLSS 5" seçeneği gösterilir
         hl = harita_listesi.get(str(g['appid']))
         if isinstance(hl, list) and hl:  # [{"id": "mirage", "ad": "Mirage", "c": 1.06}, ...] (0.9.0+)
             top = harita_topluluk.get(str(g['appid']), {})
