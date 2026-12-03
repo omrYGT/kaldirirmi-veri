@@ -3,6 +3,49 @@
  "tarih": "2026-12-03",
  "haberler": [
   {
+   "id": "steam-1851095567573506",
+   "tur": "oyun",
+   "baslik": "Call of Duty: Modern Warfare 4 1. Sezon Reloaded Yama Notları",
+   "ozet": "Sezon 1 Reloaded, yeni içerikler, güncellemeler ve daha fazlasıyla tatil kaosunu getiriyor. DMZ PVE SEÇENEĞİ: Yakın zamanda gerçekleştirdiğimiz oyun içi anket sonuçlarına dayanarak, DMZ’ye özel bir PvE seçeneği ekliyoruz. Ankete katılanların %70’e kadarı şuna ilgi gösterdi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573506",
+   "tarih": 1796310893,
+   "kaynak": "Call of Duty®: Warzone™",
+   "oyunId": 1938090,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Call of Duty: Modern Warfare 4 Season 1 Reloaded Patch Notes",
+     "ozet": "Season 1 Reloaded is bringing holiday chaos with new content, updates, and more. DMZ PVE OPTION Based on our recent in-game survey, we’re adding a dedicated PvE option to DMZ. Up to 70% of those surveyed were interested in having…"
+    },
+    "tr": {
+     "baslik": "Call of Duty: Modern Warfare 4 1. Sezon Reloaded Yama Notları",
+     "ozet": "Sezon 1 Reloaded, yeni içerikler, güncellemeler ve daha fazlasıyla tatil kaosunu getiriyor. DMZ PVE SEÇENEĞİ: Yakın zamanda gerçekleştirdiğimiz oyun içi anket sonuçlarına dayanarak, DMZ’ye özel bir PvE seçeneği ekliyoruz. Ankete katılanların %70’e kadarı şuna ilgi gösterdi…"
+    },
+    "es": {
+     "baslik": "Notas del parche «Reloaded» de la temporada 1 de Call of Duty: Modern Warfare 4",
+     "ozet": "La temporada 1 Reloaded trae consigo el caos navideño con nuevo contenido, actualizaciones y mucho más. OPCIÓN PVE EN DMZ: según nuestra reciente encuesta en el juego, vamos a añadir una opción específica de PvE a DMZ. Hasta un 70 % de los encuestados se mostraron interesados en tener…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização “Reloaded” da 1ª temporada de Call of Duty: Modern Warfare 4",
+     "ozet": "A 1ª Temporada Reloaded traz o caos das festas de fim de ano com novos conteúdos, atualizações e muito mais. OPÇÃO DE PvE NA DMZ Com base em nossa recente pesquisa no jogo, estamos adicionando uma opção dedicada de PvE à DMZ. Até 70% dos entrevistados demonstraram interesse em ter…"
+    },
+    "de": {
+     "baslik": "Call of Duty: Modern Warfare 4 – Saison 1 „Reloaded“ – Patch-Hinweise",
+     "ozet": "„Season 1 Reloaded“ sorgt mit neuen Inhalten, Updates und vielem mehr für weihnachtliches Chaos. DMZ-PvE-OPTION: Basierend auf unserer kürzlich durchgeführten Umfrage im Spiel fügen wir der DMZ eine eigene PvE-Option hinzu. Bis zu 70 % der Befragten zeigten Interesse an…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de « Call of Duty : Modern Warfare 4 – Saison 1 Reloaded »",
+     "ozet": "La saison 1 Reloaded s'apprête à semer le chaos pendant les fêtes avec du nouveau contenu, des mises à jour et bien plus encore. OPTION PVE DANS LA DMZ Suite à notre récente enquête en jeu, nous ajoutons une option PvE dédiée à la DMZ. Jusqu’à 70 % des personnes interrogées se sont dites intéressées par…"
+    },
+    "ru": {
+     "baslik": "Call of Duty: Modern Warfare 4 — Сезон 1: Reloaded. Список изменений",
+     "ozet": "«Season 1 Reloaded» принесет праздничный хаос с новым контентом, обновлениями и многим другим. РЕЖИМ PvE В DMZ. По результатам недавнего опроса в игре мы добавляем в DMZ специальный режим PvE. До 70 % опрошенных выразили заинтересованность в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567573178",
    "tur": "oyun",
    "baslik": "Savaş Öncesi Tank Mühimmat Yüklemelerinde Yapılan İyileştirmeler!",
@@ -5101,49 +5144,6 @@
     "ru": {
      "baslik": "Обновление Counter-Strike 2",
      "ozet": "[ КАРТЫ ] Cobblestone [*] Исправлены некоторые выступы, по которым можно было ходить, в зоне «long A» [/*][*] Исправлена ошибка карты, из-за которой загружался пустой скайбокс [/*][*] Исправлена проблема с блокировкой звука в зоне «mid/A» [/*][*] Добавлен держатель для гранат на бампере штурмового фургона [/*][*] Исправлено…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110425804",
-   "tur": "oyun",
-   "baslik": "7.42 Oynanış Güncellemesi",
-   "ozet": "7.42 yaması yayınlandı; yama notlarını buradan inceleyebilirsiniz. Ayrıca, aşağıdaki iyileştirmeleri ve hata düzeltmelerini gerçekleştirdik: [*] Invoker’ın “Invoked Spells” özelliğindeki her bir yeteneğe kısayol tuşu atama işlevi eklendi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110425804",
-   "tarih": 1795032046,
-   "kaynak": "Dota 2",
-   "oyunId": 570,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "7.42 Gameplay Update",
-     "ozet": "Patch 7.42 is out now and you can check out the patch notes here . In addition, we've made the following improvements and bug fixes: [*] Added functionality to bind hotkeys for individual abilities on Invoker's Invoked Spells…"
-    },
-    "tr": {
-     "baslik": "7.42 Oynanış Güncellemesi",
-     "ozet": "7.42 yaması yayınlandı; yama notlarını buradan inceleyebilirsiniz. Ayrıca, aşağıdaki iyileştirmeleri ve hata düzeltmelerini gerçekleştirdik: [*] Invoker’ın “Invoked Spells” özelliğindeki her bir yeteneğe kısayol tuşu atama işlevi eklendi…"
-    },
-    "es": {
-     "baslik": "7.42 Actualización de la jugabilidad",
-     "ozet": "Ya está disponible el parche 7.42 y puedes consultar las notas del parche aquí. Además, hemos realizado las siguientes mejoras y correcciones de errores: [*] Se ha añadido la posibilidad de asignar teclas rápidas a habilidades individuales de los hechizos invocados de Invoker…"
-    },
-    "pt": {
-     "baslik": "7.42 Atualização de jogabilidade",
-     "ozet": "A atualização 7.42 já está disponível e você pode conferir as notas da atualização aqui. Além disso, fizemos as seguintes melhorias e correções de bugs: [*] Adicionamos a funcionalidade de atribuir teclas de atalho para habilidades individuais nos Feitiços Invocados do Invoker…"
-    },
-    "de": {
-     "baslik": "7.42 Update zum Gameplay",
-     "ozet": "Patch 7.42 ist jetzt verfügbar und die Patch-Hinweise findet ihr hier. Darüber hinaus haben wir die folgenden Verbesserungen und Fehlerbehebungen vorgenommen: [*] Es wurde eine Funktion hinzugefügt, mit der man Hotkeys für einzelne Fähigkeiten der „Invoked Spells“ von Invoker belegen kann…"
-    },
-    "fr": {
-     "baslik": "7.42 Mise à jour du gameplay",
-     "ozet": "La mise à jour 7.42 est désormais disponible et vous pouvez consulter les notes de mise à jour ici. De plus, nous avons apporté les améliorations et corrections de bugs suivantes : [*] Ajout d'une fonctionnalité permettant d'attribuer des raccourcis clavier à chaque compétence individuelle des « Invoked Spells » d'Invoker…"
-    },
-    "ru": {
-     "baslik": "7.42 Обновление игрового процесса",
-     "ozet": "Вышел патч 7.42, с описанием изменений можно ознакомиться здесь. Кроме того, мы внесли следующие улучшения и исправили следующие ошибки: [*] Добавлена возможность назначать горячие клавиши для отдельных способностей в наборе «Invoked Spells» у Invoker…"
     }
    },
    "ceviri": true
