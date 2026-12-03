@@ -106,7 +106,7 @@ M = {
 DILLER = ("tr", "en")
 
 CSS = """
-:root{--bg:#09090A;--yuzey:#18181B;--secili:#27272A;--metin:#F4F4F5;--soluk:#A1A1AA;--silik:#71717A;
+:root{color-scheme:dark;--bg:#09090A;--yuzey:#18181B;--secili:#27272A;--metin:#F4F4F5;--soluk:#A1A1AA;--silik:#71717A;
 --yesil:#4ADE80;--amber:#FBBF24;--kirmizi:#F87171}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--metin);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -270,6 +270,7 @@ class Site:
 <meta property="og:type" content="website">
 <meta property="og:url" content="{self.tam(yol)}">
 <meta name="theme-color" content="#09090A">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="{self.taban}/ikon.svg" type="image/svg+xml">
 <link rel="icon" href="{self.taban}/ikon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="{self.taban}/ikon-180.png">
