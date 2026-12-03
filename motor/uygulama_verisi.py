@@ -52,6 +52,29 @@ ETIKETLER = {
 }
 
 
+def depolama_bilgisi(gereksinim):
+    """Steam gereksinim metninden depolama boyutu (GB) ve SSD şartı.
+    ssd: "gerekli" -> minimumda SSD isteniyor; "onerilen" -> sadece önerilende; yoksa alan yazılmaz."""
+    def metin(seviye):
+        return ((gereksinim or {}).get(seviye) or {}).get('ham') or ''
+    mn, on = metin('minimum'), metin('onerilen')
+    sonuc = {}
+    for m in (on, mn):   # önce önerilen boyut (genelde daha güncel), yoksa minimum
+        b = re.search(r'(?:storage|hard (?:disk|drive)(?: space)?|disk space)\s*:\s*(\d+(?:[.,]\d+)?)\s*(gb|mb|tb)', m, re.I)
+        if b:
+            sayi = float(b.group(1).replace(',', '.'))
+            gb = sayi / 1024 if b.group(2).lower() == 'mb' else sayi * 1024 if b.group(2).lower() == 'tb' else sayi
+            if 0.05 <= gb <= 2000:
+                sonuc['gb'] = round(gb) if gb >= 1 else round(gb, 1)
+                break
+    ssd = re.compile(r'\bssd\b(?!\s*(?:not|isn.t)\s+required)', re.I)
+    if ssd.search(mn) and not re.search(r'ssd\s*(?:recommended|önerilir)', mn, re.I):
+        sonuc['ssd'] = 'gerekli'
+    elif ssd.search(on) or ssd.search(mn):
+        sonuc['ssd'] = 'onerilen'
+    return sonuc or None
+
+
 def alanlari_ayir(ham):
     """Ham gereksinim metnini alanlara ayırır. Etiketli satırlar yoksa tek satırlık metinden çıkarır."""
     alanlar = {}
@@ -229,6 +252,9 @@ def main(cikti=None):
             out[-1]['not'] = g['not']
         if g.get('notlar'):  # notun diğer dillerdeki hali: {"en": "...", "es": "...", ...} (0.8.0+)
             out[-1]['notlar'] = g['notlar']
+        dep = depolama_bilgisi(g['gereksinim'])
+        if dep:   # 0.9.0+: {"gb": 70, "ssd": "gerekli" | "onerilen"} — oyun sayfasında "SSD gerekli" etiketi
+            out[-1]['depolama'] = dep
         if g['appid'] in dlss5_oyunlar:
             out[-1]['dlss5'] = True   # 0.9.0+: oyunda ayrı "DLSS 5" seçeneği gösterilir
         hl = harita_listesi.get(str(g['appid']))
