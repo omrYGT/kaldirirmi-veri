@@ -303,6 +303,7 @@ class Gemini:
         liste = self._modeller()
         self.model = model or os.environ.get("GEMINI_MODEL") or (liste[0] if liste else "gemini-flash-latest")
         self.yedek = next((m for m in liste if m != self.model), "gemini-flash-latest")
+        self.gunluk_dolu = set()   # bugün günlük sınırı dolan modeller
         self.gonderilen = 0   # bu çalıştırmada Gemini'ye gönderilen video saniyesi
         self.sure = 0
 
@@ -335,20 +336,35 @@ class Gemini:
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
         r = None
-        modeller = [self.model, self.model, self.model, self.yedek, self.yedek]
+        # Asıl ve yedek model sırayla denenir: biri meşgulse (503) diğeri çoğu zaman boştur
+        modeller = [self.model, self.yedek, self.model, self.yedek, self.model, self.yedek]
         for deneme, model in enumerate(modeller):
+            if model in self.gunluk_dolu:
+                if all(m in self.gunluk_dolu for m in modeller):
+                    raise LimitDoldu("iki modelin de günlük sınırı doldu")
+                continue
             try:
                 r = _istek(GEM + f"models/{model}:generateContent", govde,
                            baslik={"x-goog-api-key": self.anahtar}, zaman=900)
                 break
             except urllib.error.HTTPError as e:
-                if e.code not in (429, 500, 502, 503, 504) or deneme == len(modeller) - 1:
-                    if e.code == 429:
-                        raise LimitDoldu() from e
+                ayrinti = _hata_ayrintisi(e)
+                print(f"   {model}: HTTP {e.code} — {ayrinti}", flush=True)
+                if e.code == 429 and "perday" in ayrinti.lower().replace("_", ""):
+                    # günlük sınır modele özel: bu model bugün atlanır, diğeriyle devam edilir
+                    self.gunluk_dolu.add(model)
+                    if all(m in self.gunluk_dolu for m in modeller):
+                        raise LimitDoldu(ayrinti) from e
+                    continue
+                if e.code not in (429, 500, 502, 503, 504):
                     raise
-                bekle = (65 if e.code == 429 else 30) * (deneme % 3 + 1)
-                print(f"   Google {'sınır' if e.code == 429 else 'meşgul'} ({e.code}), {bekle} sn bekleniyor...",
-                      flush=True)
+                if deneme == len(modeller) - 1:
+                    if e.code == 429:
+                        raise LimitDoldu(ayrinti) from e
+                    raise
+                m = re.search(r"tekrar dene: (\d+(?:\.\d+)?)s", ayrinti)
+                bekle = min(120, int(float(m.group(1))) + 2) if m else 20 * (deneme // 2 + 1)
+                print(f"   {bekle} sn bekleniyor...", flush=True)
                 time.sleep(bekle)
         time.sleep(ISTEK_ARASI)
         metin = "".join(p.get("text", "") for c in r.get("candidates", [])
@@ -414,6 +430,22 @@ class Gemini:
             cevap["birden_fazla_gpu"] |= bool(c.get("birden_fazla_gpu"))
             cevap["bolumler"].append({"bolum": i, "okumalar": c.get("okumalar") or []})
         return cevap
+
+
+def _hata_ayrintisi(e):
+    """Google'ın hata cevabından hangi sınırın dolduğunu çıkarır (ör. 'GenerateRequestsPerDay..., limit 250')."""
+    try:
+        govde = json.loads(e.read().decode("utf-8"))
+    except Exception:  # noqa: BLE001
+        return str(e)
+    hata = govde.get("error", {})
+    parcalar = []
+    for d in hata.get("details", []):
+        for v in d.get("violations", []):
+            parcalar.append(f"{v.get('quotaMetric', '')} / {v.get('quotaId', '')} (limit {v.get('quotaValue', '?')})")
+        if d.get("retryDelay"):
+            parcalar.append(f"tekrar dene: {d['retryDelay']}")
+    return "; ".join(parcalar) or hata.get("message", str(e))[:300]
 
 
 class LimitDoldu(Exception):
@@ -518,9 +550,11 @@ def calistir(adet=3):
                 cevap = gem.oku(vid, bolumler) if bolumler else gem.bul_ve_oku(vid)
                 if not bolumler:
                     bolumler = gem.bolumler_cevaptan(cevap, sure)
-            except LimitDoldu:
+            except LimitDoldu as e:
                 butce["saniye"] += gem.gonderilen - once
                 rapor.append("| — | Gemini ücretsiz sınırı doldu; kalan videolar sonraki çalıştırmada | | | |")
+                rapor.append("")
+                rapor.append(f"**Google'ın mesajı:** `{e}`")
                 limit = True
                 break
             except Exception as e:  # noqa: BLE001
