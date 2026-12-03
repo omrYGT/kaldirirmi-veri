@@ -106,6 +106,9 @@ def bolum_etiketi(metin):
     m = metin.lower()
     if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr|resolution scale \d{3})", m):
         return None   # Ultra + MSAA gibi uygulamada olmayan ayarlar kullanılmaz
+    # DLSS 5 (nöral işleme) ayrı tutulur: ölçekleme değil, FPS'i düşüren ek bir efekt. Kalibrasyona girmez.
+    dlss5 = bool(re.search(r"\bdlss ?5(\.\d)?\b|neural render", m))
+    m = re.sub(r"\bdlss ?5(\.\d)?\b( neural rendering)?", " ", m) if dlss5 else m
     coz = next((c for r, c in COZ if re.search(r, m)), "yok")
     if coz is None or coz == "yok":
         return None
@@ -116,7 +119,7 @@ def bolum_etiketi(metin):
     mod = next((o for r, o in OLCEK_MOD if re.search(r, m)), None) if olc else None
     return {"cozunurluk": coz, "ayar": ayar, "olcekleme": (mod or "kalite") if olc else "kapali",
             "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
-            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m))}
+            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5}
 
 
 def bolumleri_ayir(aciklama, sure):
@@ -358,7 +361,7 @@ class Gemini:
             "resolution and graphics preset (the video usually shows the settings menu or a text label before each "
             "test). For each segment give start and end seconds, the resolution (e.g. 1080p, 1440p, 4K), the preset "
             "name exactly as shown (e.g. Low, Medium, High, Very High, Ultra), the upscaler and its mode if any "
-            "(e.g. DLSS Quality, FSR Balanced, or none), and whether frame generation is on. Then read the FPS from "
+            "(e.g. DLSS Quality, FSR Balanced, or none), whether frame generation is on, and whether DLSS 5 neural rendering is on (write 'DLSS 5' in the label if it is). Then read the FPS from "
             "the performance overlay (MSI Afterburner / RivaTuner) at 5 different moments inside the segment, plus "
             "'1% low' if shown. Only report what you can actually read; use null otherwise. Never estimate or guess. "
             "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
@@ -437,7 +440,7 @@ def sira_kontrol(kayitlar):
     """Aynı video + çözünürlük + ölçekleme içinde Düşük ≥ Orta ≥ Yüksek ≥ Ultra (±%5) olmalı."""
     gruplar = {}
     for k in kayitlar:
-        gruplar.setdefault((k["video"], k["cozunurluk"], k["olcekleme"], k["fg"]), []).append(k)
+        gruplar.setdefault((k["video"], k["cozunurluk"], k["olcekleme"], k["fg"], k.get("dlss5", False)), []).append(k)
     for g in gruplar.values():
         g.sort(key=lambda k: SIRA[k["ayar"]])
         for a, b in zip(g, g[1:]):
@@ -455,7 +458,8 @@ def tekillestir(kayitlar):
     ek ağır seçenekler (MSAA vb.) hep FPS'i düşürdüğü için standart ayar en yüksek olandır."""
     en = {}
     for k in kayitlar:
-        a = (k["video"], k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"])
+        a = (k["video"], k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"],
+             k.get("dlss5", False))
         if a not in en or k["fps"] > en[a]["fps"]:
             en[a] = k
     return sorted(en.values(), key=lambda k: (k["video"], k["bas"]))
@@ -543,6 +547,7 @@ def calistir(adet=3):
                 kayit = {"video": vid, "kanal": kanal_id, "bas": b["bas"], "oyun_id": oyun_id, "gpu": gpu,
                          "cpu": cpu, "ram": ram, "cozunurluk": b["cozunurluk"], "ayar": b["ayar"],
                          "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
+                         "dlss5": b.get("dlss5", False),
                          **d, "tarih": bugun, "model": gem.model}
                 if cok_gpu:
                     kayit["durum"], kayit["not"] = "kontrol", "ekranda birden fazla kart"
