@@ -38,6 +38,9 @@ KANALLAR = {
     "UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming",
 }
 GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
+KARE_HIZI = 0.2                    # Gemini'ye saniyede 0.2 kare (5 sn'de bir): FPS sayacı için yeterli, 5 kat az veri
+BOLUM_EN_FAZLA = 120               # bir bölümün en fazla ilk 2 dakikası gönderilir
+ISTEK_ARASI = 15                   # istekler arası bekleme (dakikalık sınır)
 YT = "https://www.googleapis.com/youtube/v3/"
 GEM = "https://generativelanguage.googleapis.com/v1beta/"
 
@@ -297,6 +300,8 @@ class Gemini:
         liste = self._modeller()
         self.model = model or os.environ.get("GEMINI_MODEL") or (liste[0] if liste else "gemini-flash-latest")
         self.yedek = next((m for m in liste if m != self.model), "gemini-flash-latest")
+        self.gonderilen = 0   # bu çalıştırmada Gemini'ye gönderilen video saniyesi
+        self.sure = 0
 
     def _modeller(self):
         """Hesapta kullanılabilen 'flash' modelleri, en yeniden eskiye (lite/tts/image/live hariç)."""
@@ -313,24 +318,36 @@ class Gemini:
                 adaylar.append((float(v.group(1)) if v else 0, "latest" not in ad, -len(ad), ad))
         return [a[3] for a in sorted(adaylar, reverse=True)]
 
-    def _sor(self, video_id, istem):
+    def _sor(self, video_id, istem, bas=None, son=None):
+        """Videonun sadece [bas, son] aralığını, 5 saniyede 1 kareyle gönderir (dakikalık sınıra takılmamak için)."""
+        meta = {"fps": KARE_HIZI}
+        if bas is not None:
+            meta["startOffset"] = f"{int(bas)}s"
+        if son is not None:
+            meta["endOffset"] = f"{int(son)}s"
         govde = {
             "contents": [{"parts": [
-                {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={video_id}"}},
+                {"fileData": {"fileUri": f"https://www.youtube.com/watch?v={video_id}"}, "videoMetadata": meta},
                 {"text": istem}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
         r = None
-        for deneme, model in enumerate([self.model, self.model, self.model, self.yedek]):
+        modeller = [self.model, self.model, self.model, self.yedek, self.yedek]
+        for deneme, model in enumerate(modeller):
             try:
                 r = _istek(GEM + f"models/{model}:generateContent", govde,
                            baslik={"x-goog-api-key": self.anahtar}, zaman=900)
                 break
             except urllib.error.HTTPError as e:
-                if e.code not in (429, 500, 502, 503, 504) or deneme == 3:
+                if e.code not in (429, 500, 502, 503, 504) or deneme == len(modeller) - 1:
+                    if e.code == 429:
+                        raise LimitDoldu() from e
                     raise
-                print(f"   Google meşgul ({e.code}), {30 * (deneme + 1)} sn bekleniyor...", flush=True)
-                time.sleep(30 * (deneme + 1))   # Google meşgul: 30, 60, 90 sn bekle, sonra yedek model
+                bekle = (65 if e.code == 429 else 30) * (deneme % 3 + 1)
+                print(f"   Google {'sınır' if e.code == 429 else 'meşgul'} ({e.code}), {bekle} sn bekleniyor...",
+                      flush=True)
+                time.sleep(bekle)
+        time.sleep(ISTEK_ARASI)
         metin = "".join(p.get("text", "") for c in r.get("candidates", [])
                         for p in c.get("content", {}).get("parts", []))
         return json.loads(re.search(r"\{.*\}", metin, re.S).group(0))
@@ -348,7 +365,9 @@ class Gemini:
             'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": 30, "son": 200, '
             '"etiket": "1080p Ultra DLSS Quality FG", "okumalar": [{"t": 75, "fps": 61, "low1": 48}]}]}'
         )
-        return self._sor(video_id, istem)
+        c = self._sor(video_id, istem)
+        self.gonderilen += self.sure
+        return c
 
     @staticmethod
     def bolumler_cevaptan(cevap, sure):
@@ -369,19 +388,33 @@ class Gemini:
         return bolumler
 
     def oku(self, video_id, bolumler):
-        liste = "\n".join(f'- bolum {i}: {b["bas"]}s - {b["son"]}s ("{b["ad_ham"]}")' for i, b in enumerate(bolumler))
+        """Her bölüm ayrı istekle ve sadece o bölümün görüntüsüyle okunur."""
         istem = (
-            "This is a PC game benchmark video. A performance overlay (MSI Afterburner / RivaTuner) shows the "
-            "current FPS on screen, often also '1% low'. For EACH segment below, read the FPS shown in the overlay "
-            "at 5 different moments spread across the segment (skip the first 5 seconds of each segment, menus "
-            "and loading screens). Only report numbers you can actually read; if the overlay is not readable, use "
-            "null. Never estimate or guess.\n"
-            "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
-            f"Segments:\n{liste}\n"
-            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": '
-            '[{"t": 75, "fps": 61, "low1": 48}]}]}'
+            "This clip is one segment of a PC game benchmark video. A performance overlay (MSI Afterburner / "
+            "RivaTuner) shows the current FPS on screen, often also '1% low'. Read the FPS shown in the overlay at "
+            "5 different moments spread across the clip (skip menus and loading screens). Only report numbers you "
+            "can actually read; if the overlay is not readable, use null. Never estimate or guess. "
+            "If two or more GPUs are shown side by side, set \"birden_fazla_gpu\": true.\n"
+            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "okumalar": [{"t": 75, "fps": 61, "low1": 48}]}'
         )
-        return self._sor(video_id, istem)
+        cevap = {"birden_fazla_gpu": False, "bolumler": []}
+        for i, b in enumerate(bolumler):
+            bas, son = b["bas"] + 5, min(b["son"], b["bas"] + 5 + BOLUM_EN_FAZLA)
+            try:
+                c = self._sor(video_id, istem, bas, son)
+            except LimitDoldu:
+                raise
+            except Exception as e:  # noqa: BLE001  tek bölüm hatası diğerlerini durdurmasın
+                print(f"   bölüm {i} okunamadı: {e}", flush=True)
+                continue
+            self.gonderilen += son - bas
+            cevap["birden_fazla_gpu"] |= bool(c.get("birden_fazla_gpu"))
+            cevap["bolumler"].append({"bolum": i, "okumalar": c.get("okumalar") or []})
+        return cevap
+
+
+class LimitDoldu(Exception):
+    """Gemini 429'u beklemeye rağmen sürdü: günlük/dakikalık ücretsiz sınır dolmuş olabilir."""
 
 
 # ------------------------------------------------------------------ doğrulama
@@ -444,7 +477,10 @@ def calistir(adet=3):
 
     rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`)", ""]
     yeni = []
+    limit = False
     for kanal_id, kanal_ad in KANALLAR.items():
+        if limit:
+            break
         ids = [i for i in yt.son_videolar(kanal_id, 50) if i not in islenen]
         for v in yt.detaylar(ids):
             if len([1 for r in rapor if r.startswith("## ")]) >= adet:
@@ -464,7 +500,8 @@ def calistir(adet=3):
             if sorun:   # kalıcı işaretlenmez: eşleştirme ileride iyileşirse tekrar denenir (sadece 1 kota birimi)
                 rapor += [f"- atlandı: [{sn['title'][:80]}](https://youtu.be/{vid}) — {'; '.join(sorun)}"]
                 continue
-            if butce["saniye"] + sure > GUNLUK_VIDEO_SANIYE:
+            tahmini = min(sure, len(bolumler) * BOLUM_EN_FAZLA) if bolumler else sure
+            if butce["saniye"] + tahmini > GUNLUK_VIDEO_SANIYE:
                 rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
                 break
             rapor += ["", baslik, f"Kart: **{gpu}** · İşlemci: {cpu or cpu_ham or '?'} · RAM: {ram or '?'} GB"
@@ -472,14 +509,24 @@ def calistir(adet=3):
                       "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
             print(f">> {sum(r.startswith('## ') for r in rapor)}/{adet} okunuyor: {sn['title'][:70]} "
                   f"({sure // 60} dk)", flush=True)
+            gem.sure, once = sure, gem.gonderilen
             try:
                 cevap = gem.oku(vid, bolumler) if bolumler else gem.bul_ve_oku(vid)
                 if not bolumler:
                     bolumler = gem.bolumler_cevaptan(cevap, sure)
+            except LimitDoldu:
+                butce["saniye"] += gem.gonderilen - once
+                rapor.append("| — | Gemini ücretsiz sınırı doldu; kalan videolar sonraki çalıştırmada | | | |")
+                limit = True
+                break
             except Exception as e:  # noqa: BLE001
+                butce["saniye"] += gem.gonderilen - once
                 rapor.append(f"| — | Gemini hatası: {e} | | | |")
                 continue
-            butce["saniye"] += sure
+            butce["saniye"] += gem.gonderilen - once
+            if not cevap.get("bolumler"):
+                rapor.append("| — | hiçbir bölüm okunamadı (tekrar denenecek) | | | |")
+                continue
             islenen.add(vid)
             cok_gpu = bool(cevap.get("birden_fazla_gpu"))
             for b_cevap in cevap.get("bolumler", []):
