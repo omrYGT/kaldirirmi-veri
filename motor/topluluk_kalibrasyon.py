@@ -125,6 +125,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None):
     oyun = {o["id"]: o for o in oyunlar}
     toplam = {}   # appid -> [(log oran, cihaz)]          (harita etkisi çıkarılmış)
     harita = {}   # appid -> harita -> [(log ham oran, cihaz)]
+    kaynak_sayisi = {}  # appid -> {"kullanici": cihaz, "youtube": ölçüm}  (uygulamadaki güven rozeti için)
     for s in gruplar:
         try:
             o = oyun.get(int(s["oyun_id"]))
@@ -150,12 +151,18 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None):
             harita.setdefault(o["id"], {}).setdefault(h, []).append((math.log(oran), n))
             oran /= tablo[h]        # oyun katsayısı için harita etkisini çıkar
         toplam.setdefault(o["id"], []).append((math.log(oran), n))
+        say = kaynak_sayisi.setdefault(o["id"], {"kullanici": 0, "youtube": 0})
+        if s.get("kaynak") == "youtube":
+            say["youtube"] += 1                  # bir YouTube ölçümü (ağırlığı YT_AGIRLIK)
+        else:
+            say["kullanici"] += n                # farklı cihaz sayısı
     sonuc = {}
     for appid, liste in toplam.items():
         k0 = elle.get(str(appid))
         k = _agirlikli(k0 or 1.0, ON_AGIRLIK_ELLE if k0 else ON_AGIRLIK_YOK, liste)
         k = min(SINIR[1], max(SINIR[0], k))
-        kayit = {"k": round(k, 3), "cihaz": sum(n for _, n in liste), "grup": len(liste)}
+        kayit = {"k": round(k, 3), "cihaz": sum(n for _, n in liste), "grup": len(liste),
+                 **kaynak_sayisi.get(appid, {})}
         tablo = haritalar.get(str(appid), {})
         hs = {}
         for h, hl in harita.get(appid, {}).items():
@@ -231,4 +238,15 @@ def harita_katsayilari(yol=CIKTI):
         return {a: {h: x["c"] for h, x in v.get("haritalar", {}).items()}
                 for a, v in json.load(open(yol, encoding="utf-8")).items() if v.get("haritalar")}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
+def guven_bilgisi(yol=CIKTI):
+    """uygulama_verisi.py için: {"appid": {"kullanici": 7, "youtube": 3}} (tahmini düzelten gerçek ölçümler)"""
+    if not os.path.exists(yol):
+        return {}
+    try:
+        return {a: {"kullanici": v.get("kullanici", 0), "youtube": v.get("youtube", 0)}
+                for a, v in json.load(open(yol, encoding="utf-8")).items()}
+    except (OSError, ValueError, AttributeError):
         return {}

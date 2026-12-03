@@ -180,7 +180,9 @@ def main(cikti=None):
     kat_yol = os.path.join(KOK, 'data', 'oyun_katsayilari.json')
     katsayi = json.load(open(kat_yol)) if os.path.exists(kat_yol) else {}
     # Kullanıcı FPS bildirimlerinden gelen katsayılar (motor/topluluk_kalibrasyon.py) elle ölçülmüşlerin yerine geçer
+    elle_olculen = set(katsayi)            # laptopta elle ölçülmüş oyunlar (topluluk eklenmeden önce)
     katsayi.update(topluluk_kalibrasyon.katsayilar())
+    guven = topluluk_kalibrasyon.guven_bilgisi()
     # Harita bazlı FPS (ör. CS2): data/haritalar.json + kullanıcı bildirimlerinden düzeltilen katsayılar
     har_yol = os.path.join(KOK, 'data', 'haritalar.json')
     harita_listesi = json.load(open(har_yol, encoding='utf-8')) if os.path.exists(har_yol) else {}
@@ -252,6 +254,12 @@ def main(cikti=None):
             out[-1]['not'] = g['not']
         if g.get('notlar'):  # notun diğer dillerdeki hali: {"en": "...", "es": "...", ...} (0.8.0+)
             out[-1]['notlar'] = g['notlar']
+        # 0.9.0+: güven rozeti. "olcum": tahmini düzelten gerçek ölçüm sayısı (kullanıcı cihazı + YouTube + elle)
+        gv = guven.get(str(g['appid']), {})
+        olcum = gv.get('kullanici', 0) + gv.get('youtube', 0) + (1 if str(g['appid']) in elle_olculen else 0)
+        if olcum:
+            out[-1]['guven'] = {'olcum': olcum, 'kullanici': gv.get('kullanici', 0),
+                                'youtube': gv.get('youtube', 0), 'elle': str(g['appid']) in elle_olculen}
         dep = depolama_bilgisi(g['gereksinim'])
         if dep:   # 0.9.0+: {"gb": 70, "ssd": "gerekli" | "onerilen"} — oyun sayfasında "SSD gerekli" etiketi
             out[-1]['depolama'] = dep
