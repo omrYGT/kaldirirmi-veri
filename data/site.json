@@ -1,8 +1,8 @@
 {
- "_aciklama": "Web sitesi ayarları. site_url: sitenin tam adresi (sonunda / yok). Alan adı alınınca burayı değiştir. play / ms_store: mağaza linkleri; boş bırakılan düğme gösterilmez. islemci_ust: puanı ust_kart_puani ve üstü olan masaüstü kartlar bu işlemciyle hesaplanır (güçlü kart + zayıf işlemci tabloyu işlemci sınırında düzleştirmesin).",
+ "_aciklama": "Web sitesi ayarları. site_url: sitenin tam adresi (sonunda / yok). Alan adı alınınca burayı değiştir. play / ms_store: mağaza linkleri; boş bırakılan düğme gösterilmez. islemci_ust: puanı ust_kart_puani ve üstü olan masaüstü kartlar bu işlemciyle hesaplanır (güçlü kart + zayıf işlemci tabloyu işlemci sınırında düzleştirmesin). play_yakinda: true ise Play düğmesi tıklanamaz 'Yakında' etiketi olarak görünür (uygulama Play'de herkese açılınca false yap).",
  "site_url": "https://omrygt.github.io/kaldirirmi-veri",
  "play": "https://play.google.com/store/apps/details?id=com.omererbilici.kaldirirmi",
- "ms_store": "",
+ "ms_store": "https://apps.microsoft.com/detail/9PFZQ02HXM85",
  "gizlilik": "https://docs.google.com/document/d/1UZ6sVEYUiDr1hHBaEAEMJhsufsO4_d1ca-fnrsGBYJk",
  "kartlar": [
   "GTX 1050 Ti",
@@ -52,5 +52,6 @@
  },
  "ram": 16,
  "islemci_ust": "AMD Ryzen 7 9800X3D",
- "ust_kart_puani": 200
+ "ust_kart_puani": 200,
+ "play_yakinda": true
 }
