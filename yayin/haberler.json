@@ -1,7 +1,480 @@
 {
  "sema": 1,
- "tarih": "2026-12-03",
+ "tarih": "2026-12-04",
  "haberler": [
+  {
+   "id": "steam-1851095567575831",
+   "tur": "oyun",
+   "baslik": "Palworld: Side by Side, 15 Aralık’ta Çıkıyor!",
+   "ozet": "Pal Tamers! Palworld’ün yakında çıkacak olan v1.1 güncellemesi “Side by Side”, 15 Aralık’ta geliyor! Bu güncellemeyle gelecek yeni özellikler arasında, nihayet kule patronlarını müttefik olarak ekibinize katabileceksiniz! Yeni bir güncelleme yayınladık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575831",
+   "tarih": 1796346027,
+   "kaynak": "Palworld",
+   "oyunId": 1623730,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Palworld: Side by Side Arrives December 15!",
+     "ozet": "Pal Tamers! Palworld's upcoming v1.1 update, Side by Side, is coming on December 15! Among the new additions coming with this update, you'll finally be able to recruit the tower bosses as allies! We've released a new update…"
+    },
+    "tr": {
+     "baslik": "Palworld: Side by Side, 15 Aralık’ta Çıkıyor!",
+     "ozet": "Pal Tamers! Palworld’ün yakında çıkacak olan v1.1 güncellemesi “Side by Side”, 15 Aralık’ta geliyor! Bu güncellemeyle gelecek yeni özellikler arasında, nihayet kule patronlarını müttefik olarak ekibinize katabileceksiniz! Yeni bir güncelleme yayınladık…"
+    },
+    "es": {
+     "baslik": "¡Palworld: Side by Side llega el 15 de diciembre!",
+     "ozet": "¡Domadores de Pal! ¡La próxima actualización v1.1 de Palworld, «Side by Side», llegará el 15 de diciembre! Entre las novedades que trae esta actualización, ¡por fin podréis reclutar a los jefes de las torres como aliados! Hemos publicado una nueva actualización…"
+    },
+    "pt": {
+     "baslik": "Palworld: Side by Side chega em 15 de dezembro!",
+     "ozet": "Domadores de Pal! A próxima atualização v1.1 do Palworld, “Side by Side”, chega em 15 de dezembro! Entre as novidades que vêm com essa atualização, vocês finalmente poderão recrutar os chefes das torres como aliados! Lançamos uma nova atualização…"
+    },
+    "de": {
+     "baslik": "Palworld: Side by Side erscheint am 15. Dezember!",
+     "ozet": "Pal-Bändiger! Das kommende Update v1.1 von Palworld, „Side by Side“, erscheint am 15. Dezember! Zu den Neuerungen dieses Updates gehört, dass ihr endlich die Turmbosse als Verbündete rekrutieren könnt! Wir haben ein neues Update veröffentlicht…"
+    },
+    "fr": {
+     "baslik": "Palworld : Side by Side sortira le 15 décembre !",
+     "ozet": "Chers dompteurs de Pal ! La prochaine mise à jour v1.1 de Palworld, intitulée « Side by Side », sortira le 15 décembre ! Parmi les nouveautés de cette mise à jour, vous pourrez enfin recruter les boss des tours comme alliés ! Nous avons publié une nouvelle mise à jour…"
+    },
+    "ru": {
+     "baslik": "Palworld: Side by Side выходит 15 декабря!",
+     "ozet": "Укротители Пал! 15 декабря выйдет новое обновление Palworld версии 1.1 под названием «Side by Side»! Среди нововведений этого обновления — возможность наконец-то нанять боссов башен в качестве союзников! Мы выпустили новое обновление…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567575149",
+   "tur": "oyun",
+   "baslik": "\"Spectre 35\" Güncelleme Fragmanı!",
+   "ozet": "War Thunder: Spectre 35 için bir sonraki büyük güncelleme fragmanını sizlere sunuyoruz!",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575149",
+   "tarih": 1796333280,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "\"Spectre 35\" Update Trailer!",
+     "ozet": "Introducing the next major update trailer for War Thunder: Spectre 35!"
+    },
+    "tr": {
+     "baslik": "\"Spectre 35\" Güncelleme Fragmanı!",
+     "ozet": "War Thunder: Spectre 35 için bir sonraki büyük güncelleme fragmanını sizlere sunuyoruz!"
+    },
+    "es": {
+     "baslik": "¡Tráiler de la actualización de «Spectre 35»!",
+     "ozet": "¡Te presentamos el tráiler de la próxima gran actualización de War Thunder: Spectre 35!"
+    },
+    "pt": {
+     "baslik": "Trailer de atualização de “Spectre 35”!",
+     "ozet": "Apresentamos o trailer da próxima grande atualização do War Thunder: Spectre 35!"
+    },
+    "de": {
+     "baslik": "„Spectre 35“ – Neuer Trailer!",
+     "ozet": "Wir präsentieren den Trailer zum nächsten großen Update für War Thunder: Spectre 35!"
+    },
+    "fr": {
+     "baslik": "Bande-annonce de la mise à jour de « Spectre 35 » !",
+     "ozet": "Découvrez la bande-annonce de la prochaine mise à jour majeure de War Thunder : Spectre 35 !"
+    },
+    "ru": {
+     "baslik": "Трейлер обновления «Spectre 35»!",
+     "ozet": "Представляем трейлер следующего крупного обновления для War Thunder: Spectre 35!"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567575024",
+   "tur": "oyun",
+   "baslik": "PGC 2026: Hayatta Kalma Aşaması 3. Gün CANLI!",
+   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575024",
+   "tarih": 1796331527,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "PGC 2026: Survival Stage Day 3 is LIVE!",
+     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
+    },
+    "tr": {
+     "baslik": "PGC 2026: Hayatta Kalma Aşaması 3. Gün CANLI!",
+     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
+    },
+    "es": {
+     "baslik": "PGC 2026: ¡Ya está en directo el tercer día de la fase de supervivencia!",
+     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
+    },
+    "pt": {
+     "baslik": "PGC 2026: O terceiro dia da Fase de Sobrevivência está AO VIVO!",
+     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
+    },
+    "de": {
+     "baslik": "PGC 2026: Tag 3 der Survival-Phase ist LIVE!",
+     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
+    },
+    "fr": {
+     "baslik": "PGC 2026 : la troisième journée de la phase « Survival » est EN DIRECT !",
+     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
+    },
+    "ru": {
+     "baslik": "PGC 2026: 3-й день этапа «Survival» — прямо сейчас!",
+     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567574876",
+   "tur": "oyun",
+   "baslik": "Aralık 2026 Güncellemesi",
+   "ozet": "Herkese merhaba, Yeni bir küçük yama yayınlandı. Bu yama, çoğunlukla önceki güncellemeyle ortaya çıkan gerilemelere yönelik düzeltmelerin yanı sıra bazı diğer küçük düzeltmeleri de içeriyor. Ayrıca, 64 bit Windows oyun istemcisini…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574876",
+   "tarih": 1796328743,
+   "kaynak": "Garry's Mod",
+   "oyunId": 4000,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "December 2026 Patch",
+     "ozet": "Hello everyone, A new small patch has been released. This patch contains mostly fixes for regressions introduced by the previous update, as well as some other minor fixes. It also makes the 64bit Windows game client as the…"
+    },
+    "tr": {
+     "baslik": "Aralık 2026 Güncellemesi",
+     "ozet": "Herkese merhaba, Yeni bir küçük yama yayınlandı. Bu yama, çoğunlukla önceki güncellemeyle ortaya çıkan gerilemelere yönelik düzeltmelerin yanı sıra bazı diğer küçük düzeltmeleri de içeriyor. Ayrıca, 64 bit Windows oyun istemcisini…"
+    },
+    "es": {
+     "baslik": "Parche de diciembre de 2026",
+     "ozet": "Hola a todos: Se ha publicado un nuevo parche pequeño. Este parche contiene principalmente correcciones de los errores introducidos por la actualización anterior, así como algunas otras correcciones menores. Además, hace que el cliente del juego para Windows de 64 bits sea el…"
+    },
+    "pt": {
+     "baslik": "Atualização de dezembro de 2026",
+     "ozet": "Olá a todos, foi lançada uma nova atualização pequena. Essa atualização contém principalmente correções para regressões introduzidas pela atualização anterior, além de algumas outras correções menores. Ela também torna o cliente do jogo para Windows de 64 bits como o…"
+    },
+    "de": {
+     "baslik": "Patch vom Dezember 2026",
+     "ozet": "Hallo zusammen, es wurde ein neuer kleiner Patch veröffentlicht. Dieser Patch enthält hauptsächlich Korrekturen für durch das vorherige Update verursachte Regressionen sowie einige weitere kleinere Korrekturen. Außerdem sorgt er dafür, dass der 64-Bit-Windows-Spielclient als…"
+    },
+    "fr": {
+     "baslik": "Mise à jour de décembre 2026",
+     "ozet": "Bonjour à tous, Un nouveau petit correctif a été publié. Ce correctif contient principalement des corrections de régressions introduites par la mise à jour précédente, ainsi que quelques autres corrections mineures. Il permet également au client de jeu Windows 64 bits de…"
+    },
+    "ru": {
+     "baslik": "Обновление за декабрь 2026 года",
+     "ozet": "Всем привет! Вышел новый небольшой патч. В этом патче в основном исправлены регрессии, возникшие после предыдущего обновления, а также внесены некоторые другие мелкие исправления. Кроме того, он делает 64-разрядный игровой клиент для Windows…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567574560",
+   "tur": "oyun",
+   "baslik": "CİLTİN DERİNLİKLERİ",
+   "ozet": "RUST’UN ON ÜÇ YILI On üç yıl önce, PC’deki Rust sadece derme çatma bir denemeydi — bir taş, bir meşale ve saf inatçılığın, sizi potansiyel olarak çok…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574560",
+   "tarih": 1796323237,
+   "kaynak": "Rust",
+   "oyunId": 252490,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "SKIN DEEP",
+     "ozet": "THIRTEEN YEARS OF RUST Thirteen years ago, Rust on PC was just a scrappy experiment - a bare-bones survival sandbox (with zombies!) where a rock, a torch, and sheer stubbornness were all you had between you and a potentially very…"
+    },
+    "tr": {
+     "baslik": "CİLTİN DERİNLİKLERİ",
+     "ozet": "RUST’UN ON ÜÇ YILI On üç yıl önce, PC’deki Rust sadece derme çatma bir denemeydi — bir taş, bir meşale ve saf inatçılığın, sizi potansiyel olarak çok…"
+    },
+    "es": {
+     "baslik": "A LA PIEL",
+     "ozet": "TRECE AÑOS DE RUST Hace trece años, Rust para PC no era más que un experimento improvisado: un juego de supervivencia tipo «sandbox» muy básico (¡con zombis!) en el que una piedra, una antorcha y pura terquedad eran lo único que tenías entre tú y un futuro potencialmente muy…"
+    },
+    "pt": {
+     "baslik": "NA SUPERFÍCIE DA PELE",
+     "ozet": "TREZE ANOS DE RUST Treze anos atrás, o Rust para PC era apenas um experimento improvisado — um jogo sandbox de sobrevivência bem básico (com zumbis!) em que uma pedra, uma tocha e pura teimosia eram tudo o que você tinha entre você e um futuro potencialmente muito…"
+    },
+    "de": {
+     "baslik": "SKIN DEEP",
+     "ozet": "DREIZEHN JAHRE RUST Vor dreizehn Jahren war „Rust“ auf dem PC noch ein bescheidenes Experiment – eine minimalistische Survival-Sandbox (mit Zombies!), in der ein Stein, eine Fackel und pure Hartnäckigkeit alles waren, was man hatte, um sich gegen eine potenziell sehr …"
+    },
+    "fr": {
+     "baslik": "AU PLUS PROFOND DE LA PEAU",
+     "ozet": "TREIZE ANS DE RUST Il y a treize ans, Rust sur PC n'était qu'une expérience rudimentaire : un jeu de survie en mode « sandbox » (avec des zombies !) où une pierre, une torche et une obstination à toute épreuve étaient tout ce qui vous séparait d'un destin potentiellement très…"
+    },
+    "ru": {
+     "baslik": "«СКИН ДИП»",
+     "ozet": "ТРИНАДЦАТЬ ЛЕТ «RUST» Тринадцать лет назад игра «Rust» на ПК была всего лишь скромным экспериментом — минималистичной песочницей в жанре выживания (с зомби!), где камень, факел и чистая упорство — вот и всё, что у вас было между вами и потенциально очень…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567574063",
+   "tur": "oyun",
+   "baslik": "Özel Tasarımlı Space Marines Oyun Bilgisayarı Kazanın!",
+   "ozet": "Warhammer 40.000: Dawn of War IV’ün dünya çapındaki lansmanını kutlamak amacıyla, efsanevi Blood Ravens’tan ilham alınarak tasarlanmış muhteşem bir özel yapım oyun bilgisayarı kazanma şansı sunuyoruz! Dört ayaklı Hammerfall Bunker’ı anımsatan…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574063",
+   "tarih": 1796318451,
+   "kaynak": "Warhammer 40,000: Dawn of War IV",
+   "oyunId": 2272360,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Win a Custom Space Marines Gaming PC!",
+     "ozet": "To celebrate the global launch of Warhammer 40,000: Dawn of War IV we're giving you the chance to win an incredible custom-built gaming PC inspired by the iconic Blood Ravens! Evoking the quad-legged Hammerfall Bunker…"
+    },
+    "tr": {
+     "baslik": "Özel Tasarımlı Space Marines Oyun Bilgisayarı Kazanın!",
+     "ozet": "Warhammer 40.000: Dawn of War IV’ün dünya çapındaki lansmanını kutlamak amacıyla, efsanevi Blood Ravens’tan ilham alınarak tasarlanmış muhteşem bir özel yapım oyun bilgisayarı kazanma şansı sunuyoruz! Dört ayaklı Hammerfall Bunker’ı anımsatan…"
+    },
+    "es": {
+     "baslik": "¡Gana un ordenador para juegos personalizado de los Space Marines!",
+     "ozet": "Para celebrar el lanzamiento mundial de Warhammer 40.000: Dawn of War IV, ¡te ofrecemos la oportunidad de ganar un increíble ordenador para videojuegos montado a medida e inspirado en los emblemáticos Blood Ravens! Con un diseño que recuerda al búnker Hammerfall de cuatro patas…"
+    },
+    "pt": {
+     "baslik": "Ganhe um PC para jogos personalizado dos Space Marines!",
+     "ozet": "Para comemorar o lançamento mundial de Warhammer 40.000: Dawn of War IV, estamos oferecendo a você a chance de ganhar um incrível PC para jogos montado sob medida, inspirado nos icônicos Blood Ravens! Remetendo ao bunker Hammerfall de quatro pernas…"
+    },
+    "de": {
+     "baslik": "Gewinne einen maßgeschneiderten Space-Marines-Gaming-PC!",
+     "ozet": "Anlässlich der weltweiten Veröffentlichung von „Warhammer 40.000: Dawn of War IV“ bieten wir euch die Chance, einen unglaublichen, maßgeschneiderten Gaming-PC zu gewinnen, der von den legendären Blood Ravens inspiriert ist! Er erinnert an den vierbeinigen Hammerfall-Bunker…"
+    },
+    "fr": {
+     "baslik": "Gagnez un PC gaming personnalisé aux couleurs des Space Marines !",
+     "ozet": "Pour fêter la sortie mondiale de Warhammer 40 000 : Dawn of War IV, nous vous offrons la chance de remporter un incroyable PC de jeu sur mesure, inspiré des emblématiques Blood Ravens ! Il rappelle le bunker Hammerfall à quatre pieds…"
+    },
+    "ru": {
+     "baslik": "Выиграйте игровой ПК с индивидуальной темой «Космические пехотинцы»!",
+     "ozet": "В честь мирового релиза игры «Warhammer 40,000: Dawn of War IV» мы даем вам шанс выиграть потрясающий игровой ПК, собранный на заказ и вдохновлённый легендарным орденом «Кровавых Воронов»! Он напоминает четырёхногий бункер «Хаммерфолл»…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567573973",
+   "tur": "oyun",
+   "baslik": "Borderlands 4 Haftalık Etkinlikler: 3-10 Aralık",
+   "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573973",
+   "tarih": 1796317217,
+   "kaynak": "Borderlands® 4",
+   "oyunId": 1285190,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Borderlands 4 Weekly Activities: December 3-10",
+     "ozet": "A new set of Weekly Activities (Weekly Big Encore Boss, Weekly Wildcard Mission, and the relocation of Maurice’s Black Market Vending Machine) is now live via a server-side update! As long as you're playing Borderlands 4 with an…"
+    },
+    "tr": {
+     "baslik": "Borderlands 4 Haftalık Etkinlikler: 3-10 Aralık",
+     "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…"
+    },
+    "es": {
+     "baslik": "Actividades semanales de Borderlands 4: del 3 al 10 de diciembre",
+     "ozet": "¡Ya está disponible un nuevo conjunto de actividades semanales (el jefe semanal «Big Encore», la misión semanal «Wildcard» y el cambio de ubicación de la máquina expendedora del mercado negro de Maurice) gracias a una actualización del servidor! Siempre que juegues a Borderlands 4 con un…"
+    },
+    "pt": {
+     "baslik": "Atividades semanais de Borderlands 4: 3 a 10 de dezembro",
+     "ozet": "Um novo conjunto de Atividades Semanais (Chefe Extra Semanal, Missão Curinga Semanal e a mudança de local da Máquina de Venda do Mercado Negro do Maurice) já está disponível por meio de uma atualização do servidor! Desde que você esteja jogando Borderlands 4 com um…"
+    },
+    "de": {
+     "baslik": "Wöchentliche Aktivitäten in Borderlands 4: 3. bis 10. Dezember",
+     "ozet": "Eine neue Reihe wöchentlicher Aktivitäten (wöchentlicher „Big Encore“-Boss, wöchentliche „Wildcard“-Mission und die Verlegung von Maurices Schwarzmarkt-Automaten) ist nun über ein serverseitiges Update verfügbar! Solange ihr „Borderlands 4“ mit einem…"
+    },
+    "fr": {
+     "baslik": "Activités hebdomadaires de Borderlands 4 : du 3 au 10 décembre",
+     "ozet": "Une nouvelle série d’activités hebdomadaires (le grand boss hebdomadaire, la mission joker hebdomadaire et le déplacement du distributeur automatique du marché noir de Maurice) est désormais disponible grâce à une mise à jour côté serveur ! Tant que vous jouez à Borderlands 4 avec un…"
+    },
+    "ru": {
+     "baslik": "Еженедельные задания в Borderlands 4: 3–10 декабря",
+     "ozet": "Благодаря обновлению на стороне сервера доступен новый набор еженедельных заданий (еженедельный босс «Big Encore», еженедельное задание «Wildcard» и перемещение автомата «Черный рынок» Мориса)! Если вы играете в Borderlands 4 с…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567573797",
+   "tur": "oyun",
+   "baslik": "WTCS Trophy VII’de 40 yeni kamuflaj artık mevcut!",
+   "ozet": "WT.Live! yazarlarının hazırladığı 40 kamuflajın yer aldığı WTCS Trophy VII’yi sizlere sunuyoruz! Bu yeni trofe, kurgusal veya yarı tarihsel tarzlarda tasarlanmış, hem kara hem de hava araçları için 40 farklı kamuflaj içeriyor. İçinde…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573797",
+   "tarih": 1796314932,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "40 New Camouflages Now Available in the WTCS Trophy VII!",
+     "ozet": "Introducing the WTCS Trophy VII, featuring 40 camouflages by authors from WT.Live! This new trophy contains 40 camouflages for a range of vehicles, both for ground and air vehicles in fictional or semi-historical styles. Within…"
+    },
+    "tr": {
+     "baslik": "WTCS Trophy VII’de 40 yeni kamuflaj artık mevcut!",
+     "ozet": "WT.Live! yazarlarının hazırladığı 40 kamuflajın yer aldığı WTCS Trophy VII’yi sizlere sunuyoruz! Bu yeni trofe, kurgusal veya yarı tarihsel tarzlarda tasarlanmış, hem kara hem de hava araçları için 40 farklı kamuflaj içeriyor. İçinde…"
+    },
+    "es": {
+     "baslik": "¡Ya están disponibles 40 nuevos camuflajes en el WTCS Trophy VII!",
+     "ozet": "Te presentamos el WTCS Trophy VII, con 40 camuflajes creados por autores de WT.Live! Este nuevo trofeo contiene 40 camuflajes para una amplia gama de vehículos, tanto terrestres como aéreos, en estilos ficticios o semihistóricos. En su interior…"
+    },
+    "pt": {
+     "baslik": "40 novas camuflagens já estão disponíveis no WTCS Trophy VII!",
+     "ozet": "Apresentamos o WTCS Trophy VII, com 40 camuflagens criadas por autores do WT.Live! Este novo troféu contém 40 camuflagens para diversos veículos, tanto terrestres quanto aéreos, em estilos ficcionais ou semihistóricos. Nele…"
+    },
+    "de": {
+     "baslik": "40 neue Tarnmuster sind jetzt in der WTCS Trophy VII verfügbar!",
+     "ozet": "Wir stellen die WTCS Trophy VII vor, mit 40 Tarnmustern von Autoren von WT.Live! Diese neue Trophäe enthält 40 Tarnmuster für eine Vielzahl von Fahrzeugen, sowohl für Boden- als auch für Luftfahrzeuge, in fiktiven oder halbhistorischen Stilen. Darin enthalten sind…"
+    },
+    "fr": {
+     "baslik": "40 nouveaux camouflages désormais disponibles dans le WTCS Trophy VII !",
+     "ozet": "Découvrez le WTCS Trophy VII, qui propose 40 camouflages créés par des auteurs de WT.Live ! Ce nouveau trophée contient 40 camouflages destinés à toute une gamme de véhicules, tant terrestres qu’aériens, dans des styles fictifs ou semi-historiques. À l’intérieur…"
+    },
+    "ru": {
+     "baslik": "В WTCS Trophy VII теперь доступно 40 новых камуфляжей!",
+     "ozet": "Представляем трофей WTCS Trophy VII, включающий 40 камуфляжей от авторов WT.Live! Этот новый трофей содержит 40 камуфляжей для различных типов техники — как наземной, так и воздушной — в вымышленных или полуисторических стилях. Внутри…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567573739",
+   "tur": "oyun",
+   "baslik": "Apex Legends™ Kış Ekspresi Etkinliği Tanıtım Videosu",
+   "ozet": "Herkesin en sevdiği bayram temalı çatışma, bayram neşesi ve tren soygununda yaşanan yakın mesafeli çatışmalarla dolu bir LTM olarak geri dönüyor. Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o treni koruyun. İzleyin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573739",
+   "tarih": 1796314323,
+   "kaynak": "Apex Legends™",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Apex Legends™ Winter Express Event Trailer",
+     "ozet": "Everyone’s favorite festive firefight returns as an LTM, filled with holiday cheer and close-quarters train heist combat. Fight to take the train from the defending squad, or hold that train like your life depends on it. Watch…"
+    },
+    "tr": {
+     "baslik": "Apex Legends™ Kış Ekspresi Etkinliği Tanıtım Videosu",
+     "ozet": "Herkesin en sevdiği bayram temalı çatışma, bayram neşesi ve tren soygununda yaşanan yakın mesafeli çatışmalarla dolu bir LTM olarak geri dönüyor. Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o treni koruyun. İzleyin…"
+    },
+    "es": {
+     "baslik": "Tráiler del evento «Winter Express» de Apex Legends™",
+     "ozet": "Vuelve el tiroteo festivo favorito de todos en forma de modo de juego limitado (LTM), lleno de alegría navideña y combates cuerpo a cuerpo en un asalto a un tren. Lucha para arrebatarle el tren al equipo defensor o defiéndelo como si tu vida dependiera de ello. Mira…"
+    },
+    "pt": {
+     "baslik": "Trailer do evento “Winter Express” do Apex Legends™",
+     "ozet": "O tiroteio festivo favorito de todo mundo está de volta como um LTM, repleto de alegria natalina e combate corpo a corpo em um assalto a trem. Lute para tomar o trem das mãos do esquadrão defensor ou defenda-o como se sua vida dependesse disso. Assista…"
+    },
+    "de": {
+     "baslik": "Trailer zum „Winter Express“-Event von Apex Legends™",
+     "ozet": "Das beliebte festliche Feuergefecht kehrt als LTM zurück – voller Weihnachtsstimmung und Nahkämpfen bei einem Zugüberfall. Kämpft darum, den Zug vom verteidigenden Team zu erobern, oder verteidigt ihn, als ginge es um euer Leben. Seht selbst…"
+    },
+    "fr": {
+     "baslik": "Bande-annonce de l'événement « Winter Express » d'Apex Legends™",
+     "ozet": "La fusillade festive préférée de tous fait son retour sous la forme d'un mode temporaire (LTM), dans une ambiance de fêtes et avec des combats au corps à corps pour le contrôle d'un train. Battez-vous pour arracher le train à l'équipe adverse, ou défendez-le comme si votre vie en dépendait. Regardez…"
+    },
+    "ru": {
+     "baslik": "Трейлер события «Winter Express» в игре Apex Legends™",
+     "ozet": "Всеми любимая праздничная перестрелка возвращается в формате LTM, наполненная праздничным настроением и рукопашными боями во время ограбления поезда. Сражайтесь, чтобы отбить поезд у обороняющейся команды, или удерживайте его, как будто от этого зависит ваша жизнь. Смотрите…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567573698",
+   "tur": "oyun",
+   "baslik": "Warhammer 40.000: Dawn of War IV – Şimdi Satışta!",
+   "ozet": "Nihayet, savaşa geri dönüyoruz! Efsanevi RTS oyunu yeniden doğuyor. Warhammer 40,000: Dawn of War IV, Steam’de artık satışta! Beş yılı aşkın bir süredir tüm kalbimizi Dawn of War IV’e adadıktan sonra, oyunu nihayet sizlere sunmak biraz gerçeküstü bir his…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573698",
+   "tarih": 1796313765,
+   "kaynak": "Warhammer 40,000: Dawn of War IV",
+   "oyunId": 2272360,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Warhammer 40,000: Dawn of War IV – Out Now!",
+     "ozet": "At last, back to war! The legendary RTS is reborn. Warhammer 40,000: Dawn of War IV is available now on Steam! After more than five years of pouring our hearts into Dawn of War IV, it’s a little surreal to finally put it in your…"
+    },
+    "tr": {
+     "baslik": "Warhammer 40.000: Dawn of War IV – Şimdi Satışta!",
+     "ozet": "Nihayet, savaşa geri dönüyoruz! Efsanevi RTS oyunu yeniden doğuyor. Warhammer 40,000: Dawn of War IV, Steam’de artık satışta! Beş yılı aşkın bir süredir tüm kalbimizi Dawn of War IV’e adadıktan sonra, oyunu nihayet sizlere sunmak biraz gerçeküstü bir his…"
+    },
+    "es": {
+     "baslik": "Warhammer 40.000: Dawn of War IV – ¡Ya a la venta!",
+     "ozet": "¡Por fin, de vuelta a la guerra! El legendario juego de estrategia en tiempo real renace. ¡Warhammer 40.000: Dawn of War IV ya está disponible en Steam! Después de más de cinco años dedicándonos en cuerpo y alma a Dawn of War IV, resulta un poco surrealista poder ponéroslo por fin en vuestras…"
+    },
+    "pt": {
+     "baslik": "Warhammer 40.000: Dawn of War IV – Já está à venda!",
+     "ozet": "Finalmente, de volta à guerra! O lendário RTS renasce. Warhammer 40.000: Dawn of War IV já está disponível no Steam! Depois de mais de cinco anos dedicando-nos de corpo e alma ao Dawn of War IV, é um pouco surreal finalmente colocá-lo nas suas…"
+    },
+    "de": {
+     "baslik": "Warhammer 40.000: Dawn of War IV – Jetzt erhältlich!",
+     "ozet": "Endlich geht es wieder in den Krieg! Das legendäre Echtzeit-Strategiespiel erlebt eine Wiedergeburt. „Warhammer 40.000: Dawn of War IV“ ist ab sofort auf Steam erhältlich! Nachdem wir mehr als fünf Jahre lang unser Herzblut in „Dawn of War IV“ gesteckt haben, ist es ein wenig surreal, es euch endlich in die Hände zu geben…"
+    },
+    "fr": {
+     "baslik": "Warhammer 40 000 : Dawn of War IV – Disponible dès maintenant !",
+     "ozet": "Enfin, retour à la guerre ! Le légendaire jeu de stratégie en temps réel renaît. Warhammer 40 000 : Dawn of War IV est désormais disponible sur Steam ! Après plus de cinq ans passés à nous consacrer corps et âme à Dawn of War IV, c'est un peu surréaliste de pouvoir enfin vous le proposer…"
+    },
+    "ru": {
+     "baslik": "Warhammer 40,000: Dawn of War IV — уже в продаже!",
+     "ozet": "Наконец-то — обратно на поле боя! Легендарная стратегия в реальном времени возродилась. Warhammer 40,000: Dawn of War IV уже доступна в Steam! После более чем пяти лет, которые мы вложили душу в разработку Dawn of War IV, немного нереально наконец-то передать её в ваши…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567573687",
+   "tur": "oyun",
+   "baslik": "Battlefield 6 - Topluluk Güncellemesi - Kar, Strip'e Çarptı",
+   "ozet": "Merhaba millet, 5. Sezon’un son aşaması 8 Aralık’ta “Frozen Aces” ile başlıyor. Yılı tamamlamadan önce, Blackwell Fields ve New Sobek City için topluluk tarafından önerilen harita güncellemelerini yayınlıyoruz; bu güncellemeler Vegas Strip ile…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573687",
+   "tarih": 1796313636,
+   "kaynak": "Battlefield™ 6",
+   "oyunId": 2807960,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Battlefield 6 - Community Update - Snow Hits the Strip",
+     "ozet": "Hey everyone, Our final phase for Season 5 goes live on December 8 with Frozen Aces. Before we wrap up the year, we are rolling out the community-driven map updates for Blackwell Fields and New Sobek City, linking Vegas Strip and…"
+    },
+    "tr": {
+     "baslik": "Battlefield 6 - Topluluk Güncellemesi - Kar, Strip'e Çarptı",
+     "ozet": "Merhaba millet, 5. Sezon’un son aşaması 8 Aralık’ta “Frozen Aces” ile başlıyor. Yılı tamamlamadan önce, Blackwell Fields ve New Sobek City için topluluk tarafından önerilen harita güncellemelerini yayınlıyoruz; bu güncellemeler Vegas Strip ile…"
+    },
+    "es": {
+     "baslik": "Battlefield 6 - Actualización de la comunidad - La nieve llega a The Strip",
+     "ozet": "Hola a todos: Nuestra última fase de la temporada 5 se estrena el 8 de diciembre con «Frozen Aces». Antes de cerrar el año, vamos a lanzar las actualizaciones de los mapas de «Blackwell Fields» y «New Sobek City», propuestas por la comunidad, que conectan el Strip de Las Vegas y…"
+    },
+    "pt": {
+     "baslik": "Battlefield 6 - Atualização da Comunidade - A neve chega à Strip",
+     "ozet": "Olá a todos, nossa fase final da 5ª Temporada começa no dia 8 de dezembro com “Frozen Aces”. Antes de encerrarmos o ano, estamos lançando as atualizações dos mapas sugeridas pela comunidade para Blackwell Fields e New Sobek City, conectando a Vegas Strip e…"
+    },
+    "de": {
+     "baslik": "Battlefield 6 – Community-Update – Schnee auf dem Strip",
+     "ozet": "Hallo zusammen, unsere letzte Phase der 5. Saison startet am 8. Dezember mit „Frozen Aces“. Bevor wir das Jahr ausklingen lassen, veröffentlichen wir die von der Community vorgeschlagenen Karten-Updates für „Blackwell Fields“ und „New Sobek City“, die den Vegas Strip und …"
+    },
+    "fr": {
+     "baslik": "Battlefield 6 - Actualités de la communauté - La neige s'abat sur le Strip",
+     "ozet": "Salut à tous, la dernière phase de la saison 5 démarre le 8 décembre avec « Frozen Aces ». Avant de clôturer l’année, nous déployons les mises à jour des cartes proposées par la communauté pour Blackwell Fields et New Sobek City, reliant ainsi le Vegas Strip et…"
+    },
+    "ru": {
+     "baslik": "Battlefield 6 — Новости сообщества — Снег на Стрипе",
+     "ozet": "Привет всем! 8 декабря стартует заключительный этап 5-го сезона с обновлением «Frozen Aces». Прежде чем подвести итоги года, мы выпускаем обновления карт «Blackwell Fields» и «New Sobek City», разработанные при участии сообщества, которые соединяют «Vegas Strip» и…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851095567573506",
    "tur": "oyun",
@@ -4671,479 +5144,6 @@
     "ru": {
      "baslik": "Номинируйте FM27 на звание «Игра года»",
      "ozet": "Поддержите нашу новую инициативу. Номинируйте FM27 на звание «Игра года» на церемонии The Steam Awards. Более 2 миллионов из вас уже завоевали трофеи в этом сезоне, и каждый час, который вы тратите на воплощение своей футбольной мечты в жизнь…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110442880",
-   "tur": "oyun",
-   "baslik": "THE FINALS’tan, sevgilerle!",
-   "ozet": "Neredeyse üç yıldır, THE FINALS’ı hayata geçirdiniz. Her maç ve her unutulmaz an, bu Oyun Şovunu bugünkü haline getirdi. Oyuna olan tutkunuz, yaratıcılığınız ve sevginiz, bize ilerlemeye devam etmemiz için ilham veriyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110442880",
-   "tarih": 1795456878,
-   "kaynak": "THE FINALS",
-   "oyunId": 2073850,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "From THE FINALS, with love!",
-     "ozet": "For nearly three years, you've brought THE FINALS to life. Every match and every unforgettable moment has made the Game Show what it is today. Your passion, creativity, and love for the game inspire us to keep building…"
-    },
-    "tr": {
-     "baslik": "THE FINALS’tan, sevgilerle!",
-     "ozet": "Neredeyse üç yıldır, THE FINALS’ı hayata geçirdiniz. Her maç ve her unutulmaz an, bu Oyun Şovunu bugünkü haline getirdi. Oyuna olan tutkunuz, yaratıcılığınız ve sevginiz, bize ilerlemeye devam etmemiz için ilham veriyor…"
-    },
-    "es": {
-     "baslik": "¡Desde LAS FINALES, con cariño!",
-     "ozet": "Durante casi tres años, habéis dado vida a THE FINALS. Cada partido y cada momento inolvidable han hecho de este programa de juegos lo que es hoy en día. Vuestra pasión, creatividad y amor por el juego nos inspiran a seguir creciendo…"
-    },
-    "pt": {
-     "baslik": "Do THE FINALS, com carinho!",
-     "ozet": "Por quase três anos, vocês deram vida ao THE FINALS. Cada partida e cada momento inesquecível fizeram do Game Show o que ele é hoje. Sua paixão, criatividade e amor pelo jogo nos inspiram a continuar construindo…"
-    },
-    "de": {
-     "baslik": "Aus „THE FINALS“, mit lieben Grüßen!",
-     "ozet": "Seit fast drei Jahren haucht ihr „THE FINALS“ Leben ein. Jedes Spiel und jeder unvergessliche Moment haben die Gameshow zu dem gemacht, was sie heute ist. Eure Leidenschaft, eure Kreativität und eure Liebe zum Spiel inspirieren uns, weiter daran zu arbeiten…"
-    },
-    "fr": {
-     "baslik": "De la part de THE FINALS, avec toute notre affection !",
-     "ozet": "Depuis près de trois ans, vous donnez vie à THE FINALS. Chaque match et chaque moment inoubliable ont fait de ce jeu ce qu’il est aujourd’hui. Votre passion, votre créativité et votre amour du jeu nous inspirent à continuer à aller de l’avant…"
-    },
-    "ru": {
-     "baslik": "Из «ФИНАЛА», с любовью!",
-     "ozet": "На протяжении почти трёх лет вы воплощали в жизнь THE FINALS. Каждый матч и каждый незабываемый момент сделали это игровое шоу тем, чем оно является сегодня. Ваша страсть, креативность и любовь к игре вдохновляют нас на дальнейшее развитие…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110442801",
-   "tur": "oyun",
-   "baslik": "Selam Sulfers! Bize oy verin!",
-   "ozet": "SULFUR da neyin nesi? Bir FPS mi? Bir roguelite mi? Bir kurtarma temalı nişancı oyunu mu? Bir yemek pişirme oyunu mu? Silahlı bir rahip mi? Biz de bilmiyoruz. SULFUR’u 2026 Steam Ödülleri’nde “Tanımı Anlaşılmaz” Ödülü’ne aday gösterin! ❤️🔥⛪",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110442801",
-   "tarih": 1795456867,
-   "kaynak": "SULFUR",
-   "oyunId": 2124120,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Hey Sulfers! Vote for us!",
-     "ozet": "What even is SULFUR? An FPS? A roguelite? An extraction shooter? A cooking game? A priest with a gun? We don't know either. Nominate SULFUR for the Defies Description Award in the 2026 Steam Awards! ❤️🔥⛪"
-    },
-    "tr": {
-     "baslik": "Selam Sulfers! Bize oy verin!",
-     "ozet": "SULFUR da neyin nesi? Bir FPS mi? Bir roguelite mi? Bir kurtarma temalı nişancı oyunu mu? Bir yemek pişirme oyunu mu? Silahlı bir rahip mi? Biz de bilmiyoruz. SULFUR’u 2026 Steam Ödülleri’nde “Tanımı Anlaşılmaz” Ödülü’ne aday gösterin! ❤️🔥⛪"
-    },
-    "es": {
-     "baslik": "¡Hola, Sulfers! ¡Votad por nosotros!",
-     "ozet": "¿Qué es SULFUR? ¿Un FPS? ¿Un roguelite? ¿Un shooter de extracción? ¿Un juego de cocina? ¿Un sacerdote con una pistola? Nosotros tampoco lo sabemos. ¡Nomina a SULFUR al premio «Defies Description» en los Steam Awards 2026! ❤️🔥⛪"
-    },
-    "pt": {
-     "baslik": "E aí, Sulfers! Votem em nós!",
-     "ozet": "O que é mesmo o SULFUR? Um FPS? Um roguelite? Um jogo de tiro com tema de extração? Um jogo de culinária? Um padre com uma arma? Nós também não sabemos. Indique o SULFUR para o Prêmio “Desafia Qualquer Descrição” no Steam Awards 2026! ❤️🔥⛪"
-    },
-    "de": {
-     "baslik": "Hey, Sulfers! Stimmt für uns ab!",
-     "ozet": "Was ist SULFUR überhaupt? Ein FPS? Ein Roguelite? Ein Extraction-Shooter? Ein Kochspiel? Ein Priester mit einer Waffe? Wir wissen es auch nicht. Nominiert SULFUR für den „Defies Description Award“ bei den Steam Awards 2026! ❤️🔥⛪"
-    },
-    "fr": {
-     "baslik": "Salut les Sulfers ! Votez pour nous !",
-     "ozet": "Mais qu'est-ce que SULFUR, au juste ? Un FPS ? Un roguelite ? Un jeu de tir d'extraction ? Un jeu de cuisine ? Un prêtre armé ? Nous non plus, on ne sait pas. Proposez la candidature de SULFUR pour le prix « Defies Description Award » lors des Steam Awards 2026 ! ❤️🔥⛪"
-    },
-    "ru": {
-     "baslik": "Привет, Sulfers! Проголосуйте за нас!",
-     "ozet": "Что вообще такое SULFUR? FPS? Рогалайт? Шутер с эвакуацией? Игра про приготовление еды? Священник с оружием? Мы тоже не знаем. Номинируйте SULFUR на премию «Defies Description Award» в рамках Steam Awards 2026! ❤️🔥⛪"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110442763",
-   "tur": "oyun",
-   "baslik": "Activision Kara Cuma İndirimi",
-   "ozet": "Activision Black Friday İndirimi sırasında seçili oyunlarda %75’e varan indirimden yararlanın. Hemen Alın",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110442763",
-   "tarih": 1795456861,
-   "kaynak": "Call of Duty®: Warzone™",
-   "oyunId": 1938090,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Activision Black Friday Sale",
-     "ozet": "Save up to 75% off select games during the Activision Black Friday Sale Shop Now"
-    },
-    "tr": {
-     "baslik": "Activision Kara Cuma İndirimi",
-     "ozet": "Activision Black Friday İndirimi sırasında seçili oyunlarda %75’e varan indirimden yararlanın. Hemen Alın"
-    },
-    "es": {
-     "baslik": "Ofertas de Activision para el Black Friday",
-     "ozet": "Ahorra hasta un 75 % en una selección de videojuegos durante las rebajas del Black Friday de Activision. Compra ahora"
-    },
-    "pt": {
-     "baslik": "Promoção da Black Friday da Activision",
-     "ozet": "Economize até 75% em jogos selecionados durante a Promoção da Black Friday da Activision. Compre agora"
-    },
-    "de": {
-     "baslik": "Activision Black Friday-Angebote",
-     "ozet": "Sparen Sie beim Activision Black Friday-Sale bis zu 75 % auf ausgewählte Spiele. Jetzt einkaufen"
-    },
-    "fr": {
-     "baslik": "Soldes du Black Friday chez Activision",
-     "ozet": "Profitez de réductions allant jusqu'à 75 % sur une sélection de jeux lors des soldes Activision du Black Friday. Achetez dès maintenant"
-    },
-    "ru": {
-     "baslik": "Распродажа Activision в Черную пятницу",
-     "ozet": "Скидки до 75 % на избранные игры в рамках распродажи Activision к «Черной пятнице». Купить сейчас"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110437181",
-   "tur": "oyun",
-   "baslik": "12 Günde 1 Milyon Kopya — Güncelleme Yol Haritamız Açıklandı!",
-   "ozet": "Merhaba, öğretmenler ve öğrenciler! Bugün sizlerle harika bir haber paylaşmaktan büyük heyecan duyuyoruz: “Worst Class Ever” kitabı, piyasaya sürülmesinden sadece 12 gün sonra 1 milyondan fazla satıldı! Ders sırasında gizlice atıştırmalık yemek gibi basit bir fikirden yola çıkarak…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110437181",
-   "tarih": 1795305520,
-   "kaynak": "Worst Class Ever",
-   "oyunId": 5175310,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "1 Million Copies in 12 Days — and Our Update Roadmap Revealed!",
-     "ozet": "Hello, teachers and students! Today, we're incredibly excited to share some amazing news with you: Worst Class Ever has sold more than 1 million copies — just 12 days after launch! From a simple idea of sneaking snacks during…"
-    },
-    "tr": {
-     "baslik": "12 Günde 1 Milyon Kopya — Güncelleme Yol Haritamız Açıklandı!",
-     "ozet": "Merhaba, öğretmenler ve öğrenciler! Bugün sizlerle harika bir haber paylaşmaktan büyük heyecan duyuyoruz: “Worst Class Ever” kitabı, piyasaya sürülmesinden sadece 12 gün sonra 1 milyondan fazla satıldı! Ders sırasında gizlice atıştırmalık yemek gibi basit bir fikirden yola çıkarak…"
-    },
-    "es": {
-     "baslik": "¡Un millón de copias en 12 días… y ya hemos desvelado nuestra hoja de ruta de actualizaciones!",
-     "ozet": "¡Hola, profesores y alumnos! Hoy estamos muy emocionados por compartir con vosotros una noticia increíble: «Worst Class Ever» ha vendido más de un millón de ejemplares, ¡solo 12 días después de su lanzamiento! A partir de una sencilla idea de comer a escondidas durante…"
-    },
-    "pt": {
-     "baslik": "1 milhão de cópias em 12 dias — e revelamos nosso plano de atualizações!",
-     "ozet": "Olá, professores e alunos! Hoje, estamos superanimados em compartilhar uma notícia incrível com vocês: o livro “Worst Class Ever” já vendeu mais de 1 milhão de exemplares — apenas 12 dias após o lançamento! A partir de uma ideia simples de comer lanches escondido durante…"
-    },
-    "de": {
-     "baslik": "1 Million Exemplare in 12 Tagen – und unsere Roadmap für Updates wird enthüllt!",
-     "ozet": "Hallo, liebe Lehrer und Schüler! Wir freuen uns riesig, euch heute eine fantastische Neuigkeit mitteilen zu dürfen: „Worst Class Ever“ hat sich bereits mehr als 1 Million Mal verkauft – und das schon 12 Tage nach Erscheinen! Ausgehend von der einfachen Idee, heimlich Snacks zu naschen während…"
-    },
-    "fr": {
-     "baslik": "1 million d'exemplaires en 12 jours — et notre feuille de route des mises à jour dévoilée !",
-     "ozet": "Bonjour à tous les enseignants et élèves ! Aujourd’hui, nous sommes ravis de vous annoncer une nouvelle formidable : *Worst Class Ever* s’est vendu à plus d’un million d’exemplaires, et ce, seulement 12 jours après sa sortie ! Tout a commencé par une idée toute simple : grignoter en cachette pendant…"
-    },
-    "ru": {
-     "baslik": "1 миллион копий за 12 дней — и мы раскрываем наш план обновлений!",
-     "ozet": "Здравствуйте, учителя и ученики! Сегодня мы с огромным восторгом хотим поделиться с вами потрясающей новостью: книга «Worst Class Ever» разошлась тиражом более 1 миллиона экземпляров — всего через 12 дней после выхода! Все началось с простой идеи — тайком съедать перекусы во время…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110436205",
-   "tur": "oyun",
-   "baslik": "V18.6 Güncellemesi: Hız Göstergesi (İlk Optimizasyon Güncellemesi)",
-   "ozet": "v18.6 Güncellemesi - I Show Speed (Optimizasyon Güncellemesi) Geçtiğimiz hafta boyunca, Find The Needle’ı optimize etmek için gece gündüz çalıştık. Bu, Find The…’ın varoluşu boyunca yapılan en büyük ve en riskli güncellemelerden biri olabilir…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110436205",
-   "tarih": 1795280629,
-   "kaynak": "Find The Needle",
-   "oyunId": 5160800,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Update V18.6: I Show Speed (The First Optimization Update)",
-     "ozet": "Update v18.6 - I Show Speed (The Optimization Update) For the past week we've been working day and night on optimizing Find The Needle. This might have been one of the biggest and most risky updates in the existence of Find The…"
-    },
-    "tr": {
-     "baslik": "V18.6 Güncellemesi: Hız Göstergesi (İlk Optimizasyon Güncellemesi)",
-     "ozet": "v18.6 Güncellemesi - I Show Speed (Optimizasyon Güncellemesi) Geçtiğimiz hafta boyunca, Find The Needle’ı optimize etmek için gece gündüz çalıştık. Bu, Find The…’ın varoluşu boyunca yapılan en büyük ve en riskli güncellemelerden biri olabilir…"
-    },
-    "es": {
-     "baslik": "Actualización V18.6: «I Show Speed» (la primera actualización de optimización)",
-     "ozet": "Actualización v18.6 - I Show Speed (La actualización de optimización) Durante la última semana hemos estado trabajando día y noche en la optimización de Find The Needle. Esta podría haber sido una de las actualizaciones más importantes y arriesgadas en toda la historia de Find The…"
-    },
-    "pt": {
-     "baslik": "Atualização V18.6: I Show Speed (A primeira atualização de otimização)",
-     "ozet": "Atualização v18.6 – I Show Speed (A Atualização de Otimização) Na última semana, trabalhamos dia e noite na otimização do Find The Needle. Essa pode ter sido uma das maiores e mais arriscadas atualizações desde o lançamento do Find The…"
-    },
-    "de": {
-     "baslik": "Update V18.6: Ich zeige Geschwindigkeit (das erste Optimierungs-Update)",
-     "ozet": "Update v18.6 – I Show Speed (Das Optimierungs-Update) In der vergangenen Woche haben wir Tag und Nacht daran gearbeitet, „Find The Needle“ zu optimieren. Dies war möglicherweise eines der umfangreichsten und risikoreichsten Updates in der Geschichte von „Find The…“"
-    },
-    "fr": {
-     "baslik": "Mise à jour V18.6 : Affichage de la vitesse (première mise à jour d'optimisation)",
-     "ozet": "Mise à jour v18.6 - I Show Speed (La mise à jour d'optimisation) Depuis une semaine, nous travaillons sans relâche à l'optimisation de Find The Needle. Il s'agit sans doute de l'une des mises à jour les plus importantes et les plus risquées de toute l'histoire de Find The…"
-    },
-    "ru": {
-     "baslik": "Обновление V18.6: «I Show Speed» (первое обновление с оптимизацией)",
-     "ozet": "Обновление v18.6 — «I Show Speed» (обновление, посвящённое оптимизации). В течение последней недели мы работали днём и ночью над оптимизацией Find The Needle. Возможно, это было одним из самых масштабных и рискованных обновлений за всю историю существования Find The…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110433709",
-   "tur": "oyun",
-   "baslik": "Stardew Valley Ürünleri Öne Çıkanlar",
-   "ozet": "Herkese merhaba, umarım hepiniz iyisinizdir. Ekibim ve ben 1.7 güncellemesi üzerinde yoğun bir şekilde çalışıyoruz; ayrıca Haunted Chocolatier konusunda da iyi ilerleme kaydediyorum. Her ikisi de hazır olduğunda sonuçlardan çok memnun kalacağınızı düşünüyorum!…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110433709",
-   "tarih": 1795208545,
-   "kaynak": "Stardew Valley",
-   "oyunId": 413150,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Stardew Valley Merchandise Spotlight",
-     "ozet": "Hi everyone, I hope you are all doing well. My team and I are hard at work on the 1.7 update, and I am also making good progress on Haunted Chocolatier. I think you will be very happy with the results, when they are both ready!…"
-    },
-    "tr": {
-     "baslik": "Stardew Valley Ürünleri Öne Çıkanlar",
-     "ozet": "Herkese merhaba, umarım hepiniz iyisinizdir. Ekibim ve ben 1.7 güncellemesi üzerinde yoğun bir şekilde çalışıyoruz; ayrıca Haunted Chocolatier konusunda da iyi ilerleme kaydediyorum. Her ikisi de hazır olduğunda sonuçlardan çok memnun kalacağınızı düşünüyorum!…"
-    },
-    "es": {
-     "baslik": "Lo más destacado de los productos de Stardew Valley",
-     "ozet": "Hola a todos, espero que estéis bien. Mi equipo y yo estamos trabajando a fondo en la actualización 1.7, y también estoy avanzando a buen ritmo con «Haunted Chocolatier». ¡Creo que os encantarán los resultados cuando ambos estén listos!…"
-    },
-    "pt": {
-     "baslik": "Destaque dos produtos oficiais de Stardew Valley",
-     "ozet": "Olá a todos, espero que estejam bem. Minha equipe e eu estamos trabalhando intensamente na atualização 1.7, e também estou avançando bastante no “Haunted Chocolatier”. Acho que vocês ficarão muito satisfeitos com os resultados, quando ambos estiverem prontos!…"
-    },
-    "de": {
-     "baslik": "Stardew Valley: Merchandise-Highlights",
-     "ozet": "Hallo zusammen, ich hoffe, es geht euch allen gut. Mein Team und ich arbeiten mit Hochdruck am Update 1.7, und auch bei „Haunted Chocolatier“ mache ich gute Fortschritte. Ich glaube, ihr werdet mit den Ergebnissen sehr zufrieden sein, wenn beides fertig ist!…"
-    },
-    "fr": {
-     "baslik": "Coup de projecteur sur les produits dérivés de Stardew Valley",
-     "ozet": "Bonjour à tous, j'espère que vous allez bien. Mon équipe et moi travaillons d'arrache-pied sur la mise à jour 1.7, et j'avance également bien sur « Haunted Chocolatier ». Je pense que vous serez très satisfaits du résultat, lorsque les deux projets seront prêts !…"
-    },
-    "ru": {
-     "baslik": "Обзор товаров по мотивам игры «Stardew Valley»",
-     "ozet": "Всем привет! Надеюсь, у вас у всех всё хорошо. Мы с командой усердно работаем над обновлением 1.7, а я также добиваюсь хороших результатов в работе над «Haunted Chocolatier». Думаю, вы будете очень довольны результатами, когда оба проекта будут готовы!…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110429569",
-   "tur": "oyun",
-   "baslik": "Junkrat'ın Ganimet Kutusu Avı",
-   "ozet": "Junkrat’ın Ganimet Avı Junkrat’ın Ganimet Avı, 20-23 Kasım hafta sonunu ödüllerle dolu heyecan dolu bir deneyime dönüştürüyor. Oynadığınız her maç sizi Ganimet Kutularına bir adım daha yaklaştırıyor; esnek görevler sayesinde ister tüm gücünüzle oynayın ister kendi temponuzda ilerleyin. Hayır…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110429569",
-   "tarih": 1795114832,
-   "kaynak": "Overwatch® 2",
-   "oyunId": 2357570,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Junkrat's Lootbox Hunt",
-     "ozet": "Junkrat's Loot Hunt Junkrat’s Loot Hunt turns the November 20 - 23 weekend into a reward-fueled blast. Every match you play pushes you closer to Loot Boxes, with flexible challenges that let you go all-in or pace yourself. No…"
-    },
-    "tr": {
-     "baslik": "Junkrat'ın Ganimet Kutusu Avı",
-     "ozet": "Junkrat’ın Ganimet Avı Junkrat’ın Ganimet Avı, 20-23 Kasım hafta sonunu ödüllerle dolu heyecan dolu bir deneyime dönüştürüyor. Oynadığınız her maç sizi Ganimet Kutularına bir adım daha yaklaştırıyor; esnek görevler sayesinde ister tüm gücünüzle oynayın ister kendi temponuzda ilerleyin. Hayır…"
-    },
-    "es": {
-     "baslik": "La caza del botín de Junkrat",
-     "ozet": "La caza del botín de Junkrat: La caza del botín de Junkrat convierte el fin de semana del 20 al 23 de noviembre en una experiencia trepidante llena de recompensas. Cada partida que juegues te acercará más a las cajas de botín, con retos flexibles que te permiten darlo todo o tomártelo con calma. No…"
-    },
-    "pt": {
-     "baslik": "A Caça às Caixas de Saque do Junkrat",
-     "ozet": "A Caça ao Saque do Junkrat A Caça ao Saque do Junkrat transforma o fim de semana de 20 a 23 de novembro em uma diversão repleta de recompensas. Cada partida que você jogar o deixa mais perto das Caixas de Saque, com desafios flexíveis que permitem que você se dedique totalmente ou vá no seu próprio ritmo. Não…"
-    },
-    "de": {
-     "baslik": "Junkrats Lootbox-Jagd",
-     "ozet": "Junkrats Beutejagd Junkrats Beutejagd verwandelt das Wochenende vom 20. bis 23. November in ein abenteuerliches Vergnügen voller Belohnungen. Mit jedem gespielten Match kommst du den Lootboxen näher – dank flexibler Herausforderungen, bei denen du entweder alles geben oder es gemächlicher angehen lassen kannst. Nein…"
-    },
-    "fr": {
-     "baslik": "La chasse aux coffres de Junkrat",
-     "ozet": "La chasse au butin de Junkrat : la chasse au butin de Junkrat transforme le week-end du 20 au 23 novembre en une aventure explosive et riche en récompenses. Chaque partie que vous disputez vous rapproche des coffres à butin, grâce à des défis flexibles qui vous permettent de vous donner à fond ou d'y aller à votre rythme. Non…"
-    },
-    "ru": {
-     "baslik": "Охота на лутбоксы с Джанкаратом",
-     "ozet": "«Охота за добычей» Джанкарата «Охота за добычей» Джанкарата превращает выходные с 20 по 23 ноября в увлекательное приключение с множеством наград. Каждый сыгранный матч приближает вас к получению ящиков с добычей, а гибкие задания позволяют вам либо броситься в бой со всей силой, либо действовать в своем темпе. Нет…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110427986",
-   "tur": "oyun",
-   "baslik": "1.0.7 Sürüm Güncelleme Notları",
-   "ozet": "[*]Silahlara erişilememesine neden olan oyun kumandası ile gezinme sorununu giderildi. [*]Mezarlarda oyuncunun maksimum canını kalıcı olarak azaltan bir sorunu giderildi. [*]İmparator ile ilgili, aşırı öldürme durumunda oyunun hafifçe kilitlenmesine neden olabilecek bir sorunu giderildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110427986",
-   "tarih": 1795088007,
-   "kaynak": "SULFUR",
-   "oyunId": 2124120,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Patch Notes 1.0.7",
-     "ozet": "[*]Fixed an issue with gamepad navigation that made weapons unaccessible. [*]Fixed an issue in crypts that would permanently reduce player max hp. [*]Fixed an issue with emperor that could soft lock the game if you overkilled the…"
-    },
-    "tr": {
-     "baslik": "1.0.7 Sürüm Güncelleme Notları",
-     "ozet": "[*]Silahlara erişilememesine neden olan oyun kumandası ile gezinme sorununu giderildi. [*]Mezarlarda oyuncunun maksimum canını kalıcı olarak azaltan bir sorunu giderildi. [*]İmparator ile ilgili, aşırı öldürme durumunda oyunun hafifçe kilitlenmesine neden olabilecek bir sorunu giderildi…"
-    },
-    "es": {
-     "baslik": "Notas de la actualización 1.0.7",
-     "ozet": "[*]Se ha solucionado un problema con la navegación mediante mando que impedía acceder a las armas. [*]Se ha solucionado un problema en las criptas que reducía de forma permanente los puntos de vida máximos del jugador. [*]Se ha solucionado un problema con el emperador que podía provocar un bloqueo parcial del juego si se mataba en exceso al…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização 1.0.7",
-     "ozet": "[*]Corrigimos um problema na navegação com o controle que impedia o acesso às armas. [*]Corrigimos um problema nas criptas que reduzia permanentemente o HP máximo do jogador. [*]Corrigimos um problema com o imperador que poderia causar um travamento parcial do jogo caso você matasse em excesso o…"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise 1.0.7",
-     "ozet": "[*]Ein Problem bei der Gamepad-Navigation wurde behoben, durch das Waffen nicht mehr zugänglich waren. [*]Ein Problem in den Krypten wurde behoben, das die maximale HP des Spielers dauerhaft reduzierte. [*]Ein Problem mit dem Kaiser wurde behoben, das zu einem Soft-Lock des Spiels führen konnte, wenn man den … übermäßig oft tötete."
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour 1.0.7",
-     "ozet": "[*]Correction d'un problème de navigation avec la manette qui rendait les armes inaccessibles. [*]Correction d'un problème dans les cryptes qui réduisait de manière permanente le nombre maximal de PV du joueur. [*]Correction d'un problème avec l'empereur qui pouvait provoquer un « soft lock » du jeu si l'on tuait à outrance le…"
-    },
-    "ru": {
-     "baslik": "Список изменений версии 1.0.7",
-     "ozet": "[*]Исправлена проблема с навигацией с помощью геймпада, из-за которой оружие становилось недоступным. [*]Исправлена проблема в склепах, которая приводила к постоянному снижению максимального запаса здоровья игрока. [*]Исправлена проблема с императором, которая могла приводить к «мягкому зависанию» игры в случае чрезмерного уничтожения…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110427665",
-   "tur": "oyun",
-   "baslik": "Marvel Rivals Sürüm 20261119 Yama Notları",
-   "ozet": "Selamlar, Rakipler! 19 Kasım 2026 tarihinde saat 09:00:00 (UTC) 'de yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Beyaz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110427665",
-   "tarih": 1795080025,
-   "kaynak": "Marvel Rivals",
-   "oyunId": 2767030,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Marvel Rivals Version 20261119 Patch Notes",
-     "ozet": "Greetings, Rivals! We're thrilled to announce the upcoming patch drops on November 19th, 2026, at 09 : 00 : 00 (UTC)! No server downtime; just patch and play! Here's what's coming your way: All-New Content New In Store - White…"
-    },
-    "tr": {
-     "baslik": "Marvel Rivals Sürüm 20261119 Yama Notları",
-     "ozet": "Selamlar, Rakipler! 19 Kasım 2026 tarihinde saat 09:00:00 (UTC) 'de yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Beyaz…"
-    },
-    "es": {
-     "baslik": "Notas del parche de Marvel Rivals, versión 20261119",
-     "ozet": "¡Hola, rivales! ¡Estamos encantados de anunciar que la próxima actualización se lanzará el 19 de noviembre de 2026 a las 09:00:00 (UTC)! No habrá interrupción del servicio; ¡solo tendrás que actualizar y jugar! Esto es lo que te espera: Contenido totalmente nuevo. Novedades en la tienda: Blanco…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização do Marvel Rivals, versão 20261119",
-     "ozet": "Olá, rivais! Estamos muito animados em anunciar que a próxima atualização será lançada no dia 19 de novembro de 2026, às 09:00:00 (UTC)! Sem interrupção no servidor; basta atualizar e jogar! Veja o que está por vir: Conteúdo totalmente novo Novidades na loja - Branco…"
-    },
-    "de": {
-     "baslik": "Marvel Rivals Version 20261119 – Patch-Hinweise",
-     "ozet": "Hallo, Rivalen! Wir freuen uns riesig, euch mitteilen zu können, dass der nächste Patch am 19. November 2026 um 09:00:00 Uhr (UTC) erscheint! Keine Serverausfälle – einfach patchen und loslegen! Das erwartet euch: Brandneue Inhalte Neu im Shop – Weiß…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261119",
-     "ozet": "Bonjour à tous, rivaux ! Nous sommes ravis de vous annoncer la sortie prochaine d'une mise à jour le 19 novembre 2026 à 09 h 00 min 00 s (UTC) ! Pas d'indisponibilité des serveurs : installez la mise à jour et jouez ! Voici ce qui vous attend : Tout nouveau contenu Nouveautés dans la boutique - Blanc…"
-    },
-    "ru": {
-     "baslik": "Marvel Rivals, версия 20261119: список изменений",
-     "ozet": "Привет, соперники! Мы рады объявить о выходе нового обновления 19 ноября 2026 года в 09:00:00 (UTC)! Серверы не будут отключаться — просто обновите игру и играйте! Вот что вас ждёт: Совершенно новый контент Новинки в магазине — Белый…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110427488",
-   "tur": "oyun",
-   "baslik": "The Game Awards 2026 için şimdi oy verin!",
-   "ozet": "Resident Evil serisindeki oyunların The Game Awards 2026’da birçok kategoride aday gösterildiğini duyurmaktan büyük heyecan duyuyoruz! Sürekli desteğiniz için herkese en içten teşekkürlerimizi sunarız. Oylama…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110427488",
-   "tarih": 1795076300,
-   "kaynak": "Resident Evil Requiem",
-   "oyunId": 3764200,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Vote now for The Game Awards 2026!",
-     "ozet": "We are excited to announce that games from the Resident Evil series have been nominated for multiple categories in The Game Awards 2026! We would like to express our heartfelt thanks to everyone for your continued support. Voting…"
-    },
-    "tr": {
-     "baslik": "The Game Awards 2026 için şimdi oy verin!",
-     "ozet": "Resident Evil serisindeki oyunların The Game Awards 2026’da birçok kategoride aday gösterildiğini duyurmaktan büyük heyecan duyuyoruz! Sürekli desteğiniz için herkese en içten teşekkürlerimizi sunarız. Oylama…"
-    },
-    "es": {
-     "baslik": "¡Vota ya en los The Game Awards 2026!",
-     "ozet": "¡Nos alegra anunciar que los juegos de la serie Resident Evil han sido nominados en varias categorías de los The Game Awards 2026! Queremos expresar nuestro más sincero agradecimiento a todos por vuestro apoyo constante. La votación…"
-    },
-    "pt": {
-     "baslik": "Vote agora no The Game Awards 2026!",
-     "ozet": "Estamos muito animados em anunciar que os jogos da série Resident Evil foram indicados em várias categorias no The Game Awards 2026! Gostaríamos de expressar nossos sinceros agradecimentos a todos pelo apoio contínuo. A votação…"
-    },
-    "de": {
-     "baslik": "Stimmt jetzt bei den Game Awards 2026 ab!",
-     "ozet": "Wir freuen uns sehr, bekannt geben zu dürfen, dass Spiele aus der „Resident Evil“-Reihe bei den „The Game Awards 2026“ in mehreren Kategorien nominiert wurden! Wir möchten uns ganz herzlich bei euch allen für eure anhaltende Unterstützung bedanken. Abstimmung…"
-    },
-    "fr": {
-     "baslik": "Votez dès maintenant pour les Game Awards 2026 !",
-     "ozet": "Nous sommes ravis d’annoncer que les jeux de la série Resident Evil ont été nominés dans plusieurs catégories aux Game Awards 2026 ! Nous tenons à remercier chaleureusement tout le monde pour son soutien indéfectible. Le vote…"
-    },
-    "ru": {
-     "baslik": "Проголосуйте прямо сейчас на The Game Awards 2026!",
-     "ozet": "Мы рады сообщить, что игры из серии «Resident Evil» были номинированы в нескольких номинациях премии The Game Awards 2026! Мы хотели бы выразить искреннюю благодарность всем за вашу постоянную поддержку. Голосование…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110426557",
-   "tur": "oyun",
-   "baslik": "Counter-Strike 2 Güncellemesi",
-   "ozet": "[ HARİTALAR ] Cobblestone [*] Long A'daki bazı üzerinde yürünebilen çıkıntılar düzeltildi [/*][*] Boş bir skybox yükleyen harita sorunu giderildi [/*][*] Mid/A'daki ses engelleme sorunu giderildi [/*][*] Saldırı minibüsünün tamponuna bir el bombası tutucusu eklendi [/*][*] Düzeltildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110426557",
-   "tarih": 1795049879,
-   "kaynak": "Counter-Strike 2",
-   "oyunId": 730,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Counter-Strike 2 Update",
-     "ozet": "[ MAPS ] Cobblestone [*] Fixed some walkable ledges in long A [/*][*] Fixed map issue that was loading an empty skybox [/*][*] Fixed an audio blocker issue by mid/A [/*][*] Added a grenade clip to assault van bumper [/*][*] Fixed…"
-    },
-    "tr": {
-     "baslik": "Counter-Strike 2 Güncellemesi",
-     "ozet": "[ HARİTALAR ] Cobblestone [*] Long A'daki bazı üzerinde yürünebilen çıkıntılar düzeltildi [/*][*] Boş bir skybox yükleyen harita sorunu giderildi [/*][*] Mid/A'daki ses engelleme sorunu giderildi [/*][*] Saldırı minibüsünün tamponuna bir el bombası tutucusu eklendi [/*][*] Düzeltildi…"
-    },
-    "es": {
-     "baslik": "Actualización de Counter-Strike 2",
-     "ozet": "[ MAPAS ] Cobblestone [*] Se han corregido algunas repisas por las que se podía caminar en la zona «long A» [/*][*] Se ha corregido un error del mapa que provocaba que se cargara un skybox vacío [/*][*] Se ha corregido un problema de bloqueo de audio en la zona «mid/A» [/*][*] Se ha añadido un cargador de granadas al parachoques de la furgoneta de asalto [/*][*] Se ha corregido…"
-    },
-    "pt": {
-     "baslik": "Atualização do Counter-Strike 2",
-     "ozet": "[ MAPAS ] Cobblestone [*] Corrigimos algumas saliências transitáveis na longa A [/*][*] Corrigimos um problema no mapa que carregava um skybox vazio [/*][*] Corrigimos um problema de bloqueio de áudio na região central/A [/*][*] Adicionado um suporte para granadas ao para-choque da van de assalto [/*][*] Corrigido…"
-    },
-    "de": {
-     "baslik": "Counter-Strike 2-Update",
-     "ozet": "[ KARTEN ] Cobblestone [*] Einige begehbare Vorsprünge in Long A wurden behoben [/*][*] Ein Kartenfehler, bei dem eine leere Skybox geladen wurde, wurde behoben [/*][*] Ein Problem mit Audioblockern bei Mid/A wurde behoben [/*][*] Ein Granatenmagazin wurde an der Stoßstange des Angriffs-Lieferwagens hinzugefügt [/*][*] Behoben…"
-    },
-    "fr": {
-     "baslik": "Mise à jour de Counter-Strike 2",
-     "ozet": "[ CARTES ] Cobblestone [*] Correction de quelques rebords praticables dans la zone « long A » [/*][*] Correction d'un problème de carte qui chargeait une skybox vide [/*][*] Correction d'un problème de blocage audio au niveau de « mid/A » [/*][*] Ajout d’un chargeur de grenades sur le pare-chocs du fourgon d’assaut [/*][*] Correction…"
-    },
-    "ru": {
-     "baslik": "Обновление Counter-Strike 2",
-     "ozet": "[ КАРТЫ ] Cobblestone [*] Исправлены некоторые выступы, по которым можно было ходить, в зоне «long A» [/*][*] Исправлена ошибка карты, из-за которой загружался пустой скайбокс [/*][*] Исправлена проблема с блокировкой звука в зоне «mid/A» [/*][*] Добавлен держатель для гранат на бампере штурмового фургона [/*][*] Исправлено…"
     }
    },
    "ceviri": true

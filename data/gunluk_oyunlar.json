@@ -727,5 +727,124 @@
   "pop": 9.018,
   "eklenme": "2026-12-03",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2272360,
+  "ad": "Warhammer 40,000: Dawn of War IV",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Strategy"
+  ],
+  "cikis_tarihi": "3 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 5302,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1796317720",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i5-10600K, AMD Ryzen 5 2600X\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce GTX 1660, AMD RadeonRX 5700, (>6GB VRAM)\nStorage: 125 GB available space\nAdditional Notes: Storage: 125GB SSD",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i5-10600K, AMD Ryzen 5 2600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 1660, AMD RadeonRX 5700, (>6GB VRAM)",
+     "depolama": "125 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i7-12700, AMD Ryzen 5 7600X\nMemory: 32 GB RAM\nGraphics: Nvidia GeForce RTX 3060 Ti, AMD Radeon RX 9060, (>8GB VRAM)\nStorage: 125 GB available space\nAdditional Notes: Storage: 125GB NVMe SSD",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i7-12700, AMD Ryzen 5 7600X",
+     "ram": "32 GB RAM",
+     "ekran_karti": "Nvidia GeForce RTX 3060 Ti, AMD Radeon RX 9060, (>8GB VRAM)",
+     "depolama": "125 GB available space"
+    }
+   }
+  },
+  "pop": 12.571,
+  "eklenme": "2026-12-04",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3357650,
+  "ad": "PRAGMATA",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "16 Apr, 2026",
+  "yakinda": false,
+  "inceleme": 37464,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/e32e168b25ed68a0cf6264c220c07e96c2abfb56/header.jpg?t=1791454600",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11 (64 bit)\nProcessor: Intel Core i5-8500 / AMD Ryzen 5 3500\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660 6 GB / Radeon RX 5500 XT 8 GB\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 40 GB available space\nAdditional Notes: Estimated performance when set to \"Performance\" preset: 1080p/45 fps.  Framerate might drop in graphics-intensive scenes.  SSD recommended.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 (64 bit)",
+     "islemci": "Intel Core i5-8500 / AMD Ryzen 5 3500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660 6 GB / Radeon RX 5500 XT 8 GB",
+     "directx": "Version 12",
+     "depolama": "40 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 (64 bit)\nProcessor: Intel Core i7-8700 / AMD Ryzen 5 5500\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 Super 8GB / Radeon RX 6600 8GB\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 40 GB available space\nAdditional Notes: Estimated performance when set to \"Balanced\" preset: 1080p/60 fps.  Frame rate might drop in graphics-intensive scenes. AMD Radeon RX 6700 XT 12GB or NVIDIA GeForce RTX 3060 12GB required to support ray tracing.  SSD recommended.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 (64 bit)",
+     "islemci": "Intel Core i7-8700 / AMD Ryzen 5 5500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2060 Super 8GB / Radeon RX 6600 8GB",
+     "directx": "Version 12",
+     "depolama": "40 GB available space"
+    }
+   }
+  },
+  "pop": 15.119,
+  "eklenme": "2026-12-04",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2638890,
+  "ad": "Onimusha: Way of the Sword",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "3 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 18793,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2638890/ce31174fea86d0bafa21b26e853dcd0b7326e36f/header.jpg?t=1794985748",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i5-8400 / AMD Ryzen 3 3100\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1660(6GB) / Radeon RX 5500 XT(8GB)\nDirectX: Version 12\nStorage: 50 GB available space\nAdditional Notes: 30 FPS gameplay can be achieved on the 'Low' Graphics Preset at 1080p resolution (using upscaling). Note: The frame rate may drop during periods of excessive load. Note: An SSD is required. - The specifications are subject to change without prior notice. - Super Resolution is enabled via NVIDIA DLSS 4.5 and AMD FSR 3.1. - Upscaling performance estimations were made based on DLSS 4.0 and FSR 3.1 usage. - Depending on your specifications, it is advised to increase the memory available in your system if you wish to run other programs (such as for recording footage, or streaming) while playing the game.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 3 3100",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce GTX 1660(6GB) / Radeon RX 5500 XT(8GB)",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i5-10400 / AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2060 Super (8GB) / Radeon RX 6600(8GB)\nDirectX: Version 12\nStorage: 50 GB available space\nAdditional Notes: 60 FPS gameplay can be achieved on the 'Medium' Graphics Preset at 1080p resolution (using upscaling). Note: The frame rate may drop during periods of excessive load. Note: An SSD is required. - The specifications are subject to change without prior notice. - Super Resolution is enabled via NVIDIA DLSS 4.5 and AMD FSR 3.1. - Upscaling performance estimations were made based on DLSS 4.0 and FSR 3.1 usage. - Depending on your specifications, it is advised to increase the memory available in your system if you wish to run other programs (such as for recording footage, or streaming) while playing the game.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i5-10400 / AMD Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce RTX 2060 Super (8GB) / Radeon RX 6600(8GB)",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 14.22,
+  "eklenme": "2026-12-04",
+  "kaynak": "gunluk"
  }
 ]

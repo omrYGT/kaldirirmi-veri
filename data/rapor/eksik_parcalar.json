@@ -14,6 +14,16 @@
    "yeni": true
   },
   {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "RX 9060",
+   "sayi": 1,
+   "oyunlar": [
+    "Warhammer 40,000: Dawn of War IV"
+   ],
+   "yeni": true
+  },
+  {
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
