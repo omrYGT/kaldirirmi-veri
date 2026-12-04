@@ -200,12 +200,14 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
 
 def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI):
     """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür.
-    Kullanıcı bildirimlerine ek olarak YouTube benchmark ölçümleri de kullanılır (anahtar açıksa)."""
+    Kullanıcı bildirimlerine ek olarak YouTube benchmark ölçümleri de kullanılır (anahtar açıksa).
+    Supabase'e ulaşılamazsa dosyaya dokunulmaz: sadece YouTube ölçümleriyle hesaplamak, kullanıcı
+    bildirimlerinden gelen katsayıları silerdi. Yeni YouTube ölçümleri bir sonraki başarılı çalıştırmada eklenir."""
     gruplar = ozet_getir()
+    if gruplar is None:
+        return {"durum": "Supabase'e ulaşılamadı, eski katsayılar korundu", "oyun": None}
     yt = youtube_gruplari()
-    if gruplar is None and not yt:
-        return {"durum": "Supabase'e ulaşılamadı, eski katsayılar kullanıldı", "oyun": None}
-    gruplar = (gruplar or []) + yt
+    gruplar = gruplar + yt
     with open(os.path.join(yayin_klasoru, "oyunlar.json"), encoding="utf-8") as f:
         oyunlar = json.load(f)
     with open(os.path.join(yayin_klasoru, "parcalar.json"), encoding="utf-8") as f:
