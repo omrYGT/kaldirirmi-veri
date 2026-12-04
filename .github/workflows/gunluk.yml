@@ -30,9 +30,10 @@ jobs:
 
       - name: Yeni oyunları topla ve listeyi üret
         env:
-          # Uygulamadaki herkese açık (publishable) anahtar. Gizli (secret) anahtar buraya ASLA yazılmaz.
           SUPABASE_URL: https://esripzpafrwdqnhotfaq.supabase.co
-          SUPABASE_KEY: sb_publishable_O2Euz4dRvfgVN6N_-gsdhQ_uc1WhId6
+          # Herkese açık (publishable, sb_publishable_ ile başlar) anahtar; GitHub Secrets'ta durur.
+          # Gizli (secret) anahtar ASLA kullanılmaz: gunluk.py publishable olmayan anahtarı reddeder.
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           DEEPL_KEY: ${{ secrets.DEEPL_KEY }}
         run: python arac/gunluk.py
 
