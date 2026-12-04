@@ -317,5 +317,29 @@
   "tarih": "2026-12-02",
   "model": "gemini-3.8-flash",
   "not": "ayar sırası tutarsız"
+ },
+ {
+  "video": "ulZ11OcPah4",
+  "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "bas": 40,
+  "oyun_id": 1174180,
+  "gpu": "RTX 2070",
+  "cpu": "AMD Ryzen 7 9800X3D",
+  "ram": 32,
+  "cozunurluk": 1080,
+  "ayar": "ultra",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 47.0,
+  "low1": 41.0,
+  "okuma": 5,
+  "yayilim": 0.06,
+  "durum": "otomatik",
+  "tarih": "2026-12-04",
+  "model": "gemini-3.8-flash"
  }
 ]
