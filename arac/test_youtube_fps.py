@@ -36,6 +36,19 @@ def video(vid, bolum_sayisi=4, baslik=BASLIK, aciklama_basi="CPU: AMD Ryzen 5 76
             "contentDetails": {"duration": f"PT{sure // 60}M{sure % 60}S"}}
 
 
+def video_bolumlu(vid, bolumler, sure, baslik=BASLIK):
+    """bolumler: [(başlangıç sn, etiket), ...] — açıklamaya "m:ss etiket" satırları olarak yazılır."""
+    satirlar = ["CPU: AMD Ryzen 5 7600"] + [f"{t // 60}:{t % 60:02d} {ad}" for t, ad in bolumler]
+    return {"id": vid, "snippet": {"title": baslik, "description": "\n".join(satirlar)},
+            "contentDetails": {"duration": f"PT{sure // 60}M{sure % 60}S"}}
+
+
+def fpsli_cevap(*fps):
+    """i. kesit için fps[i] (5 okuma)."""
+    return lambda kesitler: {"bolumler": [{"bolum": i, "okumalar": [{"fps": fps[i]}] * 5}
+                                          for i in range(len(kesitler))]}
+
+
 class SahteYT(Y.YouTube):
     sayfalar, videolar = [], {}
 
@@ -183,12 +196,81 @@ class Akis(unittest.TestCase):
         self.assertEqual(gem.istekler[0][1], beklenen, "sadece ölçülmemiş bölümler okunmalı")
         self.assertIn("v", self.oku("islenen", []))
 
+    def test_kenar_yumusatmada_taa_secilir(self):
+        """Aynı 1080p Ultra üç kez: FXAA en yüksek FPS'li olsa da TAA'lı ölçüm kalmalı."""
+        v = video_bolumlu("v", [(30, "1080p Ultra / TAA"), (150, "1080p Ultra / FXAA"), (270, "1080p Ultra / DLAA")], 400)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        SahteGemini.cevaplar = [fpsli_cevap(50, 70, 60)]
+        self.calistir()
+        olcumler = self.oku("olcumler", [])
+        self.assertEqual([(k["bas"], k["kenar"], k["fps"]) for k in olcumler], [(30, "varsayilan", 50.0)])
+
+    def test_30_saniyeden_kisa_bolum_gonderilmez(self):
+        v = video_bolumlu("v", [(30, "1080p Low"), (120, "1080p Medium"), (145, "1080p High"), (235, "1440p Ultra")], 300)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        _, gem = self.calistir()
+        self.assertEqual(gem.istekler[0][1], [(35, 120), (150, 235)], "25 sn'lik Medium gönderilmemeli")
+
+    def test_sadece_kisa_bolumu_olan_video_istek_harcamaz(self):
+        v = video_bolumlu("v", [(30, "1080p Low"), (55, "1080p High"), (80, "1440p Ultra")], 300)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        _, gem = self.calistir()
+        self.assertEqual(gem.istekler, [])
+        self.assertIn("v", self.oku("islenen", []))
+
+    def test_geminin_buldugu_kisa_bolumun_olcumu_tutulmaz(self):
+        v = video_bolumlu("v", [], 600)   # açıklamada bölüm listesi yok: Gemini bölümleri kendisi bulur
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        okuma = [{"fps": 60}] * 5
+        SahteGemini.cevaplar = [lambda k: {"bolumler": [
+            {"bas": 30, "son": 200, "etiket": "1080p Ultra", "okumalar": okuma},
+            {"bas": 210, "son": 230, "etiket": "1080p High", "okumalar": okuma}]}]
+        _, gem = self.calistir()
+        self.assertEqual(gem.istekler[0][1], None, "bütün video tek istekte")
+        self.assertEqual([k["bas"] for k in self.oku("olcumler", [])], [30])
+
     def test_1080p_bolumu_olmayan_video_istek_harcamaz(self):
         v = video("v", bolum_sayisi=0)
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
         _, gem = self.calistir()
         self.assertEqual(gem.istekler, [])
         self.assertIn("v", self.oku("islenen", []))
+
+
+class KenarYumusatma(unittest.TestCase):
+    def test_etiket(self):
+        beklenen = {
+            "1080p Ultra": ("varsayilan", "kapali"), "1080p Ultra / TAA": ("varsayilan", "kapali"),
+            "1080p Ultra / DLAA": ("dlaa", "kapali"), "1080p Ultra FSR Native AA": ("dlaa", "kapali"),
+            "1080p Ultra FSR 3.1 Native AA": ("dlaa", "kapali"), "1080p High XeSS Native AA": ("dlaa", "kapali"),
+            "1080p Ultra / FXAA": ("fxaa", "kapali"), "1080p Ultra + SMAA": ("fxaa", "kapali"),
+            "1080p Ultra FSR Quality": ("varsayilan", "kalite"), "1080p Ultra DLSS Balanced": ("varsayilan", "dengeli"),
+        }
+        for metin, (kenar, olc) in beklenen.items():
+            e = Y.bolum_etiketi(metin)
+            self.assertEqual((e["kenar"], e["olcekleme"]), (kenar, olc), metin)
+        self.assertTrue(Y.kalibrasyona_yarar(Y.bolum_etiketi("1080p Ultra FSR Native AA")), "Native AA ölçekleme değil")
+        for metin in ("1080p Ultra + MSAA", "1080p Ultra 4x SSAA"):
+            self.assertIsNone(Y.bolum_etiketi(metin), metin)
+
+    def test_tekillestir_sirasi(self):
+        def k(bas, kenar, fps):
+            d = {"video": "v", "bas": bas, "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali",
+                 "olcekleyici": None, "fg": False, "rt": False, "dlss5": False, "fps": fps}
+            if kenar:
+                d["kenar"] = kenar
+            return d
+
+        def secilen(*kayitlar):
+            sonuc = Y.tekillestir(list(kayitlar))
+            self.assertEqual(len(sonuc), 1)
+            return sonuc[0]["bas"]
+
+        self.assertEqual(secilen(k(1, "fxaa", 90), k(2, "dlaa", 80), k(3, "varsayilan", 70)), 3)
+        self.assertEqual(secilen(k(1, "fxaa", 90), k(2, "dlaa", 80)), 2)
+        self.assertEqual(secilen(k(1, "fxaa", 90)), 1)
+        self.assertEqual(secilen(k(1, "varsayilan", 60), k(2, "varsayilan", 65)), 2, "aynı sınıfta en yüksek FPS")
+        self.assertEqual(secilen(k(1, None, 60), k(2, "fxaa", 90)), 1, "kenar alanı olmayan eski kayıt varsayılan")
 
 
 class Parcalar(unittest.TestCase):

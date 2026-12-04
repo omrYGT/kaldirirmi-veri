@@ -6,13 +6,16 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    okununca gezme durur. Başlıktan oyun ve ekran kartı (bellek sürümü dahil, ör. "6GB"), açıklamadaki
    bölümlerden (chapter) çözünürlük ve ayar, açıklamadan işlemci ve RAM çıkarılır. Açıklamada hiç işlemci
    yazmıyorsa kanalın test işlemcisi kullanılır; yazıyor ama tanınmıyorsa işlemci boş kalır.
-2. Sadece kalibrasyona yarayan bölümler okunur (1080p; ölçekleme, FG, RT ve DLSS 5 kapalı). Gemini API
-   (GEMINI_API_KEY) videonun YouTube linkini alır, video indirilmez. Bölümler 6'şarlı gruplar halinde gider:
-   her grup TEK istektir, gruptaki her bölüm ayrı bir video kesitidir (ücretsiz katman: model başına günde
-   20 istek). Açıklamada bölüm listesi yoksa bölümleri Gemini kendisi bulur (yine tek istek).
+2. Sadece kalibrasyona yarayan ve en az 30 sn süren bölümler okunur (1080p; ölçekleme, FG, RT ve DLSS 5
+   kapalı). Gemini API (GEMINI_API_KEY) videonun YouTube linkini alır, video indirilmez. Bölümler 6'şarlı
+   gruplar halinde gider: her grup TEK istektir, gruptaki her bölüm ayrı bir video kesitidir (ücretsiz
+   katman: model başına günde 20 istek). Açıklamada bölüm listesi yoksa bölümleri Gemini kendisi bulur (yine
+   tek istek); bulduğu bölümlerden de 30 sn'den kısa olanların ölçümü tutulmaz.
 3. Her kesitte FPS sayacı (MSI Afterburner / RTSS) 5 farklı anda okunur, ortancası alınır; tutarsız olanlar
-   "kontrol" diye işaretlenir. Gemini'nin cevabındaki bölüm numaraları tam olarak 0..n-1 değilse okumalar
-   yanlış bölüme yazılabilir: videonun o çalıştırmadaki bütün ölçümleri reddedilir.
+   "kontrol" diye işaretlenir. Aynı ayar sadece kenar yumuşatması farklı birkaç kez ölçüldüyse önce TAA /
+   varsayılan, yoksa DLAA / Native AA, en son FXAA / SMAA tutulur. Gemini'nin cevabındaki bölüm numaraları
+   tam olarak 0..n-1 değilse okumalar yanlış bölüme yazılabilir: videonun o çalıştırmadaki bütün ölçümleri
+   reddedilir.
 4. Video, bütün uygun bölümleri okununca "işlendi" sayılır; yarım kalan video sonraki çalıştırmada ölçülmemiş
    bölümlerinden devam eder. Başarısız okumalar sayılır; 3. başarısızlıkta video kalıcı olarak atlanır.
    Gemini'nin sınırı dolması başarısızlık sayılmaz.
@@ -54,6 +57,7 @@ KANAL_ISLEMCI = {"UCYcVUqtQ0Bjl_h9qyWu969Q": "AMD Ryzen 7 9800X3D"}
 GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
 KARE_HIZI = 0.2                    # Gemini'ye saniyede 0.2 kare (5 sn'de bir): FPS sayacı için yeterli, 5 kat az veri
 BOLUM_EN_FAZLA = 120               # bir bölümün en fazla ilk 2 dakikası gönderilir
+EN_KISA_BOLUM = 30                 # bundan kısa bölümler Gemini'ye hiç gönderilmez
 ISTEK_ARASI = 15                   # istekler arası bekleme (dakikalık sınır)
 ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bölüm (kesit); fazlası sonraki istekte
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
@@ -118,14 +122,35 @@ BOLUM_RE = [re.compile(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–—:|]?\s*(.+?)\s
             re.compile(r"^\s*(.+?)\s*[-–—|]\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*$")]    # 1080p Low - 0:28
 
 
+# Doğal çözünürlükte çalışan yapay zekâ / üretici AA'sı: ölçekleme DEĞİLDİR ("FSR 3.1 Native AA", "DLSS Native AA")
+NATIVE_AA = r"\b(?:fsr|xess|dlss) ?\d?(?:\.\d)? ?native(?: ?aa)?\b"
+# Aynı videoda aynı ayar birden fazla kenar yumuşatmayla ölçüldüyse hangisinin kalacağı (küçük olan önce)
+KENAR_SIRA = {"varsayilan": 0, "dlaa": 1, "fxaa": 2}
+
+
+def kenar_sinifi(m):
+    """Bölüm etiketindeki kenar yumuşatma (küçük harfli metin):
+    "varsayilan" = TAA ya da hiç yazmıyor (oyunun varsayılanı) · "dlaa" = DLAA / FSR-XeSS Native AA ·
+    "fxaa" = FXAA / SMAA / AA kapalı (hafif, FPS'i varsayılandan yüksek gösterir). MSAA/SSAA hiç okunmaz."""
+    if re.search(r"\btaa\b", m):
+        return "varsayilan"
+    if re.search(NATIVE_AA + r"|\bnative ?aa\b|\bdlaa\b", m):
+        return "dlaa"
+    if re.search(r"\b(fxaa|smaa|no aa|aa off)\b|anti-?aliasing:? off", m):
+        return "fxaa"
+    return "varsayilan"
+
+
 def bolum_etiketi(metin):
-    """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, fg, rt} ya da None"""
+    """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, olcekleyici, fg, rt, dlss5, kenar} ya da None"""
     m = metin.lower()
     if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr|resolution scale \d{3})", m):
         return None   # Ultra + MSAA gibi uygulamada olmayan ayarlar kullanılmaz
     # DLSS 5 (nöral işleme) ayrı tutulur: ölçekleme değil, FPS'i düşüren ek bir efekt. Kalibrasyona girmez.
     dlss5 = bool(re.search(r"\bdlss ?5(\.\d)?\b|neural render", m))
     m = re.sub(r"\bdlss ?5(\.\d)?\b( neural rendering)?", " ", m) if dlss5 else m
+    kenar = kenar_sinifi(m)
+    m = re.sub(NATIVE_AA, " ", m)   # Native AA ölçekleyici sanılmasın
     coz = next((c for r, c in COZ if re.search(r, m)), "yok")
     if coz is None or coz == "yok":
         return None
@@ -136,7 +161,7 @@ def bolum_etiketi(metin):
     mod = next((o for r, o in OLCEK_MOD if re.search(r, m)), None) if olc else None
     return {"cozunurluk": coz, "ayar": ayar, "olcekleme": (mod or "kalite") if olc else "kapali",
             "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
-            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5}
+            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5, "kenar": kenar}
 
 
 def bolumleri_ayir(aciklama, sure):
@@ -169,6 +194,12 @@ def kalibrasyona_yarar(b):
     """Şimdilik sadece bu bölümler oyun katsayısına giriyor; hakkımızı diğerlerine harcamayalım."""
     return (b["cozunurluk"] == 1080 and b["olcekleme"] == "kapali" and not b["fg"] and not b["rt"]
             and not b.get("dlss5"))
+
+
+def gonderilir(b):
+    """Gemini'ye gönderilecek (ya da Gemini'nin bulduğu bölümlerden ölçümü tutulacak) bölüm: kalibrasyona yarar
+    ve en az EN_KISA_BOLUM saniye. Daha kısa bölümde 5 sn'de 1 kareyle FPS sayacı güvenilir okunamaz."""
+    return kalibrasyona_yarar(b) and b["son"] - b["bas"] >= EN_KISA_BOLUM
 
 
 def kesit(b):
@@ -431,7 +462,8 @@ class Gemini:
             "This is a PC game benchmark video. Find every segment where the game is tested with a specific "
             "resolution and graphics preset (the video usually shows the settings menu or a text label before each "
             "test). For each segment give start and end seconds, the resolution (e.g. 1080p, 1440p, 4K), the preset "
-            "name exactly as shown (e.g. Low, Medium, High, Very High, Ultra), the upscaler and its mode if any "
+            "name exactly as shown (e.g. Low, Medium, High, Very High, Ultra), the anti-aliasing method if shown "
+            "(e.g. TAA, FXAA, SMAA, DLAA, FSR Native AA), the upscaler and its mode if any "
             "(e.g. DLSS Quality, FSR Balanced, or none), whether frame generation is on, and whether DLSS 5 neural rendering is on (write 'DLSS 5' in the label if it is). Then read the FPS from "
             "the performance overlay (MSI Afterburner / RivaTuner) at 5 different moments inside the segment, plus "
             "'1% low' if shown. Only report what you can actually read; use null otherwise. Never estimate or guess. "
@@ -537,13 +569,16 @@ def sira_kontrol(kayitlar):
 
 
 def tekillestir(kayitlar):
-    """Aynı videoda aynı ayar birden fazla ölçüldüyse (ör. Ultra ve Ultra + MSAA) en yüksek FPS'li kalır;
-    ek ağır seçenekler (MSAA vb.) hep FPS'i düşürdüğü için standart ayar en yüksek olandır."""
+    """Aynı videoda aynı ayar birden fazla ölçüldüyse (sadece kenar yumuşatma ya da sahne farklı) biri kalır:
+    önce oyunun varsayılanı (TAA ya da AA yazmıyor), yoksa DLAA / Native AA, en son FXAA / SMAA (KENAR_SIRA).
+    Aynı sınıfta birden fazlaysa en yüksek FPS'li. "kenar" alanı olmayan eski kayıtlar varsayılan sayılır."""
+    def sira(k):
+        return KENAR_SIRA.get(k.get("kenar", "varsayilan"), 0), -k["fps"]
     en = {}
     for k in kayitlar:
         a = (k["video"], k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"],
              k.get("dlss5", False))
-        if a not in en or k["fps"] > en[a]["fps"]:
+        if a not in en or sira(k) < sira(en[a]):
             en[a] = k
     return sorted(en.values(), key=lambda k: (k["video"], k["bas"]))
 
@@ -591,11 +626,11 @@ def video_plani(v, kanal_id, esl, olculen):
     else:
         cpu = esl.cpu_bul(KANAL_ISLEMCI[kanal_id]) if kanal_id in KANAL_ISLEMCI else None
     tum = bolumleri_ayir(aciklama, sure)
-    uygun = [b for b in tum if kalibrasyona_yarar(b)]
+    uygun = [b for b in tum if gonderilir(b)]
     p = {"vid": vid, "baslik": sn["title"], "sure": sure, "gpu": gpu, "oyun_id": oyun_id, "cpu": cpu,
          "cpu_ham": cpu_ham, "ram": ram, "tum": tum, "uygun": uygun, "gruplar": [], "tahmini": 0, "neden": ""}
-    if tum and not uygun:   # bölümleri var ama hiçbiri 1080p / ölçeklemesiz değil: hak harcamaya değmez
-        return {**p, "durum": "bitti", "neden": "1080p DLSS'siz bölüm yok"}
+    if tum and not uygun:   # bölümleri var ama hiçbiri okunmaya değmez: hak harcanmaz
+        return {**p, "durum": "bitti", "neden": f"1080p DLSS'siz, en az {EN_KISA_BOLUM} sn bölüm yok"}
     sorun = [s for s, var in (("ekran kartı bulunamadı", gpu), ("oyun listede yok ya da bulunamadı", oyun_id))
              if not var]
     if sorun:
@@ -623,7 +658,7 @@ def video_oku(gem, p, kanal_id, bugun):
             if grup is None:
                 gem.sure = p["sure"]
                 cevap = gem.bul_ve_oku(p["vid"])
-                bolumler = [b if (b and kalibrasyona_yarar(b)) else None
+                bolumler = [b if (b and gonderilir(b)) else None
                             for b in Gemini.bolumler_cevaptan(cevap, p["sure"])]
                 if not cevap.get("bolumler"):
                     s["hata"] = "Gemini videoda bölüm bulamadı"
@@ -655,7 +690,8 @@ def video_oku(gem, p, kanal_id, bugun):
                 "video": p["vid"], "kanal": kanal_id, "bas": b["bas"], "oyun_id": p["oyun_id"], "gpu": p["gpu"],
                 "cpu": p["cpu"], "ram": p["ram"], "cozunurluk": b["cozunurluk"], "ayar": b["ayar"],
                 "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
-                "dlss5": b.get("dlss5", False), **d, "tarih": bugun, "model": gem.model})
+                "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
+                **d, "tarih": bugun, "model": gem.model})
     if cok_gpu:
         for k in s["kayitlar"]:
             k["durum"], k["not"] = "kontrol", "ekranda birden fazla kart"
