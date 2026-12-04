@@ -9,7 +9,9 @@ Kaynaklar (hepsi resmî ve herkese açık):
   2. Oyun duyuruları: Steam'in haber servisinden, listemizdeki popüler ve yeni çıkan oyunların
      resmî duyuruları (yamalar, güncellemeler, etkinlikler). Başlık ve kısa bir özet gösterilir,
      tamamı için Steam'deki duyuruya gidilir. Bu duyurular İngilizcedir.
-  3. Kaldırır Mı? duyuruları: data/duyurular.json'a elle yazılanlar (ör. "0.7.0 çıktı").
+  3. Kaldırır Mı? duyuruları: data/duyurular.json'a elle yazılanlar (ör. "0.7.0 çıktı"). "diller" alanıyla
+     her dilin metni elle verilebilir (verilen diller DeepL'e gitmez); "gun" alanı verilirse duyuru o kadar
+     gün sonra listeden kendiliğinden düşer.
 
 Diller (0.8.0+): Her haberde "diller" alanı vardır: {"tr": {"baslik", "ozet"}, "en": {...}, "es": ...}.
 NVIDIA haberini her dilde biz yazıyoruz. Steam duyuruları İngilizcedir, Kaldırır Mı? duyuruları Türkçedir;
@@ -256,15 +258,21 @@ def oyun_haberleri(oyun, simdi, indir=_indir):
     return sonuc
 
 
-def elle_duyurular():
-    """data/duyurular.json'daki Kaldırır Mı? duyuruları. Tarih "2026-12-01" biçiminde yazılır."""
+def elle_duyurular(simdi=None, yol=DUYURULAR):
+    """data/duyurular.json'daki Kaldırır Mı? duyuruları. Tarih "2026-12-01" biçiminde yazılır.
+    İsteğe bağlı "gun" alanı duyurunun kaç gün listede kalacağıdır (yoksa DIGER_HABER_GUN); süresi dolan
+    duyuru buradan dönmez, birlestir de onu listeden atar. "gun" haberler.json'a yazılmaz."""
+    simdi = int(time.time()) if simdi is None else simdi
     sonuc = []
-    for d in _oku(DUYURULAR, {}).get("duyurular", []):
+    for d in _oku(yol, {}).get("duyurular", []):
         try:
             tarih = datetime.datetime.fromisoformat(str(d["tarih"])).replace(tzinfo=datetime.timezone.utc)
         except (KeyError, ValueError):
             continue
         if not d.get("baslik") or not d.get("id"):
+            continue
+        gun = d.get("gun")
+        if isinstance(gun, int) and not isinstance(gun, bool) and tarih.timestamp() + gun * 86400 < simdi:
             continue
         diller = {"tr": {"baslik": d["baslik"], "ozet": d.get("ozet", "")}}
         for dil, metin in (d.get("diller") or {}).items():  # elle yazılmış çeviriler (isteğe bağlı)
@@ -469,7 +477,7 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
     yol = os.path.join(cikti, "haberler.json")
     eski = _oku(yol, {}).get("haberler", [])
 
-    yeni = list(elle_duyurular())
+    yeni = list(elle_duyurular(simdi))
     surucu = nvidia_haberi(indir)
     if surucu:
         yeni.append(surucu)
