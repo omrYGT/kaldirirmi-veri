@@ -846,5 +846,83 @@
   "pop": 14.22,
   "eklenme": "2026-12-04",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5275590,
+  "ad": "Dirt Town",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "4 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 149,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/d94a07a1f6798bd0dfda188926617b9156889f25/header.jpg?t=1796392453",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit, version 1809 or later\nProcessor: 6-core 64-bit CPU with AVX2, 3.5 GHz or faster\nMemory: 16 GB RAM\nGraphics: DirectX 12 GPU with Shader Model 6.2: NVIDIA RTX 3060, AMD RX 6600, or newer\nDirectX: Version 12\nStorage: 500 MB available space\nAdditional Notes: Gamepad optional. Online play needs an internet connection. Early Access build: performance is still being optimised.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit, version 1809 or later",
+     "islemci": "6-core 64-bit CPU with AVX2, 3.5 GHz or faster",
+     "ram": "16 GB RAM",
+     "ekran_karti": "DirectX 12 GPU with Shader Model 6.2: NVIDIA RTX 3060, AMD RX 6600, or newer",
+     "directx": "Version 12",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit, version 1809 or later\nProcessor: 8-core 64-bit CPU with AVX2, 4 GHz or faster\nMemory: 16 GB RAM\nGraphics: NVIDIA RTX 4070, AMD RX 7800 XT, or newer\nDirectX: Version 12\nStorage: 500 MB available space\nAdditional Notes: Gamepad optional. Online play needs an internet connection. Early Access build: performance is still being optimised.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit, version 1809 or later",
+     "islemci": "8-core 64-bit CPU with AVX2, 4 GHz or faster",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA RTX 4070, AMD RX 7800 XT, or newer",
+     "directx": "Version 12",
+     "depolama": "500 MB available space"
+    }
+   }
+  },
+  "pop": 7.923,
+  "eklenme": "2026-12-04",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1056960,
+  "ad": "Wolfenstein: Youngblood",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "25 Jul, 2019",
+  "yakinda": false,
+  "inceleme": 12883,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1056960/header.jpg?t=1761681484",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Win7, 8.1, or 10 (64-Bit versions)\nProcessor: AMD FX-8350/Ryzen 5 1400 or Intel Core i5-3570/i7-3770\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 770 4GB (Current available GPU GTX1650) or AMD equivalent\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win7, 8.1, or 10 (64-Bit versions)",
+     "islemci": "AMD FX-8350/Ryzen 5 1400 or Intel Core i5-3570/i7-3770",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 770 4GB (Current available GPU GTX1650) or AMD equivalent",
+     "depolama": "40 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Win7, 8.1, or 10 64-Bit\nProcessor: AMD FX-9370/Ryzen 5 1600X or Intel Core i7-4770\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 1060 6GB (Current available GPU RTX2060) or AMD equivalent\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win7, 8.1, or 10 64-Bit",
+     "islemci": "AMD FX-9370/Ryzen 5 1600X or Intel Core i7-4770",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 1060 6GB (Current available GPU RTX2060) or AMD equivalent",
+     "depolama": "40 GB available space"
+    }
+   }
+  },
+  "pop": 13.728,
+  "eklenme": "2026-12-04",
+  "kaynak": "gunluk"
  }
 ]
