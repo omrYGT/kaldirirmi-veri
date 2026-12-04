@@ -37,6 +37,8 @@ BUTCE = os.path.join(KLASOR, "butce.json")
 KANALLAR = {
     "UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming",
 }
+# Açıklamada işlemci yazmıyorsa kanalın test bilgisayarındaki işlemci (zWORMz'un videolarında hep bu)
+KANAL_ISLEMCI = {"UCYcVUqtQ0Bjl_h9qyWu969Q": "AMD Ryzen 7 9800X3D"}
 GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
 KARE_HIZI = 0.2                    # Gemini'ye saniyede 0.2 kare (5 sn'de bir): FPS sayacı için yeterli, 5 kat az veri
 BOLUM_EN_FAZLA = 120               # bir bölümün en fazla ilk 2 dakikası gönderilir
@@ -148,6 +150,12 @@ def bolumleri_ayir(aciklama, sure):
     return [b for b in bolumler if b["ayar"]]
 
 
+def kalibrasyona_yarar(b):
+    """Şimdilik sadece bu bölümler oyun katsayısına giriyor; hakkımızı diğerlerine harcamayalım."""
+    return (b["cozunurluk"] == 1080 and b["olcekleme"] == "kapali" and not b["fg"] and not b["rt"]
+            and not b.get("dlss5"))
+
+
 def sistem_bilgisi(aciklama):
     a = aciklama or ""
     cpu = re.search(r"(?:cpu|processor)\s*[:\-–]\s*([^\n|]+)", a, re.I)
@@ -163,6 +171,12 @@ def _parca_normal(s):
     s = normal(s)
     s = re.sub(r"\b(nvidia|geforce|amd|radeon|intel|arc|graphics|gpu|desktop)\b", " ", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+# Bellek yazmayan başlıklarda kartın en yaygın sürümü (ör. "RTX 2060" = 6 GB, "RTX 4060 Ti" = 8 GB)
+YAYGIN_BELLEK = {"rtx 2060": 6, "rtx 3050": 8, "rtx 3060": 12, "rtx 4060 ti": 8, "rtx 5060 ti": 16, "gtx 1060": 6,
+                 "gtx 1650": 4, "rx 580": 8, "rx 570": 4, "rx 6500 xt": 4, "rx 7600 xt": 16, "rx 9060 xt": 16,
+                 "arc a770": 16}
 
 
 class Eslestirici:
@@ -211,9 +225,17 @@ class Eslestirici:
                     continue
                 if bellek == 1 and re.fullmatch(r"\d+ ?gb", sonra) and sonra.replace(" ", "") not in a.replace(" ", ""):
                     continue                                          # başlıkta başka bellek yazıyor
-                adaylar.append((len(anahtar), bellek, p.get("vram") or 0, p["ad"]))
+                adaylar.append([len(anahtar), bellek, 0, p.get("vram") or 0, p["ad"], re.sub(r" \d+ ?gb$", "", a)])
                 break
-        return max(adaylar)[3] if adaylar else None
+        if not adaylar:
+            return None
+        # Bellek sürümü: önce başlığın herhangi bir yerinde yazan bellek ("Are 6GB of VRAM Enough?"),
+        # yoksa o kartın en yaygın sürümü, o da yoksa en büyük bellekli sürüm
+        basliktaki = {int(x) for x in re.findall(r"\b(\d{1,2}) ?gb\b", baslik, re.I)}
+        for a in adaylar:
+            yaygin = YAYGIN_BELLEK.get(a[5])
+            a[2] = 2 if a[3] in basliktaki else 1 if yaygin == a[3] else 0
+        return max(adaylar)[4]
 
     def oyun_bul(self, ad):
         n = normal(ad)
@@ -322,17 +344,19 @@ class Gemini:
                 adaylar.append((float(v.group(1)) if v else 0, "latest" not in ad, -len(ad), ad))
         return [a[3] for a in sorted(adaylar, reverse=True)]
 
-    def _sor(self, video_id, istem, bas=None, son=None):
-        """Videonun sadece [bas, son] aralığını, 5 saniyede 1 kareyle gönderir (dakikalık sınıra takılmamak için)."""
-        meta = {"fps": KARE_HIZI}
-        if bas is not None:
-            meta["startOffset"] = f"{int(bas)}s"
-        if son is not None:
-            meta["endOffset"] = f"{int(son)}s"
+    def _sor(self, video_id, istem, bas=None, son=None, kesitler=None):
+        """Videonun sadece istenen aralıklarını, 5 saniyede 1 kareyle gönderir. kesitler=[(bas, son), ...] verilirse
+        hepsi TEK istekte gider (ücretsiz katmanda günlük istek sayısı çok az: model başına 20)."""
+        def parca(b, s_):
+            meta = {"fps": KARE_HIZI}
+            if b is not None:
+                meta["startOffset"] = f"{int(b)}s"
+            if s_ is not None:
+                meta["endOffset"] = f"{int(s_)}s"
+            return {"fileData": {"fileUri": f"https://www.youtube.com/watch?v={video_id}"}, "videoMetadata": meta}
+        videolar = [parca(b, s_) for b, s_ in kesitler] if kesitler else [parca(bas, son)]
         govde = {
-            "contents": [{"parts": [
-                {"fileData": {"fileUri": f"https://www.youtube.com/watch?v={video_id}"}, "videoMetadata": meta},
-                {"text": istem}]}],
+            "contents": [{"parts": videolar + [{"text": istem}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
         r = None
@@ -407,29 +431,21 @@ class Gemini:
         return bolumler
 
     def oku(self, video_id, bolumler):
-        """Her bölüm ayrı istekle ve sadece o bölümün görüntüsüyle okunur."""
+        """Bütün bölümler TEK istekte gönderilir: her bölüm ayrı bir video kesiti, sırası bölüm numarasıdır."""
+        kesitler = [(b["bas"] + 5, min(b["son"], b["bas"] + 5 + BOLUM_EN_FAZLA)) for b in bolumler]
         istem = (
-            "This clip is one segment of a PC game benchmark video. A performance overlay (MSI Afterburner / "
-            "RivaTuner) shows the current FPS on screen, often also '1% low'. Read the FPS shown in the overlay at "
-            "5 different moments spread across the clip (skip menus and loading screens). Only report numbers you "
-            "can actually read; if the overlay is not readable, use null. Never estimate or guess. "
+            f"You are given {len(kesitler)} clips from the same PC game benchmark video, in order (clip 0 is the "
+            "first). Each clip is one test segment. A performance overlay (MSI Afterburner / RivaTuner) shows the "
+            "current FPS on screen, often also '1% low'. For EACH clip, read the FPS shown in the overlay at 5 "
+            "different moments spread across that clip (skip menus and loading screens). Only report numbers you can "
+            "actually read; if the overlay is not readable, use null. Never estimate or guess. "
             "If two or more GPUs are shown side by side, set \"birden_fazla_gpu\": true.\n"
-            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "okumalar": [{"t": 75, "fps": 61, "low1": 48}]}'
+            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": '
+            '[{"t": 75, "fps": 61, "low1": 48}]}]}'
         )
-        cevap = {"birden_fazla_gpu": False, "bolumler": []}
-        for i, b in enumerate(bolumler):
-            bas, son = b["bas"] + 5, min(b["son"], b["bas"] + 5 + BOLUM_EN_FAZLA)
-            try:
-                c = self._sor(video_id, istem, bas, son)
-            except LimitDoldu:
-                raise
-            except Exception as e:  # noqa: BLE001  tek bölüm hatası diğerlerini durdurmasın
-                print(f"   bölüm {i} okunamadı: {e}", flush=True)
-                continue
-            self.gonderilen += son - bas
-            cevap["birden_fazla_gpu"] |= bool(c.get("birden_fazla_gpu"))
-            cevap["bolumler"].append({"bolum": i, "okumalar": c.get("okumalar") or []})
-        return cevap
+        c = self._sor(video_id, istem, kesitler=kesitler)
+        self.gonderilen += sum(s_ - b for b, s_ in kesitler)
+        return {"birden_fazla_gpu": bool(c.get("birden_fazla_gpu")), "bolumler": c.get("bolumler") or []}
 
 
 def _hata_ayrintisi(e):
@@ -525,8 +541,13 @@ def calistir(adet=3):
             sure = sure_saniye(v["contentDetails"]["duration"])
             gpu, oyun_id = esl.gpu_basliktan(sn["title"]), esl.oyun_basliktan(sn["title"])
             cpu_ham, ram = sistem_bilgisi(sn.get("description"))
-            cpu = esl.cpu_bul(cpu_ham)
-            bolumler = bolumleri_ayir(sn.get("description"), sure)
+            cpu = esl.cpu_bul(cpu_ham) or (esl.cpu_bul(KANAL_ISLEMCI[kanal_id]) if kanal_id in KANAL_ISLEMCI else None)
+            tum_bolumler = bolumleri_ayir(sn.get("description"), sure)
+            bolumler = [b for b in tum_bolumler if kalibrasyona_yarar(b)][:6]
+            if tum_bolumler and not bolumler:
+                islenen.add(vid)   # bölümleri var ama hiçbiri 1080p / DLSS'siz değil: hak harcamaya değmez
+                rapor.append(f"- atlandı: [{sn['title'][:80]}](https://youtu.be/{vid}) — 1080p DLSS'siz bölüm yok")
+                continue
             baslik = f"## [{sn['title']}](https://youtu.be/{vid})"
             sorun = []
             if not gpu:
@@ -549,7 +570,8 @@ def calistir(adet=3):
             try:
                 cevap = gem.oku(vid, bolumler) if bolumler else gem.bul_ve_oku(vid)
                 if not bolumler:
-                    bolumler = gem.bolumler_cevaptan(cevap, sure)
+                    bolumler = [b if (b and kalibrasyona_yarar(b)) else None
+                                for b in gem.bolumler_cevaptan(cevap, sure)]
             except LimitDoldu as e:
                 butce["saniye"] += gem.gonderilen - once
                 rapor.append("| — | Gemini ücretsiz sınırı doldu; kalan videolar sonraki çalıştırmada | | | |")
