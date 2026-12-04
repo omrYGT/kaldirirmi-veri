@@ -25,6 +25,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import parcalar as P  # noqa: E402
 import kapak_duzelt  # noqa: E402
+import kanit  # noqa: E402
+import steam_ek  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 
 KOK = os.path.join(os.path.dirname(__file__), "..")
@@ -197,6 +199,11 @@ def main(cikti=None):
     kapak_duzelt_adresleri = kapak_duzelt.adresler()
     olc_yol = os.path.join(KOK, 'data', 'olcekleme', 'destek.json')
     olc_destek = json.load(open(olc_yol, encoding='utf-8')) if os.path.exists(olc_yol) else {}
+    # 0.10.0+: YouTube ölçümlerinden kanıt listesi ve %1 low oranı, Steam inceleme oranı ve oyun modları
+    yt_olcumler = kanit.olcumleri_oku()
+    kanit_listesi = kanit.kanitlar(yt_olcumler)
+    low_oyun, low_genel = kanit.low_oranlari(yt_olcumler)
+    steam_bilgi = steam_ek.bilgiler()
 
     out = []
     # Gereksinimlerde tanınmayan ya da formülle tahmin edilen parçalar ve hiç okunamayan gereksinimler (günlük rapor)
@@ -260,6 +267,13 @@ def main(cikti=None):
         if olcum:
             out[-1]['guven'] = {'olcum': olcum, 'kullanici': gv.get('kullanici', 0),
                                 'youtube': gv.get('youtube', 0), 'elle': str(g['appid']) in elle_olculen}
+        # 0.10.0+: FPS aralığı (tahmin ± oran) ve %1 low / ortalama FPS oranı; her oyunda
+        out[-1]['aralik'] = kanit.aralik(olcum)
+        out[-1]['lowOran'] = low_oyun.get(g['appid'], low_genel)
+        if kanit_listesi.get(g['appid']):   # 0.10.0+: YouTube'da ölçülmüş FPS'ler (en fazla 12)
+            out[-1]['kanit'] = kanit_listesi[g['appid']]
+        if g['appid'] > 0 and str(g['appid']) in steam_bilgi:   # 0.10.0+: Steam olumlu oranı ve oyun modları
+            out[-1]['steam'] = steam_bilgi[str(g['appid'])]
         dep = depolama_bilgisi(g['gereksinim'])
         if dep:   # 0.9.0+: {"gb": 70, "ssd": "gerekli" | "onerilen"} — oyun sayfasında "SSD gerekli" etiketi
             out[-1]['depolama'] = dep

@@ -1,0 +1,108 @@
+"""
+Kaldırır mı? – YouTube ölçümlerinden oyun başına "kanıt" listesi, FPS aralığı ve %1 low oranı (0.10.0+)
+
+Girdi: data/youtube/olcumler.json (arac/youtube_fps.py üretir)
+Kullanan: motor/uygulama_verisi.py, yayin/oyunlar.json'a isteğe bağlı alanlar ekler:
+  "kanit":   [{"v": video, "t": bölüm başı (sn), "kanal": "zWORMz Gaming", "gpu", "cpu", "coz", "ayar",
+               "fps", "low1"}]   en yeniden eskiye, oyun başına en fazla 12
+  "aralik":  tahminin ± oranı (0.08 / 0.12 / 0.20, güven.olcum'a göre)
+  "lowOran": %1 low / ortalama FPS (0.4–0.95)
+Eski uygulamalar bu alanları okumaz; SEMA değişmez.
+"""
+import json
+import os
+import statistics
+import sys
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
+sys.path.insert(0, os.path.join(KOK, "arac"))
+from youtube_fps import KANALLAR  # noqa: E402  (kanal kimliği -> görünen ad)
+
+ONAYLI = ("otomatik", "onayli")
+EN_FAZLA_KANIT = 12
+VARSAYILAN_LOW = 0.75
+LOW_EN_AZ, LOW_EN_COK = 0.4, 0.95
+LOW_EN_AZ_OLCUM = 3        # oyunun kendi ortancası için gereken ölçüm sayısı
+
+
+def olcumleri_oku(yol=OLCUMLER):
+    try:
+        with open(yol, encoding="utf-8") as f:
+            veri = json.load(f)
+        return veri if isinstance(veri, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def _sayi(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0
+
+
+def _onayli(k):
+    return k.get("durum") in ONAYLI and isinstance(k.get("oyun_id"), int) and _sayi(k.get("fps"))
+
+
+def _yerli(k):
+    """Ölçekleme, kare üretimi, ışın izleme ve DLSS 5 kapalı: uygulamanın tahminiyle aynı koşul."""
+    return (k.get("olcekleme") in (None, "kapali") and not k.get("fg") and not k.get("rt")
+            and not k.get("dlss5"))
+
+
+def kanitlar(olcumler):
+    """{appid: [kanıt, ...]}. Aynı kart + çözünürlük + ayar için sadece en yeni ölçüm; en yeniden eskiye, en fazla 12.
+    Video başlığı saklanmaz."""
+    secilen = {}   # (appid, gpu, coz, ayar) -> ölçüm
+    for k in olcumler:
+        if not (_onayli(k) and _yerli(k) and k.get("gpu") and k.get("video")):
+            continue
+        anahtar = (k["oyun_id"], k["gpu"], k.get("cozunurluk"), k.get("ayar"))
+        eski = secilen.get(anahtar)
+        if eski is None or (k.get("tarih") or "", k.get("bas") or 0) > (eski.get("tarih") or "", eski.get("bas") or 0):
+            secilen[anahtar] = k
+    oyunlar = {}
+    for k in secilen.values():
+        oyunlar.setdefault(k["oyun_id"], []).append(k)
+    sonuc = {}
+    for appid, liste in oyunlar.items():
+        liste.sort(key=lambda k: (k.get("tarih") or "", k["video"], -(k.get("bas") or 0)), reverse=True)
+        kayitlar = []
+        for k in liste[:EN_FAZLA_KANIT]:
+            kayit = {"v": k["video"], "t": int(k.get("bas") or 0),
+                     "kanal": KANALLAR.get(k.get("kanal"), k.get("kanal") or ""), "gpu": k["gpu"]}
+            if k.get("cpu"):
+                kayit["cpu"] = k["cpu"]
+            if k.get("cozunurluk"):
+                kayit["coz"] = k["cozunurluk"]
+            if k.get("ayar"):
+                kayit["ayar"] = k["ayar"]
+            kayit["fps"] = round(k["fps"])
+            if _sayi(k.get("low1")):
+                kayit["low1"] = round(k["low1"])
+            kayitlar.append(kayit)
+        sonuc[appid] = kayitlar
+    return sonuc
+
+
+def aralik(olcum):
+    """Tahminin ± oranı: 5+ gerçek ölçüm 0.08, 1–4 ölçüm 0.12, ölçüm yok 0.20."""
+    olcum = olcum or 0
+    return 0.08 if olcum >= 5 else 0.12 if olcum >= 1 else 0.20
+
+
+def _sikistir(x):
+    return round(min(LOW_EN_COK, max(LOW_EN_AZ, x)), 2)
+
+
+def low_oranlari(olcumler):
+    """({appid: oran}, genel oran). Oyunun en az 3 ölçümü varsa kendi low1/fps ortancası; genel oran bütün
+    ölçümlerin ortancası (hiç ölçüm yoksa 0.75). Hepsi 0.4–0.95 arasına sıkıştırılır.
+    Kare üretimi (FG) açık ölçümler katılmaz: low1/fps oranını bozar."""
+    oranlar = {}
+    for k in olcumler:
+        if _onayli(k) and _sayi(k.get("low1")) and not k.get("fg"):
+            oranlar.setdefault(k["oyun_id"], []).append(k["low1"] / k["fps"])
+    hepsi = [o for liste in oranlar.values() for o in liste]
+    genel = _sikistir(statistics.median(hepsi)) if hepsi else VARSAYILAN_LOW
+    return {a: _sikistir(statistics.median(liste)) for a, liste in oranlar.items()
+            if len(liste) >= LOW_EN_AZ_OLCUM}, genel

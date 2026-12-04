@@ -9,6 +9,10 @@ Kullanıcı FPS bildirimleri geldikçe düzeltilecektir.
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import parca_no  # noqa: E402
 
 # =====================================================================  EKRAN KARTLARI
 # (ad, puan, vram) — yeniden eskiye
@@ -438,8 +442,9 @@ def dlss5_ekle(gpular):
             k["dlss5Ms"] = round(ms, 1)
 
 
-def yaz(klasor=None):
-    """parcalar.json'u yazar (varsayılan: flutter/assets/data). Yazılan dosyanın yolunu döndürür."""
+def yaz(klasor=None, no_yol=None):
+    """parcalar.json'u yazar (varsayılan: flutter/assets/data). Yazılan dosyanın yolunu döndürür.
+    0.10.0+: her parçaya data/parca_no.json'dan kalıcı "no" eklenir (motor/parca_no.py)."""
     g, c = gpular(), cpular()
     isaretle(g, c)
     for liste, tur in ((g, "GPU"), (c, "CPU")):
@@ -452,6 +457,9 @@ def yaz(klasor=None):
     os.makedirs(klasor, exist_ok=True)
     hedef = os.path.join(klasor, "parcalar.json")
     dlss5_ekle(g)
+    yeni_no = parca_no.numarala(g, c, ESKI_ADLAR, no_yol or parca_no.DOSYA)
+    if yeni_no:
+        print(f"{yeni_no} parçaya yeni kalıcı numara verildi")
     with open(hedef, "w", encoding="utf-8") as f:
         json.dump({"gpu": g, "cpu": c, "eskiAdlar": ESKI_ADLAR}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(g)} ekran kartı, {len(c)} işlemci yazıldı -> {os.path.abspath(hedef)}")

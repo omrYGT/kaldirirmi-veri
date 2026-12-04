@@ -1,0 +1,361 @@
+"""
+0.10.0 veri hazırlığı testleri: kanıtlı FPS, Steam bilgisi, FPS aralığı / %1 low, kalıcı parça numaraları.
+Ağa çıkılmaz (Steam yanıtları sahte). Kullanım:  python motor/test_veri_010.py
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kanit  # noqa: E402
+import parca_no  # noqa: E402
+import parca_uret  # noqa: E402
+import steam_ek  # noqa: E402
+import uygulama_verisi  # noqa: E402
+
+ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
+YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran"}
+
+
+def oku(yol):
+    with open(yol, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def olcum(**k):
+    o = {"video": "vid1", "kanal": ZWORMZ, "bas": 30, "oyun_id": 100, "gpu": "RTX 4060", "cpu": "AMD Ryzen 7 9800X3D",
+         "ram": 32, "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali", "olcekleyici": None, "fg": False,
+         "rt": False, "fps": 100.0, "low1": 80.0, "durum": "otomatik", "tarih": "2026-12-01", "baslik": "Video adı"}
+    o.update(k)
+    return o
+
+
+class Kanit(unittest.TestCase):
+    def test_alanlar_ve_kanal_adi(self):
+        k = kanit.kanitlar([olcum(fps=113.6, low1=96.4)])[100]
+        self.assertEqual(k, [{"v": "vid1", "t": 30, "kanal": "zWORMz Gaming", "gpu": "RTX 4060",
+                              "cpu": "AMD Ryzen 7 9800X3D", "coz": 1080, "ayar": "ultra", "fps": 114, "low1": 96}])
+
+    def test_video_basligi_saklanmaz(self):
+        k = kanit.kanitlar([olcum()])[100][0]
+        self.assertNotIn("baslik", k)
+        self.assertNotIn("title", json.dumps(k))
+
+    def test_sadece_otomatik_ve_onayli(self):
+        d = kanit.kanitlar([olcum(durum="kontrol", gpu="A"), olcum(durum="otomatik", gpu="B"),
+                            olcum(durum="onayli", gpu="C"), olcum(durum="red", gpu="D")])
+        self.assertEqual(sorted(x["gpu"] for x in d[100]), ["B", "C"])
+
+    def test_olcekleme_fg_rt_acik_olanlar_katilmaz(self):
+        d = kanit.kanitlar([olcum(olcekleme="kalite"), olcum(fg=True, bas=40), olcum(rt=True, bas=50),
+                            olcum(dlss5=True, bas=60)])
+        self.assertEqual(d, {})
+
+    def test_ayni_kart_ve_ayarda_en_yenisi(self):
+        d = kanit.kanitlar([olcum(video="eski", tarih="2026-10-01", fps=90),
+                            olcum(video="yeni", tarih="2026-12-01", fps=95),
+                            olcum(video="orta", tarih="2026-11-01", fps=92),
+                            olcum(video="eski", tarih="2026-10-01", ayar="dusuk", fps=150)])
+        self.assertEqual([(x["v"], x["ayar"]) for x in d[100]], [("yeni", "ultra"), ("eski", "dusuk")])
+
+    def test_oyun_basina_en_fazla_12_en_yeniler(self):
+        liste = [olcum(gpu=f"Kart {i}", tarih=f"2026-11-{i + 1:02d}") for i in range(20)]
+        d = kanit.kanitlar(liste)[100]
+        self.assertEqual(len(d), 12)
+        self.assertEqual(d[0]["gpu"], "Kart 19")
+        self.assertEqual(d[-1]["gpu"], "Kart 8")
+
+    def test_low1_yoksa_alan_yazilmaz(self):
+        self.assertNotIn("low1", kanit.kanitlar([olcum(low1=None)])[100][0])
+
+    def test_oyunlar_ayri(self):
+        d = kanit.kanitlar([olcum(oyun_id=1), olcum(oyun_id=2)])
+        self.assertEqual(set(d), {1, 2})
+
+
+class AralikVeLow(unittest.TestCase):
+    def test_aralik(self):
+        self.assertEqual([kanit.aralik(n) for n in (None, 0, 1, 4, 5, 30)], [0.20, 0.20, 0.12, 0.12, 0.08, 0.08])
+
+    def test_oyunun_kendi_ortancasi_en_az_3_olcumle(self):
+        oyun, genel = kanit.low_oranlari([olcum(low1=70, bas=1), olcum(low1=80, bas=2), olcum(low1=90, bas=3),
+                                          olcum(oyun_id=200, low1=50)])
+        self.assertEqual(oyun, {100: 0.8})
+        self.assertEqual(genel, 0.75)   # 0.5, 0.7, 0.8, 0.9 -> ortanca 0.75
+
+    def test_3ten_az_olcumde_genel_ortanca(self):
+        oyun, genel = kanit.low_oranlari([olcum(low1=60), olcum(low1=70, bas=2), olcum(oyun_id=5, low1=90)])
+        self.assertNotIn(100, oyun)
+        self.assertEqual(genel, 0.7)
+
+    def test_hic_olcum_yoksa_075(self):
+        self.assertEqual(kanit.low_oranlari([]), ({}, 0.75))
+        self.assertEqual(kanit.low_oranlari([olcum(low1=None), olcum(durum="kontrol")]), ({}, 0.75))
+
+    def test_sikistirma(self):
+        oyun, genel = kanit.low_oranlari([olcum(low1=10, bas=i) for i in range(3)])
+        self.assertEqual((oyun[100], genel), (0.4, 0.4))
+        oyun, genel = kanit.low_oranlari([olcum(low1=99, bas=i) for i in range(3)])
+        self.assertEqual((oyun[100], genel), (0.95, 0.95))
+
+    def test_kare_uretimi_acik_olcum_katilmaz(self):
+        oyun, genel = kanit.low_oranlari([olcum(fg=True, low1=30)])
+        self.assertEqual((oyun, genel), ({}, 0.75))
+
+
+def inceleme(olumlu, olumsuz):
+    return {"success": 1, "query_summary": {"total_positive": olumlu, "total_negative": olumsuz,
+                                            "total_reviews": olumlu + olumsuz}}
+
+
+def ayrinti(appid, kategoriler):
+    return {str(appid): {"success": True, "data": {"categories": [{"id": c, "description": "x"} for c in kategoriler]}}}
+
+
+class SahteSteam:
+    def __init__(self, hatali=()):
+        self.istekler = []
+        self.hatali = set(hatali)
+
+    def __call__(self, url):
+        self.istekler.append(url)
+        appid = int(url.split("appreviews/")[1].split("?")[0] if "appreviews/" in url else url.split("appids=")[1].split("&")[0])
+        if appid in self.hatali:
+            return None
+        if "appreviews" in url:
+            return inceleme(920, 80)
+        return ayrinti(appid, [2, 1, 36, 38])
+
+
+class Steam(unittest.TestCase):
+    def setUp(self):
+        self.gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(self.gecici.cleanup)
+        self.yol = os.path.join(self.gecici.name, "steam_ek.json")
+        self.beklemeler = []
+
+    def guncelle(self, idler, bugun, steam, **k):
+        return steam_ek.guncelle(idler, bugun, steam, yol=self.yol, bekle=self.beklemeler.append,
+                                 saat=lambda: 0, **k)
+
+    def test_modlar(self):
+        self.assertEqual(steam_ek.modlar([2]), ["tek"])
+        self.assertEqual(steam_ek.modlar([2, 1, 36, 38, 39]), ["tek", "cok", "coop", "yerel"])
+        self.assertEqual(steam_ek.modlar([1, 9, 24, 39]), ["yerel"])       # sadece yerel çok oyunculu
+        self.assertEqual(steam_ek.modlar([1, 9]), ["cok", "coop"])         # genel etiketler, yerel yok
+        self.assertEqual(steam_ek.modlar([24, 37]), [])                    # yerel ama sadece PvP
+        self.assertEqual(steam_ek.modlar([]), [])
+
+    def test_inceleme_ozeti(self):
+        self.assertEqual(steam_ek.inceleme_ozeti(inceleme(141680, 12320)), (92, 154000))
+        self.assertEqual(steam_ek.inceleme_ozeti(inceleme(0, 0)), (None, 0))
+        self.assertIsNone(steam_ek.inceleme_ozeti({"success": 2}))
+        self.assertIsNone(steam_ek.inceleme_ozeti(None))
+
+    def test_istek_adresleri(self):
+        steam = SahteSteam()
+        self.guncelle([730], "2026-12-05", steam)
+        self.assertIn("appreviews/730?json=1&language=all&purchase_type=all&num_per_page=0", steam.istekler[0])
+        self.assertIn("appdetails?appids=730&filters=categories", steam.istekler[1])
+
+    def test_kayit_ve_cikti(self):
+        sonuc = self.guncelle([730], "2026-12-05", SahteSteam())
+        self.assertEqual(sonuc["yeni"], 1)
+        self.assertEqual(steam_ek.bilgiler(self.yol), {"730": {"olumlu": 92, "inceleme": 1000,
+                                                               "mod": ["tek", "cok", "coop"]}})
+
+    def test_eksi_numarali_oyun_sorulmaz(self):
+        steam = SahteSteam()
+        self.guncelle([-5, -1, 730], "2026-12-05", steam)
+        self.assertEqual(len(steam.istekler), 2)
+        self.assertNotIn("-5", "".join(steam.istekler))
+
+    def test_istekler_arasi_beklenir(self):
+        self.guncelle([1, 2, 3], "2026-12-05", SahteSteam())
+        self.assertEqual(len(self.beklemeler), 5)   # 6 istek, aralarında 5 bekleme
+        self.assertTrue(all(b >= 1 for b in self.beklemeler))
+
+    def test_gunde_en_fazla_150(self):
+        steam = SahteSteam()
+        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-05", steam)["yeni"], 150)
+        # Aynı gün ikinci çalıştırma (iş günde iki kez çalışır): hak bitti
+        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-05", steam)["sorulan"], 0)
+        # Ertesi gün kalan 50 oyun
+        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-06", steam)["yeni"], 50)
+        self.assertEqual(len(steam.istekler), 400)
+
+    def test_30_gun_onbellek(self):
+        steam = SahteSteam()
+        self.guncelle([730], "2026-11-01", steam)
+        self.guncelle([730], "2026-11-30", steam)     # 29 gün: sorulmaz
+        self.assertEqual(len(steam.istekler), 2)
+        self.guncelle([730], "2026-12-01", steam)     # 30 gün: yenilenir
+        self.assertEqual(len(steam.istekler), 4)
+        self.assertEqual(oku(self.yol)["oyunlar"]["730"]["tarih"], "2026-12-01")
+
+    def test_once_hic_sorulmamislar_sonra_en_eskiler(self):
+        steam = SahteSteam()
+        self.guncelle([1], "2026-10-01", steam)
+        self.guncelle([2], "2026-10-05", steam)
+        steam.istekler.clear()
+        self.guncelle([2, 1, 3], "2026-12-05", steam, en_fazla=2)
+        self.assertEqual([u for u in steam.istekler if "appreviews" in u],
+                         [steam_ek.INCELEME_URL.format(3), steam_ek.INCELEME_URL.format(1)])
+
+    def test_hata_onbellege_yazilmaz(self):
+        sonuc = self.guncelle([1, 2], "2026-12-05", SahteSteam(hatali={1}))
+        self.assertEqual((sonuc["yeni"], sonuc["hata"]), (1, 1))
+        self.assertEqual(set(steam_ek.bilgiler(self.yol)), {"2"})
+
+    def test_magazada_olmayan_oyun_bos_modla_kaydedilir(self):
+        steam = lambda u: inceleme(0, 0) if "appreviews" in u else {"9": {"success": False}}  # noqa: E731
+        self.guncelle([9], "2026-12-05", steam)
+        self.assertEqual(steam_ek.bilgiler(self.yol), {"9": {"inceleme": 0, "mod": []}})
+
+    def test_sure_siniri(self):
+        zaman = iter(range(0, 10000, 100))
+        sonuc = steam_ek.guncelle(list(range(1, 50)), "2026-12-05", SahteSteam(), yol=self.yol,
+                                  bekle=lambda s: None, saat=lambda: next(zaman), sure_siniri=250)
+        self.assertLess(sonuc["sorulan"], 49)
+
+
+class ParcaNo(unittest.TestCase):
+    def setUp(self):
+        self.gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(self.gecici.cleanup)
+        self.yol = os.path.join(self.gecici.name, "parca_no.json")
+
+    def numarala(self, gpu, cpu=(), eski=None):
+        g = [{"ad": a} for a in gpu]
+        c = [{"ad": a} for a in cpu]
+        parca_no.numarala(g, c, eski or {}, self.yol)
+        return {p["ad"]: p["no"] for p in g}, {p["ad"]: p["no"] for p in c}
+
+    def test_ilk_numaralar(self):
+        g, c = self.numarala(["A", "B"], ["X", "Y", "Z"])
+        self.assertEqual(g, {"A": 1, "B": 2})
+        self.assertEqual(c, {"X": 1, "Y": 2, "Z": 3})
+
+    def test_sira_degisince_numara_degismez(self):
+        self.numarala(["A", "B", "C"])
+        g, _ = self.numarala(["C", "A", "B"])
+        self.assertEqual(g, {"A": 1, "B": 2, "C": 3})
+
+    def test_yeni_parca_en_buyuk_arti_bir(self):
+        self.numarala(["A", "B", "C"])
+        g, _ = self.numarala(["YENI", "A", "B", "C"])     # listenin başına eklense de
+        self.assertEqual(g["YENI"], 4)
+        self.assertEqual((g["A"], g["B"], g["C"]), (1, 2, 3))
+
+    def test_cikan_parcanin_numarasi_tekrar_kullanilmaz(self):
+        self.numarala(["A", "B", "C"])
+        self.numarala(["A", "B"])                         # C listeden çıktı
+        g, _ = self.numarala(["A", "B", "D"])
+        self.assertEqual(g["D"], 4)
+        self.assertEqual(oku(self.yol)["gpu"]["C"], 3)   # kaydı silinmez
+        g, _ = self.numarala(["A", "B", "C", "D"])        # C geri gelirse eski numarası
+        self.assertEqual(g["C"], 3)
+
+    def test_yeniden_adlandirma_ayni_numara(self):
+        self.numarala(["RTX 4090", "RTX 3060", "RTX 3050"])
+        g, _ = self.numarala(["RTX 4090", "RTX 3060 12GB", "RTX 3050"], eski={"RTX 3060": "RTX 3060 12GB"})
+        self.assertEqual(g, {"RTX 4090": 1, "RTX 3060 12GB": 2, "RTX 3050": 3})
+        # Sonraki çalıştırmalarda da aynı kalır, yeni parça yine en büyük + 1
+        g, _ = self.numarala(["RTX 5090", "RTX 4090", "RTX 3060 12GB", "RTX 3050"], eski={"RTX 3060": "RTX 3060 12GB"})
+        self.assertEqual(g, {"RTX 5090": 4, "RTX 4090": 1, "RTX 3060 12GB": 2, "RTX 3050": 3})
+
+    def test_eski_ad_listede_duruyorsa_numara_kopyalanmaz(self):
+        self.numarala(["A"])
+        g, _ = self.numarala(["A", "A2"], eski={"A": "A2"})
+        self.assertEqual(g, {"A": 1, "A2": 2})
+
+    def test_var_olan_numaralar_hic_degismez(self):
+        self.numarala(["A", "B"], ["X"])
+        once = oku(self.yol)
+        self.numarala(["Q", "B", "A", "R"], ["Y", "X"], eski={"A": "Q"})
+        sonra = oku(self.yol)
+        for tur in ("gpu", "cpu"):
+            for ad, no in once[tur].items():
+                self.assertEqual(sonra[tur][ad], no)
+        nolar = list(sonra["gpu"].values())
+        self.assertEqual(len(nolar), len(set(nolar)))   # "A" hâlâ listede: Q yeni numara alır
+
+    def test_gercek_parca_listesi(self):
+        yol = os.path.join(self.gecici.name, "yayin")
+        no_yol = os.path.join(self.gecici.name, "no.json")
+        parca_uret.yaz(yol, no_yol=no_yol)
+        p = oku(os.path.join(yol, "parcalar.json"))
+        for tur in ("gpu", "cpu"):
+            nolar = [x["no"] for x in p[tur]]
+            self.assertTrue(all(isinstance(n, int) and n > 0 for n in nolar))
+            self.assertEqual(len(nolar), len(set(nolar)))
+        # Bir kart listeden çıkıp yeni adla dönerse (eskiAdlar) numarası korunur
+        kayit = oku(no_yol)
+        kart = p["gpu"][5]["ad"]
+        kayit["gpu"]["Eski " + kart] = kayit["gpu"].pop(kart)
+        with open(no_yol, "w", encoding="utf-8") as f:
+            json.dump(kayit, f)
+        eski = dict(parca_uret.ESKI_ADLAR)
+        parca_uret.ESKI_ADLAR["Eski " + kart] = kart
+        try:
+            parca_uret.yaz(yol, no_yol=no_yol)
+        finally:
+            parca_uret.ESKI_ADLAR.clear()
+            parca_uret.ESKI_ADLAR.update(eski)
+        p2 = oku(os.path.join(yol, "parcalar.json"))
+        self.assertEqual(p2["gpu"][5]["no"], p["gpu"][5]["no"])
+        self.assertEqual([x["no"] for x in p2["cpu"]], [x["no"] for x in p["cpu"]])
+
+
+class YayinDosyalari(unittest.TestCase):
+    """Yeni alanlar isteğe bağlı; var olan alanlar ve SEMA değişmez."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gecici = tempfile.TemporaryDirectory()
+        parca_uret.yaz(cls.gecici.name, no_yol=os.path.join(cls.gecici.name, "no.json"))
+        uygulama_verisi.main(cls.gecici.name)
+        cls.oyunlar = oku(os.path.join(cls.gecici.name, "oyunlar.json"))
+        cls.surum = oku(os.path.join(cls.gecici.name, "surum.json"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.gecici.cleanup()
+
+    def test_sema_1(self):
+        self.assertEqual(self.surum["sema"], 1)
+        self.assertEqual(uygulama_verisi.VERI_SEMASI, 1)
+
+    def test_her_oyunda_aralik_ve_low(self):
+        for o in self.oyunlar:
+            self.assertIn(o["aralik"], (0.08, 0.12, 0.20))
+            self.assertTrue(0.4 <= o["lowOran"] <= 0.95)
+            olcum = (o.get("guven") or {}).get("olcum", 0)
+            self.assertEqual(o["aralik"], kanit.aralik(olcum))
+
+    def test_eksi_numarali_oyunda_steam_yok(self):
+        self.assertTrue(any(o["id"] < 0 for o in self.oyunlar))
+        self.assertFalse([o["id"] for o in self.oyunlar if o["id"] < 0 and "steam" in o])
+
+    def test_kanit_bicimi(self):
+        for o in self.oyunlar:
+            for k in o.get("kanit", []):
+                self.assertTrue({"v", "t", "kanal", "gpu", "fps"} <= set(k) <= {"v", "t", "kanal", "gpu", "cpu", "coz",
+                                                                                 "ayar", "fps", "low1"})
+            self.assertLessEqual(len(o.get("kanit", [])), 12)
+
+    def test_var_olan_alanlar_degismez(self):
+        yayin = os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json")
+        eski = {o["id"]: o for o in oku(yayin)}
+
+        def sade(o):
+            return {k: v for k, v in o.items() if k not in YENI_ALANLAR}
+        for o in self.oyunlar:
+            if o["id"] in eski:
+                self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])
+
+
+if __name__ == "__main__":
+    unittest.main()

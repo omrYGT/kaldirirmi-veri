@@ -24,6 +24,8 @@ Ne yapar?
   8. Haberler sekmesi için yayin/haberler.json'u üretir (NVIDIA sürücüsü, oyunların resmî Steam
      duyuruları, data/duyurular.json). Ayrıntılar motor/haberler.py'de. Haberlerde bir sorun olursa
      oyun listesi yine de güncellenir.
+  9. Steam'den olumlu inceleme oranı, inceleme sayısı ve oyun modlarını (tek / çok oyunculu, co-op) sorar
+     (motor/steam_ek.py, data/steam_ek.json önbelleği: günde en fazla 150 oyun, 30 günde bir yenilenir).
 """
 import datetime
 import json
@@ -43,6 +45,7 @@ import kapak_duzelt  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 import olcekleme_eslestir  # noqa: E402
 import parca_uret  # noqa: E402
+import steam_ek  # noqa: E402
 import steam_veri as S  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
@@ -249,6 +252,16 @@ def main():
     except Exception as e:  # noqa: BLE001 - kapaklar oyun listesini durdurmamalı
         kapak_satiri = f"- Kapak düzeltme: yapılamadı ({e})"
 
+    try:
+        # Popüler oyunlar önce: bir önceki listenin sırasıyla, ardından bugün eklenen oyunlar
+        onceki = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
+        idler = [o["id"] for o in onceki] + [g["appid"] for g in oku(GUNLUK, [])]
+        st = steam_ek.guncelle(list(dict.fromkeys(idler)), bugun, lambda u: S.indir(u, deneme=2))
+        steam_satiri = (f"- Steam inceleme / mod bilgisi: {st['yeni']} oyun güncellendi, {st['hata']} hata, "
+                        f"sırada bekleyen: {st['bekleyen']}")
+    except Exception as e:  # noqa: BLE001 - Steam bilgisi oyun listesini durdurmamalı
+        steam_satiri = f"- Steam inceleme / mod bilgisi: alınamadı ({e})"
+
     os.makedirs(YAYIN, exist_ok=True)
     parca_uret.yaz(YAYIN)
     uygulama_verisi.main(YAYIN)
@@ -284,6 +297,7 @@ def main():
         f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}",
         kapak_satiri,
         kal_satiri,
+        steam_satiri,
         haber_satiri,
     ]
     print("\n".join(ozet))
