@@ -1,18 +1,29 @@
 """
-Kaldırır Mı? - YouTube benchmark videolarından FPS okuma (deneme sürümü)
-------------------------------------------------------------------------
-1. YouTube Data API (resmi, YT_API_KEY): seçili kanalların son videolarını bulur. Başlıktan oyun ve
-   ekran kartını, açıklamadaki bölümlerden (chapter) çözünürlük ve ayarı, açıklamadan işlemci ve RAM'i çıkarır.
-2. Gemini API (GEMINI_API_KEY): videonun YouTube linkini verir, her bölümde ekrandaki FPS sayacını
-   (MSI Afterburner / RTSS) 5 farklı anda okutur. Video indirilmez; Google kendisi izler.
-3. Okumaların ortancası alınır, tutarsız olanlar "kontrol" diye işaretlenir.
+Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
+--------------------------------------------------------
+1. YouTube Data API (resmi, YT_API_KEY): kanalın yüklemelerini yeniden eskiye 50'şer sayfa gezer (bir
+   çalıştırmada en fazla 40 sayfa). İşlenmiş ve kalıcı atlanan videoların ayrıntısı istenmez; yeterli video
+   okununca gezme durur. Başlıktan oyun ve ekran kartı (bellek sürümü dahil, ör. "6GB"), açıklamadaki
+   bölümlerden (chapter) çözünürlük ve ayar, açıklamadan işlemci ve RAM çıkarılır. Açıklamada hiç işlemci
+   yazmıyorsa kanalın test işlemcisi kullanılır; yazıyor ama tanınmıyorsa işlemci boş kalır.
+2. Sadece kalibrasyona yarayan bölümler okunur (1080p; ölçekleme, FG, RT ve DLSS 5 kapalı). Gemini API
+   (GEMINI_API_KEY) videonun YouTube linkini alır, video indirilmez. Bölümler 6'şarlı gruplar halinde gider:
+   her grup TEK istektir, gruptaki her bölüm ayrı bir video kesitidir (ücretsiz katman: model başına günde
+   20 istek). Açıklamada bölüm listesi yoksa bölümleri Gemini kendisi bulur (yine tek istek).
+3. Her kesitte FPS sayacı (MSI Afterburner / RTSS) 5 farklı anda okunur, ortancası alınır; tutarsız olanlar
+   "kontrol" diye işaretlenir. Gemini'nin cevabındaki bölüm numaraları tam olarak 0..n-1 değilse okumalar
+   yanlış bölüme yazılabilir: videonun o çalıştırmadaki bütün ölçümleri reddedilir.
+4. Video, bütün uygun bölümleri okununca "işlendi" sayılır; yarım kalan video sonraki çalıştırmada ölçülmemiş
+   bölümlerinden devam eder. Başarısız okumalar sayılır; 3. başarısızlıkta video kalıcı olarak atlanır.
+   Gemini'nin sınırı dolması başarısızlık sayılmaz.
 
 Kalıcı olarak sadece kendi çıkardığımız sayılar ve video kimliği saklanır (YouTube API kuralları:
 başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalıştırma raporunda görünür.
 
 Çıktılar:
   data/youtube/olcumler.json   ölçümler (video + bölüm başına bir kayıt)
-  data/youtube/islenen2.json   Gemini'ye okutulmuş video kimlikleri (tekrar işlenmesin)
+  data/youtube/islenen2.json   bitmiş video kimlikleri (tekrar işlenmesin)
+  data/youtube/hatalar.json    başarısız okumalar: {video: {"sayi", "son", "neden"}}; sayi 3 = kalıcı atla
   data/youtube/butce.json      Gemini'nin günlük ücretsiz video süresi sayacı
 Kullanım: python arac/youtube_fps.py [video_sayisi]      (varsayılan 3)
 """
@@ -32,6 +43,7 @@ KLASOR = os.path.join(KOK, "data", "youtube")
 OLCUMLER = os.path.join(KLASOR, "olcumler.json")
 ISLENEN = os.path.join(KLASOR, "islenen2.json")
 BUTCE = os.path.join(KLASOR, "butce.json")
+HATALAR = os.path.join(KLASOR, "hatalar.json")
 
 # Kanal kimlikleri (isimle değil kimlikle eşleşir; kopya kanallar karışmasın)
 KANALLAR = {
@@ -43,6 +55,9 @@ GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
 KARE_HIZI = 0.2                    # Gemini'ye saniyede 0.2 kare (5 sn'de bir): FPS sayacı için yeterli, 5 kat az veri
 BOLUM_EN_FAZLA = 120               # bir bölümün en fazla ilk 2 dakikası gönderilir
 ISTEK_ARASI = 15                   # istekler arası bekleme (dakikalık sınır)
+ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bölüm (kesit); fazlası sonraki istekte
+EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
+EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
 YT = "https://www.googleapis.com/youtube/v3/"
 GEM = "https://generativelanguage.googleapis.com/v1beta/"
 
@@ -156,6 +171,11 @@ def kalibrasyona_yarar(b):
             and not b.get("dlss5"))
 
 
+def kesit(b):
+    """Bölümün Gemini'ye gönderilen aralığı (sn): menü geçişi atlansın diye başından 5 sn sonra, en fazla 2 dakika."""
+    return b["bas"] + 5, min(b["son"], b["bas"] + 5 + BOLUM_EN_FAZLA)
+
+
 def sistem_bilgisi(aciklama):
     a = aciklama or ""
     cpu = re.search(r"(?:cpu|processor)\s*[:\-–]\s*([^\n|]+)", a, re.I)
@@ -173,10 +193,11 @@ def _parca_normal(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-# Bellek yazmayan başlıklarda kartın en yaygın sürümü (ör. "RTX 2060" = 6 GB, "RTX 4060 Ti" = 8 GB)
+# Bellek yazmayan başlıklarda kartın en yaygın sürümü (ör. "RTX 2060" = 6 GB, "RTX 4060 Ti" = 8 GB).
+# Anahtarlar _parca_normal'den geçmiş adlardır: marka sözcükleri silinir ("Arc A770" -> "a770").
 YAYGIN_BELLEK = {"rtx 2060": 6, "rtx 3050": 8, "rtx 3060": 12, "rtx 4060 ti": 8, "rtx 5060 ti": 16, "gtx 1060": 6,
                  "gtx 1650": 4, "rx 580": 8, "rx 570": 4, "rx 6500 xt": 4, "rx 7600 xt": 16, "rx 9060 xt": 16,
-                 "arc a770": 16}
+                 "a770": 16}
 
 
 class Eslestirici:
@@ -306,10 +327,20 @@ class YouTube:
         p["key"] = self.anahtar
         return _istek(YT + yol + "?" + urllib.parse.urlencode(p), zaman=60)
 
-    def son_videolar(self, kanal_id, adet):
+    def yuklemeler(self, kanal_id, en_fazla_sayfa=EN_FAZLA_SAYFA):
+        """Kanalın yüklemeleri, yeniden eskiye 50'şer kimlik (sayfa başına 1 kota birimi). Gezen döngü
+        yeterli video bulunca durursa sonraki sayfalar hiç istenmez."""
         uploads = "UU" + kanal_id[2:]          # kanalın "yüklemeler" listesi
-        r = self._get("playlistItems", part="contentDetails", playlistId=uploads, maxResults=min(50, adet))
-        return [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        token = None
+        for _ in range(en_fazla_sayfa):
+            p = {"part": "contentDetails", "playlistId": uploads, "maxResults": 50}
+            if token:
+                p["pageToken"] = token
+            r = self._get("playlistItems", **p)
+            yield [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+            token = r.get("nextPageToken")
+            if not token:
+                return
 
     def detaylar(self, ids):
         if not ids:
@@ -431,14 +462,17 @@ class Gemini:
         return bolumler
 
     def oku(self, video_id, bolumler):
-        """Bütün bölümler TEK istekte gönderilir: her bölüm ayrı bir video kesiti, sırası bölüm numarasıdır."""
-        kesitler = [(b["bas"] + 5, min(b["son"], b["bas"] + 5 + BOLUM_EN_FAZLA)) for b in bolumler]
+        """Verilen bölümler (en fazla ISTEK_BASI_BOLUM) TEK istekte gönderilir: her bölüm ayrı bir video kesiti,
+        sırası bölüm numarasıdır. Numaraların 0..n-1 olduğunu çağıran numaralar_tamam ile kontrol eder."""
+        kesitler = [kesit(b) for b in bolumler]
         istem = (
             f"You are given {len(kesitler)} clips from the same PC game benchmark video, in order (clip 0 is the "
             "first). Each clip is one test segment. A performance overlay (MSI Afterburner / RivaTuner) shows the "
             "current FPS on screen, often also '1% low'. For EACH clip, read the FPS shown in the overlay at 5 "
             "different moments spread across that clip (skip menus and loading screens). Only report numbers you can "
             "actually read; if the overlay is not readable, use null. Never estimate or guess. "
+            f"Return exactly one entry per clip, with \"bolum\" numbered 0 to {len(kesitler) - 1} in clip order, "
+            "even if nothing is readable in that clip (then give an empty \"okumalar\" list). "
             "If two or more GPUs are shown side by side, set \"birden_fazla_gpu\": true.\n"
             'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": '
             '[{"t": 75, "fps": 61, "low1": 48}]}]}'
@@ -470,7 +504,8 @@ class LimitDoldu(Exception):
 
 # ------------------------------------------------------------------ doğrulama
 def degerlendir(okumalar):
-    fps = [float(o["fps"]) for o in okumalar if isinstance(o.get("fps"), (int, float)) and 1 <= o["fps"] <= 1000]
+    okumalar = [o for o in okumalar if isinstance(o, dict)]   # bozuk cevap bütün çalıştırmayı durdurmasın
+    fps =[float(o["fps"]) for o in okumalar if isinstance(o.get("fps"), (int, float)) and 1 <= o["fps"] <= 1000]
     low = [float(o["low1"]) for o in okumalar if isinstance(o.get("low1"), (int, float)) and 1 <= o["low1"] <= 1000]
     if len(fps) < 3:
         return None
@@ -514,6 +549,119 @@ def tekillestir(kayitlar):
 
 
 # ------------------------------------------------------------------ ana akış
+def _bolum_no(x):
+    """Gemini'nin yazdığı bölüm numarası: tam sayı ya da rakamlardan oluşan metin; başka her şey hata."""
+    if isinstance(x, bool):
+        raise ValueError(x)
+    if isinstance(x, int):
+        return x
+    if isinstance(x, str) and x.strip().isdigit():
+        return int(x)
+    raise ValueError(x)
+
+
+def numaralar_tamam(cevap, n):
+    """Cevapta her kesit için tam bir kayıt olmalı: bölüm numaraları (sırası önemsiz) tam olarak 0..n-1.
+    Değilse (eksik, fazla, tekrar, 1'den başlayan) okumalar yanlış bölüme yazılabilir."""
+    try:
+        return sorted(_bolum_no(b["bolum"]) for b in cevap.get("bolumler") or []) == list(range(n))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
+def _numaralar(cevap):
+    try:
+        return [b.get("bolum") for b in cevap.get("bolumler") or []]
+    except AttributeError:
+        return "?"
+
+
+def video_plani(v, kanal_id, esl, olculen):
+    """Bir video için ne yapılacağı; Gemini'ye istek atılmaz (kuru çalıştırma da bunu kullanır).
+    durum: "oku"   -> gruplar: her biri tek istek (bölüm listesi; None = bölümleri Gemini bulsun)
+           "bitti" -> işlendi sayılır, istek gerekmez
+           "atla"  -> şimdilik atlanır (eşleştirme ileride iyileşirse tekrar denenir; 1 kota birimi)"""
+    vid, sn = v["id"], v["snippet"]
+    sure = sure_saniye(v["contentDetails"]["duration"])
+    aciklama = sn.get("description")
+    gpu, oyun_id = esl.gpu_basliktan(sn["title"]), esl.oyun_basliktan(sn["title"])
+    cpu_ham, ram = sistem_bilgisi(aciklama)
+    if cpu_ham:
+        cpu = esl.cpu_bul(cpu_ham)   # yazıyor ama tanınmıyorsa boş kalır: yanlış işlemci yazılmasın
+    else:
+        cpu = esl.cpu_bul(KANAL_ISLEMCI[kanal_id]) if kanal_id in KANAL_ISLEMCI else None
+    tum = bolumleri_ayir(aciklama, sure)
+    uygun = [b for b in tum if kalibrasyona_yarar(b)]
+    p = {"vid": vid, "baslik": sn["title"], "sure": sure, "gpu": gpu, "oyun_id": oyun_id, "cpu": cpu,
+         "cpu_ham": cpu_ham, "ram": ram, "tum": tum, "uygun": uygun, "gruplar": [], "tahmini": 0, "neden": ""}
+    if tum and not uygun:   # bölümleri var ama hiçbiri 1080p / ölçeklemesiz değil: hak harcamaya değmez
+        return {**p, "durum": "bitti", "neden": "1080p DLSS'siz bölüm yok"}
+    sorun = [s for s, var in (("ekran kartı bulunamadı", gpu), ("oyun listede yok ya da bulunamadı", oyun_id))
+             if not var]
+    if sorun:
+        return {**p, "durum": "atla", "neden": "; ".join(sorun)}
+    if not uygun:           # açıklamada bölüm listesi yok: Gemini bölümleri kendisi bulur
+        return {**p, "durum": "oku", "gruplar": [None], "tahmini": sure}
+    # Önceki bir çalıştırmada ölçülmüş bölümler tekrar okunmaz (yarım kalan video kaldığı yerden devam eder)
+    kalan = [b for b in uygun if (vid, b["bas"]) not in olculen]
+    if not kalan:
+        return {**p, "durum": "bitti", "neden": "bütün bölümler daha önce ölçülmüş"}
+    gruplar = [kalan[i:i + ISTEK_BASI_BOLUM] for i in range(0, len(kalan), ISTEK_BASI_BOLUM)]
+    return {**p, "durum": "oku", "gruplar": gruplar, "tahmini": sum(s - b for b, s in map(kesit, kalan))}
+
+
+def video_oku(gem, p, kanal_id, bugun):
+    """Planın bütün gruplarını sırayla okur. Dönüş sözlüğü:
+    kayitlar: geçerli ölçümler · adlar: {bas: bölüm adı} (rapor için) · satirlar: okunamayan bölümler
+    hata: video başarısız sayılacaksa nedeni · limit: Gemini sınırı dolduysa Google'ın mesajı.
+    Numara hatasında videonun bu çalıştırmadaki BÜTÜN ölçümleri atılır; sınır ya da başka bir hatada
+    önceki grupların doğrulanmış ölçümleri kalır."""
+    s = {"kayitlar": [], "adlar": {}, "satirlar": [], "hata": None, "limit": None}
+    cok_gpu = False
+    for grup in p["gruplar"]:
+        try:
+            if grup is None:
+                gem.sure = p["sure"]
+                cevap = gem.bul_ve_oku(p["vid"])
+                bolumler = [b if (b and kalibrasyona_yarar(b)) else None
+                            for b in Gemini.bolumler_cevaptan(cevap, p["sure"])]
+                if not cevap.get("bolumler"):
+                    s["hata"] = "Gemini videoda bölüm bulamadı"
+                    break
+            else:
+                cevap = gem.oku(p["vid"], grup)
+                bolumler = grup
+                if not numaralar_tamam(cevap, len(grup)):
+                    s.update(kayitlar=[], adlar={}, satirlar=[],
+                             hata=f"bölüm numaraları 0..{len(grup) - 1} değil: {_numaralar(cevap)}")
+                    return s
+        except LimitDoldu as e:
+            s["limit"] = str(e)
+            break
+        except Exception as e:  # noqa: BLE001  ağ / Gemini / bozuk cevap
+            s["hata"] = f"Gemini hatası: {e}"[:200]
+            break
+        cok_gpu |= bool(cevap.get("birden_fazla_gpu"))
+        for b_cevap in cevap["bolumler"]:
+            b = bolumler[_bolum_no(b_cevap["bolum"])]
+            if not b:
+                continue
+            d = degerlendir(b_cevap.get("okumalar") or [])
+            if not d:
+                s["satirlar"].append(f"| {b['ad_ham']} | okunamadı | | | |")
+                continue
+            s["adlar"][b["bas"]] = b["ad_ham"]
+            s["kayitlar"].append({
+                "video": p["vid"], "kanal": kanal_id, "bas": b["bas"], "oyun_id": p["oyun_id"], "gpu": p["gpu"],
+                "cpu": p["cpu"], "ram": p["ram"], "cozunurluk": b["cozunurluk"], "ayar": b["ayar"],
+                "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
+                "dlss5": b.get("dlss5", False), **d, "tarih": bugun, "model": gem.model})
+    if cok_gpu:
+        for k in s["kayitlar"]:
+            k["durum"], k["not"] = "kontrol", "ekranda birden fazla kart"
+    return s
+
+
 def calistir(adet=3):
     yt_anahtar, gem_anahtar = os.environ.get("YT_API_KEY"), os.environ.get("GEMINI_API_KEY")
     if not yt_anahtar or not gem_anahtar:
@@ -521,106 +669,87 @@ def calistir(adet=3):
     yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar)
     esl = Eslestirici(_oku(os.path.join(KOK, "yayin", "oyunlar.json"), []),
                       _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
-    olcumler, islenen = _oku(OLCUMLER, []), set(_oku(ISLENEN, []))
+    olcumler, islenen, hatalar = _oku(OLCUMLER, []), set(_oku(ISLENEN, [])), _oku(HATALAR, {})
+    kalici = {v for v, h in hatalar.items() if h.get("sayi", 0) >= EN_FAZLA_HATA}
+    olculen = {(k["video"], k["bas"]) for k in olcumler}
     bugun = datetime.date.today().isoformat()
     butce = _oku(BUTCE, {})
     if butce.get("tarih") != bugun:
         butce = {"tarih": bugun, "saniye": 0}
 
     rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`)", ""]
+    atlanan = []
     yeni = []
-    limit = False
-    for kanal_id, kanal_ad in KANALLAR.items():
-        if limit:
+    okunan, dur = 0, False   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
+    for kanal_id in KANALLAR:
+        for sayfa in yt.yuklemeler(kanal_id):
+            # işlenmiş ve kalıcı atlanan videoların ayrıntısı istenmez
+            for v in yt.detaylar([i for i in sayfa if i not in islenen and i not in kalici]):
+                if okunan >= adet:
+                    dur = True
+                    break
+                p = video_plani(v, kanal_id, esl, olculen)
+                vid = p["vid"]
+                link = f"https://youtu.be/{vid}"
+                if p["durum"] != "oku":
+                    atlanan.append(f"- atlandı: [{p['baslik'][:80]}]({link}) — {p['neden']}")
+                    if p["durum"] == "bitti":
+                        islenen.add(vid)
+                        hatalar.pop(vid, None)
+                    continue
+                if butce["saniye"] + p["tahmini"] > GUNLUK_VIDEO_SANIYE:
+                    rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
+                    dur = True
+                    break
+                okunan += 1
+                istek = len(p["gruplar"])
+                rapor += ["", f"## [{p['baslik']}]({link})",
+                          f"Kart: **{p['gpu']}** · İşlemci: {p['cpu'] or p['cpu_ham'] or '?'} · RAM: {p['ram'] or '?'} GB"
+                          + (f" · {len(p['uygun'])} bölüm, {istek} istek" if p["uygun"]
+                             else " · _bölümleri Gemini videodan buldu_"),
+                          "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
+                print(f">> {okunan}/{adet} okunuyor: {p['baslik'][:70]} ({p['sure'] // 60} dk, {istek} istek)",
+                      flush=True)
+                once = gem.gonderilen
+                s = video_oku(gem, p, kanal_id, bugun)
+                butce["saniye"] += gem.gonderilen - once
+                yeni += s["kayitlar"]
+                # sıra kontrolü önceki çalıştırmalarda ölçülmüş bölümlerle birlikte
+                sira_kontrol([k for k in olcumler + yeni if k["video"] == vid])
+                for k in s["kayitlar"]:
+                    rapor.append(f"| {s['adlar'].get(k['bas'], '?')} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
+                                 f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
+                rapor += s["satirlar"]
+                if s["limit"]:
+                    rapor += ["| — | Gemini ücretsiz sınırı doldu; kalan bölümler ve videolar sonraki çalıştırmada | | | |",
+                              "", f"**Google'ın mesajı:** `{s['limit']}`"]
+                    dur = True
+                    break
+                if s["hata"]:
+                    h = hatalar.setdefault(vid, {"sayi": 0})
+                    h.update(sayi=h["sayi"] + 1, son=bugun, neden=s["hata"])
+                    rapor.append(f"| — | {s['hata']} — başarısız {h['sayi']}/{EN_FAZLA_HATA}"
+                                 + (", video kalıcı olarak atlanacak" if h["sayi"] >= EN_FAZLA_HATA else "")
+                                 + " | | | |")
+                else:
+                    islenen.add(vid)
+                    hatalar.pop(vid, None)
+            if dur:
+                break
+        if dur:
             break
-        ids = [i for i in yt.son_videolar(kanal_id, 50) if i not in islenen]
-        for v in yt.detaylar(ids):
-            if len([1 for r in rapor if r.startswith("## ")]) >= adet:
-                break
-            vid, sn = v["id"], v["snippet"]
-            sure = sure_saniye(v["contentDetails"]["duration"])
-            gpu, oyun_id = esl.gpu_basliktan(sn["title"]), esl.oyun_basliktan(sn["title"])
-            cpu_ham, ram = sistem_bilgisi(sn.get("description"))
-            cpu = esl.cpu_bul(cpu_ham) or (esl.cpu_bul(KANAL_ISLEMCI[kanal_id]) if kanal_id in KANAL_ISLEMCI else None)
-            tum_bolumler = bolumleri_ayir(sn.get("description"), sure)
-            bolumler = [b for b in tum_bolumler if kalibrasyona_yarar(b)][:6]
-            if tum_bolumler and not bolumler:
-                islenen.add(vid)   # bölümleri var ama hiçbiri 1080p / DLSS'siz değil: hak harcamaya değmez
-                rapor.append(f"- atlandı: [{sn['title'][:80]}](https://youtu.be/{vid}) — 1080p DLSS'siz bölüm yok")
-                continue
-            baslik = f"## [{sn['title']}](https://youtu.be/{vid})"
-            sorun = []
-            if not gpu:
-                sorun.append("ekran kartı bulunamadı")
-            if not oyun_id:
-                sorun.append("oyun listede yok ya da bulunamadı")
-            if sorun:   # kalıcı işaretlenmez: eşleştirme ileride iyileşirse tekrar denenir (sadece 1 kota birimi)
-                rapor += [f"- atlandı: [{sn['title'][:80]}](https://youtu.be/{vid}) — {'; '.join(sorun)}"]
-                continue
-            tahmini = min(sure, len(bolumler) * BOLUM_EN_FAZLA) if bolumler else sure
-            if butce["saniye"] + tahmini > GUNLUK_VIDEO_SANIYE:
-                rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
-                break
-            rapor += ["", baslik, f"Kart: **{gpu}** · İşlemci: {cpu or cpu_ham or '?'} · RAM: {ram or '?'} GB"
-                      + ("" if bolumler else " · _bölümleri Gemini videodan buldu_"),
-                      "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
-            print(f">> {sum(r.startswith('## ') for r in rapor)}/{adet} okunuyor: {sn['title'][:70]} "
-                  f"({sure // 60} dk)", flush=True)
-            gem.sure, once = sure, gem.gonderilen
-            try:
-                cevap = gem.oku(vid, bolumler) if bolumler else gem.bul_ve_oku(vid)
-                if not bolumler:
-                    bolumler = [b if (b and kalibrasyona_yarar(b)) else None
-                                for b in gem.bolumler_cevaptan(cevap, sure)]
-            except LimitDoldu as e:
-                butce["saniye"] += gem.gonderilen - once
-                rapor.append("| — | Gemini ücretsiz sınırı doldu; kalan videolar sonraki çalıştırmada | | | |")
-                rapor.append("")
-                rapor.append(f"**Google'ın mesajı:** `{e}`")
-                limit = True
-                break
-            except Exception as e:  # noqa: BLE001
-                butce["saniye"] += gem.gonderilen - once
-                rapor.append(f"| — | Gemini hatası: {e} | | | |")
-                continue
-            butce["saniye"] += gem.gonderilen - once
-            if not cevap.get("bolumler"):
-                rapor.append("| — | hiçbir bölüm okunamadı (tekrar denenecek) | | | |")
-                continue
-            islenen.add(vid)
-            cok_gpu = bool(cevap.get("birden_fazla_gpu"))
-            for b_cevap in cevap.get("bolumler", []):
-                try:
-                    b = bolumler[int(b_cevap["bolum"])]
-                except (KeyError, ValueError, IndexError, TypeError):
-                    continue
-                if not b:
-                    continue
-                d = degerlendir(b_cevap.get("okumalar") or [])
-                if not d:
-                    rapor.append(f"| {b['ad_ham']} | okunamadı | | | |")
-                    continue
-                kayit = {"video": vid, "kanal": kanal_id, "bas": b["bas"], "oyun_id": oyun_id, "gpu": gpu,
-                         "cpu": cpu, "ram": ram, "cozunurluk": b["cozunurluk"], "ayar": b["ayar"],
-                         "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
-                         "dlss5": b.get("dlss5", False),
-                         **d, "tarih": bugun, "model": gem.model}
-                if cok_gpu:
-                    kayit["durum"], kayit["not"] = "kontrol", "ekranda birden fazla kart"
-                yeni.append(kayit)
-            sira_kontrol([k for k in yeni if k["video"] == vid])
-            for k in [k for k in yeni if k["video"] == vid]:
-                ad = next((b["ad_ham"] for b in bolumler if b and b["bas"] == k["bas"]), "?")
-                rapor.append(f"| {ad} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
-                             f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
 
     eski = {(k["video"], k["bas"]) for k in yeni}
     olcumler = tekillestir([k for k in olcumler if (k["video"], k["bas"]) not in eski] + yeni)
     _yaz(OLCUMLER, olcumler)
     _yaz(ISLENEN, sorted(islenen))
+    _yaz(HATALAR, dict(sorted(hatalar.items())))
     _yaz(BUTCE, butce)
+    if atlanan:
+        rapor += ["", f"Atlanan video: {len(atlanan)}" + (" (ilk 20'si)" if len(atlanan) > 20 else "")] + atlanan[:20]
     rapor += ["", f"Yeni ölçüm: **{len(yeni)}** (otomatik onay: {sum(k['durum'] == 'otomatik' for k in yeni)}, "
                   f"kontrol: {sum(k['durum'] == 'kontrol' for k in yeni)}) · Toplam: {len(olcumler)} · "
+                  f"Kalıcı atlanan: {sum(h.get('sayi', 0) >= EN_FAZLA_HATA for h in hatalar.values())} · "
                   f"YouTube kota: {yt.birim} birim · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk"]
     metin = "\n".join(rapor)
     print(metin)
