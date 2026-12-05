@@ -422,7 +422,8 @@ def main():
     try:
         kal = topluluk_kalibrasyon.calistir(lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": 3}), YAYIN)
         kal_satiri = (f"- Topluluk kalibrasyonu: {kal['oyun']} oyunun katsayısı kullanıcı bildirimlerinden "
-                      f"({kal['grup']} grup, {kal.get('youtube', 0)} YouTube ölçümü, {kal.get('harita', 0)} harita)" if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
+                      f"({kal['grup']} grup, {kal.get('youtube', 0)} YouTube ölçümü, {kal.get('harita', 0)} harita; "
+                     f"işlemci sınırlı, k'ya girmeyen: {kal.get('cpu_sinirli', 0)})" if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     rapor = oyun_listesini_yaz(kalibrasyon_sonra=True)

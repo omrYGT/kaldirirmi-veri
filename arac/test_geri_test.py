@@ -79,6 +79,19 @@ class KalibrasyonAyni(Ortak):
         self.assertTrue(uretim)
         self.assertEqual(G.katsayilar(self.veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
 
+    def test_cpu_yakinligi_uretimle_ayni(self):
+        """geri_test.cpu_yakinligi = topluluk_kalibrasyon.cpu_yakinligi: bütün oyunlarda, zayıf / güçlü sistemde"""
+        cpular = self.cpular + [self.veri.cpu["AMD Ryzen 5 3600"]]
+        for gpu, cpu in [(g, c) for g in self.gpular if not g.get("laptop") for c in cpular]:
+            for ayar in ("dusuk", "ultra"):
+                for o in self.oyunlar:
+                    a = G.cpu_yakinligi({**o, "k": None}, F.pc_olustur(gpu, cpu, 16.0), ayar, 1080)
+                    b = TK.cpu_yakinligi(o, TK.pc_olustur(gpu, cpu, 16, None), ayar)
+                    if b is None:
+                        self.assertIsNone(a, o["ad"])
+                    else:
+                        self.assertAlmostEqual(a, b, places=9, msg=o["ad"])
+
     def test_yanlis_eslesen_videolar_dislanir(self):
         video = "jOq6PtpQU3g"
         self.assertTrue([k for k in G.kalibrasyon_kaynagi(self.veri.olcumler) if k["video"] == video])

@@ -12,6 +12,10 @@ Nasıl çalışır:
   2. Her grup için uygulamanın FPS motorunun (Dart: lib/motor/fps_motoru.dart) Python kopyasıyla,
      oyun katsayısı OLMADAN 1080p tahmin hesaplanır. Ölçülen / tahmin = o grubun önerdiği katsayı.
      Sadece ekran kartının sınırladığı gruplar kullanılır (işlemci sınırlıysa katsayı anlamsız).
+     İşlemci tavanına takılan ya da tavana %10'dan fazla yaklaşan (ekran kartı tahmini >= tavanın %90'ı)
+     gruplar da k'ya girmez: ölçülen FPS'i işlemci belirliyor olabilir. Bunlar "cpu_sinirli" diye
+     data/cpu_sinirli.json'a yazılır; ileride "önerilen işlemci = 100 FPS" sabiti bunlarla öğrenilecek
+     (veri deposunda docs/cpu_tavani_plan.md).
   3. Oyunun katsayısı, elle ölçülmüş katsayı (data/oyun_katsayilari.json) ön bilgi kabul edilerek
      cihaz sayısıyla ağırlıklı ortalanır. Az bildirim varken katsayı fazla oynamaz; bildirim arttıkça
      topluluğun ölçümü ağır basar. Sınırlar: 0.35 – 3.0.
@@ -19,9 +23,11 @@ Nasıl çalışır:
      hesaplanırken harita etkisi çıkarılır; sonra her harita için ölçülen / (tahmin x oyun katsayısı)
      oranından harita katsayısı "c" bulunur (ön bilgi: haritalar.json'daki tahmin, 3 cihaz ağırlığında).
      Sınırlar: 0.6 – 1.6.
-Çıktı: data/topluluk_katsayilari.json
+Çıktılar: data/topluluk_katsayilari.json
   {"appid": {"k": 1.23, "cihaz": 7, "grup": 2, "haritalar": {"mirage": {"c": 1.05, "cihaz": 4}}}}
 uygulama_verisi.py bu dosyadaki katsayıyı elle ölçülmüş olanın yerine kullanır.
+  data/cpu_sinirli.json: [{"kaynak", "oyun_id", "gpu", "cpu", "ayar", "fps", "cihaz", "yakinlik", ...}]
+  (yakinlik = ekran kartı tahmini / işlemci tavanı; >= 0.9. Kullanıcı grupları zaten toplu: en az 3 cihazın ortancası.)
 """
 import json
 import math
@@ -29,6 +35,7 @@ import os
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "data", "topluluk_katsayilari.json")
+CPU_SINIRLI = os.path.join(KOK, "data", "cpu_sinirli.json")
 ELLE = os.path.join(KOK, "data", "oyun_katsayilari.json")
 HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
@@ -40,6 +47,7 @@ ORAN_SINIRI = (0.2, 5.0)     # bundan uç oranlar bozuk/şakadan bildirim sayıl
 ON_AGIRLIK_ELLE = 6          # elle ölçülmüş katsayı = 6 cihazlık bilgi
 ON_AGIRLIK_YOK = 3           # ölçüm yoksa ön bilgi 1.0 = 3 cihazlık bilgi
 HARITA_SINIR = (0.6, 1.6)
+CPU_YAKIN = 0.9              # ekran kartı tahmini işlemci tavanının bu oranını geçerse grup "cpu_sinirli"
 ON_AGIRLIK_HARITA = 3        # haritalar.json'daki tahmini harita katsayısı = 3 cihazlık bilgi
 
 # --- FPS motoru (fps_motoru.dart ile aynı; 1080p, ölçekleme kapalı) -----------------------------
@@ -56,8 +64,8 @@ def pc_olustur(gpu, cpu, ram, watt):
     return {"g": g_puan, "c": cpu["puan"], "r": float(ram), "v": gpu.get("vram", 0) or 0}
 
 
-def ham_tahmin(o, p, ayar):
-    """Katsayısız tahmin ve sınırlayan ("GPU", "CPU", "RAM")."""
+def _gpu_ve_tavan(o, p, ayar):
+    """(ekran kartının vereceği FPS (ayar dahil, ek.tum hariç), işlemci tavanı ya da None)"""
     rec = o.get("oner") or {}
     mn = o.get("min") or {}
     g = p["g"]
@@ -79,7 +87,21 @@ def ham_tahmin(o, p, ayar):
         tavan = 100 * p["c"] / rec["cpu"]
     elif (mn.get("cpu") or 0) > 0:
         tavan = 60 * p["c"] / mn["cpu"]
-    f = gf * AYAR[ayar]
+    return gf * AYAR[ayar], tavan
+
+
+def cpu_yakinligi(o, p, ayar):
+    """Ekran kartı tahmini / işlemci tavanı (>= 1: tavana takılı). Oyunun işlemci gereksinimi yoksa None."""
+    f, tavan = _gpu_ve_tavan(o, p, ayar)
+    return f / tavan if tavan else None
+
+
+def ham_tahmin(o, p, ayar):
+    """Katsayısız tahmin ve sınırlayan ("GPU", "CPU", "RAM")."""
+    rec = o.get("oner") or {}
+    mn = o.get("min") or {}
+    ek = o.get("ek") or {}
+    f, tavan = _gpu_ve_tavan(o, p, ayar)
     sin = "GPU"
     if tavan is not None and f > tavan:
         f, sin = tavan, "CPU"
@@ -116,8 +138,9 @@ def _agirlikli(on_deger, on_agirlik, liste):
     return math.exp(pay / (on_agirlik + sum(n for _, n in liste)))
 
 
-def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None):
-    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", "cihaz", "grup", ["haritalar"]}}"""
+def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_sinirli=None):
+    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", "cihaz", "grup", ["haritalar"]}}
+    cpu_sinirli: liste verilirse işlemci sınırlı (k'ya girmeyen) gruplar buna eklenir."""
     haritalar = haritalar or {}
     gpu = {g["ad"]: g for g in parcalar.get("gpu", [])}
     cpu = {c["ad"]: c for c in parcalar.get("cpu", [])}
@@ -137,7 +160,17 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None):
             continue
         if not o or not g or not c or ayar not in AYAR or fps <= 0 or n < 3:
             continue
-        tahmin, sin = ham_tahmin(o, pc_olustur(g, c, ram, s.get("gpu_watt")), ayar)
+        pc = pc_olustur(g, c, ram, s.get("gpu_watt"))
+        yakin = cpu_yakinligi(o, pc, ayar)
+        if yakin is not None and yakin >= CPU_YAKIN:
+            if cpu_sinirli is not None:
+                kayit = {"kaynak": s.get("kaynak") or "kullanici", "oyun_id": o["id"], "gpu": g["ad"],
+                         "cpu": c["ad"], "ram": ram, "ayar": ayar, "harita": (s.get("harita") or "").strip(),
+                         "fps": round(fps, 1), "cihaz": n, "yakinlik": round(yakin, 3)}
+                kayit.update({a: s[a] for a in ("video", "bas") if s.get(a) is not None})
+                cpu_sinirli.append(kayit)
+            continue
+        tahmin, sin = ham_tahmin(o, pc, ayar)
         if sin != "GPU" or tahmin <= 0:
             continue
         oran = fps / tahmin
@@ -194,11 +227,12 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in AYAR):
             gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],
                             "ram": k.get("ram") or 16, "ayar": k["ayar"], "harita": "", "fps": k["fps"],
-                            "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube"})
+                            "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube",
+                            "video": k.get("video"), "bas": k.get("bas")})
     return gruplar
 
 
-def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI):
+def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI):
     """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür.
     Kullanıcı bildirimlerine ek olarak YouTube benchmark ölçümleri de kullanılır (anahtar açıksa).
     Supabase'e ulaşılamazsa dosyaya dokunulmaz: sadece YouTube ölçümleriyle hesaplamak, kullanıcı
@@ -213,13 +247,24 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI):
     with open(os.path.join(yayin_klasoru, "parcalar.json"), encoding="utf-8") as f:
         parcalar = json.load(f)
     elle = json.load(open(ELLE, encoding="utf-8")) if os.path.exists(ELLE) else {}
-    sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu())
-    eski = json.load(open(cikti, encoding="utf-8")) if os.path.exists(cikti) else None
-    if sonuc != eski:
-        with open(cikti, "w", encoding="utf-8") as f:
-            json.dump(sonuc, f, indent=1, sort_keys=True)
+    cpu_sinirli = []
+    sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), cpu_sinirli)
+    _yaz_degistiyse(cikti, sonuc)
+    cpu_sinirli.sort(key=lambda x: (x["oyun_id"], x["kaynak"], x["gpu"], x["cpu"], x["ayar"], x.get("video", ""),
+                                    x.get("bas") or 0, x["harita"]))
+    _yaz_degistiyse(cpu_cikti, cpu_sinirli)
     return {"durum": "tamam", "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
-            "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values())}
+            "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values()), "cpu_sinirli": len(cpu_sinirli)}
+
+
+def _yaz_degistiyse(yol, veri):
+    try:
+        eski = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else None
+    except ValueError:
+        eski = None
+    if veri != eski:
+        with open(yol, "w", encoding="utf-8") as f:
+            json.dump(veri, f, indent=1, sort_keys=True, ensure_ascii=False)
 
 
 def katsayilar(yol=CIKTI):

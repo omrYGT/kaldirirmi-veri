@@ -202,6 +202,17 @@ def secim(veri, kontrol=False):
     return secilen, dislanan
 
 
+def cpu_yakinligi(o, pc, ayar, coz, P=VARSAYILAN):
+    """topluluk_kalibrasyon.cpu_yakinligi'nin ham ile hesabı: ekran kartı tahmini / işlemci tavanı.
+    Sınırsız işlemci (ve bol RAM, VRAM hesabı yok) ile sadece ekran kartı; sınırsız ekran kartı ile sadece tavan.
+    ek.tum ikisinde de aynı olduğu için oranda sadeleşir. Oyunun işlemci gereksinimi yoksa None."""
+    sert = {**P, "p": 0}
+    temiz = {**pc, "ram": math.inf, "vram": 0}
+    gpu = ham(o, {**temiz, "cpu": math.inf}, ayar, coz, sert)[0]
+    tavan = ham(o, {**temiz, "gpu": math.inf}, ayar, coz, sert)[0]
+    return None if math.isinf(tavan) or tavan <= 0 else gpu / tavan
+
+
 def katsayilar(veri, kaynak, P=VARSAYILAN):
     """topluluk_kalibrasyon.katsayilari_hesapla'nın (sadece YouTube grupları) parametreli motorla aynısı.
     -> {appid: k}"""
@@ -211,7 +222,11 @@ def katsayilar(veri, kaynak, P=VARSAYILAN):
         g, c = veri.parca(veri.gpu, k["gpu"]), veri.parca(veri.cpu, k["cpu"])
         if not o or not g or not c or float(k["fps"]) <= 0:
             continue
-        f, sin, _ = ham({**o, "k": None}, F.pc_olustur(g, c, float(k.get("ram") or 16)), k["ayar"], 1080, P)
+        pc = F.pc_olustur(g, c, float(k.get("ram") or 16))
+        yakin = cpu_yakinligi({**o, "k": None}, pc, k["ayar"], 1080, P)
+        if yakin is not None and yakin >= TK.CPU_YAKIN:   # işlemci sınırlı: k'ya girmez (cpu_sinirli)
+            continue
+        f, sin, _ = ham({**o, "k": None}, pc, k["ayar"], 1080, P)
         if sin != "gpu" or f <= 0:
             continue
         oran = float(k["fps"]) / f
