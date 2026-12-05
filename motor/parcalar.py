@@ -415,7 +415,7 @@ def vram_gb(metin, gpular):
 
 
 def alternatif_ortalamasi(puanlar):
-    """'GTX 1060 / RX 580 / Arc A750' gibi alternatiflerin ortak seviyesi.
+    """'GTX 1060 / RX 580 / Arc A750' gibi EKRAN KARTI alternatiflerinin ortak seviyesi.
     Yayıncıların eşleştirmeleri dengesiz olabildiği için en zayıfı değil, geometrik ortalamayı alırız.
     En zayıfın 2.5 katından güçlü olanlar büyük ihtimalle başka bir seviyeye aittir (4K, VR vb.), atılır."""
     if not puanlar:
@@ -426,6 +426,13 @@ def alternatif_ortalamasi(puanlar):
     for p in secilen:
         carpim *= p
     return round(carpim ** (1 / len(secilen)), 1)
+
+
+def islemci_alternatifi(puanlar):
+    """'Core i7-12700 or Ryzen 7 7800X3D' gibi İŞLEMCİ alternatiflerinden EN ZAYIFI: yayıncı her birinin yettiğini
+    söylüyor. Geometrik ortalama güçlü alternatifi (ör. 7800X3D) referansa katıp CPU tavanını gereğinden
+    düşük gösteriyordu (Cyberpunk 2077'de Ryzen 5 3600 için ~50 FPS)."""
+    return min(puanlar) if puanlar else None
 
 
 def vr_ayikla(metin):
@@ -463,5 +470,5 @@ def gereksinim_cozumle(alanlar):
     if sonuc["gpu"] is not None:
         sonuc["gpu"] = max(sonuc["gpu"], 2)
     if cpular:
-        sonuc["cpu"] = alternatif_ortalamasi([p for _, p, _ in cpular]); sonuc["kaynak"]["cpu"] = [a for a, _, _ in cpular]
+        sonuc["cpu"] = islemci_alternatifi([p for _, p, _ in cpular]); sonuc["kaynak"]["cpu"] = [a for a, _, _ in cpular]
     return sonuc

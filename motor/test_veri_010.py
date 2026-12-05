@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kanit  # noqa: E402
 import parca_no  # noqa: E402
 import parca_uret  # noqa: E402
+import parcalar  # noqa: E402
 import steam_ek  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
@@ -424,6 +425,27 @@ class YayinDosyalari(unittest.TestCase):
         for o in self.oyunlar:
             if o["id"] in eski:
                 self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])
+
+
+
+class IslemciAlternatifi(unittest.TestCase):
+    """'A or B' işlemci alternatiflerinde en zayıfı referans alınır (her biri yeterli). Ekran kartında geometrik
+    ortalama sürüyor."""
+
+    def test_en_zayif(self):
+        self.assertEqual(parcalar.islemci_alternatifi([131, 175]), 131)
+        self.assertEqual(parcalar.islemci_alternatifi([60]), 60)
+        self.assertIsNone(parcalar.islemci_alternatifi([]))
+
+    def test_cyberpunk_onerilen(self):
+        r = parcalar.gereksinim_cozumle({"islemci": "Core i7-12700 or Ryzen 7 7800X3D",
+                                         "ekran_karti": "GeForce RTX 2060 SUPER or Radeon RX 5700 XT"})
+        i7 = dict((a, p) for a, p, _ in parcalar.cpu_bul("Core i7-12700"))
+        self.assertEqual(r["cpu"], min(i7.values()))   # i7-12700, 7800X3D değil
+        self.assertLess(r["cpu"], 151)                  # eskiden geometrik ortalama: 151.4
+        # Ekran kartı alternatifleri değişmedi: geometrik ortalama
+        g = [p for _, p in parcalar.gpu_bul("GeForce RTX 2060 SUPER or Radeon RX 5700 XT")]
+        self.assertEqual(r["gpu"], parcalar.alternatif_ortalamasi(g))
 
 
 if __name__ == "__main__":
