@@ -201,19 +201,30 @@ def populerlik(inceleme):
     return math.log10(inceleme + 1) * 2 + math.log10(inceleme * 25 + 1)
 
 
-def yeni_oyunlari_topla(bugun):
+def bilinen_oyunlar():
+    """Listede zaten olan (ya da bir daha bakılmayacak) oyunlar: (bilinen appid'ler, {appid: atlanma günü})."""
     bilinen = {int(g["appid"]) for g in oku(os.path.join(DATA, "oyunlar.json"), [])}
     bilinen |= {int(g["appid"]) for g in oku(os.path.join(DATA, "ek_steam_oyunlari.json"), [])}
-    gunluk = oku(GUNLUK, [])
-    bilinen |= {int(g["appid"]) for g in gunluk}
+    bilinen |= {int(g["appid"]) for g in oku(GUNLUK, [])}
     atlanan = {int(k): v for k, v in oku(ATLANAN, {}).items()}
+    return bilinen, atlanan
 
+
+def yeni_oyunlari_topla(bugun):
     try:
         istenen = istenen_oyunlar(bugun)
     except Exception as e:  # noqa: BLE001 - istekler hiçbir zaman günlük işi durdurmamalı
         print(f"Oyun istekleri okunamadı: {e}")
         istenen = []
-    aday = adaylar(istenen)
+    return oyunlari_ekle(adaylar(istenen), bugun)
+
+
+def oyunlari_ekle(aday, bugun):
+    """aday: {appid: kaynak}. Listede olmayanların Steam ayrıntısını çeker; uygun olanları data/gunluk_oyunlar.json'a
+    ekler. Sistem gereksinimi olmayanlar data/gunluk_atlanan.json'a yazılır. Dönüş: eklenen oyunların adları.
+    Günlük iş ve hızlı oyun isteği işi (arac/oyun_istegi.py) aynı kuralları kullanır."""
+    bilinen, atlanan = bilinen_oyunlar()
+    gunluk = oku(GUNLUK, [])
     yeni_aday = [a for a in aday if a not in bilinen and a not in atlanan]
     print(f"Aday: {len(aday)}, listede olmayan: {len(yeni_aday)}")
 
@@ -240,6 +251,23 @@ def yeni_oyunlari_topla(bugun):
     return eklenen
 
 
+def oyun_listesini_yaz(kalibrasyon_sonra=False):
+    """yayin/parcalar.json, yayin/oyunlar.json ve yayin/surum.json'u üretir (liste değişmediyse sürüm değişmez).
+    Yeni oyunların DLSS / FSR desteği eşleştirilir. kalibrasyon_sonra=False: ilk tur (günlük işte ardından topluluk
+    kalibrasyonu çalışır ve bu fonksiyon kalibrasyon_sonra=True ile tekrar çağrılır). True: son tur; eksik parça
+    raporu data/rapor/eksik_parcalar.json'a yazılır ve döndürülür."""
+    os.makedirs(YAYIN, exist_ok=True)
+    if not kalibrasyon_sonra:
+        parca_uret.yaz(YAYIN)
+        uygulama_verisi.main(YAYIN)
+        olcekleme_eslestir.main(os.path.join(YAYIN, "oyunlar.json"), ayrinti=False)
+        return None
+    rapor = uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
+    os.makedirs(os.path.join(DATA, "rapor"), exist_ok=True)
+    yaz(os.path.join(DATA, "rapor", "eksik_parcalar.json"), rapor)
+    return rapor
+
+
 def main():
     bugun = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     print(f"Günlük güncelleme: {bugun}")
@@ -262,19 +290,14 @@ def main():
     except Exception as e:  # noqa: BLE001 - Steam bilgisi oyun listesini durdurmamalı
         steam_satiri = f"- Steam inceleme / mod bilgisi: alınamadı ({e})"
 
-    os.makedirs(YAYIN, exist_ok=True)
-    parca_uret.yaz(YAYIN)
-    uygulama_verisi.main(YAYIN)
-    olcekleme_eslestir.main(os.path.join(YAYIN, "oyunlar.json"), ayrinti=False)
+    oyun_listesini_yaz()
     try:
         kal = topluluk_kalibrasyon.calistir(lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": 3}), YAYIN)
         kal_satiri = (f"- Topluluk kalibrasyonu: {kal['oyun']} oyunun katsayısı kullanıcı bildirimlerinden "
                       f"({kal['grup']} grup, {kal.get('youtube', 0)} YouTube ölçümü, {kal.get('harita', 0)} harita)" if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
-    rapor = uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
-    os.makedirs(os.path.join(DATA, "rapor"), exist_ok=True)
-    yaz(os.path.join(DATA, "rapor", "eksik_parcalar.json"), rapor)
+    rapor = oyun_listesini_yaz(kalibrasyon_sonra=True)
     taninmayan_yeni = [x["ad"] for x in rapor["parcalar"] if x["durum"] == "taninmadi" and x["yeni"]]
 
     try:

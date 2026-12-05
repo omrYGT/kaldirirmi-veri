@@ -1,0 +1,54 @@
+# Kaldırır Mı? - Oyun isteklerini hızlı işleme
+# Uygulamadan "Oyun iste" ile yeni istek gelince Supabase'deki Edge Function (supabase/functions/oyun-istegi)
+# bunu repository_dispatch ("oyun_istegi") ile tetikler; en fazla 30 dakikada bir. Elle de çalıştırılabilir:
+# Actions > "Oyun istekleri" > Run workflow.
+# Sadece bekleyen istekleri Steam'de arar, bulunanları ekler, yayin/oyunlar.json + surum.json'u yeniler (arac/oyun_istegi.py).
+# Haberler, kalibrasyon, Steam ek bilgisi gibi uzun adımlar günlük işte kalır.
+# Günlük işle aynı concurrency grubundadır: ikisi aynı anda çalışıp aynı dosyaları yazmaz, biri diğerini bekler.
+name: Oyun istekleri
+
+on:
+  repository_dispatch:
+    types: [oyun_istegi]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gunluk
+  cancel-in-progress: false
+
+jobs:
+  isle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bekleyen istekleri işle
+        env:
+          SUPABASE_URL: https://esripzpafrwdqnhotfaq.supabase.co
+          # Herkese açık (publishable) anahtar; gizli anahtar ASLA kullanılmaz (gunluk.py reddeder).
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python arac/oyun_istegi.py
+
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data yayin
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "Oyun istekleri $(date -u +'%F %H:%M')"
+            # YouTube FPS işi ayrı grupta çalışır; arada push ettiyse üstüne al
+            git pull --rebase
+            git push
+          fi
