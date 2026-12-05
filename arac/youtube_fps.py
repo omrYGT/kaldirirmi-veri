@@ -15,7 +15,10 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    katman: model başına günde 20 istek). Açıklamada bölüm listesi yoksa bölümleri Gemini kendisi bulur (yine
    tek istek); bulduğu bölümlerden de 30 sn'den kısa olanların ölçümü tutulmaz.
 3. Her kesitte FPS sayacı (MSI Afterburner / RTSS) 5 farklı anda okunur, ortancası alınır; tutarsız olanlar
-   "kontrol" diye işaretlenir. Aynı ayar sadece kenar yumuşatması farklı birkaç kez ölçüldüyse önce TAA /
+   "kontrol" diye işaretlenir. Ekranda varsa %1 low da okunur (0.1% low değil) ve isteğe bağlı "low1" alanına
+   yazılır; FPS'ten büyük ya da FPS'in %15'inden küçükse kaydedilmez, ölçüme not düşülür.
+   Başlıkta oyun adından sonra ":" ve ek sözcük geliyorsa ("Hell Let Loose: Vietnam") ve o tam ad listede yoksa
+   video listedeki oyuna eşleştirilmez (ayrı bir oyun olabilir). Aynı ayar sadece kenar yumuşatması farklı birkaç kez ölçüldüyse önce TAA /
    varsayılan, yoksa DLAA / Native AA, en son FXAA / SMAA tutulur. Gemini'nin cevabındaki bölüm numaraları
    tam olarak 0..n-1 değilse okumalar yanlış bölüme yazılabilir: videonun o çalıştırmadaki bütün ölçümleri
    reddedilir.
@@ -68,6 +71,9 @@ ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bö
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
 EN_FAZLA_DENEME = 2                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir, sonra video bırakılır
+LOW1_ALT_ORAN = 0.15               # low1 < fps x bu oran ya da low1 > fps ise okuma hatası sayılır, kaydedilmez
+LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
+              "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
 YT = "https://www.googleapis.com/youtube/v3/"
 GEM = "https://generativelanguage.googleapis.com/v1beta/"
 
@@ -288,19 +294,31 @@ class Eslestirici:
         self.gpu = sorted(((_parca_normal(g["ad"]), g) for g in parcalar["gpu"]), key=lambda x: -len(x[0]))
         self.cpu = sorted(((_parca_normal(c["ad"]), c) for c in parcalar["cpu"]), key=lambda x: -len(x[0]))
 
+    @staticmethod
+    def alt_baslikli(baslik, anahtar):
+        """Başlıkta oyun adından (normal() anahtarı) hemen sonra ":" ve bir sözcük geliyor mu? Örn. "Hell Let
+        Loose: Vietnam" -> "hell let loose" için True. Bu ayrı bir oyun (devam / yan oyun) olabilir; tam adı
+        listede olsaydı daha uzun eşleşme olarak o seçilirdi."""
+        metin = (baslik or "").lower().replace("™", "").replace("®", "").replace("’", "'")
+        desen = r"(?<![a-z0-9])" + r"[^a-z0-9]+".join(map(re.escape, anahtar.split())) + r"(?![a-z0-9])"
+        return any(re.match(r"[ \t]*:[ \t]*[a-z0-9]", metin[m.end():]) for m in re.finditer(desen, metin))
+
     def oyun_basliktan(self, baslik):
-        """Başlığın herhangi bir yerinde geçen en uzun oyun adı (kelime sınırlarıyla)."""
+        """Başlığın herhangi bir yerinde geçen en uzun oyun adı (kelime sınırlarıyla). Adından sonra ":" ve ek
+        sözcük gelen eşleşme sayılmaz ("Hell Let Loose: Vietnam" listedeki "Hell Let Loose" değildir)."""
         t = " " + normal(baslik) + " "
         en = None
         for k, v in self.oyun.items():
-            if len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0]):
+            if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0])
+                    and not self.alt_baslikli(baslik, k)):
                 en = (len(k), v)
         if en:
             return en[1]
         # "The Witcher 3: Wild Hunt" gibi listedeki adın başı geçiyorsa (tek aday)
         for parca in re.split(r"\s+[-–—|]\s+|[!?(]", baslik):
             v = self.oyun_bul(parca) if len(normal(parca)) >= 8 else None
-            if v:
+            if v and not any(self.alt_baslikli(parca, k) for k, i in self.oyun.items()
+                             if i == v and (" " + normal(parca) + " ").startswith(" " + k + " ")):
                 return v
         return None
 
@@ -514,8 +532,8 @@ class Gemini:
             "name exactly as shown (e.g. Low, Medium, High, Very High, Ultra), the anti-aliasing method if shown "
             "(e.g. TAA, FXAA, SMAA, DLAA, FSR Native AA), the upscaler and its mode if any "
             "(e.g. DLSS Quality, FSR Balanced, or none), whether frame generation is on, and whether DLSS 5 neural rendering is on (write 'DLSS 5' in the label if it is). Then read the FPS from "
-            "the performance overlay (MSI Afterburner / RivaTuner) at 5 different moments inside the segment, plus "
-            "'1% low' if shown. Only report what you can actually read; use null otherwise. Never estimate or guess. "
+            "the performance overlay (MSI Afterburner / RivaTuner) at 5 different moments inside the segment. "
+            + LOW1_ISTEM + "Only report what you can actually read; use null otherwise. Never estimate or guess. "
             "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
             'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": 30, "son": 200, '
             '"etiket": "1080p Ultra DLSS Quality FG", "okumalar": [{"t": 75, "fps": 61, "low1": 48}]}]}'
@@ -550,7 +568,8 @@ class Gemini:
             f"You are given {len(kesitler)} clips from the same PC game benchmark video, in order (clip 0 is the "
             "first). Each clip is one test segment. A performance overlay (MSI Afterburner / RivaTuner) shows the "
             "current FPS on screen, often also '1% low'. For EACH clip, read the FPS shown in the overlay at 5 "
-            "different moments spread across that clip (skip menus and loading screens). Only report numbers you can "
+            "different moments spread across that clip (skip menus and loading screens). " + LOW1_ISTEM
+            + "Only report numbers you can "
             "actually read; if the overlay is not readable, use null. Never estimate or guess. "
             f"Return exactly one entry per clip, with \"bolum\" numbered 0 to {len(kesitler) - 1} in clip order, "
             "even if nothing is readable in that clip (then give an empty \"okumalar\" list). "
@@ -631,12 +650,32 @@ def degerlendir(okumalar):
         return None
     ort = statistics.median(fps)
     yayilim = (max(fps) - min(fps)) / ort if ort else 9
-    return {"fps": round(ort, 1), "low1": round(statistics.median(low), 1) if len(low) >= 3 else None,
-            "okuma": len(fps), "yayilim": round(yayilim, 2),
-            "durum": "otomatik" if yayilim <= 0.25 else "kontrol"}
+    d = {"fps": round(ort, 1), "low1": round(statistics.median(low), 1) if len(low) >= 3 else None,
+         "okuma": len(fps), "yayilim": round(yayilim, 2),
+         "durum": "otomatik" if yayilim <= 0.25 else "kontrol"}
+    sorun = low1_sorunu(d["fps"], d["low1"])
+    if sorun:
+        d["low1"], d["not"] = None, sorun
+    return d
+
+
+def low1_sorunu(fps, low1):
+    """low1 FPS'ten büyükse ya da FPS'in LOW1_ALT_ORAN'ından küçükse (ör. 0.1% low okunmuş) neden; değilse None."""
+    if low1 is None or not fps:
+        return None
+    if low1 > fps or low1 < fps * LOW1_ALT_ORAN:
+        return f"low1 şüpheli ({low1:g}, FPS {fps:g}), kaydedilmedi"
+    return None
 
 
 SIRA = {"dusuk": 0, "orta": 1, "yuksek": 2, "ultra": 3}
+
+
+def not_ekle(k, metin):
+    """Ölçümün notuna ekler (aynısı varsa tekrar yazmaz)."""
+    eski = [n for n in (k.get("not") or "").split("; ") if n]
+    if metin not in eski:
+        k["not"] = "; ".join(eski + [metin])
 
 
 def sira_kontrol(kayitlar):
@@ -649,8 +688,8 @@ def sira_kontrol(kayitlar):
         for a, b in zip(g, g[1:]):
             if a["ayar"] != b["ayar"] and b["fps"] > a["fps"] * 1.05:
                 a["durum"] = b["durum"] = "kontrol"
-                a.setdefault("not", "ayar sırası tutarsız")
-                b.setdefault("not", "ayar sırası tutarsız")
+                not_ekle(a, "ayar sırası tutarsız")
+                not_ekle(b, "ayar sırası tutarsız")
         if len(g) >= 3 and max(k["fps"] for k in g) - min(k["fps"] for k in g) <= 1:
             for k in g:   # bütün ayarlarda aynı FPS: oyun FPS sınırına takılı
                 k["sinirli"] = True
@@ -785,7 +824,8 @@ def video_oku(gem, p, kanal_id, bugun):
                 **d, "tarih": bugun, "model": gem.model})
     if cok_gpu:
         for k in s["kayitlar"]:
-            k["durum"], k["not"] = "kontrol", "ekranda birden fazla kart"
+            k["durum"] = "kontrol"
+            not_ekle(k, "ekranda birden fazla kart")
     return s
 
 

@@ -52,11 +52,9 @@ RAPOR = os.path.join(KOK, "data", "rapor", "geri_test.md")
 ONAYLI = ("otomatik", "onayli")
 # Etiketi olcumler.json'da tutulmadığı için elle bulunan, değerlendirmeye girmemesi gereken eski kayıtlar
 HARIC = {("M_IrGHVHlVE", 602): "1440p High / Low Textures: ön ayarı değiştirilmiş eski kayıt"}
-# Yanlış oyuna eşleşmiş videolar: hem değerlendirmeden hem kalibrasyon kaynağından çıkarılır
-HARIC_VIDEO = {
-    "tV8phil5HvQ": "Hell Let Loose: Vietnam ayrı bir oyun; listedeki Hell Let Loose'a (686810) yanlış eşleşmiş",
-    "fm_DnWSRPuQ": "Hell Let Loose: Vietnam ayrı bir oyun; listedeki Hell Let Loose'a (686810) yanlış eşleşmiş",
-}
+# Yanlış oyuna eşleşmiş videolar: hem değerlendirmeden hem kalibrasyon kaynağından çıkarılır. (Hell Let Loose:
+# Vietnam videoları 05.12'de olcumler.json'dan silindi ve eşleştirme düzeltildi; liste şimdilik boş.)
+HARIC_VIDEO = {}
 SINIF = ((100, "giriş (puan <100)"), (200, "orta (100-200)"), (math.inf, "üst (≥200)"))
 MODLAR = {"yok": "kalibrasyonsuz", "oyun": "oyun dışarıda", "video": "video dışarıda"}
 EN_AZ_OLCUM, EN_AZ_OYUN, KABUL_PUAN = 30, 10, 2.0

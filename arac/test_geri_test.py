@@ -10,6 +10,7 @@ import random
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geri_test as G  # noqa: E402
@@ -79,10 +80,13 @@ class KalibrasyonAyni(Ortak):
         self.assertEqual(G.katsayilar(self.veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
 
     def test_yanlis_eslesen_videolar_dislanir(self):
-        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
-        self.assertFalse([k for k in kaynak if k["video"] in G.HARIC_VIDEO])
-        secilen, dislanan = G.secim(self.veri, kontrol=True)
-        self.assertFalse([s for s in secilen if s["video"] in G.HARIC_VIDEO])
+        video = "jOq6PtpQU3g"
+        self.assertTrue([k for k in G.kalibrasyon_kaynagi(self.veri.olcumler) if k["video"] == video])
+        with mock.patch.dict(G.HARIC_VIDEO, {video: "yanlış oyun"}):
+            self.assertFalse([k for k in G.kalibrasyon_kaynagi(self.veri.olcumler) if k["video"] == video])
+            secilen, dislanan = G.secim(self.veri, kontrol=True)
+            self.assertFalse([s for s in secilen if s["video"] == video])
+            self.assertIn("yanlış oyun", [n for _, n in dislanan])
 
 
 class Sizinti(Ortak):
@@ -182,7 +186,7 @@ class Rapor(Ortak):
         r = G.rapor(self.veri)
         for parca in ("## Kalibrasyonsuz (yok)", "## Oyun dışarıda (oyun)", "## Video dışarıda (video)",
                       "GPU sınıfı", "Laptop / masaüstü", "Oyun kalibrasyonu", "a) yumuşak CPU tavanı, p=3",
-                      "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar", "Hell Let Loose: Vietnam"):
+                      "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar"):
             self.assertIn(parca, r)
 
 

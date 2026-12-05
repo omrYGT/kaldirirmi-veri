@@ -1,6 +1,6 @@
 # FPS motoru geri testi
 
-Değerlendirilen: **9 ölçüm, 6 oyun, 8 video** (olcumler.json'da 26; "kontrol" işaretliler hariç). Kalibrasyon kaynağı: 8 YouTube ölçümü (kullanıcı bildirimi yok). Karar için en az 30 ölçüm ve 10 oyun gerekir.
+Değerlendirilen: **9 ölçüm, 6 oyun, 8 video** (olcumler.json'da 23; "kontrol" işaretliler hariç). Kalibrasyon kaynağı: 8 YouTube ölçümü (kullanıcı bildirimi yok). Karar için en az 30 ölçüm ve 10 oyun gerekir.
 
 ## Kalibrasyonsuz (yok)
 
@@ -81,9 +81,6 @@ Dışlananlar:
 - O1CuIixaSj0 1080p dusuk: durum: kontrol
 - Z_NV9fJYigY 1080p yuksek: durum: kontrol
 - acm5xLjD7wU 1080p dusuk: ölçekleme / FG / RT / DLSS 5 açık
-- fm_DnWSRPuQ 1080p dusuk: Hell Let Loose: Vietnam ayrı bir oyun; listedeki Hell Let Loose'a (686810) yanlış eşleşmiş
-- tV8phil5HvQ 1080p orta: Hell Let Loose: Vietnam ayrı bir oyun; listedeki Hell Let Loose'a (686810) yanlış eşleşmiş
-- tV8phil5HvQ 1080p yuksek: Hell Let Loose: Vietnam ayrı bir oyun; listedeki Hell Let Loose'a (686810) yanlış eşleşmiş
 
 ## Adaylar
 

@@ -86,11 +86,12 @@ class SahteGemini(Y.Gemini):
         self.anahtar, self.model, self.yedek = anahtar, "sahte", "sahte-yedek"
         self.gunluk_dolu, self.gonderilen, self.sure = set(), 0, 0
         self.istek = self.basarili = 0
-        self.istekler = []
+        self.istekler, self.istemler = [], []
         SahteGemini.son = self
 
     def _sor(self, video_id, istem, bas=None, son=None, kesitler=None):
         self.istekler.append((video_id, kesitler))
+        self.istemler.append(istem)
         self.istek += 1
         c = self.cevaplar.pop(0) if self.cevaplar else dogru_cevap
         if isinstance(c, Exception):
@@ -340,6 +341,41 @@ class Akis(unittest.TestCase):
         self.assertEqual(self.oku("islenen", []), ["w"])
         self.assertIn("Gemini'ye giden istek: 2 (başarılı 2)", self.rapor)
 
+    def test_istem_yuzde_bir_low_ister(self):
+        v = video_bolumlu("v", [(30, "1080p Ultra")], 400)
+        bos = video_bolumlu("w", [], 400)    # bölüm listesi yok: bul_ve_oku istemi
+        SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": v, "w": bos}
+        SahteGemini.cevaplar = [fpsli_cevap(60), lambda k: {"bolumler": []}]
+        _, gem = self.calistir(adet=2)
+        self.assertEqual(len(gem.istemler), 2)
+        for istem in gem.istemler:
+            self.assertIn("1% low", istem)
+            self.assertIn("NOT the 0.1% low", istem)
+            self.assertIn('"low1"', istem)
+
+    def test_supheli_low1_kaydedilmez_not_dusulur(self):
+        v = video_bolumlu("v", [(30, "1080p Low"), (150, "1080p Ultra")], 400)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        SahteGemini.cevaplar = [lambda k: {"bolumler": [
+            {"bolum": 0, "okumalar": [{"fps": 30, "low1": 4}] * 5},           # 0.1% low okunmuş gibi
+            {"bolum": 1, "okumalar": [{"fps": 36, "low1": 24}] * 5}]}]         # Ultra > Low: sıra tutarsız
+        self.calistir()
+        k = {x["bas"]: x for x in self.oku("olcumler", [])}
+        self.assertIsNone(k[30]["low1"])
+        self.assertIn("low1 şüpheli (4, FPS 30)", k[30]["not"])
+        self.assertIn("ayar sırası tutarsız", k[30]["not"], "sonraki not öncekini silmemeli")
+        self.assertEqual(k[150]["low1"], 24.0)
+
+    def test_birden_fazla_kart_notu_low1_notunu_silmez(self):
+        v = video_bolumlu("v", [(30, "1080p Ultra")], 400)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        SahteGemini.cevaplar = [lambda k: {"birden_fazla_gpu": True,
+                                           "bolumler": [{"bolum": 0, "okumalar": [{"fps": 60, "low1": 70}] * 5}]}]
+        self.calistir()
+        k = self.oku("olcumler", [])[0]
+        self.assertEqual(k["durum"], "kontrol")
+        self.assertEqual(k["not"], "low1 şüpheli (70, FPS 60), kaydedilmedi; ekranda birden fazla kart")
+
     def test_ozet_satiri_summarye_yazilir(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
         ozet = os.path.join(self.gecici.name, "ozet.md")
@@ -383,6 +419,74 @@ class CevapCoz(unittest.TestCase):
         c = Y.cevap_coz({"candidates": [{"content": {"parts": [{"text": '```json\n{"bolumler": [null, {"bolum": 0}, 3]}\n```'}]}}]})
         self.assertEqual(c["bolumler"], [{"bolum": 0}])
         self.assertEqual(Y.cevap_coz({"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})["bolumler"], [])
+
+
+class Low1(unittest.TestCase):
+    def test_sinirlar(self):
+        def low1(fps, low):
+            return Y.degerlendir([{"fps": fps, "low1": low}] * 5)
+        self.assertIsNone(low1(30, 4)["low1"])
+        self.assertIn("şüpheli", low1(30, 4)["not"])
+        self.assertEqual(low1(25, 4)["low1"], 4.0, "4/25 = 0.16: %15 sınırının üstünde, kural yakalamaz")
+        self.assertIsNone(low1(60, 61)["low1"], "low1 FPS'ten büyük olamaz")
+        self.assertEqual(low1(60, 60)["low1"], 60.0)
+        self.assertEqual(low1(100, 15)["low1"], 15.0, "tam sınır kabul")
+        self.assertIsNone(low1(100, 14.9)["low1"])
+        self.assertNotIn("not", low1(60, 45))
+        self.assertIsNone(low1(60, None)["low1"])
+        self.assertNotIn("not", low1(60, None))
+
+    def test_not_ekle(self):
+        k = {}
+        Y.not_ekle(k, "a")
+        Y.not_ekle(k, "b")
+        Y.not_ekle(k, "a")
+        self.assertEqual(k["not"], "a; b")
+
+
+class AltBaslik(unittest.TestCase):
+    """"Hell Let Loose: Vietnam" listedeki "Hell Let Loose" değildir."""
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.esl = Y.Eslestirici(json.load(open(os.path.join(kok, "yayin", "oyunlar.json"), encoding="utf-8")),
+                                {"gpu": [], "cpu": []})
+
+    def test_gercek_liste(self):
+        beklenen = {
+            "RTX 4060 - Hell Let Loose: Vietnam - Is it Optimized?": None,
+            "GTX 1650 - Hell Let Loose: Vietnam": None,
+            "GTX 1650 | Hell Let Loose:Vietnam 1080p Low": None,
+            "RTX 4060 - Hell Let Loose - Is it Optimized?": 686810,
+            "RTX 4060 | Hell Let Loose 1080p Ultra": 686810,
+            "RTX 4060 - Hell Let Loose (2026) Benchmark": 686810,
+            "RTX 4060 - Call Of Duty: Modern Warfare 4 - Multiplayer (Competitive & Ultra Settings)": 4435490,
+            "RTX 2070 - Red Dead Redemption 2": 1174180,
+        }
+        for baslik, oyun in beklenen.items():
+            self.assertEqual(self.esl.oyun_basliktan(baslik), oyun, baslik)
+
+    def test_tam_ad_listedeyse_o_secilir(self):
+        esl = Y.Eslestirici([{"id": 1, "ad": "Hell Let Loose"}, {"id": 2, "ad": "Hell Let Loose: Vietnam"}],
+                            {"gpu": [], "cpu": []})
+        self.assertEqual(esl.oyun_basliktan("RTX 4060 - Hell Let Loose: Vietnam - Test"), 2)
+        self.assertEqual(esl.oyun_basliktan("RTX 4060 - Hell Let Loose - Test"), 1)
+
+    def test_yedek_eslestirme_de_alt_basligi_reddeder(self):
+        """Ana döngü reddedince "listedeki adın başı" yedeği (oyun_bul) aynı videoyu geri getirmemeli."""
+        esl = Y.Eslestirici([{"id": 1, "ad": "Hell Let Loose"}], {"gpu": [], "cpu": []})
+        self.assertIsNone(esl.oyun_basliktan("Hell Let Loose: Vietnam!"))
+        self.assertEqual(esl.oyun_basliktan("Hell Let Loose Remastered!"), 1, "ek sözcük ama ':' yok")
+
+    def test_alt_baslikli(self):
+        self.assertTrue(Y.Eslestirici.alt_baslikli("Hell Let Loose: Vietnam", "hell let loose"))
+        self.assertTrue(Y.Eslestirici.alt_baslikli("hell let loose™ :  vietnam", "hell let loose"))
+        self.assertFalse(Y.Eslestirici.alt_baslikli("Hell Let Loose - Vietnam map", "hell let loose"))
+        self.assertFalse(Y.Eslestirici.alt_baslikli("Hell Let Loose:", "hell let loose"))
+        self.assertFalse(Y.Eslestirici.alt_baslikli("Call of Duty®: Modern Warfare® 4 - Test",
+                                                    "call of duty modern warfare 4"))
+        self.assertTrue(Y.Eslestirici.alt_baslikli("Call of Duty: Modern Warfare 4", "call of duty"))
 
 
 class Etiketler(unittest.TestCase):
