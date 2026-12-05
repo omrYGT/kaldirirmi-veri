@@ -442,6 +442,26 @@ def dlss5_ekle(gpular):
             k["dlss5Ms"] = round(ms, 1)
 
 
+def referans_sistem(cpu_adlari, yol=None):
+    """Uygulamanın "Hangi kartla oynarım? > Yeni PC kuracağım" hesabındaki referans işlemciler ve RAM.
+    data/site.json'dan (sitedeki kart sayfalarıyla aynı sistem). Dosya yoksa ya da işlemci listede yoksa None."""
+    yol = yol or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "site.json")
+    try:
+        s = json.load(open(yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    r = {"masaustu": s.get("islemci_masaustu"), "laptop": s.get("islemci_laptop")}
+    if s.get("islemci_ust") and s.get("ust_kart_puani"):
+        r["ust"], r["ustKartPuani"] = s["islemci_ust"], s["ust_kart_puani"]
+    if isinstance(s.get("ram"), int):
+        r["ram"] = s["ram"]
+    eksik = [a for k, a in r.items() if k in ("masaustu", "laptop", "ust") and a not in cpu_adlari]
+    if eksik:
+        print(f"uyarı: site.json'daki referans işlemci parça listesinde yok: {eksik}")
+        return None
+    return r
+
+
 def yaz(klasor=None, no_yol=None):
     """parcalar.json'u yazar (varsayılan: flutter/assets/data). Yazılan dosyanın yolunu döndürür.
     0.10.0+: her parçaya data/parca_no.json'dan kalıcı "no" eklenir (motor/parca_no.py)."""
@@ -461,7 +481,11 @@ def yaz(klasor=None, no_yol=None):
     if yeni_no:
         print(f"{yeni_no} parçaya yeni kalıcı numara verildi")
     with open(hedef, "w", encoding="utf-8") as f:
-        json.dump({"gpu": g, "cpu": c, "eskiAdlar": ESKI_ADLAR}, f, ensure_ascii=False, separators=(",", ":"))
+        veri = {"gpu": g, "cpu": c, "eskiAdlar": ESKI_ADLAR}
+        ref = referans_sistem({x["ad"] for x in c})
+        if ref:
+            veri["referans"] = ref  # uygulama 0.10.0+ (eski sürümler bu alanı yok sayar)
+        json.dump(veri, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(g)} ekran kartı, {len(c)} işlemci yazıldı -> {os.path.abspath(hedef)}")
     return hedef
 

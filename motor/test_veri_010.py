@@ -358,6 +358,25 @@ class ParcaNo(unittest.TestCase):
         self.assertEqual(p2["gpu"][5]["no"], p["gpu"][5]["no"])
         self.assertEqual([x["no"] for x in p2["cpu"]], [x["no"] for x in p["cpu"]])
 
+    def test_referans_sistem_site_jsondan(self):
+        # Gerçek site.json: referans işlemciler parça listesinde olmalı, parcalar.json'a yazılır
+        yol = os.path.join(self.gecici.name, "yayin")
+        parca_uret.yaz(yol, no_yol=os.path.join(self.gecici.name, "no.json"))
+        p = oku(os.path.join(yol, "parcalar.json"))
+        site = oku(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "site.json"))
+        r = p["referans"]
+        self.assertEqual(r["masaustu"], site["islemci_masaustu"])
+        self.assertEqual(r["laptop"], site["islemci_laptop"])
+        self.assertEqual(r["ram"], site["ram"])
+        adlar = {c["ad"] for c in p["cpu"]}
+        self.assertTrue({r["masaustu"], r["laptop"], r.get("ust", r["masaustu"])} <= adlar)
+        # Listede olmayan işlemci ya da dosya yoksa alan yazılmaz
+        sahte = os.path.join(self.gecici.name, "site.json")
+        with open(sahte, "w", encoding="utf-8") as f:
+            json.dump({"islemci_masaustu": "Yok 9999", "islemci_laptop": r["laptop"]}, f)
+        self.assertIsNone(parca_uret.referans_sistem(adlar, sahte))
+        self.assertIsNone(parca_uret.referans_sistem(adlar, os.path.join(self.gecici.name, "yok.json")))
+
 
 class YayinDosyalari(unittest.TestCase):
     """Yeni alanlar isteğe bağlı; var olan alanlar ve SEMA değişmez."""
