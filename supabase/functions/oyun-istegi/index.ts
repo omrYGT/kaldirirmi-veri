@@ -1,8 +1,11 @@
 // Kaldırır Mı? - Oyun isteği tetikleyicisi (Supabase Edge Function: "oyun-istegi")
 //
 // Uygulamadan yeni bir oyun isteği kaydedilince veritabanı tetikleyicisi (sunucu/oyun_istegi_tetik.sql) bu fonksiyonu
-// çağırır. Fonksiyon, son tetiklemeden bu yana 30 dakika geçtiyse GitHub'daki kaldirirmi-veri deposuna
-// repository_dispatch ("oyun_istegi") gönderir; o da .github/workflows/oyun_istegi.yml'i çalıştırır.
+// çağırır. Fonksiyon, son tetiklemeden bu yana 30 dakika geçtiyse GitHub'daki kaldirirmi-veri deposunda
+// .github/workflows/oyun_istegi.yml'i çalıştırır (workflow_dispatch API'si).
+// Neden repository_dispatch değil: GitHub'da repository_dispatch için token'a "Contents: write" gerekir (depoya kod
+// yazabilir). workflow_dispatch API'si ise sadece "Actions: write" ister; token'ın yetkisi böylece en dar kalır.
+// Workflow repository_dispatch ("oyun_istegi") ile de çalışır; ileride Contents yetkili bir araç kullanılırsa diye.
 //
 // - 30 dakika sınırı veritabanında, tek adımda (atomik) kontrol edilir: public.tetikler tablosu,
 //   public.oyun_istegi_tetik_al() fonksiyonu. Fonksiyon adresini başkası çağırsa da 30 dakikada en fazla bir
@@ -14,7 +17,8 @@
 // - JWT doğrulaması kapalı yayınlanır (veritabanı tetikleyicisi anahtar göndermez): --no-verify-jwt.
 
 const DEPO = "omrYGT/kaldirirmi-veri";
-const OLAY = "oyun_istegi";
+const WORKFLOW = "oyun_istegi.yml";
+const DAL = "main";
 
 export type Ortam = {
   githubToken?: string;
@@ -63,7 +67,7 @@ export async function isle(req: Request, o: Ortam): Promise<Response> {
 
   let durum = 0;
   try {
-    const g = await o.fetch(`https://api.github.com/repos/${DEPO}/dispatches`, {
+    const g = await o.fetch(`https://api.github.com/repos/${DEPO}/actions/workflows/${WORKFLOW}/dispatches`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${o.githubToken}`,
@@ -72,7 +76,7 @@ export async function isle(req: Request, o: Ortam): Promise<Response> {
         "User-Agent": "kaldirirmi-oyun-istegi",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ event_type: OLAY }),
+      body: JSON.stringify({ ref: DAL }),
     });
     durum = g.status;
     await g.body?.cancel();

@@ -3,7 +3,7 @@
 --
 -- Akış: uygulama oyun_iste() ile public.oyun_istekleri'ne yeni satır yazar
 --   -> tetikleyici (oyun_istegi_bildir) pg_net ile Edge Function'ı "oyun-istegi" çağırır (istek kaydını bekletmez)
---   -> Edge Function oyun_istegi_tetik_al() ile 30 dakikalık sırayı alırsa GitHub'a repository_dispatch gönderir.
+--   -> Edge Function oyun_istegi_tetik_al() ile 30 dakikalık sırayı alırsa GitHub'da oyun_istegi.yml'i çalıştırır.
 -- GitHub token'ı burada YOK: sadece Edge Function'ın "GITHUB_TOKEN" secret'ında durur.
 
 -- pg_net: veritabanından arka planda HTTP isteği (Supabase'in resmî eklentisi)

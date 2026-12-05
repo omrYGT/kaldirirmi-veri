@@ -1,7 +1,7 @@
 # Kaldırır Mı? - Oyun isteklerini hızlı işleme
 # Uygulamadan "Oyun iste" ile yeni istek gelince Supabase'deki Edge Function (supabase/functions/oyun-istegi)
-# bunu repository_dispatch ("oyun_istegi") ile tetikler; en fazla 30 dakikada bir. Elle de çalıştırılabilir:
-# Actions > "Oyun istekleri" > Run workflow.
+# bunu workflow_dispatch API'siyle tetikler (token'da sadece "Actions: write" yeter); en fazla 30 dakikada bir.
+# repository_dispatch ("oyun_istegi") ile de çalışır. Elle de çalıştırılabilir: Actions > "Oyun istekleri" > Run workflow.
 # Sadece bekleyen istekleri Steam'de arar, bulunanları ekler, yayin/oyunlar.json + surum.json'u yeniler (arac/oyun_istegi.py).
 # Haberler, kalibrasyon, Steam ek bilgisi gibi uzun adımlar günlük işte kalır.
 # Günlük işle aynı concurrency grubundadır: ikisi aynı anda çalışıp aynı dosyaları yazmaz, biri diğerini bekler.

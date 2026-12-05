@@ -28,14 +28,14 @@ function ortam(izin: unknown, githubDurum = 204, ek: Partial<Ortam> = {}) {
 
 const post = () => new Request("https://proje.supabase.co/functions/v1/oyun-istegi", { method: "POST", body: "{}" });
 
-Deno.test("30 dakika dolduysa GitHub'a repository_dispatch gönderilir", async () => {
+Deno.test("30 dakika dolduysa GitHub'da oyun_istegi.yml çalıştırılır (workflow_dispatch: sadece Actions: write)", async () => {
   const { o, cagrilar } = ortam(true);
   const y = await isle(post(), o);
   esit(y.status, 200);
   esit(await y.json(), { tetiklendi: true });
   esit(cagrilar.map((c) => c.url), [
     "https://proje.supabase.co/rest/v1/rpc/oyun_istegi_tetik_al",
-    "https://api.github.com/repos/omrYGT/kaldirirmi-veri/dispatches",
+    "https://api.github.com/repos/omrYGT/kaldirirmi-veri/actions/workflows/oyun_istegi.yml/dispatches",
   ]);
   // Veritabanına gizli anahtar sadece apikey başlığında (Authorization yok)
   const db = new Headers(cagrilar[0].init!.headers);
@@ -43,7 +43,7 @@ Deno.test("30 dakika dolduysa GitHub'a repository_dispatch gönderilir", async (
   const gh = new Headers(cagrilar[1].init!.headers);
   esit(gh.get("authorization"), "Bearer ghp_GIZLI");
   esit(gh.get("x-github-api-version"), "2022-11-28");
-  esit(JSON.parse(String(cagrilar[1].init!.body)), { event_type: "oyun_istegi" });
+  esit(JSON.parse(String(cagrilar[1].init!.body)), { ref: "main" });
 });
 
 Deno.test("Son 30 dakikada tetiklendiyse GitHub'a hiç gidilmez", async () => {
