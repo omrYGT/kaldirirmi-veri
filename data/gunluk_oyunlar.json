@@ -1005,5 +1005,48 @@
   "pop": 10.927,
   "eklenme": "2026-12-05",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5335510,
+  "ad": "Moon Sweepers",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "23 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 18196,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/41e1e802dfc069cc245b91043e451a2f9ffa80e3/header.jpg?t=1795596232",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-8400 / AMD Ryzen 5 2600\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1650 / AMD Radeon RX 570\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 5 2600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1650 / AMD Radeon RX 570",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i5-10400 / AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660 Super / AMD Radeon RX 5600 XT\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i5-10400 / AMD Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660 Super / AMD Radeon RX 5600 XT",
+     "directx": "Version 12",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 14.178,
+  "eklenme": "2026-12-05",
+  "kaynak": "gunluk"
  }
 ]
