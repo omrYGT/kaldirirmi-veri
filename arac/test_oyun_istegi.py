@@ -87,7 +87,8 @@ class OyunIstegi(unittest.TestCase):
         self.assertEqual(self.uretilen, [])
         self.assertFalse(os.path.exists(G.GUNLUK))
         kayit = G.oku(G.ISTEKLER, {})
-        self.assertEqual(kayit["cozulen"], {"listede": 100, "atlanan": 300})
+        self.assertEqual(kayit["zaten_var"], {"listede": 100})  # listede olan Steam'de aranmaz
+        self.assertEqual(kayit["cozulen"], {"atlanan": 300})
         self.assertIn("bulunmayan oyun", kayit["bulunamayan"])
 
     def test_istenen_oyun_eklenir_ve_liste_yenilenir(self):
