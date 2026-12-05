@@ -2,10 +2,12 @@
 Oyun isteği eşleştirme kuralları (arac/gunluk.py; günlük iş ve hızlı oyun isteği işi birlikte kullanır).
 Ağa çıkılmaz. Kullanım:  python arac/test_istek_eslestirme.py
 """
+import json
 import os
 import sys
 import tempfile
 import unittest
+import urllib.parse
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,12 +44,13 @@ class SteamEslestir(unittest.TestCase):
     def test_grid_gercek_arama(self):
         # Birebir "GRID" yok; "grid" ile başlayan iki aday var: GRID Legends ve Grid Cartographer. İnceleme sayısı
         # yüksek olan seçilir. Power Rangers / Off The Grid / Dead Grid hiç aday olmaz.
-        sor = mock.Mock(side_effect=lambda a: {1307710: 12000, 684690: 300}[a])
+        sor = mock.Mock(return_value={1307710: 12000, 684690: 300})
         self.assertEqual(G.steam_eslestir("grid", ogeler(GRID_ARAMA), sor), 1307710)
-        self.assertEqual(sorted(c.args[0] for c in sor.call_args_list), [684690, 1307710])
+        sor.assert_called_once()  # adaylar tek seferde sorulur
+        self.assertEqual(sorted(sor.call_args.args[0]), [684690, 1307710])
 
     def test_tek_aday_populerlige_bakilmaz(self):
-        sor = mock.Mock(return_value=0)
+        sor = mock.Mock(return_value={})
         self.assertEqual(G.steam_eslestir("grid legends", ogeler(GRID_ARAMA), sor), 1307710)
         sor.assert_not_called()
 
@@ -56,33 +59,35 @@ class SteamEslestir(unittest.TestCase):
         inceleme = {1: 5000, 2: 9000, 3: 3000, 4: 99999}
         sorulan = []
 
-        def sor(a):
-            sorulan.append(a)
-            return inceleme[a]
+        def sor(adaylar):
+            sorulan.extend(adaylar)
+            return {a: inceleme[a] for a in adaylar}
 
         self.assertEqual(G.steam_eslestir("grid", ogeler(liste), sor), 2)
         self.assertEqual(sorted(sorulan), [1, 2, 3])  # sadece kazanan aşamadaki adaylar sorulur
 
     def test_birebir_her_zaman_once(self):
         liste = [(1, "GRID Legends"), (2, "GRID"), (3, "GRID Autosport")]
-        sor = mock.Mock(side_effect=lambda a: {1: 10**6, 2: 1, 3: 10**6}[a])
+        sor = mock.Mock(return_value={1: 10**6, 2: 1, 3: 10**6})
         self.assertEqual(G.steam_eslestir("Grid", ogeler(liste), sor), 2)
         sor.assert_not_called()
 
     def test_esitlikte_steam_sirasi_ve_inceleme_alinamazsa(self):
         liste = [(1, "Doom Eternal"), (2, "Doom 3")]
-        self.assertEqual(G.steam_eslestir("doom", ogeler(liste), lambda a: 0), 1)
+        self.assertEqual(G.steam_eslestir("doom", ogeler(liste), lambda a: {1: 0, 2: 0}), 1)
+        self.assertEqual(G.steam_eslestir("doom", ogeler(liste), lambda a: {}), 1)  # alınamadı
         self.assertEqual(G.steam_eslestir("doom", ogeler(liste), lambda a: None), 1)
+        self.assertEqual(G.steam_eslestir("doom", ogeler(liste), lambda a: {2: 40}), 2)  # sadece biri biliniyor
 
     def test_kismi_ve_bulunamayan(self):
-        self.assertEqual(G.steam_eslestir("Knight: Silksong", ogeler([(5, "Hollow Knight: Silksong")]), lambda a: 0), 5)
-        self.assertIsNone(G.steam_eslestir("silksong", ogeler([(5, "Hollow Knight: Silksong")]), lambda a: 0))
-        self.assertIsNone(G.steam_eslestir("grid", [], lambda a: 0))
-        self.assertIsNone(G.steam_eslestir("grid", None, lambda a: 0))
+        self.assertEqual(G.steam_eslestir("Knight: Silksong", ogeler([(5, "Hollow Knight: Silksong")]), lambda a: {}), 5)
+        self.assertIsNone(G.steam_eslestir("silksong", ogeler([(5, "Hollow Knight: Silksong")]), lambda a: {}))
+        self.assertIsNone(G.steam_eslestir("grid", [], lambda a: {}))
+        self.assertIsNone(G.steam_eslestir("grid", None, lambda a: {}))
 
     def test_uygulama_olmayan_sonuc_atlanir(self):
-        self.assertIsNone(G.steam_eslestir("grid", ogeler([(9, "GRID")], tur="bundle"), lambda a: 0))
-        self.assertIsNone(G.steam_eslestir("grid", [{"type": "app", "name": "GRID"}], lambda a: 0))  # id yok
+        self.assertIsNone(G.steam_eslestir("grid", ogeler([(9, "GRID")], tur="bundle"), lambda a: {}))
+        self.assertIsNone(G.steam_eslestir("grid", [{"type": "app", "name": "GRID"}], lambda a: {}))  # id yok
 
 
 class ListedeBenzeri(unittest.TestCase):
@@ -122,24 +127,29 @@ class IstenenOyunlar(unittest.TestCase):
         self.yama = mock.patch.multiple(G, DATA=d, GUNLUK=os.path.join(d, "gunluk_oyunlar.json"),
                                         ISTEKLER=os.path.join(d, "oyun_istekleri.json"))
         self.yama.start()
+        self.populerlik_istekleri = []
+        self.sayilar = {1307710: 3012, 684690: 66}
 
     def tearDown(self):
         self.yama.stop()
         self.k.cleanup()
 
-    def calistir(self, istekler, arama):
+    def calistir(self, istekler, arama, bitis=None):
         aranan = []
 
         def indir(url, **_):
             if "storesearch" in url:
                 aranan.append(url)
                 return {"items": ogeler(arama.get(url.split("term=")[1].split("&")[0], []))}
-            appid = url.split("appids=")[1].split("&")[0]
-            return {appid: {"success": True, "data": {"recommendations": {"total": 10}}}}
+            self.populerlik_istekleri.append(url)
+            ids = [i["appid"] for i in json.loads(urllib.parse.unquote(url.split("input_json=")[1]))["ids"]]
+            return {"response": {"store_items": [{"id": a, "appid": a, "success": 1,
+                                                  "reviews": {"summary_filtered": {"review_count": self.sayilar.get(a, 10)}}}
+                                                 for a in ids]}}
 
         with mock.patch.object(G, "_supabase_cagir", return_value=[{"metin": m} for m in istekler]), \
                 mock.patch.object(G.S, "indir", side_effect=indir), mock.patch.object(G.time, "sleep"):
-            return G.istenen_oyunlar("2026-12-05"), aranan
+            return G.istenen_oyunlar("2026-12-05", bitis), aranan
 
     def test_yazim_hatali_istek_zaten_var_olarak_kapanir_ve_engeli_kalkar(self):
         bulunan, aranan = self.calistir(["asetto corsa", "gta 6", "grid"], {"grid": GRID_ARAMA})
@@ -170,31 +180,77 @@ class IstenenOyunlar(unittest.TestCase):
         esl.assert_called_once()
         self.assertEqual(G.oku(G.ISTEKLER, {})["cozulen"], {"grid": 1307710})
 
+    # Süre sınırı (hızlı iş): dolunca kalan istekler aranmaz ve sonraki çalıştırmaya kalır
+    def test_sure_dolunca_arama_durur(self):
+        zaman = iter([0, 0])  # grid aranır (ve popülerliği sorulur), sonra süre dolar
+        with mock.patch.object(G.time, "monotonic", side_effect=lambda: next(zaman, 100)):
+            bulunan, aranan = self.calistir(["grid", "hades", "celeste"], {"grid": GRID_ARAMA}, bitis=50)
+        self.assertEqual(len(aranan), 1)  # sadece "grid"
+        self.assertTrue(G.ISTEK_RAPORU["sure_doldu"])
+        kayit = G.oku(G.ISTEKLER, {})
+        self.assertNotIn("hades", kayit["bulunamayan"])  # aranmadı: bir sonraki çalıştırmada aranır
+        self.assertNotIn("celeste", kayit["bulunamayan"])
+
+    def test_populerlik_onbellekten(self):
+        G.steam_ek.yaz({"oyunlar": {"1307710": {"tarih": "2026-12-05", "inceleme": 3012, "mod": []},
+                                    "684690": {"tarih": "2026-12-05", "inceleme": 66, "mod": []}}},
+                       os.path.join(G.DATA, "steam_ek.json"))
+        bulunan, _ = self.calistir(["grid"], {"grid": GRID_ARAMA})
+        self.assertEqual(bulunan, [1307710])
+        self.assertEqual(self.populerlik_istekleri, [])  # Steam'e popülerlik sorulmadı
+
 
 class Populerlik(unittest.TestCase):
-    def test_appdetails_yaniti(self):
-        yanitlar = {
-            "1": {"1": {"success": True, "data": {"recommendations": {"total": 3013}}}},
-            "2": {"2": {"success": True, "data": []}},  # bilgisi yok (ör. küçük uygulama)
-            "3": {"3": {"success": False}},
-            "4": None,  # ulaşılamadı
-        }
-        denemeler = []
+    """_populerlik_sorucu: önce data/steam_ek.json, Steam'e tek deneme, bir kez alınamazsa sadece önbellek"""
 
+    def setUp(self):
+        self.k = tempfile.TemporaryDirectory()
+        self.addCleanup(self.k.cleanup)
+        self.yama = mock.patch.object(G, "DATA", self.k.name)
+        self.yama.start()
+        self.addCleanup(self.yama.stop)
+        G.steam_ek.yaz({"oyunlar": {"1": {"tarih": "2026-11-01", "inceleme": 500, "mod": []},
+                                    "2": {"tarih": "2026-12-01", "inceleme": 70, "mod": []}}},
+                       os.path.join(self.k.name, "steam_ek.json"))
+        self.istekler = []
+
+    def steam(self, yanit):
         def indir(url, deneme=5):
-            denemeler.append(deneme)
-            self.assertIn("filters=recommendations", url)
-            return yanitlar[url.split("appids=")[1].split("&")[0]]
+            self.istekler.append((url, deneme))
+            if yanit is None:
+                return None
+            ids = [i["appid"] for i in json.loads(urllib.parse.unquote(url.split("input_json=")[1]))["ids"]]
+            return {"response": {"store_items": [{"id": a, "appid": a, "success": 1,
+                                                  "reviews": {"summary_filtered": {"review_count": yanit}}}
+                                                 for a in ids]}}
+        return mock.patch.object(G.S, "indir", side_effect=indir)
 
-        with mock.patch.object(G.S, "indir", side_effect=indir), mock.patch.object(G.time, "sleep"):
-            self.assertEqual([G._inceleme_sayisi(i) for i in (1, 2, 3, 4)], [3013, 0, None, None])
-        self.assertEqual(set(denemeler), {1})  # tek deneme: Steam yanıt vermezse beklemez
+    def test_onbellekte_varsa_steame_gidilmez(self):
+        with self.steam(999), mock.patch.object(G.time, "sleep") as uyku:
+            self.assertEqual(G._populerlik_sorucu("2026-12-05")([1, 2]), {1: 500, 2: 70})
+        self.assertEqual(self.istekler, [])
+        uyku.assert_not_called()
 
-    def test_bir_kez_alinamazsa_o_calistirmada_bir_daha_sorulmaz(self):
-        with mock.patch.object(G, "_inceleme_sayisi", side_effect=[50, None, 70]) as sor:
-            p = G._populerlik_sorucu()
-            self.assertEqual([p(1), p(2), p(3), p(4)], [50, 0, 0, 0])
-        self.assertEqual(sor.call_count, 2)
+    def test_eksikler_tek_istekte_tek_denemeyle_sorulur_ve_onbellege_yazilir(self):
+        with self.steam(999), mock.patch.object(G.time, "sleep"):
+            self.assertEqual(G._populerlik_sorucu("2026-12-05")([1, 3, 4]), {1: 500, 3: 999, 4: 999})
+        self.assertEqual(len(self.istekler), 1)
+        self.assertEqual(self.istekler[0][1], 1)
+        self.assertIn("IStoreBrowseService/GetItems", self.istekler[0][0])
+        onbellek = G.steam_ek.oku(os.path.join(self.k.name, "steam_ek.json"))["oyunlar"]
+        self.assertEqual(onbellek["3"]["inceleme"], 999)
+
+    def test_bir_kez_alinamazsa_sadece_onbellek(self):
+        with self.steam(None), mock.patch.object(G.time, "sleep"):
+            p = G._populerlik_sorucu("2026-12-05")
+            self.assertEqual(p([1, 3]), {1: 500})
+            self.assertEqual(p([2, 4]), {2: 70})  # Steam'e bir daha gidilmedi, önbellek yine okunur
+        self.assertEqual(len(self.istekler), 1)
+
+    def test_sure_dolduysa_steame_gidilmez(self):
+        with self.steam(999), mock.patch.object(G.time, "sleep"), mock.patch.object(G.time, "monotonic", return_value=100):
+            self.assertEqual(G._populerlik_sorucu("2026-12-05", bitis=50)([1, 3]), {1: 500})
+        self.assertEqual(self.istekler, [])
 
 
 class GercekKayit(unittest.TestCase):

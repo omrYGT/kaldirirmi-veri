@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kanit  # noqa: E402
@@ -105,28 +106,37 @@ class AralikVeLow(unittest.TestCase):
         self.assertEqual((oyun, genel), ({}, 0.75))
 
 
-def inceleme(olumlu, olumsuz):
-    return {"success": 1, "query_summary": {"total_positive": olumlu, "total_negative": olumsuz,
-                                            "total_reviews": olumlu + olumsuz}}
+def oge(appid, inceleme=1000, olumlu=92, kategoriler=(2, 1, 36, 38), basari=1):
+    """GetItems store_items öğesi."""
+    if basari != 1:
+        return {"appid": 0, "id": appid, "success": basari, "visible": False}
+    o = {"appid": appid, "id": appid, "success": 1, "visible": True,
+         "categories": {"supported_player_categoryids": [k for k in kategoriler if k in (1, 2, 9, 24, 36, 37, 38, 39)],
+                        "feature_categoryids": [k for k in kategoriler if k not in (1, 2, 9, 24, 36, 37, 38, 39)]}}
+    if inceleme is not None:
+        o["reviews"] = {"summary_filtered": {"review_count": inceleme, "percent_positive": olumlu}}
+    return o
 
 
-def ayrinti(appid, kategoriler):
-    return {str(appid): {"success": True, "data": {"categories": [{"id": c, "description": "x"} for c in kategoriler]}}}
+def istenen_idler(url):
+    istek = json.loads(urllib.parse.unquote(url.split("input_json=")[1]))
+    return [i["appid"] for i in istek["ids"]]
 
 
 class SahteSteam:
-    def __init__(self, hatali=()):
+    def __init__(self, hatali=(), cevapsiz=False):
         self.istekler = []
         self.hatali = set(hatali)
+        self.cevapsiz = cevapsiz
 
     def __call__(self, url):
         self.istekler.append(url)
-        appid = int(url.split("appreviews/")[1].split("?")[0] if "appreviews/" in url else url.split("appids=")[1].split("&")[0])
-        if appid in self.hatali:
+        if self.cevapsiz:
             return None
-        if "appreviews" in url:
-            return inceleme(920, 80)
-        return ayrinti(appid, [2, 1, 36, 38])
+        return {"response": {"store_items": [oge(a) for a in istenen_idler(url) if a not in self.hatali]}}
+
+    def sorulanlar(self):
+        return [a for u in self.istekler for a in istenen_idler(u)]
 
 
 class Steam(unittest.TestCase):
@@ -148,17 +158,37 @@ class Steam(unittest.TestCase):
         self.assertEqual(steam_ek.modlar([24, 37]), [])                    # yerel ama sadece PvP
         self.assertEqual(steam_ek.modlar([]), [])
 
-    def test_inceleme_ozeti(self):
-        self.assertEqual(steam_ek.inceleme_ozeti(inceleme(141680, 12320)), (92, 154000))
-        self.assertEqual(steam_ek.inceleme_ozeti(inceleme(0, 0)), (None, 0))
-        self.assertIsNone(steam_ek.inceleme_ozeti({"success": 2}))
-        self.assertIsNone(steam_ek.inceleme_ozeti(None))
+    def test_oge_kaydi(self):
+        g = "2026-12-05"
+        self.assertEqual(steam_ek.oge_kaydi(oge(730, 154000, 92, (2, 1, 36, 38, 39)), g),
+                         {"tarih": g, "inceleme": 154000, "olumlu": 92, "mod": ["tek", "cok", "coop", "yerel"]})
+        self.assertEqual(steam_ek.oge_kaydi(oge(5, None, kategoriler=(2,)), g), {"tarih": g, "inceleme": 0, "mod": ["tek"]})
+        self.assertEqual(steam_ek.oge_kaydi(oge(5, 0, 0, ()), g), {"tarih": g, "inceleme": 0, "mod": []})
+        self.assertEqual(steam_ek.oge_kaydi(oge(9, basari=15), g), {"tarih": g, "inceleme": 0, "mod": []})
+        # filtered yoksa unfiltered
+        o = oge(7, None)
+        o["reviews"] = {"summary_unfiltered": {"review_count": 50, "percent_positive": 80}}
+        self.assertEqual(steam_ek.oge_kaydi(o, g)["inceleme"], 50)
 
-    def test_istek_adresleri(self):
-        steam = SahteSteam()
-        self.guncelle([730], "2026-12-05", steam)
-        self.assertIn("appreviews/730?json=1&language=all&purchase_type=all&num_per_page=0", steam.istekler[0])
-        self.assertIn("appdetails?appids=730&filters=categories", steam.istekler[1])
+    def test_gercek_yanit(self):
+        # 2026-12-05'te GetItems'ın GRID Legends için döndürdüğü öğe (kısaltılmış). Genel "Co-op" (9) yanında
+        # bölünmüş ekran (24) olduğu için co-op yerel sayılır (bkz. modlar)
+        o = {"item_type": 0, "id": 1307710, "success": 1, "visible": True, "name": "GRID Legends", "appid": 1307710,
+             "type": 0, "categories": {"supported_player_categoryids": [2, 1, 49, 36, 37, 9, 24],
+                                       "feature_categoryids": [22, 29, 23, 35],
+                                       "controller_categoryids": [28, 18]},
+             "reviews": {"summary_filtered": {"review_count": 3012, "percent_positive": 76, "review_score": 6,
+                                              "review_score_label": "Mostly Positive"}}}
+        k = steam_ek.toplu_sor([1307710], "2026-12-05", lambda u: {"response": {"store_items": [o]}})
+        self.assertEqual(k, {1307710: {"tarih": "2026-12-05", "inceleme": 3012, "olumlu": 76,
+                                       "mod": ["tek", "cok"]}})
+
+    def test_istek_adresi(self):
+        url = steam_ek.istek_adresi([730, 570])
+        self.assertTrue(url.startswith("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json="))
+        istek = json.loads(urllib.parse.unquote(url.split("input_json=")[1]))
+        self.assertEqual(istek["ids"], [{"appid": 730}, {"appid": 570}])
+        self.assertTrue(istek["data_request"]["include_reviews"])
 
     def test_kayit_ve_cikti(self):
         sonuc = self.guncelle([730], "2026-12-05", SahteSteam())
@@ -169,30 +199,31 @@ class Steam(unittest.TestCase):
     def test_eksi_numarali_oyun_sorulmaz(self):
         steam = SahteSteam()
         self.guncelle([-5, -1, 730], "2026-12-05", steam)
-        self.assertEqual(len(steam.istekler), 2)
-        self.assertNotIn("-5", "".join(steam.istekler))
+        self.assertEqual(steam.sorulanlar(), [730])
 
-    def test_istekler_arasi_beklenir(self):
-        self.guncelle([1, 2, 3], "2026-12-05", SahteSteam())
-        self.assertEqual(len(self.beklemeler), 5)   # 6 istek, aralarında 5 bekleme
+    def test_paketler_ve_aralarinda_bekleme(self):
+        steam = SahteSteam()
+        self.assertEqual(self.guncelle(list(range(1, 121)), "2026-12-05", steam)["yeni"], 120)
+        self.assertEqual([len(istenen_idler(u)) for u in steam.istekler], [50, 50, 20])
+        self.assertEqual(len(self.beklemeler), 2)
         self.assertTrue(all(b >= 1 for b in self.beklemeler))
 
-    def test_gunde_en_fazla_150(self):
+    def test_gunluk_sinir(self):
         steam = SahteSteam()
-        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-05", steam)["yeni"], 150)
+        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-05", steam, en_fazla=150)["yeni"], 150)
         # Aynı gün ikinci çalıştırma (iş günde iki kez çalışır): hak bitti
-        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-05", steam)["sorulan"], 0)
+        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-05", steam, en_fazla=150)["sorulan"], 0)
         # Ertesi gün kalan 50 oyun
-        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-06", steam)["yeni"], 50)
-        self.assertEqual(len(steam.istekler), 400)
+        self.assertEqual(self.guncelle(list(range(1, 201)), "2026-12-06", steam, en_fazla=150)["yeni"], 50)
+        self.assertEqual(len(steam.sorulanlar()), 200)
 
     def test_30_gun_onbellek(self):
         steam = SahteSteam()
         self.guncelle([730], "2026-11-01", steam)
         self.guncelle([730], "2026-11-30", steam)     # 29 gün: sorulmaz
-        self.assertEqual(len(steam.istekler), 2)
+        self.assertEqual(len(steam.istekler), 1)
         self.guncelle([730], "2026-12-01", steam)     # 30 gün: yenilenir
-        self.assertEqual(len(steam.istekler), 4)
+        self.assertEqual(len(steam.istekler), 2)
         self.assertEqual(oku(self.yol)["oyunlar"]["730"]["tarih"], "2026-12-01")
 
     def test_once_hic_sorulmamislar_sonra_en_eskiler(self):
@@ -201,24 +232,43 @@ class Steam(unittest.TestCase):
         self.guncelle([2], "2026-10-05", steam)
         steam.istekler.clear()
         self.guncelle([2, 1, 3], "2026-12-05", steam, en_fazla=2)
-        self.assertEqual([u for u in steam.istekler if "appreviews" in u],
-                         [steam_ek.INCELEME_URL.format(3), steam_ek.INCELEME_URL.format(1)])
+        self.assertEqual(steam.sorulanlar(), [3, 1])
 
     def test_hata_onbellege_yazilmaz(self):
         sonuc = self.guncelle([1, 2], "2026-12-05", SahteSteam(hatali={1}))
         self.assertEqual((sonuc["yeni"], sonuc["hata"]), (1, 1))
         self.assertEqual(set(steam_ek.bilgiler(self.yol)), {"2"})
+        sonuc = self.guncelle([3, 4], "2026-12-05", SahteSteam(cevapsiz=True))
+        self.assertEqual((sonuc["yeni"], sonuc["hata"]), (0, 2))
+        self.assertEqual(set(steam_ek.bilgiler(self.yol)), {"2"})
 
     def test_magazada_olmayan_oyun_bos_modla_kaydedilir(self):
-        steam = lambda u: inceleme(0, 0) if "appreviews" in u else {"9": {"success": False}}  # noqa: E731
-        self.guncelle([9], "2026-12-05", steam)
+        self.guncelle([9], "2026-12-05", lambda u: {"response": {"store_items": [oge(9, basari=15)]}})
         self.assertEqual(steam_ek.bilgiler(self.yol), {"9": {"inceleme": 0, "mod": []}})
 
     def test_sure_siniri(self):
         zaman = iter(range(0, 10000, 100))
-        sonuc = steam_ek.guncelle(list(range(1, 50)), "2026-12-05", SahteSteam(), yol=self.yol,
+        steam = SahteSteam()
+        sonuc = steam_ek.guncelle(list(range(1, 500)), "2026-12-05", steam, yol=self.yol,
                                   bekle=lambda s: None, saat=lambda: next(zaman), sure_siniri=250)
-        self.assertLess(sonuc["sorulan"], 49)
+        self.assertLess(sonuc["sorulan"], 499)
+        self.assertLess(len(steam.istekler), 10)
+
+    def test_inceleme_sayilari_once_onbellek(self):
+        steam = SahteSteam()
+        self.guncelle([1, 2], "2026-12-01", steam)
+        steam.istekler.clear()
+        # İkisi de önbellekte: Steam'e hiç gidilmez
+        self.assertEqual(steam_ek.inceleme_sayilari([1, 2], "2026-12-05", steam, yol=self.yol), {1: 1000, 2: 1000})
+        self.assertEqual(steam.istekler, [])
+        # Önbellekte olmayan tek istekte sorulur ve önbelleğe yazılır
+        self.assertEqual(steam_ek.inceleme_sayilari([1, 3, 4], "2026-12-05", steam, yol=self.yol),
+                         {1: 1000, 3: 1000, 4: 1000})
+        self.assertEqual(steam.sorulanlar(), [3, 4])
+        self.assertEqual(oku(self.yol)["oyunlar"]["3"]["tarih"], "2026-12-05")
+        # Steam yanıt vermezse alınamayan sonuçta olmaz
+        self.assertEqual(steam_ek.inceleme_sayilari([1, 5], "2026-12-05", SahteSteam(cevapsiz=True), yol=self.yol),
+                         {1: 1000})
 
 
 class ParcaNo(unittest.TestCase):

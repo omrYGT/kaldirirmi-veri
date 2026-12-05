@@ -1,27 +1,29 @@
 """
 Kaldırır mı? – Steam inceleme oranı ve oyun modları (0.10.0+)
 
-Steam'in herkese açık uç noktalarından (anahtar gerekmez):
-  appreviews/<id>?json=1&language=all&purchase_type=all&num_per_page=0  -> olumlu oy oranı, inceleme sayısı
-  api/appdetails?appids=<id>&filters=categories                       -> tek oyunculu / çok oyunculu / co-op
-Önbellek: data/steam_ek.json. Bir oyun 30 günde bir yenilenir; günde en fazla 150 oyun sorulur,
+Steam'in herkese açık uç noktasından (anahtar gerekmez), tek istekte 50 oyun:
+  api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=...
+    -> inceleme sayısı ve olumlu oy oranı (reviews.summary_filtered), kategoriler (tek / çok oyunculu / co-op)
+(Eski appreviews adresi 2026-12'den beri Steam ana sayfasına yönlendiriyor; önbellek hiç dolmamıştı.)
+Önbellek: data/steam_ek.json. Bir oyun 30 günde bir yenilenir; günde en fazla 2000 oyun sorulur,
 istekler arasında beklenir. Steam dışı (eksi numaralı, elle eklenen) oyunlar hiç sorulmaz.
+Oyun isteklerinde aday seçimi (arac/gunluk.py) inceleme sayısını önce bu önbellekten okur (inceleme_sayilari).
 Çıktı (motor/uygulama_verisi.py ekler): "steam": {"olumlu": 92, "inceleme": 154000, "mod": ["tek", "cok", "coop", "yerel"]}
 """
 import datetime
 import json
 import os
 import time
+import urllib.parse
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ONBELLEK = os.path.join(KOK, "data", "steam_ek.json")
 YENILEME_GUN = 30
-GUNLUK_EN_FAZLA = 150
+GUNLUK_EN_FAZLA = 2000
+PAKET = 50                # bir istekte sorulan oyun sayısı
 BEKLEME = 1.5
 SURE_SINIRI = 12 * 60     # günlük işin 30 dakikalık sınırını aşmamak için bir çalıştırmada en fazla 12 dakika
-INCELEME_URL = ("https://store.steampowered.com/appreviews/{}?json=1&language=all&purchase_type=all"
-                "&num_per_page=0")
-AYRINTI_URL = "https://store.steampowered.com/api/appdetails?appids={}&filters=categories&l=english"
+STEAM_URL = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json={}"
 
 # Steam kategori numaraları
 TEK = {2}                              # Single-player
@@ -53,31 +55,46 @@ def modlar(kategoriler):
     return [x for x in MOD_SIRASI if x in m]
 
 
-def inceleme_ozeti(veri):
-    """appreviews yanıtından (olumlu %, inceleme sayısı). Okunamazsa None."""
-    if not isinstance(veri, dict) or veri.get("success") != 1 or not isinstance(veri.get("query_summary"), dict):
-        return None
-    q = veri["query_summary"]
-    olumlu, olumsuz = q.get("total_positive"), q.get("total_negative")
-    if not isinstance(olumlu, int) or not isinstance(olumsuz, int):
-        return None
-    toplam = olumlu + olumsuz
-    return (round(100 * olumlu / toplam) if toplam else None), toplam
+def istek_adresi(appidler):
+    """GetItems adresi: verilen oyunların inceleme özeti ve kategorileri."""
+    istek = {"ids": [{"appid": int(a)} for a in appidler],
+             "context": {"language": "english", "country_code": "TR"},
+             "data_request": {"include_reviews": True}}
+    return STEAM_URL.format(urllib.parse.quote(json.dumps(istek, separators=(",", ":"))))
 
 
-def kategori_listesi(veri, appid):
-    """appdetails yanıtından kategori numaraları. Oyun mağazada yoksa []; yanıt okunamazsa None."""
-    if not isinstance(veri, dict) or not isinstance(veri.get(str(appid)), dict):
+def oge_kaydi(oge, bugun):
+    """GetItems store_items öğesinden önbellek kaydı: {"tarih", "inceleme", "olumlu"?, "mod"}.
+    Mağazada olmayan oyun (success != 1) inceleme 0 ve boş modla kaydedilir."""
+    kayit = {"tarih": bugun, "inceleme": 0, "mod": []}
+    if oge.get("success") != 1:
+        return kayit
+    inc = oge.get("reviews") if isinstance(oge.get("reviews"), dict) else {}
+    ozet = inc.get("summary_filtered") or inc.get("summary_unfiltered") or {}
+    if isinstance(ozet.get("review_count"), int):
+        kayit["inceleme"] = ozet["review_count"]
+        if kayit["inceleme"] and isinstance(ozet.get("percent_positive"), int):
+            kayit["olumlu"] = ozet["percent_positive"]
+    kat = oge.get("categories") if isinstance(oge.get("categories"), dict) else {}
+    numaralar = [n for alan in ("supported_player_categoryids", "feature_categoryids")
+                 for n in kat.get(alan) or [] if isinstance(n, int)]
+    kayit["mod"] = modlar(numaralar)
+    return kayit
+
+
+def toplu_sor(appidler, bugun, indir):
+    """Tek istekte verilen oyunları sorar: {appid: kayıt}. Yanıt okunamazsa None.
+    Yanıtta olmayan oyun sonuçta da olmaz (sonraki çalıştırmada yeniden sorulur)."""
+    veri = indir(istek_adresi(appidler))
+    ogeler = ((veri or {}).get("response") or {}).get("store_items") if isinstance(veri, dict) else None
+    if not isinstance(ogeler, list):
         return None
-    oyun = veri[str(appid)]
-    if not oyun.get("success"):
-        return []
-    data = oyun.get("data")
-    if isinstance(data, list):   # kategori yoksa Steam boş liste döndürür
-        return []
-    if not isinstance(data, dict):
-        return None
-    return [c["id"] for c in data.get("categories") or [] if isinstance(c, dict) and isinstance(c.get("id"), int)]
+    istenen = {int(a) for a in appidler}
+    sonuc = {}
+    for oge in ogeler:
+        if isinstance(oge, dict) and oge.get("id") in istenen:
+            sonuc[oge["id"]] = oge_kaydi(oge, bugun)
+    return sonuc
 
 
 def oku(yol=ONBELLEK):
@@ -122,8 +139,8 @@ def sorulacaklar(appidler, onbellek, bugun):
 
 def guncelle(appidler, bugun, indir, yol=ONBELLEK, bekle=time.sleep, saat=time.monotonic,
              en_fazla=GUNLUK_EN_FAZLA, sure_siniri=SURE_SINIRI):
-    """Önbelleği günceller. indir(url) -> JSON ya da None. Günlük sayaç önbellekte tutulur (iş günde iki kez çalışır).
-    Döndürür: {"sorulan": n, "yeni": n, "hata": n, "bekleyen": n}"""
+    """Önbelleği günceller (PAKET'er oyunluk isteklerle). indir(url) -> JSON ya da None. Günlük sayaç önbellekte
+    tutulur (iş günde iki kez çalışır). Döndürür: {"sorulan": n, "yeni": n, "hata": n, "bekleyen": n}"""
     veri = oku(yol)
     if veri["gun"].get("tarih") != bugun:
         veri["gun"] = {"tarih": bugun, "sayi": 0}
@@ -131,28 +148,45 @@ def guncelle(appidler, bugun, indir, yol=ONBELLEK, bekle=time.sleep, saat=time.m
     liste = sorulacaklar(appidler, veri, bugun)
     sonuc = {"sorulan": 0, "yeni": 0, "hata": 0, "bekleyen": len(liste)}
     basla = saat()
-    ilk = True
-    for appid in liste[:kalan_hak]:
+    liste = liste[:kalan_hak]
+    for i in range(0, len(liste), PAKET):
         if saat() - basla > sure_siniri:
             break
-        if not ilk:
+        if i:
             bekle(BEKLEME)
-        ilk = False
-        ozet = inceleme_ozeti(indir(INCELEME_URL.format(appid)))
-        bekle(BEKLEME)
-        kategoriler = kategori_listesi(indir(AYRINTI_URL.format(appid)), appid)
-        sonuc["sorulan"] += 1
-        veri["gun"]["sayi"] = veri["gun"].get("sayi", 0) + 1
-        if ozet is None or kategoriler is None:
-            sonuc["hata"] += 1          # önbelleğe yazılmaz: sonraki çalıştırmada yeniden sorulur
-            continue
-        kayit = {"tarih": bugun, "inceleme": ozet[1], "mod": modlar(kategoriler)}
-        if ozet[0] is not None:
-            kayit["olumlu"] = ozet[0]
-        veri["oyunlar"][str(appid)] = kayit
-        sonuc["yeni"] += 1
+        paket = liste[i:i + PAKET]
+        gelen = toplu_sor(paket, bugun, indir) or {}
+        sonuc["sorulan"] += len(paket)
+        veri["gun"]["sayi"] = veri["gun"].get("sayi", 0) + len(paket)
+        for appid in paket:
+            if appid not in gelen:
+                sonuc["hata"] += 1      # önbelleğe yazılmaz: sonraki çalıştırmada yeniden sorulur
+                continue
+            veri["oyunlar"][str(appid)] = gelen[appid]
+            sonuc["yeni"] += 1
     sonuc["bekleyen"] -= sonuc["yeni"]
     yaz(veri, yol)
+    return sonuc
+
+
+def inceleme_sayilari(appidler, bugun, indir, yol=ONBELLEK):
+    """Oyunların inceleme sayıları: {appid: n}. Önce önbellek (yaşına bakılmaz); önbellekte olmayanlar tek istekte
+    Steam'e sorulur ve önbelleğe yazılır. Hepsi önbellekteyse Steam'e hiç gidilmez. Alınamayan oyun sonuçta olmaz."""
+    veri = oku(yol)
+    sonuc, eksik = {}, []
+    for a in appidler:
+        kayit = veri["oyunlar"].get(str(a))
+        if isinstance(kayit, dict) and isinstance(kayit.get("inceleme"), int):
+            sonuc[a] = kayit["inceleme"]
+        elif isinstance(a, int) and a > 0:
+            eksik.append(a)
+    if eksik:
+        gelen = toplu_sor(eksik, bugun, indir) or {}
+        for a, kayit in gelen.items():
+            veri["oyunlar"][str(a)] = kayit
+            sonuc[a] = kayit["inceleme"]
+        if gelen:
+            yaz(veri, yol)
     return sonuc
 
 

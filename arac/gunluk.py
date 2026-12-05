@@ -25,7 +25,7 @@ Ne yapar?
      duyuruları, data/duyurular.json). Ayrıntılar motor/haberler.py'de. Haberlerde bir sorun olursa
      oyun listesi yine de güncellenir.
   9. Steam'den olumlu inceleme oranı, inceleme sayısı ve oyun modlarını (tek / çok oyunculu, co-op) sorar
-     (motor/steam_ek.py, data/steam_ek.json önbelleği: günde en fazla 150 oyun, 30 günde bir yenilenir).
+     (motor/steam_ek.py, data/steam_ek.json önbelleği: günde en fazla 2000 oyun, 30 günde bir yenilenir).
 """
 import datetime
 import difflib
@@ -98,7 +98,7 @@ def supabase_uyandir():
 
 ELLE = os.path.join(DATA, "elle_eklenecek.json")
 ISTEKLER = os.path.join(DATA, "oyun_istekleri.json")
-ISTEK_RAPORU = {"istek": 0, "eslesen": 0, "aranan": 0, "zaten_var": 0}
+ISTEK_RAPORU = {"istek": 0, "eslesen": 0, "aranan": 0, "zaten_var": 0, "sure_doldu": False}
 EN_AZ_KAPSAMA = 0.5   # kısmi eşleşmede istek, oyun adının en az yarısı kadar olmalı
 YAKINLIK = 0.9        # yazım hatası: istek ile listedeki ad arasındaki en düşük benzerlik oranı
 
@@ -151,11 +151,12 @@ def eslesme_asamasi(istek, ad):
     return None
 
 
-def steam_eslestir(metin, ogeler, inceleme_sayisi):
+def steam_eslestir(metin, ogeler, inceleme_sayilari):
     """Steam araması sonuçlarından ([{"type", "id", "name"}]) isteğe en uygun oyunun appid'i; yoksa None.
     Önce birebir ad, sonra istekle başlayan ad, sonra kısmi eşleşme (bkz. eslesme_asamasi). Kazanan aşamada birden
     fazla aday kalırsa (ör. "grid" için GRID Legends, GRID Autosport) inceleme sayısı en yüksek olan seçilir;
-    eşitlikte Steam'in sırası. inceleme_sayisi(appid) -> int sadece birden fazla aday kalınca çağrılır.
+    eşitlikte (ya da sayı alınamazsa) Steam'in sırası. inceleme_sayilari([appid]) -> {appid: n} sadece birden
+    fazla aday kalınca, bir kez çağrılır.
     Günlük iş ve hızlı oyun isteği işi bu kuralı birlikte kullanır (istenen_oyunlar)."""
     istek = _sadele(metin)
     asamalar = {}
@@ -170,40 +171,29 @@ def steam_eslestir(metin, ogeler, inceleme_sayisi):
     adaylar = asamalar[min(asamalar)][:5]
     if len(adaylar) == 1:
         return adaylar[0]
-    sayilar = {a: inceleme_sayisi(a) or 0 for a in adaylar}
-    return max(adaylar, key=lambda a: (sayilar[a], -adaylar.index(a)))
+    sayilar = inceleme_sayilari(adaylar) or {}
+    return max(adaylar, key=lambda a: (sayilar.get(a) or 0, -adaylar.index(a)))
 
 
-POPULERLIK_URL = "https://store.steampowered.com/api/appdetails?appids={}&filters=recommendations&cc=tr&l=english"
-
-
-def _inceleme_sayisi(appid):
-    """Steam'deki inceleme (tavsiye) sayısı: appdetails "recommendations.total" (steam_veri.oyun_detayi'deki
-    "inceleme" ile aynı alan). Bilgisi olmayan uygulamada 0, alınamazsa None. Tek deneme: bekleyip tekrar denemez.
-    (appreviews adresi bazı ağlardan Steam ana sayfasına yönlendiriyor; bu adres hafif ve her yerden çalışıyor.)"""
-    time.sleep(BEKLEME)
-    v = S.indir(POPULERLIK_URL.format(appid), deneme=1)
-    kayit = v.get(str(appid)) if isinstance(v, dict) else None
-    if not isinstance(kayit, dict) or not kayit.get("success"):
-        return None
-    veri = kayit.get("data")
-    return int(((veri if isinstance(veri, dict) else {}).get("recommendations") or {}).get("total") or 0)
-
-
-def _populerlik_sorucu():
-    """Bir çalıştırma boyunca kullanılan popülerlik sorgusu: bir kez alınamazsa o çalıştırmada bir daha sorulmaz
-    (adaylar Steam'in sırasıyla seçilir), böylece Steam yanıt vermezse iş uzamaz."""
+def _populerlik_sorucu(bugun, bitis=None):
+    """Bir çalıştırma boyunca kullanılan popülerlik sorgusu: sor([appid]) -> {appid: inceleme sayısı}.
+    Önce data/steam_ek.json önbelleği; orada olmayanlar tek istekte, tek denemeyle Steam'e sorulur (ve önbelleğe
+    yazılır). Steam bir kez yanıt vermezse ya da süre (bitis, time.monotonic) dolduysa o çalıştırmada Steam'e bir daha
+    gidilmez; sadece önbellek kullanılır, önbellekte olmayan adaylar Steam'in sırasıyla seçilir."""
     calisiyor = [True]
 
-    def sor(appid):
-        if not calisiyor[0]:
-            return 0
-        n = _inceleme_sayisi(appid)
-        if n is None:
+    def steam(url):
+        if not calisiyor[0] or _sure_doldu(bitis):
+            return None
+        time.sleep(BEKLEME)
+        v = S.indir(url, deneme=1)
+        if v is None:
             calisiyor[0] = False
-            print("Steam popülerlik bilgisi alınamadı; bu çalıştırmada adaylar Steam'in sırasıyla seçilecek")
-            return 0
-        return n
+            print("Steam popülerlik bilgisi alınamadı; bu çalıştırmada sadece önbellek kullanılacak")
+        return v
+
+    def sor(adaylar):
+        return steam_ek.inceleme_sayilari(adaylar, bugun, steam, yol=os.path.join(DATA, "steam_ek.json"))
 
     return sor
 
@@ -241,20 +231,26 @@ def listede_benzeri(metin, adlar):
     return en
 
 
-def istenen_oyunlar(bugun):
+def _sure_doldu(bitis):
+    return bitis is not None and time.monotonic() > bitis
+
+
+def istenen_oyunlar(bugun, bitis=None):
     """Uygulamadaki "Oyun iste" isteklerini işler, Steam'de bulunanların appid'lerini döndürür.
     - Listede zaten olan oyun (yazım hatasıyla istense de, bkz. listede_benzeri) Steam'de aranmaz;
       istek "zaten_var" olarak kapanır.
     - Kalanlar Steam'de aranır ve steam_eslestir kuralıyla eşleştirilir.
-    Kayıt: data/oyun_istekleri.json (cozulen, zaten_var, bulunamayan). Bulunamayan bir ada 7 gün sonra tekrar bakılır."""
+    Kayıt: data/oyun_istekleri.json (cozulen, zaten_var, bulunamayan). Bulunamayan bir ada 7 gün sonra tekrar bakılır.
+    bitis: time.monotonic() cinsinden süre sınırı (hızlı iş); dolunca kalan istekler Steam'de aranmaz, sonraki
+    çalıştırmaya kalır."""
     kayit = oku(ISTEKLER, {})
     cozulen = kayit.setdefault("cozulen", {})
     zaten_var = kayit.setdefault("zaten_var", {})
     bulunamayan = kayit.setdefault("bulunamayan", {})
     ozet = _supabase_cagir("oyun_istekleri_ozeti", {"p_gun": 30}) or []
     adlar = liste_adlari() if ozet else {}
-    bulunan, aranan, zaten = [], 0, 0
-    populerlik = _populerlik_sorucu()
+    bulunan, aranan, zaten, doldu = [], 0, 0, False
+    populerlik = _populerlik_sorucu(bugun, bitis)
     for satir in ozet:
         metin = (satir or {}).get("metin") or ""
         if not metin:
@@ -276,6 +272,9 @@ def istenen_oyunlar(bugun):
             continue
         if aranan >= 25:  # günde en fazla 25 arama
             break
+        if _sure_doldu(bitis):
+            doldu = True
+            break
         aranan += 1
         time.sleep(BEKLEME)
         v = S.indir("https://store.steampowered.com/api/storesearch/?term="
@@ -289,7 +288,7 @@ def istenen_oyunlar(bugun):
             bulunamayan[metin] = bugun
     if ozet or os.path.exists(ISTEKLER):
         yaz(ISTEKLER, kayit)
-    ISTEK_RAPORU.update(istek=len(ozet), eslesen=len(bulunan), aranan=aranan, zaten_var=zaten)
+    ISTEK_RAPORU.update(istek=len(ozet), eslesen=len(bulunan), aranan=aranan, zaten_var=zaten, sure_doldu=doldu)
     print(f"Oyun istekleri: {len(ozet)} istek, Steam'de eşleşen: {len(bulunan)}, listede zaten olan: {zaten}, "
           f"bugün aranan: {aranan}")
     return bulunan
@@ -343,10 +342,11 @@ def yeni_oyunlari_topla(bugun):
     return oyunlari_ekle(adaylar(istenen), bugun)
 
 
-def oyunlari_ekle(aday, bugun):
+def oyunlari_ekle(aday, bugun, bitis=None):
     """aday: {appid: kaynak}. Listede olmayanların Steam ayrıntısını çeker; uygun olanları data/gunluk_oyunlar.json'a
     ekler. Sistem gereksinimi olmayanlar data/gunluk_atlanan.json'a yazılır. Dönüş: eklenen oyunların adları.
-    Günlük iş ve hızlı oyun isteği işi (arac/oyun_istegi.py) aynı kuralları kullanır."""
+    Günlük iş ve hızlı oyun isteği işi (arac/oyun_istegi.py) aynı kuralları kullanır. bitis: time.monotonic() cinsinden
+    süre sınırı; dolunca kalan adaylara bakılmaz (sonraki çalıştırmada yine aday olurlar)."""
     bilinen, atlanan = bilinen_oyunlar()
     gunluk = oku(GUNLUK, [])
     yeni_aday = [a for a in aday if a not in bilinen and a not in atlanan]
@@ -354,6 +354,10 @@ def oyunlari_ekle(aday, bugun):
 
     eklenen = []
     for appid in yeni_aday[:EN_FAZLA_ISTEK]:
+        if _sure_doldu(bitis):
+            ISTEK_RAPORU["sure_doldu"] = True
+            print("Süre sınırı doldu; kalan adaylara sonraki çalıştırmada bakılacak")
+            break
         time.sleep(BEKLEME)
         o = S.oyun_detayi(appid)
         if o is None or not (o["gereksinim"]["minimum"]["ham"] or o["gereksinim"]["onerilen"]["ham"]):

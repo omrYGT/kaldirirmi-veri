@@ -11,27 +11,35 @@ Sadece bekleyen istekleri işler, günlük güncellemenin (arac/gunluk.py) aynı
   3. Oyun eklendiyse yayin/oyunlar.json ve yayin/surum.json'u yeniden üretir (oyun_listesini_yaz).
 Haberler, kapak düzeltme, Steam inceleme bilgisi, topluluk kalibrasyonu ve yeni oyun taraması ÇALIŞMAZ;
 onlar günlük işte kalır. Kalibrasyon katsayıları önceki günlük işin dosyalarından okunur.
+
+Süre sınırı: Steam'e giden işler (arama, popülerlik, oyun ayrıntısı) en fazla SURE_SINIRI sürer; dolunca kalan
+istekler ve oyunlar bir sonraki çalıştırmaya kalır. Böylece liste üretimi ve commit, iş akışının 15 dakikalık
+sınırına (timeout-minutes) takılmadan biter (son Steam isteği yeniden denemelerle birkaç dakika uzayabilir).
 """
 import datetime
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gunluk as G  # noqa: E402
 
+SURE_SINIRI = 6 * 60   # saniye
 
-def bekleyen_istekler(bugun):
+
+def bekleyen_istekler(bugun, bitis=None):
     """Steam'de bulunan ama listede olmayan (ve atlanmamış) istenen oyunların appid'leri, istek sırasıyla."""
-    istenen = G.istenen_oyunlar(bugun)
+    istenen = G.istenen_oyunlar(bugun, bitis)
     bilinen, atlanan = G.bilinen_oyunlar()
     return list(dict.fromkeys(int(a) for a in istenen if int(a) not in bilinen and int(a) not in atlanan))
 
 
-def calistir(bugun):
+def calistir(bugun, sure_siniri=SURE_SINIRI):
     """Dönüş: {"bekleyen": [...appid], "eklenen": [...ad], "surum": yeni sürüm ya da None}"""
-    bekleyen = bekleyen_istekler(bugun)
+    bitis = time.monotonic() + sure_siniri
+    bekleyen = bekleyen_istekler(bugun, bitis)
     print(f"Listede olmayan istenen oyun: {len(bekleyen)}")
-    eklenen = G.oyunlari_ekle({a: "elle" for a in bekleyen}, bugun) if bekleyen else []
+    eklenen = G.oyunlari_ekle({a: "elle" for a in bekleyen}, bugun, bitis) if bekleyen else []
     surum = None
     if eklenen:
         onceki = G.oku(os.path.join(G.YAYIN, "surum.json"), {}).get("surum")
@@ -54,6 +62,8 @@ def main():
         f"- Eklenen: {len(s['eklenen'])}" + (f" ({', '.join(s['eklenen'][:20])})" if s["eklenen"] else ""),
         f"- Yeni liste sürümü: {s['surum'] or 'değişmedi'}",
     ]
+    if G.ISTEK_RAPORU.get("sure_doldu"):
+        ozet.append(f"- Süre sınırı ({SURE_SINIRI // 60} dk) doldu: kalanlar sonraki çalıştırmada işlenecek")
     print("\n".join(ozet))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:

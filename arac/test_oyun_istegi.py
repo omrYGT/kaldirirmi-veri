@@ -62,7 +62,7 @@ class OyunIstegi(unittest.TestCase):
             y.stop()
         self.klasor.cleanup()
 
-    def calistir(self, istekler, steam_arama, detaylar):
+    def calistir(self, istekler, steam_arama, detaylar, **k):
         """istekler: Supabase özeti; steam_arama: {metin: [(id, ad)]}; detaylar: {appid: detay}"""
         def supabase(fonksiyon, govde):
             self.assertEqual(fonksiyon, "oyun_istekleri_ozeti")
@@ -77,7 +77,7 @@ class OyunIstegi(unittest.TestCase):
                 mock.patch.object(G.S, "indir", side_effect=indir), \
                 mock.patch.object(G.S, "oyun_detayi", side_effect=lambda a: detaylar.get(a)), \
                 mock.patch.object(G.time, "sleep"):
-            return oyun_istegi.calistir("2026-12-05")
+            return oyun_istegi.calistir("2026-12-05", **k)
 
     def test_bekleyen_yoksa_liste_uretilmez(self):
         # Listede olan (100), atlanan (300) ve Steam'de bulunamayan istek: yapılacak bir şey yok
@@ -111,6 +111,21 @@ class OyunIstegi(unittest.TestCase):
         self.assertEqual(s2["bekleyen"], [])
         self.assertEqual(self.uretilen, [])
 
+    def test_sure_dolunca_kalanlar_sonraki_calistirmaya(self):
+        # Süre: başlangıç + iki arama içinde; ilk oyun ayrıntısından önce doluyor
+        zaman = iter([0, 0, 0])
+        with mock.patch.object(G.time, "monotonic", side_effect=lambda: next(zaman, 1000)):
+            s = self.calistir(["yeni oyun", "ikinci"], {"yeni oyun": [(200, "Yeni Oyun")], "ikinci": [(201, "Ikinci")]},
+                              {200: detay(200, "Yeni Oyun"), 201: detay(201, "Ikinci")}, sure_siniri=60)
+        self.assertEqual((s["bekleyen"], s["eklenen"]), ([200, 201], []))
+        self.assertTrue(G.ISTEK_RAPORU["sure_doldu"])
+        self.assertEqual(self.uretilen, [])
+        self.assertNotIn("200", G.oku(G.ATLANAN, {}))  # atlanmadı: sonraki çalıştırmada bakılır
+        # Sonraki çalıştırma (süre yeterli): ikisi de eklenir
+        s = self.calistir(["yeni oyun", "ikinci"], {}, {200: detay(200, "Yeni Oyun"), 201: detay(201, "Ikinci")})
+        self.assertEqual(s["eklenen"], ["Yeni Oyun", "Ikinci"])
+        self.assertFalse(G.ISTEK_RAPORU["sure_doldu"])
+
     def test_supabase_ulasilamazsa_bir_sey_yapilmaz(self):
         with mock.patch.object(G, "_supabase_cagir", return_value=None):
             s = oyun_istegi.calistir("2026-12-05")
@@ -131,6 +146,9 @@ class Workflow(unittest.TestCase):
         self.assertEqual(grup.search(w).group(1), grup.search(self.oku("gunluk.yml")).group(1))
         self.assertIn("cancel-in-progress: false", w)
         self.assertIn("python arac/oyun_istegi.py", w)
+        # Steam süre sınırı + son isteğin yeniden denemeleri (~5 dk) + liste üretimi işin süresine sığmalı
+        dakika = int(re.search(r"timeout-minutes: (\d+)", w).group(1))
+        self.assertGreaterEqual(dakika * 60, oyun_istegi.SURE_SINIRI + 8 * 60)
         # Uzun adımların anahtarları bu işe verilmez
         for gizli in ("DEEPL_KEY", "YT_API_KEY", "GEMINI_API_KEY"):
             self.assertNotIn(gizli, w)
