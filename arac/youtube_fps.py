@@ -16,7 +16,7 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    tek istek); bulduğu bölümlerden de 30 sn'den kısa olanların ölçümü tutulmaz.
 3. Her kesitte FPS sayacı (MSI Afterburner / RTSS) 5 farklı anda okunur, ortancası alınır; tutarsız olanlar
    "kontrol" diye işaretlenir. Ekranda varsa %1 low da okunur (0.1% low değil) ve isteğe bağlı "low1" alanına
-   yazılır; FPS'ten büyük ya da FPS'in %15'inden küçükse kaydedilmez, ölçüme not düşülür.
+   yazılır; FPS'ten büyük ya da FPS'in %20'sinden küçükse kaydedilmez, ölçüme not düşülür.
    Başlıkta oyun adından sonra ":" ve ek sözcük geliyorsa ("Hell Let Loose: Vietnam") ve o tam ad listede yoksa
    video listedeki oyuna eşleştirilmez (ayrı bir oyun olabilir). Aynı ayar sadece kenar yumuşatması farklı birkaç kez ölçüldüyse önce TAA /
    varsayılan, yoksa DLAA / Native AA, en son FXAA / SMAA tutulur. Gemini'nin cevabındaki bölüm numaraları
@@ -71,7 +71,7 @@ ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bö
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
 EN_FAZLA_DENEME = 2                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir, sonra video bırakılır
-LOW1_ALT_ORAN = 0.15               # low1 < fps x bu oran ya da low1 > fps ise okuma hatası sayılır, kaydedilmez
+LOW1_ALT_ORAN = 0.20              # low1 < fps x bu oran ya da low1 > fps ise okuma hatası sayılır, kaydedilmez
 LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
               "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
 YT = "https://www.googleapis.com/youtube/v3/"

@@ -256,7 +256,10 @@ class Populerlik(unittest.TestCase):
 class GercekKayit(unittest.TestCase):
     def test_depodaki_kayit_duzeltildi(self):
         k = G.oku(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "oyun_istekleri.json"), {})
-        self.assertNotIn("grid", k.get("cozulen", {}))  # yanlış eşleşme silindi (yeni kuralla yeniden çözülür)
+        # Eski kuralın yanlış eşleşmesi (Power Rangers: Battle for the Grid, 1110100) silindi; yeni kural
+        # "grid"i yeniden çözer: istekle başlayan adaylardan en çok incelemeli GRID Legends (1307710).
+        self.assertNotEqual(k.get("cozulen", {}).get("grid"), 1110100)
+        self.assertIn(k.get("cozulen", {}).get("grid"), (None, 1307710))
         self.assertNotIn("asetto corsa", k.get("bulunamayan", {}))
 
 
