@@ -924,5 +924,86 @@
   "pop": 13.728,
   "eklenme": "2026-12-04",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1307710,
+  "ad": "GRID Legends",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "24 Feb, 2022",
+  "yakinda": false,
+  "inceleme": 3013,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1307710/header.jpg?t=1777395535",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10/11\nProcessor: Intel i3 2130, AMD FX4300\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 950, AMD RADEON RX 460\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nSound Card: DirectX Compatible Soundcard",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10/11",
+     "islemci": "Intel i3 2130, AMD FX4300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 950, AMD RADEON RX 460",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10/11\nProcessor: Intel i5 8600k, AMD Ryzen 5 2600x\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 1080, AMD RX590\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nSound Card: DirectX Compatible Soundcard",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10/11",
+     "islemci": "Intel i5 8600k, AMD Ryzen 5 2600x",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 1080, AMD RX590",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 11.835,
+  "eklenme": "2026-12-05",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1110100,
+  "ad": "Power Rangers: Battle for the Grid",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "24 Sep, 2019",
+  "yakinda": false,
+  "inceleme": 1500,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1110100/header.jpg?t=1621987614",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit\nProcessor: Intel Core i3-3225 @ 3.30GHz\nMemory: 4 GB RAM\nGraphics: NVIDIA® GeForce® 8800 GTS 512\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit",
+     "islemci": "Intel Core i3-3225 @ 3.30GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® 8800 GTS 512",
+     "directx": "Version 10",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: WINDOWS® 7, 8, 8.1, 10 (64-Bit Required)\nProcessor: Intel Core i5-4690K @ 3.50GHz or AMD FX-9370\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 or AMD Radeon R7 370\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "WINDOWS® 7, 8, 8.1, 10 (64-Bit Required)",
+     "islemci": "Intel Core i5-4690K @ 3.50GHz or AMD FX-9370",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 960 or AMD Radeon R7 370",
+     "directx": "Version 10",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 10.927,
+  "eklenme": "2026-12-05",
+  "kaynak": "gunluk"
  }
 ]

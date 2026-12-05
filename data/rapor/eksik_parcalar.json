@@ -16,6 +16,17 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "GTS 512",
+   "sayi": 2,
+   "oyunlar": [
+    "Katana ZERO",
+    "Power Rangers: Battle for the Grid"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "RX 9060",
    "sayi": 1,
    "oyunlar": [
@@ -34,6 +45,20 @@
     "Dyson Sphere Program",
     "Against the Storm",
     "Borderlands Game of the Year Enhanced"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I3-3225",
+   "sayi": 8,
+   "oyunlar": [
+    "KARDS - The WW2 Card Game",
+    "Call of Duty®: WWII",
+    "Call of Duty®: Infinite Warfare",
+    "Psychonauts 2",
+    "Surgeon Simulator 2"
    ],
    "yeni": true
   },
@@ -597,16 +622,6 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
-   "ad": "GTS 512",
-   "sayi": 1,
-   "oyunlar": [
-    "Katana ZERO"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "gpu",
-   "durum": "taninmadi",
    "ad": "GTX 1060 TI",
    "sayi": 1,
    "oyunlar": [
@@ -991,20 +1006,6 @@
    "sayi": 1,
    "oyunlar": [
     "Serious Sam 4"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I3-3225",
-   "sayi": 7,
-   "oyunlar": [
-    "KARDS - The WW2 Card Game",
-    "Call of Duty®: WWII",
-    "Call of Duty®: Infinite Warfare",
-    "Psychonauts 2",
-    "Surgeon Simulator 2"
    ],
    "yeni": false
   },
