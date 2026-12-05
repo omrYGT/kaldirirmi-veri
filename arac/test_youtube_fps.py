@@ -2,7 +2,9 @@
 arac/youtube_fps.py'nin akışını sahte YouTube ve Gemini ile test eder (ağ yok, kota harcanmaz).
 Kontrol edilenler: arşivde sayfa sayfa gezme (en fazla 40 sayfa, işlenmişlere ayrıntı istenmez, yeterince video
 okununca durma), 6'dan fazla bölümün sonraki istekte okunması, bölüm numarası kontrolü, 3 hatada kalıcı atlama,
-Gemini sınırı dolunca yarım kalan videonun devam etmesi, işlemci seçimi, YAYGIN_BELLEK anahtarları.
+Gemini sınırı dolunca yarım kalan videonun devam etmesi, işlemci seçimi, YAYGIN_BELLEK anahtarları;
+değiştirilmiş ayar / çözünürlük ölçeği / TSR etiketleri, istek başına en fazla 2 deneme ve istek sayacı,
+boş ya da beklenmedik Gemini cevabı (gerçek Gemini._sor, sahte HTTP ile).
 Kullanım:  python arac/test_youtube_fps.py
 """
 import contextlib
@@ -83,14 +85,17 @@ class SahteGemini(Y.Gemini):
     def __init__(self, anahtar, model=None):
         self.anahtar, self.model, self.yedek = anahtar, "sahte", "sahte-yedek"
         self.gunluk_dolu, self.gonderilen, self.sure = set(), 0, 0
+        self.istek = self.basarili = 0
         self.istekler = []
         SahteGemini.son = self
 
     def _sor(self, video_id, istem, bas=None, son=None, kesitler=None):
         self.istekler.append((video_id, kesitler))
+        self.istek += 1
         c = self.cevaplar.pop(0) if self.cevaplar else dogru_cevap
         if isinstance(c, Exception):
             raise c
+        self.basarili += 1
         return c(kesitler)
 
 
@@ -235,6 +240,194 @@ class Akis(unittest.TestCase):
         _, gem = self.calistir()
         self.assertEqual(gem.istekler, [])
         self.assertIn("v", self.oku("islenen", []))
+
+
+    # ---- 05.12 düzeltmeleri: değiştirilmiş ayar, çözünürlük ölçeği, TSR (akış içinde)
+    def test_degistirilmis_ayar_gonderilmez(self):
+        """COD MW4 (RTX 4060): sadece "Ultra / SMAA Nx" okunur; "Low Textures" bölümleri gönderilmez."""
+        v = video_bolumlu("v", [(24, "1080p Ultra / SMAA Nx"), (251, "1080p Ultra / Low Textures / SMAA Nx"),
+                                (367, "1080p Ultra / Low Textures / DLAA"), (501, "1080p Ultra / Low Textures / DLSS Q"),
+                                (1057, "1080p Competitive / DLSS Q"), (1259, "1080p Competitive / DLAA")], 1400)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        SahteGemini.cevaplar = [fpsli_cevap(90)]
+        _, gem = self.calistir()
+        self.assertEqual(gem.istekler[0][1], [(29, 149)])
+        self.assertEqual([(k["bas"], k["fps"]) for k in self.oku("olcumler", [])], [(24, 90.0)])
+
+    def test_olcekli_cozunurluk_gonderilmez(self):
+        """Hell Let Loose (GTX 1650): "75% RS (810p)" bölümleri ölçekleme; doğal 1080p'ler okunur, varsayılan kalır."""
+        v = video_bolumlu("v", [(67, "1080p Lowest"), (274, "1080p Lowest / FXAA"), (344, "1080p Lowest / TSR"),
+                                (455, "1080p Lowest / 75% RS (810p)"), (708, "1080p Lowest / 75% RS (810p) / TSR"),
+                                (781, "900p Lowest")], 1000)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        SahteGemini.cevaplar = [fpsli_cevap(40, 45, 42)]
+        _, gem = self.calistir()
+        self.assertEqual([b for b, _ in gem.istekler[0][1]], [72, 279, 349])
+        self.assertEqual([(k["bas"], k["kenar"]) for k in self.oku("olcumler", [])], [(67, "varsayilan")])
+
+    def test_bolum_listesi_var_ama_uygun_bolum_yoksa_gemini_bolum_aramaz(self):
+        """Cyberpunk (RTX 5090): bölümlerin hiçbiri etiketlenemiyor ("4K RT Overdrive"); bölüm buldurmak hak israfı."""
+        v = video_bolumlu("v", [(0, "Intro, Specs & Stuff"), (84, "4K RT Overdrive / DLAA (DLSS4.5) / RR"),
+                                (235, "4K RT Overdrive / DLSS4.5 Q / RR")], 600)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        _, gem = self.calistir()
+        self.assertEqual(gem.istekler, [])
+        self.assertIn("v", self.oku("islenen", []))
+
+    # ---- hak israfı ve boş cevap: gerçek Gemini._sor, sahte HTTP
+    def gercek_gemini_ile(self, yanitlar, adet=2):
+        """Y.Gemini'nin kendisi (_sor, cevap_coz dahil); HTTP cevapları sırayla `yanitlar`dan gelir."""
+        gonderilen = []
+
+        def sahte_istek(url, veri=None, baslik=None, zaman=600):
+            gonderilen.append(url.split("models/")[1].split(":")[0])
+            y = yanitlar.pop(0)
+            if isinstance(y, Exception):
+                raise y
+            return y(len(veri["contents"][0]["parts"]) - 1) if callable(y) else y
+
+        for p in (mock.patch.object(Y, "Gemini", ModelliGemini), mock.patch.object(Y, "_istek", sahte_istek),
+                  mock.patch.object(Y.time, "sleep", lambda s: None)):
+            p.start()
+            self.addCleanup(p.stop)
+        with contextlib.redirect_stdout(io.StringIO()) as cikti:
+            Y.calistir(adet)
+        self.rapor = cikti.getvalue()
+        return gonderilen
+
+    def test_503te_bir_tekrar_sonra_sonraki_video(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
+        g = self.gercek_gemini_ile([http_hata(503), http_hata(503), gemini_yaniti])
+        self.assertEqual(g, ["ana", "yedek", "ana"], "v için 2 deneme (ikincisi yedek), sonra w")
+        h = self.oku("hatalar", {})
+        self.assertEqual(h["v"]["sayi"], 1)
+        self.assertIn("503", h["v"]["neden"])
+        self.assertEqual(self.oku("islenen", []), ["w"])
+        self.assertIn("Gemini'ye giden istek: 3 (başarılı 1)", self.rapor)
+
+    def test_503ten_sonra_ikinci_deneme_basarili(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        g = self.gercek_gemini_ile([http_hata(503), gemini_yaniti], adet=1)
+        self.assertEqual(g, ["ana", "yedek"])
+        self.assertEqual(self.oku("islenen", []), ["v"])
+        self.assertIn("Gemini'ye giden istek: 2 (başarılı 1)", self.rapor)
+
+    def test_gunluk_sinir_deneme_sayilmaz(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        g = self.gercek_gemini_ile([http_hata(429, "GenerateRequestsPerDayPerProjectPerModel-FreeTier"),
+                                    gemini_yaniti], adet=1)
+        self.assertEqual(g, ["ana", "yedek"])
+        self.assertEqual(self.oku("islenen", []), ["v"])
+
+    def test_iki_modelin_sinir_dolunca_calistirma_durur_hata_sayilmaz(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
+        gunluk = "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+        g = self.gercek_gemini_ile([http_hata(429, gunluk), http_hata(429, gunluk)])
+        self.assertEqual(g, ["ana", "yedek"], "w denenmemeli")
+        self.assertEqual(self.oku("hatalar", {}), {})
+
+    def test_bos_cevap_hata_sayilir_calistirma_devam_eder(self):
+        """Cyberpunk (RTX 5090) hatası: boş cevap 'NoneType' hatası değil, düzgün bir başarısızlık olmalı."""
+        SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
+        bos = {"candidates": [{"finishReason": "MAX_TOKENS"}], "usageMetadata": {}}
+        g = self.gercek_gemini_ile([bos, gemini_yaniti])
+        self.assertEqual(g, ["ana", "ana"], "boş cevap tekrar denenmez (hak harcar)")
+        h = self.oku("hatalar", {})["v"]
+        self.assertEqual(h["sayi"], 1)
+        self.assertIn("boş cevap", h["neden"])
+        self.assertIn("MAX_TOKENS", h["neden"])
+        self.assertNotIn("NoneType", h["neden"])
+        self.assertEqual(self.oku("islenen", []), ["w"])
+        self.assertIn("Gemini'ye giden istek: 2 (başarılı 2)", self.rapor)
+
+    def test_ozet_satiri_summarye_yazilir(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        ozet = os.path.join(self.gecici.name, "ozet.md")
+        with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ozet}):
+            self.calistir()
+        with open(ozet, encoding="utf-8") as f:
+            self.assertIn("Gemini'ye giden istek: 1 (başarılı 1)", f.read())
+
+
+def http_hata(kod, kota=None):
+    govde = {"error": {"message": "busy", "details": [{"violations": [{"quotaId": kota}]}] if kota else []}}
+    return Y.urllib.error.HTTPError("https://x", kod, "hata", {}, io.BytesIO(json.dumps(govde).encode()))
+
+
+def gemini_yaniti(n):
+    """n kesitlik geçerli generateContent cevabı."""
+    metin = json.dumps(dogru_cevap(range(n)))
+    return {"candidates": [{"content": {"parts": [{"text": metin}]}, "finishReason": "STOP"}]}
+
+
+class ModelliGemini(Y.Gemini):
+    def _modeller(self):
+        return ["ana", "yedek"]
+
+
+class CevapCoz(unittest.TestCase):
+    def test_bos_ya_da_beklenmedik_cevap(self):
+        def metinli(t):
+            return {"candidates": [{"content": {"parts": [{"text": t}]}}]}
+        for r, parca in (({}, "boş cevap"), (None, "cevap gelmedi"), ({"candidates": None}, "boş cevap"),
+                         ({"candidates": [None]}, "boş cevap"), ({"candidates": [{"content": None}]}, "boş cevap"),
+                         ({"candidates": [{"finishReason": "SAFETY"}]}, "SAFETY"),
+                         ({"promptFeedback": {"blockReason": "OTHER"}}, "OTHER"),
+                         (metinli("okunamadı"), "boş cevap"), (metinli("{bozuk json}"), "JSON değil"),
+                         (metinli('{"bolumler": "yok"}'), "liste değil")):
+            with self.assertRaises(Y.GeminiHatasi, msg=r) as h:
+                Y.cevap_coz(r)
+            self.assertIn(parca, str(h.exception), r)
+
+    def test_sozluk_olmayan_bolumler_atilir(self):
+        c = Y.cevap_coz({"candidates": [{"content": {"parts": [{"text": '```json\n{"bolumler": [null, {"bolum": 0}, 3]}\n```'}]}}]})
+        self.assertEqual(c["bolumler"], [{"bolum": 0}])
+        self.assertEqual(Y.cevap_coz({"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})["bolumler"], [])
+
+
+class Etiketler(unittest.TestCase):
+    def ozet(self, metin):
+        e = Y.bolum_etiketi(metin)
+        return e and (e["olcekleme"], e["kenar"], Y.kalibrasyona_yarar(e))
+
+    def test_degistirilmis_ayar(self):
+        for metin in ("1080p Ultra / Low Textures / SMAA Nx", "1080p Ultra / Low Textures / DLAA", "1080p Low Custom",
+                      "1080p Ultra Optimized Settings", "1080p High (Tweaked)", "1080p Ultra / Ultra Textures",
+                      "1080p Medium / Optimised", "1080p Low / FSR N / 30 FPS Lock", "1080p Ultra / 60fps cap"):
+            e = Y.bolum_etiketi(metin)
+            self.assertTrue(e["degisik"], metin)
+            self.assertFalse(Y.kalibrasyona_yarar(e), metin)
+        for metin in ("1080p Competitive / DLAA", "1080p Custom / RT Off / DLAA"):
+            e = Y.bolum_etiketi(metin)
+            self.assertFalse(e and Y.kalibrasyona_yarar(e), metin)
+        self.assertEqual(self.ozet("1080p Ultra / SMAA Nx"), ("kapali", "fxaa", True))
+
+    def test_cozunurluk_olcegi(self):
+        for metin in ("1080p Lowest / 75% RS (810p)", "1080p Lowest / 75% RS (810p) / TSR", "1080p Low / RS 67",
+                      "1080p Low / Render Scale 80", "1080p Medium %50", "1080p High (720p)",
+                      "1080p High / Resolution Scale", "1080p Low / Dynamic Resolution", "1080p Low / TSR 50%"):
+            self.assertEqual(self.ozet(metin)[0], "ozel", metin)
+            self.assertFalse(self.ozet(metin)[2], metin)
+        self.assertEqual(self.ozet("1080p Low / RS 100%"), ("kapali", "varsayilan", True))
+        self.assertEqual(self.ozet("1080p Low / Render Scale 100"), ("kapali", "varsayilan", True))
+        self.assertEqual(self.ozet("1440p High (1440p)")[0], "kapali")
+        self.assertIsNone(Y.bolum_etiketi("1080p Ultra / Resolution Scale 150"), "süper örnekleme")
+        self.assertIsNone(Y.bolum_etiketi("1080p Ultra / 200%"))
+        self.assertEqual(self.ozet("1080p Ultra FSR 3.1 Native AA"), ("kapali", "dlaa", True), "3.1 yüzde sanılmasın")
+
+    def test_tsr(self):
+        for metin in ("1080p Low / TSR N", "1080p Low / TSR Native", "1080p Low / TSR 100%", "1080p Lowest / TSR",
+                      "1080p Low / TSR Native AA", "1080p Low / FSR N", "1080p Low / XeSS N", "1080p Low / FSR3 N"):
+            self.assertEqual(self.ozet(metin), ("kapali", "dlaa", True), metin)
+        for metin, olc in (("1080p Low / TSR Quality", "kalite"), ("1080p Low / TSR Q", "kalite"),
+                           ("1080p Low / TSR Performance", "performans"), ("1080p Low / TSR B", "dengeli"),
+                           ("1080p Low / 75% RS / TSR", "ozel"), ("1080p Low / TSR 67%", "ozel")):
+            e = Y.bolum_etiketi(metin)
+            self.assertEqual(e["olcekleme"], olc, metin)
+            self.assertIn(e["olcekleyici"], ("tsr", "rs"), metin)
+            self.assertFalse(Y.kalibrasyona_yarar(e), metin)
+        self.assertEqual(self.ozet("1080p Low / TAA"), ("kapali", "varsayilan", True))
+        self.assertEqual(self.ozet("1080p High / DLAA (DLSS4.5)"), ("kapali", "dlaa", True), "sürüm notu ölçekleme değil")
 
 
 class KenarYumusatma(unittest.TestCase):

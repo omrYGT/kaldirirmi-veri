@@ -7,7 +7,10 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    bölümlerden (chapter) çözünürlük ve ayar, açıklamadan işlemci ve RAM çıkarılır. Açıklamada hiç işlemci
    yazmıyorsa kanalın test işlemcisi kullanılır; yazıyor ama tanınmıyorsa işlemci boş kalır.
 2. Sadece kalibrasyona yarayan ve en az 30 sn süren bölümler okunur (1080p; ölçekleme, FG, RT ve DLSS 5
-   kapalı). Gemini API (GEMINI_API_KEY) videonun YouTube linkini alır, video indirilmez. Bölümler 6'şarlı
+   kapalı; ön ayarı değiştirilmemiş: "Low Textures", "Custom", "Competitive", FPS kilidi vb. yok). Doğaldan düşük
+   çözünürlük ölçeği ("75% RS", "(810p)") ve modlu/ölçekli TSR ölçekleme sayılır; yalın TSR, "TSR N/Native/100%",
+   "FSR N", "XeSS N" doğal çözünürlükte AA'dır (DLAA sınıfı). Açıklamada bölüm listesi var ama hiçbiri uygun değilse
+   istek harcanmaz. Gemini API (GEMINI_API_KEY) videonun YouTube linkini alır, video indirilmez. Bölümler 6'şarlı
    gruplar halinde gider: her grup TEK istektir, gruptaki her bölüm ayrı bir video kesitidir (ücretsiz
    katman: model başına günde 20 istek). Açıklamada bölüm listesi yoksa bölümleri Gemini kendisi bulur (yine
    tek istek); bulduğu bölümlerden de 30 sn'den kısa olanların ölçümü tutulmaz.
@@ -18,7 +21,9 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    reddedilir.
 4. Video, bütün uygun bölümleri okununca "işlendi" sayılır; yarım kalan video sonraki çalıştırmada ölçülmemiş
    bölümlerinden devam eder. Başarısız okumalar sayılır; 3. başarısızlıkta video kalıcı olarak atlanır.
-   Gemini'nin sınırı dolması başarısızlık sayılmaz.
+   Gemini'nin sınırı dolması başarısızlık sayılmaz. Bir istek geçici hatada (503 vb.) en fazla 2 kez denenir
+   (ikincisi yedek modelle); boş ya da beklenmedik cevap da başarısızlık sayılır ve sonraki videoya geçilir.
+   Raporun sonunda Gemini'ye giden istek sayısı (başarılılar ayrı) yazar.
 
 Kalıcı olarak sadece kendi çıkardığımız sayılar ve video kimliği saklanır (YouTube API kuralları:
 başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalıştırma raporunda görünür.
@@ -62,6 +67,7 @@ ISTEK_ARASI = 15                   # istekler arası bekleme (dakikalık sınır
 ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bölüm (kesit); fazlası sonraki istekte
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
+EN_FAZLA_DENEME = 2                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir, sonra video bırakılır
 YT = "https://www.googleapis.com/youtube/v3/"
 GEM = "https://generativelanguage.googleapis.com/v1beta/"
 
@@ -115,56 +121,94 @@ AYAR = [  # sıra önemli: önce uzun ifadeler
     (r"\b(medium|med|original|normal)\b", "orta"),
     (r"\b(low|lowest|very low)\b", "dusuk"),
 ]
-OLCEK = [(r"\bdlss ?\d?(\.\d)?\b", "dlss"), (r"\bfsr ?\d?(\.\d)?\b", "fsr"), (r"\bxess ?\d?\b", "xess")]
+OLCEK = [(r"\bdlss ?\d?(\.\d)?\b", "dlss"), (r"\bfsr ?\d?(\.\d)?\b", "fsr"), (r"\bxess ?\d?\b", "xess"),
+         (r"\btsr\b", "tsr")]
 OLCEK_MOD = [(r"ultra ?performance|\bup\b", "ultraPerformans"), (r"performance|\bp\b", "performans"),
              (r"balanced|\bb\b", "dengeli"), (r"quality|\bq\b", "kalite")]
 BOLUM_RE = [re.compile(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–—:|]?\s*(.+?)\s*$"),     # 0:28 1080p Low
             re.compile(r"^\s*(.+?)\s*[-–—|]\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*$")]    # 1080p Low - 0:28
 
 
-# Doğal çözünürlükte çalışan yapay zekâ / üretici AA'sı: ölçekleme DEĞİLDİR ("FSR 3.1 Native AA", "DLSS Native AA")
-NATIVE_AA = r"\b(?:fsr|xess|dlss) ?\d?(?:\.\d)? ?native(?: ?aa)?\b"
+# Doğal çözünürlükte çalışan yapay zekâ / üretici AA'sı: ölçekleme DEĞİLDİR ("FSR 3.1 Native AA", "DLSS Native AA",
+# kısaltmalarıyla "FSR N", "XeSS N", "TSR N", "TSR 100%")
+NATIVE_AA = r"\b(?:fsr|xess|dlss|tsr) ?\d?(?:\.\d)? ?(?:native(?: ?aa)?|n(?![\w%])|100 ?%)"
+# Ön ayar değiştirilmiş (dokular, özel / rekabetçi ayarlar) ya da FPS sınırlanmış bölümler: ölçüm ön ayarı temsil etmez
+DEGISIK = (r"\b(textures?|custom|optimi[sz]ed|competitive|tweaked|modified|mixed|locked|capped)\b"
+           r"|fps ?(lock|cap|limit)")
 # Aynı videoda aynı ayar birden fazla kenar yumuşatmayla ölçüldüyse hangisinin kalacağı (küçük olan önce)
 KENAR_SIRA = {"varsayilan": 0, "dlaa": 1, "fxaa": 2}
 
 
 def kenar_sinifi(m):
     """Bölüm etiketindeki kenar yumuşatma (küçük harfli metin):
-    "varsayilan" = TAA ya da hiç yazmıyor (oyunun varsayılanı) · "dlaa" = DLAA / FSR-XeSS Native AA ·
-    "fxaa" = FXAA / SMAA / AA kapalı (hafif, FPS'i varsayılandan yüksek gösterir). MSAA/SSAA hiç okunmaz."""
+    "varsayilan" = TAA ya da hiç yazmıyor (oyunun varsayılanı) · "dlaa" = DLAA / FSR-XeSS-TSR Native AA, yalın TSR ·
+    "fxaa" = FXAA / SMAA / AA kapalı (hafif, FPS'i varsayılandan yüksek gösterir). MSAA/SSAA hiç okunmaz.
+    Ölçekli TSR'nin sınıfı önemsizdir: ölçekleme sayıldığı için zaten kalibrasyona girmez."""
     if re.search(r"\btaa\b", m):
         return "varsayilan"
-    if re.search(NATIVE_AA + r"|\bnative ?aa\b|\bdlaa\b", m):
+    if re.search(NATIVE_AA + r"|\bnative ?aa\b|\bdlaa\b|\btsr\b", m):
         return "dlaa"
     if re.search(r"\b(fxaa|smaa|no aa|aa off)\b|anti-?aliasing:? off", m):
         return "fxaa"
     return "varsayilan"
 
 
+def cozunurluk_olcegi(m, coz):
+    """Çözünürlük ölçeği: "dogal", "dusuk" (doğaldan az çizer: "75% RS", "render scale", "(810p)") ya da "ust"
+    (doğaldan fazla: "resolution scale 150", süper örnekleme)."""
+    yuzde = [int(x) for g in re.findall(
+        r"(?:render|resolution|res) ?scale:? ?(\d{2,3})\b|\brs ?(\d{2,3})\b|(?<![\w.])(\d{2,3}) ?%|%(\d{2,3})\b", m)
+        for x in g if x]
+    if any(y > 100 for y in yuzde):
+        return "ust"
+    if any(y < 100 for y in yuzde):
+        return "dusuk"
+    if yuzde:
+        return "dogal"   # "RS 100%", "TSR 100%"
+    if re.search(r"\b(?:render|resolution|res) ?scal(?:e|ing)\b|\brs\b|\bdrs\b|dynamic res", m):
+        return "dusuk"   # ölçek yazıyor ama oranı yok: doğal sayılmaz
+    icteki = [int(x) for x in re.findall(r"\((\d{3,4})p\)", m)]
+    return "dusuk" if any(x < coz for x in icteki) else "dogal"
+
+
 def bolum_etiketi(metin):
-    """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, olcekleyici, fg, rt, dlss5, kenar} ya da None"""
+    """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, olcekleyici, fg, rt, dlss5, kenar, degisik}
+    ya da None. Doğaldan düşük çözünürlük ölçeği (ör. "75% RS") ölçekleme sayılır: olcekleme "ozel"."""
     m = metin.lower()
-    if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr|resolution scale \d{3})", m):
+    if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr)\b", m):
         return None   # Ultra + MSAA gibi uygulamada olmayan ayarlar kullanılmaz
     # DLSS 5 (nöral işleme) ayrı tutulur: ölçekleme değil, FPS'i düşüren ek bir efekt. Kalibrasyona girmez.
     dlss5 = bool(re.search(r"\bdlss ?5(\.\d)?\b|neural render", m))
     m = re.sub(r"\bdlss ?5(\.\d)?\b( neural rendering)?", " ", m) if dlss5 else m
+    m = re.sub(r"\(\s*dlss ?\d?(?:\.\d)?\s*\)", " ", m)   # "DLAA (DLSS4.5)": sürüm notu, ölçekleme değil
     kenar = kenar_sinifi(m)
-    m = re.sub(NATIVE_AA, " ", m)   # Native AA ölçekleyici sanılmasın
     coz = next((c for r, c in COZ if re.search(r, m)), "yok")
     if coz is None or coz == "yok":
         return None
+    olcek = cozunurluk_olcegi(m, coz)
+    if olcek == "ust":
+        return None
+    m = re.sub(NATIVE_AA, " ", m)   # Native AA ölçekleyici sanılmasın
     ayar = next((a for r, a in AYAR if re.search(r, m)), None)
     if not ayar:
         return None
     olc = next((o for r, o in OLCEK if re.search(r, m)), None)
     mod = next((o for r, o in OLCEK_MOD if re.search(r, m)), None) if olc else None
-    return {"cozunurluk": coz, "ayar": ayar, "olcekleme": (mod or "kalite") if olc else "kapali",
+    if olc == "tsr" and not mod and olcek == "dogal":
+        olc = None    # mod ve ölçek yazmayan TSR doğal çözünürlükte AA'dır (DLAA sınıfı)
+    if olc:
+        olcekleme = mod or ("ozel" if olcek == "dusuk" else "kalite")
+    else:
+        olcekleme = "ozel" if olcek == "dusuk" else "kapali"
+        olc = "rs" if olcek == "dusuk" else None
+    return {"cozunurluk": coz, "ayar": ayar, "olcekleme": olcekleme,
             "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
-            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5, "kenar": kenar}
+            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5, "kenar": kenar,
+            "degisik": bool(re.search(DEGISIK, m))}
 
 
-def bolumleri_ayir(aciklama, sure):
+def bolum_satirlari(aciklama):
+    """Açıklamadaki zaman damgalı satırlar: [(saniye, ad), ...] (etiketlenemeyenler dahil)."""
     satirlar = []
     for satir in (aciklama or "").splitlines():
         for rx in BOLUM_RE:
@@ -173,7 +217,11 @@ def bolumleri_ayir(aciklama, sure):
                 t, ad = (m.group(1), m.group(2)) if rx is BOLUM_RE[0] else (m.group(2), m.group(1))
                 satirlar.append((zaman_saniye(t), ad))
                 break
-    satirlar.sort()
+    return sorted(satirlar)
+
+
+def bolumleri_ayir(aciklama, sure):
+    satirlar = bolum_satirlari(aciklama)
     bolumler = []
     for i, (bas, ad) in enumerate(satirlar):
         son = satirlar[i + 1][0] if i + 1 < len(satirlar) else sure
@@ -193,7 +241,7 @@ def bolumleri_ayir(aciklama, sure):
 def kalibrasyona_yarar(b):
     """Şimdilik sadece bu bölümler oyun katsayısına giriyor; hakkımızı diğerlerine harcamayalım."""
     return (b["cozunurluk"] == 1080 and b["olcekleme"] == "kapali" and not b["fg"] and not b["rt"]
-            and not b.get("dlss5"))
+            and not b.get("dlss5") and not b.get("degisik"))
 
 
 def gonderilir(b):
@@ -390,6 +438,8 @@ class Gemini:
         self.gunluk_dolu = set()   # bugün günlük sınırı dolan modeller
         self.gonderilen = 0   # bu çalıştırmada Gemini'ye gönderilen video saniyesi
         self.sure = 0
+        self.istek = 0        # bu çalıştırmada generateContent'e giden istek (hatalılar dahil)
+        self.basarili = 0     # bunlardan cevap (HTTP 200) alınanlar
 
     def _modeller(self):
         """Hesapta kullanılabilen 'flash' modelleri, en yeniden eskiye (lite/tts/image/live hariç)."""
@@ -421,41 +471,40 @@ class Gemini:
             "contents": [{"parts": videolar + [{"text": istem}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
-        r = None
-        # Asıl ve yedek model sırayla denenir: biri meşgulse (503) diğeri çoğu zaman boştur
-        modeller = [self.model, self.yedek, self.model, self.yedek, self.model, self.yedek]
-        for deneme, model in enumerate(modeller):
-            if model in self.gunluk_dolu:
-                if all(m in self.gunluk_dolu for m in modeller):
-                    raise LimitDoldu("iki modelin de günlük sınırı doldu")
-                continue
+        # En fazla EN_FAZLA_DENEME deneme: geçici hatada (503 vb.) bir kez, yedek modelle tekrar; yine olmazsa
+        # video bırakılır (hata sayacına yazılır), sonraki videoya geçilir. Günlük sınırı dolan model (429 PerDay)
+        # deneme sayılmaz, diğer modele geçilir.
+        r, deneme, son_hata = None, 0, "iki modelin de günlük sınırı doldu"
+        while r is None:
+            acik = [m for m in dict.fromkeys((self.model, self.yedek)) if m not in self.gunluk_dolu]
+            if not acik:
+                raise LimitDoldu(son_hata)
+            model = acik[deneme % len(acik)]
+            self.istek += 1
             try:
                 r = _istek(GEM + f"models/{model}:generateContent", govde,
                            baslik={"x-goog-api-key": self.anahtar}, zaman=900)
-                break
             except urllib.error.HTTPError as e:
                 ayrinti = _hata_ayrintisi(e)
                 print(f"   {model}: HTTP {e.code} — {ayrinti}", flush=True)
                 if e.code == 429 and "perday" in ayrinti.lower().replace("_", ""):
-                    # günlük sınır modele özel: bu model bugün atlanır, diğeriyle devam edilir
-                    self.gunluk_dolu.add(model)
-                    if all(m in self.gunluk_dolu for m in modeller):
-                        raise LimitDoldu(ayrinti) from e
+                    self.gunluk_dolu.add(model)   # günlük sınır modele özel: bu model bugün atlanır
+                    son_hata = ayrinti
                     continue
                 if e.code not in (429, 500, 502, 503, 504):
                     raise
-                if deneme == len(modeller) - 1:
+                deneme += 1
+                if deneme >= EN_FAZLA_DENEME:
                     if e.code == 429:
                         raise LimitDoldu(ayrinti) from e
-                    raise
+                    raise GeminiHatasi(f"HTTP {e.code}, {deneme} denemede de olmadı: {ayrinti}"[:200]) from e
                 m = re.search(r"tekrar dene: (\d+(?:\.\d+)?)s", ayrinti)
-                bekle = min(120, int(float(m.group(1))) + 2) if m else 20 * (deneme // 2 + 1)
+                bekle = min(120, int(float(m.group(1))) + 2) if m else 20
                 print(f"   {bekle} sn bekleniyor...", flush=True)
                 time.sleep(bekle)
+        self.basarili += 1
         time.sleep(ISTEK_ARASI)
-        metin = "".join(p.get("text", "") for c in r.get("candidates", [])
-                        for p in c.get("content", {}).get("parts", []))
-        return json.loads(re.search(r"\{.*\}", metin, re.S).group(0))
+        return cevap_coz(r)
 
     def bul_ve_oku(self, video_id):
         istem = (
@@ -532,6 +581,45 @@ def _hata_ayrintisi(e):
 
 class LimitDoldu(Exception):
     """Gemini 429'u beklemeye rağmen sürdü: günlük/dakikalık ücretsiz sınır dolmuş olabilir."""
+
+
+class GeminiHatasi(Exception):
+    """Gemini'den kullanılabilir cevap alınamadı (meşgul, boş ya da beklenmedik cevap). Video başarısız sayılır."""
+
+
+def cevap_coz(r):
+    """generateContent cevabındaki JSON nesnesi. Boş (aday yok, metin yok; ör. güvenlik engeli, MAX_TOKENS) ya da
+    beklenmedik (JSON değil, "bolumler" liste değil) cevapta GeminiHatasi; bölüm listesindeki sözlük olmayan
+    öğeler atılır."""
+    if not isinstance(r, dict):
+        raise GeminiHatasi("Gemini'den cevap gelmedi")
+    neden = []
+    geri = r.get("promptFeedback")
+    if isinstance(geri, dict) and geri.get("blockReason"):
+        neden.append(f"engel: {geri['blockReason']}")
+    metin = ""
+    for c in r.get("candidates") or []:
+        if not isinstance(c, dict):
+            continue
+        if c.get("finishReason") not in (None, "STOP"):
+            neden.append(f"bitiş: {c['finishReason']}")
+        icerik = c.get("content")
+        for p in (icerik.get("parts") or []) if isinstance(icerik, dict) else []:
+            if isinstance(p, dict) and isinstance(p.get("text"), str):
+                metin += p["text"]
+    ek = f" ({', '.join(neden)})" if neden else ""
+    bulunan = re.search(r"\{.*\}", metin, re.S)
+    if not bulunan:
+        raise GeminiHatasi(f"Gemini boş cevap döndürdü{ek}")
+    try:
+        c = json.loads(bulunan.group(0))
+    except ValueError:
+        raise GeminiHatasi(f"Gemini'nin cevabı geçerli JSON değil{ek}") from None
+    bolumler = c.get("bolumler", [])
+    if not isinstance(bolumler, list):
+        raise GeminiHatasi(f"beklenmedik cevap: \"bolumler\" liste değil{ek}")
+    c["bolumler"] = [b for b in bolumler if isinstance(b, dict)]
+    return c
 
 
 # ------------------------------------------------------------------ doğrulama
@@ -629,8 +717,11 @@ def video_plani(v, kanal_id, esl, olculen):
     uygun = [b for b in tum if gonderilir(b)]
     p = {"vid": vid, "baslik": sn["title"], "sure": sure, "gpu": gpu, "oyun_id": oyun_id, "cpu": cpu,
          "cpu_ham": cpu_ham, "ram": ram, "tum": tum, "uygun": uygun, "gruplar": [], "tahmini": 0, "neden": ""}
-    if tum and not uygun:   # bölümleri var ama hiçbiri okunmaya değmez: hak harcanmaz
-        return {**p, "durum": "bitti", "neden": f"1080p DLSS'siz, en az {EN_KISA_BOLUM} sn bölüm yok"}
+    # Bölüm listesi var ama hiçbiri okunmaya değmez (etiketi tanınmayanlar dahil, ör. "4K RT Overdrive"): hak harcanmaz.
+    # Gemini'ye bölüm buldurmak sadece açıklamada hiç bölüm listesi yoksa.
+    if (tum or len(bolum_satirlari(aciklama)) >= 2) and not uygun:
+        return {**p, "durum": "bitti",
+                "neden": f"1080p, ölçeklemesiz, ön ayarı değiştirilmemiş, en az {EN_KISA_BOLUM} sn bölüm yok"}
     sorun = [s for s, var in (("ekran kartı bulunamadı", gpu), ("oyun listede yok ya da bulunamadı", oyun_id))
              if not var]
     if sorun:
@@ -786,7 +877,8 @@ def calistir(adet=3):
     rapor += ["", f"Yeni ölçüm: **{len(yeni)}** (otomatik onay: {sum(k['durum'] == 'otomatik' for k in yeni)}, "
                   f"kontrol: {sum(k['durum'] == 'kontrol' for k in yeni)}) · Toplam: {len(olcumler)} · "
                   f"Kalıcı atlanan: {sum(h.get('sayi', 0) >= EN_FAZLA_HATA for h in hatalar.values())} · "
-                  f"YouTube kota: {yt.birim} birim · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk"]
+                  f"YouTube kota: {yt.birim} birim · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk",
+               "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili})"]
     metin = "\n".join(rapor)
     print(metin)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
