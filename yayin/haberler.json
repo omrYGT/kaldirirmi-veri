@@ -1,7 +1,93 @@
 {
  "sema": 1,
- "tarih": "2026-12-04",
+ "tarih": "2026-12-05",
  "haberler": [
+  {
+   "id": "steam-1851095567580985",
+   "tur": "oyun",
+   "baslik": "PGC 2026: Hayatta Kalma Aşaması 4. Gün CANLI!",
+   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567580985",
+   "tarih": 1796457617,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "PGC 2026: Survival Stage Day 4 is LIVE!",
+     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
+    },
+    "tr": {
+     "baslik": "PGC 2026: Hayatta Kalma Aşaması 4. Gün CANLI!",
+     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
+    },
+    "es": {
+     "baslik": "PGC 2026: ¡Ya está en directo el cuarto día de la fase de supervivencia!",
+     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
+    },
+    "pt": {
+     "baslik": "PGC 2026: O 4º dia da Fase de Sobrevivência está AO VIVO!",
+     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
+    },
+    "de": {
+     "baslik": "PGC 2026: Tag 4 der Survival-Phase läuft LIVE!",
+     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
+    },
+    "fr": {
+     "baslik": "PGC 2026 : la 4e journée de la phase « Survival » est EN DIRECT !",
+     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
+    },
+    "ru": {
+     "baslik": "PGC 2026: 4-й день этапа «Выживание» — прямо сейчас!",
+     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567580790",
+   "tur": "oyun",
+   "baslik": "Ekran Görüntüsü Yarışması – Son An!",
+   "ozet": "253. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen haftaki ekran görüntüleriniz harikaydı! Bu hafta, muhteşem patlamaları sergileme fırsatınız var! İstediğiniz her türlü patlamayı görüntüleyebilirsiniz — bir top…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567580790",
+   "tarih": 1796449506,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Screenshot Competition – The Final Flash!",
+     "ozet": "Welcome to the 253rd War Thunder Steam Screenshot Competition! Your screenshots from last week were great! This week is your chance to feature spectacular explosions! You can capture any kind of explosion you would like- a cannon…"
+    },
+    "tr": {
+     "baslik": "Ekran Görüntüsü Yarışması – Son An!",
+     "ozet": "253. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen haftaki ekran görüntüleriniz harikaydı! Bu hafta, muhteşem patlamaları sergileme fırsatınız var! İstediğiniz her türlü patlamayı görüntüleyebilirsiniz — bir top…"
+    },
+    "es": {
+     "baslik": "Concurso de capturas de pantalla – ¡La ronda final!",
+     "ozet": "¡Bienvenidos al 253.º Concurso de capturas de pantalla de War Thunder en Steam! ¡Las capturas de pantalla que nos enviasteis la semana pasada fueron geniales! ¡Esta semana tenéis la oportunidad de mostrar explosiones espectaculares! Podéis capturar cualquier tipo de explosión que queráis: un cañón…"
+    },
+    "pt": {
+     "baslik": "Concurso de Capturas de Tela – O Flash Final!",
+     "ozet": "Bem-vindos ao 253º Concurso de Capturas de Tela do War Thunder no Steam! Suas capturas de tela da semana passada ficaram ótimas! Esta semana é a sua chance de mostrar explosões espetaculares! Você pode capturar qualquer tipo de explosão que quiser — um canhão…"
+    },
+    "de": {
+     "baslik": "Screenshot-Wettbewerb – Der letzte Blitz!",
+     "ozet": "Willkommen zum 253. War Thunder-Steam-Screenshot-Wettbewerb! Eure Screenshots aus der letzten Woche waren großartig! Diese Woche habt ihr die Chance, spektakuläre Explosionen in Szene zu setzen! Ihr könnt jede Art von Explosion festhalten, die ihr möchtet – eine Kanone…"
+    },
+    "fr": {
+     "baslik": "Concours de captures d'écran – Le Flash final !",
+     "ozet": "Bienvenue au 253e concours de captures d'écran War Thunder sur Steam ! Vos captures d'écran de la semaine dernière étaient superbes ! Cette semaine, c'est l'occasion de mettre en avant des explosions spectaculaires ! Vous pouvez immortaliser n'importe quel type d'explosion : un coup de canon…"
+    },
+    "ru": {
+     "baslik": "Конкурс скриншотов — «Финальный вспышка»!",
+     "ozet": "Добро пожаловать на 253-й конкурс скриншотов War Thunder в Steam! Ваши скриншоты прошлой недели были просто великолепны! На этой неделе у вас есть шанс продемонстрировать впечатляющие взрывы! Вы можете запечатлеть любой взрыв, какой только захотите — пушечный…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851095567579788",
    "tur": "oyun",
@@ -5062,92 +5148,6 @@
     }
    },
    "orijinal": "tr"
-  },
-  {
-   "id": "steam-1849827110445989",
-   "tur": "oyun",
-   "baslik": "1.3.5.0 Güncellemesi",
-   "ozet": "Cadılar Bayramı etkinliği: Oyun içi Cadılar Bayramı etkinliği sona ermiştir. Oyuncu Scav’larına yönelik Scav davranışları ile bunları öldürmenin cezası, standart ayarlara geri döndürüldüğünü lütfen unutmayın. Performans ve optimizasyon: Yükleme devam ediyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110445989",
-   "tarih": 1795523583,
-   "kaynak": "Escape from Tarkov",
-   "oyunId": 3932890,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Patch 1.3.5.0",
-     "ozet": "Halloween event The in-game Halloween event has ended. Please note that Scav behavior toward Player Scavs and the penalty for killing them have been reverted to their standard settings. Performance and optimization Loading into…"
-    },
-    "tr": {
-     "baslik": "1.3.5.0 Güncellemesi",
-     "ozet": "Cadılar Bayramı etkinliği: Oyun içi Cadılar Bayramı etkinliği sona ermiştir. Oyuncu Scav’larına yönelik Scav davranışları ile bunları öldürmenin cezası, standart ayarlara geri döndürüldüğünü lütfen unutmayın. Performans ve optimizasyon: Yükleme devam ediyor…"
-    },
-    "es": {
-     "baslik": "Parche 1.3.5.0",
-     "ozet": "Evento de Halloween: El evento de Halloween del juego ha finalizado. Ten en cuenta que el comportamiento de los Scavs hacia los Scavs de los jugadores y la penalización por matarlos han vuelto a los ajustes predeterminados. Rendimiento y optimización: Cargando en…"
-    },
-    "pt": {
-     "baslik": "Atualização 1.3.5.0",
-     "ozet": "Evento de Halloween O evento de Halloween no jogo chegou ao fim. Observe que o comportamento dos Scavs em relação aos Scavs controlados por jogadores e a penalidade por matá-los foram revertidos para as configurações padrão. Desempenho e otimização Carregando em…"
-    },
-    "de": {
-     "baslik": "Patch 1.3.5.0",
-     "ozet": "Halloween-Event Das Halloween-Event im Spiel ist beendet. Bitte beachtet, dass das Verhalten der Scavs gegenüber Spieler-Scavs und die Strafe für deren Tötung wieder auf die Standardeinstellungen zurückgesetzt wurden. Leistung und Optimierung Laden von…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 1.3.5.0",
-     "ozet": "Événement d'Halloween : l'événement d'Halloween dans le jeu est terminé. Veuillez noter que le comportement des Scavs envers les Scavs joueurs ainsi que la pénalité infligée en cas de meurtre de ces derniers ont été rétablis à leurs paramètres par défaut. Performances et optimisation : chargement en cours…"
-    },
-    "ru": {
-     "baslik": "Обновление 1.3.5.0",
-     "ozet": "Хэллоуинское событие. Игровое хэллоуинское событие завершилось. Обратите внимание, что поведение скавов по отношению к игровым скавам и штраф за их убийство возвращены к стандартным настройкам. Производительность и оптимизация. Загрузка…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110445832",
-   "tur": "oyun",
-   "baslik": "Phasmophobia v0.20.0.0 - Resonance Güncelleme Notları",
-   "ozet": "Hoş geldiniz, Hayalet Avcıları. Bugün, Phasmophobia için “Resonance” güncellemesini yayınladık. Güncelleme, Phasmophobia’nın oynanabildiği tüm platformlarda artık kullanıma hazır. Güncellemeyi indirirken herhangi bir sorunla karşılaşırsanız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110445832",
-   "tarih": 1795520735,
-   "kaynak": "Phasmophobia",
-   "oyunId": 739630,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Phasmophobia v0.20.0.0 - Resonance Patch Notes",
-     "ozet": "Welcome back, Ghost Hunters. Today, we have released the Resonance update for Phasmophobia. The update is now available across all platforms where Phasmophobia is available. If you encounter any issues in downloading the update…"
-    },
-    "tr": {
-     "baslik": "Phasmophobia v0.20.0.0 - Resonance Güncelleme Notları",
-     "ozet": "Hoş geldiniz, Hayalet Avcıları. Bugün, Phasmophobia için “Resonance” güncellemesini yayınladık. Güncelleme, Phasmophobia’nın oynanabildiği tüm platformlarda artık kullanıma hazır. Güncellemeyi indirirken herhangi bir sorunla karşılaşırsanız…"
-    },
-    "es": {
-     "baslik": "Phasmophobia v0.20.0.0 - Notas del parche «Resonance»",
-     "ozet": "Bienvenidos de nuevo, cazafantasmas. Hoy hemos lanzado la actualización «Resonance» para Phasmophobia. La actualización ya está disponible en todas las plataformas en las que se puede jugar a Phasmophobia. Si tenéis algún problema al descargar la actualización…"
-    },
-    "pt": {
-     "baslik": "Phasmophobia v0.20.0.0 - Notas da atualização “Resonance”",
-     "ozet": "Bem-vindos de volta, Caçadores de Fantasmas. Hoje, lançamos a atualização “Resonance” para o Phasmophobia. A atualização já está disponível em todas as plataformas nas quais o Phasmophobia está presente. Se vocês tiverem algum problema ao baixar a atualização…"
-    },
-    "de": {
-     "baslik": "Phasmophobia v0.20.0.0 – „Resonance“-Patch-Hinweise",
-     "ozet": "Willkommen zurück, Ghost Hunters. Heute haben wir das „Resonance“-Update für Phasmophobia veröffentlicht. Das Update ist ab sofort auf allen Plattformen verfügbar, auf denen Phasmophobia erhältlich ist. Falls beim Herunterladen des Updates Probleme auftreten sollten …"
-    },
-    "fr": {
-     "baslik": "Phasmophobia v0.20.0.0 - Notes de mise à jour « Resonance »",
-     "ozet": "Bon retour parmi nous, chasseurs de fantômes. Aujourd’hui, nous avons publié la mise à jour « Resonance » pour Phasmophobia. Cette mise à jour est désormais disponible sur toutes les plateformes où Phasmophobia est disponible. Si vous rencontrez des problèmes pour télécharger la mise à jour…"
-    },
-    "ru": {
-     "baslik": "Phasmophobia v0.20.0.0 — Заметки к обновлению «Resonance»",
-     "ozet": "Добро пожаловать обратно, «Охотники за привидениями»! Сегодня мы выпустили обновление «Resonance» для игры Phasmophobia. Обновление уже доступно на всех платформах, где доступна игра Phasmophobia. Если у вас возникнут проблемы с загрузкой обновления…"
-    }
-   },
-   "ceviri": true
   }
  ]
 }
