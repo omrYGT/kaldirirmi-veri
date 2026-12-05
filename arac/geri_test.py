@@ -1,0 +1,460 @@
+"""
+Kaldırır Mı? - FPS motoru geri testi
+-----------------------------------
+data/youtube/olcumler.json'daki gerçek ölçümleri FPS motorunun (site/fps_motoru.py = uygulamadaki
+lib/motor/fps_motoru.dart) tahminiyle karşılaştırır. Motor değişikliği önerileri SADECE bu düzenekte
+hatayı düşürdüğü gösterilirse kabul edilir.
+
+Sızıntı olmasın diye oyun katsayısı (k) yayin/oyunlar.json'dan ALINMAZ (oradaki k bu ölçümlerle
+hesaplandı); her ölçüm için topluluk_kalibrasyon'un yöntemiyle yeniden hesaplanır:
+  yok    kalibrasyonsuz: k hiç kullanılmaz (motor + 30 FPS tabanı, uygulamadaki k'siz oyun gibi)
+  oyun   oyun dışarıda: ölçümün OYUNUNUN bütün YouTube ölçümleri kalibrasyondan çıkarılır; o oyunun k'si
+         sadece elle ölçülmüş katsayıdan (data/oyun_katsayilari.json) gelebilir
+  video  video dışarıda: sadece ölçümün VİDEOSU çıkarılır (aynı oyunun başka videoları k'ye katkı verir).
+         Aynı videonun öbür ayarları aynı kart/işlemciyle ölçüldüğü için onlar da dışarıda kalır.
+Uygulamadaki gibi: topluluk k'si varsa o, yoksa elle ölçülmüş k, o da yoksa k yok.
+Kullanıcı bildirimleri (Supabase) şu an hiçbir oyunda yok (topluluk_katsayilari.json: "kullanici": 0); olunca
+bu düzeneğe ayrıca eklenmeli.
+
+Değerlendirilen ölçümler: ölçekleme / FG / RT / DLSS 5 kapalı, 1080p ya da 1440p (motor 4K hesaplamıyor),
+otomatik ya da elle onaylı ("--kontrol" ile "kontrol" işaretliler de), FPS sınırına takılı olmayan,
+oyunu ve parçaları tanınan ölçümler.
+
+Adaylar (motor dosyaları DEĞİŞMEZ; parametreli kopya `ham` üzerinde denenir):
+  a) yumuşak CPU tavanı: min(gpu, cpu) yerine (gpu^-p + cpu^-p)^(-1/p)
+  b) kademeli VRAM cezası: eksik VRAM oranıyla artan çarpan (eski: iki basamak)
+  c) çözünürlük ve ayar çarpanları en küçük karelerle (video sabit etkili, mevcut sabitlere doğru ridge),
+     oyun bazında çapraz doğrulama: her oyun, kendisi hiç görülmeden öğrenilen çarpanlarla tahmin edilir.
+Karar kuralı: en az EN_AZ_OLCUM ölçüm ve EN_AZ_OYUN oyun; medyan yüzde hata hem "yok" hem "video" modunda
+en az KABUL_PUAN puan düşmeli ve oyunlar yeniden örneklenerek (bootstrap) bulunan %95 aralığın üst ucu 0'ın
+altında olmalı.
+
+Kullanım:  python arac/geri_test.py [--kontrol] [--yaz]
+           --yaz: raporu data/rapor/geri_test.md'ye de yazar
+"""
+import argparse
+import copy
+import json
+import math
+import os
+import random
+import statistics
+import sys
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(KOK, "site"))
+sys.path.insert(0, os.path.join(KOK, "motor"))
+import fps_motoru as F  # noqa: E402
+import topluluk_kalibrasyon as TK  # noqa: E402
+
+OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
+RAPOR = os.path.join(KOK, "data", "rapor", "geri_test.md")
+ONAYLI = ("otomatik", "onayli")
+# Etiketi olcumler.json'da tutulmadığı için elle bulunan, değerlendirmeye girmemesi gereken eski kayıtlar
+HARIC = {("M_IrGHVHlVE", 602): "1440p High / Low Textures: ön ayarı değiştirilmiş eski kayıt"}
+# Yanlış oyuna eşleşmiş videolar: hem değerlendirmeden hem kalibrasyon kaynağından çıkarılır
+HARIC_VIDEO = {
+    "tV8phil5HvQ": "Hell Let Loose: Vietnam ayrı bir oyun; listedeki Hell Let Loose'a (686810) yanlış eşleşmiş",
+    "fm_DnWSRPuQ": "Hell Let Loose: Vietnam ayrı bir oyun; listedeki Hell Let Loose'a (686810) yanlış eşleşmiş",
+}
+SINIF = ((100, "giriş (puan <100)"), (200, "orta (100-200)"), (math.inf, "üst (≥200)"))
+MODLAR = {"yok": "kalibrasyonsuz", "oyun": "oyun dışarıda", "video": "video dışarıda"}
+EN_AZ_OLCUM, EN_AZ_OYUN, KABUL_PUAN = 30, 10, 2.0
+BOOTSTRAP, TOHUM = 2000, 20261205
+RIDGE = 1.0          # log çarpan başına: mevcut sabit = 1 video içi karşılaştırma kadar ön bilgi
+KADEME = {"ultra": 1.0, "yuksek": 0.7, "orta": 0.4, "dusuk": 0.15}   # b) ayara göre VRAM duyarlılığı
+VARSAYILAN = {"p": None, "vram": None, "ayar": dict(F.AYAR), "coz": {1080: 1.0, 1440: F._coz_carpani(1440)}}
+PARAMETRE = (("ayar", "dusuk"), ("ayar", "orta"), ("ayar", "ultra"), ("coz", 1440))   # c) öğrenilenler
+
+
+# ------------------------------------------------------------------ parametreli motor
+def ham(o, pc, ayar, coz, P=VARSAYILAN):
+    """site/fps_motoru._ham'ın parametreli kopyası. P=VARSAYILAN iken birebir aynı sonucu verir
+    (test_geri_test.py bütün oyunlarda kontrol eder). -> (fps, sınırlayan, vram_az)"""
+    g, c, r = pc["gpu"], pc["cpu"], pc["ram"]
+    mn = F._gereksinim(o.get("min"))
+    rec = F._gereksinim(o.get("oner")) if o.get("oner") else None
+    ek = o.get("ek") or {}
+    ek_gpu, ek_tum = float(ek.get("gpu", 1.0)), float(ek.get("tum", 1.0))
+
+    rec_gpu = rec["gpu"] if rec and (rec["gpu"] or 0) > 0 else None
+    min_gpu = mn["gpu"] if (mn["gpu"] or 0) > 0 else None
+    if rec_gpu is not None and min_gpu is not None:
+        rec_s = min(rec_gpu, min_gpu * F._MAKS_ORAN)
+        gpu_fps = F._K_IKISI * (g / rec_s) ** (F._US / 2) * (g / min_gpu) ** (F._US / 2)
+    elif rec_gpu is not None:
+        gpu_fps = F._K_ONER * (g / rec_gpu) ** F._US
+    elif min_gpu is not None:
+        gpu_fps = F._K_MIN * (g / min_gpu) ** F._US
+    else:
+        gpu_fps = F._K_MIN * (g / F._BILGISIZ_GPU) ** F._US
+    gpu_fps *= (o.get("k") if o.get("k") is not None else 1.0) * ek_gpu * P["coz"].get(coz, 1.0)
+
+    cpu_tavan = None
+    if rec and rec["cpu"] is not None and rec["cpu"] > 0:
+        cpu_tavan = 100 * c / rec["cpu"]
+    elif mn["cpu"] is not None and mn["cpu"] > 0:
+        cpu_tavan = 60 * c / mn["cpu"]
+
+    fps = gpu_fps * P["ayar"][ayar]
+    sinir = "gpu"
+    if cpu_tavan is not None:
+        if P["p"]:                       # a) yumuşak minimum
+            sinir = "cpu" if cpu_tavan < fps else "gpu"
+            fps = (fps ** -P["p"] + cpu_tavan ** -P["p"]) ** (-1 / P["p"])
+        elif fps > cpu_tavan:
+            fps, sinir = cpu_tavan, "cpu"
+    fps *= ek_tum
+
+    hedef_ram = rec["ram"] if rec and rec["ram"] is not None else mn["ram"]
+    if hedef_ram is not None and r < hedef_ram:
+        if mn["ram"] is not None and r < mn["ram"]:
+            fps *= 0.55
+            sinir = "ram"
+        else:
+            fps *= 0.97 if r >= 16 else 0.88
+
+    vram_az = False
+    v = pc["vram"] - F._vram_eki(coz)
+    if pc["vram"] > 0:
+        min_v, rec_v = mn["vram"], (rec["vram"] if rec else None)
+        if P["vram"] is not None:        # b) kademeli: eksik oranı x ayar duyarlılığı x ölçek
+            hedef = rec_v if rec_v is not None else min_v
+            if hedef and v < hedef:
+                fps *= max(0.4, 1 - P["vram"] * KADEME[ayar] * (hedef - v) / hedef)
+                vram_az = ayar in ("ultra", "yuksek")
+        elif min_v is not None and v < min_v:
+            fps *= F._VRAM_MIN[ayar]
+            vram_az = ayar != "dusuk"
+        elif rec_v is not None and v < rec_v:
+            fps *= F._VRAM_REC[ayar]
+            vram_az = ayar in ("ultra", "yuksek")
+    return fps, sinir, vram_az
+
+
+def tahmin(o, pc, ayar="yuksek", coz=1080, P=VARSAYILAN):
+    """site/fps_motoru.tahmin'in parametreli kopyası (30 FPS tabanı ve Dart yuvarlaması dahil)."""
+    taban = 1.0
+    if o.get("k") is None and F.karsilar(pc, F._gereksinim(o.get("min"))):
+        dusuk = ham(o, pc, "dusuk", 1080, P)[0]
+        if 0 < dusuk < 30:
+            taban = 30 / dusuk
+    fps, sinir, _ = ham(o, pc, ayar, coz, P)
+    return max(1, min(999, int(math.floor(fps * taban + 0.5)))), sinir
+
+
+# ------------------------------------------------------------------ veri
+class Veri:
+    def __init__(self, olcumler=None, oyunlar=None, parcalar=None, elle=None):
+        def oku(yol):
+            with open(yol, encoding="utf-8") as f:
+                return json.load(f)
+        self.olcumler = olcumler if olcumler is not None else oku(OLCUMLER)
+        oyunlar = oyunlar if oyunlar is not None else oku(os.path.join(KOK, "yayin", "oyunlar.json"))
+        parcalar = parcalar if parcalar is not None else oku(os.path.join(KOK, "yayin", "parcalar.json"))
+        self.elle = elle if elle is not None else (oku(TK.ELLE) if os.path.exists(TK.ELLE) else {})
+        self.oyun = {o["id"]: o for o in oyunlar}
+        self.gpu = {g["ad"]: g for g in parcalar.get("gpu", [])}
+        self.cpu = {c["ad"]: c for c in parcalar.get("cpu", [])}
+        self.eski = parcalar.get("eskiAdlar") or {}
+
+    def parca(self, tablo, ad):
+        return tablo.get(self.eski.get(ad, ad)) if ad else None
+
+
+def kalibrasyon_kaynagi(olcumler, haric=True):
+    """topluluk_kalibrasyon.youtube_gruplari'nın seçtiği ölçümler (aynı koşul; test_geri_test kontrol eder).
+    haric: yanlış oyuna eşleşmiş videolar (HARIC_VIDEO) çıkarılır; False iken üretimdeki seçimin aynısı."""
+    return [k for k in olcumler
+            if (not (haric and k.get("video") in HARIC_VIDEO) and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+                and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli")
+                and k.get("durum") in ("otomatik", "onayli")
+                and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in TK.AYAR)]
+
+
+def secim(veri, kontrol=False):
+    """-> (değerlendirilecekler, [(ölçüm, dışlanma nedeni)])"""
+    durumlar = ONAYLI + (("kontrol",) if kontrol else ())
+    secilen, dislanan = [], []
+    for k in veri.olcumler:
+        o = veri.oyun.get(k.get("oyun_id"))
+        g, c = veri.parca(veri.gpu, k.get("gpu")), veri.parca(veri.cpu, k.get("cpu"))
+        if k.get("video") in HARIC_VIDEO:
+            neden = HARIC_VIDEO[k["video"]]
+        elif (k.get("video"), k.get("bas")) in HARIC:
+            neden = HARIC[(k["video"], k["bas"])]
+        elif k.get("olcekleme") != "kapali" or k.get("fg") or k.get("rt") or k.get("dlss5"):
+            neden = "ölçekleme / FG / RT / DLSS 5 açık"
+        elif k.get("cozunurluk") not in (1080, 1440):
+            neden = f"{k.get('cozunurluk')}p: motor sadece 1080p ve 1440p hesaplıyor"
+        elif k.get("durum") not in durumlar:
+            neden = f"durum: {k.get('durum')}"
+        elif k.get("sinirli"):
+            neden = "oyunun FPS sınırına takılı"
+        elif k.get("ayar") not in F.AYAR or not k.get("fps"):
+            neden = "ayar ya da FPS yok"
+        elif not o or not g or not c:
+            neden = "oyun / ekran kartı / işlemci tanınmadı"
+        else:
+            secilen.append({"video": k["video"], "bas": k["bas"], "oyun_id": o["id"], "o": o, "g": g, "c": c,
+                            "ram": k.get("ram") or 16, "ayar": k["ayar"], "coz": k["cozunurluk"],
+                            "fps": float(k["fps"])})
+            continue
+        dislanan.append((k, neden))
+    return secilen, dislanan
+
+
+def katsayilar(veri, kaynak, P=VARSAYILAN):
+    """topluluk_kalibrasyon.katsayilari_hesapla'nın (sadece YouTube grupları) parametreli motorla aynısı.
+    -> {appid: k}"""
+    toplam = {}
+    for k in kaynak:
+        o = veri.oyun.get(k["oyun_id"])
+        g, c = veri.parca(veri.gpu, k["gpu"]), veri.parca(veri.cpu, k["cpu"])
+        if not o or not g or not c or float(k["fps"]) <= 0:
+            continue
+        f, sin, _ = ham({**o, "k": None}, F.pc_olustur(g, c, float(k.get("ram") or 16)), k["ayar"], 1080, P)
+        if sin != "gpu" or f <= 0:
+            continue
+        oran = float(k["fps"]) / f
+        if TK.ORAN_SINIRI[0] <= oran <= TK.ORAN_SINIRI[1]:
+            toplam.setdefault(o["id"], []).append((math.log(oran), TK.YT_AGIRLIK))
+    sonuc = {}
+    for appid, liste in toplam.items():
+        k0 = veri.elle.get(str(appid))
+        k = TK._agirlikli(k0 or 1.0, TK.ON_AGIRLIK_ELLE if k0 else TK.ON_AGIRLIK_YOK, liste)
+        sonuc[appid] = round(min(TK.SINIR[1], max(TK.SINIR[0], k)), 3)
+    return sonuc
+
+
+def oyun_katsayisi(veri, kaynak, s, mod, P, onbellek):
+    """Ölçüm s'nin oyunu için uygulamanın kullanacağı k (sızıntısız). None = k yok."""
+    if mod == "yok":
+        return None
+    alan = "oyun_id" if mod == "oyun" else "video"
+    anahtar = (alan, s[alan])
+    if anahtar not in onbellek:
+        onbellek[anahtar] = katsayilar(veri, [k for k in kaynak if k[alan] != s[alan]], P)
+    k = onbellek[anahtar].get(s["oyun_id"])
+    return k if k is not None else veri.elle.get(str(s["oyun_id"]))
+
+
+def gpu_sinifi(g):
+    return next(ad for ust, ad in SINIF if g["puan"] < ust)
+
+
+def degerlendir(veri, secilen, kaynak, mod, P=VARSAYILAN):
+    """Her ölçüm için tahmin ve yüzde hata ((tahmin - ölçüm) / ölçüm)."""
+    onbellek, satirlar = {}, []
+    for s in secilen:
+        k = oyun_katsayisi(veri, kaynak, s, mod, P, onbellek)
+        t, sinir = tahmin({**s["o"], "k": k}, F.pc_olustur(s["g"], s["c"], float(s["ram"])), s["ayar"], s["coz"], P)
+        satirlar.append({**s, "k": k, "tahmin": t, "sinir": sinir, "hata": 100 * (t - s["fps"]) / s["fps"]})
+    return satirlar
+
+
+# ------------------------------------------------------------------ ölçütler
+def ozet(satirlar):
+    if not satirlar:
+        return None
+    ape = [abs(s["hata"]) for s in satirlar]
+    return {"n": len(ape), "medyan": statistics.median(ape), "ort": statistics.fmean(ape),
+            "yirmi": 100 * sum(a <= 20 for a in ape) / len(ape),
+            "egilim": statistics.median(s["hata"] for s in satirlar)}
+
+
+KIRILIM = (
+    ("Çözünürlük", lambda s: f"{s['coz']}p"),
+    ("Ayar", lambda s: s["ayar"]),
+    ("GPU sınıfı", lambda s: gpu_sinifi(s["g"])),
+    ("Laptop / masaüstü", lambda s: "laptop" if s["g"].get("laptop") else "masaüstü"),
+    ("Oyun kalibrasyonu", lambda s: "kalibreli (k var)" if s["k"] is not None else "kalibresiz (k yok)"),
+)
+
+
+def bootstrap(taban, aday, tekrar=BOOTSTRAP, tohum=TOHUM):
+    """Oyunlar yeniden örneklenerek medyan yüzde hata farkının (aday - taban) %95 aralığı. Az oyunda None."""
+    oyunlar = sorted({s["oyun_id"] for s in taban})
+    if len(oyunlar) < 2:
+        return None
+    grup = {o: [(abs(t["hata"]), abs(a["hata"])) for t, a in zip(taban, aday) if t["oyun_id"] == o] for o in oyunlar}
+    rnd = random.Random(tohum)
+    farklar = []
+    for _ in range(tekrar):
+        cift = [x for _ in oyunlar for x in grup[rnd.choice(oyunlar)]]
+        farklar.append(statistics.median(a for _, a in cift) - statistics.median(t for t, _ in cift))
+    farklar.sort()
+    return farklar[int(0.025 * tekrar)], farklar[int(0.975 * tekrar) - 1]
+
+
+def karar(n, oyun_sayisi, d_yok, d_video, aralik):
+    if n < EN_AZ_OLCUM or oyun_sayisi < EN_AZ_OYUN:
+        return f"karar verilemez: veri az ({n} ölçüm / {oyun_sayisi} oyun; en az {EN_AZ_OLCUM} / {EN_AZ_OYUN})"
+    if d_yok <= -KABUL_PUAN and d_video <= -KABUL_PUAN and aralik and aralik[1] < 0:
+        return "KABUL"
+    return "ret"
+
+
+# ------------------------------------------------------------------ c) çarpanları öğren
+def _coz(A, b):
+    """Küçük doğrusal sistem (Gauss, kısmi pivot)."""
+    n = len(b)
+    M = [list(A[i]) + [b[i]] for i in range(n)]
+    for i in range(n):
+        p = max(range(i, n), key=lambda r: abs(M[r][i]))
+        M[i], M[p] = M[p], M[i]
+        for r in range(n):
+            if r != i and M[r][i]:
+                f = M[r][i] / M[i][i]
+                M[r] = [x - f * y for x, y in zip(M[r], M[i])]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+
+def carpan_ogren(secilen, P0=VARSAYILAN, ridge=RIDGE):
+    """Ayar (düşük/orta/ultra; yüksek = 1) ve 1440p (1080p = 1) çarpanları. Model, GPU sınırlı ölçümlerde:
+    log(ölçüm / tahmin) + log(mevcut çarpanlar) = video etkisi + log(gerçek çarpanlar).
+    Video etkisi (oyun katsayısı, kart puanı hatası) video içinde ortalama çıkarılarak atılır; çarpanları
+    sadece AYNI videodaki farklı ayar/çözünürlük ölçümleri belirler. Ridge mevcut sabite doğru çeker:
+    karşılaştırması olmayan çarpan mevcut değerinde kalır. -> (P, {parametre: destekleyen video sayısı})"""
+    videolar = {}
+    for s in secilen:
+        f, sin, _ = ham({**s["o"], "k": None}, F.pc_olustur(s["g"], s["c"], float(s["ram"])), s["ayar"], s["coz"], P0)
+        if sin != "gpu" or f <= 0:
+            continue
+        y = math.log(s["fps"] / f) + math.log(P0["ayar"][s["ayar"]]) + math.log(P0["coz"][s["coz"]])
+        x = [1.0 if s[t] == d else 0.0 for t, d in PARAMETRE]
+        videolar.setdefault(s["video"], []).append((y, x))
+    n = len(PARAMETRE)
+    A = [[ridge if i == j else 0.0 for j in range(n)] for i in range(n)]
+    b0 = [math.log(P0[t][d]) for t, d in PARAMETRE]
+    b = [ridge * v for v in b0]
+    destek = {f"{t}:{d}": 0 for t, d in PARAMETRE}
+    for satirlar in videolar.values():
+        if len(satirlar) < 2:
+            continue
+        my = statistics.fmean(y for y, _ in satirlar)
+        mx = [statistics.fmean(x[j] for _, x in satirlar) for j in range(n)]
+        for y, x in satirlar:
+            xd = [x[j] - mx[j] for j in range(n)]
+            for i in range(n):
+                b[i] += xd[i] * (y - my)
+                for j in range(n):
+                    A[i][j] += xd[i] * xd[j]
+        for j, (t, d) in enumerate(PARAMETRE):
+            if len({x[j] for _, x in satirlar}) > 1:
+                destek[f"{t}:{d}"] += 1
+    beta = _coz(A, b)
+    P = copy.deepcopy(P0)
+    for (t, d), v in zip(PARAMETRE, beta):
+        P[t][d] = round(math.exp(v), 4)
+    return P, destek
+
+
+def capraz_dogrulama(veri, secilen, kaynak, mod):
+    """Oyun bazında: her oyunun ölçümleri, o oyun hiç görülmeden öğrenilen çarpanlarla tahmin edilir."""
+    satirlar = []
+    for oyun in sorted({s["oyun_id"] for s in secilen}):
+        P, _ = carpan_ogren([s for s in secilen if s["oyun_id"] != oyun])
+        satirlar += degerlendir(veri, [s for s in secilen if s["oyun_id"] == oyun], kaynak, mod, P)
+    sira = {(s["video"], s["bas"]): i for i, s in enumerate(secilen)}
+    return sorted(satirlar, key=lambda s: sira[(s["video"], s["bas"])])
+
+
+# ------------------------------------------------------------------ rapor
+def _y(x, isaret=False):
+    return "—" if x is None else (f"{x:+.1f}" if isaret else f"{x:.1f}")
+
+
+def _ozet_satiri(ad, o):
+    return (f"| {ad} | {o['n']} | {_y(o['medyan'])} | {_y(o['ort'])} | {_y(o['yirmi'])} | {_y(o['egilim'], True)} |"
+            if o else f"| {ad} | 0 | | | | |")
+
+
+def kirilim_tablosu(satirlar):
+    t = ["| | Ölçüm | Medyan %hata | Ortalama %hata (MAPE) | %20 içinde (%) | Eğilim (medyan, + = fazla tahmin) |",
+         "|---|---|---|---|---|---|", _ozet_satiri("**Tümü**", ozet(satirlar))]
+    for baslik, anahtar in KIRILIM:
+        gruplar = {}
+        for s in satirlar:
+            gruplar.setdefault(anahtar(s), []).append(s)
+        for ad in sorted(gruplar):
+            t.append(_ozet_satiri(f"{baslik}: {ad}", ozet(gruplar[ad])))
+    return t
+
+
+def aday_satiri(ad, taban, aday, degisen):
+    ty, tv = ozet(taban["yok"]), ozet(taban["video"])
+    ay, av = ozet(aday["yok"]), ozet(aday["video"])
+    d_yok, d_video = ay["medyan"] - ty["medyan"], av["medyan"] - tv["medyan"]
+    aralik = bootstrap(taban["video"], aday["video"])
+    oyunlar = len({s["oyun_id"] for s in taban["video"]})
+    return (f"| {ad} | {degisen} | {_y(ay['medyan'])} ({_y(d_yok, True)}) | {_y(av['medyan'])} ({_y(d_video, True)}) | "
+            f"{_y(av['ort'] - tv['ort'], True)} | {_y(av['yirmi'] - tv['yirmi'], True)} | "
+            f"{'—' if not aralik else f'{aralik[0]:+.1f} … {aralik[1]:+.1f}'} | "
+            f"{karar(ty['n'], oyunlar, d_yok, d_video, aralik)} |")
+
+
+def rapor(veri, kontrol=False):
+    secilen, dislanan = secim(veri, kontrol)
+    kaynak = kalibrasyon_kaynagi(veri.olcumler)
+    taban = {m: degerlendir(veri, secilen, kaynak, m) for m in MODLAR}
+    oyunlar = sorted({s["oyun_id"] for s in secilen})
+    r = ["# FPS motoru geri testi", "",
+         f"Değerlendirilen: **{len(secilen)} ölçüm, {len(oyunlar)} oyun, {len({s['video'] for s in secilen})} video** "
+         f"(olcumler.json'da {len(veri.olcumler)}; \"kontrol\" işaretliler {'dahil' if kontrol else 'hariç'}). "
+         f"Kalibrasyon kaynağı: {len(kaynak)} YouTube ölçümü (kullanıcı bildirimi yok). "
+         f"Karar için en az {EN_AZ_OLCUM} ölçüm ve {EN_AZ_OYUN} oyun gerekir.", ""]
+    for m, ad in MODLAR.items():
+        r += [f"## {ad.capitalize()} ({m})", ""] + kirilim_tablosu(taban[m]) + [""]
+
+    r += ["## Ölçüm ölçüm", "", "| Video | Oyun | Kart | Çöz. | Ayar | Ölçüm | Tahmin (yok) | Hata | Tahmin (video) | k | Hata | Sınır |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for y, v in zip(taban["yok"], taban["video"]):
+        r.append(f"| {y['video']} | {y['o']['ad'][:24]} | {y['g']['ad']} | {y['coz']} | {y['ayar']} | {y['fps']:.0f} | "
+                 f"{y['tahmin']} | {_y(y['hata'], True)} | {v['tahmin']} | {v['k'] if v['k'] is not None else '—'} | "
+                 f"{_y(v['hata'], True)} | {v['sinir']} |")
+    r += ["", "Dışlananlar:", ""] + [f"- {k['video']} {k.get('cozunurluk')}p {k.get('ayar')}: {n}" for k, n in dislanan]
+
+    r += ["", "## Adaylar", "",
+          "Medyan %hata ve parantez içinde değişimi (puan; eksi = iyileşme). Diğer sütunlar \"video dışarıda\" modunda. "
+          "%95 aralık: oyunlar yeniden örneklenerek medyan farkın aralığı (video modu).", "",
+          "| Aday | Tahmini değişen ölçüm | Medyan (yok) | Medyan (video) | MAPE farkı | %20 içi farkı | %95 aralık | Karar |",
+          "|---|---|---|---|---|---|---|---|"]
+    adaylar = [(f"a) yumuşak CPU tavanı, p={p}", {**VARSAYILAN, "p": p}) for p in range(3, 9)]
+    adaylar += [(f"b) kademeli VRAM cezası, ölçek={x}", {**VARSAYILAN, "vram": x}) for x in (0.25, 0.5, 0.75, 1.0)]
+    for ad, P in adaylar:
+        aday = {m: degerlendir(veri, secilen, kaynak, m, P) for m in ("yok", "video")}
+        degisen = sum(a["tahmin"] != t["tahmin"] for a, t in zip(aday["yok"], taban["yok"]))
+        r.append(aday_satiri(ad, taban, aday, degisen))
+    cv = {m: capraz_dogrulama(veri, secilen, kaynak, m) for m in ("yok", "video")}
+    degisen = sum(a["tahmin"] != t["tahmin"] for a, t in zip(cv["yok"], taban["yok"]))
+    r.append(aday_satiri("c) öğrenilen çarpanlar (oyun bazında çapraz doğrulama)", taban, cv, degisen))
+
+    P, destek = carpan_ogren(secilen)
+    r += ["", "### c) Çarpanlar: mevcut ve bütün veriyle öğrenilen", "",
+          "| Çarpan | Mevcut | Öğrenilen | Destekleyen video (aynı videoda karşılaştırma) |", "|---|---|---|---|"]
+    for t, d in PARAMETRE:
+        r.append(f"| {t} {d} | {VARSAYILAN[t][d]} | {P[t][d]} | {destek[f'{t}:{d}']} |")
+    r += ["", "Oyun bazında çapraz doğrulamada her katman:", ""]
+    for oyun in oyunlar:
+        Pk, _ = carpan_ogren([s for s in secilen if s["oyun_id"] != oyun])
+        r.append(f"- {veri.oyun[oyun]['ad'][:30]} dışarıda: " +
+                 ", ".join(f"{t} {d} = {Pk[t][d]}" for t, d in PARAMETRE))
+    return "\n".join(r)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--kontrol", action="store_true", help='"kontrol" işaretli ölçümler de dahil')
+    ap.add_argument("--yaz", action="store_true", help="raporu data/rapor/geri_test.md'ye de yaz")
+    a = ap.parse_args()
+    metin = rapor(Veri(), a.kontrol)
+    print(metin)
+    if a.yaz:
+        os.makedirs(os.path.dirname(RAPOR), exist_ok=True)
+        with open(RAPOR, "w", encoding="utf-8") as f:
+            f.write(metin + "\n")
+
+
+if __name__ == "__main__":
+    main()

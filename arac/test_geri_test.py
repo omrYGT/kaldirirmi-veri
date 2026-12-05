@@ -1,0 +1,190 @@
+"""
+arac/geri_test.py'nin kendisinin doğruluğu: parametreli motor varsayılan ayarlarla site/fps_motoru ile birebir
+aynı mı, kalibrasyon topluluk_kalibrasyon ile aynı mı, sızıntı var mı, en küçük kareler bilinen çarpanları
+buluyor mu, karar kuralı. Ağa çıkmaz.  Kullanım:  python arac/test_geri_test.py
+"""
+import json
+import math
+import os
+import random
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import geri_test as G  # noqa: E402
+
+F, TK = G.F, G.TK
+
+
+class Ortak(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.veri = G.Veri()
+        cls.oyunlar = list(cls.veri.oyun.values())
+        g, c = cls.veri.gpu, cls.veri.cpu
+        cls.gpular = [g[a] for a in ("GTX 1650", "GTX 1060 6GB", "RTX 3060 12GB", "RTX 4060", "RTX 5070", "RTX 5090")]
+        cls.gpular.append(next(x for x in g.values() if x.get("laptop") and x.get("watt")))
+        cls.cpular = [c["AMD Ryzen 7 9800X3D"], c["Intel Core i5-12600KF"],
+                      min(c.values(), key=lambda x: x["puan"])]
+
+
+class MotorAyni(Ortak):
+    def test_varsayilan_parametreler_site_motoruyla_birebir(self):
+        farklar = []
+        for gpu in self.gpular:
+            for cpu in self.cpular:
+                for ram in (8, 16):
+                    pc = F.pc_olustur(gpu, cpu, ram, 60 if gpu.get("laptop") else None)
+                    for o in self.oyunlar:
+                        for ayar in F.AYAR_SIRA:
+                            for coz in (1080, 1440):
+                                if F._ham(o, pc, ayar, coz) != G.ham(o, pc, ayar, coz):
+                                    farklar.append(("ham", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz))
+                                for k in (None, 0.8):
+                                    ok = {**o, "k": k}
+                                    if F.tahmin(ok, pc, ayar, coz) != G.tahmin(ok, pc, ayar, coz):
+                                        farklar.append(("tahmin", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz, k))
+        if farklar:
+            self.fail(f"{len(farklar)} fark, ilk 10: {farklar[:10]}")
+
+    def test_yumusak_minimum(self):
+        """Yumuşak minimum hiçbir zaman sert minimumdan büyük değil; p büyüdükçe ona yaklaşır."""
+        pc = F.pc_olustur(self.gpular[3], self.cpular[2], 16)
+        oranlar = {3: [], 60: []}
+        for o in self.oyunlar:
+            sert = G.ham(o, pc, "yuksek", 1080)[0]
+            for p in oranlar:
+                oranlar[p].append(G.ham(o, pc, "yuksek", 1080, {**G.VARSAYILAN, "p": p})[0] / sert)
+        self.assertLessEqual(max(oranlar[3] + oranlar[60]), 1 + 1e-12)
+        self.assertGreater(min(oranlar[60]), 0.98)
+        self.assertLess(min(oranlar[3]), 0.85, "dengeli sistemde belirgin düşüş (tam dengede 2^(-1/3) = 0.79)")
+        self.assertGreaterEqual(min(oranlar[3]), 2 ** (-1 / 3) - 1e-12)
+
+
+class KalibrasyonAyni(Ortak):
+    def test_kaynak_ve_katsayilar_uretimle_ayni(self):
+        with tempfile.TemporaryDirectory() as d:
+            ayar = os.path.join(d, "ayar.json")
+            with open(ayar, "w", encoding="utf-8") as f:
+                json.dump({"kalibrasyona_kat": True}, f)
+            gruplar = TK.youtube_gruplari(G.OLCUMLER, ayar)
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler, haric=False)
+        self.assertEqual([(k["oyun_id"], k["gpu"], k["ayar"], k["fps"]) for k in kaynak],
+                         [(g["oyun_id"], g["gpu"], g["ayar"], g["fps"]) for g in gruplar])
+        parcalar = {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()),
+                    "eskiAdlar": self.veri.eski}
+        uretim = TK.katsayilari_hesapla(gruplar, self.oyunlar, parcalar, self.veri.elle)
+        self.assertTrue(uretim)
+        self.assertEqual(G.katsayilar(self.veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
+
+    def test_yanlis_eslesen_videolar_dislanir(self):
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
+        self.assertFalse([k for k in kaynak if k["video"] in G.HARIC_VIDEO])
+        secilen, dislanan = G.secim(self.veri, kontrol=True)
+        self.assertFalse([s for s in secilen if s["video"] in G.HARIC_VIDEO])
+
+
+class Sizinti(Ortak):
+    """Bir ölçümün kendi FPS'i (ve modda dışarıda kalanlar) kendi tahminini değiştirmemeli."""
+
+    def tahminler(self, olcumler, mod):
+        v = G.Veri(olcumler, self.oyunlar, {"gpu": list(self.veri.gpu.values()),
+                                           "cpu": list(self.veri.cpu.values())}, self.veri.elle)
+        secilen, _ = G.secim(v)
+        return {(s["video"], s["bas"]): s["tahmin"]
+                for s in G.degerlendir(v, secilen, G.kalibrasyon_kaynagi(v.olcumler), mod)}
+
+    def bozulmus(self, video, kat=3.0):
+        return [{**k, "fps": k["fps"] * kat} if k["video"] == video else dict(k) for k in self.veri.olcumler]
+
+    def test_video_ve_oyun_modunda_kendi_olcumu_kullanilmaz(self):
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
+        for video in sorted({k["video"] for k in kaynak}):
+            for mod in ("video", "oyun", "yok"):
+                once, sonra = self.tahminler(self.veri.olcumler, mod), self.tahminler(self.bozulmus(video), mod)
+                for a in once:
+                    if a[0] == video:
+                        self.assertEqual(once[a], sonra[a], (mod, a))
+
+    def test_video_modunda_ayni_oyunun_baska_videosu_kullanilir(self):
+        # COD MW4: 6W4rd158bzQ (GTX 1650) ve jOq6PtpQU3g (RTX 4060) birbirini kalibre eder
+        once, sonra = self.tahminler(self.veri.olcumler, "video"), self.tahminler(self.bozulmus("6W4rd158bzQ"), "video")
+        self.assertNotEqual(once[("jOq6PtpQU3g", 24)], sonra[("jOq6PtpQU3g", 24)])
+        once, sonra = self.tahminler(self.veri.olcumler, "oyun"), self.tahminler(self.bozulmus("6W4rd158bzQ"), "oyun")
+        self.assertEqual(once[("jOq6PtpQU3g", 24)], sonra[("jOq6PtpQU3g", 24)], "oyun modunda aynı oyun kullanılmaz")
+
+
+class Carpanlar(Ortak):
+    def sentetik(self, P_gercek, ayarlar, cozler=(1080,), video_sayisi=6, gurultu=0.0):
+        rnd = random.Random(1)
+        gpu, cpu = self.veri.gpu["GTX 1650"], self.veri.cpu["AMD Ryzen 7 9800X3D"]
+        pc = F.pc_olustur(gpu, cpu, 32)
+        oyunlar = [o for o in self.oyunlar if all(G.ham({**o, "k": None}, pc, a, c, P)[1] == "gpu"
+                                                    for a in F.AYAR for c in (1080, 1440)
+                                                    for P in (G.VARSAYILAN, P_gercek))][:video_sayisi]
+        secilen = []
+        for i, o in enumerate(oyunlar):
+            etki = math.exp(rnd.uniform(-0.5, 0.5))          # oyun katsayısı / kart hatası: video etkisi
+            for a in ayarlar:
+                for c in cozler:
+                    f = G.ham({**o, "k": None}, pc, a, c, P_gercek)[0] * etki * math.exp(rnd.gauss(0, gurultu))
+                    secilen.append({"video": f"v{i}", "bas": len(secilen), "oyun_id": o["id"], "o": o, "g": gpu,
+                                    "c": cpu, "ram": 32, "ayar": a, "coz": c, "fps": f})
+        return secilen
+
+    def test_bilinen_carpanlari_bulur(self):
+        P = {**G.VARSAYILAN, "ayar": {"dusuk": 1.8, "orta": 1.3, "yuksek": 1.0, "ultra": 0.7},
+             "coz": {1080: 1.0, 1440: 0.65}}
+        ogrenilen, destek = G.carpan_ogren(self.sentetik(P, F.AYAR_SIRA, (1080, 1440)), ridge=1e-9)
+        for t, d in G.PARAMETRE:
+            self.assertAlmostEqual(ogrenilen[t][d], P[t][d], places=3, msg=(t, d))
+        self.assertEqual(set(destek.values()), {6})
+
+    def test_karsilastirmasi_olmayan_carpan_mevcut_kalir(self):
+        P = {**G.VARSAYILAN, "ayar": {**F.AYAR, "orta": 1.4}}
+        ogrenilen, destek = G.carpan_ogren(self.sentetik(P, ("orta", "yuksek")))
+        self.assertGreater(ogrenilen["ayar"]["orta"], 1.3)
+        self.assertEqual((ogrenilen["ayar"]["ultra"], ogrenilen["coz"][1440]), (0.83, 0.71))
+        self.assertEqual(destek["ayar:ultra"], 0)
+
+    def test_tek_olcumlu_video_carpan_ogretmez(self):
+        P = {**G.VARSAYILAN, "ayar": {**F.AYAR, "ultra": 0.5}}
+        tekli = [s for s in self.sentetik(P, ("ultra",))]
+        self.assertEqual(G.carpan_ogren(tekli)[0]["ayar"]["ultra"], 0.83, "video etkisinden ayrılamaz")
+
+
+class Olcutler(unittest.TestCase):
+    def test_ozet(self):
+        s = [{"hata": h, "oyun_id": 1} for h in (-10, 5, 30, -50)]
+        o = G.ozet(s)
+        self.assertEqual((o["n"], o["medyan"], o["ort"], o["yirmi"], o["egilim"]), (4, 20.0, 23.75, 50.0, -2.5))
+        self.assertIsNone(G.ozet([]))
+
+    def test_bootstrap_ve_karar(self):
+        taban = [{"oyun_id": i % 5, "hata": 20.0} for i in range(40)]
+        iyi = [{"oyun_id": i % 5, "hata": 10.0} for i in range(40)]
+        self.assertEqual(G.bootstrap(taban, iyi), (-10.0, -10.0))
+        self.assertIsNone(G.bootstrap(taban[:1], iyi[:1]))
+        self.assertTrue(G.karar(29, 12, -5, -5, (-6, -4)).startswith("karar verilemez"))
+        self.assertTrue(G.karar(40, 9, -5, -5, (-6, -4)).startswith("karar verilemez"))
+        self.assertEqual(G.karar(40, 12, -5, -5, (-6, -4)), "KABUL")
+        self.assertEqual(G.karar(40, 12, -5, -1, (-6, -4)), "ret", "iki modda da iyileşmeli")
+        self.assertEqual(G.karar(40, 12, -5, -5, (-6, 0.5)), "ret", "aralık 0'ı içeriyorsa ret")
+
+    def test_gpu_sinifi(self):
+        self.assertEqual([G.gpu_sinifi({"puan": p}) for p in (37, 99, 100, 199, 200, 450)],
+                         ["giriş (puan <100)"] * 2 + ["orta (100-200)"] * 2 + ["üst (≥200)"] * 2)
+
+
+class Rapor(Ortak):
+    def test_rapor_uretilir(self):
+        r = G.rapor(self.veri)
+        for parca in ("## Kalibrasyonsuz (yok)", "## Oyun dışarıda (oyun)", "## Video dışarıda (video)",
+                      "GPU sınıfı", "Laptop / masaüstü", "Oyun kalibrasyonu", "a) yumuşak CPU tavanı, p=3",
+                      "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar", "Hell Let Loose: Vietnam"):
+            self.assertIn(parca, r)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
