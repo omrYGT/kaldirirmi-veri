@@ -1048,5 +1048,133 @@
   "pop": 14.178,
   "eklenme": "2026-12-05",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4252340,
+  "ad": "CPM 2",
+  "ucretsiz": true,
+  "turler": [
+   "Massively Multiplayer",
+   "Racing",
+   "Simulation",
+   "Sports",
+   "Free To Play",
+   "Early Access"
+  ],
+  "cikis_tarihi": "8 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4252340/d9416944e6c0252f063c14f228c3d60c536eca39/header.jpg?t=1795789786",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit\nProcessor: Intel Core i3-10100 / AMD Ryzen 3 3100 (4+ cores)\nMemory: 8 GB RAM\nGraphics: Intel Iris Xe / AMD Vega 8 (integrated) or NVIDIA GeForce GT 1030 / AMD Radeon RX 550 (2 GB)\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 7 GB available space\nSound Card:  Sound card compatible with DirectX® 9.0с",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i3-10100 / AMD Ryzen 3 3100 (4+ cores)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Intel Iris Xe / AMD Vega 8 (integrated) or NVIDIA GeForce GT 1030 / AMD Radeon RX 550 (2 GB)",
+     "directx": "Version 11",
+     "depolama": "7 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/11 64-bit\nProcessor: Intel Core i5-13400F / AMD Ryzen 5 7500F (6+ cores)\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1650 / RTX 3050 or better (4+ GB)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 7 GB available space\nSound Card:  Sound card compatible with DirectX® 9.0с",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i5-13400F / AMD Ryzen 5 7500F (6+ cores)",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1650 / RTX 3050 or better (4+ GB)",
+     "directx": "Version 12",
+     "depolama": "7 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-05",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3065940,
+  "ad": "Gallipoli",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Massively Multiplayer",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "20 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 5036,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065940/3ee3f9540ec1100225c9e3ab2f4028c133b0f226/header.jpg?t=1796378270",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-Bit\nProcessor: Intel Core i5-7400, AMD Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: NVIDIA GTX 1660 Super, RX 5600 XT, 6GB VRAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 30 GB available space\nAdditional Notes: SSD highly recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-Bit",
+     "islemci": "Intel Core i5-7400, AMD Ryzen 5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1660 Super, RX 5600 XT, 6GB VRAM",
+     "directx": "Version 11",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-Bit\nProcessor: Intel Core i5-11600K, AMD Ryzen 5 5600X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2070, AMD Radeon RX 6600 XT, 8GB VRAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 30 GB available space\nAdditional Notes: SSD highly recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-Bit",
+     "islemci": "Intel Core i5-11600K, AMD Ryzen 5 5600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2070, AMD Radeon RX 6600 XT, 8GB VRAM",
+     "directx": "Version 11",
+     "depolama": "30 GB available space"
+    }
+   }
+  },
+  "pop": 12.504,
+  "eklenme": "2026-12-05",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1962700,
+  "ad": "Subnautica 2",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Early Access"
+  ],
+  "cikis_tarihi": "14 May, 2026",
+  "yakinda": false,
+  "inceleme": 133007,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/cf46c832acedc2a1856b74fba9bc4d24f2a2c0fe/header_alt_assets_0.jpg?t=1796142494",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10/11\nProcessor: Intel Core i5-8400 / AMD Ryzen 5 2600\nMemory: 12 GB RAM\nGraphics: GeForce GTX 1660 6GB / RX 5500 XT 6GB\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 5 2600",
+     "ram": "12 GB RAM",
+     "ekran_karti": "GeForce GTX 1660 6GB / RX 5500 XT 6GB",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 11\nProcessor: Intel Core i7-13700 / AMD Ryzen 7 7700X\nMemory: 16 GB RAM\nGraphics: Geforce RTX 3070 8GB / RX 6700 XT 8GB\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i7-13700 / AMD Ryzen 7 7700X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Geforce RTX 3070 8GB / RX 6700 XT 8GB",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 16.77,
+  "eklenme": "2026-12-05",
+  "kaynak": "gunluk"
  }
 ]

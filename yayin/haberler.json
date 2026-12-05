@@ -1506,6 +1506,49 @@
    "ceviri": true
   },
   {
+   "id": "steam-1851095567569886",
+   "tur": "oyun",
+   "baslik": "Moon Sweepers 1.0.7 Yaması",
+   "ozet": "Moon Sweepers 1.0.7 Yama Güncellemesi 1.0.7, Steam Deck güncellemesidir: Artık oyundaki her şey (sohbet, kontrol ayarları, satranç, Ay haritası, inşa modu ve tüm menüler) yalnızca Deck’in kendi kumandalarıyla çalışıyor ve küçük ekranlardaki metinler…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567569886",
+   "tarih": 1796238123,
+   "kaynak": "Moon Sweepers",
+   "oyunId": 5335510,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Moon Sweepers 1.0.7 Patch",
+     "ozet": "Moon Sweepers 1.0.7 Patch Update 1.0.7 is the Steam Deck update: everything in the game now works with just the Deck's own controls (chat, changing controls, chess, the Moon map, the build mode and every menu), and text on small…"
+    },
+    "tr": {
+     "baslik": "Moon Sweepers 1.0.7 Yaması",
+     "ozet": "Moon Sweepers 1.0.7 Yama Güncellemesi 1.0.7, Steam Deck güncellemesidir: Artık oyundaki her şey (sohbet, kontrol ayarları, satranç, Ay haritası, inşa modu ve tüm menüler) yalnızca Deck’in kendi kumandalarıyla çalışıyor ve küçük ekranlardaki metinler…"
+    },
+    "es": {
+     "baslik": "Parche para Moon Sweepers 1.0.7",
+     "ozet": "Moon Sweepers 1.0.7: la actualización 1.0.7 es la actualización para Steam Deck: ahora todo en el juego funciona únicamente con los controles propios de la Deck (chat, cambio de controles, ajedrez, el mapa de la Luna, el modo de construcción y todos los menús), y el texto en pantallas pequeñas…"
+    },
+    "pt": {
+     "baslik": "Patch para Moon Sweepers 1.0.7",
+     "ozet": "Atualização 1.0.7 do Moon Sweepers: a atualização 1.0.7 é a versão para o Steam Deck: agora tudo no jogo funciona apenas com os controles do próprio Deck (bate-papo, alteração de controles, xadrez, o mapa da Lua, o modo de construção e todos os menus), e o texto em telas pequenas…"
+    },
+    "de": {
+     "baslik": "Moon Sweepers 1.0.7 Patch",
+     "ozet": "Moon Sweepers 1.0.7 Patch-Update 1.0.7 ist das Steam-Deck-Update: Alles im Spiel funktioniert nun ausschließlich mit den Deck-eigenen Steuerelementen (Chat, Steuerung anpassen, Schach, die Mondkarte, der Bau-Modus und alle Menüs), und der Text auf kleinen…"
+    },
+    "fr": {
+     "baslik": "Patch Moon Sweepers 1.0.7",
+     "ozet": "Moon Sweepers 1.0.7 – Mise à jour 1.0.7 : il s'agit de la mise à jour pour Steam Deck. Désormais, toutes les fonctionnalités du jeu fonctionnent uniquement avec les commandes propres à la console (chat, modification des commandes, échecs, carte de la Lune, mode construction et tous les menus), et le texte s'affiche correctement sur les petits…"
+    },
+    "ru": {
+     "baslik": "Патч «Moon Sweepers» 1.0.7",
+     "ozet": "Обновление 1.0.7 для Moon Sweepers — это обновление для Steam Deck: теперь всё в игре работает исключительно с помощью собственных элементов управления Deck (чат, настройка управления, шахматы, карта Луны, режим строительства и все меню), а текст на маленьком…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567568690",
    "tur": "oyun",
    "baslik": "Ejderha Tankı: T-34-85 (TPO-50) — Alevler!",
@@ -5106,48 +5149,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1849827110446112",
-   "tur": "oyun",
-   "baslik": "STEAM ÖDÜLLERİ",
-   "ozet": "Hayatta kalma oyunu mu? Kurtarma temalı nişancı oyunu mu? Suç simülatörü mü? Neden hepsini tek bir oyunda birleştirmeyelim? Bu yıl iki Steam Ödülleri kategorisinde desteğinizi çok takdir ederiz. Tarif Edilemez: Çöp konteynerlerini hazine arayışıyla didik didik aramaktan kendi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110446112",
-   "tarih": 1795525726,
-   "kaynak": "ROB RUN",
-   "oyunId": 4262460,
-   "dil": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "STEAM ÖDÜLLERİ",
-     "ozet": "Hayatta kalma oyunu mu? Kurtarma temalı nişancı oyunu mu? Suç simülatörü mü? Neden hepsini tek bir oyunda birleştirmeyelim? Bu yıl iki Steam Ödülleri kategorisinde desteğinizi çok takdir ederiz. Tarif Edilemez: Çöp konteynerlerini hazine arayışıyla didik didik aramaktan kendi…"
-    },
-    "en": {
-     "baslik": "STEAM AWARDS",
-     "ozet": "A survival game? A rescue-themed shooter? A crime simulator? Why not combine them all into a single game? We’d really appreciate your support in two Steam Awards categories this year. Indescribable: From scouring trash cans in search of treasure to…"
-    },
-    "es": {
-     "baslik": "PREMIOS STEAM",
-     "ozet": "¿Un juego de supervivencia? ¿Un juego de disparos con temática de rescate? ¿Un simulador de delitos? ¿Por qué no combinarlo todo en un solo juego? Este año, agradeceríamos mucho vuestro apoyo en dos categorías de los Premios Steam. Indescriptible: desde rebuscar minuciosamente en los contenedores de basura en busca de tesoros hasta..."
-    },
-    "pt": {
-     "baslik": "PRÊMIOS STEAM",
-     "ozet": "Um jogo de sobrevivência? Um jogo de tiro com tema de resgate? Um simulador de crime? Por que não juntar tudo isso em um único jogo? Agradecemos muito o seu apoio em duas categorias do Steam Awards deste ano. Indescritível: desde vasculhar minuciosamente lixeiras em busca de tesouros até..."
-    },
-    "de": {
-     "baslik": "STEAM-AUSZEICHNUNGEN",
-     "ozet": "Ein Survival-Spiel? Ein Shooter mit Rettungsthema? Ein Krimisimulator? Warum sollten wir nicht alles in einem einzigen Spiel vereinen? Wir würden uns sehr über eure Unterstützung in zwei Kategorien der diesjährigen Steam Awards freuen. Unbeschreiblich: Von der gründlichen Durchsuchung von Müllcontainern auf der Suche nach Schätzen bis hin zu…"
-    },
-    "fr": {
-     "baslik": "PRIX STEAM",
-     "ozet": "Un jeu de survie ? Un jeu de tir sur le thème du sauvetage ? Un simulateur de crime ? Pourquoi ne pas tout réunir dans un seul et même jeu ? Cette année, nous apprécierions énormément votre soutien dans deux catégories des Steam Awards. Indescriptible : passer son temps à fouiller les poubelles à la recherche de trésors plutôt que de…"
-    },
-    "ru": {
-     "baslik": "НАГРАДЫ STEAM",
-     "ozet": "Игра на выживание? Шутер на тему спасения? Симулятор преступлений? Почему бы не объединить всё это в одной игре? В этом году мы будем очень признательны за вашу поддержку в двух номинациях Steam Awards. Неописуемо: от тщательного обыска мусорных контейнеров в поисках сокровищ до собственного…"
-    }
-   },
-   "orijinal": "tr"
   }
  ]
 }
