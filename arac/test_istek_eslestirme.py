@@ -134,7 +134,8 @@ class IstenenOyunlar(unittest.TestCase):
             if "storesearch" in url:
                 aranan.append(url)
                 return {"items": ogeler(arama.get(url.split("term=")[1].split("&")[0], []))}
-            return {"success": 1, "query_summary": {"total_positive": 10, "total_negative": 0}}
+            appid = url.split("appids=")[1].split("&")[0]
+            return {appid: {"success": True, "data": {"recommendations": {"total": 10}}}}
 
         with mock.patch.object(G, "_supabase_cagir", return_value=[{"metin": m} for m in istekler]), \
                 mock.patch.object(G.S, "indir", side_effect=indir), mock.patch.object(G.time, "sleep"):
@@ -168,6 +169,32 @@ class IstenenOyunlar(unittest.TestCase):
         ist.assert_called_once()
         esl.assert_called_once()
         self.assertEqual(G.oku(G.ISTEKLER, {})["cozulen"], {"grid": 1307710})
+
+
+class Populerlik(unittest.TestCase):
+    def test_appdetails_yaniti(self):
+        yanitlar = {
+            "1": {"1": {"success": True, "data": {"recommendations": {"total": 3013}}}},
+            "2": {"2": {"success": True, "data": []}},  # bilgisi yok (ör. küçük uygulama)
+            "3": {"3": {"success": False}},
+            "4": None,  # ulaşılamadı
+        }
+        denemeler = []
+
+        def indir(url, deneme=5):
+            denemeler.append(deneme)
+            self.assertIn("filters=recommendations", url)
+            return yanitlar[url.split("appids=")[1].split("&")[0]]
+
+        with mock.patch.object(G.S, "indir", side_effect=indir), mock.patch.object(G.time, "sleep"):
+            self.assertEqual([G._inceleme_sayisi(i) for i in (1, 2, 3, 4)], [3013, 0, None, None])
+        self.assertEqual(set(denemeler), {1})  # tek deneme: Steam yanıt vermezse beklemez
+
+    def test_bir_kez_alinamazsa_o_calistirmada_bir_daha_sorulmaz(self):
+        with mock.patch.object(G, "_inceleme_sayisi", side_effect=[50, None, 70]) as sor:
+            p = G._populerlik_sorucu()
+            self.assertEqual([p(1), p(2), p(3), p(4)], [50, 0, 0, 0])
+        self.assertEqual(sor.call_count, 2)
 
 
 class GercekKayit(unittest.TestCase):

@@ -174,11 +174,38 @@ def steam_eslestir(metin, ogeler, inceleme_sayisi):
     return max(adaylar, key=lambda a: (sayilar[a], -adaylar.index(a)))
 
 
+POPULERLIK_URL = "https://store.steampowered.com/api/appdetails?appids={}&filters=recommendations&cc=tr&l=english"
+
+
 def _inceleme_sayisi(appid):
-    """Steam'deki toplam inceleme sayısı (steam_ek ile aynı adres); alınamazsa 0."""
+    """Steam'deki inceleme (tavsiye) sayısı: appdetails "recommendations.total" (steam_veri.oyun_detayi'deki
+    "inceleme" ile aynı alan). Bilgisi olmayan uygulamada 0, alınamazsa None. Tek deneme: bekleyip tekrar denemez.
+    (appreviews adresi bazı ağlardan Steam ana sayfasına yönlendiriyor; bu adres hafif ve her yerden çalışıyor.)"""
     time.sleep(BEKLEME)
-    ozet = steam_ek.inceleme_ozeti(S.indir(steam_ek.INCELEME_URL.format(appid), deneme=2))
-    return ozet[1] if ozet else 0
+    v = S.indir(POPULERLIK_URL.format(appid), deneme=1)
+    kayit = v.get(str(appid)) if isinstance(v, dict) else None
+    if not isinstance(kayit, dict) or not kayit.get("success"):
+        return None
+    veri = kayit.get("data")
+    return int(((veri if isinstance(veri, dict) else {}).get("recommendations") or {}).get("total") or 0)
+
+
+def _populerlik_sorucu():
+    """Bir çalıştırma boyunca kullanılan popülerlik sorgusu: bir kez alınamazsa o çalıştırmada bir daha sorulmaz
+    (adaylar Steam'in sırasıyla seçilir), böylece Steam yanıt vermezse iş uzamaz."""
+    calisiyor = [True]
+
+    def sor(appid):
+        if not calisiyor[0]:
+            return 0
+        n = _inceleme_sayisi(appid)
+        if n is None:
+            calisiyor[0] = False
+            print("Steam popülerlik bilgisi alınamadı; bu çalıştırmada adaylar Steam'in sırasıyla seçilecek")
+            return 0
+        return n
+
+    return sor
 
 
 def liste_adlari():
@@ -227,6 +254,7 @@ def istenen_oyunlar(bugun):
     ozet = _supabase_cagir("oyun_istekleri_ozeti", {"p_gun": 30}) or []
     adlar = liste_adlari() if ozet else {}
     bulunan, aranan, zaten = [], 0, 0
+    populerlik = _populerlik_sorucu()
     for satir in ozet:
         metin = (satir or {}).get("metin") or ""
         if not metin:
@@ -252,7 +280,7 @@ def istenen_oyunlar(bugun):
         time.sleep(BEKLEME)
         v = S.indir("https://store.steampowered.com/api/storesearch/?term="
                     + urllib.parse.quote(metin) + "&l=english&cc=TR") or {}
-        secilen = steam_eslestir(metin, v.get("items"), _inceleme_sayisi)
+        secilen = steam_eslestir(metin, v.get("items"), populerlik)
         if secilen:
             cozulen[metin] = secilen
             bulunamayan.pop(metin, None)
