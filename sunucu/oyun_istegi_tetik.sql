@@ -6,8 +6,9 @@
 --   -> Edge Function oyun_istegi_tetik_al() ile 30 dakikalık sırayı alırsa GitHub'da oyun_istegi.yml'i çalıştırır.
 -- GitHub token'ı burada YOK: sadece Edge Function'ın "GITHUB_TOKEN" secret'ında durur.
 
--- pg_net: veritabanından arka planda HTTP isteği (Supabase'in resmî eklentisi)
-create extension if not exists pg_net;
+-- pg_net: veritabanından arka planda HTTP isteği (Supabase'in resmî eklentisi). "extensions" şemasına kurulur
+-- (public'e kurulursa Supabase güvenlik denetimi uyarır). Fonksiyonları her durumda "net" şemasındadır.
+create extension if not exists pg_net with schema extensions;
 
 -- Son tetikleme zamanları. RLS açık ve politika yok: uygulama (anon) okuyamaz, yazamaz.
 create table if not exists public.tetikler (
