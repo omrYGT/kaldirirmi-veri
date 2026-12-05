@@ -1,1 +1,12 @@
-{}
+{
+ "aemADiJ-HO4": {
+  "sayi": 1,
+  "son": "2026-12-05",
+  "neden": "Gemini hatası: HTTP Error 503: Service Unavailable"
+ },
+ "fgmwmhGh7C0": {
+  "sayi": 1,
+  "son": "2026-12-05",
+  "neden": "Gemini hatası: 'NoneType' object has no attribute 'get'"
+ }
+}
