@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: ${{ steps.dagit.outputs.page_url }}
+      url: ${{ steps.dagit.outputs.page_url || steps.dagit2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +45,19 @@ jobs:
         with:
           path: _site
 
+      # GitHub Pages zaman zaman geçici hata veriyor ("Deployment failed, try again later", "Fetching artifact
+      # metadata failed"; 05.12 ve 06.12.2026). Site üretimi sağlam olduğu için 1 dk sonra bir kez tekrar denenir;
+      # ikinci deneme de olmazsa iş başarısız olur.
       - name: Yayınla
         id: dagit
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Geçici hatada bekle
+        if: ${{ steps.dagit.outcome == 'failure' }}
+        run: sleep 60
+
+      - name: Yayınla (ikinci deneme)
+        id: dagit2
+        if: ${{ steps.dagit.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
