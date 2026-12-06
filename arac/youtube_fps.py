@@ -61,9 +61,15 @@ HATALAR = os.path.join(KLASOR, "hatalar.json")
 KANALLAR = {
     "UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming",
 }
+# Kanal türü: listede yoksa "gpu"; CPU karşılaştırma kanalları için "cpu" (kimlikler doğrulanınca eklenir)
+KANAL_TUR = {}
 # Açıklamada işlemci yazmıyorsa kanalın test bilgisayarındaki işlemci (zWORMz'un videolarında hep bu)
 KANAL_ISLEMCI = {"UCYcVUqtQ0Bjl_h9qyWu969Q": "AMD Ryzen 7 9800X3D"}
 GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
+CPU_GUNLUK_SANIYE = 2 * 3600       # CPU videoları için günlük en fazla 2 saat video (toplam 7 saati aşmaz)
+CPU_GUNLUK_ISTEK = 6               # CPU videoları için günlük en fazla 6 Gemini isteği
+CPU_HEDEF_OLCUM = 30               # Bu hedefe (30+ ölçüm, 10+ oyun) ulaşınca CPU payı durur
+CPU_HEDEF_OYUN = 10
 KARE_HIZI = 0.2                    # Gemini'ye saniyede 0.2 kare (5 sn'de bir): FPS sayacı için yeterli, 5 kat az veri
 BOLUM_EN_FAZLA = 120               # bir bölümün en fazla ilk 2 dakikası gönderilir
 EN_KISA_BOLUM = 30                 # bundan kısa bölümler Gemini'ye hiç gönderilmez
@@ -472,6 +478,35 @@ class Eslestirici:
     def cpu_bul(self, metin):
         return self._parca(self.cpu, metin or "")
 
+    def cpular_basliktan(self, baslik):
+        """Başlıktaki tüm işlemcileri geçiş sırasına göre döndürür (uzun eşleşme kısayı örter)."""
+        t = " " + _parca_normal(baslik) + " "
+        bulunan = []   # [(bas, son, ad)]
+        for ad, p in self.cpu:
+            if not ad:
+                continue
+            for m in re.finditer(r"(?<!\S)" + re.escape(ad) + r"(?!\S)", t):
+                b, s = m.start(), m.end()
+                if any(not (s <= eb or b >= es) for eb, es, _ in bulunan):
+                    continue
+                bulunan.append((b, s, p["ad"]))
+        bulunan.sort(key=lambda x: x[0])
+        return list(dict.fromkeys(x[2] for x in bulunan))
+
+    def gpu_aciklamadan(self, aciklama):
+        """Açıklamadaki tek ekran kartını bulur (önce GPU:/Graphics: satırı, yoksa kart adı geçen satır)."""
+        a = aciklama or ""
+        for m in re.finditer(r"^(?:gpu|graphics(?: card)?|vga|video card)\s*[:\-–]\s*(.+)$", a, re.I | re.M):
+            g = self.gpu_basliktan(m.group(1))
+            if g:
+                return g
+        for satir in a.splitlines():
+            if re.search(r"\b(rtx|gtx|rx|arc|radeon|geforce)\b", satir, re.I):
+                g = self.gpu_basliktan(satir)
+                if g:
+                    return g
+        return None
+
 
 def baslik_ayir(baslik):
     """zWORMz kalıbı: 'RTX 3050 6GB | Cyberpunk 2077 - 1080p, 1440p - Low, Medium' -> (gpu kısmı, oyun kısmı)"""
@@ -651,6 +686,26 @@ class Gemini:
         self.gonderilen += sum(s_ - b for b, s_ in kesitler)
         return {"birden_fazla_gpu": bool(c.get("birden_fazla_gpu")), "bolumler": c.get("bolumler") or []}
 
+    def cpu_oku(self, video_id, bolumler, cpular):
+        """Yan yana CPU karşılaştırma bölümlerini TEK istekte okur; her panelin işlemci adı ve FPS okumaları."""
+        kesitler = [kesit(b) for b in bolumler]
+        adaylar = ", ".join(cpular)
+        istem = (
+            f"You are given {len(kesitler)} clips from a side-by-side PC CPU benchmark video, in order (clip 0 is the "
+            "first). Each clip tests one game on multiple CPUs side by side with the same graphics card. "
+            f"The CPUs compared in this video are: {adaylar}. "
+            "For EACH clip and EACH CPU panel on screen, identify the CPU label matching one of the given CPUs and "
+            "read the FPS shown in its performance overlay (MSI Afterburner / RivaTuner) at 5 different moments "
+            "spread across that clip (skip menus and loading screens). " + LOW1_ISTEM
+            + "Only report numbers you can actually read; if unreadable, use null. Never estimate or guess. "
+            f"Return exactly one entry per clip, with \"bolum\" numbered 0 to {len(kesitler) - 1} in clip order.\n"
+            'Answer ONLY with JSON: {"bolumler": [{"bolum": 0, "paneller": [{"cpu": "' + cpular[0] + '", '
+            '"okumalar": [{"t": 45, "fps": 112, "low1": 84}]}]}]}'
+        )
+        c = self._sor(video_id, istem, kesitler=kesitler)
+        self.gonderilen += sum(s_ - b for b, s_ in kesitler)
+        return {"bolumler": c.get("bolumler") or []}
+
 
 def _hata_ayrintisi(e):
     """Google'ın hata cevabından hangi sınırın dolduğunu çıkarır (ör. 'GenerateRequestsPerDay..., limit 250')."""
@@ -752,6 +807,8 @@ def sira_kontrol(kayitlar):
     """Aynı video + çözünürlük + ölçekleme içinde Düşük ≥ Orta ≥ Yüksek ≥ Ultra (±%5) olmalı."""
     gruplar = {}
     for k in kayitlar:
+        if k.get("tur") == "cpu":
+            continue
         gruplar.setdefault((k["video"], k["cozunurluk"], k["olcekleme"], k["fg"], k.get("dlss5", False)), []).append(k)
     for g in gruplar.values():
         g.sort(key=lambda k: SIRA[k["ayar"]])
@@ -773,11 +830,15 @@ def tekillestir(kayitlar):
         return KENAR_SIRA.get(k.get("kenar", "varsayilan"), 0), -k["fps"]
     en = {}
     for k in kayitlar:
-        a = (k["video"], k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"],
-             k.get("dlss5", False))
+        if k.get("tur") == "cpu":
+            a = ("cpu", k["video"], k["bas"], k.get("oyun_id"), k.get("cpu"), k["cozunurluk"], k["ayar"],
+                 k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"], k.get("dlss5", False))
+        else:
+            a = (k["video"], k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"],
+                 k.get("dlss5", False))
         if a not in en or sira(k) < sira(en[a]):
             en[a] = k
-    return sorted(en.values(), key=lambda k: (k["video"], k["bas"]))
+    return sorted(en.values(), key=lambda k: (k["video"], k["bas"], k.get("cpu") or ""))
 
 
 # ------------------------------------------------------------------ ana akış
@@ -900,6 +961,137 @@ def video_oku(gem, p, kanal_id, bugun):
     return s
 
 
+def cpu_video_mu(baslik):
+    """Başlık birden fazla işlemci karşılaştırması ('vs') içeriyor mu?"""
+    return bool(re.search(r"\bvs\.?\b", baslik or "", re.I))
+
+
+def cpu_bolumleri_ayir(aciklama, sure, esl, baslik=""):
+    """CPU karşılaştırma videosundaki oyun bölümlerini çıkarır (1080p, ölçeklemesiz, FG/RT/DLSS 5 kapalı)."""
+    satirlar = bolum_satirlari(aciklama)
+    if not satirlar:
+        return []
+    zamanli = {t for t, _ in satirlar}
+    genel = (baslik or "") + "\n" + "\n".join(
+        s for s in (aciklama or "").splitlines() if not any(rx.match(s) for rx in BOLUM_RE)
+    )
+    vars_coz = next((c for r, c in COZ if re.search(r, genel.lower())), None)
+    vars_ayar = next((a for r, a in AYAR if re.search(r, genel.lower())), None)
+    if vars_ayar == "cok_yuksek":
+        vars_ayar = "ultra"
+    bolumler = []
+    for i, (bas, ad) in enumerate(satirlar):
+        son = satirlar[i + 1][0] if i + 1 < len(satirlar) else sure
+        if son - bas < EN_KISA_BOLUM:
+            continue
+        oyun_id = esl.oyun_basliktan(ad)
+        if not oyun_id:
+            continue
+        m = ad.lower()
+        dlss5 = bool(re.search(r"\bdlss ?5(\.\d)?\b|neural render", m))
+        coz = next((c for r, c in COZ if re.search(r, m)), vars_coz)
+        ayar = next((a for r, a in AYAR if re.search(r, m)), vars_ayar) or "yuksek"
+        if ayar == "cok_yuksek":
+            ayar = "ultra"
+        if coz != 1080 or cozunurluk_olcegi(m, coz) != "dogal":
+            continue
+        m_temiz = re.sub(NATIVE_AA, " ", m)
+        olc = next((o for r, o in OLCEK if re.search(r, m_temiz)), None)
+        if olc == "tsr" and not next((o for r, o in OLCEK_MOD if re.search(r, m_temiz)), None):
+            olc = None
+        b = {
+            "bas": bas, "son": son, "ad_ham": ad, "oyun_id": oyun_id,
+            "cozunurluk": coz, "ayar": ayar, "olcekleme": "ozel" if olc else "kapali",
+            "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
+            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5,
+            "kenar": kenar_sinifi(m), "degisik": bool(re.search(DEGISIK, m)),
+        }
+        if gonderilir(b):
+            bolumler.append(b)
+    return bolumler
+
+
+def cpu_video_plani(v, kanal_id, esl, olculen_cpu):
+    """Yan yana CPU karşılaştırma videosu için plan. "durum": "oku" | "bitti" | "atla"."""
+    vid, sn = v["id"], v["snippet"]
+    sure = sure_saniye(v["contentDetails"]["duration"])
+    baslik, aciklama = sn["title"], sn.get("description") or ""
+    cpular = esl.cpular_basliktan(baslik) if cpu_video_mu(baslik) else []
+    gpu = esl.gpu_aciklamadan(aciklama)
+    _, ram = sistem_bilgisi(aciklama)
+    tum = bolum_satirlari(aciklama)
+    uygun = cpu_bolumleri_ayir(aciklama, sure, esl, baslik)
+    p = {"vid": vid, "baslik": baslik, "sure": sure, "tur": "cpu", "cpular": cpular, "gpu": gpu,
+         "oyun_id": None, "cpu": None, "cpu_ham": None, "ram": ram, "tum": tum, "uygun": uygun,
+         "gruplar": [], "tahmini": 0, "neden": "", "teknik": set()}
+    if not cpu_video_mu(baslik):
+        return {**p, "durum": "bitti", "neden": "CPU karşılaştırma başlığı değil"}
+    if tum and not uygun:
+        return {**p, "durum": "bitti", "neden": f"1080p, ölçeklemesiz, en az {EN_KISA_BOLUM} sn oyun bölümü yok"}
+    sorun = [s for s, var in (("başlıkta en az 2 işlemci bulunamadı", len(cpular) >= 2),
+                              ("açıklamada ekran kartı bulunamadı", bool(gpu)),
+                              ("oyun bölümleri bulunamadı", bool(uygun))) if not var]
+    if sorun:
+        return {**p, "durum": "atla", "neden": "; ".join(sorun)}
+    kalan = [b for b in uygun if any((vid, b["bas"], c) not in olculen_cpu for c in cpular)]
+    if not kalan:
+        return {**p, "durum": "bitti", "neden": "bütün CPU bölümleri daha önce ölçülmüş"}
+    gruplar = [kalan[i:i + ISTEK_BASI_BOLUM] for i in range(0, len(kalan), ISTEK_BASI_BOLUM)]
+    return {**p, "durum": "oku", "gruplar": gruplar, "tahmini": sum(s - b for b, s in map(kesit, kalan))}
+
+
+def cpu_video_oku(gem, p, kanal_id, bugun, esl):
+    """CPU karşılaştırma planının bölümlerini yan yana paneller halinde okur."""
+    s = {"kayitlar": [], "adlar": {}, "satirlar": [], "hata": None, "limit": None}
+    izinli = set(p["cpular"])
+    for grup in p["gruplar"]:
+        try:
+            cevap = gem.cpu_oku(p["vid"], grup, p["cpular"])
+            if not numaralar_tamam(cevap, len(grup)):
+                s.update(kayitlar=[], adlar={}, satirlar=[],
+                         hata=f"bölüm numaraları 0..{len(grup) - 1} değil: {_numaralar(cevap)}")
+                return s
+        except LimitDoldu as e:
+            s["limit"] = str(e)
+            break
+        except Exception as e:  # noqa: BLE001
+            s["hata"] = f"Gemini hatası: {e}"[:200]
+            break
+        for b_cevap in cevap["bolumler"]:
+            b = grup[_bolum_no(b_cevap["bolum"])]
+            s["adlar"][b["bas"]] = b["ad_ham"]
+            okunan_panel = 0
+            for pnl in b_cevap.get("paneller") or []:
+                if not isinstance(pnl, dict):
+                    continue
+                cpu_ad = esl.cpu_bul(str(pnl.get("cpu") or ""))
+                if not cpu_ad or cpu_ad not in izinli:
+                    continue
+                d = degerlendir(pnl.get("okumalar") or [])
+                if not d:
+                    continue
+                okunan_panel += 1
+                s["kayitlar"].append({
+                    "tur": "cpu", "grup": f"{p['vid']}:{b['bas']}",
+                    "video": p["vid"], "kanal": kanal_id, "bas": b["bas"],
+                    "oyun_id": b["oyun_id"], "gpu": p["gpu"], "cpu": cpu_ad, "ram": p["ram"],
+                    "cozunurluk": b["cozunurluk"], "ayar": b["ayar"], "olcekleme": b["olcekleme"],
+                    "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
+                    "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
+                    **d, "tarih": bugun, "model": gem.model,
+                })
+            if not okunan_panel:
+                s["satirlar"].append(f"| {b['ad_ham']} | okunamadı | | | |")
+    return s
+
+
+def cpu_hedef_doldu_mu(olcumler):
+    """Onaylı/otomatik CPU ölçümleri hedefe (30+ ölçüm ve 10+ oyun) ulaştı mı?"""
+    gecerli = [k for k in olcumler if k.get("tur") == "cpu" and k.get("durum") in ("otomatik", "onayli")
+               and k.get("oyun_id") and k.get("cpu")]
+    return len(gecerli) >= CPU_HEDEF_OLCUM and len({k["oyun_id"] for k in gecerli}) >= CPU_HEDEF_OYUN
+
+
 def kota_gunu(simdi=None):
     """Gemini'nin ücretsiz günlük sınırının ait olduğu gün: sınırlar Pasifik saatiyle gece yarısı sıfırlanır
     (kışın 08:00, yazın 07:00 UTC; Türkiye saatiyle 11:00 / 10:00). Saat dilimi verisi yoksa UTC-8."""
@@ -945,13 +1137,17 @@ def calistir(adet=3):
         cikti_yaz(yeni_olcum=0)
         return
     if butce.get("tarih") != kota:
-        butce = {"tarih": kota, "saniye": 0}
+        butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0}
+    else:
+        butce.setdefault("cpu_saniye", 0)
+        butce.setdefault("cpu_istek", 0)
     yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar)
     esl = Eslestirici(_oku(os.path.join(KOK, "yayin", "oyunlar.json"), []),
                       _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
     olcumler, islenen, hatalar = _oku(OLCUMLER, []), set(_oku(ISLENEN, [])), _oku(HATALAR, {})
     kalici = {v for v, h in hatalar.items() if h.get("sayi", 0) >= EN_FAZLA_HATA}
-    olculen = {(k["video"], k["bas"]) for k in olcumler}
+    olculen = {(k["video"], k["bas"]) for k in olcumler if k.get("tur") != "cpu"}
+    olculen_cpu = {(k["video"], k["bas"], k["cpu"]) for k in olcumler if k.get("tur") == "cpu" and k.get("cpu")}
     bugun = datetime.date.today().isoformat()
     olc_depo = _oku(OLCEKLEME, {})
 
@@ -959,16 +1155,23 @@ def calistir(adet=3):
     atlanan = []
     yeni = []
     okunan, dur = 0, False   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
-    for kanal_id in KANALLAR:
+    # Sıra: önce GPU kanalları (oyun katsayısı k için öncelikli), sonra CPU karşılaştırma kanalları
+    for kanal_id in sorted(KANALLAR, key=lambda k: KANAL_TUR.get(k, "gpu") == "cpu"):
+        kanal_tur = KANAL_TUR.get(kanal_id, "gpu")
+        if kanal_tur == "cpu" and cpu_hedef_doldu_mu(olcumler + yeni):
+            rapor.append(f"- CPU hedefi ({CPU_HEDEF_OLCUM}+ ölçüm, {CPU_HEDEF_OYUN}+ oyun) doldu; CPU kanalı atlandı.")
+            continue
+        kanal_dur = False
         for sayfa in yt.yuklemeler(kanal_id):
             # işlenmiş ve kalıcı atlanan videoların ayrıntısı istenmez
             for v in yt.detaylar([i for i in sayfa if i not in islenen and i not in kalici]):
                 if okunan >= adet:
                     dur = True
                     break
-                p = video_plani(v, kanal_id, esl, olculen)
+                p = cpu_video_plani(v, kanal_id, esl, olculen_cpu) if kanal_tur == "cpu" else video_plani(v, kanal_id, esl, olculen)
                 vid = p["vid"]
-                olcekleme_kaydet(olc_depo, p["oyun_id"], vid, p["teknik"])
+                if kanal_tur != "cpu":
+                    olcekleme_kaydet(olc_depo, p["oyun_id"], vid, p["teknik"])
                 link = f"https://youtu.be/{vid}"
                 if p["durum"] != "oku":
                     atlanan.append(f"- atlandı: [{p['baslik'][:80]}]({link}) — {p['neden']}")
@@ -980,23 +1183,43 @@ def calistir(adet=3):
                     rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
                     dur = True
                     break
-                okunan += 1
                 istek = len(p["gruplar"])
-                rapor += ["", f"## [{p['baslik']}]({link})",
-                          f"Kart: **{p['gpu']}** · İşlemci: {p['cpu'] or p['cpu_ham'] or '?'} · RAM: {p['ram'] or '?'} GB"
-                          + (f" · {len(p['uygun'])} bölüm, {istek} istek" if p["uygun"]
-                             else " · _bölümleri Gemini videodan buldu_"),
-                          "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
+                if kanal_tur == "cpu" and (butce["cpu_saniye"] + p["tahmini"] > CPU_GUNLUK_SANIYE
+                                           or butce["cpu_istek"] + istek > CPU_GUNLUK_ISTEK):
+                    rapor.append("- Günlük CPU video payı (2 saat / 6 istek) doldu, kalan CPU videoları yarın.")
+                    kanal_dur = True
+                    break
+                okunan += 1
+                if kanal_tur == "cpu":
+                    rapor += ["", f"## [{p['baslik']}]({link}) (CPU)",
+                              f"Kart: **{p['gpu']}** · İşlemciler: {', '.join(p['cpular'])} · RAM: {p['ram'] or '?'} GB"
+                              f" · {len(p['uygun'])} bölüm, {istek} istek",
+                              "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
+                else:
+                    rapor += ["", f"## [{p['baslik']}]({link})",
+                              f"Kart: **{p['gpu']}** · İşlemci: {p['cpu'] or p['cpu_ham'] or '?'} · RAM: {p['ram'] or '?'} GB"
+                              + (f" · {len(p['uygun'])} bölüm, {istek} istek" if p["uygun"]
+                                 else " · _bölümleri Gemini videodan buldu_"),
+                              "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
                 print(f">> {okunan}/{adet} okunuyor: {p['baslik'][:70]} ({p['sure'] // 60} dk, {istek} istek)",
                       flush=True)
                 once = gem.gonderilen
-                s = video_oku(gem, p, kanal_id, bugun)
-                butce["saniye"] += gem.gonderilen - once
+                once_istek = gem.istek
+                s = cpu_video_oku(gem, p, kanal_id, bugun, esl) if kanal_tur == "cpu" else video_oku(gem, p, kanal_id, bugun)
+                harcanan_sn = gem.gonderilen - once
+                butce["saniye"] += harcanan_sn
+                if kanal_tur == "cpu":
+                    butce["cpu_saniye"] += harcanan_sn
+                    butce["cpu_istek"] += gem.istek - once_istek
                 yeni += s["kayitlar"]
-                # sıra kontrolü önceki çalıştırmalarda ölçülmüş bölümlerle birlikte
-                sira_kontrol([k for k in olcumler + yeni if k["video"] == vid])
+                # sıra kontrolü önceki çalıştırmalarda ölçülmüş bölümlerle birlikte (CPU videoları hariç)
+                if kanal_tur != "cpu":
+                    sira_kontrol([k for k in olcumler + yeni if k["video"] == vid])
                 for k in s["kayitlar"]:
-                    rapor.append(f"| {s['adlar'].get(k['bas'], '?')} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
+                    etiket = s["adlar"].get(k["bas"], "?")
+                    if k.get("tur") == "cpu":
+                        etiket = f"{etiket} ({k['cpu']})"
+                    rapor.append(f"| {etiket} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
                                  f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
                 rapor += s["satirlar"]
                 if s["limit"]:
@@ -1013,13 +1236,16 @@ def calistir(adet=3):
                 else:
                     islenen.add(vid)
                     hatalar.pop(vid, None)
-            if dur:
+            if dur or kanal_dur:
                 break
         if dur:
             break
 
-    eski = {(k["video"], k["bas"]) for k in yeni}
-    olcumler = tekillestir([k for k in olcumler if (k["video"], k["bas"]) not in eski] + yeni)
+    def _olcum_anahtar(k):
+        return (k.get("tur") == "cpu", k["video"], k["bas"], k.get("cpu") if k.get("tur") == "cpu" else None)
+
+    eski = {_olcum_anahtar(k) for k in yeni}
+    olcumler = tekillestir([k for k in olcumler if _olcum_anahtar(k) not in eski] + yeni)
     _yaz(OLCUMLER, olcumler)
     _yaz(ISLENEN, sorted(islenen))
     _yaz(HATALAR, dict(sorted(hatalar.items())))
@@ -1027,7 +1253,7 @@ def calistir(adet=3):
         butce["dolu"] = True       # bu kota gününün sonraki çalıştırmaları hiç istek atmadan biter
     _yaz(BUTCE, butce)
     _yaz(OLCEKLEME, dict(sorted(olc_depo.items(), key=lambda x: int(x[0]))))
-    kaydedilen = sum((k["video"], k["bas"]) in eski for k in olcumler)
+    kaydedilen = sum(_olcum_anahtar(k) in eski for k in olcumler)
     cikti_yaz(yeni_olcum=kaydedilen)
     if atlanan:
         rapor += ["", f"Atlanan video: {len(atlanan)}" + (" (ilk 20'si)" if len(atlanan) > 20 else "")] + atlanan[:20]

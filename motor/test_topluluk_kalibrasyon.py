@@ -176,6 +176,25 @@ class CpuSinirli(unittest.TestCase):
             self.assertIn("cpu_sinirli", sonuc)
             self.assertEqual(len(json.load(open(cpu_cikti, encoding="utf-8"))), sonuc["cpu_sinirli"])
 
+    def test_cpu_turu_olcumler_youtube_gruplarina_girmez(self):
+        with tempfile.TemporaryDirectory() as d:
+            ayar = os.path.join(d, "ayar.json")
+            olcum = os.path.join(d, "olcumler.json")
+            with open(ayar, "w", encoding="utf-8") as f:
+                json.dump({"kalibrasyona_kat": True}, f)
+            with open(olcum, "w", encoding="utf-8") as f:
+                json.dump([
+                    {"tur": "cpu", "grup": "v1:30", "video": "v1", "bas": 30, "oyun_id": 100,
+                     "gpu": "RTX 4090", "cpu": "AMD Ryzen 5 5600", "cozunurluk": 1080, "ayar": "dusuk",
+                     "olcekleme": "kapali", "fg": False, "rt": False, "fps": 180.0, "durum": "otomatik"},
+                    {"video": "v2", "bas": 40, "oyun_id": 100, "gpu": "RTX 4060", "cpu": "AMD Ryzen 7 9800X3D",
+                     "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali", "fg": False, "rt": False,
+                     "fps": 90.0, "durum": "otomatik"},
+                ], f)
+            gruplar = TK.youtube_gruplari(olcum, ayar)
+            self.assertEqual(len(gruplar), 1)
+            self.assertEqual(gruplar[0]["video"], "v2")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

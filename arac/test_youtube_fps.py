@@ -741,5 +741,103 @@ class Parcalar(unittest.TestCase):
         self.assertFalse([k for k in Y.YAYGIN_BELLEK if k not in bazlar])
 
 
+class CpuVideolari(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.oyunlar = json.load(open(os.path.join(kok, "yayin", "oyunlar.json"), encoding="utf-8"))
+        cls.parcalar = json.load(open(os.path.join(kok, "yayin", "parcalar.json"), encoding="utf-8"))
+        cls.esl = Y.Eslestirici(cls.oyunlar, cls.parcalar)
+
+    def _cpu_video(self, vid="cpu1", bolum_sayisi=2):
+        satirlar = [
+            "GPU: NVIDIA GeForce RTX 4090",
+            "RAM: 32GB DDR5",
+            "0:00 Intro",
+        ]
+        oyun_adlari = ["Cyberpunk 2077", "Red Dead Redemption 2", "Shadow of the Tomb Raider"]
+        t = 30
+        for i in range(bolum_sayisi):
+            ad = oyun_adlari[i % len(oyun_adlari)]
+            satirlar.append(f"{t // 60}:{t % 60:02d} {ad}")
+            t += 90
+        satirlar.append(f"{t // 60}:{t % 60:02d} Average FPS")
+        sure = t + 60
+        return {
+            "id": vid,
+            "snippet": {
+                "title": "Ryzen 5 3600 vs Ryzen 5 5600 vs Core i5-12400 - 1080p High",
+                "description": "\n".join(satirlar),
+            },
+            "contentDetails": {"duration": f"PT{sure // 60}M{sure % 60}S"},
+        }
+
+    def test_cpular_basliktan_ve_gpu_aciklamadan(self):
+        cpular = self.esl.cpular_basliktan("Ryzen 5 5600X vs Ryzen 5 5600 vs Intel Core i5-12400F | 1080p")
+        self.assertEqual(cpular, ["AMD Ryzen 5 5600X", "AMD Ryzen 5 5600", "Intel Core i5-12400F"])
+        self.assertEqual(self.esl.gpu_aciklamadan("Specs:\nGPU: RTX 4090 24GB\nRAM: 32GB"), "RTX 4090")
+        self.assertEqual(self.esl.gpu_aciklamadan("Tested with RX 7900 XTX at 1080p"), "RX 7900 XTX")
+
+    def test_cpu_plani_ve_yan_yana_okuma(self):
+        v = self._cpu_video("cv1", bolum_sayisi=2)
+        p = Y.cpu_video_plani(v, "UC_CPU", self.esl, set())
+        self.assertEqual(p["durum"], "oku")
+        self.assertEqual(p["gpu"], "RTX 4090")
+        self.assertEqual(len(p["cpular"]), 3)
+        self.assertEqual(len(p["uygun"]), 2)
+
+        gem = SahteGemini("sahte")
+        SahteGemini.cevaplar = [lambda kesitler: {
+            "bolumler": [
+                {"bolum": i, "paneller": [
+                    {"cpu": "Ryzen 5 3600", "okumalar": [{"fps": 95 + i * 5, "low1": 70}] * 5},
+                    {"cpu": "Ryzen 5 5600", "okumalar": [{"fps": 120 + i * 5, "low1": 90}] * 5},
+                    {"cpu": "Core i5-12400", "okumalar": [{"fps": 125 + i * 5, "low1": 92}] * 5},
+                ]}
+                for i in range(len(kesitler))
+            ]
+        }]
+        s = Y.cpu_video_oku(gem, p, "UC_CPU", "2026-12-06", self.esl)
+        self.assertIsNone(s["hata"])
+        self.assertEqual(len(s["kayitlar"]), 6)
+        self.assertTrue(all(k["tur"] == "cpu" and k["grup"] == f"cv1:{k['bas']}" for k in s["kayitlar"]))
+        # Aynı videodaki çoklu CPU/oyun kayıtları tekillestir ile korunur ve sira_kontrol bozmaz
+        Y.sira_kontrol(s["kayitlar"])
+        self.assertEqual(len(Y.tekillestir(s["kayitlar"])), 6)
+        self.assertTrue(all(k["durum"] == "otomatik" for k in s["kayitlar"]))
+
+    def test_cpu_hedef_ve_kota_payi(self):
+        yetersiz = [{"tur": "cpu", "durum": "otomatik", "oyun_id": i, "cpu": "AMD Ryzen 5 5600"} for i in range(1, 30)]
+        self.assertFalse(Y.cpu_hedef_doldu_mu(yetersiz))
+        yeterli = [{"tur": "cpu", "durum": "onayli", "oyun_id": (i % 10) + 1, "cpu": "AMD Ryzen 5 5600"}
+                   for i in range(Y.CPU_HEDEF_OLCUM)]
+        self.assertTrue(Y.cpu_hedef_doldu_mu(yeterli))
+
+        with tempfile.TemporaryDirectory() as td:
+            yollar = {ad: os.path.join(td, ad + ".json")
+                      for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme")}
+            Y._yaz(yollar["butce"], {
+                "tarih": Y.kota_gunu(), "saniye": 0,
+                "cpu_saniye": Y.CPU_GUNLUK_SANIYE, "cpu_istek": 0,
+            })
+            SahteYT.sayfalar = [["cv1"]]
+            SahteYT.videolar = {"cv1": self._cpu_video("cv1", bolum_sayisi=2)}
+            SahteGemini.cevaplar = []
+            with mock.patch.object(Y, "KANALLAR", {"UC_CPU": "Test CPU"}), \
+                 mock.patch.object(Y, "KANAL_TUR", {"UC_CPU": "cpu"}), \
+                 mock.patch.object(Y, "OLCUMLER", yollar["olcumler"]), \
+                 mock.patch.object(Y, "OLCEKLEME", yollar["olcekleme"]), \
+                 mock.patch.object(Y, "ISLENEN", yollar["islenen"]), \
+                 mock.patch.object(Y, "BUTCE", yollar["butce"]), \
+                 mock.patch.object(Y, "HATALAR", yollar["hatalar"]), \
+                 mock.patch.object(Y, "YouTube", SahteYT), \
+                 mock.patch.object(Y, "Gemini", SahteGemini), \
+                 mock.patch.dict(os.environ, {"YT_API_KEY": "sahte", "GEMINI_API_KEY": "sahte"}):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    Y.calistir(adet=3)
+            self.assertEqual(SahteGemini.son.istek, 0, "CPU günlük süre payı dolunca istek atılmamalı")
+            self.assertIn("Günlük CPU video payı", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

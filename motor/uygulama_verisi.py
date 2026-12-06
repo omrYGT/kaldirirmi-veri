@@ -87,14 +87,16 @@ def alanlari_ayir(ham):
             m = re.match(rf"^\s*{etiket}\s*\*?\s*:\s*(.+)$", satir, flags=re.I)
             if m and alan not in alanlar:
                 alanlar[alan] = m.group(1).strip()
-    duz = " ".join(ham.splitlines())
+    if "islemci" in alanlar and re.fullmatch(r"\s*requires a 64-?bit processor and operating system\.?\s*", alanlar["islemci"], flags=re.I):
+        del alanlar["islemci"]
+    duz = re.sub(r"Requires a 64-?bit processor and operating system\.?", " ", " ".join(ham.splitlines()), flags=re.I)
     # Tek satırlık biçim: "Minimum: 1.7 GHz Processor, 512MB RAM, DirectX® 8.1 level Graphics Card ..."
     if "ram" not in alanlar:
         m = re.search(r"(\d+(?:[.,]\d+)?)\s?(GB|MB)\s*(?:of\s+)?(?:RAM|system memory|memory)\b", duz, flags=re.I)
         if m:
             alanlar["ram"] = m.group(0)
     if "islemci" not in alanlar:
-        parcalar = [x for x in re.split(r",|\n", duz) if re.search(r"GHz|processor|i[3579]-|Ryzen|Pentium|Athlon|FX-", x, re.I)]
+        parcalar = [x for x in re.split(r",|\n", duz) if re.search(r"GHz|processor|i[3579]-|Ryzen|Pentium|Athlon|Celeron|Phenom|FX-", x, re.I)]
         if parcalar:
             alanlar["islemci"] = parcalar[0].replace("Minimum:", "").replace("Recommended:", "").strip()
     if "ekran_karti" not in alanlar:
@@ -192,6 +194,9 @@ def main(cikti=None):
     # Resmi DLSS 5 desteği olan oyunlar (data/dlss5.json)
     d5_yol = os.path.join(KOK, 'data', 'dlss5.json')
     dlss5_oyunlar = set(json.load(open(d5_yol, encoding='utf-8')).get('oyunlar', [])) if os.path.exists(d5_yol) else set()
+    # Oyun içi kesin FPS kilidi (data/fps_kilidi.json): {"kilitler": {"413150": 60, ...}}
+    fk_yol = os.path.join(KOK, 'data', 'fps_kilidi.json')
+    fps_kilitleri = json.load(open(fk_yol, encoding='utf-8')).get('kilitler', {}) if os.path.exists(fk_yol) else {}
     ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
     ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
     # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}
@@ -279,6 +284,9 @@ def main(cikti=None):
             out[-1]['depolama'] = dep
         if g['appid'] in dlss5_oyunlar:
             out[-1]['dlss5'] = True   # 0.9.0+: oyunda ayrı "DLSS 5" seçeneği gösterilir
+        kilit = fps_kilitleri.get(str(g['appid']))
+        if isinstance(kilit, int) and not isinstance(kilit, bool) and kilit > 0:
+            out[-1]['fpsKilidi'] = kilit
         hl = harita_listesi.get(str(g['appid']))
         if isinstance(hl, list) and hl:  # [{"id": "mirage", "ad": "Mirage", "c": 1.06}, ...] (0.9.0+)
             top = harita_topluluk.get(str(g['appid']), {})

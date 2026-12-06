@@ -250,7 +250,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
         return []
     gruplar = []
     for k in olcumler:
-        if (k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+        if (k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in AYAR):
             gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],

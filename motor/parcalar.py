@@ -45,13 +45,13 @@ GPU = {
  "HD 6570": (3, 1), "HD 6670": (5, 1), "HD 7570": (3, 1), "HD 3000": (1.5, 0), "HD 2000": (1, 0),
  "HD 4400": (2, 0), "HD 4600": (3, 0), "HD 530": (4, 0),
  # AMD RX 9000 / 7000 / 6000 / 5000
- "RX 9070 XT": (300, 16), "RX 9070": (270, 16), "RX 9060 XT": (160, 16),
+ "RX 9070 XT": (300, 16), "RX 9070": (270, 16), "RX 9060 XT": (160, 16), "RX 9060": (135, 8),
  "RX 7900 XTX": (320, 24), "RX 7900 XT": (280, 20), "RX 7900 GRE": (230, 16), "RX 7800 XT": (210, 16), "RX 7700 XT": (170, 12),
  "RX 7600 XT": (110, 16), "RX 7600": (105, 8),
  "RX 6950 XT": (230, 16), "RX 6900 XT": (220, 16), "RX 6800 XT": (200, 16), "RX 6800": (175, 16), "RX 6750 XT": (140, 12),
  "RX 6700 XT": (132, 12), "RX 6700": (118, 10), "RX 6650 XT": (110, 8), "RX 6600 XT": (105, 8), "RX 6600": (92, 8),
  "RX 6500 XT": (45, 4), "RX 6400": (35, 4),
- "RX 5700 XT": (105, 8), "RX 5700": (92, 8), "RX 5600 XT": (82, 6), "RX 5500 XT": (55, 8), "RX 5500": (50, 4),
+ "RX 5700 XT": (105, 8), "RX 5700": (92, 8), "RX 5600 XT": (82, 6), "RX 5600": (72, 6), "RX 5500 XT": (55, 8), "RX 5500": (50, 4),
  # AMD Polaris / Vega / GCN
  "RX VEGA 64": (75, 8), "RX VEGA 56": (68, 8), "RADEON VII": (100, 16),
  "RX 590": (55, 8), "RX 580": (50, 8), "RX 570": (43, 4), "RX 560": (24, 4), "RX 550": (14, 2),
@@ -64,7 +64,7 @@ GPU = {
  "HD 5850": (11, 1), "HD 5770": (8, 1), "HD 4870": (6, 0.5), "HD 4850": (5, 0.5),
  # Intel
  "ARC B580": (110, 12), "ARC B570": (95, 10), "ARC A770": (95, 16), "ARC A750": (88, 8), "ARC A580": (80, 8), "ARC A380": (35, 6),
- "IRIS XE": (12, 0), "UHD 770": (6, 0), "UHD 730": (5, 0), "UHD 630": (5, 0), "UHD 620": (4, 0), "HD 620": (4, 0), "HD 520": (3, 0),
+ "IRIS XE": (12, 0), "UHD 770": (6, 0), "UHD 730": (5, 0), "UHD 630": (5, 0), "UHD 620": (4, 0), "UHD 610": (2.5, 0), "HD 620": (4, 0), "HD 520": (3, 0),
  "HD 4000": (2, 0),
  # Dahili AMD
  "RADEON 890M": (55, 0), "RADEON 780M": (38, 0), "RADEON 760M": (30, 0), "RADEON 680M": (32, 0), "RADEON 660M": (22, 0),
@@ -103,6 +103,20 @@ GPU = {
  "7600 GT": (1, 0.25), "7800 GTX": (1.5, 0.25), "7900 GT": (1.5, 0.25), "7900 GTX": (1.8, 0.5),
  "X1300": (0.4, 0.125), "X1600": (0.7, 0.25), "X1650": (0.8, 0.25), "X1800": (1.1, 0.25), "X1900": (1.4, 0.25),
  "X1950": (1.6, 0.25), "ATI9800PRO": (0.5, 0.125),
+ # eksik_parcalar.json raporundan eklenen güncel / eski / dizüstü kartlar
+ "RTX 4050": (82, 6), "RX 540": (12, 2), "RX 5000": (50, 4), "RX 5800": (50, 8), "RX 6000": (45, 4), "RX 7000": (105, 8),
+ "8500 GT": (1.5, 0.25), "7800 GT": (1.2, 0.25), "9800 GTX": (5, 0.5), "9400 GT": (1.5, 0.5), "9200 GT": (1.5, 0.5),
+ "7300 GT": (0.8, 0.25), "7200 GT": (0.6, 0.25), "8000 GT": (2, 0.25), "9000 GT": (2.5, 0.5), "7000 GT": (1, 0.25),
+ "GT 320": (2, 1), "GT 420": (2, 1), "GT 450": (8, 1), "GT 335M": (2, 1), "GT 520M": (1.5, 1), "GT 540M": (2.5, 1),
+ "GT 650M": (5, 1), "GTX 480M": (8, 2), "GTX 645": (9, 1), "GTX 450": (8, 1), "GTX 860": (11, 2),
+ "GT 8800": (4, 0.5), "GTX 1060 TI": (55, 6), "520M": (1.5, 1), "600M": (2, 1),
+ "R7 250X": (9, 1), "R5 340X": (3.5, 2), "X1550": (0.6, 0.25),
+ "HD 2900": (3, 0.5), "HD 2400": (1, 0.25), "HD 3800": (3, 0.5), "HD 4700": (4, 0.5), "HD 4770": (5, 0.5),
+ "HD 4550": (1.5, 0.5), "HD 3200": (1, 0), "HD 4200": (1.2, 0), "HD 2500": (1.5, 0), "HD 500": (2, 0),
+ "HD 5600": (4, 0.5), "HD 5700": (7, 1), "HD 6990": (22, 2), "HD 7450": (1.5, 1), "HD 7470": (2, 1),
+ "HD 7600": (4, 1), "HD 7670": (4.5, 1), "HD 7900": (28, 3), "HD 8730": (4, 1),
+ "HD 8000": (4, 1), "HD 8500": (3, 1), "HD 8600": (4, 1), "HD 8800": (10, 2), "HD 7200": (0.8, 0.25),
+ "ATI9000": (0.5, 0.125), "ATI9200": (0.5, 0.125), "ATI9400": (0.5, 0.125), "ATI9500": (0.5, 0.125), "ATI9600": (0.5, 0.125), "ATI9800": (0.5, 0.125),
 }
 
 # Laptop kartlarında tipik güç limiti (watt). Kullanıcının watt'ı farklıysa puan ölçeklenir.
@@ -169,7 +183,7 @@ def _uygulama_tablosunu_ekle():
 
 
 # Model listede yoksa nesil + seviyeden tahmin
-_INTEL_NESIL = {1: 20, 2: 30, 3: 35, 4: 40, 6: 46, 7: 50, 8: 66, 9: 70, 10: 76, 11: 90, 12: 104, 13: 115, 14: 120}
+_INTEL_NESIL = {1: 20, 2: 30, 3: 35, 4: 40, 5: 43, 6: 46, 7: 50, 8: 66, 9: 70, 10: 76, 11: 90, 12: 104, 13: 115, 14: 120}
 _INTEL_SEVIYE = {3: 0.72, 5: 1.0, 7: 1.15, 9: 1.25}
 _RYZEN_NESIL = {1: 50, 2: 62, 3: 76, 4: 72, 5: 98, 6: 88, 7: 130, 8: 120, 9: 145}
 _RYZEN_SEVIYE = {3: 0.82, 5: 1.0, 7: 1.06, 9: 1.1}
@@ -207,8 +221,12 @@ def _norm(metin):
     # "HD2600/3600", "GTX 1060/1070" gibi bölü işaretli listeleri aç
     def _ac(m):
         on, ilk, digerleri = m.group(1), m.group(2), m.group(3)
-        return " / ".join([f"{on} {ilk}"] + [f"{on} {x}" for x in digerleri.strip("/").split("/")])
-    t = re.sub(r"\b(HD|RX|GTX|GT|R9|R7)\s?(\d{3,4})((?:\s?/\s?\d{3,4}\b)+)", lambda m: _ac(m).replace("  ", " "), t)
+        parcalar = [x.strip() for x in digerleri.strip("/").split("/")]
+        # "Radeon 7950/280/470" gibi 4 haneli HD'den 3 haneli R9/RX'e geçerken HD önekini 3 hanelilere taşıma
+        if on == "HD" and len(ilk) == 4 and any(len(x) == 3 for x in parcalar):
+            return " / ".join([f"{on} {ilk}"] + [x if len(x) == 3 else f"{on} {x}" for x in parcalar])
+        return " / ".join([f"{on} {ilk}"] + [f"{on} {x}" for x in parcalar])
+    t = re.sub(r"\b(HD|RX|GTX|GT|R9|R7)\s?(\d{3,4})((?:\s?/\s?\d{3,4}(?!\s?(?:GTX|GTS|GT))\b)+)", lambda m: _ac(m).replace("  ", " "), t)
     t = re.sub(r"/ (\d{3,4})\b", r"/ \1", t)
     return t
 
@@ -219,6 +237,8 @@ def _amd_cipli(m):
     if len(no) == 4:
         if 1300 <= int(no) <= 1950:
             return f" X{no} "
+        if 9000 <= int(no) <= 9800:
+            return f" ATI{no} "
         if ek in ("XT", "XTX") or (no.endswith("00") and no[0] in "567"):
             return f" RX {no} {ek} "
         return f" HD {no} "
@@ -257,8 +277,13 @@ def _gpu_norm(metin):
     t = re.sub(r"\bHD\s?(\d)XXX\b", r" HD \g<1>000 ", t)                                # HD 5xxx
     t = re.sub(r"\b(?:RADEON\s+)?(?:HD\s?)?([5-8]\d)XX\b", r" HD \g<1>00 ", t)          # Radeon 77xx
     t = re.sub(r"\b(?:NVIDIA|GEFORCE)\s+(\d{3,4})(?:\s?(TI))?\b(?!\s?(?:M|MX|GTX|GTS|GT)\b)", _nvidia_cipli, t)
+    def _amd_slash(m):
+        return " / ".join(_amd_cipli(re.match(r"(\d{3,4})\s?(XTX|XT|X)?", x.strip())) for x in m.group(1).split("/"))
+    t = re.sub(r"\b(?:AMD|ATI|RADEON)\s+(\d{3,4}(?:\s?/\s?\d{3,4})+)\b", _amd_slash, t)
     t = re.sub(r"\b(?:AMD|ATI|RADEON)\s+(\d{3,4})\s?(XTX|XT|X)?\b(?!\s?M\b)", _amd_cipli, t)
     t = re.sub(r"\b(\d{3})\s?(GTX|GTS)\b", r" \2 \1 ", t)                               # 450 GTS -> GTS 450
+    t = re.sub(r"\(\s*(?:256|512|768)\s?MB\s*\)", " ", t)
+    t = re.sub(r"\b([6-9]\d00\s?(?:GTX|GTS|GT)|GTX\s?\d{3,4})\s+(?:256|512|768)\b(?:\s?MB)?", r"\1", t)
     t = re.sub(r"\bGTX\s?([234]0[5-9]0)\b", r" RTX \1 ", t)                             # GTX 2070 (yazım hatası)
     t = re.sub(r"(?<=[A-Z])-(?=\d)", " ", t)                                             # Vega-56, R7-260X
     return _norm(t)
@@ -272,11 +297,12 @@ def gpu_bul(metin):
         r"\b(RTX|GTX|GTS|GT)\s?(\d{3,4})\s?(TI SUPER|TI|SUPER)?\b",
         r"\bRX\s?(\d{3,4})\s?(XTX|XT|GRE|M|S)?\b",
         r"\bRX\s?VEGA\s?(56|64)\b", r"\bR([579])\s?(\d{3})\s?(X)?\b", r"\bFURY X?\b",
-        r"\bHD\s?(\d{4})D?\b", r"\b(GTX|GT)\s?(\d{3})M\b", r"\bNVM(\d{3})(MX|M)\b", r"\bARC\s?([AB]\d{3})\b", r"\b(UHD|IRIS XE)\s?(\d{3})?\b", r"\b(\d{3})M\b",
+        r"\bHD\s?(\d{4})D?\b", r"\b(GTX|GT)\s?(\d{3})M\b", r"\bNVM(\d{3})(MX|M)\b", r"\bARC\s?([AB]\d{3})\b",
+        r"\bUHD\s?(\d{3})\b", r"\bIRIS XE\b", r"\bRADEON\s?(\d{3})M\b", r"\b(940MX|940M|930M|920M|840M|600M|520M)\b",
         r"\bVEGA\s?(\d{1,2})\b",
         r"\bMX\s?(\d{3})\b",
         r"\b([89]\d00)\s?(GTX|GTS|GT)?\b", r"\b([67]\d00)\s?(GTX|GTS|GT)\b",
-        r"\bHD\s?(\d{3})\b", r"\bGF([678])\b", r"\bX(1[3-9][05]0)\b", r"\bATI9800PRO\b",
+        r"\bHD\s?(\d{3})\b", r"\bGF([678])\b", r"\bX(1[3-9][05]0)\b", r"\bATI(9[0-8]00|9800PRO)\b",
     ]
     for d in desenler:
         for m in re.finditer(d, t):
@@ -285,18 +311,22 @@ def gpu_bul(metin):
             ad = re.sub(r"^(RTX|GTX|GTS|GT)(\d)", r"\1 \2", ad)
             ad = re.sub(r"^RX(\d)", r"RX \1", ad)
             ad = re.sub(r"^R([579])(\d)", r"R\1 \2", ad)
+            ad = re.sub(r"^VEGA(\d)", r"VEGA \1", ad)
             nvidia_dizustu = ad.startswith("NVM")
             ad = re.sub(r"^NVM", "", ad)
             ad = re.sub(r"^(GTX|GT)(\d{3}M)$", r"\1 \2", ad)
             ad = re.sub(r"^R([79]) (\d{3})X$", r"R\1 \2X", ad)
             ad = re.sub(r"^HD(\d)", r"HD \1", ad).replace("ARC", "ARC ").replace("  ", " ")
             ad = re.sub(r"^MX (\d)", r"MX\1", ad)
-            m8 = re.fullmatch(r"([89]\d00)\s?(GTX|GTS|GT)?", ad)
+            ad = re.sub(r"^RADEON\s?(\d{3}M)$", r"RADEON \1", ad)
+            if re.fullmatch(r"GTX [234]0[5-9]0", ad):
+                ad = "RTX " + ad[4:]
+            m8 = re.fullmatch(r"([6-9]\d00)\s?(GTX|GTS|GT)?", ad)
             if m8:
                 ad = f"{m8.group(1)} {m8.group(2) or 'GT'}"
             if ad.startswith("FURY"):
                 ad = "R9 " + ad
-            if re.fullmatch(r"\d{3}M", ad) and not nvidia_dizustu:
+            if re.fullmatch(r"\d{3}M", ad) and not nvidia_dizustu and ad not in GPU:
                 ad = "RADEON " + ad
             if re.fullmatch(r"VEGA \d+", ad) and "RX" not in ad:
                 pass
@@ -362,6 +392,17 @@ def cpu_bul(metin):
             g = float(ghz.group(1).replace(",", "."))
             if 0.5 <= g <= 6:
                 bulunan.append((f"{g} GHz genel", round(min(40, g * 6 + cekirdek * 2)), True))
+    if not bulunan:  # model numarası olmadan yalnız seri/aile ("Intel Core i3", "AMD Ryzen 3", "Celeron")
+        seri = [
+            (r"\bRYZEN\s?9\b", "RYZEN 9", 110), (r"\bRYZEN\s?7\b", "RYZEN 7", 85),
+            (r"\bRYZEN\s?5\b", "RYZEN 5", 65), (r"\bRYZEN\s?3\b", "RYZEN 3", 45),
+            (r"\bI9\b", "I9", 100), (r"\bI7\b", "I7", 70), (r"\bI5\b", "I5", 55), (r"\bI3\b", "I3", 40),
+            (r"\bPHENOM\b", "PHENOM", 20), (r"\bCELERON\b", "CELERON", 18),
+            (r"\bPENTIUM\b", "PENTIUM", 18), (r"\bATHLON\b", "ATHLON", 18),
+        ]
+        for rx, ad, puan in seri:
+            if re.search(rx, t):
+                bulunan.append((ad, puan, True))
     return bulunan
 
 

@@ -19,7 +19,7 @@
   "low1": 48.0,
   "okuma": 5,
   "yayilim": 0.26,
-  "durum": "kontrol",
+  "durum": "onayli",
   "tarih": "2026-12-05",
   "model": "gemini-3.8-flash"
  },
@@ -91,7 +91,7 @@
   "low1": 25.0,
   "okuma": 5,
   "yayilim": 0.31,
-  "durum": "kontrol",
+  "durum": "onayli",
   "tarih": "2026-12-05",
   "model": "gemini-3.8-flash"
  },
@@ -349,7 +349,7 @@
   "low1": 47.0,
   "okuma": 5,
   "yayilim": 0.44,
-  "durum": "kontrol",
+  "durum": "onayli",
   "tarih": "2026-12-06",
   "model": "gemini-3.8-flash"
  },
@@ -629,7 +629,7 @@
   "low1": 35.0,
   "okuma": 5,
   "yayilim": 0.47,
-  "durum": "kontrol",
+  "durum": "onayli",
   "tarih": "2026-12-05",
   "model": "gemini-3.8-flash"
  },
@@ -749,7 +749,7 @@
   "low1": 104.0,
   "okuma": 5,
   "yayilim": 0.31,
-  "durum": "kontrol",
+  "durum": "onayli",
   "tarih": "2026-12-05",
   "model": "gemini-3.8-flash"
  },
@@ -964,7 +964,7 @@
   "low1": 27.0,
   "okuma": 5,
   "yayilim": 0.44,
-  "durum": "kontrol",
+  "durum": "onayli",
   "tarih": "2026-12-06",
   "model": "gemini-3.8-flash"
  },

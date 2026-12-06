@@ -40,7 +40,7 @@ def _sayi(x):
 
 
 def _onayli(k):
-    return k.get("durum") in ONAYLI and isinstance(k.get("oyun_id"), int) and _sayi(k.get("fps"))
+    return k.get("tur") != "cpu" and k.get("durum") in ONAYLI and isinstance(k.get("oyun_id"), int) and _sayi(k.get("fps"))
 
 
 def _yerli(k):

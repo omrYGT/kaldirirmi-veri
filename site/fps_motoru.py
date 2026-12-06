@@ -100,6 +100,18 @@ def _ham(o, pc, ayar, coz):
     return fps, sinir, vram_az
 
 
+def _kilit_degeri(o):
+    kilit = o.get("fpsKilidi")
+    if isinstance(kilit, (int, float)) and not isinstance(kilit, bool) and kilit > 0:
+        return int(kilit)
+    return None
+
+
+def etkin_hedef(o, hedef=60):
+    kilit = _kilit_degeri(o)
+    return kilit if kilit is not None and kilit < hedef else hedef
+
+
 def tahmin(o, pc, ayar="yuksek", coz=1080):
     """Uygulamadaki FpsMotoru.tahmin ile aynı (ölçekleme kapalı, kullanıcı düzeltmesi yok). -> (fps, sınırlayan)"""
     taban = 1.0
@@ -109,7 +121,11 @@ def tahmin(o, pc, ayar="yuksek", coz=1080):
             taban = 30 / dusuk
     fps, sinir, _ = _ham(o, pc, ayar, coz)
     # Dart: (h.fps * carpan).round() — Dart round() yarıyı sıfırdan uzağa yuvarlar
-    return max(1, min(999, int(math.floor(fps * taban + 0.5)))), sinir
+    sonuc = max(1, min(999, int(math.floor(fps * taban + 0.5))))
+    kilit = _kilit_degeri(o)
+    if kilit is not None and sonuc > kilit:
+        sonuc = kilit
+    return sonuc, sinir
 
 
 def rahat_esigi(hedef=60):
@@ -118,12 +134,13 @@ def rahat_esigi(hedef=60):
 
 def seviye(o, pc, hedef=60):
     """'ultra' | 'yuksek' | 'orta' | 'dusuk' | 'kaldirmaz' (uygulamadaki Seviye)"""
+    h = etkin_hedef(o, hedef)
     f = {a: tahmin(o, pc, a)[0] for a in AYAR_SIRA}
-    if f["ultra"] >= rahat_esigi(hedef):
+    if f["ultra"] >= rahat_esigi(h):
         return "ultra"
-    if f["yuksek"] >= rahat_esigi(hedef):
+    if f["yuksek"] >= rahat_esigi(h):
         return "yuksek"
-    if f["orta"] >= hedef * 50 / 60:
+    if f["orta"] >= h * 50 / 60:
         return "orta"
     if f["dusuk"] >= 28:
         return "dusuk"

@@ -18,7 +18,7 @@ import steam_ek  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
 ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
-YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran"}
+YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi"}
 
 
 def oku(yol):
@@ -426,6 +426,17 @@ class YayinDosyalari(unittest.TestCase):
             if o["id"] in eski:
                 self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])
 
+    def test_fps_kilidi_alani(self):
+        by_id = {o["id"]: o for o in self.oyunlar}
+        self.assertEqual(by_id[413150].get("fpsKilidi"), 60)   # Stardew Valley
+        self.assertEqual(by_id[391540].get("fpsKilidi"), 30)   # Undertale
+        self.assertEqual(by_id[381210].get("fpsKilidi"), 120)  # Dead by Daylight
+        self.assertNotIn("fpsKilidi", by_id[730])              # Counter-Strike 2
+        for o in self.oyunlar:
+            if "fpsKilidi" in o:
+                self.assertIsInstance(o["fpsKilidi"], int)
+                self.assertGreater(o["fpsKilidi"], 0)
+
 
 
 class IslemciAlternatifi(unittest.TestCase):
@@ -446,6 +457,44 @@ class IslemciAlternatifi(unittest.TestCase):
         # Ekran kartı alternatifleri değişmedi: geometrik ortalama
         g = [p for _, p in parcalar.gpu_bul("GeForce RTX 2060 SUPER or Radeon RX 5700 XT")]
         self.assertEqual(r["gpu"], parcalar.alternatif_ortalamasi(g))
+
+
+class ParcaVeGereksinimDuzeltmeleri(unittest.TestCase):
+    def test_eksik_gpu_ve_cpu_taninir(self):
+        parcalar.OLAYLAR.clear()
+        self.assertEqual(parcalar.gpu_bul("Radeon RX 9060")[0][0], "RX 9060")
+        self.assertEqual(parcalar.gpu_bul("AMD Radeon VEGA64")[0][0], "VEGA 64")
+        self.assertEqual(parcalar.gpu_bul("GeForce 6600GT / 7800GTX")[0][0], "6600 GT")
+        self.assertEqual(parcalar.gpu_bul("Intel UHD Graphics 610")[0][0], "UHD 610")
+        self.assertEqual(parcalar.gpu_bul("GeForce 7600 GT (256 MB)")[0][0], "7600 GT")
+        self.assertEqual(parcalar.gpu_bul("GeForce 8800 GTS (512 MB)")[0][0], "8800 GTS")
+        self.assertEqual(parcalar.gpu_bul("1GB of VRAM: Intel HD 3000 GPU / AMD HD 5450 / Nvidia 9400 GT"),
+                         [("HD 3000", 1.5), ("HD 5450", 1), ("9400 GT", 1.5)])
+        self.assertEqual(parcalar.gpu_bul("nVidia GeForce 780/970/1050 or AMD Radeon 7950/280/470 (3 GB VRAM)"),
+                         [("GTX 780", 35), ("GTX 970", 45), ("GTX 1050", 23), ("RX 470", 42), ("R9 280", 28), ("HD 7950", 28)])
+        self.assertFalse([o for o in parcalar.OLAYLAR if o[1] == "taninmadi"])
+
+        self.assertEqual(parcalar.cpu_bul("Intel Core i3-5050U")[0][0], "I3-5050U")
+        self.assertEqual(parcalar.cpu_bul("Intel Core i5-5300U")[0][0], "I5-5300U")
+        self.assertEqual(parcalar.cpu_bul("Intel Core i3")[0][:2], ("I3", 40))
+        self.assertEqual(parcalar.cpu_bul("Intel Celeron / AMD Phenom"), [("PHENOM", 20, True), ("CELERON", 18, True)])
+
+    def test_64_bit_notu_islemci_sanilmaz(self):
+        alan = uygulama_verisi.alanlari_ayir(
+            "Minimum:\nRequires a 64-bit processor and operating system\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1050"
+        )
+        self.assertNotIn("islemci", alan)
+
+    def test_kanit_cpu_olcumlerini_dislar(self):
+        kayitlar = [
+            olcum(bas=10, gpu="RTX 4090", cpu="Ryzen 5 5600", tur="cpu", grup="vid1:10", fps=180),
+            olcum(bas=20, gpu="RTX 4060", fps=100),
+        ]
+        self.assertEqual(len(kanit.kanitlar(kayitlar)[100]), 1)
+        self.assertEqual(kanit.kanitlar(kayitlar)[100][0]["gpu"], "RTX 4060")
+        oyun, _ = kanit.low_oranlari([olcum(bas=10, tur="cpu", low1=50, fps=100),
+                                      olcum(bas=20, low1=80, fps=100)])
+        self.assertEqual(oyun, {})
 
 
 if __name__ == "__main__":

@@ -202,6 +202,18 @@ class Rapor(Ortak):
                       "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar"):
             self.assertIn(parca, r)
 
+    def test_cpu_turu_olcumler_geri_testten_ve_kalibrasyon_kaynagindan_dislanir(self):
+        cpu_olcum = {"tur": "cpu", "grup": "v1:30", "video": "v1", "bas": 30, "oyun_id": 1091500,
+                     "gpu": "RTX 4090", "cpu": "AMD Ryzen 5 5600", "cozunurluk": 1080, "ayar": "dusuk",
+                     "olcekleme": "kapali", "fg": False, "rt": False, "fps": 180.0, "durum": "otomatik"}
+        self.assertEqual(G.kalibrasyon_kaynagi([cpu_olcum]), [])
+        sahte = G.Veri(olcumler=[cpu_olcum], oyunlar=list(self.veri.oyun.values()),
+                       parcalar={"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values())},
+                       elle=self.veri.elle)
+        secilen, dislanan = G.secim(sahte)
+        self.assertEqual(secilen, [])
+        self.assertEqual(dislanan[0][1], "CPU karşılaştırma ölçümü")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

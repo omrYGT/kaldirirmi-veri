@@ -140,7 +140,11 @@ def tahmin(o, pc, ayar="yuksek", coz=1080, P=VARSAYILAN):
         if 0 < dusuk < 30:
             taban = 30 / dusuk
     fps, sinir, _ = ham(o, pc, ayar, coz, P)
-    return max(1, min(999, int(math.floor(fps * taban + 0.5)))), sinir
+    sonuc = max(1, min(999, int(math.floor(fps * taban + 0.5))))
+    kilit = F._kilit_degeri(o)
+    if kilit is not None and sonuc > kilit:
+        sonuc = kilit
+    return sonuc, sinir
 
 
 # ------------------------------------------------------------------ veri
@@ -166,7 +170,7 @@ def kalibrasyon_kaynagi(olcumler, haric=True):
     """topluluk_kalibrasyon.youtube_gruplari'nın seçtiği ölçümler (aynı koşul; test_geri_test kontrol eder).
     haric: yanlış oyuna eşleşmiş videolar (HARIC_VIDEO) çıkarılır; False iken üretimdeki seçimin aynısı."""
     return [k for k in olcumler
-            if (not (haric and k.get("video") in HARIC_VIDEO) and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+            if (not (haric and k.get("video") in HARIC_VIDEO) and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli")
                 and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in TK.AYAR)]
@@ -179,7 +183,9 @@ def secim(veri, kontrol=False):
     for k in veri.olcumler:
         o = veri.oyun.get(k.get("oyun_id"))
         g, c = veri.parca(veri.gpu, k.get("gpu")), veri.parca(veri.cpu, k.get("cpu"))
-        if k.get("video") in HARIC_VIDEO:
+        if k.get("tur") == "cpu":
+            neden = "CPU karşılaştırma ölçümü"
+        elif k.get("video") in HARIC_VIDEO:
             neden = HARIC_VIDEO[k["video"]]
         elif (k.get("video"), k.get("bas")) in HARIC:
             neden = HARIC[(k["video"], k["bas"])]

@@ -46,6 +46,7 @@ M = {
         "gereksinim": "Sistem gereksinimleri", "minimum": "Minimum", "onerilen": "Önerilen",
         "islemci": "İşlemci", "ekran_karti": "Ekran kartı", "ram": "RAM", "depolama": "Depolama",
         "ssd_gerekli": "SSD gerekli", "ssd_onerilen": "SSD önerilir", "vram": "Ekran belleği (VRAM)",
+        "fps_kilidi": "Oyun kilidi: {fps} FPS",
         "guven_dogru": "Doğrulanmış · {n} gerçek ölçüm", "guven_kismen": "Kısmen doğrulanmış · {n} gerçek ölçüm",
         "guven_tahmin": "Tahmini · sistem gereksinimlerinden",
         "guven_aciklama": "Tahminler sistem gereksinimlerinden hesaplanır; gerçek ölçümü olan oyunlarda kullanıcıların FPS bildirimleri, benchmark videoları ve geliştirici ölçümleriyle her gün düzeltilir.",
@@ -82,6 +83,7 @@ M = {
         "gereksinim": "System requirements", "minimum": "Minimum", "onerilen": "Recommended",
         "islemci": "Processor", "ekran_karti": "Graphics", "ram": "Memory", "depolama": "Storage",
         "ssd_gerekli": "SSD required", "ssd_onerilen": "SSD recommended", "vram": "Video memory (VRAM)",
+        "fps_kilidi": "Game cap: {fps} FPS",
         "guven_dogru": "Verified · {n} real measurements", "guven_kismen": "Partly verified · {n} real measurements",
         "guven_tahmin": "Estimated · from system requirements",
         "guven_aciklama": "Estimates are calculated from system requirements and, for games with real measurements, corrected daily using players' FPS reports, benchmark videos and developer measurements.",
@@ -170,14 +172,33 @@ def renk(fps):
     return "y" if fps >= 55 else "a" if fps >= 30 else "k"
 
 
-def fps_yazi(fps):
+def olcumsuz_cok_yuksek(o, fps):
+    kilit = o.get("fpsKilidi")
+    if isinstance(kilit, (int, float)) and kilit > 0 and fps >= kilit:
+        return False
+    if o.get("k") is not None:
+        return False
+    if fps >= 200:
+        return True
+    if fps < 144:
+        return False
+    mn, rec = o.get("min") or {}, o.get("oner") or {}
+    ref_gpu = mn.get("gpu") or rec.get("gpu")
+    ref_cpu = rec.get("cpu") or mn.get("cpu")
+    return ref_gpu is None or ref_gpu < 10 or ref_cpu is None
+
+
+def fps_yazi(fps, o=None):
+    if o is not None and olcumsuz_cok_yuksek(o, fps):
+        return "144+"
     return "300+" if fps >= 300 else str(fps)
 
 
-def hucre(fps, sinir):
+def hucre(fps, sinir, o=None):
     """FPS hücresi; işlemci sınırlıyorsa küçük işaret (açıklaması tablonun altında)"""
-    isaret = '<sup title="CPU">◆</sup>' if sinir == "cpu" else ""
-    return f'<td class="f {renk(fps)}">{fps_yazi(fps)}{isaret}</td>'
+    kilitli = bool(o and o.get("fpsKilidi") and fps >= o["fpsKilidi"])
+    isaret = '<sup title="CPU">◆</sup>' if sinir == "cpu" and not kilitli else ""
+    return f'<td class="f {renk(fps)}">{fps_yazi(fps, o)}{isaret}</td>'
 
 
 class Site:
@@ -298,9 +319,9 @@ class Site:
             q = F.tahmin(o, k["pc"], "yuksek", 1440)
             if ornek is None and k["ad"] in ("RTX 3060 12GB", "RTX 4060"):
                 ornek = (k["ad"], f)
-            hucreler = "".join(hucre(*t[a]) for a in F.AYAR_SIRA)
+            hucreler = "".join(hucre(*t[a], o) for a in F.AYAR_SIRA)
             satirlar.append(f'<tr><td><a href="{self.yol(dil, m["kart_yol"], k["slug"])}">{e(k["ad"])}</a>'
-                            f'<br><span class="kucuk">{e(k["cpu"])}</span></td>{hucreler}{hucre(*q)}</tr>')
+                            f'<br><span class="kucuk">{e(k["cpu"])}</span></td>{hucreler}{hucre(*q, o)}</tr>')
         if ornek is None:
             k = self.kartlar[len(self.kartlar) // 2]
             ornek = (k["ad"], {a: F.tahmin(o, k["pc"], a)[0] for a in F.AYAR_SIRA})
@@ -317,6 +338,8 @@ class Site:
             cipler.append(f'<span class="rozet a">{m["ssd_gerekli"]}</span>')
         elif dep.get("ssd") == "onerilen":
             cipler.append(f'<span class="rozet g">{m["ssd_onerilen"]}</span>')
+        if o.get("fpsKilidi"):
+            cipler.append(f'<span class="rozet g">{m["fps_kilidi"].format(fps=o["fpsKilidi"])}</span>')
         # gereksinimler
         def blok(baslik, yazi, ger):
             if not yazi and not ger:
@@ -338,7 +361,7 @@ class Site:
         govde = f"""
 <h1>{e(m['oyun_h1'].format(ad=ad))}</h1>
 <div class="cipler">{''.join(cipler)}</div>
-<p>{m['oyun_giris'].format(ad=e(ad), kart=e(ornek[0]), fps=fps_yazi(ornek[1]['yuksek']))}</p>
+<p>{m['oyun_giris'].format(ad=e(ad), kart=e(ornek[0]), fps=fps_yazi(ornek[1]['yuksek'], o))}</p>
 <div class="kaydir"><table class="tablo"><thead><tr><th>{m['kart']}</th><th>{m['dusuk']}</th><th>{m['orta']}</th>
 <th>{m['yuksek']}</th><th>{m['ultra']}</th><th>{m['q_yuksek']}</th></tr></thead><tbody>{''.join(satirlar)}</tbody></table></div>
 <p class="kucuk">◆ {m['cpu_isaret']} {m['varsayim'].format(ram=self.ayar['ram'])} {m['guven_aciklama']}</p>
@@ -349,11 +372,11 @@ class Site:
         sss = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": m["sss_soru"].format(kart=k_ad, ad=ad),
              "acceptedAnswer": {"@type": "Answer", "text": m["sss_cevap"].format(
-                 kart=k_ad, ad=ad, d=fps_yazi(f["dusuk"]), y=fps_yazi(f["yuksek"]), u=fps_yazi(f["ultra"]))}}
+                 kart=k_ad, ad=ad, d=fps_yazi(f["dusuk"], o), y=fps_yazi(f["yuksek"], o), u=fps_yazi(f["ultra"], o))}}
             for k_ad, f in [ornek]]}
         return yol, diger_yol, self.sayfa(
             dil, yol, diger_yol, m["oyun_baslik"].format(ad=ad) + f" | {m['ad']}",
-            m["oyun_aciklama"].format(ad=ad, n=n, kart=ornek[0], fps=fps_yazi(ornek[1]["yuksek"])), govde, sss)
+            m["oyun_aciklama"].format(ad=ad, n=n, kart=ornek[0], fps=fps_yazi(ornek[1]["yuksek"], o)), govde, sss)
 
     def oyun_izgarasi(self, dil, oyunlar, baslik):
         if not oyunlar:
@@ -379,7 +402,7 @@ class Site:
         satirlar = []
         for o in self.oyunlar[:POPULER_OYUN]:
             s = F.seviye(o, k["pc"])
-            hucreler = "".join(hucre(*F.tahmin(o, k["pc"], a)) for a in F.AYAR_SIRA)
+            hucreler = "".join(hucre(*F.tahmin(o, k["pc"], a), o) for a in F.AYAR_SIRA)
             satirlar.append(f'<tr><td><a href="{self.yol(dil, m["oyun_yol"], o["_slug"])}">{e(o["ad"])}</a></td>'
                             f'{hucreler}<td>{m["seviye"][s]}</td></tr>')
         diger = "en" if dil == "tr" else "tr"

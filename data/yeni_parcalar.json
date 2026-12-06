@@ -2,5 +2,5 @@
  "aciklama": "Sonradan eklenen parçalar. Haftalık kontrol (ya da elle düzenleme) buraya ekler; motor/parcalar.py gereksinim eşleştirmesinde, motor/parca_uret.py uygulamanın parça listesinde kullanır. gpu kaydı: ad, marka (NVIDIA/AMD/Intel), puan (masaüstü RTX 3060 = 100), vram (GB), laptop, watt (laptop ise tipik watt), eslesme (gereksinim metinlerinde geçen adlar, BÜYÜK HARFLE, ör. RTX 5050), kaynak, eklenme. cpu kaydı: ad (Intel Core ... / AMD Ryzen ...), marka, puan (Ryzen 5 5600 = 100), laptop, eslesme (ör. RYZEN 5 9600X, I5-14400F, ULTRA 5 245K), kaynak, eklenme. Aynı adda parça zaten varsa puanı güncellenir. yoksay: incelenip bilerek eklenmeyen adlar (raporda görünmez).",
  "gpu": [],
  "cpu": [],
- "yoksay": []
+ "yoksay": ["RTX 200"]
 }
