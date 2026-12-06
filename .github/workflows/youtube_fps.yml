@@ -21,7 +21,7 @@ on:
     inputs:
       adet:
         description: "Kaç video işlensin"
-        default: "3"
+        default: "20"
         required: true
 
 permissions:
