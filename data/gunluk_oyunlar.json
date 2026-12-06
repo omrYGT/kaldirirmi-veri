@@ -1333,5 +1333,47 @@
   "pop": 14.522,
   "eklenme": "2026-12-06",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1799840,
+  "ad": "Queen's Domain",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "30 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 15875,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/1a209734951f53b019ec9fa03f835def14f2a968/header.jpg?t=1796296483",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 quad core, 2.5ghz\nMemory: 4 GB RAM\nGraphics: NVIDIA GTX 760 / AMD RX 560\nDirectX: Version 11\nStorage: 1500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 quad core, 2.5ghz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GTX 760 / AMD RX 560",
+     "directx": "Version 11",
+     "depolama": "1500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 quad core, 3.5ghz\nMemory: 6 GB RAM\nGraphics: GTX 1060 / AMD RX 580\nDirectX: Version 11\nStorage: 1500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 quad core, 3.5ghz",
+     "ram": "6 GB RAM",
+     "ekran_karti": "GTX 1060 / AMD RX 580",
+     "directx": "Version 11",
+     "depolama": "1500 MB available space"
+    }
+   }
+  },
+  "pop": 14.0,
+  "eklenme": "2026-12-06",
+  "kaynak": "gunluk"
  }
 ]

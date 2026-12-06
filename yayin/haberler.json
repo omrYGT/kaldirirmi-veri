@@ -3267,6 +3267,49 @@
    "ceviri": true
   },
   {
+   "id": "steam-1850460853000120",
+   "tur": "oyun",
+   "baslik": "The Game Awards’ta “PLAYERS’ VOICE” ödülüne aday gösterildik – oylama başladı!",
+   "ozet": "Herkese merhaba! Aldığımız tüm destek karşısında hâlâ hayranlık duyuyoruz (PC Gamer, Queen’s Domain’i “şimdiye kadar yapılmış en iyi Metroidvania oyunu” olarak nitelendiren ve 93/100 puan veren bir inceleme yayınladı) ama az önce gerçekten çılgın bir haber aldık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853000120",
+   "tarih": 1796062528,
+   "kaynak": "Queen's Domain",
+   "oyunId": 1799840,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "We're nominated for The Game Awards - “PLAYERS' VOICE” award - votes now open!",
+     "ozet": "Hello everyone! We're still blown away with all the support we are getting (PC Gamer just published a review calling Queen’s Domain “the finest metroidvania ever made” and giving it a 93/100) but we just got really crazy news…"
+    },
+    "tr": {
+     "baslik": "The Game Awards’ta “PLAYERS’ VOICE” ödülüne aday gösterildik – oylama başladı!",
+     "ozet": "Herkese merhaba! Aldığımız tüm destek karşısında hâlâ hayranlık duyuyoruz (PC Gamer, Queen’s Domain’i “şimdiye kadar yapılmış en iyi Metroidvania oyunu” olarak nitelendiren ve 93/100 puan veren bir inceleme yayınladı) ama az önce gerçekten çılgın bir haber aldık…"
+    },
+    "es": {
+     "baslik": "Estamos nominados a los premios The Game Awards —en la categoría «PLAYERS' VOICE»—. ¡Ya se puede votar!",
+     "ozet": "¡Hola a todos! Seguimos alucinados con todo el apoyo que estamos recibiendo (PC Gamer acaba de publicar una reseña en la que califica a Queen’s Domain como «el mejor metroidvania jamás creado» y le otorga una puntuación de 93/100), pero acabamos de recibir una noticia realmente alucinante…"
+    },
+    "pt": {
+     "baslik": "Fomos indicados ao The Game Awards — na categoria “PLAYERS' VOICE” — e a votação já está aberta!",
+     "ozet": "Olá a todos! Ainda estamos impressionados com todo o apoio que estamos recebendo (a PC Gamer acaba de publicar uma resenha chamando Queen’s Domain de “o melhor metroidvania já feito” e atribuindo-lhe uma nota de 93/100), mas acabamos de receber uma notícia realmente incrível…"
+    },
+    "de": {
+     "baslik": "Wir sind für die „The Game Awards“ nominiert – in der Kategorie „PLAYERS' VOICE“ – die Abstimmung hat begonnen!",
+     "ozet": "Hallo zusammen! Wir sind immer noch total überwältigt von der ganzen Unterstützung, die wir bekommen (PC Gamer hat gerade eine Rezension veröffentlicht, in der „Queen’s Domain“ als „das beste Metroidvania aller Zeiten“ bezeichnet und mit 93/100 bewertet wurde), aber jetzt haben wir gerade eine wirklich verrückte Neuigkeit erhalten…"
+    },
+    "fr": {
+     "baslik": "Nous sommes nominés aux Game Awards dans la catégorie « PLAYERS' VOICE » : le vote est désormais ouvert !",
+     "ozet": "Bonjour à tous ! Nous sommes toujours aussi impressionnés par tout le soutien que nous recevons (PC Gamer vient de publier une critique qualifiant Queen’s Domain de « meilleur Metroidvania jamais créé » et lui attribuant une note de 93/100), mais nous venons d’apprendre une nouvelle vraiment incroyable…"
+    },
+    "ru": {
+     "baslik": "Мы номинированы на премию The Game Awards в номинации «PLAYERS' VOICE» — голосование уже началось!",
+     "ozet": "Всем привет! Мы до сих пор в восторге от той поддержки, которую получаем (журнал PC Gamer только что опубликовал рецензию, в которой назвал Queen’s Domain «лучшей игрой в жанре метроидвании из всех, что когда-либо создавались», и поставил ей оценку 93 из 100), но только что к нам поступила просто потрясающая новость…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1850460852999409",
    "tur": "oyun",
    "baslik": "PvE, Topside: Ceasefire haritasına geri dönüyor",
@@ -5103,49 +5146,6 @@
     "ru": {
      "baslik": "[Уведомление о техническом обслуживании] Плановое техническое обслуживание — 26 ноября",
      "ozet": "Привет всем! Завтра мы проведем техническое обслуживание серверов, чтобы обеспечить бесперебойную работу DPS. Во время технического обслуживания игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с расписанием ниже. ■ Расписание технического обслуживания Дата и время: 26 ноября…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852979999",
-   "tur": "oyun",
-   "baslik": "Haydi, Kale Efendileri! “Legend of Defenders” oyununu Defies Açıklaması için aday gösterin!",
-   "ozet": "Merhaba, Kale Efendileri! 2026 Steam Ödülleri için adaylık başvuruları resmen başladı! Oyunun piyasaya sürülmesinden bu yana, hepinizin sevgisine, desteğine ve değerli geri bildirimlerine derinden minnettarız — sizin katkılarınız sayesinde…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852979999",
-   "tarih": 1795589120,
-   "kaynak": "Legend of Defenders",
-   "oyunId": 4740930,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Rally, Castle Lords! Nominate Legend of Defenders for Defies Description!",
-     "ozet": "Greetings, Castle Lords! Nominations for the 2026 Steam Awards are officially open! Since launch, we are deeply grateful to all of you for your love, support, and valuable feedback—it is thanks to your input that we've been able…"
-    },
-    "tr": {
-     "baslik": "Haydi, Kale Efendileri! “Legend of Defenders” oyununu Defies Açıklaması için aday gösterin!",
-     "ozet": "Merhaba, Kale Efendileri! 2026 Steam Ödülleri için adaylık başvuruları resmen başladı! Oyunun piyasaya sürülmesinden bu yana, hepinizin sevgisine, desteğine ve değerli geri bildirimlerine derinden minnettarız — sizin katkılarınız sayesinde…"
-    },
-    "es": {
-     "baslik": "¡A por todas, señores del castillo! ¡Proponed «Legend of Defenders» para la sección «Defies Description»!",
-     "ozet": "¡Saludos, señores del castillo! ¡Ya están oficialmente abiertas las nominaciones para los Steam Awards 2026! Desde el lanzamiento, os estamos profundamente agradecidos a todos por vuestro cariño, apoyo y valiosos comentarios; es gracias a vuestras aportaciones que hemos podido…"
-    },
-    "pt": {
-     "baslik": "Mobilizem-se, Senhores dos Castelos! Indiquem “Legend of Defenders” para a seção “Defies Description”!",
-     "ozet": "Saudações, Senhores do Castelo! As indicações para o Steam Awards 2026 estão oficialmente abertas! Desde o lançamento, somos profundamente gratos a todos vocês pelo carinho, apoio e feedback valioso — é graças às suas contribuições que conseguimos…"
-    },
-    "de": {
-     "baslik": "Auf, Burgherren! Nominiert „Legend of Defenders“ für die „Defies“-Beschreibung!",
-     "ozet": "Seid gegrüßt, Burgherren! Die Nominierungen für die Steam Awards 2026 sind nun offiziell eröffnet! Seit dem Start sind wir euch allen zutiefst dankbar für eure Begeisterung, eure Unterstützung und euer wertvolles Feedback – dank eurer Beiträge konnten wir…"
-    },
-    "fr": {
-     "baslik": "Mobilisez-vous, seigneurs des châteaux ! Proposez « Legend of Defenders » pour la rubrique « Defies » !",
-     "ozet": "Bonjour à tous, seigneurs des châteaux ! Les nominations pour les Steam Awards 2026 sont officiellement ouvertes ! Depuis le lancement du jeu, nous vous sommes profondément reconnaissants pour votre soutien, votre enthousiasme et vos précieux commentaires : c’est grâce à vos retours que nous avons pu…"
-    },
-    "ru": {
-     "baslik": "Вперед, владельцы замков! Номинируйте «Legend of Defenders» на включение в список Defies!",
-     "ozet": "Приветствуем вас, владельцы замков! Начался официальный прием номинаций на премию Steam Awards 2026! Мы безмерно благодарны всем вам за любовь, поддержку и ценные отзывы с момента запуска игры — именно благодаря вашему вкладу нам удалось…"
     }
    },
    "ceviri": true
