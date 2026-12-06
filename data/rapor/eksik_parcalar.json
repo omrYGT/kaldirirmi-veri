@@ -99,6 +99,16 @@
    "yeni": true
   },
   {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "RYZEN 3 4300G",
+   "sayi": 1,
+   "oyunlar": [
+    "iRacing"
+   ],
+   "yeni": true
+  },
+  {
    "tur": "gpu",
    "durum": "taninmadi",
    "ad": "8500 GT",

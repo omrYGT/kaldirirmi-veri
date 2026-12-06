@@ -14,16 +14,30 @@
   "youtube": 1
  },
  "2483190": {
+  "cihaz": 15,
+  "grup": 5,
+  "k": 1.181,
+  "kullanici": 0,
+  "youtube": 5
+ },
+ "2807960": {
+  "cihaz": 15,
+  "grup": 5,
+  "k": 1.31,
+  "kullanici": 0,
+  "youtube": 5
+ },
+ "3321460": {
   "cihaz": 3,
   "grup": 1,
-  "k": 1.071,
+  "k": 0.84,
   "kullanici": 0,
   "youtube": 1
  },
- "2807960": {
+ "3768760": {
   "cihaz": 9,
   "grup": 3,
-  "k": 1.267,
+  "k": 0.865,
   "kullanici": 0,
   "youtube": 3
  },

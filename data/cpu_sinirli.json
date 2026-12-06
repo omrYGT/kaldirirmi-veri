@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "ayar": "ultra",
+  "bas": 1112,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 9800X3D",
+  "fps": 151.0,
+  "gpu": "RX 9070 XT",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 1091500,
+  "ram": 32.0,
+  "video": "MiPl6yRQbLQ",
+  "yakinlik": 0.964
+ }
+]

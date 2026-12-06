@@ -1250,5 +1250,88 @@
   "pop": 9.08,
   "eklenme": "2026-12-06",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 266410,
+  "ad": "iRacing",
+  "ucretsiz": false,
+  "turler": [
+   "Massively Multiplayer",
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "12 Jan, 2015",
+  "yakinda": false,
+  "inceleme": 6300,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1793718419",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64-Bit\nProcessor: 4 core CPU or better – Some Examples (but not limited to): Intel Core i5-6600, Intel Core i7-4790, AMD Ryzen 3 4300G\nMemory: 16 GB RAM\nGraphics: A gaming graphics card with at least 6GB of DEDICATED memory – Some examples (but not limited to): Nvidia GeForce GTX 1070, RX 5600XT\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 25 GB available space\nVR Support: iRacing supports the optional use of virtual reality headsets!",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-Bit",
+     "islemci": "4 core CPU or better – Some Examples (but not limited to): Intel Core i5-6600, Intel Core i7-4790, AMD Ryzen 3 4300G",
+     "ram": "16 GB RAM",
+     "ekran_karti": "A gaming graphics card with at least 6GB of DEDICATED memory – Some examples (but not limited to): Nvidia GeForce GTX 1070, RX 5600XT",
+     "directx": "Version 11",
+     "depolama": "25 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64-Bit\nProcessor: 8 core or more CPUSome Examples (but not limited to): Intel Core Ultra 7 and 9, Intel Core i7-14700, AMD Ryzen 7 9700X, AMD Ryzen 9 9900X\nMemory: 32 GB RAM\nGraphics: Gaming graphics card with at least 8GB of DEDICATED memory (some examples but not limited to Nvidia 2080 TI or AMD Radeon VII)\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 100 GB available space\nVR Support: iRacing supports the optional use of virtual realit headsets",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-Bit",
+     "islemci": "8 core or more CPUSome Examples (but not limited to): Intel Core Ultra 7 and 9, Intel Core i7-14700, AMD Ryzen 7 9700X, AMD Ryzen 9 9900X",
+     "ram": "32 GB RAM",
+     "ekran_karti": "Gaming graphics card with at least 8GB of DEDICATED memory (some examples but not limited to Nvidia 2080 TI or AMD Radeon VII)",
+     "directx": "Version 11",
+     "depolama": "100 GB available space"
+    }
+   }
+  },
+  "pop": 12.796,
+  "eklenme": "2026-12-06",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3751260,
+  "ad": "The Blood of Dawnwalker",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "2 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 23704,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/a7062f3b59d491c2678e3fd7ce2672858e480641/header.jpg?t=1795190297",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10, DirectX12\nProcessor: Intel Core i5-11400F / AMD Ryzen 7 2700X\nMemory: 16 GB RAM\nGraphics: NVIDIA GTX 1060 / Radeon RX 580\nDirectX: Version 12\nStorage: 60 GB available space\nAdditional Notes: VRAM: 6GB // Storage on SSD",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10, DirectX12",
+     "islemci": "Intel Core i5-11400F / AMD Ryzen 7 2700X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1060 / Radeon RX 580",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10, DirectX12\nProcessor: Intel Core i7-11700K / AMD Ryzen 7 5700X\nMemory: 16 GB RAM\nGraphics: NVIDIA RTX 4060 / Radeon RX 7600 XT / Intel Arc B580\nDirectX: Version 12\nStorage: 60 GB available space\nAdditional Notes: VRAM: 8GB // Storage on SSD",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10, DirectX12",
+     "islemci": "Intel Core i7-11700K / AMD Ryzen 7 5700X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA RTX 4060 / Radeon RX 7600 XT / Intel Arc B580",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   }
+  },
+  "pop": 14.522,
+  "eklenme": "2026-12-06",
+  "kaynak": "gunluk"
  }
 ]
