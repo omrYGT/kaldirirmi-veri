@@ -1,5 +1,10 @@
 {
  "fgvzilCzcV4": {
+  "sayi": 2,
+  "son": "2026-12-06",
+  "neden": "Gemini hatası: HTTP 503, 2 denemede de olmadı: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ "sVz9UcUjWZ0": {
   "sayi": 1,
   "son": "2026-12-06",
   "neden": "Gemini hatası: HTTP 503, 2 denemede de olmadı: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
