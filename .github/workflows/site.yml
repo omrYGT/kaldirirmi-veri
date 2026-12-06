@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: read    # deploy-pages v4+ ister
   pages: write
   id-token: write
 
@@ -28,22 +29,23 @@ jobs:
       name: github-pages
       url: ${{ steps.dagit.outputs.page_url || steps.dagit2.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Siteyi üret
         run: python site/uret.py _site
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true   # v4'ten beri nokta dosyaları varsayılan olarak alınmıyor (.nojekyll)
 
       # GitHub Pages zaman zaman geçici hata veriyor ("Deployment failed, try again later", "Fetching artifact
       # metadata failed"; 05.12 ve 06.12.2026). Site üretimi sağlam olduğu için 1 dk sonra bir kez tekrar denenir;
@@ -51,7 +53,7 @@ jobs:
       - name: Yayınla
         id: dagit
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Geçici hatada bekle
         if: ${{ steps.dagit.outcome == 'failure' }}
@@ -60,4 +62,4 @@ jobs:
       - name: Yayınla (ikinci deneme)
         id: dagit2
         if: ${{ steps.dagit.outcome == 'failure' }}
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
