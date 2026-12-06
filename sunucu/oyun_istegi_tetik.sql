@@ -19,8 +19,10 @@ alter table public.tetikler enable row level security;
 revoke all on table public.tetikler from anon, authenticated;
 insert into public.tetikler (ad) values ('oyun_istegi') on conflict (ad) do nothing;
 
--- 30 dakika dolduysa sırayı alır (son = şimdi) ve true döner; dolmadıysa false. Tek UPDATE: aynı anda gelen
--- iki çağrıdan sadece biri true alır. Sadece Edge Function (gizli anahtar, service_role) çağırabilir.
+-- 30 dakika dolduysa VE son tetiklemeden bu yana gerçekten yeni bir oyun isteği geldiyse sırayı alır
+-- (son = şimdi) ve true döner; aksi halde false. Tek UPDATE: aynı anda gelen iki çağrıdan sadece biri true alır
+-- ve veritabanına yeni istek düşmeden dışarıdan yapılan çağrılar GitHub Actions'ı tetikleyemez.
+-- Sadece Edge Function (gizli anahtar, service_role) çağırabilir.
 create or replace function public.oyun_istegi_tetik_al()
 returns boolean
 language sql
@@ -28,21 +30,27 @@ security definer
 set search_path = ''
 as $$
   with alinan as (
-    update public.tetikler set son = now()
-    where ad = 'oyun_istegi' and son <= now() - interval '30 minutes'
+    update public.tetikler t set son = now()
+    where t.ad = 'oyun_istegi'
+      and t.son <= now() - interval '30 minutes'
+      and exists (
+        select 1 from public.oyun_istekleri i
+        where i.olusturma > greatest(t.son, now() - interval '24 hours')
+      )
     returning 1
   )
   select exists (select 1 from alinan);
 $$;
 
--- GitHub'a gönderilemediyse sırayı geri verir (bir sonraki istek hemen yeniden dener).
+-- GitHub'a gönderilemediyse sırayı 31 dakika geriye alır (son 24 saatteki gerçek istek hâlâ beklediği için
+-- bir sonraki deneme hemen çalışabilir, ama eski kayıtlardan sahte tetikleme olmaz).
 create or replace function public.oyun_istegi_tetik_birak()
 returns void
 language sql
 security definer
 set search_path = ''
 as $$
-  update public.tetikler set son = '-infinity' where ad = 'oyun_istegi';
+  update public.tetikler set son = now() - interval '31 minutes' where ad = 'oyun_istegi';
 $$;
 
 revoke all on function public.oyun_istegi_tetik_al() from public, anon, authenticated;

@@ -55,7 +55,14 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python arac/youtube_fps.py "${{ github.event.inputs.adet || '20' }}"
+          ADET: ${{ github.event.inputs.adet }}
+        run: |
+          adet="${ADET:-20}"
+          if ! [[ "$adet" =~ ^[0-9]+$ ]]; then
+            echo "::error::Geçersiz adet değeri: $adet"
+            exit 1
+          fi
+          python arac/youtube_fps.py "$adet"
 
       - name: Değişiklik varsa kaydet
         id: kaydet
@@ -79,7 +86,9 @@ jobs:
               steps.oku.outputs.yeni_olcum != '' && steps.oku.outputs.yeni_olcum != '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          DEPO: ${{ github.repository }}
+          DAL: ${{ github.event.repository.default_branch }}
+          YENI_OLCUM: ${{ steps.oku.outputs.yeni_olcum }}
         run: |
-          gh workflow run gunluk.yml --repo "${{ github.repository }}" \
-            --ref "${{ github.event.repository.default_branch }}" -f kaynak=youtube
-          echo "${{ steps.oku.outputs.yeni_olcum }} yeni ölçüm: Günlük güncelleme başlatıldı (kaynak=youtube)" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run gunluk.yml --repo "$DEPO" --ref "$DAL" -f kaynak=youtube
+          echo "$YENI_OLCUM yeni ölçüm: Günlük güncelleme başlatıldı (kaynak=youtube)" >> "$GITHUB_STEP_SUMMARY"

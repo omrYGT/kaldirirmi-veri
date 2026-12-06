@@ -420,7 +420,8 @@ def main():
 
     oyun_listesini_yaz()
     try:
-        kal = topluluk_kalibrasyon.calistir(lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": 3}), YAYIN)
+        kal = topluluk_kalibrasyon.calistir(
+            lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": topluluk_kalibrasyon.EN_AZ_CIHAZ}), YAYIN)
         kal_satiri = (f"- Topluluk kalibrasyonu: {kal['oyun']} oyunun katsayısı kullanıcı bildirimlerinden "
                       f"({kal['grup']} grup, {kal.get('youtube', 0)} YouTube ölçümü, {kal.get('harita', 0)} harita; "
                      f"işlemci sınırlı, k'ya girmeyen: {kal.get('cpu_sinirli', 0)})"

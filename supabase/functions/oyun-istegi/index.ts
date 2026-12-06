@@ -58,11 +58,11 @@ export async function isle(req: Request, o: Ortam): Promise<Response> {
       body: "{}",
     });
 
-  // 30 dakika dolduysa sırayı al (veritabanında atomik: aynı anda gelen iki istekten sadece biri alır)
+  // 30 dakika dolduysa ve yeni istek varsa sırayı al (veritabanında atomik)
   const izin = await rpc("oyun_istegi_tetik_al");
   if (!izin.ok) return yanit(502, { tetiklendi: false, hata: `Veritabanı yanıtı ${izin.status}` });
   if ((await izin.json()) !== true) {
-    return yanit(200, { tetiklendi: false, neden: "Son 30 dakikada zaten tetiklendi" });
+    return yanit(200, { tetiklendi: false, neden: "Son 30 dakikada zaten tetiklendi ya da yeni istek yok" });
   }
 
   let durum = 0;

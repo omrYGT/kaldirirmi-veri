@@ -150,11 +150,12 @@ footer{border-top:1px solid var(--secili);margin-top:48px;padding:24px 0;color:v
 
 ARA_JS = """
 (function(){var k=document.getElementById('ara'),s=document.getElementById('sonuclar'),veri=null;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[ıİ]/g,'i').replace(/[^a-z0-9]+/g,' ').trim()}
 function yukle(cb){if(veri)return cb();fetch(k.dataset.kaynak).then(function(r){return r.json()}).then(function(j){veri=j.map(function(x){x.n=norm(x.a+' '+(x.t||''));return x});cb()})}
 k.addEventListener('input',function(){var q=norm(k.value);if(q.length<2){s.innerHTML='';return}
 yukle(function(){var b=veri.filter(function(x){return x.n.indexOf(q)>=0}).slice(0,12);
-s.innerHTML=b.length?'<ul class="izgara">'+b.map(function(x){return '<li><a href="'+k.dataset.yol+x.s+'/">'+x.a.replace(/</g,'&lt;')+'</a></li>'}).join('')+'</ul>':'<p>'+k.dataset.yok+'</p>'})});})();
+s.innerHTML=b.length?'<ul class="izgara">'+b.map(function(x){return '<li><a href="'+k.dataset.yol+encodeURIComponent(x.s)+'/">'+esc(x.a)+'</a></li>'}).join('')+'</ul>':'<p>'+esc(k.dataset.yok)+'</p>'})});})();
 """
 
 
@@ -274,7 +275,8 @@ class Site:
         m = M[dil]
         diger = "en" if dil == "tr" else "tr"
         tr_yol, en_yol = (yol, diger_yol) if dil == "tr" else (diger_yol, yol)
-        ld = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
+        ld_json = json.dumps(json_ld, ensure_ascii=False).replace("<", "\\u003c") if json_ld else ""
+        ld = f'<script type="application/ld+json">{ld_json}</script>' if json_ld else ""
         return f"""<!DOCTYPE html>
 <html lang="{m['html_dil']}">
 <head>

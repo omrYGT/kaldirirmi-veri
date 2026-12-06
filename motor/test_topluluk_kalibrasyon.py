@@ -99,10 +99,11 @@ class CpuSinirli(unittest.TestCase):
     """Ölçülen FPS işlemci tavanına takılan ya da %10'dan fazla yaklaşan gruplar k'ya girmez, ayrıca saklanır."""
     OYUN = {"id": 1, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}}   # 100 puanlı işlemcide tavan 100 FPS
 
-    def hesapla(self, gpu_fps, olcum=80.0, kaynak=None, oyun=None, **ek):
+    def hesapla(self, gpu_fps, olcum=80.0, kaynak=None, oyun=None, cihaz=None, **ek):
         parcalar = {"gpu": [{"ad": "G", "puan": _kart(gpu_fps)}], "cpu": [{"ad": "C", "puan": 100.0}]}
+        n = cihaz if cihaz is not None else (TK.YT_AGIRLIK if kaynak == "youtube" else TK.EN_AZ_CIHAZ)
         grup = {"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": olcum,
-                "cihaz_sayisi": 3, **({"kaynak": kaynak} if kaynak else {}), **ek}
+                "cihaz_sayisi": n, **({"kaynak": kaynak} if kaynak else {}), **ek}
         cpu = []
         sonuc = TK.katsayilari_hesapla([grup], [oyun or self.OYUN], parcalar, {}, None, cpu)
         return sonuc, cpu
@@ -126,13 +127,15 @@ class CpuSinirli(unittest.TestCase):
         """Blood of Dawnwalker: katsayısız tahmin tavanın %91'i, ölçüm %53'ü. Eski kural grubu atıyordu."""
         sonuc, cpu = self.hesapla(95, olcum=60)
         self.assertEqual(cpu, [])
-        self.assertAlmostEqual(sonuc["1"]["k"], (60 / 95) ** 0.5, places=3)   # ön bilgi 1.0 (3) + 1 grup (3)
+        oran = TK.EN_AZ_CIHAZ / (TK.ON_AGIRLIK_YOK + TK.EN_AZ_CIHAZ)
+        self.assertAlmostEqual(sonuc["1"]["k"], (60 / 95) ** oran, places=3)
 
     def test_tahmin_tavanin_ustunde_olcum_uzaksa_oran_tavansiz_tahminle(self):
         """Motorda k tavandan önce ekran kartı FPS'ine çarpılır: oran tavan uygulanmamış tahminle alınır."""
         sonuc, cpu = self.hesapla(150, olcum=60)
         self.assertEqual(cpu, [])
-        self.assertAlmostEqual(sonuc["1"]["k"], (60 / 150) ** 0.5, places=3)
+        oran = TK.EN_AZ_CIHAZ / (TK.ON_AGIRLIK_YOK + TK.EN_AZ_CIHAZ)
+        self.assertAlmostEqual(sonuc["1"]["k"], (60 / 150) ** oran, places=3)
 
     def test_olcum_tavana_yakin_ya_da_ustunde_k_ya_girmez(self):
         for gpu_fps in (85, 150):
@@ -143,7 +146,7 @@ class CpuSinirli(unittest.TestCase):
                 self.assertEqual(cpu[0]["kaynak"], "kullanici")
                 self.assertAlmostEqual(cpu[0]["yakinlik"], olcum / 100, places=3)
                 self.assertEqual((cpu[0]["gpu"], cpu[0]["cpu"], cpu[0]["fps"], cpu[0]["cihaz"]),
-                                 ("G", "C", float(olcum), 3))
+                                 ("G", "C", float(olcum), TK.EN_AZ_CIHAZ))
 
     def test_ram_yetmiyorsa_k_ya_girmez(self):
         oyun = {**self.OYUN, "min": {"ram": 32}}
@@ -194,6 +197,32 @@ class CpuSinirli(unittest.TestCase):
             gruplar = TK.youtube_gruplari(olcum, ayar)
             self.assertEqual(len(gruplar), 1)
             self.assertEqual(gruplar[0]["video"], "v2")
+
+
+class SybilKorumasi(unittest.TestCase):
+    OYUN = {"id": 1, "oner": {"gpu": 50.0, "cpu": 50.0}, "min": {}}   # 250 puanlı işlemcide tavan 500 FPS
+    PARCA = {"gpu": [{"ad": "G", "puan": _kart(60)}], "cpu": [{"ad": "C", "puan": 250.0}]}
+
+    def test_kullanici_grubu_5_cihazdan_azsa_reddedilir_youtube_3_ile_girer(self):
+        az = [{"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": 50, "cihaz_sayisi": 4}]
+        self.assertEqual(TK.katsayilari_hesapla(az, [self.OYUN], self.PARCA, {}), {})
+        tam = [{"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": 50, "cihaz_sayisi": 5}]
+        self.assertIn("1", TK.katsayilari_hesapla(tam, [self.OYUN], self.PARCA, {}))
+        yt = [{"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": 50,
+               "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube"}]
+        self.assertIn("1", TK.katsayilari_hesapla(yt, [self.OYUN], self.PARCA, {}))
+
+    def test_grup_agirlik_tavani_ve_gunluk_sicrama_siniri(self):
+        saldiri = [{"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek",
+                    "fps": 170, "cihaz_sayisi": 500}]  # oran ~2.83x, 500 sahte cihaz
+        # onceki={} -> ilk günde 1.0 ön bilgisinden en fazla MAKS_SICRAMA (1.35) katına çıkabilir
+        ilk_gun = TK.katsayilari_hesapla(saldiri, [self.OYUN], self.PARCA, {}, onceki={})
+        self.assertEqual(ilk_gun["1"]["k"], TK.MAKS_SICRAMA)
+        self.assertEqual(ilk_gun["1"]["cihaz"], 500)
+        # Mevcut k=0.90 iken sahte kullanıcı seli -> en fazla 0.90 * 1.35 = 1.215
+        ikinci = TK.katsayilari_hesapla(saldiri, [self.OYUN], self.PARCA, {},
+                                        onceki={"1": {"k": 0.9, "youtube": 0}})
+        self.assertAlmostEqual(ikinci["1"]["k"], round(0.9 * TK.MAKS_SICRAMA, 3), places=3)
 
 
 if __name__ == "__main__":

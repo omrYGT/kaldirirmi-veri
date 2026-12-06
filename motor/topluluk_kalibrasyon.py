@@ -49,9 +49,13 @@ HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 YT_AYAR = os.path.join(KOK, "data", "youtube", "ayar.json")
 YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
+EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
+MAKS_GRUP_AGIRLIK = 10       # tek bir anonim kullanıcı grubunun alabileceği en yüksek ağırlık
+MAKS_SICRAMA = 1.35          # kullanıcı bildirimleriyle tek günde en fazla x1.35 / ÷1.35 değişim
 
 SINIR = (0.35, 3.0)
-ORAN_SINIRI = (0.2, 5.0)     # bundan uç oranlar bozuk/şakadan bildirim sayılır, grup atlanır
+ORAN_SINIRI = (0.2, 5.0)     # YouTube benchmark grupları için uç oran sınırı
+ORAN_SINIRI_KULLANICI = (0.35, 3.0)  # anonim kullanıcı grupları için daha sıkı uç oran sınırı
 ON_AGIRLIK_ELLE = 6          # elle ölçülmüş katsayı = 6 cihazlık bilgi
 ON_AGIRLIK_YOK = 3           # ölçüm yoksa ön bilgi 1.0 = 3 cihazlık bilgi
 HARITA_SINIR = (0.6, 1.6)
@@ -166,16 +170,19 @@ def _agirlikli(on_deger, on_agirlik, liste):
     return math.exp(pay / (on_agirlik + sum(n for _, n in liste)))
 
 
-def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_sinirli=None):
+def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_sinirli=None, onceki=None):
     """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", "cihaz", "grup", ["haritalar"]}}
-    cpu_sinirli: liste verilirse işlemci sınırlı (k'ya girmeyen) gruplar buna eklenir."""
+    cpu_sinirli: liste verilirse işlemci sınırlı (k'ya girmeyen) gruplar buna eklenir.
+    onceki: bir önceki topluluk_katsayilari.json sözlüğü verilirse kullanıcı kaynaklı ani sıçramalar sınırlanır."""
     haritalar = haritalar or {}
     gpu = {g["ad"]: g for g in parcalar.get("gpu", [])}
     cpu = {c["ad"]: c for c in parcalar.get("cpu", [])}
     eski = parcalar.get("eskiAdlar", {}) or {}
     oyun = {o["id"]: o for o in oyunlar}
-    toplam = {}   # appid -> [(log oran, cihaz)]          (harita etkisi çıkarılmış)
-    harita = {}   # appid -> harita -> [(log ham oran, cihaz)]
+    toplam = {}   # appid -> [(log oran, ağırlık)]        (harita etkisi çıkarılmış)
+    cihaz_toplam = {}  # appid -> gerçek toplam cihaz/ağırlık sayısı
+    harita = {}   # appid -> harita -> [(log ham oran, ağırlık)]
+    harita_cihaz = {}  # appid -> harita -> gerçek cihaz sayısı
     kaynak_sayisi = {}  # appid -> {"kullanici": cihaz, "youtube": ölçüm}  (uygulamadaki güven rozeti için)
     for s in gruplar:
         try:
@@ -186,8 +193,11 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
             ram = float(s.get("ram") or 16)
         except (KeyError, TypeError, ValueError):
             continue
-        if not o or not g or not c or ayar not in AYAR or fps <= 0 or n < 3:
+        yt_mi = s.get("kaynak") == "youtube"
+        en_az = YT_AGIRLIK if yt_mi else EN_AZ_CIHAZ
+        if not o or not g or not c or ayar not in AYAR or fps <= 0 or n < en_az:
             continue
+        agirlik = n if yt_mi else min(n, MAKS_GRUP_AGIRLIK)
         pc = pc_olustur(g, c, ram, s.get("gpu_watt"))
         yakin = olcum_yakinligi(o, pc, ayar, fps)
         if yakin is not None and yakin >= CPU_YAKIN:
@@ -202,18 +212,21 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
         if sin != "GPU" or tahmin <= 0:      # RAM yetmiyor: ölçülen FPS'i bellek belirliyor
             continue
         oran = fps / tahmin
-        if not ORAN_SINIRI[0] <= oran <= ORAN_SINIRI[1]:
+        alt_oran, ust_oran = ORAN_SINIRI if yt_mi else ORAN_SINIRI_KULLANICI
+        if not alt_oran <= oran <= ust_oran:
             continue
         h = (s.get("harita") or "").strip()
         tablo = haritalar.get(str(o["id"]), {})
         if h:
             if h not in tablo:      # bilinmeyen / havuzdan çıkmış harita: kullanılmaz
                 continue
-            harita.setdefault(o["id"], {}).setdefault(h, []).append((math.log(oran), n))
+            harita.setdefault(o["id"], {}).setdefault(h, []).append((math.log(oran), agirlik))
+            harita_cihaz.setdefault(o["id"], {})[h] = harita_cihaz.get(o["id"], {}).get(h, 0) + n
             oran /= tablo[h]        # oyun katsayısı için harita etkisini çıkar
-        toplam.setdefault(o["id"], []).append((math.log(oran), n))
+        toplam.setdefault(o["id"], []).append((math.log(oran), agirlik))
+        cihaz_toplam[o["id"]] = cihaz_toplam.get(o["id"], 0) + n
         say = kaynak_sayisi.setdefault(o["id"], {"kullanici": 0, "youtube": 0})
-        if s.get("kaynak") == "youtube":
+        if yt_mi:
             say["youtube"] += 1                  # bir YouTube ölçümü (ağırlığı YT_AGIRLIK)
         else:
             say["kullanici"] += n                # farklı cihaz sayısı
@@ -221,9 +234,19 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     for appid, liste in toplam.items():
         k0 = elle.get(str(appid))
         k = _agirlikli(k0 or 1.0, ON_AGIRLIK_ELLE if k0 else ON_AGIRLIK_YOK, liste)
+        say = kaynak_sayisi.get(appid, {})
+        if onceki is not None and say.get("kullanici", 0) > 0:
+            eski_kayit = onceki.get(str(appid)) if isinstance(onceki, dict) else None
+            ref_k = None
+            if isinstance(eski_kayit, dict) and eski_kayit.get("k") and eski_kayit.get("youtube", 0) == say.get("youtube", 0):
+                ref_k = float(eski_kayit["k"])
+            elif say.get("youtube", 0) == 0:
+                ref_k = float(k0 or 1.0)
+            if ref_k is not None and ref_k > 0:
+                k = min(ref_k * MAKS_SICRAMA, max(ref_k / MAKS_SICRAMA, k))
         k = min(SINIR[1], max(SINIR[0], k))
-        kayit = {"k": round(k, 3), "cihaz": sum(n for _, n in liste), "grup": len(liste),
-                 **kaynak_sayisi.get(appid, {})}
+        kayit = {"k": round(k, 3), "cihaz": cihaz_toplam.get(appid, sum(n for _, n in liste)), "grup": len(liste),
+                 **say}
         tablo = haritalar.get(str(appid), {})
         hs = {}
         for h, hl in harita.get(appid, {}).items():
@@ -231,7 +254,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
             hl2 = [(l - math.log(k), n) for l, n in hl]
             c = _agirlikli(tablo[h], ON_AGIRLIK_HARITA, hl2)
             hs[h] = {"c": round(min(HARITA_SINIR[1], max(HARITA_SINIR[0], c)), 3),
-                     "cihaz": sum(n for _, n in hl)}
+                     "cihaz": harita_cihaz.get(appid, {}).get(h, sum(n for _, n in hl))}
         if hs:
             kayit["haritalar"] = hs
         sonuc[str(appid)] = kayit
@@ -313,8 +336,13 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
     with open(os.path.join(yayin_klasoru, "parcalar.json"), encoding="utf-8") as f:
         parcalar = json.load(f)
     elle = json.load(open(ELLE, encoding="utf-8")) if os.path.exists(ELLE) else {}
+    try:
+        onceki_katsayilar = json.load(open(cikti, encoding="utf-8")) if os.path.exists(cikti) else {}
+    except (OSError, ValueError):
+        onceki_katsayilar = {}
     cpu_sinirli = []
-    sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), cpu_sinirli)
+    sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), cpu_sinirli,
+                                onceki=onceki_katsayilar)
     _yaz_degistiyse(cikti, sonuc)
     cpu_sinirli.sort(key=lambda x: (x["oyun_id"], x["kaynak"], x["gpu"], x["cpu"], x["ayar"], x.get("video", ""),
                                     x.get("bas") or 0, x["harita"]))
