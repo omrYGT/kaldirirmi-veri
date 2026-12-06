@@ -3,6 +3,49 @@
  "tarih": "2026-12-06",
  "haberler": [
   {
+   "id": "steam-1851095567584185",
+   "tur": "oyun",
+   "baslik": "V1.1.5 Güncelleme Notları",
+   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567584185",
+   "tarih": 1796558218,
+   "kaynak": "Legend of Defenders",
+   "oyunId": 4740930,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "V1.1.5 Update Notes",
+     "ozet": "Greetings, Castle Lords! Thank you all so much for your love and support of Legend of Defenders! The V1.1.5 update is now complete, bringing new content, experience optimizations, and bug fixes. Thank you for your feedback and…"
+    },
+    "tr": {
+     "baslik": "V1.1.5 Güncelleme Notları",
+     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización V1.1.5",
+     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias a todos por vuestro cariño y apoyo a Legend of Defenders! La actualización V1.1.5 ya está lista y trae consigo nuevo contenido, optimizaciones de la experiencia de juego y correcciones de errores. Gracias por vuestros comentarios y…"
+    },
+    "pt": {
+     "baslik": "Notas de atualização da versão 1.1.5",
+     "ozet": "Saudações, Senhores do Castelo! Muito obrigado a todos pelo carinho e apoio ao Legend of Defenders! A atualização V1.1.5 já está concluída, trazendo novos conteúdos, otimizações de experiência e correções de bugs. Agradecemos seus comentários e…"
+    },
+    "de": {
+     "baslik": "Versionshinweise zu V1.1.5",
+     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank an euch alle für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.5 ist nun abgeschlossen und bringt neue Inhalte, Optimierungen beim Erfahrungspunktesystem sowie Fehlerbehebungen mit sich. Vielen Dank für euer Feedback und…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de la version 1.1.5",
+     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci à vous tous pour votre enthousiasme et votre soutien envers Legend of Defenders ! La mise à jour V1.1.5 est désormais disponible. Elle apporte du nouveau contenu, des optimisations de l'expérience de jeu et des corrections de bugs. Merci pour vos commentaires et…"
+    },
+    "ru": {
+     "baslik": "Примечания к обновлению V1.1.5",
+     "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо всем за любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.5 успешно завершено — в него вошли новые элементы контента, оптимизация получения опыта и исправления ошибок. Спасибо за ваши отзывы и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567583956",
    "tur": "oyun",
    "baslik": "PGC 2026: Hayatta Kalma Aşaması 5. Gün CANLI!",
@@ -5103,49 +5146,6 @@
     "ru": {
      "baslik": "7.42a Патч, касающийся игрового процесса",
      "ozet": "Вышел патч 7.42a, и вы можете ознакомиться с описанием изменений здесь. Кроме того, недавно мы устранили следующие проблемы: [*] Исправлен сбой сервера, связанный с гибелью «Мучителя» [*] Исправлен сбой, который иногда возникал…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110447685",
-   "tur": "oyun",
-   "baslik": "Left 4 Dead 2 - Güncelleme",
-   "ozet": "Left 4 Dead 2 için bir güncelleme yayınlandı. - Birkaç uzaktan çökme sorunu ve güvenlik açığı giderildi.",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447685",
-   "tarih": 1795550497,
-   "kaynak": "Left 4 Dead 2",
-   "oyunId": 550,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Left 4 Dead 2 - Update",
-     "ozet": "An update has been released for Left 4 Dead 2. - Fixed several remote crashes and exploits."
-    },
-    "tr": {
-     "baslik": "Left 4 Dead 2 - Güncelleme",
-     "ozet": "Left 4 Dead 2 için bir güncelleme yayınlandı. - Birkaç uzaktan çökme sorunu ve güvenlik açığı giderildi."
-    },
-    "es": {
-     "baslik": "Left 4 Dead 2 - Actualización",
-     "ozet": "Se ha publicado una actualización para Left 4 Dead 2. - Se han corregido varios fallos y vulnerabilidades que provocaban caídas del juego de forma remota."
-    },
-    "pt": {
-     "baslik": "Left 4 Dead 2 - Atualização",
-     "ozet": "Foi lançada uma atualização para o Left 4 Dead 2. - Corrigiram-se várias falhas de sistema e vulnerabilidades."
-    },
-    "de": {
-     "baslik": "Left 4 Dead 2 – Update",
-     "ozet": "Für „Left 4 Dead 2“ wurde ein Update veröffentlicht. – Es wurden mehrere Abstürze und Sicherheitslücken behoben."
-    },
-    "fr": {
-     "baslik": "Left 4 Dead 2 - Mise à jour",
-     "ozet": "Une mise à jour a été publiée pour Left 4 Dead 2. - Correction de plusieurs plantages à distance et failles de sécurité."
-    },
-    "ru": {
-     "baslik": "Left 4 Dead 2 — Обновление",
-     "ozet": "Вышло обновление для игры Left 4 Dead 2. — Исправлены несколько ошибок, приводивших к сбоям в работе, а также устранены уязвимости."
     }
    },
    "ceviri": true
