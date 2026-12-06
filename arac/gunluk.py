@@ -423,7 +423,9 @@ def main():
         kal = topluluk_kalibrasyon.calistir(lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": 3}), YAYIN)
         kal_satiri = (f"- Topluluk kalibrasyonu: {kal['oyun']} oyunun katsayısı kullanıcı bildirimlerinden "
                       f"({kal['grup']} grup, {kal.get('youtube', 0)} YouTube ölçümü, {kal.get('harita', 0)} harita; "
-                     f"işlemci sınırlı, k'ya girmeyen: {kal.get('cpu_sinirli', 0)})" if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
+                     f"işlemci sınırlı, k'ya girmeyen: {kal.get('cpu_sinirli', 0)})"
+                      + (f" — {kal['durum']}" if kal["durum"] != "tamam" else "")
+                      if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     rapor = oyun_listesini_yaz(kalibrasyon_sonra=True)
@@ -438,6 +440,11 @@ def main():
         haber_satiri = f"- Haberler: üretilemedi ({e})"
 
     surum = oku(os.path.join(YAYIN, "surum.json"), {})
+    yt_olc = oku(os.path.join(DATA, "olcekleme", "youtube.json"), {})
+    adlar = {o["id"]: o["ad"] for o in oku(os.path.join(YAYIN, "oyunlar.json"), [])}
+    yt_olc_satiri = (f"- YouTube bölümlerinden eklenen ölçekleme desteği (elle verisi olmayanlar): {len(yt_olc)} oyun"
+                     + (" (" + ", ".join(f"{adlar.get(int(a), a)}: {'/'.join(v)}" for a, v in list(yt_olc.items())[:20])
+                        + ")" if yt_olc else ""))
     ozet = [
         f"## Günlük güncelleme ({bugun})",
         f"- Supabase: {'yanıt verdi' if supabase else 'ulaşılamadı ya da atlandı'}",
@@ -450,6 +457,7 @@ def main():
         f"listede zaten olan: {ISTEK_RAPORU['zaten_var']}",
         kapak_satiri,
         kal_satiri,
+        yt_olc_satiri,
         steam_satiri,
         haber_satiri,
     ]

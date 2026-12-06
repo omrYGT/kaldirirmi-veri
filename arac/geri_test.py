@@ -25,6 +25,8 @@ Adaylar (motor dosyaları DEĞİŞMEZ; parametreli kopya `ham` üzerinde denenir
   b) kademeli VRAM cezası: eksik VRAM oranıyla artan çarpan (eski: iki basamak)
   c) çözünürlük ve ayar çarpanları en küçük karelerle (video sabit etkili, mevcut sabitlere doğru ridge),
      oyun bazında çapraz doğrulama: her oyun, kendisi hiç görülmeden öğrenilen çarpanlarla tahmin edilir.
+Kalibrasyon parametreleri (motor değil, k hesabı; sadece "video dışarıda" modunu etkiler): ön bilgi ağırlığı,
+k sınırları ve 06.12.2026 öncesi işlemci yakınlığı kuralı. Karar yalnızca video modundaki farkla verilir.
 Karar kuralı: en az EN_AZ_OLCUM ölçüm ve EN_AZ_OYUN oyun; medyan yüzde hata hem "yok" hem "video" modunda
 en az KABUL_PUAN puan düşmeli ve oyunlar yeniden örneklenerek (bootstrap) bulunan %95 aralığın üst ucu 0'ın
 altında olmalı.
@@ -213,30 +215,46 @@ def cpu_yakinligi(o, pc, ayar, coz, P=VARSAYILAN):
     return None if math.isinf(tavan) or tavan <= 0 else gpu / tavan
 
 
+def olcum_yakinligi(o, pc, ayar, coz, fps, P=VARSAYILAN):
+    """topluluk_kalibrasyon.olcum_yakinligi'nin ham ile hesabı: ölçülen FPS / işlemci tavanı (ek.tum dahil).
+    Sınırsız ekran kartıyla (bol RAM, VRAM hesabı yok) sadece tavan kalır. İşlemci gereksinimi yoksa None."""
+    tavan = ham(o, {**pc, "ram": math.inf, "vram": 0, "gpu": math.inf}, ayar, coz, {**P, "p": 0})[0]
+    return None if math.isinf(tavan) or tavan <= 0 else fps / tavan
+
+
 def katsayilar(veri, kaynak, P=VARSAYILAN):
     """topluluk_kalibrasyon.katsayilari_hesapla'nın (sadece YouTube grupları) parametreli motorla aynısı.
-    -> {appid: k}"""
+    Kalibrasyon adayları P'de (yoksa üretimdeki değer): "on" ön bilgi ağırlığı (oyunun elle ölçülmüş k'si
+    yokken), "ksinir" k sınırları, "cpu_kural": "tahmin" iken 06.12.2026 öncesi kural (işlemci yakınlığı
+    katsayısız ekran kartı tahminiyle, oran tavanlı tahminle). -> {appid: k}"""
+    on_yok = P.get("on", TK.ON_AGIRLIK_YOK)
+    alt, ust = P.get("ksinir", TK.SINIR)
+    eski_kural = P.get("cpu_kural") == "tahmin"
     toplam = {}
     for k in kaynak:
         o = veri.oyun.get(k["oyun_id"])
         g, c = veri.parca(veri.gpu, k["gpu"]), veri.parca(veri.cpu, k["cpu"])
-        if not o or not g or not c or float(k["fps"]) <= 0:
+        fps = float(k["fps"])
+        if not o or not g or not c or fps <= 0:
             continue
         pc = F.pc_olustur(g, c, float(k.get("ram") or 16))
-        yakin = cpu_yakinligi({**o, "k": None}, pc, k["ayar"], 1080, P)
+        if eski_kural:
+            yakin = cpu_yakinligi({**o, "k": None}, pc, k["ayar"], 1080, P)
+        else:
+            yakin = olcum_yakinligi({**o, "k": None}, pc, k["ayar"], 1080, fps, P)
         if yakin is not None and yakin >= TK.CPU_YAKIN:   # işlemci sınırlı: k'ya girmez (cpu_sinirli)
             continue
-        f, sin, _ = ham({**o, "k": None}, pc, k["ayar"], 1080, P)
+        f, sin, _ = ham({**o, "k": None}, pc if eski_kural else {**pc, "cpu": math.inf}, k["ayar"], 1080, P)
         if sin != "gpu" or f <= 0:
             continue
-        oran = float(k["fps"]) / f
+        oran = fps / f
         if TK.ORAN_SINIRI[0] <= oran <= TK.ORAN_SINIRI[1]:
             toplam.setdefault(o["id"], []).append((math.log(oran), TK.YT_AGIRLIK))
     sonuc = {}
     for appid, liste in toplam.items():
         k0 = veri.elle.get(str(appid))
-        k = TK._agirlikli(k0 or 1.0, TK.ON_AGIRLIK_ELLE if k0 else TK.ON_AGIRLIK_YOK, liste)
-        sonuc[appid] = round(min(TK.SINIR[1], max(TK.SINIR[0], k)), 3)
+        k = TK._agirlikli(k0 or 1.0, TK.ON_AGIRLIK_ELLE if k0 else on_yok, liste)
+        sonuc[appid] = round(min(ust, max(alt, k)), 3)
     return sonuc
 
 
@@ -373,6 +391,47 @@ def capraz_dogrulama(veri, secilen, kaynak, mod):
     return sorted(satirlar, key=lambda s: sira[(s["video"], s["bas"])])
 
 
+# ------------------------------------------------------------------ kalibrasyon parametreleri
+# Ön bilgi ağırlığı (cihaz cinsinden; bir YouTube ölçümü = TK.YT_AGIRLIK) ve k sınırları. Bunlar sadece k'yi
+# değiştirir: kalibrasyonsuz ("yok") mod etkilenmez, karar "video dışarıda" moduyla verilir.
+ON_ADAYLARI = (0, 1, 2, 6)
+SINIR_ADAYLARI = ((0.5, 2.0), (0.25, 4.0))
+
+
+def kalibrasyon_karari(n, oyun_sayisi, d_video, aralik):
+    if n < EN_AZ_OLCUM or oyun_sayisi < EN_AZ_OYUN:
+        return f"karar verilemez: veri az ({n} ölçüm / {oyun_sayisi} oyun; en az {EN_AZ_OLCUM} / {EN_AZ_OYUN})"
+    return "KABUL" if d_video <= -KABUL_PUAN and aralik and aralik[1] < 0 else "ret"
+
+
+def kalibrasyon_adaylari(veri, secilen, kaynak, taban):
+    """Kalibrasyon parametreleri tablosu (önce / sonra, video dışarıda modu). Ölçüm başına k değişimi de yazılır."""
+    tv = ozet(taban["video"])
+    oyunlar = len({s["oyun_id"] for s in taban["video"]})
+    r = ["", "## Kalibrasyon parametreleri (video dışarıda)", "",
+         f"Üretimdeki: ön bilgi ağırlığı {TK.ON_AGIRLIK_YOK} (elle ölçülmüş k varsa {TK.ON_AGIRLIK_ELLE}), "
+         f"YouTube ölçümü başına ağırlık {TK.YT_AGIRLIK}, k sınırları {TK.SINIR[0]}–{TK.SINIR[1]}, işlemci yakınlığı "
+         "ölçülen FPS ile. Satırlar tek değişiklik; medyan %hata ve parantez içinde değişimi (eksi = iyileşme).", "",
+         "| Aday | k'si değişen ölçüm | Medyan (video) | MAPE | %20 içi (%) | Eğilim | %95 aralık | Karar |",
+         "|---|---|---|---|---|---|---|---|",
+         f"| üretimdeki (taban) | — | {_y(tv['medyan'])} | {_y(tv['ort'])} | {_y(tv['yirmi'])} | "
+         f"{_y(tv['egilim'], True)} | — | — |"]
+    adaylar = [("işlemci yakınlığı eski kuralla (katsayısız tahmin; 06.12.2026 öncesi)", {"cpu_kural": "tahmin"})]
+    adaylar += [(f"ön bilgi ağırlığı {w}", {"on": w}) for w in ON_ADAYLARI]
+    adaylar += [(f"k sınırları {a}–{u}", {"ksinir": (a, u)}) for a, u in SINIR_ADAYLARI]
+    for ad, ek in adaylar:
+        aday = degerlendir(veri, secilen, kaynak, "video", {**VARSAYILAN, **ek})
+        av = ozet(aday)
+        d = av["medyan"] - tv["medyan"]
+        aralik = bootstrap(taban["video"], aday)
+        degisen = sum(a["k"] != t["k"] for a, t in zip(aday, taban["video"]))
+        r.append(f"| {ad} | {degisen} | {_y(av['medyan'])} ({_y(d, True)}) | {_y(av['ort'])} "
+                 f"({_y(av['ort'] - tv['ort'], True)}) | {_y(av['yirmi'])} | {_y(av['egilim'], True)} | "
+                 f"{'—' if not aralik else f'{aralik[0]:+.1f} … {aralik[1]:+.1f}'} | "
+                 f"{kalibrasyon_karari(tv['n'], oyunlar, d, aralik)} |")
+    return r
+
+
 # ------------------------------------------------------------------ rapor
 def _y(x, isaret=False):
     return "—" if x is None else (f"{x:+.1f}" if isaret else f"{x:.1f}")
@@ -442,6 +501,8 @@ def rapor(veri, kontrol=False):
     cv = {m: capraz_dogrulama(veri, secilen, kaynak, m) for m in ("yok", "video")}
     degisen = sum(a["tahmin"] != t["tahmin"] for a, t in zip(cv["yok"], taban["yok"]))
     r.append(aday_satiri("c) öğrenilen çarpanlar (oyun bazında çapraz doğrulama)", taban, cv, degisen))
+
+    r += kalibrasyon_adaylari(veri, secilen, kaynak, taban)
 
     P, destek = carpan_ogren(secilen)
     r += ["", "### c) Çarpanlar: mevcut ve bütün veriyle öğrenilen", "",

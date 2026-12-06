@@ -1,7 +1,10 @@
 """
-motor/topluluk_kalibrasyon.py: Supabase'e ulaşılamadığında topluluk_katsayilari.json'un üzerine yazılmamalı
-(sadece YouTube ölçümleriyle hesaplamak kullanıcı bildirimlerinden gelen katsayıları silerdi).
-İşlemci sınırlı gruplar (tavana takılı ya da %10'dan yakın) k'ya girmez, "cpu_sinirli" olarak saklanır.
+motor/topluluk_kalibrasyon.py:
+- Supabase'e ulaşılamazsa son bilinen kullanıcı gruplarıyla (data/kalibrasyon_ozeti_son.json) hesaplanır; YouTube
+  ölçümleri yine yansır. Son bilinen grup yoksa ve yayındaki bir katsayı kullanıcı bildirimine dayanıyorsa
+  topluluk_katsayilari.json'un üzerine yazılmaz (sadece YouTube ile hesaplamak o katsayıları silerdi).
+- İşlemci sınırlı gruplar (ÖLÇÜLEN FPS tavana takılı ya da %10'dan yakın) k'ya girmez, "cpu_sinirli" olarak
+  saklanır. Katsayısız ekran kartı tahmini tavana yakın ama ölçüm uzaksa grup k'ya girer (Blood of Dawnwalker).
 Kullanım:  python motor/test_topluluk_kalibrasyon.py
 """
 import json
@@ -15,27 +18,76 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import topluluk_kalibrasyon as TK  # noqa: E402
 
 YAYIN = os.path.join(TK.KOK, "yayin")
+DAWNWALKER = 3751260
+
+
+def _yayin_oku(ad):
+    with open(os.path.join(YAYIN, ad), encoding="utf-8") as f:
+        return json.load(f)
 
 
 class SupabaseYoksa(unittest.TestCase):
     def setUp(self):
         self.gecici = tempfile.TemporaryDirectory()
         self.addCleanup(self.gecici.cleanup)
-        self.cikti = os.path.join(self.gecici.name, "topluluk_katsayilari.json")
-        self.cpu_cikti = os.path.join(self.gecici.name, "cpu_sinirli.json")
-        shutil.copyfile(TK.CIKTI, self.cikti)
+        d = self.gecici.name
+        self.cikti = os.path.join(d, "topluluk_katsayilari.json")
+        self.cpu_cikti = os.path.join(d, "cpu_sinirli.json")
+        self.son = os.path.join(d, "kalibrasyon_ozeti_son.json")
 
-    def test_ulasilamazsa_dosya_korunur(self):
+    def calistir(self, getir):
+        return TK.calistir(getir, YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
+                           bugun="2026-12-06")
+
+    def oku(self, yol):
+        with open(yol, encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_son_bilinen_yok_ve_kullanici_katsayisi_varsa_dosya_korunur(self):
+        with open(self.cikti, "w", encoding="utf-8") as f:
+            json.dump({"730": {"k": 1.1, "cihaz": 4, "grup": 1, "kullanici": 4, "youtube": 0}}, f)
         once = open(self.cikti, "rb").read()
-        sonuc = TK.calistir(lambda: None, YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti)
+        sonuc = self.calistir(lambda: None)
         self.assertIsNone(sonuc["oyun"])
         self.assertIn("korundu", sonuc["durum"])
         self.assertEqual(open(self.cikti, "rb").read(), once)
 
+    def test_kullanici_katsayisi_yoksa_youtube_ile_hesaplanir(self):
+        with open(self.cikti, "w", encoding="utf-8") as f:
+            json.dump({"730": {"k": 0.9, "cihaz": 3, "grup": 1, "kullanici": 0, "youtube": 1}}, f)
+        sonuc = self.calistir(lambda: None)
+        self.assertIsNotNone(sonuc["oyun"])
+        self.assertIn("ulaşılamadı", sonuc["durum"])
+        self.assertEqual(sonuc["grup"], 0)
+        self.assertEqual(sonuc["youtube"], len(TK.youtube_gruplari()))
+
+    def test_son_bilinen_gruplar_kullanilir(self):
+        grup = {"oyun_id": DAWNWALKER, "gpu": "RTX 4060", "gpu_watt": None, "cpu": "Intel Core i5-12600KF",
+                "ram": 16, "ayar": "yuksek", "harita": "", "fps": 40, "cihaz_sayisi": 6, "cihaz_kimligi": "x"}
+        ilk = self.calistir(lambda: [grup])
+        self.assertEqual(ilk["durum"], "tamam")
+        son = self.oku(self.son)
+        self.assertEqual(son["degisti"], "2026-12-06")
+        self.assertNotIn("cihaz_kimligi", son["gruplar"][0])     # sadece toplu alanlar saklanır
+        k_ilk = self.oku(self.cikti)
+        ikinci = self.calistir(lambda: None)
+        self.assertIn("2026-12-06 tarihli son bilinen", ikinci["durum"])
+        self.assertEqual(ikinci["grup"], 1)
+        self.assertEqual(self.oku(self.cikti), k_ilk)            # kullanıcı katsayısı silinmedi
+        self.assertEqual(self.oku(self.cikti)[str(DAWNWALKER)]["kullanici"], 6)
+
+    def test_gruplar_degismediyse_son_bilinen_dosyasi_degismez(self):
+        self.calistir(lambda: [])
+        once = open(self.son, "rb").read()
+        TK.calistir(lambda: [], YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
+                    bugun="2026-12-09")
+        self.assertEqual(open(self.son, "rb").read(), once)
+
     def test_ulasilirsa_hesaplanir(self):
-        sonuc = TK.calistir(lambda: [], YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti)   # bildirim yok ama Supabase cevap verdi
+        sonuc = self.calistir(lambda: [])   # bildirim yok ama Supabase cevap verdi
         self.assertEqual(sonuc["durum"], "tamam")
         self.assertEqual(sonuc["grup"], 0)
+        self.assertEqual(self.oku(self.son)["gruplar"], [])
 
 
 def _kart(hedef_fps, rg=50.0):
@@ -44,44 +96,83 @@ def _kart(hedef_fps, rg=50.0):
 
 
 class CpuSinirli(unittest.TestCase):
-    """İşlemci tavanına takılan ya da %10'dan fazla yaklaşan gruplar k'ya girmez, ayrıca saklanır."""
+    """Ölçülen FPS işlemci tavanına takılan ya da %10'dan fazla yaklaşan gruplar k'ya girmez, ayrıca saklanır."""
     OYUN = {"id": 1, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}}   # 100 puanlı işlemcide tavan 100 FPS
 
-    def hesapla(self, gpu_fps, olcum=80.0, kaynak=None, **ek):
+    def hesapla(self, gpu_fps, olcum=80.0, kaynak=None, oyun=None, **ek):
         parcalar = {"gpu": [{"ad": "G", "puan": _kart(gpu_fps)}], "cpu": [{"ad": "C", "puan": 100.0}]}
         grup = {"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": olcum,
                 "cihaz_sayisi": 3, **({"kaynak": kaynak} if kaynak else {}), **ek}
         cpu = []
-        sonuc = TK.katsayilari_hesapla([grup], [self.OYUN], parcalar, {}, None, cpu)
+        sonuc = TK.katsayilari_hesapla([grup], [oyun or self.OYUN], parcalar, {}, None, cpu)
         return sonuc, cpu
 
     def test_yakinlik(self):
         p = TK.pc_olustur({"puan": _kart(95)}, {"puan": 100.0}, 16, None)
         self.assertAlmostEqual(TK.cpu_yakinligi(self.OYUN, p, "yuksek"), 0.95)
-        self.assertIsNone(TK.cpu_yakinligi({"id": 2, "oner": {"gpu": 50.0}, "min": {}}, p, "yuksek"))
+        self.assertAlmostEqual(TK.olcum_yakinligi(self.OYUN, p, "yuksek", 72), 0.72)
+        yarim = {**self.OYUN, "ek": {"tum": 0.5}}                  # motor: (tavan x ek.tum) = 50
+        self.assertAlmostEqual(TK.olcum_yakinligi(yarim, p, "yuksek", 45), 0.9)
+        islemcisiz = {"id": 2, "oner": {"gpu": 50.0}, "min": {}}
+        self.assertIsNone(TK.cpu_yakinligi(islemcisiz, p, "yuksek"))
+        self.assertIsNone(TK.olcum_yakinligi(islemcisiz, p, "yuksek", 95))
 
     def test_uzak_grup_k_ya_girer(self):
-        sonuc, cpu = self.hesapla(85)                     # tavanın %85'i: ekran kartı belirliyor
+        sonuc, cpu = self.hesapla(85)                     # ölçüm tavanın %80'i: ekran kartı belirliyor
         self.assertIn("1", sonuc)
         self.assertEqual(cpu, [])
 
-    def test_yaklasan_ve_takilan_gruplar_k_ya_girmez(self):
-        for gpu_fps in (90, 95, 150):                     # %90 sınırı dahil, tavanın üstü de
-            sonuc, cpu = self.hesapla(gpu_fps)
-            self.assertEqual(sonuc, {}, gpu_fps)
-            self.assertEqual(len(cpu), 1)
-            self.assertEqual(cpu[0]["kaynak"], "kullanici")
-            self.assertAlmostEqual(cpu[0]["yakinlik"], gpu_fps / 100, places=3)
-            self.assertEqual((cpu[0]["gpu"], cpu[0]["cpu"], cpu[0]["fps"], cpu[0]["cihaz"]), ("G", "C", 80.0, 3))
+    def test_tahmin_tavana_yakin_ama_olcum_uzaksa_k_ya_girer(self):
+        """Blood of Dawnwalker: katsayısız tahmin tavanın %91'i, ölçüm %53'ü. Eski kural grubu atıyordu."""
+        sonuc, cpu = self.hesapla(95, olcum=60)
+        self.assertEqual(cpu, [])
+        self.assertAlmostEqual(sonuc["1"]["k"], (60 / 95) ** 0.5, places=3)   # ön bilgi 1.0 (3) + 1 grup (3)
+
+    def test_tahmin_tavanin_ustunde_olcum_uzaksa_oran_tavansiz_tahminle(self):
+        """Motorda k tavandan önce ekran kartı FPS'ine çarpılır: oran tavan uygulanmamış tahminle alınır."""
+        sonuc, cpu = self.hesapla(150, olcum=60)
+        self.assertEqual(cpu, [])
+        self.assertAlmostEqual(sonuc["1"]["k"], (60 / 150) ** 0.5, places=3)
+
+    def test_olcum_tavana_yakin_ya_da_ustunde_k_ya_girmez(self):
+        for gpu_fps in (85, 150):
+            for olcum in (90, 95, 110):                   # %90 sınırı dahil, tavanın üstü de
+                sonuc, cpu = self.hesapla(gpu_fps, olcum=olcum)
+                self.assertEqual(sonuc, {}, (gpu_fps, olcum))
+                self.assertEqual(len(cpu), 1)
+                self.assertEqual(cpu[0]["kaynak"], "kullanici")
+                self.assertAlmostEqual(cpu[0]["yakinlik"], olcum / 100, places=3)
+                self.assertEqual((cpu[0]["gpu"], cpu[0]["cpu"], cpu[0]["fps"], cpu[0]["cihaz"]),
+                                 ("G", "C", float(olcum), 3))
+
+    def test_ram_yetmiyorsa_k_ya_girmez(self):
+        oyun = {**self.OYUN, "min": {"ram": 32}}
+        sonuc, cpu = self.hesapla(85, oyun=oyun)          # 16 GB < en az 32 GB: FPS'i bellek belirliyor
+        self.assertEqual((sonuc, cpu), ({}, []))
 
     def test_youtube_olcumu_video_ile_saklanir(self):
-        _, cpu = self.hesapla(120, kaynak="youtube", video="abc", bas=42)
+        _, cpu = self.hesapla(120, olcum=95, kaynak="youtube", video="abc", bas=42)
         self.assertEqual((cpu[0]["kaynak"], cpu[0]["video"], cpu[0]["bas"]), ("youtube", "abc", 42))
+
+    def test_dawnwalker_iki_olcum_de_k_ya_girer(self):
+        """06.12.2026 vakası, gerçek oyun ve parça verisiyle: RTX 4060 + i5-12600KF, 1080p Düşük 60 / Orta 58 FPS."""
+        oyunlar, parcalar = _yayin_oku("oyunlar.json"), _yayin_oku("parcalar.json")
+        if not any(o["id"] == DAWNWALKER for o in oyunlar):
+            self.skipTest("oyun listede yok")
+        gruplar = [{"oyun_id": DAWNWALKER, "gpu": "RTX 4060", "cpu": "Intel Core i5-12600KF", "ram": 32,
+                    "ayar": ayar, "fps": fps, "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube"}
+                   for ayar, fps in (("dusuk", 60.0), ("orta", 58.0))]
+        cpu = []
+        sonuc = TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, {}, None, cpu)
+        self.assertEqual(cpu, [])
+        self.assertEqual(sonuc[str(DAWNWALKER)]["youtube"], 2)
+        self.assertLess(sonuc[str(DAWNWALKER)]["k"], 0.8)
 
     def test_calistir_dosyaya_yazar(self):
         with tempfile.TemporaryDirectory() as d:
             cikti, cpu_cikti = os.path.join(d, "k.json"), os.path.join(d, "cpu.json")
-            sonuc = TK.calistir(lambda: [], YAYIN, cikti=cikti, cpu_cikti=cpu_cikti)
+            sonuc = TK.calistir(lambda: [], YAYIN, cikti=cikti, cpu_cikti=cpu_cikti,
+                                son_ozet=os.path.join(d, "son.json"))
             self.assertIn("cpu_sinirli", sonuc)
             self.assertEqual(len(json.load(open(cpu_cikti, encoding="utf-8"))), sonuc["cpu_sinirli"])
 

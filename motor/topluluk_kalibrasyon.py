@@ -12,10 +12,14 @@ Nasıl çalışır:
   2. Her grup için uygulamanın FPS motorunun (Dart: lib/motor/fps_motoru.dart) Python kopyasıyla,
      oyun katsayısı OLMADAN 1080p tahmin hesaplanır. Ölçülen / tahmin = o grubun önerdiği katsayı.
      Sadece ekran kartının sınırladığı gruplar kullanılır (işlemci sınırlıysa katsayı anlamsız).
-     İşlemci tavanına takılan ya da tavana %10'dan fazla yaklaşan (ekran kartı tahmini >= tavanın %90'ı)
-     gruplar da k'ya girmez: ölçülen FPS'i işlemci belirliyor olabilir. Bunlar "cpu_sinirli" diye
-     data/cpu_sinirli.json'a yazılır; ileride "önerilen işlemci = 100 FPS" sabiti bunlarla öğrenilecek
-     (veri deposunda docs/cpu_tavani_plan.md).
+     ÖLÇÜLEN FPS'i işlemci tavanına %10'dan fazla yaklaşan (ölçülen >= tavanın %90'ı) gruplar k'ya girmez:
+     ölçülen FPS'i işlemci belirliyor olabilir. Bunlar "cpu_sinirli" diye data/cpu_sinirli.json'a yazılır;
+     ileride "önerilen işlemci = 100 FPS" sabiti bunlarla öğrenilecek (docs/cpu_tavani_plan.md).
+     Karar katsayısız ekran kartı tahminiyle değil ölçülen FPS'le verilir (06.12.2026'dan önce tahminle
+     veriliyordu; k'si 1'den küçük oyunların düşük ayar ölçümleri yanlışlıkla dışarıda kalıyordu). Tavandan
+     uzak ölçümün oranı, tavan uygulanmamış ekran kartı tahminine göre alınır (gpu_tahmini).
+     Supabase'e ulaşılamazsa son başarılı çalıştırmanın kullanıcı grupları (data/kalibrasyon_ozeti_son.json)
+     kullanılır; YouTube ölçümleri her durumda eklenir.
   3. Oyunun katsayısı, elle ölçülmüş katsayı (data/oyun_katsayilari.json) ön bilgi kabul edilerek
      cihaz sayısıyla ağırlıklı ortalanır. Az bildirim varken katsayı fazla oynamaz; bildirim arttıkça
      topluluğun ölçümü ağır basar. Sınırlar: 0.35 – 3.0.
@@ -27,8 +31,11 @@ Nasıl çalışır:
   {"appid": {"k": 1.23, "cihaz": 7, "grup": 2, "haritalar": {"mirage": {"c": 1.05, "cihaz": 4}}}}
 uygulama_verisi.py bu dosyadaki katsayıyı elle ölçülmüş olanın yerine kullanır.
   data/cpu_sinirli.json: [{"kaynak", "oyun_id", "gpu", "cpu", "ayar", "fps", "cihaz", "yakinlik", ...}]
-  (yakinlik = ekran kartı tahmini / işlemci tavanı; >= 0.9. Kullanıcı grupları zaten toplu: en az 3 cihazın ortancası.)
+  (yakinlik = ölçülen FPS / işlemci tavanı; >= 0.9. Kullanıcı grupları zaten toplu: en az 3 cihazın ortancası.)
+  data/kalibrasyon_ozeti_son.json: {"degisti": "2026-12-06", "gruplar": [...]}  Supabase'in son cevabı (aynı
+  toplu alanlar; cpu_sinirli.json'daki kullanıcı grupları gibi en az 3 cihazın ortancası, cihaz kimliği yok).
 """
+import datetime
 import json
 import math
 import os
@@ -36,6 +43,7 @@ import os
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "data", "topluluk_katsayilari.json")
 CPU_SINIRLI = os.path.join(KOK, "data", "cpu_sinirli.json")
+SON_OZET = os.path.join(KOK, "data", "kalibrasyon_ozeti_son.json")
 ELLE = os.path.join(KOK, "data", "oyun_katsayilari.json")
 HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
@@ -47,7 +55,7 @@ ORAN_SINIRI = (0.2, 5.0)     # bundan uç oranlar bozuk/şakadan bildirim sayıl
 ON_AGIRLIK_ELLE = 6          # elle ölçülmüş katsayı = 6 cihazlık bilgi
 ON_AGIRLIK_YOK = 3           # ölçüm yoksa ön bilgi 1.0 = 3 cihazlık bilgi
 HARITA_SINIR = (0.6, 1.6)
-CPU_YAKIN = 0.9              # ekran kartı tahmini işlemci tavanının bu oranını geçerse grup "cpu_sinirli"
+CPU_YAKIN = 0.9              # ölçülen FPS işlemci tavanının bu oranını geçerse grup "cpu_sinirli"
 ON_AGIRLIK_HARITA = 3        # haritalar.json'daki tahmini harita katsayısı = 3 cihazlık bilgi
 
 # --- FPS motoru (fps_motoru.dart ile aynı; 1080p, ölçekleme kapalı) -----------------------------
@@ -91,9 +99,29 @@ def _gpu_ve_tavan(o, p, ayar):
 
 
 def cpu_yakinligi(o, p, ayar):
-    """Ekran kartı tahmini / işlemci tavanı (>= 1: tavana takılı). Oyunun işlemci gereksinimi yoksa None."""
+    """Ekran kartı tahmini / işlemci tavanı (>= 1: tavana takılı). Oyunun işlemci gereksinimi yoksa None.
+    Sadece bilgi için (geri_test aynı hesabı kontrol eder); k hesabında olcum_yakinligi kullanılır."""
     f, tavan = _gpu_ve_tavan(o, p, ayar)
     return f / tavan if tavan else None
+
+
+def olcum_yakinligi(o, p, ayar, fps):
+    """ÖLÇÜLEN FPS / ölçülen FPS'in işlemci tavanı (motordaki gibi tavan x ek.tum). >= CPU_YAKIN: ölçümü işlemci
+    belirlemiş olabilir. Ekran kartı tahmini burada kullanılmaz: o katsayısız tahmin, k'si 1'den küçük oyunlarda
+    fazla çıkar ve ekran kartının sınırladığı ölçümleri yanlışlıkla işlemci sınırlı sayardı (Blood of Dawnwalker,
+    06.12.2026: tahmin 103, tavan 113, ölçülen 60). Oyunun işlemci gereksinimi yoksa None."""
+    _, tavan = _gpu_ve_tavan(o, p, ayar)
+    if not tavan:
+        return None
+    return fps / (tavan * (o.get("ek") or {}).get("tum", 1.0))
+
+
+def gpu_tahmini(o, p, ayar):
+    """İşlemci tavanı uygulanmadan katsayısız tahmin (ek.tum, RAM ve VRAM dahil) ve sınırlayan ("GPU" ya da "RAM").
+    Ölçüm işlemci tavanından uzaksa (olcum_yakinligi < CPU_YAKIN) ölçülen FPS'i ekran kartı belirlemiştir; motorda
+    k tavandan önce ekran kartı FPS'ine çarpıldığı için oran bu tahmine göre alınır."""
+    sade = {**o, "oner": {**(o.get("oner") or {}), "cpu": None}, "min": {**(o.get("min") or {}), "cpu": None}}
+    return ham_tahmin(sade, p, ayar)
 
 
 def ham_tahmin(o, p, ayar):
@@ -161,7 +189,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
         if not o or not g or not c or ayar not in AYAR or fps <= 0 or n < 3:
             continue
         pc = pc_olustur(g, c, ram, s.get("gpu_watt"))
-        yakin = cpu_yakinligi(o, pc, ayar)
+        yakin = olcum_yakinligi(o, pc, ayar, fps)
         if yakin is not None and yakin >= CPU_YAKIN:
             if cpu_sinirli is not None:
                 kayit = {"kaynak": s.get("kaynak") or "kullanici", "oyun_id": o["id"], "gpu": g["ad"],
@@ -170,8 +198,8 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
                 kayit.update({a: s[a] for a in ("video", "bas") if s.get(a) is not None})
                 cpu_sinirli.append(kayit)
             continue
-        tahmin, sin = ham_tahmin(o, pc, ayar)
-        if sin != "GPU" or tahmin <= 0:
+        tahmin, sin = gpu_tahmini(o, pc, ayar)
+        if sin != "GPU" or tahmin <= 0:      # RAM yetmiyor: ölçülen FPS'i bellek belirliyor
             continue
         oran = fps / tahmin
         if not ORAN_SINIRI[0] <= oran <= ORAN_SINIRI[1]:
@@ -232,14 +260,52 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
     return gruplar
 
 
-def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI):
+GRUP_ALANLARI = ("oyun_id", "gpu", "gpu_watt", "cpu", "ram", "ayar", "harita", "fps", "cihaz_sayisi")
+
+
+def son_gruplar(son_ozet=SON_OZET, cikti=CIKTI):
+    """Supabase'e ulaşılamadığında kullanılacak kullanıcı grupları: (gruplar, açıklama) ya da (None, neden).
+    Önce son başarılı çalıştırmanın kopyası (son_ozet); o yoksa ve yayındaki katsayıların hiçbiri kullanıcı
+    bildirimine dayanmıyorsa boş liste (bilgi kaybı yok); ikisi de değilse None (katsayılar korunur)."""
+    try:
+        son = json.load(open(son_ozet, encoding="utf-8"))
+        if isinstance(son.get("gruplar"), list):
+            return son["gruplar"], f"{son.get('degisti', '?')} tarihli son bilinen kullanıcı grupları kullanıldı"
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        eski = json.load(open(cikti, encoding="utf-8")) if os.path.exists(cikti) else {}
+        if not any((v or {}).get("kullanici", 0) > 0 for v in eski.values()):
+            return [], "yayındaki katsayıların hiçbiri kullanıcı bildirimine dayanmıyordu"
+    except (OSError, ValueError, AttributeError):
+        pass
+    return None, "son bilinen kullanıcı grupları yok"
+
+
+def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_ozet=SON_OZET, bugun=None):
     """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür.
     Kullanıcı bildirimlerine ek olarak YouTube benchmark ölçümleri de kullanılır (anahtar açıksa).
-    Supabase'e ulaşılamazsa dosyaya dokunulmaz: sadece YouTube ölçümleriyle hesaplamak, kullanıcı
-    bildirimlerinden gelen katsayıları silerdi. Yeni YouTube ölçümleri bir sonraki başarılı çalıştırmada eklenir."""
+    Supabase cevap verirse gruplar son_ozet'e yazılır (sadece toplu alanlar; değişmediyse dosyaya dokunulmaz).
+    Ulaşılamazsa son bilinen gruplarla (son_gruplar) hesaplanır: YouTube ölçümleri yine yansır, kullanıcı
+    bildirimlerinden gelen katsayılar silinmez. Son bilinen grup da yoksa dosyaya dokunulmaz."""
     gruplar = ozet_getir()
+    durum = "tamam"
     if gruplar is None:
-        return {"durum": "Supabase'e ulaşılamadı, eski katsayılar korundu", "oyun": None}
+        gruplar, neden = son_gruplar(son_ozet, cikti)
+        if gruplar is None:
+            return {"durum": f"Supabase'e ulaşılamadı, {neden}; eski katsayılar korundu", "oyun": None}
+        durum = f"Supabase'e ulaşılamadı; {neden}"
+    else:
+        sade = [{a: s.get(a) for a in GRUP_ALANLARI} for s in gruplar]
+        try:
+            eski = json.load(open(son_ozet, encoding="utf-8")).get("gruplar")
+        except (OSError, ValueError, AttributeError):
+            eski = None
+        if sade != eski:
+            gun = bugun or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+            _yaz_degistiyse(son_ozet, {"_aciklama": "Supabase kalibrasyon_ozeti'nin son cevabı (en az 3 cihazlık toplu "
+                                       "gruplar). Supabase'e ulaşılamayan günlerde kullanılır.",
+                                       "degisti": gun, "gruplar": sade})
     yt = youtube_gruplari()
     gruplar = gruplar + yt
     with open(os.path.join(yayin_klasoru, "oyunlar.json"), encoding="utf-8") as f:
@@ -253,7 +319,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI):
     cpu_sinirli.sort(key=lambda x: (x["oyun_id"], x["kaynak"], x["gpu"], x["cpu"], x["ayar"], x.get("video", ""),
                                     x.get("bas") or 0, x["harita"]))
     _yaz_degistiyse(cpu_cikti, cpu_sinirli)
-    return {"durum": "tamam", "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
+    return {"durum": durum, "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
             "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values()), "cpu_sinirli": len(cpu_sinirli)}
 
 

@@ -126,7 +126,7 @@ Uygulama sürümünden bağımsız olarak veriyle göndermek için bir seçenek:
 
 ## Sıra (özet)
 
-1. ~~`k` hesabında CPU sınırlı ölçümleri dışlama kuralı ve testi.~~ **Yapıldı:** ekran kartı tahmini işlemci tavanının %90'ını geçen gruplar `k`'ya girmez, `data/cpu_sinirli.json`'a yazılır (`topluluk_kalibrasyon.CPU_YAKIN`; `geri_test` aynı kuralı uygular). İlk gün 27 ölçümün hiçbiri etkilenmedi (en yüksek oran 0,71).
+1. ~~`k` hesabında CPU sınırlı ölçümleri dışlama kuralı ve testi.~~ **Yapıldı:** ekran kartı tahmini işlemci tavanının %90'ını geçen gruplar `k`'ya girmez, `data/cpu_sinirli.json`'a yazılır (`topluluk_kalibrasyon.CPU_YAKIN`; `geri_test` aynı kuralı uygular). İlk gün 27 ölçümün hiçbiri etkilenmedi (en yüksek oran 0,71). **06.12.2026 düzeltmesi:** oran artık katsayısız ekran kartı tahminiyle değil ÖLÇÜLEN FPS'le hesaplanır (ölçülen / tavan ≥ 0,9). Tahmin, k'si 1'den küçük oyunlarda fazla çıktığı için ekran kartının sınırladığı ölçümleri dışlıyordu (The Blood of Dawnwalker, RTX 4060 Düşük: tahmin 103, tavan 113, ölçülen 60). Tavandan uzak ölçümün oranı tavansız ekran kartı tahminine göre alınır. `cpu_sinirli.json`'daki `yakinlik` de ölçülen / tavan oldu.
 2–6. adımlar (işlemci videolarını okuma) 0.10.0 sürümünden sonraya ertelendi.
 2. Kanal kimliklerini doğrula; `KANAL_TUR = "cpu"`; yan yana ekran istemi; `"tur"` / `"grup"` alanları.
 3. Kota payı: 2 saat + 6 istek, tek `butce.json`.

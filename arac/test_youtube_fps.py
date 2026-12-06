@@ -104,8 +104,10 @@ class Akis(unittest.TestCase):
     def setUp(self):
         self.gecici = tempfile.TemporaryDirectory()
         k = self.gecici.name
-        self.yollar = {ad: os.path.join(k, ad + ".json") for ad in ("olcumler", "islenen", "butce", "hatalar")}
+        self.yollar = {ad: os.path.join(k, ad + ".json")
+                       for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme")}
         for p in (mock.patch.object(Y, "OLCUMLER", self.yollar["olcumler"]),
+                  mock.patch.object(Y, "OLCEKLEME", self.yollar["olcekleme"]),
                   mock.patch.object(Y, "ISLENEN", self.yollar["islenen"]),
                   mock.patch.object(Y, "BUTCE", self.yollar["butce"]),
                   mock.patch.object(Y, "HATALAR", self.yollar["hatalar"]),
@@ -114,6 +116,7 @@ class Akis(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        os.environ.pop("GITHUB_OUTPUT", None)
         SahteGemini.cevaplar = []
 
     def tearDown(self):
@@ -326,6 +329,29 @@ class Akis(unittest.TestCase):
         g = self.gercek_gemini_ile([http_hata(429, gunluk), http_hata(429, gunluk)])
         self.assertEqual(g, ["ana", "yedek"], "w denenmemeli")
         self.assertEqual(self.oku("hatalar", {}), {})
+        self.assertTrue(self.oku("butce", {})["dolu"])
+        self.assertEqual(self.oku("butce", {})["tarih"], Y.kota_gunu())
+
+    def test_kota_doluysa_ayni_kota_gununde_hic_istek_atilmaz(self):
+        """Günlük güncellemeden sonraki tetik: sınır sabah dolduysa iş YouTube'a ve Gemini'ye gitmeden hatasız biter."""
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "saniye": 600, "dolu": True})
+        cikti = os.path.join(self.gecici.name, "cikti.txt")
+        SahteYT.son = SahteGemini.son = None
+        with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": cikti}):
+            self.calistir()
+        self.assertIsNone(SahteYT.son, "YouTube API'ye hiç gidilmemeli")
+        self.assertIsNone(SahteGemini.son, "Gemini'ye (model listesi dahil) hiç gidilmemeli")
+        self.assertIn("daha önceki bir çalıştırmada doldu", self.rapor)
+        with open(cikti, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "yeni_olcum=0\n")
+
+    def test_yeni_kota_gununde_sayac_sifirlanir(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        Y._yaz(self.yollar["butce"], {"tarih": "2026-01-01", "saniye": 9999, "dolu": True})
+        _, gem = self.calistir()
+        self.assertEqual(len(gem.istekler), 1)
+        self.assertNotIn("dolu", self.oku("butce", {}))
 
     def test_bos_cevap_hata_sayilir_calistirma_devam_eder(self):
         """Cyberpunk (RTX 5090) hatası: boş cevap 'NoneType' hatası değil, düzgün bir başarısızlık olmalı."""
@@ -376,6 +402,25 @@ class Akis(unittest.TestCase):
         self.assertEqual(k["durum"], "kontrol")
         self.assertEqual(k["not"], "low1 şüpheli (70, FPS 60), kaydedilmedi; ekranda birden fazla kart")
 
+    def test_yeni_olcum_sayisi_is_akisina_yazilir(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        cikti = os.path.join(self.gecici.name, "cikti.txt")
+        with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": cikti}):
+            self.calistir()
+        with open(cikti, encoding="utf-8") as f:
+            self.assertEqual(f.read(), f"yeni_olcum={len(self.oku('olcumler', []))}\n")
+        self.assertEqual(len(self.oku("olcumler", [])), 4)
+
+    def test_olcekleme_destegi_bolum_adlarindan_kaydedilir(self):
+        """Blood of Dawnwalker: bölümler "DLAA" diyordu ama uygulama "DLSS desteği bulunamadı" diyordu."""
+        v = video_bolumlu("v", [(30, "1080p Medium DLAA"), (150, "1080p Low DLAA"), (270, "1440p High FSR Quality")],
+                          400)
+        bitmis = video_bolumlu("w", [(30, "4K Ultra XeSS Performance"), (150, "4K Ultra RT")], 300)
+        SahteYT.sayfalar, SahteYT.videolar = [["w", "v"]], {"v": v, "w": bitmis}
+        self.calistir(adet=1)
+        self.assertEqual(self.oku("olcekleme", {}), {"1091500": {"dlss": "v", "fsr": "v", "xess": "w"}},
+                         "okunmayan (1080p bölümü olmayan) videonun desteği de kaydedilir; ilk video kalır")
+
     def test_ozet_satiri_summarye_yazilir(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
         ozet = os.path.join(self.gecici.name, "ozet.md")
@@ -394,6 +439,68 @@ def gemini_yaniti(n):
     """n kesitlik geçerli generateContent cevabı."""
     metin = json.dumps(dogru_cevap(range(n)))
     return {"candidates": [{"content": {"parts": [{"text": metin}]}, "finishReason": "STOP"}]}
+
+
+class IsAkislari(unittest.TestCase):
+    """YouTube FPS -> Günlük güncelleme tetiği: saat, döngü koruması ve adım çıktıları (metin olarak)."""
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows")
+        cls.yt = open(os.path.join(kok, "youtube_fps.yml"), encoding="utf-8").read()
+        cls.gunluk = open(os.path.join(kok, "gunluk.yml"), encoding="utf-8").read()
+
+    def test_saat_ve_tetikler(self):
+        self.assertIn('cron: "17 8 * * *"', self.yt, "08:17 UTC = 11:17 Türkiye")
+        self.assertNotIn('cron: "17 0 * * *"', self.yt)
+        self.assertIn('workflows: ["Günlük güncelleme"]', self.yt, "Günlük güncellemeden sonraki tetik kalmalı")
+
+    def test_dongu_korumasi(self):
+        self.assertIn("kaynak=youtube", self.yt)
+        self.assertIn("!contains(github.event.workflow_run.display_title, '[youtube]')", self.yt)
+        self.assertIn("inputs.kaynak == 'youtube' && 'Günlük güncelleme [youtube]'", self.gunluk)
+        self.assertIn("kaynak:", self.gunluk)
+
+    def test_yeni_olcum_cikti_ve_izin(self):
+        self.assertIn("id: oku", self.yt)
+        self.assertIn("steps.oku.outputs.yeni_olcum != '0'", self.yt)
+        self.assertIn("gonderildi=true", self.yt)
+        self.assertIn("actions: write", self.yt)
+
+
+class Olcekleme(unittest.TestCase):
+    def test_bolum_adindan_teknoloji(self):
+        def t(*satirlar):
+            return Y.olcekleme_teknikleri("\n".join(f"{i}:00 {s}" for i, s in enumerate(satirlar)))
+        self.assertEqual(t("1080p Medium DLAA", "1080p Low DLAA"), {"dlss"})
+        self.assertEqual(t("1080p Ultra FSR 3.1 Native AA"), {"fsr"})
+        self.assertEqual(t("1440p High XeSS 2 Quality", "1080p Ultra DLSS 4 Performance + FG"), {"xess", "dlss"})
+        self.assertEqual(t("1080p Ultra DLSS 5"), {"dlss"})
+        self.assertEqual(t("1080p Ultra DLAA (DLSS4.5)"), {"dlss"})
+        self.assertEqual(t("1080p High TSR", "1080p Low 75% RS"), set(), "TSR ve çözünürlük ölçeği uygulamada yok")
+        self.assertEqual(t("Intro - DLSS vs FSR explained", "1080p Ultra"), set(),
+                         "benchmark bölümü olmayan satırlar sayılmaz")
+        self.assertEqual(Y.olcekleme_teknikleri("Bu videoda DLSS ve FSR yok\nRTX 4060"), set())
+        self.assertEqual(Y.olcekleme_teknikleri(None), set())
+
+    def test_kaydet_ilk_videoyu_tutar(self):
+        depo = {"5": {"fsr": "eski"}}
+        self.assertTrue(Y.olcekleme_kaydet(depo, 5, "yeni", {"fsr", "dlss"}))
+        self.assertEqual(depo, {"5": {"fsr": "eski", "dlss": "yeni"}})
+        self.assertFalse(Y.olcekleme_kaydet(depo, 5, "baska", {"dlss"}))
+        self.assertFalse(Y.olcekleme_kaydet(depo, None, "x", {"dlss"}))
+        self.assertFalse(Y.olcekleme_kaydet(depo, 7, "x", set()))
+        self.assertNotIn("7", depo)
+
+
+class KotaGunu(unittest.TestCase):
+    def test_pasifik_gece_yarisi(self):
+        utc = Y.datetime.timezone.utc
+        self.assertEqual(Y.kota_gunu(Y.datetime.datetime(2026, 12, 6, 7, 59, tzinfo=utc)), "2026-12-05")
+        self.assertEqual(Y.kota_gunu(Y.datetime.datetime(2026, 12, 6, 8, 17, tzinfo=utc)), "2026-12-06",
+                         "YouTube FPS 08:17 UTC'de çalışır: sınır yeni sıfırlanmış olmalı")
+        self.assertEqual(Y.kota_gunu(Y.datetime.datetime(2026, 12, 7, 1, 30, tzinfo=utc)), "2026-12-06",
+                         "gece 01:17 UTC Günlük güncellemesinden sonraki tetik önceki günün sınırına düşer")
 
 
 class ModelliGemini(Y.Gemini):
@@ -463,9 +570,38 @@ class AltBaslik(unittest.TestCase):
             "RTX 4060 - Hell Let Loose (2026) Benchmark": 686810,
             "RTX 4060 - Call Of Duty: Modern Warfare 4 - Multiplayer (Competitive & Ultra Settings)": 4435490,
             "RTX 2070 - Red Dead Redemption 2": 1174180,
+            # 06.12.2026: ölçekleme desteği denetiminde bulunan yanlış eşleşmeler
+            "GTX 960 4GB - Kingdom Come Deliverance 2 - This is Good Optimization!": 1771300,   # II = 2
+            "RTX 4060 - Kingdom Come Deliverance - Still Great": 379430,
+            "GTX 1660 - Rayman Legends Retold - Minimum Requirements GPU Tested!": None,
+            "Rayman Legends Retold PC Requirements - I'm Sorry, WHAT?": None,
+            "RTX 5090 - LEGO Batman: Legacy of the Dark Knight - Runs well, Has some issues": None,
+            "Destroying the RTX 5080 in Minecraft with DLSS 5 and Path Tracing!": None,
+            "RTX 3060 - Minecraft - 32 Chunks Tested": -4,            # tek sözcüklü takma ad bölüm başında: geçerli
+            "GTX 1060 - Enshrouded - The Minimum Requirements GPU!": 1203620,
+            "RTX 2080 - GTA 5 Enhanced with Ray Tracing!": 3240220,
+            "RTX 4060 - Battlefield 6 - 1080p Low": 2807960,
         }
         for baslik, oyun in beklenen.items():
             self.assertEqual(self.esl.oyun_basliktan(baslik), oyun, baslik)
+
+    def test_devam_numarasi_ve_yeniden_yapim(self):
+        esl = Y.Eslestirici([{"id": 1, "ad": "Kingdom Come: Deliverance"},
+                             {"id": 2, "ad": "Rayman Legends"}, {"id": 3, "ad": "Halo"},
+                             {"id": 4, "ad": "Halo 2"}], {"gpu": [], "cpu": []})
+        self.assertIsNone(esl.oyun_basliktan("RTX 4060 - Kingdom Come Deliverance 2 - Test"), "2. oyun listede yok")
+        self.assertIsNone(esl.oyun_basliktan("RTX 4060 - Kingdom Come Deliverance II"))
+        self.assertIsNone(esl.oyun_basliktan("RTX 4060 - Rayman Legends Retold - Test"))
+        self.assertIsNone(esl.oyun_basliktan("RTX 4060 - Rayman Legends Remake"))
+        self.assertEqual(esl.oyun_basliktan("RTX 4060 - Rayman Legends - 1080p Ultra"), 2)
+        self.assertEqual(esl.oyun_basliktan("RTX 4060 - Halo 2 - Test"), 4, "tam ad listedeyse o seçilir")
+        self.assertEqual(esl.oyun_basliktan("RTX 4060 - Halo - Test"), 3)
+
+    def test_tek_sozcuklu_takma_ad_bolum_basinda_olmali(self):
+        esl = Y.Eslestirici([{"id": 1, "ad": "Knight Online", "takma": ["knight"]}], {"gpu": [], "cpu": []})
+        self.assertIsNone(esl.oyun_basliktan("RTX 5090 - LEGO Batman: Legacy of the Dark Knight - Test"))
+        self.assertEqual(esl.oyun_basliktan("RTX 3060 - Knight - 1080p Low"), 1)
+        self.assertEqual(esl.oyun_basliktan("RTX 3060 - Knight Online - 1080p Low"), 1)
 
     def test_tam_ad_listedeyse_o_secilir(self):
         esl = Y.Eslestirici([{"id": 1, "ad": "Hell Let Loose"}, {"id": 2, "ad": "Hell Let Loose: Vietnam"}],

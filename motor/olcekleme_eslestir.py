@@ -4,8 +4,13 @@ Girdi:
   data/olcekleme/amd_fsr.txt        AMD'nin resmî FSR listesi (ada göre)
   data/olcekleme/steamdb_dlss.txt   SteamDB'deki DLSS SDK listesi (appid'ye göre)
   data/olcekleme/elle.json          Elle doğrulanmış ekler / düzeltmeler (appid'ye göre)
+  data/youtube/olcekleme.json       YouTube benchmark bölüm adlarında görülen teknolojiler (arac/youtube_fps.py):
+                                    {appid: {"dlss": video, ...}}. SADECE eksik olan eklenir; elle.json'daki
+                                    "cikar" her zaman geçerlidir (elle girilen veri ezilmez).
 Çıktı:
   data/olcekleme/destek.json        {appid: ["dlss", "fsr", "xess"]}
+  data/olcekleme/youtube.json       destek.json'a sadece YouTube'dan gelen teknolojiler (kaynak "youtube"):
+                                    {appid: {"dlss": {"kaynak": "youtube", "video": "..."}}}
   Ekrana: eşleşmeyen adlar ve benzer aday oyunlar (elle kontrol için)
 
 Kullanım:  python motor/olcekleme_eslestir.py
@@ -18,6 +23,8 @@ import unicodedata
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KLASOR = os.path.join(KOK, "data", "olcekleme")
+YT_DESTEK = os.path.join(KOK, "data", "youtube", "olcekleme.json")
+TEKNOLOJILER = ("dlss", "fsr", "xess")
 
 EK_SONLAR = [
     "remastered", "remaster", "enhanced edition", "enhanced", "complete edition", "definitive edition",
@@ -77,9 +84,29 @@ def steamdb_oku(dosya):
     return sonuc
 
 
-def main(oyunlar_yolu=None, ayrinti=True):
+def youtube_ekle(destek, cikar, ad_by_id, yt_destek):
+    """YouTube'da görülen teknolojileri destek'e (appid -> set) ekler: sadece listede olan oyunlara, sadece eksik
+    olanları, elle çıkarılmış (cikar) olanlar hariç. -> {appid: {teknoloji: {"kaynak": "youtube", "video"}}}"""
+    eklenen = {}
+    for anahtar, teknik in sorted(yt_destek.items()):
+        try:
+            appid = int(anahtar)
+        except ValueError:
+            continue
+        if appid not in ad_by_id or not isinstance(teknik, dict):
+            continue
+        for t, video in sorted(teknik.items()):
+            if t not in TEKNOLOJILER or t in destek.get(appid, set()) or t in cikar.get(appid, set()):
+                continue
+            destek.setdefault(appid, set()).add(t)
+            eklenen.setdefault(str(appid), {})[t] = {"kaynak": "youtube", "video": video}
+    return eklenen
+
+
+def main(oyunlar_yolu=None, ayrinti=True, yt_yolu=YT_DESTEK):
     """oyunlar_yolu: eşleştirilecek uygulama listesi (varsayılan: flutter/assets/data/oyunlar.json).
-    ayrinti: eşleşmeyen adlar için benzer adayları yazdır (günlük işte kapalı)."""
+    ayrinti: eşleşmeyen adlar için benzer adayları yazdır (günlük işte kapalı).
+    Dönüş: YouTube'dan eklenenler (youtube_ekle)."""
     oyunlar_yolu = oyunlar_yolu or os.path.join(KOK, "flutter", "assets", "data", "oyunlar.json")
     oyunlar = json.load(open(oyunlar_yolu, encoding="utf-8"))
     tam, kok = {}, {}
@@ -112,6 +139,7 @@ def main(oyunlar_yolu=None, ayrinti=True):
 
     # 3) Elle doğrulanmış ekler ve düzeltmeler
     elle_yol = os.path.join(KLASOR, "elle.json")
+    cikar = {}
     if os.path.exists(elle_yol):
         elle = json.load(open(elle_yol, encoding="utf-8"))
         for anahtar, teknolojiler in elle.get("ekle", {}).items():
@@ -122,8 +150,18 @@ def main(oyunlar_yolu=None, ayrinti=True):
             for t in teknolojiler:
                 ekle(appid, t)
         for anahtar, teknolojiler in elle.get("cikar", {}).items():
+            cikar[int(anahtar)] = set(teknolojiler)
             for t in teknolojiler:
                 destek.get(int(anahtar), set()).discard(t)
+
+    # 4) YouTube benchmark bölümlerinde görülenler: sadece eksik olanlar, elle çıkarılanlar hariç
+    try:
+        yt_destek = json.load(open(yt_yolu, encoding="utf-8")) if yt_yolu and os.path.exists(yt_yolu) else {}
+    except ValueError:
+        yt_destek = {}
+    yt_eklenen = youtube_ekle(destek, cikar, ad_by_id, yt_destek)
+    with open(os.path.join(KLASOR, "youtube.json"), "w", encoding="utf-8") as f:
+        json.dump(yt_eklenen, f, indent=1, ensure_ascii=False)
 
     sira = {"dlss": 0, "fsr": 1, "xess": 2}
     cikti = {str(k): sorted(v, key=sira.get) for k, v in sorted(destek.items()) if v}
@@ -132,13 +170,16 @@ def main(oyunlar_yolu=None, ayrinti=True):
     say = {t: sum(1 for v in cikti.values() if t in v) for t in sira}
     print(f"Destek bilgisi olan oyun: {len(cikti)} / {len(oyunlar)}  ({say})")
     print(f"AMD listesinde olup eşleşmeyen ad: {len(eslesmeyen)}")
+    yt_ozet = ", ".join(ad_by_id[int(a)] + ": " + "/".join(v) for a, v in yt_eklenen.items())
+    print(f"YouTube'dan eklenen destek: {sum(len(v) for v in yt_eklenen.values())} ({yt_ozet})")
     if not ayrinti:
-        return
+        return yt_eklenen
     adlar_normal = list(tam.keys())
     for bolum, a in eslesmeyen:
         aday = difflib.get_close_matches(normal(a), adlar_normal, n=1, cutoff=0.8)
         if aday:
             print(f"  BENZER [{bolum}] {a!r} ~ {ad_by_id[tam[aday[0]]]!r} (id {tam[aday[0]]})")
+    return yt_eklenen
 
 
 if __name__ == "__main__":

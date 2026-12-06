@@ -54,6 +54,7 @@ KLASOR = os.path.join(KOK, "data", "youtube")
 OLCUMLER = os.path.join(KLASOR, "olcumler.json")
 ISLENEN = os.path.join(KLASOR, "islenen2.json")
 BUTCE = os.path.join(KLASOR, "butce.json")
+OLCEKLEME = os.path.join(KLASOR, "olcekleme.json")
 HATALAR = os.path.join(KLASOR, "hatalar.json")
 
 # Kanal kimlikleri (isimle değil kimlikle eşleşir; kopya kanallar karışmasın)
@@ -104,6 +105,19 @@ def normal(s):
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
+ROMA = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9", "x": "10"}
+# Oyun adından hemen sonra gelince başka (devam / yeniden yapım) oyunu gösteren sözcük: "Kingdom Come Deliverance 2",
+# "Rayman Legends Retold". O tam ad listede yoksa video listedeki oyuna eşleştirilmez.
+DEVAM = re.compile(r"[2-9]|ii|iii|iv|vi|vii|viii|ix|remake|retold|reforged|reborn|rebirth")
+
+
+def roma_rakam(n):
+    """normal() adındaki Roma rakamlarını (ilk sözcük hariç) rakama çevirir: "kingdom come deliverance ii" ->
+    "kingdom come deliverance 2" (başlıklarda çoğunlukla rakamla yazılır)."""
+    t = n.split()
+    return " ".join(t[:1] + [ROMA.get(x, x) for x in t[1:]])
+
+
 def sure_saniye(iso):
     """PT1H2M3S -> 3723"""
     m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
@@ -143,6 +157,10 @@ DEGISIK = (r"\b(textures?|custom|optimi[sz]ed|competitive|tweaked|modified|mixed
            r"|fps ?(lock|cap|limit)")
 # Aynı videoda aynı ayar birden fazla kenar yumuşatmayla ölçüldüyse hangisinin kalacağı (küçük olan önce)
 KENAR_SIRA = {"varsayilan": 0, "dlaa": 1, "fxaa": 2}
+# Bölüm adında geçen ve oyunun desteklediğini gösteren ölçekleme teknolojileri (uygulamadaki "olc" değerleri).
+# DLAA ve DLSS 5 de DLSS desteğidir; "FSR Native AA" FSR desteğidir. TSR / RSR / çözünürlük ölçeği uygulamada yok.
+TEKNIK = (("dlss", r"\bdlss ?\d?(?:\.\d)?\b|\bdlaa\b"), ("fsr", r"\bfsr ?\d?(?:\.\d)?\b"),
+          ("xess", r"\bxess ?\d?(?:\.\d)?\b"))
 
 
 def kenar_sinifi(m):
@@ -211,6 +229,30 @@ def bolum_etiketi(metin):
             "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
             "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5, "kenar": kenar,
             "degisik": bool(re.search(DEGISIK, m))}
+
+
+def olcekleme_teknikleri(aciklama):
+    """Açıklamadaki benchmark bölümlerinin (çözünürlüğü ve ön ayarı tanınan bölüm adları) andığı ölçekleme
+    teknolojileri: {"dlss", "fsr", "xess"} alt kümesi. "Intro" gibi bölümler ve açıklamanın geri kalanı
+    (sponsor, başka oyunlar) bakılmaz."""
+    bulunan = set()
+    for _, ad in bolum_satirlari(aciklama):
+        if not bolum_etiketi(ad):
+            continue
+        m = ad.lower()
+        bulunan |= {t for t, r in TEKNIK if re.search(r, m)}
+    return bulunan
+
+
+def olcekleme_kaydet(depo, oyun_id, vid, teknikler):
+    """depo: {"appid": {"dlss": "video", ...}} (data/youtube/olcekleme.json). Her teknolojinin ilk görüldüğü video
+    kalır. Değişti mi döner."""
+    if not oyun_id or not teknikler:
+        return False
+    oyun = depo.setdefault(str(oyun_id), {})
+    yeni = {t: vid for t in sorted(teknikler) if t not in oyun}
+    oyun.update(yeni)
+    return bool(yeni)
 
 
 def bolum_satirlari(aciklama):
@@ -288,9 +330,14 @@ YAYGIN_BELLEK = {"rtx 2060": 6, "rtx 3050": 8, "rtx 3060": 12, "rtx 4060 ti": 8,
 class Eslestirici:
     def __init__(self, oyunlar, parcalar):
         self.oyun = {}
+        self.tek_takma = set()   # tek sözcüklü takma adlar ("knight", "minecraft"): sadece başlık bölümünün başında
         for o in oyunlar:
-            for ad in [o["ad"]] + (o.get("takma") or []):
-                self.oyun.setdefault(normal(ad), o["id"])
+            for i, ad in enumerate([o["ad"]] + (o.get("takma") or [])):
+                for k in dict.fromkeys((normal(ad), roma_rakam(normal(ad)))):
+                    if k and k not in self.oyun:
+                        self.oyun[k] = o["id"]
+                        if i > 0 and " " not in k:
+                            self.tek_takma.add(k)
         self.gpu = sorted(((_parca_normal(g["ad"]), g) for g in parcalar["gpu"]), key=lambda x: -len(x[0]))
         self.cpu = sorted(((_parca_normal(c["ad"]), c) for c in parcalar["cpu"]), key=lambda x: -len(x[0]))
 
@@ -303,22 +350,45 @@ class Eslestirici:
         desen = r"(?<![a-z0-9])" + r"[^a-z0-9]+".join(map(re.escape, anahtar.split())) + r"(?![a-z0-9])"
         return any(re.match(r"[ \t]*:[ \t]*[a-z0-9]", metin[m.end():]) for m in re.finditer(desen, metin))
 
+    def devamli(self, t, k):
+        """normal() başlıkta (t, boşlukla çevrili) k'nin her geçişinden sonra bir devam sözcüğü (DEVAM) mü geliyor
+        ve o tam ad listede yok mu? Örn. "rayman legends retold" -> "rayman legends" için True."""
+        gecis = [m.end() for m in re.finditer(" " + re.escape(k) + " ", t)]
+        if not gecis:
+            return False
+        for son in gecis:
+            sonraki = t[son:].split(" ", 1)[0]
+            if not DEVAM.fullmatch(sonraki) or k + " " + sonraki in self.oyun:
+                return False
+        return True
+
+    @staticmethod
+    def bolum_basinda(baslik, k):
+        """k, başlığın " - ", "|", ":" vb. ile ayrılan bölümlerinden birinin başında mı? ("RTX 3060 - Knight Online"
+        evet; "LEGO Batman: Legacy of the Dark Knight", "Destroying the RTX 5080 in Minecraft" hayır)"""
+        return any((normal(p) + " ").startswith(k + " ")
+                   for p in re.split(r"\s+[-–—|]\s+|[:!?(\[\]/|]|\s+vs\.?\s+", baslik or ""))
+
     def oyun_basliktan(self, baslik):
-        """Başlığın herhangi bir yerinde geçen en uzun oyun adı (kelime sınırlarıyla). Adından sonra ":" ve ek
-        sözcük gelen eşleşme sayılmaz ("Hell Let Loose: Vietnam" listedeki "Hell Let Loose" değildir)."""
+        """Başlığın herhangi bir yerinde geçen en uzun oyun adı (kelime sınırlarıyla). Sayılmayanlar: adından sonra
+        ":" ve ek sözcük gelen ("Hell Let Loose: Vietnam" listedeki "Hell Let Loose" değildir), adından sonra devam
+        numarası ya da "Remake / Retold" gelen ("Kingdom Come Deliverance 2" listedeki 1. oyun değildir; Roma rakamı
+        ve rakam aynı sayılır) ve başlık bölümünün başında olmayan tek sözcüklü takma ad ("Dark Knight")."""
         t = " " + normal(baslik) + " "
         en = None
         for k, v in self.oyun.items():
             if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0])
-                    and not self.alt_baslikli(baslik, k)):
+                    and not self.alt_baslikli(baslik, k) and not self.devamli(t, k)
+                    and (k not in self.tek_takma or self.bolum_basinda(baslik, k))):
                 en = (len(k), v)
         if en:
             return en[1]
         # "The Witcher 3: Wild Hunt" gibi listedeki adın başı geçiyorsa (tek aday)
         for parca in re.split(r"\s+[-–—|]\s+|[!?(]", baslik):
             v = self.oyun_bul(parca) if len(normal(parca)) >= 8 else None
-            if v and not any(self.alt_baslikli(parca, k) for k, i in self.oyun.items()
-                             if i == v and (" " + normal(parca) + " ").startswith(" " + k + " ")):
+            tp = " " + normal(parca) + " "
+            if v and not any(self.alt_baslikli(parca, k) or self.devamli(tp, k) for k, i in self.oyun.items()
+                             if i == v and tp.startswith(" " + k + " ")):
                 return v
         return None
 
@@ -755,7 +825,8 @@ def video_plani(v, kanal_id, esl, olculen):
     tum = bolumleri_ayir(aciklama, sure)
     uygun = [b for b in tum if gonderilir(b)]
     p = {"vid": vid, "baslik": sn["title"], "sure": sure, "gpu": gpu, "oyun_id": oyun_id, "cpu": cpu,
-         "cpu_ham": cpu_ham, "ram": ram, "tum": tum, "uygun": uygun, "gruplar": [], "tahmini": 0, "neden": ""}
+         "cpu_ham": cpu_ham, "ram": ram, "tum": tum, "uygun": uygun, "gruplar": [], "tahmini": 0, "neden": "",
+         "teknik": olcekleme_teknikleri(aciklama)}
     # Bölüm listesi var ama hiçbiri okunmaya değmez (etiketi tanınmayanlar dahil, ör. "4K RT Overdrive"): hak harcanmaz.
     # Gemini'ye bölüm buldurmak sadece açıklamada hiç bölüm listesi yoksa.
     if (tum or len(bolum_satirlari(aciklama)) >= 2) and not uygun:
@@ -829,10 +900,52 @@ def video_oku(gem, p, kanal_id, bugun):
     return s
 
 
+def kota_gunu(simdi=None):
+    """Gemini'nin ücretsiz günlük sınırının ait olduğu gün: sınırlar Pasifik saatiyle gece yarısı sıfırlanır
+    (kışın 08:00, yazın 07:00 UTC; Türkiye saatiyle 11:00 / 10:00). Saat dilimi verisi yoksa UTC-8."""
+    simdi = simdi or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return simdi.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except Exception:  # noqa: BLE001  (tzdata yok)
+        return (simdi.astimezone(datetime.timezone.utc) - datetime.timedelta(hours=8)).date().isoformat()
+
+
+def cikti_yaz(**alanlar):
+    """GitHub Actions adım çıktıları (ör. yeni_olcum=3): iş akışı yeni ölçüm varsa Günlük güncellemeyi başlatır."""
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            for a, d in alanlar.items():
+                f.write(f"{a}={d}\n")
+
+
+def ozet_yaz(metin):
+    print(metin)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(metin + "\n")
+
+
+def kota_dolu_mu(butce, gun):
+    """Bu kota gününde iki modelin de günlük sınırı daha önce dolduysa True: iş hiç istek atmadan biter."""
+    return butce.get("tarih") == gun and bool(butce.get("dolu"))
+
+
 def calistir(adet=3):
     yt_anahtar, gem_anahtar = os.environ.get("YT_API_KEY"), os.environ.get("GEMINI_API_KEY")
     if not yt_anahtar or not gem_anahtar:
         sys.exit("YT_API_KEY ve GEMINI_API_KEY gerekli (GitHub Secrets).")
+    kota = kota_gunu()
+    butce = _oku(BUTCE, {})
+    if kota_dolu_mu(butce, kota):
+        # Bugünün Gemini sınırı daha önceki bir çalıştırmada doldu: YouTube kotası ve istek harcamadan bitir
+        ozet_yaz(f"# YouTube FPS okuma — {datetime.date.today().isoformat()}\n\nGemini'nin bugünkü ücretsiz "
+                 f"sınırı ({kota}, Pasifik saati) daha önceki bir çalıştırmada doldu; hiç istek atılmadı. "
+                 "Sınır Türkiye saatiyle 11:00'de (yazın 10:00) sıfırlanır.")
+        cikti_yaz(yeni_olcum=0)
+        return
+    if butce.get("tarih") != kota:
+        butce = {"tarih": kota, "saniye": 0}
     yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar)
     esl = Eslestirici(_oku(os.path.join(KOK, "yayin", "oyunlar.json"), []),
                       _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
@@ -840,9 +953,7 @@ def calistir(adet=3):
     kalici = {v for v, h in hatalar.items() if h.get("sayi", 0) >= EN_FAZLA_HATA}
     olculen = {(k["video"], k["bas"]) for k in olcumler}
     bugun = datetime.date.today().isoformat()
-    butce = _oku(BUTCE, {})
-    if butce.get("tarih") != bugun:
-        butce = {"tarih": bugun, "saniye": 0}
+    olc_depo = _oku(OLCEKLEME, {})
 
     rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`)", ""]
     atlanan = []
@@ -857,6 +968,7 @@ def calistir(adet=3):
                     break
                 p = video_plani(v, kanal_id, esl, olculen)
                 vid = p["vid"]
+                olcekleme_kaydet(olc_depo, p["oyun_id"], vid, p["teknik"])
                 link = f"https://youtu.be/{vid}"
                 if p["durum"] != "oku":
                     atlanan.append(f"- atlandı: [{p['baslik'][:80]}]({link}) — {p['neden']}")
@@ -911,7 +1023,12 @@ def calistir(adet=3):
     _yaz(OLCUMLER, olcumler)
     _yaz(ISLENEN, sorted(islenen))
     _yaz(HATALAR, dict(sorted(hatalar.items())))
+    if gem.gunluk_dolu >= {gem.model, gem.yedek}:
+        butce["dolu"] = True       # bu kota gününün sonraki çalıştırmaları hiç istek atmadan biter
     _yaz(BUTCE, butce)
+    _yaz(OLCEKLEME, dict(sorted(olc_depo.items(), key=lambda x: int(x[0]))))
+    kaydedilen = sum((k["video"], k["bas"]) in eski for k in olcumler)
+    cikti_yaz(yeni_olcum=kaydedilen)
     if atlanan:
         rapor += ["", f"Atlanan video: {len(atlanan)}" + (" (ilk 20'si)" if len(atlanan) > 20 else "")] + atlanan[:20]
     rapor += ["", f"Yeni ölçüm: **{len(yeni)}** (otomatik onay: {sum(k['durum'] == 'otomatik' for k in yeni)}, "
@@ -919,12 +1036,38 @@ def calistir(adet=3):
                   f"Kalıcı atlanan: {sum(h.get('sayi', 0) >= EN_FAZLA_HATA for h in hatalar.values())} · "
                   f"YouTube kota: {yt.birim} birim · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk",
                "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili})"]
-    metin = "\n".join(rapor)
-    print(metin)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write(metin + "\n")
+    ozet_yaz("\n".join(rapor))
+
+
+def olcekleme_geri_doldur():
+    """Daha önce işlenmiş (ayrıntısı artık istenmeyen) videoların açıklamalarını bir kez okuyup ölçekleme
+    desteğini data/youtube/olcekleme.json'a ekler. YouTube kotası: 50 video başına 1 birim. Oyun: videonun
+    ölçümlerindeki oyun, ölçümü yoksa başlıktan."""
+    yt_anahtar = os.environ.get("YT_API_KEY")
+    if not yt_anahtar:
+        sys.exit("YT_API_KEY gerekli.")
+    yt = YouTube(yt_anahtar)
+    esl = Eslestirici(_oku(os.path.join(KOK, "yayin", "oyunlar.json"), []),
+                      _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
+    olcumler = _oku(OLCUMLER, [])
+    oyun = {k["video"]: k["oyun_id"] for k in olcumler if k.get("oyun_id")}
+    ids = sorted(set(_oku(ISLENEN, [])) | set(oyun) | set(_oku(HATALAR, {})))
+    depo = _oku(OLCEKLEME, {})
+    eklenen = []
+    for i in range(0, len(ids), 50):
+        for v in yt.detaylar(ids[i:i + 50]):
+            oyun_id = oyun.get(v["id"]) or esl.oyun_basliktan(v["snippet"]["title"])
+            once = set(depo.get(str(oyun_id), {}))
+            if olcekleme_kaydet(depo, oyun_id, v["id"], olcekleme_teknikleri(v["snippet"].get("description"))):
+                eklenen.append((oyun_id, sorted(set(depo[str(oyun_id)]) - once), v["id"]))
+    _yaz(OLCEKLEME, dict(sorted(depo.items(), key=lambda x: int(x[0]))))
+    print(f"{len(ids)} video, YouTube kota: {yt.birim} birim, yeni destek: {len(eklenen)}")
+    for oyun_id, t, vid in eklenen:
+        print(f"  {oyun_id}: {', '.join(t)} ({vid})")
 
 
 if __name__ == "__main__":
-    calistir(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
+    if sys.argv[1:] == ["--olcekleme"]:
+        olcekleme_geri_doldur()
+    else:
+        calistir(int(sys.argv[1]) if len(sys.argv) > 1 else 3)

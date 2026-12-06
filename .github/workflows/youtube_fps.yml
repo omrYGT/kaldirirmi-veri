@@ -1,7 +1,12 @@
 # Kaldırır Mı? - YouTube benchmark videolarından FPS okuma (deneme)
-# Her "Günlük güncelleme" bittiğinde kendiliğinden 20 video işler (GitHub'ın zamanlayıcısı bazen hiç
-# çalışmadığı için asıl tetik budur; gece saati yedektir). Elle de çalıştırılabilir: Actions > "YouTube FPS" > Run workflow.
-# Gemini'nin günlük ücretsiz süresi kodda sayıldığı için günde birkaç kez çalışması sorun değildir.
+# Her gün 08:17 UTC'de (Türkiye 11:17) çalışır: Gemini'nin ücretsiz günlük sınırı Pasifik saatiyle gece yarısı
+# (kışın 08:00, yazın 07:00 UTC) sıfırlanır, böylece günün hakkı ilk iş burada kullanılır. Her "Günlük güncelleme"
+# bittiğinde de çalışır (GitHub'ın zamanlayıcısı bazen hiç çalışmıyor); o gün sınır daha önce dolduysa iş
+# hiç istek atmadan, hatasız biter (data/youtube/butce.json "dolu"). Elle de çalıştırılabilir:
+# Actions > "YouTube FPS" > Run workflow.
+# En az 1 yeni ölçüm kaydedilirse "Günlük güncelleme" bir kez başlatılır (kaynak=youtube): kalibrasyon ve
+# yayin/ dosyaları aynı gün yenilenir. O çalıştırmanın adında "[youtube]" yazar ve bitince bu iş tekrar
+# başlamaz (sonsuz döngü olmaz).
 # Sonuç tablosu çalıştırmanın "Summary" sayfasında görünür; ölçümler data/youtube/ klasörüne kaydedilir.
 # Anahtarlar GitHub Secrets'tan gelir (YT_API_KEY, GEMINI_API_KEY); koda ASLA yazılmaz.
 name: YouTube FPS
@@ -11,7 +16,7 @@ on:
     workflows: ["Günlük güncelleme"]
     types: [completed]
   schedule:
-    - cron: "17 0 * * *"      # yedek: 00:17 UTC = 03:17 Türkiye
+    - cron: "17 8 * * *"      # 08:17 UTC = 11:17 Türkiye (Gemini sınırı 08:00 UTC'de sıfırlanır)
   workflow_dispatch:
     inputs:
       adet:
@@ -21,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # yeni ölçüm varsa "Günlük güncelleme"yi başlatmak için
 
 concurrency:
   group: youtube-fps   # günlük güncellemeyi bekletmesin
@@ -28,7 +34,11 @@ concurrency:
 
 jobs:
   oku:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    # Günlük güncellemeyi bu iş başlattıysa (adında "[youtube]") tekrar çalışmaz
+    if: >-
+      ${{ github.event_name != 'workflow_run' ||
+          (github.event.workflow_run.conclusion == 'success' &&
+           !contains(github.event.workflow_run.display_title, '[youtube]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -41,12 +51,14 @@ jobs:
           python-version: "3.12"
 
       - name: Videoları bul ve FPS'leri okut
+        id: oku
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python arac/youtube_fps.py "${{ github.event.inputs.adet || '20' }}"
 
       - name: Değişiklik varsa kaydet
+        id: kaydet
         if: always()
         run: |
           git config user.name "github-actions[bot]"
@@ -58,4 +70,16 @@ jobs:
             git commit -m "YouTube FPS $(date -u +%F)"
             git pull --rebase
             git push
+            echo "gonderildi=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Yeni ölçüm varsa Günlük güncellemeyi başlat (kalibrasyon + yayin/)
+        if: >-
+          ${{ always() && steps.kaydet.outputs.gonderildi == 'true' &&
+              steps.oku.outputs.yeni_olcum != '' && steps.oku.outputs.yeni_olcum != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run gunluk.yml --repo "${{ github.repository }}" \
+            --ref "${{ github.event.repository.default_branch }}" -f kaynak=youtube
+          echo "${{ steps.oku.outputs.yeni_olcum }} yeni ölçüm: Günlük güncelleme başlatıldı (kaynak=youtube)" >> "$GITHUB_STEP_SUMMARY"
