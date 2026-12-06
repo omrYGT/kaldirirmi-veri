@@ -3,6 +3,49 @@
  "tarih": "2026-12-06",
  "haberler": [
   {
+   "id": "steam-1851095567584673",
+   "tur": "oyun",
+   "baslik": "V1.1.5 Güncelleme Notları",
+   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567584673",
+   "tarih": 1796571474,
+   "kaynak": "Legend of Defenders",
+   "oyunId": 4740930,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "V1.1.5 Update Notes",
+     "ozet": "Greetings, Castle Lords! Thank you all so much for your love and support of Legend of Defenders! The V1.1.5 update is now complete, bringing new content, experience optimizations, and bug fixes. Thank you for your feedback and…"
+    },
+    "tr": {
+     "baslik": "V1.1.5 Güncelleme Notları",
+     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización V1.1.5",
+     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias a todos por vuestro cariño y apoyo a Legend of Defenders! La actualización V1.1.5 ya está lista y trae consigo nuevo contenido, optimizaciones de la experiencia de juego y correcciones de errores. Gracias por vuestros comentarios y…"
+    },
+    "pt": {
+     "baslik": "Notas de atualização da versão 1.1.5",
+     "ozet": "Saudações, Senhores do Castelo! Muito obrigado a todos pelo carinho e apoio ao Legend of Defenders! A atualização V1.1.5 já está concluída, trazendo novos conteúdos, otimizações de experiência e correções de bugs. Agradecemos seus comentários e…"
+    },
+    "de": {
+     "baslik": "Versionshinweise zu V1.1.5",
+     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank an euch alle für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.5 ist nun abgeschlossen und bringt neue Inhalte, Optimierungen beim Erfahrungspunktesystem sowie Fehlerbehebungen mit sich. Vielen Dank für euer Feedback und…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de la version 1.1.5",
+     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci à vous tous pour votre enthousiasme et votre soutien envers Legend of Defenders ! La mise à jour V1.1.5 est désormais disponible. Elle apporte du nouveau contenu, des optimisations de l'expérience de jeu et des corrections de bugs. Merci pour vos commentaires et…"
+    },
+    "ru": {
+     "baslik": "Примечания к обновлению V1.1.5",
+     "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо всем за любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.5 успешно завершено — в него вошли новые элементы контента, оптимизация получения опыта и исправления ошибок. Спасибо за ваши отзывы и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567584185",
    "tur": "oyun",
    "baslik": "V1.1.5 Güncelleme Notları",
@@ -5103,49 +5146,6 @@
     "ru": {
      "baslik": "Вперед, владельцы замков! Номинируйте «Legend of Defenders» на включение в список Defies!",
      "ozet": "Приветствуем вас, владельцы замков! Начался официальный прием номинаций на премию Steam Awards 2026! Мы безмерно благодарны всем вам за любовь, поддержку и ценные отзывы с момента запуска игры — именно благодаря вашему вкладу нам удалось…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852979142",
-   "tur": "oyun",
-   "baslik": "7.42a Oynanış Güncellemesi",
-   "ozet": "7.42a güncellemesi yayınlandı; güncelleme notlarını buradan inceleyebilirsiniz. Ayrıca, son zamanlarda aşağıdaki sorunları da giderdik: [*] Tormentor’un ölmesiyle ilgili bir sunucu çökmesi sorunu giderildi [*] Bazen meydana gelen bir çökme sorunu giderildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852979142",
-   "tarih": 1795563544,
-   "kaynak": "Dota 2",
-   "oyunId": 570,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "7.42a Gameplay Patch",
-     "ozet": "Patch 7.42a is out now and you can check out the patch notes here . In addition, we've recently addressed the following issues: [*] Fixed a server crash related to the Tormentor dying [*] Fixed a crash that sometimes occurred…"
-    },
-    "tr": {
-     "baslik": "7.42a Oynanış Güncellemesi",
-     "ozet": "7.42a güncellemesi yayınlandı; güncelleme notlarını buradan inceleyebilirsiniz. Ayrıca, son zamanlarda aşağıdaki sorunları da giderdik: [*] Tormentor’un ölmesiyle ilgili bir sunucu çökmesi sorunu giderildi [*] Bazen meydana gelen bir çökme sorunu giderildi…"
-    },
-    "es": {
-     "baslik": "7.42a: Parche de jugabilidad",
-     "ozet": "Ya está disponible el parche 7.42a y puedes consultar las notas del parche aquí. Además, recientemente hemos solucionado los siguientes problemas: [*] Se ha corregido un fallo del servidor relacionado con la muerte del Tormentor [*] Se ha corregido un fallo que a veces se producía…"
-    },
-    "pt": {
-     "baslik": "7.42a – Atualização de jogabilidade",
-     "ozet": "A atualização 7.42a já está disponível e você pode conferir as notas da atualização aqui. Além disso, recentemente corrigimos os seguintes problemas: [*] Corrigimos uma falha no servidor relacionada à morte do Tormentor [*] Corrigimos uma falha que às vezes ocorria…"
-    },
-    "de": {
-     "baslik": "7.42a Gameplay-Patch",
-     "ozet": "Patch 7.42a ist jetzt verfügbar, und die Patch-Hinweise findet ihr hier. Außerdem haben wir kürzlich die folgenden Probleme behoben: [*] Ein Serverabsturz im Zusammenhang mit dem Tod des „Tormentors“ wurde behoben [*] Ein Absturz, der gelegentlich auftrat, wurde behoben…"
-    },
-    "fr": {
-     "baslik": "7.42a Mise à jour de gameplay",
-     "ozet": "La mise à jour 7.42a est désormais disponible et vous pouvez consulter les notes de mise à jour ici. De plus, nous avons récemment corrigé les problèmes suivants : [*] Correction d'un plantage du serveur lié à la mort du Tormentor [*] Correction d'un plantage qui se produisait parfois…"
-    },
-    "ru": {
-     "baslik": "7.42a Патч, касающийся игрового процесса",
-     "ozet": "Вышел патч 7.42a, и вы можете ознакомиться с описанием изменений здесь. Кроме того, недавно мы устранили следующие проблемы: [*] Исправлен сбой сервера, связанный с гибелью «Мучителя» [*] Исправлен сбой, который иногда возникал…"
     }
    },
    "ceviri": true
