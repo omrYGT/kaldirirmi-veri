@@ -1,7 +1,50 @@
 {
  "sema": 1,
- "tarih": "2026-12-05",
+ "tarih": "2026-12-06",
  "haberler": [
+  {
+   "id": "steam-1851095567583603",
+   "tur": "oyun",
+   "baslik": "Sailwind 1.0 Sürüm ve Yama Notları",
+   "ozet": "Sailwind 1.0 sürümü artık resmi olarak yayında ve bununla birlikte oyun artık erken erişim aşamasında değil. Elbette geliştirme çalışmaları burada bitmiyor; oyun, planlandığı gibi yol haritasına uygun olarak geliştirilmeye devam edecek. Hata düzeltmeleri devam edecek…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567583603",
+   "tarih": 1796536986,
+   "kaynak": "Sailwind",
+   "oyunId": 1764530,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Sailwind 1.0 Release & Patch Notes",
+     "ozet": "Sailwind build 1.0 is now officially live, and with it, the game is no longer in early access. Of course, development does not stop here - the game will continue to improve, following the roadmap as planned. Further bug fixing…"
+    },
+    "tr": {
+     "baslik": "Sailwind 1.0 Sürüm ve Yama Notları",
+     "ozet": "Sailwind 1.0 sürümü artık resmi olarak yayında ve bununla birlikte oyun artık erken erişim aşamasında değil. Elbette geliştirme çalışmaları burada bitmiyor; oyun, planlandığı gibi yol haritasına uygun olarak geliştirilmeye devam edecek. Hata düzeltmeleri devam edecek…"
+    },
+    "es": {
+     "baslik": "Lanzamiento de Sailwind 1.0 y notas de la actualización",
+     "ozet": "La versión 1.0 de Sailwind ya está oficialmente disponible y, con ella, el juego deja de estar en acceso anticipado. Por supuesto, el desarrollo no se detiene aquí: el juego seguirá mejorando, siguiendo la hoja de ruta tal y como estaba previsto. Se seguirán corrigiendo errores…"
+    },
+    "pt": {
+     "baslik": "Lançamento do Sailwind 1.0 e notas de atualização",
+     "ozet": "A versão 1.0 do Sailwind já está oficialmente disponível e, com isso, o jogo não está mais em acesso antecipado. É claro que o desenvolvimento não para por aqui — o jogo continuará a melhorar, seguindo o roteiro conforme planejado. Mais correções de bugs…"
+    },
+    "de": {
+     "baslik": "Sailwind 1.0 – Veröffentlichung und Versionshinweise",
+     "ozet": "Sailwind Build 1.0 ist nun offiziell verfügbar, womit das Spiel nicht mehr im Early Access ist. Natürlich ist die Entwicklung damit noch nicht abgeschlossen – das Spiel wird gemäß der geplanten Roadmap weiter verbessert. Weitere Fehlerbehebungen…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour et de correctifs de Sailwind 1.0",
+     "ozet": "La version 1.0 de Sailwind est désormais officiellement disponible, et le jeu n'est donc plus en accès anticipé. Bien sûr, le développement ne s'arrête pas là : le jeu continuera à s'améliorer, conformément à la feuille de route prévue. D'autres corrections de bugs sont à venir…"
+    },
+    "ru": {
+     "baslik": "Выпуск Sailwind 1.0 и список изменений",
+     "ozet": "Версия Sailwind 1.0 официально вышла, и с этим выпуском игра больше не находится в раннем доступе. Конечно, разработка на этом не заканчивается — игра будет и дальше совершенствоваться в соответствии с запланированной дорожной картой. Дальнейшее устранение ошибок…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851095567580985",
    "tur": "oyun",
@@ -1458,6 +1501,49 @@
     "ru": {
      "baslik": "PGC 2026: второй день этапа «Survival» — прямо сейчас!",
      "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567570201",
+   "tur": "oyun",
+   "baslik": "Sailwind 1.0 Çıkış Tarihi",
+   "ozet": "Sailwind 1.0 sürümü 6 Aralık 2026 tarihinde piyasaya sürülecek. Bu, oyunun erken erişim aşamasından tam sürüm aşamasına geçeceği anlamına geliyor. Yeni sürümde başta çeşitli hata düzeltmeleri olmak üzere bazı küçük değişiklikler yer alacak ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570201",
+   "tarih": 1796243915,
+   "kaynak": "Sailwind",
+   "oyunId": 1764530,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Sailwind 1.0 Release Date",
+     "ozet": "Sailwind version 1.0 is set to release on December 6th, 2026 . This means the game is transitioning from early access into full release status. The new version will come with some small changes, mainly various bug fixes and…"
+    },
+    "tr": {
+     "baslik": "Sailwind 1.0 Çıkış Tarihi",
+     "ozet": "Sailwind 1.0 sürümü 6 Aralık 2026 tarihinde piyasaya sürülecek. Bu, oyunun erken erişim aşamasından tam sürüm aşamasına geçeceği anlamına geliyor. Yeni sürümde başta çeşitli hata düzeltmeleri olmak üzere bazı küçük değişiklikler yer alacak ve…"
+    },
+    "es": {
+     "baslik": "Fecha de lanzamiento de Sailwind 1.0",
+     "ozet": "La versión 1.0 de Sailwind se lanzará el 6 de diciembre de 2026. Esto significa que el juego pasará de la fase de acceso anticipado a su lanzamiento definitivo. La nueva versión incluirá algunos pequeños cambios, principalmente diversas correcciones de errores y…"
+    },
+    "pt": {
+     "baslik": "Data de lançamento do Sailwind 1.0",
+     "ozet": "A versão 1.0 do Sailwind está prevista para ser lançada em 6 de dezembro de 2026. Isso significa que o jogo está passando da fase de acesso antecipado para o lançamento oficial. A nova versão trará algumas pequenas alterações, principalmente várias correções de bugs e…"
+    },
+    "de": {
+     "baslik": "Veröffentlichungsdatum von Sailwind 1.0",
+     "ozet": "Die Veröffentlichung von Sailwind Version 1.0 ist für den 6. Dezember 2026 geplant. Das bedeutet, dass das Spiel vom Early-Access-Status in den Status der Vollversion übergeht. Die neue Version wird einige kleinere Änderungen enthalten, hauptsächlich verschiedene Fehlerbehebungen und…"
+    },
+    "fr": {
+     "baslik": "Date de sortie de Sailwind 1.0",
+     "ozet": "La version 1.0 de Sailwind devrait sortir le 6 décembre 2026. Cela signifie que le jeu passe de la phase d'accès anticipé à celle de sortie officielle. La nouvelle version apportera quelques modifications mineures, principalement diverses corrections de bugs et…"
+    },
+    "ru": {
+     "baslik": "Дата выпуска Sailwind 1.0",
+     "ozet": "Выход версии 1.0 игры Sailwind запланирован на 6 декабря 2026 года. Это означает, что игра переходит из стадии раннего доступа в стадию полноценного релиза. Новая версия будет содержать несколько небольших изменений, в основном исправления различных ошибок и…"
     }
    },
    "ceviri": true
@@ -5060,92 +5146,6 @@
     "ru": {
      "baslik": "Обновление 1.0.9",
      "ozet": "Ничто так не свидетельствует о хорошо отлаженной игре, как 9 обновлений, выпущенных в течение нескольких недель после релиза. Помимо сегодняшних изменений и исправлений, вам следует знать, что начался прием номинаций на STEAM AWARDS 2026! Вы, наверное, заметили большой баннер…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110446549",
-   "tur": "oyun",
-   "baslik": "Terraria 1.4.6: Çapraz Oynama Birinci Aşama Bugün Başlıyor!",
-   "ozet": "Terraria oyuncularına müjde! TERRARIA İÇİN ÇAPRAZ OYUN DÖNEMİ BURADAN BAŞLIYOR Bu özelliğin geliştirilmesi yıllar sürdü ve Çapraz Oyun’un Birinci Aşamasını sizlere sunmaktan büyük mutluluk duyuyoruz. Bugünden itibaren, aynı…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110446549",
-   "tarih": 1795533284,
-   "kaynak": "Terraria",
-   "oyunId": 105600,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Terraria 1.4.6: Crossplay Phase One Launches Today!",
-     "ozet": "Good News, Terrarians! THE CROSSPLAY ERA FOR TERRARIA STARTS HERE This feature has been years in the making and we're so pleased to be able to release to you Phase One of Crossplay. Starting today, for most people using the same…"
-    },
-    "tr": {
-     "baslik": "Terraria 1.4.6: Çapraz Oynama Birinci Aşama Bugün Başlıyor!",
-     "ozet": "Terraria oyuncularına müjde! TERRARIA İÇİN ÇAPRAZ OYUN DÖNEMİ BURADAN BAŞLIYOR Bu özelliğin geliştirilmesi yıllar sürdü ve Çapraz Oyun’un Birinci Aşamasını sizlere sunmaktan büyük mutluluk duyuyoruz. Bugünden itibaren, aynı…"
-    },
-    "es": {
-     "baslik": "Terraria 1.4.6: ¡Hoy se lanza la primera fase del «crossplay»!",
-     "ozet": "¡Buenas noticias, terrarianos! LA ERA DEL CROSSPLAY EN TERRARIA COMIENZA AQUÍ. Llevamos años trabajando en esta función y estamos encantados de poder presentaros la primera fase del crossplay. A partir de hoy, para la mayoría de los usuarios que utilicen el mismo…"
-    },
-    "pt": {
-     "baslik": "Terraria 1.4.6: A primeira fase do crossplay começa hoje!",
-     "ozet": "Boas notícias, terrarianos! A ERA DO CROSSPLAY PARA O TERRARIA COMEÇA AQUI. Esse recurso levou anos para ser desenvolvido e estamos muito felizes em poder lançar para vocês a Fase Um do Crossplay. A partir de hoje, para a maioria das pessoas que usam o mesmo…"
-    },
-    "de": {
-     "baslik": "Terraria 1.4.6: Die erste Phase des Crossplay startet heute!",
-     "ozet": "Gute Nachrichten, Terrarianer! DIE ÄRA DES CROSSPLAY FÜR TERRARIA BEGINNT HIER Diese Funktion war jahrelang in Arbeit, und wir freuen uns riesig, euch nun die erste Phase von Crossplay präsentieren zu können. Ab heute gilt für die meisten Nutzer, die dasselbe…"
-    },
-    "fr": {
-     "baslik": "Terraria 1.4.6 : la première phase du cross-play démarre aujourd'hui !",
-     "ozet": "Bonne nouvelle, Terrarians ! L'ÈRE DU CROSSPLAY POUR TERRARIA COMMENCE ICI. Cette fonctionnalité est le fruit de plusieurs années de travail et nous sommes ravis de pouvoir vous proposer la première phase du crossplay. À partir d'aujourd'hui, pour la plupart des joueurs utilisant la même…"
-    },
-    "ru": {
-     "baslik": "Terraria 1.4.6: Сегодня стартует первая фаза кроссплатформенной игры!",
-     "ozet": "Хорошие новости, игроки в Terraria! ЭРА КРОССПЛЕЯ В TERRARIA НАЧИНАЕТСЯ ПРЯМО ЗДЕСЬ. Мы работали над этой функцией в течение многих лет и очень рады, что наконец-то можем представить вам первую фазу кроссплея. С сегодняшнего дня для большинства игроков, использующих одну и ту же…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110446366",
-   "tur": "oyun",
-   "baslik": "FM27 27.1.1 Güncellemesi Yayınlandı",
-   "ozet": "Steam, Epic ve Microsoft Store’da bir başka küçük güncelleme yayınladık. Bu güncelleme, geçen hafta yayınlanan 27.1.0 Güncellemesi’nin ardından topluluktan bildirilen bazı sorunları gidermektedir: [*] Steam Workshop ile ilgili bir arka uç sorunu düzeltildi. Siz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110446366",
-   "tarih": 1795530132,
-   "kaynak": "Football Manager 27",
-   "oyunId": 4530370,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "FM27 Update 27.1.1 Out Now",
-     "ozet": "We've released another small update on Steam, Epic and Microsoft Store. This update addresses some community-raised issues, following the release of Update 27.1.0 last week: [*] Fixed a backend issue with the Steam Workshop . You…"
-    },
-    "tr": {
-     "baslik": "FM27 27.1.1 Güncellemesi Yayınlandı",
-     "ozet": "Steam, Epic ve Microsoft Store’da bir başka küçük güncelleme yayınladık. Bu güncelleme, geçen hafta yayınlanan 27.1.0 Güncellemesi’nin ardından topluluktan bildirilen bazı sorunları gidermektedir: [*] Steam Workshop ile ilgili bir arka uç sorunu düzeltildi. Siz…"
-    },
-    "es": {
-     "baslik": "Ya está disponible la actualización 27.1.1 de FM27",
-     "ozet": "Hemos lanzado otra pequeña actualización en Steam, Epic y Microsoft Store. Esta actualización soluciona algunos problemas señalados por la comunidad tras el lanzamiento de la actualización 27.1.0 la semana pasada: [*] Se ha solucionado un problema de fondo relacionado con Steam Workshop. Tú…"
-    },
-    "pt": {
-     "baslik": "Atualização 27.1.1 do FM27 já está disponível",
-     "ozet": "Lançamos mais uma pequena atualização no Steam, na Epic e na Microsoft Store. Essa atualização corrige alguns problemas relatados pela comunidade, após o lançamento da Atualização 27.1.0 na semana passada: [*] Corrigimos um problema de back-end relacionado ao Steam Workshop. Você…"
-    },
-    "de": {
-     "baslik": "FM27-Update 27.1.1 jetzt verfügbar",
-     "ozet": "Wir haben ein weiteres kleines Update auf Steam, Epic und im Microsoft Store veröffentlicht. Dieses Update behebt einige von der Community gemeldete Probleme, die nach der Veröffentlichung von Update 27.1.0 in der vergangenen Woche aufgetreten sind: [*] Ein Backend-Problem mit dem Steam Workshop wurde behoben. Ihr…"
-    },
-    "fr": {
-     "baslik": "La mise à jour 27.1.1 de FM27 est désormais disponible",
-     "ozet": "Nous avons publié une nouvelle petite mise à jour sur Steam, Epic et le Microsoft Store. Cette mise à jour corrige certains problèmes signalés par la communauté, suite à la sortie de la mise à jour 27.1.0 la semaine dernière : [*] Correction d'un problème côté serveur lié au Steam Workshop. Vous…"
-    },
-    "ru": {
-     "baslik": "Вышло обновление FM27 версии 27.1.1",
-     "ozet": "Мы выпустили очередное небольшое обновление в Steam, Epic и Microsoft Store. В этом обновлении устранены некоторые проблемы, о которых сообщили пользователи после выпуска обновления 27.1.0 на прошлой неделе: [*] Исправлена проблема на серверной стороне, связанная со Steam Workshop. Вы…"
     }
    },
    "ceviri": true

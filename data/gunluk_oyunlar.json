@@ -1176,5 +1176,79 @@
   "pop": 16.77,
   "eklenme": "2026-12-05",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1764530,
+  "ad": "Sailwind",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "5 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 2396,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64bit\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1050\nDirectX: Version 11\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64bit",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 1050",
+     "directx": "Version 11",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.537,
+  "eklenme": "2026-12-06",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1116170,
+  "ad": "CyberCorp",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "22 Apr, 2025",
+  "yakinda": false,
+  "inceleme": 363,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1116170/header.jpg?t=1778054828",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 (64-bit)\nProcessor: Intel Celeron / AMD Phenom\nMemory: 4 GB RAM\nGraphics: Intel HD 4000 / Radeon R3\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 (64-bit)",
+     "islemci": "Intel Celeron / AMD Phenom",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD 4000 / Radeon R3",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 (64-bit)\nProcessor: Intel Core i3 / AMD Ryzen 3\nMemory: 8 GB RAM\nGraphics: GeForce GT 1030 / AMD RX 550\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 (64-bit)",
+     "islemci": "Intel Core i3 / AMD Ryzen 3",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GT 1030 / AMD RX 550",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 9.08,
+  "eklenme": "2026-12-06",
+  "kaynak": "gunluk"
  }
 ]

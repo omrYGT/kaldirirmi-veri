@@ -1683,7 +1683,39 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "Requires a 64-bit processor and operating system"
+  },
+  {
+   "oyun": "Sailwind",
+   "id": 1764530,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Requires a 64-bit processor and operating system OS *: Windows 7 64bit Memory: 8 GB RAM Graphics: GeForce GTX 1050 DirectX: Version 11 Storage: 3 GB available space"
+  },
+  {
+   "oyun": "Sailwind",
+   "id": 1764530,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Requires a 64-bit processor and operating system"
+  },
+  {
+   "oyun": "CyberCorp",
+   "id": 1116170,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel Celeron / AMD Phenom"
+  },
+  {
+   "oyun": "CyberCorp",
+   "id": 1116170,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Intel Core i3 / AMD Ryzen 3"
   }
  ],
- "okunamayan_toplam": 644
+ "okunamayan_toplam": 648
 }
