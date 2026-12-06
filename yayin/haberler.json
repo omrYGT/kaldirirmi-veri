@@ -3,6 +3,49 @@
  "tarih": "2026-12-06",
  "haberler": [
   {
+   "id": "steam-1851095567583956",
+   "tur": "oyun",
+   "baslik": "PGC 2026: Hayatta Kalma Aşaması 5. Gün CANLI!",
+   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567583956",
+   "tarih": 1796551756,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "PGC 2026: Survival Stage Day 5 is LIVE!",
+     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
+    },
+    "tr": {
+     "baslik": "PGC 2026: Hayatta Kalma Aşaması 5. Gün CANLI!",
+     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
+    },
+    "es": {
+     "baslik": "PGC 2026: ¡Ya está en directo el quinto día de la fase de supervivencia!",
+     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
+    },
+    "pt": {
+     "baslik": "PGC 2026: O 5º dia da Fase de Sobrevivência está AO VIVO!",
+     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
+    },
+    "de": {
+     "baslik": "PGC 2026: Tag 5 der Survival-Phase ist LIVE!",
+     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
+    },
+    "fr": {
+     "baslik": "PGC 2026 : la 5e journée de la phase « Survival » est EN DIRECT !",
+     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
+    },
+    "ru": {
+     "baslik": "PGC 2026: 5-й день этапа «Выживание» — прямо сейчас!",
+     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851095567583603",
    "tur": "oyun",
    "baslik": "Sailwind 1.0 Sürüm ve Yama Notları",
@@ -5103,49 +5146,6 @@
     "ru": {
      "baslik": "Left 4 Dead 2 — Обновление",
      "ozet": "Вышло обновление для игры Left 4 Dead 2. — Исправлены несколько ошибок, приводивших к сбоям в работе, а также устранены уязвимости."
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1849827110447673",
-   "tur": "oyun",
-   "baslik": "1.0.9 Güncellemesi",
-   "ozet": "Bir oyunun ne kadar iyi işlenmiş olduğunu, piyasaya sürülmesinden sonraki birkaç hafta içinde yayınlanan 9 güncelleme kadar iyi gösteren başka bir şey yoktur. Bugünkü değişiklikler ve düzeltmelerin yanı sıra, STEAM AWARDS 2026 ADAYLIKLARININ artık açık olduğunu bilmelisiniz! Muhtemelen büyük afişi görmüşsünüzdür…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447673",
-   "tarih": 1795550221,
-   "kaynak": "JOHN GLEEP",
-   "oyunId": 4739500,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Patch 1.0.9",
-     "ozet": "Nothing says a well-polished game like 9 post-launch updates within a few weeks of release. Along with the changes and fixes today, you should know the STEAM AWARDS 2026 NOMINATIONS are now open! You probably see the big banner…"
-    },
-    "tr": {
-     "baslik": "1.0.9 Güncellemesi",
-     "ozet": "Bir oyunun ne kadar iyi işlenmiş olduğunu, piyasaya sürülmesinden sonraki birkaç hafta içinde yayınlanan 9 güncelleme kadar iyi gösteren başka bir şey yoktur. Bugünkü değişiklikler ve düzeltmelerin yanı sıra, STEAM AWARDS 2026 ADAYLIKLARININ artık açık olduğunu bilmelisiniz! Muhtemelen büyük afişi görmüşsünüzdür…"
-    },
-    "es": {
-     "baslik": "Parche 1.0.9",
-     "ozet": "Nada demuestra mejor que un juego está bien pulido como nueve actualizaciones tras el lanzamiento en las pocas semanas posteriores a su salida al mercado. Además de los cambios y correcciones de hoy, ¡debes saber que ya están abiertas las NOMINACIONES A LOS STEAM AWARDS 2026! Probablemente ya hayas visto el gran banner…"
-    },
-    "pt": {
-     "baslik": "Atualização 1.0.9",
-     "ozet": "Nada demonstra melhor que um jogo está bem acabado do que 9 atualizações pós-lançamento em poucas semanas após o lançamento. Além das mudanças e correções de hoje, é bom saber que as INDICAÇÕES AO STEAM AWARDS 2026 já estão abertas! Você provavelmente já viu o grande banner…"
-    },
-    "de": {
-     "baslik": "Patch 1.0.9",
-     "ozet": "Nichts zeugt mehr von einem gut ausgefeilten Spiel als neun Updates innerhalb weniger Wochen nach der Veröffentlichung. Neben den heutigen Änderungen und Fehlerbehebungen solltet ihr wissen, dass die Nominierungen für die STEAM AWARDS 2026 nun offen sind! Ihr seht wahrscheinlich schon das große Banner…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 1.0.9",
-     "ozet": "Rien ne témoigne mieux d’un jeu bien peaufiné que 9 mises à jour post-lancement en l’espace de quelques semaines après sa sortie. Outre les modifications et corrections d’aujourd’hui, sachez que les NOMINATIONS POUR LES STEAM AWARDS 2026 sont désormais ouvertes ! Vous avez sans doute remarqué la grande bannière…"
-    },
-    "ru": {
-     "baslik": "Обновление 1.0.9",
-     "ozet": "Ничто так не свидетельствует о хорошо отлаженной игре, как 9 обновлений, выпущенных в течение нескольких недель после релиза. Помимо сегодняшних изменений и исправлений, вам следует знать, что начался прием номинаций на STEAM AWARDS 2026! Вы, наверное, заметили большой баннер…"
     }
    },
    "ceviri": true
