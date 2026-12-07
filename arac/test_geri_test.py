@@ -102,6 +102,37 @@ class KalibrasyonAyni(Ortak):
                              [(g["video"], g["bas"], g["fps"]) for g in gruplar], (carpan, kanallar))
             self.assertEqual(any(k["video"].startswith("d-") for k in kaynak), girer, (carpan, kanallar))
 
+    def test_motor_ailesi_ve_medyan_sizintisiz(self):
+        self.assertEqual(G.motor_ailesi("Frostbite 3"), "Frostbite")
+        self.assertEqual(G.motor_ailesi("Unreal Engine 5.4"), "Unreal Engine 5")
+        self.assertEqual(G.motor_ailesi("Unreal Engine 4"), "Unreal Engine 4")
+        self.assertEqual(G.motor_ailesi("CryEngine V"), "CryEngine V")
+        self.assertIsNone(G.motor_ailesi(""))
+        motorlar = {"1": "Frostbite 3", "2": "Frostbite", "3": "Frostbite 2", "4": "Frostbite", "5": "Unity"}
+        ks = {1: 1.0, 2: 1.25, 3: 1.5, 4: 3.0, 5: 0.9}
+        self.assertEqual(G.motor_medyanlari(ks, motorlar), {"Frostbite": (1.375, 4)})
+        # Değerlendirilen oyun kendi motor medyanına girmez; 3 oyunun altında motor yok sayılır
+        self.assertEqual(G.motor_medyanlari(ks, motorlar, haric_oyun=4), {"Frostbite": (1.25, 3)})
+        self.assertEqual(G.motor_medyanlari({1: 1.0, 2: 1.2}, motorlar), {})
+
+    def test_motor_onseli_yalnizca_k_siz_olcumu_degistirir(self):
+        secilen, _ = G.secim(self.veri)
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
+        oyunlar = sorted({s["oyun_id"] for s in secilen})
+        motorlar = {str(o): "Test Engine" for o in oyunlar}
+        motorlar.update({a: "Test Engine" for a in list(self.veri.elle)[:5]})
+        taban, aday = G.motor_onseli(self.veri, secilen, kaynak, motorlar)
+        self.assertEqual(len(taban), len(aday))
+        for t, a in zip(taban, aday):
+            if t["k"] is not None:
+                self.assertIs(t, a)
+            else:
+                self.assertIn("motor", a)
+                self.assertGreaterEqual(a["motor_oyun"], G.MOTOR_EN_AZ_OYUN)
+        # Motor bilgisi yoksa hiçbir şey değişmez
+        taban, aday = G.motor_onseli(self.veri, secilen, kaynak, {})
+        self.assertEqual([t["tahmin"] for t in taban], [a["tahmin"] for a in aday])
+
     def test_rapor_kanal_kirilimi(self):
         metin = G.rapor(self.veri)
         self.assertIn("## Kanallar", metin)

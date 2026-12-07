@@ -40,6 +40,7 @@ import json
 import math
 import os
 import random
+import re
 import statistics
 import sys
 
@@ -47,6 +48,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(KOK, "site"))
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import fps_motoru as F  # noqa: E402
+import pcgw  # noqa: E402  (oyun motoru bilgisi: motor önseli deneyi)
 import topluluk_kalibrasyon as TK  # noqa: E402
 
 OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
@@ -456,6 +458,106 @@ def kalibrasyon_adaylari(veri, secilen, kaynak, taban):
     return r
 
 
+# ------------------------------------------------------------------ deney: motor önseli (motor dosyaları değişmez)
+MOTOR_EN_AZ_OYUN = 3     # bir motorun medyan k'sı en az bu kadar k'li oyundan hesaplanır
+
+
+def motor_ailesi(ad):
+    """PCGW motor adını aileye indirger: "Frostbite 3" -> "Frostbite"; Unreal Engine ana sürümü ayrı kalır."""
+    ad = (ad or "").strip()
+    if not ad:
+        return None
+    ue = re.match(r"(?i)unreal engine\s*(\d)", ad)
+    if ue:
+        return f"Unreal Engine {ue.group(1)}"
+    return re.sub(r"[\s.]*\d+(\.\d+)*$", "", ad).strip() or ad
+
+
+def motor_medyanlari(ks, motorlar, haric_oyun=None):
+    """{motor ailesi: (medyan k, oyun sayısı)}; haric_oyun hesaba girmez (sızıntı olmasın)."""
+    gruplar = {}
+    for appid, k in ks.items():
+        if appid == haric_oyun or k is None:
+            continue
+        aile = motor_ailesi(motorlar.get(str(appid)))
+        if aile:
+            gruplar.setdefault(aile, []).append(k)
+    return {a: (statistics.median(v), len(v)) for a, v in gruplar.items() if len(v) >= MOTOR_EN_AZ_OYUN}
+
+
+def motor_onseli(veri, secilen, kaynak, motorlar):
+    """"Oyun dışarıda" modu: k'si olmayan ölçüme, oyununun motor ailesinin medyan k'sı uygulanır. Medyanlar
+    o oyun hiç görülmeden (YouTube ölçümleri çıkarılarak yeniden hesaplanan k'lar + elle ölçülmüş k'lar)
+    bulunur. -> (taban satırları, aday satırları)"""
+    taban = degerlendir(veri, secilen, kaynak, "oyun")
+    elle = {int(a): v for a, v in veri.elle.items()}
+    aday, onbellek = [], {}
+    for s, t in zip(secilen, taban):
+        aile = motor_ailesi(motorlar.get(str(s["oyun_id"])))
+        if t["k"] is not None or not aile:
+            aday.append(t)
+            continue
+        if s["oyun_id"] not in onbellek:
+            ks = {**elle, **katsayilar(veri, [k for k in kaynak if k["oyun_id"] != s["oyun_id"]])}
+            onbellek[s["oyun_id"]] = motor_medyanlari(ks, motorlar, s["oyun_id"])
+        medyan = onbellek[s["oyun_id"]].get(aile)
+        if medyan is None:
+            aday.append(t)
+            continue
+        k = round(medyan[0], 3)
+        tt, sinir = tahmin({**s["o"], "k": k}, F.pc_olustur(s["g"], s["c"], float(s["ram"])), s["ayar"], s["coz"])
+        aday.append({**t, "k": k, "tahmin": tt, "sinir": sinir, "hata": 100 * (tt - s["fps"]) / s["fps"],
+                     "motor": aile, "motor_oyun": medyan[1]})
+    return taban, aday
+
+
+def motor_onseli_raporu(veri, secilen, kaynak, motorlar=None):
+    motorlar = pcgw.motorlar() if motorlar is None else motorlar
+    taban, aday = motor_onseli(veri, secilen, kaynak, motorlar)
+    etkilenen = [i for i, a in enumerate(aday) if "motor" in a]
+    tb, ad = [taban[i] for i in etkilenen], [aday[i] for i in etkilenen]
+    oyunlar = len({a["oyun_id"] for a in ad})
+    tum_t, tum_a = ozet(taban), ozet(aday)
+    d_tum = tum_a["medyan"] - tum_t["medyan"]
+    aralik = bootstrap(taban, aday)
+    yeterli = len(ad) >= EN_AZ_OLCUM and oyunlar >= EN_AZ_OYUN
+    karar_metni = ("yetersiz veri" if not yeterli else
+                   "KABUL" if d_tum <= -KABUL_PUAN and aralik and aralik[1] < 0 else "ret")
+    kalibresiz = sum(t["k"] is None for t in taban)
+    motoru_bilinen = sum(t["k"] is None and motor_ailesi(motorlar.get(str(t["oyun_id"]))) is not None for t in taban)
+    r = ["", "## Deney: motor önseli (motor dosyaları değişmedi)", "",
+         "\"Oyun dışarıda\" modunda k'si olmayan ölçüme oyununun motor ailesinin (PCGamingWiki, data/pcgw.json) "
+         f"medyan k'sı uygulanır. Medyan, en az {MOTOR_EN_AZ_OYUN} k'li oyunu olan motorlar için, değerlendirilen "
+         "oyun hiç görülmeden (onun YouTube ölçümleri çıkarılıp yeniden hesaplanan k'lar + elle ölçülmüş k'lar) "
+         f"bulunur. Karar: en az {EN_AZ_OLCUM} etkilenen ölçüm ve {EN_AZ_OYUN} oyun; tüm ölçümlerde medyan hata en "
+         f"az {KABUL_PUAN} puan düşmeli ve oyunlar yeniden örneklenerek bulunan %95 aralığın üst ucu 0'ın altında "
+         "olmalı.", "",
+         f"Oyun dışarıda modunda k'siz ölçüm: {kalibresiz}; motoru bilinen: {motoru_bilinen}; motor medyanı "
+         f"uygulanabilen (etkilenen): **{len(ad)} ölçüm, {oyunlar} oyun**.", "",
+         "| | Ölçüm | Medyan %hata (önce) | Medyan %hata (sonra) | Fark (puan) | %20 içi (önce → sonra) |",
+         "|---|---|---|---|---|---|",
+         f"| Tümü | {tum_t['n']} | {_y(tum_t['medyan'])} | {_y(tum_a['medyan'])} | {_y(d_tum, True)} | "
+         f"{_y(tum_t['yirmi'])} → {_y(tum_a['yirmi'])} |"]
+    if ad:
+        et, ea = ozet(tb), ozet(ad)
+        r.append(f"| Etkilenenler | {et['n']} | {_y(et['medyan'])} | {_y(ea['medyan'])} | "
+                 f"{_y(ea['medyan'] - et['medyan'], True)} | {_y(et['yirmi'])} → {_y(ea['yirmi'])} |")
+    r += ["", f"%95 aralık (tüm ölçümler, oyunlar yeniden örneklenerek): "
+              f"{'—' if not aralik else f'{aralik[0]:+.1f} … {aralik[1]:+.1f}'} · **Karar: {karar_metni}**", ""]
+    if ad:
+        r += ["| Oyun | Motor | Motor k (oyun sayısı) | Kart | Ayar | Ölçüm | Tahmin önce → sonra | Hata önce → sonra |",
+              "|---|---|---|---|---|---|---|---|"]
+        for t, a in zip(tb, ad):
+            r.append(f"| {a['o']['ad'][:28]} | {a['motor']} | {a['k']} ({a['motor_oyun']}) | {a['g']['ad']} | "
+                     f"{a['ayar']} {a['coz']}p | {a['fps']:.0f} | {t['tahmin']} → {a['tahmin']} | "
+                     f"{_y(t['hata'], True)} → {_y(a['hata'], True)} |")
+    tum_k = {**{int(a): v for a, v in veri.elle.items()}, **katsayilar(veri, kaynak)}
+    r += ["", "Bütün veriyle motor medyanları (bilgi): " + (", ".join(
+        f"{m} {v[0]:.2f} ({v[1]} oyun)" for m, v in sorted(motor_medyanlari(tum_k, motorlar).items(),
+                                                            key=lambda x: -x[1][1])) or "yok")]
+    return r, {"etkilenen": len(ad), "oyun": oyunlar, "fark": d_tum, "aralik": aralik, "karar": karar_metni}
+
+
 # ------------------------------------------------------------------ rapor
 def _y(x, isaret=False):
     return "—" if x is None else (f"{x:+.1f}" if isaret else f"{x:.1f}")
@@ -538,6 +640,7 @@ def rapor(veri, kontrol=False):
     r.append(aday_satiri("c) öğrenilen çarpanlar (oyun bazında çapraz doğrulama)", taban, cv, degisen))
 
     r += kalibrasyon_adaylari(veri, secilen, kaynak, taban)
+    r += motor_onseli_raporu(veri, secilen, kaynak)[0]
 
     P, destek = carpan_ogren(secilen)
     r += ["", "### c) Çarpanlar: mevcut ve bütün veriyle öğrenilen", "",
