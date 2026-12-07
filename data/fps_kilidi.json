@@ -1,5 +1,5 @@
 {
- "_aciklama": "Motor veya oyun içi kesin PC FPS kilidi (Hz/FPS). Yalnızca varsayılan PC sürümünde kilitli olduğu bilinen oyunlar eklenir. SEMA 1 uyumludur: oyunlar.json'a isteğe bağlı 'fpsKilidi' alanı olarak yazılır. 'haric': PCGamingWiki'de ya da burada kilitli görünse de ayarlardan / ini ile açılabilen (hackable) oyunlar; hiç kilit almaz. Nedenleri 'haric_notlar'da.",
+ "_aciklama": "Oyun içi kesin PC FPS kilidi (Hz/FPS). SEMA 1 uyumludur: oyunlar.json'a isteğe bağlı 'fpsKilidi' alanı olarak yazılır. Önce PCGamingWiki önbelleği (motor/pcgw.py), üzerine 'kilitler' (her zaman kazanır), sonra 'haric' çıkarılır. KURAL: oyunun kendi ayarlarından ya da ini/config dosyasıyla açılabilen sınır kilit DEĞİLDİR ('haric'e girer); yalnızca üçüncü taraf mod / araçla açılabilen sınır kilittir ('kilitler'de kalır; ör. Elden Ring, Sekiro, Dark Souls, Tekken, NieR, Celeste, OMORI, Factorio). PCGamingWiki bu ikisini ayırmadan 'hackable' yazdığı için pcgw.py 'hackable'ı hiç kilit saymaz; mod ile açılan kilitler burada elle tutulur. 'haric' nedenleri 'haric_notlar'da.",
  "kilitler": {
   "391540": 30,
   "110800": 30,

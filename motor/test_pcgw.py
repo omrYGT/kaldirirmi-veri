@@ -230,6 +230,12 @@ class GercekVeri(unittest.TestCase):
         for a in ("-5", "-8", "3513350", "1222140", "753640", "244850", "72850", "489830", "377160"):
             self.assertIn(a, haric)
         self.assertFalse(haric & set(P.etkin_kilitler()))
+        # Yalnızca üçüncü taraf mod / araçla açılabilen kilitler kalır (PCGW'de "hackable" olsalar da)
+        etkin = P.etkin_kilitler()
+        for a in ("1245620", "2622380", "814380", "570940", "236430", "335300", "374320",   # Elden Ring, Nightreign,
+                  "389730", "1778820", "524220", "504230", "1150690", "427520"):          # Sekiro, Dark Souls, Tekken,
+            self.assertEqual(etkin.get(a), 60, a)                                         # NieR, Celeste, OMORI, Factorio
+        self.assertIn("mod", fk["_aciklama"])
         self.assertTrue(set(fk.get("haric_notlar", {})) <= haric)
 
 

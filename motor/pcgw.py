@@ -108,6 +108,11 @@ def _not_kilidi(not_metin, alt, ust):
 def _kilit_bilgisi(v60, n60, v120, n120):
     """Kesin FPS kilidi: (değer, PCGW notu) ya da None.
 
+    Kilit tanımı: oyunun kendi ayarlarından ya da ini/config dosyasıyla açılabilen sınır kilit DEĞİLDİR;
+    yalnızca üçüncü taraf mod / araçla açılabilen sınır kilittir. PCGamingWiki ikisini de "hackable" yazar ve
+    ayırt etmez; bu yüzden burada "hackable" hiç kilit sayılmaz, mod ile açılan kilitler (Elden Ring, Sekiro,
+    Dark Souls, Tekken, NieR, Celeste, OMORI, Factorio...) data/fps_kilidi.json "kilitler"de elle tutulur.
+
     Yanlış kilit doğru tahmini bozar; emin olunmayan durumda kilit yok:
       - "60 fps" ya da "120 fps" alanı "hackable" ise kilit yok (ayarlardan / ini ile açılabiliyor).
       - Not kilidin açılabildiğini söylüyorsa (unlock, ini, mod, fix...) kilit yok.
