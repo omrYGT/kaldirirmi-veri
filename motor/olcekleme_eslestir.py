@@ -19,11 +19,16 @@ import difflib
 import json
 import os
 import re
+import sys
 import unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pcgw  # noqa: E402
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KLASOR = os.path.join(KOK, "data", "olcekleme")
 YT_DESTEK = os.path.join(KOK, "data", "youtube", "olcekleme.json")
+PCGW_DOSYA = pcgw.DOSYA
 TEKNOLOJILER = ("dlss", "fsr", "xess")
 
 EK_SONLAR = [
@@ -103,7 +108,26 @@ def youtube_ekle(destek, cikar, ad_by_id, yt_destek):
     return eklenen
 
 
-def main(oyunlar_yolu=None, ayrinti=True, yt_yolu=YT_DESTEK):
+def pcgw_ekle(destek, cikar, ad_by_id, pcgw_destek):
+    """PCGamingWiki'de görülen teknolojileri destek'e (appid -> set) ekler: sadece listede olan oyunlara,
+    sadece eksik olanları, elle çıkarılmış (cikar) olanlar hariç."""
+    eklenen = 0
+    for anahtar, teknikler in sorted((pcgw_destek or {}).items()):
+        try:
+            appid = int(anahtar)
+        except ValueError:
+            continue
+        if appid not in ad_by_id or not isinstance(teknikler, (list, tuple, set)):
+            continue
+        for t in teknikler:
+            if t not in TEKNOLOJILER or t in destek.get(appid, set()) or t in cikar.get(appid, set()):
+                continue
+            destek.setdefault(appid, set()).add(t)
+            eklenen += 1
+    return eklenen
+
+
+def main(oyunlar_yolu=None, ayrinti=True, yt_yolu=YT_DESTEK, pcgw_yolu=PCGW_DOSYA):
     """oyunlar_yolu: eşleştirilecek uygulama listesi (varsayılan: flutter/assets/data/oyunlar.json).
     ayrinti: eşleşmeyen adlar için benzer adayları yazdır (günlük işte kapalı).
     Dönüş: YouTube'dan eklenenler (youtube_ekle)."""
@@ -154,7 +178,11 @@ def main(oyunlar_yolu=None, ayrinti=True, yt_yolu=YT_DESTEK):
             for t in teknolojiler:
                 destek.get(int(anahtar), set()).discard(t)
 
-    # 4) YouTube benchmark bölümlerinde görülenler: sadece eksik olanlar, elle çıkarılanlar hariç
+    # 4) PCGamingWiki önbelleğinde görülenler: sadece eksik olanlar, elle çıkarılanlar hariç
+    pcgw_destek = pcgw.olcekleme_destegi(pcgw_yolu) if pcgw_yolu and os.path.exists(pcgw_yolu) else {}
+    pcgw_eklenen = pcgw_ekle(destek, cikar, ad_by_id, pcgw_destek)
+
+    # 5) YouTube benchmark bölümlerinde görülenler: sadece eksik olanlar, elle çıkarılanlar hariç
     try:
         yt_destek = json.load(open(yt_yolu, encoding="utf-8")) if yt_yolu and os.path.exists(yt_yolu) else {}
     except ValueError:
@@ -170,6 +198,7 @@ def main(oyunlar_yolu=None, ayrinti=True, yt_yolu=YT_DESTEK):
     say = {t: sum(1 for v in cikti.values() if t in v) for t in sira}
     print(f"Destek bilgisi olan oyun: {len(cikti)} / {len(oyunlar)}  ({say})")
     print(f"AMD listesinde olup eşleşmeyen ad: {len(eslesmeyen)}")
+    print(f"PCGamingWiki'den eklenen destek: {pcgw_eklenen}")
     yt_ozet = ", ".join(ad_by_id[int(a)] + ": " + "/".join(v) for a, v in yt_eklenen.items())
     print(f"YouTube'dan eklenen destek: {sum(len(v) for v in yt_eklenen.values())} ({yt_ozet})")
     if not ayrinti:

@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import parcalar as P  # noqa: E402
 import kapak_duzelt  # noqa: E402
 import kanit  # noqa: E402
+import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 
@@ -194,9 +195,13 @@ def main(cikti=None):
     # Resmi DLSS 5 desteği olan oyunlar (data/dlss5.json)
     d5_yol = os.path.join(KOK, 'data', 'dlss5.json')
     dlss5_oyunlar = set(json.load(open(d5_yol, encoding='utf-8')).get('oyunlar', [])) if os.path.exists(d5_yol) else set()
-    # Oyun içi kesin FPS kilidi (data/fps_kilidi.json): {"kilitler": {"413150": 60, ...}}
+    # Oyun içi kesin FPS kilidi: önce PCGamingWiki önbelleği, üzerine elle girilen data/fps_kilidi.json (her zaman kazanır)
     fk_yol = os.path.join(KOK, 'data', 'fps_kilidi.json')
-    fps_kilitleri = json.load(open(fk_yol, encoding='utf-8')).get('kilitler', {}) if os.path.exists(fk_yol) else {}
+    fk_veri = json.load(open(fk_yol, encoding='utf-8')) if os.path.exists(fk_yol) else {}
+    fps_kilitleri = pcgw.fps_kilitleri()
+    fps_kilitleri.update(fk_veri.get('kilitler', {}))
+    for haric_id in fk_veri.get('haric', []):
+        fps_kilitleri.pop(str(haric_id), None)
     ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
     ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
     # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}

@@ -46,6 +46,7 @@ import kapak_duzelt  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 import olcekleme_eslestir  # noqa: E402
 import parca_uret  # noqa: E402
+import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
 import steam_veri as S  # noqa: E402
 import uygulama_verisi  # noqa: E402
@@ -418,6 +419,18 @@ def main():
     except Exception as e:  # noqa: BLE001 - Steam bilgisi oyun listesini durdurmamalı
         steam_satiri = f"- Steam inceleme / mod bilgisi: alınamadı ({e})"
 
+    try:
+        onceki_oyunlar = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
+        bilinen_idler = {o["id"] for o in onceki_oyunlar}
+        for g in oku(GUNLUK, []):
+            if g.get("appid") not in bilinen_idler:
+                onceki_oyunlar.append({"id": g["appid"], "ad": g["ad"]})
+        pw = pcgw.guncelle(onceki_oyunlar, bugun)
+        pcgw_satiri = (f"- PCGamingWiki: {pw['yeni']} oyun güncellendi ({pw['bulunan']} sayfa eşleşti), "
+                       f"{pw['hata']} hata, sırada bekleyen: {pw['bekleyen']}")
+    except Exception as e:  # noqa: BLE001 - PCGW bilgisi oyun listesini durdurmamalı
+        pcgw_satiri = f"- PCGamingWiki: alınamadı ({e})"
+
     oyun_listesini_yaz()
     try:
         kal = topluluk_kalibrasyon.calistir(
@@ -460,6 +473,7 @@ def main():
         kal_satiri,
         yt_olc_satiri,
         steam_satiri,
+        pcgw_satiri,
         haber_satiri,
     ]
     print("\n".join(ozet))

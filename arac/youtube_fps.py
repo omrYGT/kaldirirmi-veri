@@ -60,9 +60,13 @@ HATALAR = os.path.join(KLASOR, "hatalar.json")
 # Kanal kimlikleri (isimle değil kimlikle eşleşir; kopya kanallar karışmasın)
 KANALLAR = {
     "UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming",
+    "UCTRVJFBQxb-aCNzBQ--g4pg": "Tech Imperium",
+    "UCueyCLPsCxjk1ZwtAmu6Gvw": "Testing Games",
 }
-# Kanal türü: listede yoksa "gpu"; CPU karşılaştırma kanalları için "cpu" (kimlikler doğrulanınca eklenir)
-KANAL_TUR = {}
+# Kanal türü: listede yoksa "gpu"; CPU karşılaştırma kanalları için "cpu"
+KANAL_TUR = {
+    "UCueyCLPsCxjk1ZwtAmu6Gvw": "cpu",
+}
 # Açıklamada işlemci yazmıyorsa kanalın test bilgisayarındaki işlemci (zWORMz'un videolarında hep bu)
 KANAL_ISLEMCI = {"UCYcVUqtQ0Bjl_h9qyWu969Q": "AMD Ryzen 7 9800X3D"}
 GUNLUK_VIDEO_SANIYE = 7 * 3600     # ücretsiz katman 8 saat; 1 saat pay
@@ -1162,8 +1166,10 @@ def calistir(adet=3):
         butce.setdefault("cpu_saniye", 0)
         butce.setdefault("cpu_istek", 0)
     yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar)
-    esl = Eslestirici(_oku(os.path.join(KOK, "yayin", "oyunlar.json"), []),
-                      _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
+    oyunlar_listesi = _oku(os.path.join(KOK, "yayin", "oyunlar.json"), [])
+    esl = Eslestirici(oyunlar_listesi, _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
+    oyun_sira = {o["id"]: o.get("sira", 10 ** 9) for o in oyunlar_listesi if "id" in o}
+    kalibreli = {o["id"] for o in oyunlar_listesi if "id" in o and o.get("k") is not None}
     olcumler, islenen, hatalar = _oku(OLCUMLER, []), set(_oku(ISLENEN, [])), _oku(HATALAR, {})
     kalici = {v for v, h in hatalar.items() if h.get("sayi", 0) >= EN_FAZLA_HATA}
     olculen = {(k["video"], k["bas"]) for k in olcumler if k.get("tur") != "cpu"}
@@ -1184,10 +1190,8 @@ def calistir(adet=3):
         kanal_dur = False
         for sayfa in yt.yuklemeler(kanal_id):
             # işlenmiş ve kalıcı atlanan videoların ayrıntısı istenmez
-            for v in yt.detaylar([i for i in sayfa if i not in islenen and i not in kalici]):
-                if okunan >= adet:
-                    dur = True
-                    break
+            adaylar = []
+            for idx, v in enumerate(yt.detaylar([i for i in sayfa if i not in islenen and i not in kalici])):
                 p = cpu_video_plani(v, kanal_id, esl, olculen_cpu) if kanal_tur == "cpu" else video_plani(v, kanal_id, esl, olculen)
                 vid = p["vid"]
                 if kanal_tur != "cpu":
@@ -1199,6 +1203,14 @@ def calistir(adet=3):
                         islenen.add(vid)
                         hatalar.pop(vid, None)
                     continue
+                adaylar.append((idx, p, link))
+            if kanal_tur != "cpu":
+                adaylar.sort(key=lambda x: (x[1]["oyun_id"] in kalibreli, oyun_sira.get(x[1]["oyun_id"], 10 ** 9), x[0]))
+            for _, p, link in adaylar:
+                vid = p["vid"]
+                if okunan >= adet:
+                    dur = True
+                    break
                 if butce["saniye"] + p["tahmini"] > GUNLUK_VIDEO_SANIYE:
                     rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
                     dur = True
@@ -1269,6 +1281,8 @@ def calistir(adet=3):
                     ardisik_gecici = 0
                     islenen.add(vid)
                     hatalar.pop(vid, None)
+                    if kanal_tur != "cpu" and p.get("oyun_id"):
+                        kalibreli.add(p["oyun_id"])
             if dur or kanal_dur:
                 break
         if dur:

@@ -60,5 +60,16 @@ class Main(unittest.TestCase):
         self.assertEqual(eklenen, kaynak)
 
 
+class PcgwEkle(unittest.TestCase):
+    AD = {1: "A", 2: "B"}
+
+    def test_eksik_ekler_elle_cikarilani_ezmez(self):
+        destek = {1: {"fsr"}}
+        cikar = {1: {"dlss"}}
+        eklenen = O.pcgw_ekle(destek, cikar, self.AD, {"1": ["dlss", "fsr", "xess"], "2": ["dlss"], "99": ["fsr"]})
+        self.assertEqual(eklenen, 2)
+        self.assertEqual(destek, {1: {"fsr", "xess"}, 2: {"dlss"}})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

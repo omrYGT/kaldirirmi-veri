@@ -28,8 +28,13 @@
   "1778820": 60,
   "678950": 60,
   "1790600": 60,
+  "208650": 90,
   "381210": 120
  },
+ "haric": [
+  "739630",
+  "1151340"
+ ],
  "notlar": {
   "391540": "Undertale (30 FPS motor kilidi)",
   "110800": "L.A. Noire (30 FPS motor kilidi)",
@@ -58,6 +63,7 @@
   "1778820": "TEKKEN 8 (60 FPS dövüş kilidi)",
   "678950": "DRAGON BALL FighterZ (60 FPS dövüş kilidi)",
   "1790600": "DRAGON BALL: Sparking! ZERO (60 FPS kilidi)",
+  "208650": "Batman: Arkham Knight (90 FPS oyun içi üst sınır)",
   "381210": "Dead by Daylight (120 FPS oyun içi üst sınır)"
  }
 }

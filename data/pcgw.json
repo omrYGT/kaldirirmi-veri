@@ -1,0 +1,9846 @@
+{
+ "gun": {
+  "sayi": 1579,
+  "tarih": "2026-12-07"
+ },
+ "oyunlar": {
+  "-1": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Valorant",
+   "tarih": "2026-12-07"
+  },
+  "-10": {
+   "bulundu": true,
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Minecraft: Bedrock Edition",
+   "tarih": "2026-12-07"
+  },
+  "-11": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "-12": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "-13": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "-2": {
+   "bulundu": true,
+   "motor": "Hextech Engine",
+   "sayfa": "League of Legends",
+   "tarih": "2026-12-07"
+  },
+  "-3": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "xess"
+   ],
+   "sayfa": "Fortnite",
+   "tarih": "2026-12-07"
+  },
+  "-4": {
+   "bulundu": true,
+   "motor": "LWJGL",
+   "sayfa": "Minecraft: Java Edition",
+   "tarih": "2026-12-07"
+  },
+  "-5": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Genshin Impact",
+   "tarih": "2026-12-07"
+  },
+  "-6": {
+   "bulundu": true,
+   "motor": "G3D Innovation Engine",
+   "sayfa": "Roblox",
+   "tarih": "2026-12-07"
+  },
+  "-7": {
+   "bulundu": true,
+   "sayfa": "World of Warcraft",
+   "tarih": "2026-12-07"
+  },
+  "-8": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Honkai: Star Rail",
+   "tarih": "2026-12-07"
+  },
+  "-9": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Zenless Zone Zero",
+   "tarih": "2026-12-07"
+  },
+  "10": {
+   "bulundu": true,
+   "fpsKilidi": 72,
+   "motor": "GoldSrc",
+   "sayfa": "Counter-Strike",
+   "tarih": "2026-12-07"
+  },
+  "10090": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty: World at War",
+   "tarih": "2026-12-07"
+  },
+  "10150": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Titanium",
+   "sayfa": "Prototype",
+   "tarih": "2026-12-07"
+  },
+  "10180": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1029690": {
+   "bulundu": true,
+   "motor": "Asura",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Sniper Elite 5",
+   "tarih": "2026-12-07"
+  },
+  "1030300": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hollow Knight: Silksong",
+   "tarih": "2026-12-07"
+  },
+  "1030840": {
+   "bulundu": true,
+   "motor": "Fusion Engine",
+   "sayfa": "Mafia: Definitive Edition",
+   "tarih": "2026-12-07"
+  },
+  "1044720": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Farthest Frontier",
+   "tarih": "2026-12-07"
+  },
+  "1046930": {
+   "bulundu": true,
+   "motor": "Source 2",
+   "sayfa": "Dota Underlords",
+   "tarih": "2026-12-07"
+  },
+  "104900": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "10500": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "105600": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "XNA",
+   "sayfa": "Terraria",
+   "tarih": "2026-12-07"
+  },
+  "1056640": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Phantasy Star Online 2 New Genesis",
+   "tarih": "2026-12-07"
+  },
+  "1056960": {
+   "bulundu": true,
+   "motor": "Id Tech 6",
+   "sayfa": "Wolfenstein: Youngblood",
+   "tarih": "2026-12-07"
+  },
+  "1057090": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ori and the Will of the Wisps",
+   "tarih": "2026-12-07"
+  },
+  "1062090": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Timberborn",
+   "tarih": "2026-12-07"
+  },
+  "1066780": {
+   "bulundu": true,
+   "sayfa": "Transport Fever 2",
+   "tarih": "2026-12-07"
+  },
+  "10680": {
+   "bulundu": true,
+   "motor": "Asura",
+   "sayfa": "Aliens vs. Predator (2010)",
+   "tarih": "2026-12-07"
+  },
+  "107100": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "XNA",
+   "sayfa": "Bastion",
+   "tarih": "2026-12-07"
+  },
+  "107410": {
+   "bulundu": true,
+   "motor": "Real Virtuality",
+   "sayfa": "Arma 3",
+   "tarih": "2026-12-07"
+  },
+  "1084600": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "My Time at Sandrock",
+   "tarih": "2026-12-07"
+  },
+  "1085660": {
+   "bulundu": true,
+   "motor": "Tiger Engine",
+   "sayfa": "Destiny 2",
+   "tarih": "2026-12-07"
+  },
+  "108600": {
+   "bulundu": true,
+   "motor": "LWJGL",
+   "sayfa": "Project Zomboid",
+   "tarih": "2026-12-07"
+  },
+  "1086940": {
+   "bulundu": true,
+   "motor": "Divinity Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Baldur's Gate 3",
+   "tarih": "2026-12-07"
+  },
+  "108710": {
+   "bulundu": true,
+   "motor": "MAX-FX",
+   "sayfa": "Alan Wake",
+   "tarih": "2026-12-07"
+  },
+  "1088850": {
+   "bulundu": true,
+   "motor": "Dawn Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Marvel's Guardians of the Galaxy",
+   "tarih": "2026-12-07"
+  },
+  "1089090": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Katana Engine",
+   "sayfa": "One Piece: Pirate Warriors 4",
+   "tarih": "2026-12-07"
+  },
+  "1089980": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Adobe AIR",
+   "sayfa": "The Henry Stickmin Collection",
+   "tarih": "2026-12-07"
+  },
+  "1091500": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "REDengine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Cyberpunk 2077",
+   "tarih": "2026-12-07"
+  },
+  "1092790": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Inscryption",
+   "tarih": "2026-12-07"
+  },
+  "1094520": {
+   "bulundu": true,
+   "sayfa": "Sands of Salzaar",
+   "tarih": "2026-12-07"
+  },
+  "109600": {
+   "bulundu": true,
+   "motor": "Cryptic Engine",
+   "sayfa": "Neverwinter",
+   "tarih": "2026-12-07"
+  },
+  "1096530": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Solasta: Crown of the Magister",
+   "tarih": "2026-12-07"
+  },
+  "1097150": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Fall Guys",
+   "tarih": "2026-12-07"
+  },
+  "1097840": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Gears 5",
+   "tarih": "2026-12-07"
+  },
+  "1102130": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Florence",
+   "tarih": "2026-12-07"
+  },
+  "1102190": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Monster Train",
+   "tarih": "2026-12-07"
+  },
+  "1105670": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Last Spell",
+   "tarih": "2026-12-07"
+  },
+  "1106840": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Hydroneer",
+   "tarih": "2026-12-07"
+  },
+  "110800": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "sayfa": "L.A. Noire",
+   "tarih": "2026-12-07"
+  },
+  "1110100": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Power Rangers: Battle for the Grid",
+   "tarih": "2026-12-07"
+  },
+  "1113000": {
+   "bulundu": true,
+   "sayfa": "Persona 4 Golden",
+   "tarih": "2026-12-07"
+  },
+  "1113120": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "IXION",
+   "tarih": "2026-12-07"
+  },
+  "1113560": {
+   "bulundu": true,
+   "motor": "Toylo Engine",
+   "sayfa": "NieR Replicant",
+   "tarih": "2026-12-07"
+  },
+  "1115690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Yes, Your Grace",
+   "tarih": "2026-12-07"
+  },
+  "1116170": {
+   "bulundu": true,
+   "sayfa": "CyberCorp",
+   "tarih": "2026-12-07"
+  },
+  "1118200": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "People Playground",
+   "tarih": "2026-12-07"
+  },
+  "1119730": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1121910": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1124300": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Humankind",
+   "tarih": "2026-12-07"
+  },
+  "1127400": {
+   "bulundu": true,
+   "motor": "LibGDX",
+   "sayfa": "Mindustry",
+   "tarih": "2026-12-07"
+  },
+  "1127500": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Mini Motorways",
+   "tarih": "2026-12-07"
+  },
+  "1128810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1128920": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Everspace 2",
+   "tarih": "2026-12-07"
+  },
+  "1129190": {
+   "bulundu": true,
+   "motor": "Ren'Py",
+   "sayfa": "Our Life: Beginnings & Always",
+   "tarih": "2026-12-07"
+  },
+  "1129580": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Medieval Dynasty",
+   "tarih": "2026-12-07"
+  },
+  "113200": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Flash",
+   "sayfa": "The Binding of Isaac",
+   "tarih": "2026-12-07"
+  },
+  "113400": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "APB Reloaded",
+   "tarih": "2026-12-07"
+  },
+  "1135690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Unpacking",
+   "tarih": "2026-12-07"
+  },
+  "1139900": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Ghostrunner",
+   "tarih": "2026-12-07"
+  },
+  "1139980": {
+   "bulundu": true,
+   "sayfa": "Travellers Rest",
+   "tarih": "2026-12-07"
+  },
+  "1142710": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1144200": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Ready or Not",
+   "tarih": "2026-12-07"
+  },
+  "1144400": {
+   "bulundu": true,
+   "motor": "KiriKiri Z",
+   "sayfa": "Senren * Banka",
+   "tarih": "2026-12-07"
+  },
+  "1145350": {
+   "bulundu": true,
+   "motor": "The Forge",
+   "sayfa": "Hades II",
+   "tarih": "2026-12-07"
+  },
+  "1145360": {
+   "bulundu": true,
+   "motor": "MonoGame",
+   "sayfa": "Hades",
+   "tarih": "2026-12-07"
+  },
+  "1147560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Skul: The Hero Slayer",
+   "tarih": "2026-12-07"
+  },
+  "1147690": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1149460": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Icarus",
+   "tarih": "2026-12-07"
+  },
+  "1149620": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Gas Station Simulator",
+   "tarih": "2026-12-07"
+  },
+  "1150440": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Aliens: Dark Descent",
+   "tarih": "2026-12-07"
+  },
+  "1150690": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "RPG Maker",
+   "sayfa": "OMORI",
+   "tarih": "2026-12-07"
+  },
+  "1151340": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Creation Engine",
+   "sayfa": "Fallout 76",
+   "tarih": "2026-12-07"
+  },
+  "1158160": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Coral Island",
+   "tarih": "2026-12-07"
+  },
+  "1158310": {
+   "bulundu": true,
+   "motor": "Clausewitz",
+   "sayfa": "Crusader Kings III",
+   "tarih": "2026-12-07"
+  },
+  "1161580": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hardspace: Shipbreaker",
+   "tarih": "2026-12-07"
+  },
+  "1164940": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Trepang2",
+   "tarih": "2026-12-07"
+  },
+  "1167630": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Teardown",
+   "tarih": "2026-12-07"
+  },
+  "1169040": {
+   "bulundu": true,
+   "sayfa": "Necesse",
+   "tarih": "2026-12-07"
+  },
+  "1170880": {
+   "bulundu": true,
+   "motor": "RPG Maker",
+   "sayfa": "Grimm's Hollow",
+   "tarih": "2026-12-07"
+  },
+  "1171690": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Wayfinder",
+   "tarih": "2026-12-07"
+  },
+  "1172380": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1172470": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Apex Legends",
+   "tarih": "2026-12-07"
+  },
+  "1172620": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1174180": {
+   "bulundu": true,
+   "motor": "RAGE",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Red Dead Redemption 2",
+   "tarih": "2026-12-07"
+  },
+  "1177980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Little Kitty, Big City",
+   "tarih": "2026-12-07"
+  },
+  "1178490": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1178830": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Bright Memory: Infinite",
+   "tarih": "2026-12-07"
+  },
+  "1180380": {
+   "bulundu": true,
+   "sayfa": "Stay Out",
+   "tarih": "2026-12-07"
+  },
+  "1182620": {
+   "bulundu": true,
+   "fpsKilidi": 40,
+   "motor": "mkxp",
+   "sayfa": "Impostor Factory",
+   "tarih": "2026-12-07"
+  },
+  "1182900": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Zouna",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "A Plague Tale: Requiem",
+   "tarih": "2026-12-07"
+  },
+  "1184370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1188930": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Chrono Ark",
+   "tarih": "2026-12-07"
+  },
+  "1189490": {
+   "bulundu": true,
+   "sayfa": "觅长生",
+   "tarih": "2026-12-07"
+  },
+  "1189630": {
+   "bulundu": true,
+   "sayfa": "Path of Wuxia",
+   "tarih": "2026-12-07"
+  },
+  "1190000": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Car Mechanic Simulator 2021",
+   "tarih": "2026-12-07"
+  },
+  "1190970": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "House Flipper 2",
+   "tarih": "2026-12-07"
+  },
+  "1196590": {
+   "bulundu": true,
+   "motor": "RE Engine",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Resident Evil Village",
+   "tarih": "2026-12-07"
+  },
+  "1201240": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1203220": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Naraka: Bladepoint",
+   "tarih": "2026-12-07"
+  },
+  "1203620": {
+   "bulundu": true,
+   "motor": "Holistic",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Enshrouded",
+   "tarih": "2026-12-07"
+  },
+  "1206560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "12150": {
+   "bulundu": true,
+   "motor": "MAX-FX",
+   "sayfa": "Max Payne 2: The Fall of Max Payne",
+   "tarih": "2026-12-07"
+  },
+  "1216710": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1217060": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gunfire Reborn",
+   "tarih": "2026-12-07"
+  },
+  "12200": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Gamebryo",
+   "sayfa": "Bully: Scholarship Edition",
+   "tarih": "2026-12-07"
+  },
+  "12210": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1222140": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Detroit: Become Human",
+   "tarih": "2026-12-07"
+  },
+  "1222670": {
+   "bulundu": true,
+   "motor": "SmartSim",
+   "sayfa": "The Sims 4",
+   "tarih": "2026-12-07"
+  },
+  "1222680": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "sayfa": "Need for Speed Heat",
+   "tarih": "2026-12-07"
+  },
+  "1222690": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "sayfa": "Dragon Age: Inquisition",
+   "tarih": "2026-12-07"
+  },
+  "1222700": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "A Way Out",
+   "tarih": "2026-12-07"
+  },
+  "1222730": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1227890": {
+   "bulundu": true,
+   "motor": "RPG Maker",
+   "sayfa": "Summer Memories",
+   "tarih": "2026-12-07"
+  },
+  "1229380": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Everhood",
+   "tarih": "2026-12-07"
+  },
+  "1229490": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ultrakill",
+   "tarih": "2026-12-07"
+  },
+  "1230140": {
+   "bulundu": true,
+   "sayfa": "ATRI -My Dear Moments-",
+   "tarih": "2026-12-07"
+  },
+  "1233570": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Mirror's Edge Catalyst",
+   "tarih": "2026-12-07"
+  },
+  "1235140": {
+   "bulundu": true,
+   "motor": "Dragon Engine",
+   "sayfa": "Yakuza: Like a Dragon",
+   "tarih": "2026-12-07"
+  },
+  "1237320": {
+   "bulundu": true,
+   "motor": "Hedgehog Engine 2",
+   "sayfa": "Sonic Frontiers",
+   "tarih": "2026-12-07"
+  },
+  "1237950": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1237970": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Titanfall 2",
+   "tarih": "2026-12-07"
+  },
+  "1238000": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1238810": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Battlefield V",
+   "tarih": "2026-12-07"
+  },
+  "1238820": {
+   "bulundu": true,
+   "motor": "Frostbite 2",
+   "sayfa": "Battlefield 3",
+   "tarih": "2026-12-07"
+  },
+  "1238840": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "sayfa": "Battlefield 1",
+   "tarih": "2026-12-07"
+  },
+  "1238860": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "sayfa": "Battlefield 4",
+   "tarih": "2026-12-07"
+  },
+  "1239080": {
+   "bulundu": true,
+   "sayfa": "Door Kickers 2: Task Force North",
+   "tarih": "2026-12-07"
+  },
+  "1239690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Retrowave",
+   "tarih": "2026-12-07"
+  },
+  "1240210": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "There Is No Game: Wrong Dimension",
+   "tarih": "2026-12-07"
+  },
+  "1240440": {
+   "bulundu": true,
+   "motor": "Slipspace Engine",
+   "sayfa": "Halo Infinite",
+   "tarih": "2026-12-07"
+  },
+  "1241100": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "POLYGON",
+   "tarih": "2026-12-07"
+  },
+  "1241510": {
+   "bulundu": true,
+   "motor": "RPG Maker",
+   "sayfa": "The Test",
+   "tarih": "2026-12-07"
+  },
+  "1244090": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Sea of Stars",
+   "tarih": "2026-12-07"
+  },
+  "1244460": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Cobra",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Jurassic World Evolution 2",
+   "tarih": "2026-12-07"
+  },
+  "1245620": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Elden Ring",
+   "tarih": "2026-12-07"
+  },
+  "1248130": {
+   "bulundu": true,
+   "fg": [
+    "fsr"
+   ],
+   "motor": "GIANTS Engine 9",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Farming Simulator 22",
+   "tarih": "2026-12-07"
+  },
+  "1250": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2.5",
+   "sayfa": "Killing Floor",
+   "tarih": "2026-12-07"
+  },
+  "1250410": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1252330": {
+   "bulundu": true,
+   "motor": "Void Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Deathloop",
+   "tarih": "2026-12-07"
+  },
+  "1253920": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Rogue Legacy 2",
+   "tarih": "2026-12-07"
+  },
+  "1254120": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Bless Unleashed",
+   "tarih": "2026-12-07"
+  },
+  "1256670": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Library of Ruina",
+   "tarih": "2026-12-07"
+  },
+  "1258080": {
+   "bulundu": true,
+   "sayfa": "Shop Titans",
+   "tarih": "2026-12-07"
+  },
+  "1259420": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Days Gone",
+   "tarih": "2026-12-07"
+  },
+  "1260320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Party Animals",
+   "tarih": "2026-12-07"
+  },
+  "1262240": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "sayfa": "Plants vs. Zombies: Battle for Neighborville",
+   "tarih": "2026-12-07"
+  },
+  "1262350": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Signalis",
+   "tarih": "2026-12-07"
+  },
+  "1262540": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1262560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1262580": {
+   "bulundu": true,
+   "motor": "Frostbite 3",
+   "sayfa": "Need for Speed Payback",
+   "tarih": "2026-12-07"
+  },
+  "1267910": {
+   "bulundu": true,
+   "sayfa": "Melvor Idle",
+   "tarih": "2026-12-07"
+  },
+  "1268750": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Starship Troopers: Extermination",
+   "tarih": "2026-12-07"
+  },
+  "1272080": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Payday 3",
+   "tarih": "2026-12-07"
+  },
+  "1274570": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Devour",
+   "tarih": "2026-12-07"
+  },
+  "1275670": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Outcore: Desktop Adventure",
+   "tarih": "2026-12-07"
+  },
+  "1282100": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1282730": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Loop Hero",
+   "tarih": "2026-12-07"
+  },
+  "1283410": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tails of Iron",
+   "tarih": "2026-12-07"
+  },
+  "1284190": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Planet Crafter",
+   "tarih": "2026-12-07"
+  },
+  "1284210": {
+   "bulundu": true,
+   "sayfa": "Guild Wars 2",
+   "tarih": "2026-12-07"
+  },
+  "1284410": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1285190": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Borderlands 4",
+   "tarih": "2026-12-07"
+  },
+  "1285670": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Post Void",
+   "tarih": "2026-12-07"
+  },
+  "1286680": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Tiny Tina's Wonderlands",
+   "tarih": "2026-12-07"
+  },
+  "1286830": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1288310": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1289310": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Helltaker",
+   "tarih": "2026-12-07"
+  },
+  "1289670": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1290000": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "PowerWash Simulator",
+   "tarih": "2026-12-07"
+  },
+  "1291340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Townscaper",
+   "tarih": "2026-12-07"
+  },
+  "1295660": {
+   "bulundu": true,
+   "olc": [
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Sid Meier's Civilization VII",
+   "tarih": "2026-12-07"
+  },
+  "1296610": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Peglin",
+   "tarih": "2026-12-07"
+  },
+  "1296830": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "130": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GoldSrc",
+   "sayfa": "Half-Life: Blue Shift",
+   "tarih": "2026-12-07"
+  },
+  "1302240": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Labyrinthine",
+   "tarih": "2026-12-07"
+  },
+  "1304930": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "The Outlast Trials",
+   "tarih": "2026-12-07"
+  },
+  "1307550": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Craftopia",
+   "tarih": "2026-12-07"
+  },
+  "1307710": {
+   "bulundu": true,
+   "motor": "EGO",
+   "olc": [
+    "xess"
+   ],
+   "sayfa": "GRID Legends",
+   "tarih": "2026-12-07"
+  },
+  "1313140": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cult of the Lamb",
+   "tarih": "2026-12-07"
+  },
+  "1318690": {
+   "bulundu": true,
+   "motor": "Electron",
+   "sayfa": "Shapez",
+   "tarih": "2026-12-07"
+  },
+  "1325200": {
+   "bulundu": true,
+   "motor": "Katana Engine",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Nioh 2: The Complete Edition",
+   "tarih": "2026-12-07"
+  },
+  "1326470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1328670": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Mass Effect Legendary Edition",
+   "tarih": "2026-12-07"
+  },
+  "1332010": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Stray",
+   "tarih": "2026-12-07"
+  },
+  "1335200": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Action Taimanin",
+   "tarih": "2026-12-07"
+  },
+  "1336490": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Against the Storm",
+   "tarih": "2026-12-07"
+  },
+  "1337520": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Risk of Rain Returns",
+   "tarih": "2026-12-07"
+  },
+  "1338770": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1341290": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "We Were Here Forever",
+   "tarih": "2026-12-07"
+  },
+  "1343370": {
+   "bulundu": true,
+   "motor": "RuneTek 3",
+   "sayfa": "Old School RuneScape",
+   "tarih": "2026-12-07"
+  },
+  "1343400": {
+   "bulundu": true,
+   "motor": "RuneTek 7",
+   "sayfa": "RuneScape",
+   "tarih": "2026-12-07"
+  },
+  "1353230": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Bomb Rush Cyberfunk",
+   "tarih": "2026-12-07"
+  },
+  "1359090": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Zero Hour",
+   "tarih": "2026-12-07"
+  },
+  "1361210": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Autodesk Stingray Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Warhammer 40,000: Darktide",
+   "tarih": "2026-12-07"
+  },
+  "1361320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Room 4: Old Sins",
+   "tarih": "2026-12-07"
+  },
+  "1361510": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "FNA",
+   "sayfa": "Teenage Mutant Ninja Turtles: Shredder's Revenge",
+   "tarih": "2026-12-07"
+  },
+  "1363080": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Manor Lords",
+   "tarih": "2026-12-07"
+  },
+  "1364780": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "RE Engine",
+   "sayfa": "Street Fighter 6",
+   "tarih": "2026-12-07"
+  },
+  "1366540": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dyson Sphere Program",
+   "tarih": "2026-12-07"
+  },
+  "1369320": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1369630": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1371980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "No Rest for the Wicked",
+   "tarih": "2026-12-07"
+  },
+  "1372110": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1374490": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "RuneScape: Dragonwilds",
+   "tarih": "2026-12-07"
+  },
+  "1382330": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Katana Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Persona 5 Strikers",
+   "tarih": "2026-12-07"
+  },
+  "1384160": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1388770": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Cruelty Squad",
+   "tarih": "2026-12-07"
+  },
+  "1388880": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Doki Doki Literature Club Plus!",
+   "tarih": "2026-12-07"
+  },
+  "1390350": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Webbed",
+   "tarih": "2026-12-07"
+  },
+  "1392820": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1397920": {
+   "bulundu": true,
+   "sayfa": "Mr.Mine",
+   "tarih": "2026-12-07"
+  },
+  "1401590": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Disney Dreamlight Valley",
+   "tarih": "2026-12-07"
+  },
+  "1404210": {
+   "bulundu": true,
+   "motor": "RAGE",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Red Dead Redemption 2",
+   "tarih": "2026-12-07"
+  },
+  "1407200": {
+   "bulundu": true,
+   "motor": "Bigworld",
+   "sayfa": "World of Tanks",
+   "tarih": "2026-12-07"
+  },
+  "1419170": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "My Singing Monsters",
+   "tarih": "2026-12-07"
+  },
+  "1421250": {
+   "bulundu": true,
+   "motor": "Ren'py",
+   "sayfa": "Tiny Bunny",
+   "tarih": "2026-12-07"
+  },
+  "1424330": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Wobbledogs",
+   "tarih": "2026-12-07"
+  },
+  "1426210": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "It Takes Two",
+   "tarih": "2026-12-07"
+  },
+  "1432860": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Sun Haven",
+   "tarih": "2026-12-07"
+  },
+  "1433140": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "The Texas Chain Saw Massacre",
+   "tarih": "2026-12-07"
+  },
+  "1435790": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Escape Simulator",
+   "tarih": "2026-12-07"
+  },
+  "1446780": {
+   "bulundu": true,
+   "motor": "RE Engine",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Monster Hunter Rise",
+   "tarih": "2026-12-07"
+  },
+  "1448440": {
+   "bulundu": true,
+   "motor": "Katana Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Wo Long: Fallen Dynasty",
+   "tarih": "2026-12-07"
+  },
+  "1449110": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Outer Worlds 2",
+   "tarih": "2026-12-07"
+  },
+  "1449690": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Telltale Tool",
+   "sayfa": "The Walking Dead: The Telltale Definitive Series",
+   "tarih": "2026-12-07"
+  },
+  "1451190": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Undisputed",
+   "tarih": "2026-12-07"
+  },
+  "1451940": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Unity",
+   "sayfa": "Needy Streamer Overload",
+   "tarih": "2026-12-07"
+  },
+  "1454400": {
+   "bulundu": true,
+   "motor": "Electron",
+   "sayfa": "Cookie Clicker",
+   "tarih": "2026-12-07"
+  },
+  "1455840": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dorfromantik",
+   "tarih": "2026-12-07"
+  },
+  "1458140": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Pacific Drive",
+   "tarih": "2026-12-07"
+  },
+  "1462040": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1465360": {
+   "bulundu": true,
+   "motor": "Swarm Engine",
+   "sayfa": "SnowRunner",
+   "tarih": "2026-12-07"
+  },
+  "1465460": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Infection Free Zone",
+   "tarih": "2026-12-07"
+  },
+  "1466060": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Tainted Grail: The Fall of Avalon",
+   "tarih": "2026-12-07"
+  },
+  "1466640": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1466860": {
+   "bulundu": true,
+   "motor": "Essence Engine",
+   "sayfa": "Age of Empires IV",
+   "tarih": "2026-12-07"
+  },
+  "1468260": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1468810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1475810": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Ghostwire: Tokyo",
+   "tarih": "2026-12-07"
+  },
+  "1476970": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1483870": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1488200": {
+   "bulundu": true,
+   "motor": "RPG Maker",
+   "sayfa": "Symphony of War: The Nephilim Saga",
+   "tarih": "2026-12-07"
+  },
+  "1490890": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles",
+   "tarih": "2026-12-07"
+  },
+  "1496790": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Gotham Knights",
+   "tarih": "2026-12-07"
+  },
+  "1501750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1509960": {
+   "bulundu": true,
+   "sayfa": "Pico Park",
+   "tarih": "2026-12-07"
+  },
+  "15100": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1515210": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "The Past Within",
+   "tarih": "2026-12-07"
+  },
+  "1517290": {
+   "bulundu": true,
+   "motor": "Frostbite",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Battlefield 2042",
+   "tarih": "2026-12-07"
+  },
+  "1520370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1520470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1525700": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tavern Master",
+   "tarih": "2026-12-07"
+  },
+  "1527950": {
+   "bulundu": true,
+   "motor": "Heaps",
+   "sayfa": "Wartales",
+   "tarih": "2026-12-07"
+  },
+  "1533390": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gorilla Tag",
+   "tarih": "2026-12-07"
+  },
+  "1533420": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Neon White",
+   "tarih": "2026-12-07"
+  },
+  "1543030": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Sword and Fairy 7",
+   "tarih": "2026-12-07"
+  },
+  "1544020": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "The Callisto Protocol",
+   "tarih": "2026-12-07"
+  },
+  "1548850": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Six Days in Fallujah",
+   "tarih": "2026-12-07"
+  },
+  "1549970": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Aliens: Fireteam Elite",
+   "tarih": "2026-12-07"
+  },
+  "1551360": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "ForzaTech",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Forza Horizon 5",
+   "tarih": "2026-12-07"
+  },
+  "1556790": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Isonzo",
+   "tarih": "2026-12-07"
+  },
+  "1557740": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Rounds",
+   "tarih": "2026-12-07"
+  },
+  "1559390": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1562430": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dredge",
+   "tarih": "2026-12-07"
+  },
+  "1562700": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Sanabi",
+   "tarih": "2026-12-07"
+  },
+  "1574580": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Strange Horticulture",
+   "tarih": "2026-12-07"
+  },
+  "1577120": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "The Quarry",
+   "tarih": "2026-12-07"
+  },
+  "1583230": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "High on Life",
+   "tarih": "2026-12-07"
+  },
+  "1583320": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1584090": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Touhou Mystia's Izakaya",
+   "tarih": "2026-12-07"
+  },
+  "1592190": {
+   "bulundu": true,
+   "sayfa": "Bonelab",
+   "tarih": "2026-12-07"
+  },
+  "1593500": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "God of War",
+   "tarih": "2026-12-07"
+  },
+  "1594320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Captain of Industry",
+   "tarih": "2026-12-07"
+  },
+  "1599340": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Lost Ark",
+   "tarih": "2026-12-07"
+  },
+  "1599600": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "PlateUp!",
+   "tarih": "2026-12-07"
+  },
+  "1601580": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Frostpunk 2",
+   "tarih": "2026-12-07"
+  },
+  "1604000": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1604030": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "V Rising",
+   "tarih": "2026-12-07"
+  },
+  "1611600": {
+   "bulundu": true,
+   "motor": "IRISZOOM",
+   "sayfa": "WARNO",
+   "tarih": "2026-12-07"
+  },
+  "1621690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Core Keeper",
+   "tarih": "2026-12-07"
+  },
+  "1623730": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Palworld",
+   "tarih": "2026-12-07"
+  },
+  "1627720": {
+   "bulundu": true,
+   "fg": [
+    "fsr"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Lies of P",
+   "tarih": "2026-12-07"
+  },
+  "1629520": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "A Little to the Left",
+   "tarih": "2026-12-07"
+  },
+  "1637320": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Dome Keeper",
+   "tarih": "2026-12-07"
+  },
+  "1643320": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+   "tarih": "2026-12-07"
+  },
+  "1647220": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1657630": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Slime Rancher 2",
+   "tarih": "2026-12-07"
+  },
+  "1659040": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1659420": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1665460": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "EFootball",
+   "tarih": "2026-12-07"
+  },
+  "1669000": {
+   "bulundu": true,
+   "motor": "Creator",
+   "sayfa": "Age of Wonders 4",
+   "tarih": "2026-12-07"
+  },
+  "1669980": {
+   "bulundu": true,
+   "sayfa": "Volcano Princess",
+   "tarih": "2026-12-07"
+  },
+  "1672970": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Minecraft Dungeons",
+   "tarih": "2026-12-07"
+  },
+  "1677280": {
+   "bulundu": true,
+   "motor": "Essence Engine",
+   "sayfa": "Company of Heroes 3",
+   "tarih": "2026-12-07"
+  },
+  "1677740": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Stumble Guys",
+   "tarih": "2026-12-07"
+  },
+  "1681430": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "RoboCop: Rogue City",
+   "tarih": "2026-12-07"
+  },
+  "1686940": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Bopl Battle",
+   "tarih": "2026-12-07"
+  },
+  "1687950": {
+   "bulundu": true,
+   "motor": "GFD",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Persona 5 Royal",
+   "tarih": "2026-12-07"
+  },
+  "16900": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Ground Branch",
+   "tarih": "2026-12-07"
+  },
+  "1693980": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1703340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Stanley Parable: Ultra Deluxe",
+   "tarih": "2026-12-07"
+  },
+  "1716740": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Creation Engine 2",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Starfield",
+   "tarih": "2026-12-07"
+  },
+  "1718570": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1721470": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Poppy Playtime",
+   "tarih": "2026-12-07"
+  },
+  "17300": {
+   "bulundu": true,
+   "motor": "CryEngine 2",
+   "sayfa": "Crysis",
+   "tarih": "2026-12-07"
+  },
+  "17390": {
+   "bulundu": true,
+   "motor": "RenderWare",
+   "sayfa": "Spore",
+   "tarih": "2026-12-07"
+  },
+  "17410": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 3",
+   "olc": [
+    "dlss",
+    "xess"
+   ],
+   "sayfa": "Mirror's Edge",
+   "tarih": "2026-12-07"
+  },
+  "17460": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1746030": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Murders on the Yangtze River",
+   "tarih": "2026-12-07"
+  },
+  "17470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1752080": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1761390": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Hatsune Miku: Project DIVA Mega Mix+",
+   "tarih": "2026-12-07"
+  },
+  "1764530": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Sailwind",
+   "tarih": "2026-12-07"
+  },
+  "1766740": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Choo-Choo Charles",
+   "tarih": "2026-12-07"
+  },
+  "1771300": {
+   "bulundu": true,
+   "motor": "CryEngine V",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Kingdom Come: Deliverance II",
+   "tarih": "2026-12-07"
+  },
+  "1774580": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1778820": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Tekken 8",
+   "tarih": "2026-12-07"
+  },
+  "1782120": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "ZERO Sievert",
+   "tarih": "2026-12-07"
+  },
+  "1782210": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Crab Game",
+   "tarih": "2026-12-07"
+  },
+  "1790600": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1794680": {
+   "bulundu": true,
+   "motor": "Phaser",
+   "sayfa": "Vampire Survivors",
+   "tarih": "2026-12-07"
+  },
+  "1799840": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Queen's Domain",
+   "tarih": "2026-12-07"
+  },
+  "1808500": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "ARC Raiders",
+   "tarih": "2026-12-07"
+  },
+  "1809540": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Nine Sols",
+   "tarih": "2026-12-07"
+  },
+  "1817070": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1817190": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1817230": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Hi-Fi Rush",
+   "tarih": "2026-12-07"
+  },
+  "1824220": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Chivalry 2",
+   "tarih": "2026-12-07"
+  },
+  "1832640": {
+   "bulundu": true,
+   "fpsKilidi": 90,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Mirror 2: Project X",
+   "tarih": "2026-12-07"
+  },
+  "1845910": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Frostbite",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Dragon Age: The Veilguard",
+   "tarih": "2026-12-07"
+  },
+  "1846380": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Frostbite",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Need for Speed Unbound",
+   "tarih": "2026-12-07"
+  },
+  "1850570": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1850740": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1859910": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1868140": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1874880": {
+   "bulundu": true,
+   "motor": "Enfusion",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Arma Reforger",
+   "tarih": "2026-12-07"
+  },
+  "1876890": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Wandering Sword",
+   "tarih": "2026-12-07"
+  },
+  "1880330": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1887840": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Another Crab's Treasure",
+   "tarih": "2026-12-07"
+  },
+  "1888160": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1888930": {
+   "bulundu": true,
+   "fg": [
+    "fsr"
+   ],
+   "motor": "Naughty Dog Game Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "The Last of Us Part I",
+   "tarih": "2026-12-07"
+  },
+  "1895880": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Insomniac Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Ratchet & Clank: Rift Apart",
+   "tarih": "2026-12-07"
+  },
+  "1903340": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Clair Obscur: Expedition 33",
+   "tarih": "2026-12-07"
+  },
+  "1922560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1928980": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Nightingale",
+   "tarih": "2026-12-07"
+  },
+  "1929610": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1931770": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Chants of Sennaar",
+   "tarih": "2026-12-07"
+  },
+  "1934680": {
+   "bulundu": true,
+   "motor": "BANG!",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Age of Mythology: Retold",
+   "tarih": "2026-12-07"
+  },
+  "1938090": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "IW engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Call of Duty: Warzone 2.0",
+   "tarih": "2026-12-07"
+  },
+  "1940340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Darkest Dungeon II",
+   "tarih": "2026-12-07"
+  },
+  "1942280": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Brotato",
+   "tarih": "2026-12-07"
+  },
+  "1943950": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Escape the Backrooms",
+   "tarih": "2026-12-07"
+  },
+  "1948980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hero's Adventure: Road to Passion",
+   "tarih": "2026-12-07"
+  },
+  "1954200": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Kena: Bridge of Spirits",
+   "tarih": "2026-12-07"
+  },
+  "1962700": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Subnautica 2",
+   "tarih": "2026-12-07"
+  },
+  "1966720": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Lethal Company",
+   "tarih": "2026-12-07"
+  },
+  "1966900": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "20 Minutes till Dawn",
+   "tarih": "2026-12-07"
+  },
+  "19680": {
+   "bulundu": true,
+   "fpsKilidi": 29,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Alice: Madness Returns",
+   "tarih": "2026-12-07"
+  },
+  "1971650": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "1971870": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Mortal Kombat 1",
+   "tarih": "2026-12-07"
+  },
+  "1985810": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Call of Duty: Black Ops Cold War",
+   "tarih": "2026-12-07"
+  },
+  "1987080": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Inside the Backrooms",
+   "tarih": "2026-12-07"
+  },
+  "1989270": {
+   "bulundu": true,
+   "motor": "Ren'Py",
+   "sayfa": "Slay the Princess",
+   "tarih": "2026-12-07"
+  },
+  "19900": {
+   "bulundu": true,
+   "motor": "Dunia",
+   "sayfa": "Far Cry 2",
+   "tarih": "2026-12-07"
+  },
+  "1999360": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2000950": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Call of Duty: Modern Warfare",
+   "tarih": "2026-12-07"
+  },
+  "2001120": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Split Fiction",
+   "tarih": "2026-12-07"
+  },
+  "200210": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "200260": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Batman: Arkham City",
+   "tarih": "2026-12-07"
+  },
+  "2005010": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Warhammer 40,000: Boltgun",
+   "tarih": "2026-12-07"
+  },
+  "200510": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "XCOM: Enemy Unknown",
+   "tarih": "2026-12-07"
+  },
+  "200710": {
+   "bulundu": true,
+   "motor": "Ogre",
+   "sayfa": "Torchlight II",
+   "tarih": "2026-12-07"
+  },
+  "201790": {
+   "bulundu": true,
+   "fpsKilidi": 84,
+   "motor": "Vision",
+   "sayfa": "Orcs Must Die! 2",
+   "tarih": "2026-12-07"
+  },
+  "201810": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "id Tech 5",
+   "sayfa": "Wolfenstein: The New Order",
+   "tarih": "2026-12-07"
+  },
+  "201870": {
+   "bulundu": true,
+   "motor": "Anvil",
+   "sayfa": "Assassin's Creed: Revelations",
+   "tarih": "2026-12-07"
+  },
+  "2021910": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "FPS Chess",
+   "tarih": "2026-12-07"
+  },
+  "2027330": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "202970": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty: Black Ops II",
+   "tarih": "2026-12-07"
+  },
+  "203140": {
+   "bulundu": true,
+   "motor": "Glacier 2",
+   "sayfa": "Hitman: Absolution",
+   "tarih": "2026-12-07"
+  },
+  "203160": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "203770": {
+   "bulundu": true,
+   "motor": "Clausewitz",
+   "sayfa": "Crusader Kings II",
+   "tarih": "2026-12-07"
+  },
+  "204100": {
+   "bulundu": true,
+   "motor": "RAGE",
+   "sayfa": "Max Payne 3",
+   "tarih": "2026-12-07"
+  },
+  "204300": {
+   "bulundu": true,
+   "sayfa": "Awesomenauts",
+   "tarih": "2026-12-07"
+  },
+  "204340": {
+   "bulundu": true,
+   "motor": "Serious Engine",
+   "sayfa": "Serious Sam 2",
+   "tarih": "2026-12-07"
+  },
+  "204360": {
+   "bulundu": true,
+   "sayfa": "Castle Crashers",
+   "tarih": "2026-12-07"
+  },
+  "204450": {
+   "bulundu": true,
+   "motor": "Chrome Engine",
+   "sayfa": "Call of Juarez: Gunslinger",
+   "tarih": "2026-12-07"
+  },
+  "2050650": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "20510": {
+   "bulundu": true,
+   "motor": "X-Ray Engine",
+   "sayfa": "S.T.A.L.K.E.R.: Clear Sky",
+   "tarih": "2026-12-07"
+  },
+  "205100": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Dishonored",
+   "tarih": "2026-12-07"
+  },
+  "2051620": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Dagor Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Enlisted",
+   "tarih": "2026-12-07"
+  },
+  "2054970": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "RE Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Dragon's Dogma 2",
+   "tarih": "2026-12-07"
+  },
+  "206190": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Gunpoint",
+   "tarih": "2026-12-07"
+  },
+  "206420": {
+   "bulundu": true,
+   "fpsKilidi": 120,
+   "motor": "CTG",
+   "sayfa": "Saints Row IV",
+   "tarih": "2026-12-07"
+  },
+  "206440": {
+   "bulundu": true,
+   "fpsKilidi": 40,
+   "motor": "RPG Maker",
+   "sayfa": "To the Moon",
+   "tarih": "2026-12-07"
+  },
+  "2066020": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Soulstone Survivors",
+   "tarih": "2026-12-07"
+  },
+  "2071280": {
+   "bulundu": true,
+   "motor": "OEngine",
+   "sayfa": "Ravenswatch",
+   "tarih": "2026-12-07"
+  },
+  "207140": {
+   "bulundu": true,
+   "motor": "XNA",
+   "sayfa": "SpeedRunners",
+   "tarih": "2026-12-07"
+  },
+  "2072450": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Dragon Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Like a Dragon: Infinite Wealth",
+   "tarih": "2026-12-07"
+  },
+  "2073620": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Arena Breakout: Infinite",
+   "tarih": "2026-12-07"
+  },
+  "2073850": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Finals",
+   "tarih": "2026-12-07"
+  },
+  "2075070": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "KinitoPET",
+   "tarih": "2026-12-07"
+  },
+  "207610": {
+   "bulundu": true,
+   "motor": "Telltale Tool",
+   "sayfa": "The Walking Dead: Season One",
+   "tarih": "2026-12-07"
+  },
+  "2080690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Sunkenland",
+   "tarih": "2026-12-07"
+  },
+  "208580": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "208650": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Batman: Arkham Knight",
+   "tarih": "2026-12-07"
+  },
+  "20900": {
+   "bulundu": true,
+   "motor": "Aurora",
+   "sayfa": "The Witcher",
+   "tarih": "2026-12-07"
+  },
+  "209000": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Batman: Arkham Origins",
+   "tarih": "2026-12-07"
+  },
+  "20920": {
+   "bulundu": true,
+   "motor": "REDengine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "The Witcher 2: Assassins of Kings",
+   "tarih": "2026-12-07"
+  },
+  "21000": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2101960": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Cronos: The New Dawn",
+   "tarih": "2026-12-07"
+  },
+  "2103140": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Magicraft",
+   "tarih": "2026-12-07"
+  },
+  "21090": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Lithtech Jupiter EX",
+   "sayfa": "F.E.A.R.",
+   "tarih": "2026-12-07"
+  },
+  "210970": {
+   "bulundu": true,
+   "sayfa": "The Witness",
+   "tarih": "2026-12-07"
+  },
+  "2113850": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Spirit City: Lofi Sessions",
+   "tarih": "2026-12-07"
+  },
+  "2114740": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Blasphemous 2",
+   "tarih": "2026-12-07"
+  },
+  "211500": {
+   "bulundu": true,
+   "sayfa": "RaceRoom Racing Experience",
+   "tarih": "2026-12-07"
+  },
+  "211820": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Starbound",
+   "tarih": "2026-12-07"
+  },
+  "212070": {
+   "bulundu": true,
+   "sayfa": "Star Conflict",
+   "tarih": "2026-12-07"
+  },
+  "2124120": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Sulfur",
+   "tarih": "2026-12-07"
+  },
+  "2124490": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Silent Hill 2",
+   "tarih": "2026-12-07"
+  },
+  "212480": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "212500": {
+   "bulundu": true,
+   "motor": "Turbine G3",
+   "sayfa": "The Lord of the Rings Online",
+   "tarih": "2026-12-07"
+  },
+  "212680": {
+   "bulundu": true,
+   "sayfa": "FTL: Faster Than Light",
+   "tarih": "2026-12-07"
+  },
+  "213610": {
+   "bulundu": true,
+   "sayfa": "Sonic Adventure 2",
+   "tarih": "2026-12-07"
+  },
+  "213670": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Onyx",
+   "sayfa": "South Park: The Stick of Truth",
+   "tarih": "2026-12-07"
+  },
+  "2138710": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Sifu",
+   "tarih": "2026-12-07"
+  },
+  "2141730": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Backrooms: Escape Together",
+   "tarih": "2026-12-07"
+  },
+  "2142790": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Fields of Mistria",
+   "tarih": "2026-12-07"
+  },
+  "214490": {
+   "bulundu": true,
+   "motor": "Cathode",
+   "sayfa": "Alien: Isolation",
+   "tarih": "2026-12-07"
+  },
+  "214950": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2161700": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Persona 3 Reload",
+   "tarih": "2026-12-07"
+  },
+  "2162800": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2163330": {
+   "bulundu": true,
+   "sayfa": "Yet Another Zombie Survivors",
+   "tarih": "2026-12-07"
+  },
+  "21690": {
+   "bulundu": true,
+   "motor": "MT Framework",
+   "sayfa": "Resident Evil 5",
+   "tarih": "2026-12-07"
+  },
+  "2181930": {
+   "bulundu": true,
+   "sayfa": "DR LIVESEY ROM AND DEATH EDITION",
+   "tarih": "2026-12-07"
+  },
+  "218230": {
+   "bulundu": true,
+   "motor": "Forgelight Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "PlanetSide 2",
+   "tarih": "2026-12-07"
+  },
+  "2183900": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Swarm Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Warhammer 40,000: Space Marine II",
+   "tarih": "2026-12-07"
+  },
+  "218620": {
+   "bulundu": true,
+   "motor": "Diesel",
+   "sayfa": "Payday 2",
+   "tarih": "2026-12-07"
+  },
+  "2186680": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Warhammer 40,000: Rogue Trader",
+   "tarih": "2026-12-07"
+  },
+  "219150": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Hotline Miami",
+   "tarih": "2026-12-07"
+  },
+  "219640": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Chivalry: Medieval Warfare",
+   "tarih": "2026-12-07"
+  },
+  "219740": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Don't Starve",
+   "tarih": "2026-12-07"
+  },
+  "2198150": {
+   "bulundu": true,
+   "motor": "Bevy",
+   "sayfa": "Tiny Glade",
+   "tarih": "2026-12-07"
+  },
+  "219890": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Antichamber",
+   "tarih": "2026-12-07"
+  },
+  "219990": {
+   "bulundu": true,
+   "sayfa": "Grim Dawn",
+   "tarih": "2026-12-07"
+  },
+  "220": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Half-Life 2",
+   "tarih": "2026-12-07"
+  },
+  "220200": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Kerbal Space Program",
+   "tarih": "2026-12-07"
+  },
+  "220240": {
+   "bulundu": true,
+   "motor": "Dunia 2",
+   "sayfa": "Far Cry 3",
+   "tarih": "2026-12-07"
+  },
+  "220440": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "DmC: Devil May Cry",
+   "tarih": "2026-12-07"
+  },
+  "2208920": {
+   "bulundu": true,
+   "motor": "Ubisoft Anvil",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Assassin's Creed Valhalla",
+   "tarih": "2026-12-07"
+  },
+  "221040": {
+   "bulundu": true,
+   "motor": "MT Framework",
+   "sayfa": "Resident Evil 6",
+   "tarih": "2026-12-07"
+  },
+  "221100": {
+   "bulundu": true,
+   "motor": "Enfusion",
+   "sayfa": "DayZ",
+   "tarih": "2026-12-07"
+  },
+  "2212330": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "221380": {
+   "bulundu": true,
+   "motor": "Genie",
+   "sayfa": "Age of Empires II: HD Edition",
+   "tarih": "2026-12-07"
+  },
+  "2215430": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "221640": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Super Hexagon",
+   "tarih": "2026-12-07"
+  },
+  "221680": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2218750": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Halls of Torment",
+   "tarih": "2026-12-07"
+  },
+  "221910": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "The Stanley Parable",
+   "tarih": "2026-12-07"
+  },
+  "2221490": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "222880": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Insurgency",
+   "tarih": "2026-12-07"
+  },
+  "22300": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Gamebryo (TES Engine)",
+   "sayfa": "Fallout 3",
+   "tarih": "2026-12-07"
+  },
+  "2231380": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Tom Clancy's Ghost Recon Breakpoint",
+   "tarih": "2026-12-07"
+  },
+  "2231450": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Pizza Tower",
+   "tarih": "2026-12-07"
+  },
+  "22320": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "22330": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "223470": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2",
+   "sayfa": "Postal 2",
+   "tarih": "2026-12-07"
+  },
+  "22370": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Gamebryo (TES Engine)",
+   "sayfa": "Fallout 3",
+   "tarih": "2026-12-07"
+  },
+  "223710": {
+   "bulundu": true,
+   "fpsKilidi": 100,
+   "motor": "GoldSrc",
+   "sayfa": "Cry of Fear",
+   "tarih": "2026-12-07"
+  },
+  "223750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "22380": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Gamebryo (TES Engine)",
+   "sayfa": "Fallout: New Vegas",
+   "tarih": "2026-12-07"
+  },
+  "2239150": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Thronefall",
+   "tarih": "2026-12-07"
+  },
+  "224260": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "No More Room in Hell",
+   "tarih": "2026-12-07"
+  },
+  "2246340": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "RE Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Monster Hunter Wilds",
+   "tarih": "2026-12-07"
+  },
+  "224760": {
+   "bulundu": true,
+   "motor": "FNA",
+   "sayfa": "Fez",
+   "tarih": "2026-12-07"
+  },
+  "2248760": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "225080": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "225260": {
+   "bulundu": true,
+   "motor": "Buddha",
+   "sayfa": "Brütal Legend",
+   "tarih": "2026-12-07"
+  },
+  "225540": {
+   "bulundu": true,
+   "motor": "Avalanche Engine 3.0",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Just Cause 3",
+   "tarih": "2026-12-07"
+  },
+  "225840": {
+   "bulundu": true,
+   "motor": "GoldSrc",
+   "sayfa": "Sven Co-op",
+   "tarih": "2026-12-07"
+  },
+  "226700": {
+   "bulundu": true,
+   "motor": "Eclipse (Arktos)",
+   "sayfa": "Infestation: The New Beginning",
+   "tarih": "2026-12-07"
+  },
+  "2272360": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Warhammer 40,000: Dawn of War IV",
+   "tarih": "2026-12-07"
+  },
+  "227300": {
+   "bulundu": true,
+   "motor": "Prism3D",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Euro Truck Simulator 2",
+   "tarih": "2026-12-07"
+  },
+  "2273430": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2280": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "228200": {
+   "bulundu": true,
+   "motor": "Essence Engine",
+   "sayfa": "Company of Heroes",
+   "tarih": "2026-12-07"
+  },
+  "228280": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Infinity",
+   "sayfa": "Baldur's Gate: Enhanced Edition",
+   "tarih": "2026-12-07"
+  },
+  "228380": {
+   "bulundu": true,
+   "motor": "ROMU Engine",
+   "sayfa": "Wreckfest",
+   "tarih": "2026-12-07"
+  },
+  "2290180": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Riders Republic",
+   "tarih": "2026-12-07"
+  },
+  "2291760": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Adobe AIR",
+   "sayfa": "Papa's Freezeria Deluxe",
+   "tarih": "2026-12-07"
+  },
+  "2300320": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "GIANTS Engine 10",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Farming Simulator 25",
+   "tarih": "2026-12-07"
+  },
+  "230290": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Universe Sandbox",
+   "tarih": "2026-12-07"
+  },
+  "230410": {
+   "bulundu": true,
+   "motor": "Evolution (Digital Extremes)",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Warframe",
+   "tarih": "2026-12-07"
+  },
+  "2310": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Quake engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Quake",
+   "tarih": "2026-12-07"
+  },
+  "231430": {
+   "bulundu": true,
+   "motor": "Essence Engine",
+   "sayfa": "Company of Heroes 2",
+   "tarih": "2026-12-07"
+  },
+  "2315020": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "232090": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Killing Floor 2",
+   "tarih": "2026-12-07"
+  },
+  "2321470": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Deep Rock Galactic: Survivor",
+   "tarih": "2026-12-07"
+  },
+  "2322010": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "God of War Ragnarök",
+   "tarih": "2026-12-07"
+  },
+  "2322560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Love Is All Around",
+   "tarih": "2026-12-07"
+  },
+  "232430": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gone Home",
+   "tarih": "2026-12-07"
+  },
+  "232770": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "233130": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "233270": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "233290": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Murdered: Soul Suspect",
+   "tarih": "2026-12-07"
+  },
+  "233450": {
+   "bulundu": true,
+   "sayfa": "Prison Architect",
+   "tarih": "2026-12-07"
+  },
+  "2334730": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Death Must Die",
+   "tarih": "2026-12-07"
+  },
+  "233720": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Surgeon Simulator",
+   "tarih": "2026-12-07"
+  },
+  "233860": {
+   "bulundu": true,
+   "motor": "Ogre",
+   "sayfa": "Kenshi",
+   "tarih": "2026-12-07"
+  },
+  "234140": {
+   "bulundu": true,
+   "motor": "Avalanche Engine 3.0",
+   "sayfa": "Mad Max",
+   "tarih": "2026-12-07"
+  },
+  "2344520": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "xess"
+   ],
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Diablo IV",
+   "tarih": "2026-12-07"
+  },
+  "235460": {
+   "bulundu": true,
+   "motor": "Platinum Engine",
+   "sayfa": "Metal Gear Rising: Revengeance",
+   "tarih": "2026-12-07"
+  },
+  "235540": {
+   "bulundu": true,
+   "motor": "Autodesk Stingray Engine",
+   "sayfa": "Warhammer: End Times - Vermintide",
+   "tarih": "2026-12-07"
+  },
+  "235600": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 2.5",
+   "sayfa": "Tom Clancy's Splinter Cell: Blacklist",
+   "tarih": "2026-12-07"
+  },
+  "2357570": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Overwatch 2",
+   "tarih": "2026-12-07"
+  },
+  "2358720": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Black Myth: Wukong",
+   "tarih": "2026-12-07"
+  },
+  "236090": {
+   "bulundu": true,
+   "motor": "XNA",
+   "sayfa": "Dust: An Elysian Tail",
+   "tarih": "2026-12-07"
+  },
+  "236110": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Dungeon Defenders II",
+   "tarih": "2026-12-07"
+  },
+  "236390": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Dagor Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "War Thunder",
+   "tarih": "2026-12-07"
+  },
+  "236430": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2365810": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Pseudoregalia",
+   "tarih": "2026-12-07"
+  },
+  "236850": {
+   "bulundu": true,
+   "motor": "Clausewitz",
+   "sayfa": "Europa Universalis IV",
+   "tarih": "2026-12-07"
+  },
+  "2369390": {
+   "bulundu": true,
+   "motor": "Dunia 2",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Far Cry 6",
+   "tarih": "2026-12-07"
+  },
+  "2378900": {
+   "bulundu": true,
+   "motor": "RPG Maker",
+   "sayfa": "The Coffin of Andy and Leyley",
+   "tarih": "2026-12-07"
+  },
+  "237930": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "MonoGame",
+   "sayfa": "Transistor",
+   "tarih": "2026-12-07"
+  },
+  "2379780": {
+   "bulundu": true,
+   "motor": "LÖVE",
+   "sayfa": "Balatro",
+   "tarih": "2026-12-07"
+  },
+  "237990": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Adobe AIR",
+   "sayfa": "The Banner Saga",
+   "tarih": "2026-12-07"
+  },
+  "238010": {
+   "bulundu": true,
+   "motor": "Crystal Engine",
+   "sayfa": "Deus Ex: Human Revolution - Director's Cut",
+   "tarih": "2026-12-07"
+  },
+  "238090": {
+   "bulundu": true,
+   "motor": "Asura",
+   "sayfa": "Sniper Elite III",
+   "tarih": "2026-12-07"
+  },
+  "238320": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Outlast",
+   "tarih": "2026-12-07"
+  },
+  "2384580": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Katana Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Dynasty Warriors: Origins",
+   "tarih": "2026-12-07"
+  },
+  "238460": {
+   "bulundu": true,
+   "motor": "Behemoth Engine",
+   "sayfa": "BattleBlock Theater",
+   "tarih": "2026-12-07"
+  },
+  "238960": {
+   "bulundu": true,
+   "sayfa": "Path of Exile",
+   "tarih": "2026-12-07"
+  },
+  "239030": {
+   "bulundu": true,
+   "fpsKilidi": 65,
+   "motor": "OpenFL",
+   "sayfa": "Papers, Please",
+   "tarih": "2026-12-07"
+  },
+  "239140": {
+   "bulundu": true,
+   "motor": "Chrome Engine",
+   "sayfa": "Dying Light",
+   "tarih": "2026-12-07"
+  },
+  "239160": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Thief",
+   "tarih": "2026-12-07"
+  },
+  "239350": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Spelunky",
+   "tarih": "2026-12-07"
+  },
+  "239820": {
+   "bulundu": true,
+   "motor": "NW.js",
+   "sayfa": "Game Dev Tycoon",
+   "tarih": "2026-12-07"
+  },
+  "2399830": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "ARK: Survival Ascended",
+   "tarih": "2026-12-07"
+  },
+  "240": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Counter-Strike: Source",
+   "tarih": "2026-12-07"
+  },
+  "24010": {
+   "bulundu": true,
+   "sayfa": "Train Simulator",
+   "tarih": "2026-12-07"
+  },
+  "2406770": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Bodycam",
+   "tarih": "2026-12-07"
+  },
+  "240720": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Getting Over It with Bennett Foddy",
+   "tarih": "2026-12-07"
+  },
+  "2407270": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2415010": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "241600": {
+   "bulundu": true,
+   "motor": "XNA",
+   "sayfa": "Rogue Legacy",
+   "tarih": "2026-12-07"
+  },
+  "24200": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "DC Universe Online",
+   "tarih": "2026-12-07"
+  },
+  "2420110": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2420510": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "HoloCure - Save the Fans!",
+   "tarih": "2026-12-07"
+  },
+  "24240": {
+   "bulundu": true,
+   "fpsKilidi": 130,
+   "motor": "Diesel",
+   "sayfa": "Payday: The Heist",
+   "tarih": "2026-12-07"
+  },
+  "242550": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "UbiArt Framework",
+   "sayfa": "Rayman Legends",
+   "tarih": "2026-12-07"
+  },
+  "242680": {
+   "bulundu": true,
+   "motor": "GameMaker",
+   "sayfa": "Nuclear Throne",
+   "tarih": "2026-12-07"
+  },
+  "242760": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Forest",
+   "tarih": "2026-12-07"
+  },
+  "2427700": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Backpack Battles",
+   "tarih": "2026-12-07"
+  },
+  "242860": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Verdun",
+   "tarih": "2026-12-07"
+  },
+  "242920": {
+   "bulundu": true,
+   "sayfa": "Banished",
+   "tarih": "2026-12-07"
+  },
+  "2429860": {
+   "bulundu": true,
+   "motor": "WOLF RPG Editor",
+   "sayfa": "Living With Sister: Monochrome Fantasy",
+   "tarih": "2026-12-07"
+  },
+  "243470": {
+   "bulundu": true,
+   "motor": "Disrupt",
+   "sayfa": "Watch Dogs",
+   "tarih": "2026-12-07"
+  },
+  "244160": {
+   "bulundu": true,
+   "sayfa": "Homeworld Remastered Edition",
+   "tarih": "2026-12-07"
+  },
+  "244210": {
+   "bulundu": true,
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Assetto Corsa",
+   "tarih": "2026-12-07"
+  },
+  "244450": {
+   "bulundu": true,
+   "motor": "GEM 2",
+   "sayfa": "Men of War: Assault Squad 2",
+   "tarih": "2026-12-07"
+  },
+  "244850": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "VRAGE",
+   "sayfa": "Space Engineers",
+   "tarih": "2026-12-07"
+  },
+  "245170": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Z-Engine",
+   "sayfa": "Skullgirls 2nd Encore",
+   "tarih": "2026-12-07"
+  },
+  "2456740": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "InZOI",
+   "tarih": "2026-12-07"
+  },
+  "246420": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "246620": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Plague Inc: Evolved",
+   "tarih": "2026-12-07"
+  },
+  "246900": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Viscera Cleanup Detail",
+   "tarih": "2026-12-07"
+  },
+  "247080": {
+   "bulundu": true,
+   "motor": "Monkey X",
+   "sayfa": "Crypt of the NecroDancer",
+   "tarih": "2026-12-07"
+  },
+  "2475490": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Mouthwashing",
+   "tarih": "2026-12-07"
+  },
+  "2479810": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Gray Zone Warfare",
+   "tarih": "2026-12-07"
+  },
+  "2483190": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "ForzaTech",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Forza Horizon 6",
+   "tarih": "2026-12-07"
+  },
+  "248390": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "248570": {
+   "bulundu": true,
+   "sayfa": "Toribash",
+   "tarih": "2026-12-07"
+  },
+  "248820": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Risk of Rain",
+   "tarih": "2026-12-07"
+  },
+  "249130": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "250320": {
+   "bulundu": true,
+   "motor": "Telltale Tool",
+   "sayfa": "The Wolf Among Us",
+   "tarih": "2026-12-07"
+  },
+  "250400": {
+   "bulundu": true,
+   "sayfa": "How to Survive",
+   "tarih": "2026-12-07"
+  },
+  "250600": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "250760": {
+   "bulundu": true,
+   "sayfa": "Shovel Knight: Treasure Trove",
+   "tarih": "2026-12-07"
+  },
+  "2507950": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "250900": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "The Binding of Isaac: Rebirth",
+   "tarih": "2026-12-07"
+  },
+  "251060": {
+   "bulundu": true,
+   "motor": "IRISZOOM",
+   "sayfa": "Wargame: Red Dragon",
+   "tarih": "2026-12-07"
+  },
+  "2513280": {
+   "bulundu": true,
+   "motor": "Hedgehog Engine",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Sonic X Shadow Generations",
+   "tarih": "2026-12-07"
+  },
+  "2515020": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "251570": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "7 Days to Die",
+   "tarih": "2026-12-07"
+  },
+  "252490": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Rust",
+   "tarih": "2026-12-07"
+  },
+  "2527500": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "MiSide",
+   "tarih": "2026-12-07"
+  },
+  "252950": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Rocket League",
+   "tarih": "2026-12-07"
+  },
+  "2531310": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Naughty Dog Game Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Last of Us Part II Remastered",
+   "tarih": "2026-12-07"
+  },
+  "253230": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "A Hat in Time",
+   "tarih": "2026-12-07"
+  },
+  "2532550": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "254700": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Resident Evil 4 Ultimate HD Edition",
+   "tarih": "2026-12-07"
+  },
+  "2551020": {
+   "bulundu": true,
+   "sayfa": "One-armed robber",
+   "tarih": "2026-12-07"
+  },
+  "255710": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cities: Skylines",
+   "tarih": "2026-12-07"
+  },
+  "256290": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "UbiArt Framework",
+   "sayfa": "Child of Light",
+   "tarih": "2026-12-07"
+  },
+  "2567870": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Chained Together",
+   "tarih": "2026-12-07"
+  },
+  "257420": {
+   "bulundu": true,
+   "motor": "Serious Engine",
+   "sayfa": "Serious Sam 4",
+   "tarih": "2026-12-07"
+  },
+  "257510": {
+   "bulundu": true,
+   "motor": "Serious Engine",
+   "sayfa": "The Talos Principle",
+   "tarih": "2026-12-07"
+  },
+  "257850": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Hyper Light Drifter",
+   "tarih": "2026-12-07"
+  },
+  "259080": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2593370": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Hungry Lamb: Traveling in the Late Ming Dynasty",
+   "tarih": "2026-12-07"
+  },
+  "2600": {
+   "bulundu": true,
+   "fpsKilidi": 92,
+   "motor": "Source",
+   "sayfa": "Vampire: The Masquerade - Bloodlines",
+   "tarih": "2026-12-07"
+  },
+  "260230": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "261030": {
+   "bulundu": true,
+   "motor": "Telltale Tool",
+   "sayfa": "The Walking Dead: Season Two",
+   "tarih": "2026-12-07"
+  },
+  "261550": {
+   "bulundu": true,
+   "sayfa": "Mount & Blade II: Bannerlord",
+   "tarih": "2026-12-07"
+  },
+  "261640": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Borderlands: The Pre-Sequel",
+   "tarih": "2026-12-07"
+  },
+  "262060": {
+   "bulundu": true,
+   "sayfa": "Darkest Dungeon",
+   "tarih": "2026-12-07"
+  },
+  "2622380": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Elden Ring Nightreign",
+   "tarih": "2026-12-07"
+  },
+  "2623190": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Elder Scrolls IV: Oblivion Remastered",
+   "tarih": "2026-12-07"
+  },
+  "262410": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "World of Guns: Gun Disassembly",
+   "tarih": "2026-12-07"
+  },
+  "2634950": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Tokyo Xtreme Racer",
+   "tarih": "2026-12-07"
+  },
+  "2638890": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "RE Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Onimusha: Way of the Sword",
+   "tarih": "2026-12-07"
+  },
+  "264200": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "XNA",
+   "sayfa": "One Finger Death Punch",
+   "tarih": "2026-12-07"
+  },
+  "2646460": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Soulmask",
+   "tarih": "2026-12-07"
+  },
+  "264710": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Subnautica",
+   "tarih": "2026-12-07"
+  },
+  "2651280": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Insomniac Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Marvel's Spider-Man 2",
+   "tarih": "2026-12-07"
+  },
+  "265550": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "265630": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Fistful of Frags",
+   "tarih": "2026-12-07"
+  },
+  "265930": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Goat Simulator",
+   "tarih": "2026-12-07"
+  },
+  "266410": {
+   "bulundu": true,
+   "motor": "Papy3D",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "IRacing",
+   "tarih": "2026-12-07"
+  },
+  "2666510": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Rusty's Retirement",
+   "tarih": "2026-12-07"
+  },
+  "266840": {
+   "bulundu": true,
+   "motor": "BANG!",
+   "sayfa": "Age of Mythology: Extended Edition",
+   "tarih": "2026-12-07"
+  },
+  "2670630": {
+   "bulundu": true,
+   "sayfa": "Supermarket Simulator",
+   "tarih": "2026-12-07"
+  },
+  "2677660": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Motor",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Indiana Jones and the Great Circle",
+   "tarih": "2026-12-07"
+  },
+  "2679460": {
+   "bulundu": true,
+   "motor": "GFD",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Metaphor: ReFantazio",
+   "tarih": "2026-12-07"
+  },
+  "2680010": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The First Berserker: Khazan",
+   "tarih": "2026-12-07"
+  },
+  "268050": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "id Tech 5",
+   "sayfa": "The Evil Within",
+   "tarih": "2026-12-07"
+  },
+  "268500": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "XCOM 2",
+   "tarih": "2026-12-07"
+  },
+  "268910": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cuphead",
+   "tarih": "2026-12-07"
+  },
+  "269210": {
+   "bulundu": true,
+   "motor": "GameMaker",
+   "sayfa": "Hero Siege",
+   "tarih": "2026-12-07"
+  },
+  "269950": {
+   "bulundu": true,
+   "sayfa": "X-Plane 11",
+   "tarih": "2026-12-07"
+  },
+  "270150": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2707900": {
+   "bulundu": true,
+   "sayfa": "Night-Runners Prologue",
+   "tarih": "2026-12-07"
+  },
+  "270880": {
+   "bulundu": true,
+   "motor": "Prism3D",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "American Truck Simulator",
+   "tarih": "2026-12-07"
+  },
+  "2709570": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Supermarket Together",
+   "tarih": "2026-12-07"
+  },
+  "2725260": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Ender Magnolia: Bloom in the Mist",
+   "tarih": "2026-12-07"
+  },
+  "274170": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameBaker",
+   "sayfa": "Hotline Miami 2: Wrong Number",
+   "tarih": "2026-12-07"
+  },
+  "274190": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Broforce",
+   "tarih": "2026-12-07"
+  },
+  "274520": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Darkwood",
+   "tarih": "2026-12-07"
+  },
+  "274940": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Depth",
+   "tarih": "2026-12-07"
+  },
+  "275850": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "The Forge",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "No Man's Sky",
+   "tarih": "2026-12-07"
+  },
+  "2767030": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Marvel Rivals",
+   "tarih": "2026-12-07"
+  },
+  "2768430": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "ATLYSS",
+   "tarih": "2026-12-07"
+  },
+  "2772750": {
+   "bulundu": true,
+   "sayfa": "Age of History 3",
+   "tarih": "2026-12-07"
+  },
+  "278080": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2780980": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "278360": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "2784470": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "9 Kings",
+   "tarih": "2026-12-07"
+  },
+  "2795000": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The WereCleaner",
+   "tarih": "2026-12-07"
+  },
+  "2807960": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Frostbite",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Battlefield 6",
+   "tarih": "2026-12-07"
+  },
+  "281990": {
+   "bulundu": true,
+   "motor": "Clausewitz",
+   "sayfa": "Stellaris",
+   "tarih": "2026-12-07"
+  },
+  "282070": {
+   "bulundu": true,
+   "motor": "Liquid",
+   "sayfa": "This War of Mine",
+   "tarih": "2026-12-07"
+  },
+  "282140": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "HPL Engine",
+   "sayfa": "SOMA",
+   "tarih": "2026-12-07"
+  },
+  "282800": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "100% Orange Juice!",
+   "tarih": "2026-12-07"
+  },
+  "2828860": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "The Forever Winter",
+   "tarih": "2026-12-07"
+  },
+  "2835570": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Buckshot Roulette",
+   "tarih": "2026-12-07"
+  },
+  "283640": {
+   "bulundu": true,
+   "motor": "XNA",
+   "sayfa": "Salt and Sanctuary",
+   "tarih": "2026-12-07"
+  },
+  "284160": {
+   "bulundu": true,
+   "motor": "Torque 3D",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "BeamNG.drive",
+   "tarih": "2026-12-07"
+  },
+  "285900": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gang Beasts",
+   "tarih": "2026-12-07"
+  },
+  "285920": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "TerraTech",
+   "tarih": "2026-12-07"
+  },
+  "286160": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tabletop Simulator",
+   "tarih": "2026-12-07"
+  },
+  "286690": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "287290": {
+   "bulundu": true,
+   "motor": "MT Framework",
+   "sayfa": "Resident Evil: Revelations 2",
+   "tarih": "2026-12-07"
+  },
+  "287390": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "287450": {
+   "bulundu": true,
+   "motor": "Big Huge Engine",
+   "sayfa": "Rise of Nations: Extended Edition",
+   "tarih": "2026-12-07"
+  },
+  "287700": {
+   "bulundu": true,
+   "motor": "Fox Engine",
+   "sayfa": "Metal Gear Solid V: The Phantom Pain",
+   "tarih": "2026-12-07"
+  },
+  "287980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Mini Metro",
+   "tarih": "2026-12-07"
+  },
+  "288160": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Room",
+   "tarih": "2026-12-07"
+  },
+  "2881650": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Content Warning",
+   "tarih": "2026-12-07"
+  },
+  "288470": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Fable Anniversary",
+   "tarih": "2026-12-07"
+  },
+  "289070": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "289130": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "289650": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Assassin's Creed Unity",
+   "tarih": "2026-12-07"
+  },
+  "2909400": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "291550": {
+   "bulundu": true,
+   "motor": "Adobe AIR",
+   "sayfa": "Brawlhalla",
+   "tarih": "2026-12-07"
+  },
+  "291650": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Pillars of Eternity",
+   "tarih": "2026-12-07"
+  },
+  "292000": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "No More Room in Hell 2",
+   "tarih": "2026-12-07"
+  },
+  "292030": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "292120": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "292730": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty: Infinite Warfare",
+   "tarih": "2026-12-07"
+  },
+  "2933620": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "293760": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Automation - The Car Company Tycoon Game",
+   "tarih": "2026-12-07"
+  },
+  "294100": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "RimWorld",
+   "tarih": "2026-12-07"
+  },
+  "297000": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "298110": {
+   "bulundu": true,
+   "motor": "Dunia 2",
+   "sayfa": "Far Cry 4",
+   "tarih": "2026-12-07"
+  },
+  "298630": {
+   "bulundu": true,
+   "fpsKilidi": 45,
+   "motor": "Multimedia Fusion",
+   "sayfa": "The Escapists",
+   "tarih": "2026-12-07"
+  },
+  "2990": {
+   "bulundu": true,
+   "fpsKilidi": 100,
+   "motor": "ROMU Engine",
+   "sayfa": "FlatOut 2",
+   "tarih": "2026-12-07"
+  },
+  "299740": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "CryEngine (4th generation)",
+   "sayfa": "Miscreated",
+   "tarih": "2026-12-07"
+  },
+  "300": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Day of Defeat: Source",
+   "tarih": "2026-12-07"
+  },
+  "301640": {
+   "bulundu": true,
+   "motor": "Asura",
+   "sayfa": "Zombie Army Trilogy",
+   "tarih": "2026-12-07"
+  },
+  "3017860": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "302510": {
+   "bulundu": true,
+   "motor": "CryEngine (4th generation)",
+   "sayfa": "Ryse: Son of Rome",
+   "tarih": "2026-12-07"
+  },
+  "302670": {
+   "bulundu": true,
+   "motor": "GEM 2",
+   "sayfa": "Call to Arms",
+   "tarih": "2026-12-07"
+  },
+  "303210": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "The Beginner's Guide",
+   "tarih": "2026-12-07"
+  },
+  "304050": {
+   "bulundu": true,
+   "fpsKilidi": 100,
+   "sayfa": "Trove",
+   "tarih": "2026-12-07"
+  },
+  "304240": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "304390": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "For Honor",
+   "tarih": "2026-12-07"
+  },
+  "304430": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Inside",
+   "tarih": "2026-12-07"
+  },
+  "304930": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Unturned",
+   "tarih": "2026-12-07"
+  },
+  "305620": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Long Dark",
+   "tarih": "2026-12-07"
+  },
+  "3059520": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "EGO",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "F1 25",
+   "tarih": "2026-12-07"
+  },
+  "306020": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Bloons TD 5",
+   "tarih": "2026-12-07"
+  },
+  "306130": {
+   "bulundu": true,
+   "fpsKilidi": 100,
+   "motor": "HeroEngine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "The Elder Scrolls Online",
+   "tarih": "2026-12-07"
+  },
+  "3065940": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Gallipoli",
+   "tarih": "2026-12-07"
+  },
+  "3070070": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "TCG Card Shop Simulator",
+   "tarih": "2026-12-07"
+  },
+  "307690": {
+   "bulundu": true,
+   "sayfa": "Sleeping Dogs: Definitive Edition",
+   "tarih": "2026-12-07"
+  },
+  "307780": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Mortal Kombat X",
+   "tarih": "2026-12-07"
+  },
+  "3097560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Liar's Bar",
+   "tarih": "2026-12-07"
+  },
+  "3107330": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "311210": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty: Black Ops III",
+   "tarih": "2026-12-07"
+  },
+  "311340": {
+   "bulundu": true,
+   "motor": "Fox Engine",
+   "sayfa": "Metal Gear Solid V: Ground Zeroes",
+   "tarih": "2026-12-07"
+  },
+  "311560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "311690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Enter the Gungeon",
+   "tarih": "2026-12-07"
+  },
+  "3117820": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Sultan's Game",
+   "tarih": "2026-12-07"
+  },
+  "312520": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Rain World",
+   "tarih": "2026-12-07"
+  },
+  "312530": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "XNA",
+   "sayfa": "Duck Game",
+   "tarih": "2026-12-07"
+  },
+  "312660": {
+   "bulundu": true,
+   "motor": "Asura",
+   "sayfa": "Sniper Elite 4",
+   "tarih": "2026-12-07"
+  },
+  "312990": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Expendabros",
+   "tarih": "2026-12-07"
+  },
+  "313120": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Stranded Deep",
+   "tarih": "2026-12-07"
+  },
+  "313160": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GIANTS Engine 6",
+   "sayfa": "Farming Simulator 15",
+   "tarih": "2026-12-07"
+  },
+  "313340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Mountain",
+   "tarih": "2026-12-07"
+  },
+  "314160": {
+   "bulundu": true,
+   "sayfa": "Microsoft Flight Simulator X",
+   "tarih": "2026-12-07"
+  },
+  "314650": {
+   "bulundu": true,
+   "sayfa": "SpaceEngine",
+   "tarih": "2026-12-07"
+  },
+  "3146520": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Webfishing",
+   "tarih": "2026-12-07"
+  },
+  "3159330": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Ubisoft Anvil",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Assassin's Creed Shadows",
+   "tarih": "2026-12-07"
+  },
+  "3164500": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Schedule I",
+   "tarih": "2026-12-07"
+  },
+  "317360": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Double Action: Boogaloo",
+   "tarih": "2026-12-07"
+  },
+  "319510": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Five Nights at Freddy's",
+   "tarih": "2026-12-07"
+  },
+  "319630": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "320300": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Car Mechanic Simulator 2015",
+   "tarih": "2026-12-07"
+  },
+  "322170": {
+   "bulundu": true,
+   "motor": "cocos2d",
+   "sayfa": "Geometry Dash",
+   "tarih": "2026-12-07"
+  },
+  "322330": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Don't Starve Together",
+   "tarih": "2026-12-07"
+  },
+  "322500": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Superhot",
+   "tarih": "2026-12-07"
+  },
+  "323190": {
+   "bulundu": true,
+   "motor": "Liquid",
+   "sayfa": "Frostpunk",
+   "tarih": "2026-12-07"
+  },
+  "323470": {
+   "bulundu": true,
+   "sayfa": "Dragon Ball Xenoverse",
+   "tarih": "2026-12-07"
+  },
+  "32370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "323850": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "LÖVE",
+   "sayfa": "Move or Die",
+   "tarih": "2026-12-07"
+  },
+  "3240220": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "RAGE",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Grand Theft Auto V Enhanced",
+   "tarih": "2026-12-07"
+  },
+  "3241660": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "R.E.P.O.",
+   "tarih": "2026-12-07"
+  },
+  "32440": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "3244220": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "A Game About Digging A Hole",
+   "tarih": "2026-12-07"
+  },
+  "32470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "324800": {
+   "bulundu": true,
+   "motor": "Road Hog Engine",
+   "sayfa": "Shadow Warrior 2",
+   "tarih": "2026-12-07"
+  },
+  "325610": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "326460": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "ShellShock Live",
+   "tarih": "2026-12-07"
+  },
+  "329050": {
+   "bulundu": true,
+   "motor": "MT Framework",
+   "sayfa": "Devil May Cry 4: Special Edition",
+   "tarih": "2026-12-07"
+  },
+  "330020": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Children of Morta",
+   "tarih": "2026-12-07"
+  },
+  "330830": {
+   "bulundu": true,
+   "motor": "Telltale Tool",
+   "sayfa": "Tales from the Borderlands",
+   "tarih": "2026-12-07"
+  },
+  "331470": {
+   "bulundu": true,
+   "motor": "Ren'Py",
+   "sayfa": "Everlasting Summer",
+   "tarih": "2026-12-07"
+  },
+  "3321460": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "BlackSpace",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Crimson Desert",
+   "tarih": "2026-12-07"
+  },
+  "33230": {
+   "bulundu": true,
+   "motor": "Anvil",
+   "sayfa": "Assassin's Creed II",
+   "tarih": "2026-12-07"
+  },
+  "332570": {
+   "bulundu": true,
+   "sayfa": "Amazing Frog?",
+   "tarih": "2026-12-07"
+  },
+  "332800": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Five Nights at Freddy's 2",
+   "tarih": "2026-12-07"
+  },
+  "332950": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Dark Deception",
+   "tarih": "2026-12-07"
+  },
+  "333420": {
+   "bulundu": true,
+   "sayfa": "Cossacks 3",
+   "tarih": "2026-12-07"
+  },
+  "333600": {
+   "bulundu": true,
+   "motor": "KiriKiri Z",
+   "sayfa": "NEKOPARA Vol. 1",
+   "tarih": "2026-12-07"
+  },
+  "333640": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Caves of Qud",
+   "tarih": "2026-12-07"
+  },
+  "333930": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Dirty Bomb",
+   "tarih": "2026-12-07"
+  },
+  "334230": {
+   "bulundu": true,
+   "motor": "Adobe AIR",
+   "sayfa": "Town of Salem",
+   "tarih": "2026-12-07"
+  },
+  "335240": {
+   "bulundu": true,
+   "motor": "Adobe AIR",
+   "sayfa": "Transformice",
+   "tarih": "2026-12-07"
+  },
+  "335300": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "335670": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "3357650": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "RE Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Pragmata",
+   "tarih": "2026-12-07"
+  },
+  "337000": {
+   "bulundu": true,
+   "motor": "Dawn Engine",
+   "sayfa": "Deus Ex: Mankind Divided",
+   "tarih": "2026-12-07"
+  },
+  "337320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Paint the Town Red",
+   "tarih": "2026-12-07"
+  },
+  "337340": {
+   "bulundu": true,
+   "motor": "RPG Maker",
+   "sayfa": "Finding Paradise",
+   "tarih": "2026-12-07"
+  },
+  "33930": {
+   "bulundu": true,
+   "motor": "Real Virtuality",
+   "sayfa": "Arma 2",
+   "tarih": "2026-12-07"
+  },
+  "339340": {
+   "bulundu": true,
+   "motor": "MT Framework",
+   "sayfa": "Resident Evil Zero HD Remaster",
+   "tarih": "2026-12-07"
+  },
+  "34030": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "3405690": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "341800": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Keep Talking and Nobody Explodes",
+   "tarih": "2026-12-07"
+  },
+  "341940": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Hatred",
+   "tarih": "2026-12-07"
+  },
+  "342200": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "3425460": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "343780": {
+   "bulundu": true,
+   "motor": "GameMaker",
+   "sayfa": "Cat Goes Fishing",
+   "tarih": "2026-12-07"
+  },
+  "346010": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Besiege",
+   "tarih": "2026-12-07"
+  },
+  "346110": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "ARK: Survival Evolved",
+   "tarih": "2026-12-07"
+  },
+  "346900": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "AdVenture Capitalist",
+   "tarih": "2026-12-07"
+  },
+  "3480": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "34870": {
+   "bulundu": true,
+   "motor": "CryEngine 3",
+   "sayfa": "Sniper: Ghost Warrior 2",
+   "tarih": "2026-12-07"
+  },
+  "349040": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "350080": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Id Tech 5",
+   "sayfa": "Wolfenstein: The Old Blood",
+   "tarih": "2026-12-07"
+  },
+  "3513350": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Wuthering Waves",
+   "tarih": "2026-12-07"
+  },
+  "35140": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Batman: Arkham Asylum",
+   "tarih": "2026-12-07"
+  },
+  "3527290": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Peak",
+   "tarih": "2026-12-07"
+  },
+  "35450": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "355180": {
+   "bulundu": true,
+   "sayfa": "Codename CURE",
+   "tarih": "2026-12-07"
+  },
+  "356190": {
+   "bulundu": true,
+   "motor": "Firebird Engine",
+   "sayfa": "Middle-earth: Shadow of War",
+   "tarih": "2026-12-07"
+  },
+  "3561900": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "356670": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Spooky's Jump Scare Mansion",
+   "tarih": "2026-12-07"
+  },
+  "35700": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Frozenbyte Engine",
+   "sayfa": "Trine Enchanted Edition",
+   "tarih": "2026-12-07"
+  },
+  "35720": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Frozenbyte Engine",
+   "sayfa": "Trine 2",
+   "tarih": "2026-12-07"
+  },
+  "3590": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "359320": {
+   "bulundu": true,
+   "motor": "Cobra",
+   "sayfa": "Elite Dangerous",
+   "tarih": "2026-12-07"
+  },
+  "359550": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Tom Clancy's Rainbow Six Siege",
+   "tarih": "2026-12-07"
+  },
+  "359870": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "360430": {
+   "bulundu": true,
+   "motor": "Fusion Engine",
+   "sayfa": "Mafia III",
+   "tarih": "2026-12-07"
+  },
+  "3606480": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "361280": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Turmoil",
+   "tarih": "2026-12-07"
+  },
+  "361420": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Astroneer",
+   "tarih": "2026-12-07"
+  },
+  "362490": {
+   "bulundu": true,
+   "sayfa": "Exanima",
+   "tarih": "2026-12-07"
+  },
+  "362680": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Fran Bow",
+   "tarih": "2026-12-07"
+  },
+  "362890": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Source",
+   "olc": [
+    "dlss",
+    "xess"
+   ],
+   "sayfa": "Black Mesa",
+   "tarih": "2026-12-07"
+  },
+  "363970": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "Adobe AIR",
+   "sayfa": "Clicker Heroes",
+   "tarih": "2026-12-07"
+  },
+  "364360": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "365360": {
+   "bulundu": true,
+   "sayfa": "Battle Brothers",
+   "tarih": "2026-12-07"
+  },
+  "365450": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "FNA",
+   "sayfa": "Hacknet",
+   "tarih": "2026-12-07"
+  },
+  "365590": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "367450": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Poly Bridge",
+   "tarih": "2026-12-07"
+  },
+  "367500": {
+   "bulundu": true,
+   "motor": "MT Framework",
+   "sayfa": "Dragon's Dogma: Dark Arisen",
+   "tarih": "2026-12-07"
+  },
+  "367520": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hollow Knight",
+   "tarih": "2026-12-07"
+  },
+  "368070": {
+   "bulundu": true,
+   "motor": "CryEngine (4th generation)",
+   "sayfa": "Sniper: Ghost Warrior 3",
+   "tarih": "2026-12-07"
+  },
+  "368230": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Kingdom: Classic",
+   "tarih": "2026-12-07"
+  },
+  "368260": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Marvel's Midnight Suns",
+   "tarih": "2026-12-07"
+  },
+  "368340": {
+   "bulundu": true,
+   "motor": "NW.js",
+   "sayfa": "CrossCode",
+   "tarih": "2026-12-07"
+  },
+  "368500": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Assassin's Creed Syndicate",
+   "tarih": "2026-12-07"
+  },
+  "371660": {
+   "bulundu": true,
+   "motor": "Dunia 2",
+   "sayfa": "Far Cry Primal",
+   "tarih": "2026-12-07"
+  },
+  "371970": {
+   "bulundu": true,
+   "sayfa": "Barony",
+   "tarih": "2026-12-07"
+  },
+  "372000": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "373420": {
+   "bulundu": true,
+   "motor": "Divinity Engine",
+   "sayfa": "Divinity: Original Sin - Enhanced Edition",
+   "tarih": "2026-12-07"
+  },
+  "374040": {
+   "bulundu": true,
+   "sayfa": "Portal Knights",
+   "tarih": "2026-12-07"
+  },
+  "374280": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hired Ops",
+   "tarih": "2026-12-07"
+  },
+  "374320": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "3751260": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Blood of Dawnwalker",
+   "tarih": "2026-12-07"
+  },
+  "376210": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "The Isle",
+   "tarih": "2026-12-07"
+  },
+  "3764200": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "RE Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Resident Evil Requiem",
+   "tarih": "2026-12-07"
+  },
+  "3768760": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Glacier 2",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "007 First Light",
+   "tarih": "2026-12-07"
+  },
+  "377160": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Creation Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Fallout 4",
+   "tarih": "2026-12-07"
+  },
+  "377840": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "379430": {
+   "bulundu": true,
+   "motor": "CryEngine (4th generation)",
+   "sayfa": "Kingdom Come: Deliverance",
+   "tarih": "2026-12-07"
+  },
+  "379720": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "380600": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Fishing Planet",
+   "tarih": "2026-12-07"
+  },
+  "381210": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Dead by Daylight",
+   "tarih": "2026-12-07"
+  },
+  "3830": {
+   "bulundu": true,
+   "sayfa": "Psychonauts",
+   "tarih": "2026-12-07"
+  },
+  "383080": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Sakura Clicker",
+   "tarih": "2026-12-07"
+  },
+  "383120": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Empyrion - Galactic Survival",
+   "tarih": "2026-12-07"
+  },
+  "383150": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "383870": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Firewatch",
+   "tarih": "2026-12-07"
+  },
+  "383980": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Rivals of Aether",
+   "tarih": "2026-12-07"
+  },
+  "38400": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "38410": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "384190": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Abzû",
+   "tarih": "2026-12-07"
+  },
+  "385800": {
+   "bulundu": true,
+   "motor": "KiriKiri Z",
+   "sayfa": "NEKOPARA Vol. 0",
+   "tarih": "2026-12-07"
+  },
+  "386180": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "386360": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Smite",
+   "tarih": "2026-12-07"
+  },
+  "386940": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ultimate Chicken Horse",
+   "tarih": "2026-12-07"
+  },
+  "387290": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Ori and the Blind Forest: Definitive Edition",
+   "tarih": "2026-12-07"
+  },
+  "387990": {
+   "bulundu": true,
+   "motor": "Ogre",
+   "sayfa": "Scrap Mechanic",
+   "tarih": "2026-12-07"
+  },
+  "388090": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Five Nights at Freddy's 4",
+   "tarih": "2026-12-07"
+  },
+  "388410": {
+   "bulundu": true,
+   "motor": "Phoenix Engine",
+   "sayfa": "Darksiders II: Deathinitive Edition",
+   "tarih": "2026-12-07"
+  },
+  "389430": {
+   "bulundu": true,
+   "sayfa": "Knight Online",
+   "tarih": "2026-12-07"
+  },
+  "389730": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Tekken 7",
+   "tarih": "2026-12-07"
+  },
+  "39000": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Moonbase Alpha",
+   "tarih": "2026-12-07"
+  },
+  "391220": {
+   "bulundu": true,
+   "motor": "Crystal Engine",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Rise of the Tomb Raider",
+   "tarih": "2026-12-07"
+  },
+  "391460": {
+   "bulundu": true,
+   "sayfa": "Warmode",
+   "tarih": "2026-12-07"
+  },
+  "391540": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "GameMaker",
+   "sayfa": "Undertale",
+   "tarih": "2026-12-07"
+  },
+  "391720": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "39210": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "392110": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "392160": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "X4: Foundations",
+   "tarih": "2026-12-07"
+  },
+  "3932890": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Escape from Tarkov",
+   "tarih": "2026-12-07"
+  },
+  "393380": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Squad",
+   "tarih": "2026-12-07"
+  },
+  "393420": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hurtworld",
+   "tarih": "2026-12-07"
+  },
+  "394360": {
+   "bulundu": true,
+   "motor": "Clausewitz",
+   "sayfa": "Hearts of Iron IV",
+   "tarih": "2026-12-07"
+  },
+  "394510": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "394690": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Tower Unite",
+   "tarih": "2026-12-07"
+  },
+  "39510": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "397540": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Borderlands 3",
+   "tarih": "2026-12-07"
+  },
+  "397900": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "397950": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Clustertruck",
+   "tarih": "2026-12-07"
+  },
+  "400": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Source",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Portal",
+   "tarih": "2026-12-07"
+  },
+  "4000": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Garry's Mod",
+   "tarih": "2026-12-07"
+  },
+  "4004820": {
+   "bulundu": true,
+   "sayfa": "FreeStyle Football 2",
+   "tarih": "2026-12-07"
+  },
+  "400750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "400910": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Rabi-Ribi",
+   "tarih": "2026-12-07"
+  },
+  "403640": {
+   "bulundu": true,
+   "motor": "Void Engine",
+   "sayfa": "Dishonored 2",
+   "tarih": "2026-12-07"
+  },
+  "405640": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Pony Island",
+   "tarih": "2026-12-07"
+  },
+  "406150": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Refunct",
+   "tarih": "2026-12-07"
+  },
+  "40700": {
+   "bulundu": true,
+   "motor": "Flash",
+   "sayfa": "Machinarium",
+   "tarih": "2026-12-07"
+  },
+  "40800": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Tommunism Engine",
+   "sayfa": "Super Meat Boy",
+   "tarih": "2026-12-07"
+  },
+  "4080220": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "40970": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "409710": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2.5",
+   "sayfa": "BioShock Remastered",
+   "tarih": "2026-12-07"
+  },
+  "409720": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2.5",
+   "sayfa": "BioShock 2 Remastered",
+   "tarih": "2026-12-07"
+  },
+  "410340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Liftoff: FPV Drone Racing",
+   "tarih": "2026-12-07"
+  },
+  "41070": {
+   "bulundu": true,
+   "motor": "Serious Engine",
+   "sayfa": "Serious Sam 3: BFE",
+   "tarih": "2026-12-07"
+  },
+  "410900": {
+   "bulundu": true,
+   "sayfa": "Forts",
+   "tarih": "2026-12-07"
+  },
+  "4115450": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Phantom Blade Zero",
+   "tarih": "2026-12-07"
+  },
+  "412020": {
+   "bulundu": true,
+   "motor": "4A Engine",
+   "sayfa": "Metro Exodus",
+   "tarih": "2026-12-07"
+  },
+  "412220": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "412830": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "N2System",
+   "sayfa": "Steins;Gate",
+   "tarih": "2026-12-07"
+  },
+  "413150": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "MonoGame",
+   "sayfa": "Stardew Valley",
+   "tarih": "2026-12-07"
+  },
+  "413410": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "SilverWare",
+   "sayfa": "Danganronpa: Trigger Happy Havoc",
+   "tarih": "2026-12-07"
+  },
+  "413420": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "SilverWare",
+   "sayfa": "Danganronpa 2: Goodbye Despair",
+   "tarih": "2026-12-07"
+  },
+  "414340": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Hellblade: Senua's Sacrifice",
+   "tarih": "2026-12-07"
+  },
+  "414700": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Outlast 2",
+   "tarih": "2026-12-07"
+  },
+  "415200": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Motorsport Manager",
+   "tarih": "2026-12-07"
+  },
+  "41700": {
+   "bulundu": true,
+   "motor": "X-Ray Engine",
+   "sayfa": "S.T.A.L.K.E.R.: Call of Pripyat",
+   "tarih": "2026-12-07"
+  },
+  "417860": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Emily Is Away",
+   "tarih": "2026-12-07"
+  },
+  "418240": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Shadow Tactics: Blades of the Shogun",
+   "tarih": "2026-12-07"
+  },
+  "418370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "418460": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Rising Storm 2: Vietnam",
+   "tarih": "2026-12-07"
+  },
+  "418530": {
+   "bulundu": true,
+   "sayfa": "Spelunky 2",
+   "tarih": "2026-12-07"
+  },
+  "420110": {
+   "bulundu": true,
+   "motor": "KiriKiri Z",
+   "sayfa": "NEKOPARA Vol. 2",
+   "tarih": "2026-12-07"
+  },
+  "420290": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Blackwake",
+   "tarih": "2026-12-07"
+  },
+  "420530": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "mkxp",
+   "sayfa": "OneShot",
+   "tarih": "2026-12-07"
+  },
+  "423230": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Furi",
+   "tarih": "2026-12-07"
+  },
+  "424030": {
+   "bulundu": true,
+   "motor": "CryEngine V",
+   "sayfa": "War of Rights",
+   "tarih": "2026-12-07"
+  },
+  "424280": {
+   "bulundu": true,
+   "sayfa": "Iron Snout",
+   "tarih": "2026-12-07"
+  },
+  "424370": {
+   "bulundu": true,
+   "motor": "CryEngine 3",
+   "sayfa": "Wolcen: Lords of Mayhem",
+   "tarih": "2026-12-07"
+  },
+  "424840": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Little Nightmares",
+   "tarih": "2026-12-07"
+  },
+  "4252340": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "425580": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Room Two",
+   "tarih": "2026-12-07"
+  },
+  "4262460": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "42680": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "42700": {
+   "bulundu": true,
+   "fpsKilidi": 91,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty: Black Ops",
+   "tarih": "2026-12-07"
+  },
+  "427290": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Vampyr",
+   "tarih": "2026-12-07"
+  },
+  "427410": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Abiotic Factor",
+   "tarih": "2026-12-07"
+  },
+  "427520": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Factorio",
+   "tarih": "2026-12-07"
+  },
+  "427730": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "428690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Youtubers Life",
+   "tarih": "2026-12-07"
+  },
+  "429050": {
+   "bulundu": true,
+   "sayfa": "Feed and Grow: Fish",
+   "tarih": "2026-12-07"
+  },
+  "42910": {
+   "bulundu": true,
+   "motor": "XNA",
+   "sayfa": "Magicka",
+   "tarih": "2026-12-07"
+  },
+  "42960": {
+   "bulundu": true,
+   "motor": "Clausewitz",
+   "sayfa": "Victoria II",
+   "tarih": "2026-12-07"
+  },
+  "429660": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Tales of Berseria",
+   "tarih": "2026-12-07"
+  },
+  "431240": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Golf with Your Friends",
+   "tarih": "2026-12-07"
+  },
+  "433340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Slime Rancher",
+   "tarih": "2026-12-07"
+  },
+  "433850": {
+   "bulundu": true,
+   "motor": "Forgelight Engine",
+   "sayfa": "Z1 Battle Royale",
+   "tarih": "2026-12-07"
+  },
+  "434570": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "XNA",
+   "sayfa": "Blood and Bacon",
+   "tarih": "2026-12-07"
+  },
+  "434650": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4348910": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "435150": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "437920": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tricky Towers",
+   "tarih": "2026-12-07"
+  },
+  "438040": {
+   "bulundu": true,
+   "sayfa": "Shakes and Fidget",
+   "tarih": "2026-12-07"
+  },
+  "438100": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "VRChat",
+   "tarih": "2026-12-07"
+  },
+  "440": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Team Fortress 2",
+   "tarih": "2026-12-07"
+  },
+  "440900": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4435490": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "IW engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Call of Duty: Modern Warfare 4",
+   "tarih": "2026-12-07"
+  },
+  "444090": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Paladins: Champions of the Realm",
+   "tarih": "2026-12-07"
+  },
+  "444200": {
+   "bulundu": true,
+   "motor": "Bigworld",
+   "sayfa": "World of Tanks Blitz",
+   "tarih": "2026-12-07"
+  },
+  "444640": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Bloons TD Battles",
+   "tarih": "2026-12-07"
+  },
+  "445220": {
+   "bulundu": true,
+   "sayfa": "Avorion",
+   "tarih": "2026-12-07"
+  },
+  "445980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Wizard of Legend",
+   "tarih": "2026-12-07"
+  },
+  "447020": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GIANTS Engine 7",
+   "sayfa": "Farming Simulator 17",
+   "tarih": "2026-12-07"
+  },
+  "447040": {
+   "bulundu": true,
+   "motor": "Disrupt",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Watch Dogs 2",
+   "tarih": "2026-12-07"
+  },
+  "447530": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "GameMaker",
+   "sayfa": "VA-11 Hall-A: Cyberpunk Bartender Action",
+   "tarih": "2026-12-07"
+  },
+  "447820": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Day of Infamy",
+   "tarih": "2026-12-07"
+  },
+  "448510": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Overcooked!",
+   "tarih": "2026-12-07"
+  },
+  "4500": {
+   "bulundu": true,
+   "motor": "X-Ray Engine",
+   "sayfa": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+   "tarih": "2026-12-07"
+  },
+  "450540": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hot Dogs, Horseshoes & Hand Grenades",
+   "tarih": "2026-12-07"
+  },
+  "451340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gold Rush: The Game",
+   "tarih": "2026-12-07"
+  },
+  "4530370": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Football Manager 27",
+   "tarih": "2026-12-07"
+  },
+  "454650": {
+   "bulundu": true,
+   "sayfa": "Dragon Ball Xenoverse 2",
+   "tarih": "2026-12-07"
+  },
+  "456750": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Room Three",
+   "tarih": "2026-12-07"
+  },
+  "457140": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Oxygen Not Included",
+   "tarih": "2026-12-07"
+  },
+  "45760": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Super Street Fighter IV: Arcade Edition",
+   "tarih": "2026-12-07"
+  },
+  "458710": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "459820": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Crush Crush",
+   "tarih": "2026-12-07"
+  },
+  "460790": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Platinum Engine",
+   "sayfa": "Bayonetta",
+   "tarih": "2026-12-07"
+  },
+  "460920": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Steep",
+   "tarih": "2026-12-07"
+  },
+  "460930": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Tom Clancy's Ghost Recon Wildlands",
+   "tarih": "2026-12-07"
+  },
+  "460950": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "462780": {
+   "bulundu": true,
+   "motor": "Phoenix Engine",
+   "sayfa": "Darksiders Warmastered Edition",
+   "tarih": "2026-12-07"
+  },
+  "463530": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Empires of the Undergrowth",
+   "tarih": "2026-12-07"
+  },
+  "466560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4672480": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4677370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4681680": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4682240": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4683860": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4689770": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4693550": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "469600": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4700": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4700280": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "470220": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4704520": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4704530": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4708030": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4710800": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4714010": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4714850": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4715160": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4719140": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4719870": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4725110": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4725170": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4736470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4739500": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4740930": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4743040": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4744400": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4747360": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "474960": {
+   "bulundu": true,
+   "motor": "Northlight",
+   "sayfa": "Quantum Break",
+   "tarih": "2026-12-07"
+  },
+  "475150": {
+   "bulundu": true,
+   "sayfa": "Titan Quest Anniversary Edition",
+   "tarih": "2026-12-07"
+  },
+  "4753740": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4754460": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "475550": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Beholder",
+   "tarih": "2026-12-07"
+  },
+  "4762150": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4764420": {
+   "bulundu": true,
+   "sayfa": "Tale Sweeper",
+   "tarih": "2026-12-07"
+  },
+  "476600": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty: WWII",
+   "tarih": "2026-12-07"
+  },
+  "4766670": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4767130": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4767430": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4769560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "477160": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4774370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4775660": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "47780": {
+   "bulundu": true,
+   "motor": "Visceral Engine",
+   "sayfa": "Dead Space 2",
+   "tarih": "2026-12-07"
+  },
+  "4779470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4780870": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "47810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4784510": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4786370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "47890": {
+   "bulundu": true,
+   "motor": "The Sims 3 Engine",
+   "sayfa": "The Sims 3",
+   "tarih": "2026-12-07"
+  },
+  "4794170": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4795820": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4798730": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "48000": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Limbo",
+   "tarih": "2026-12-07"
+  },
+  "4802530": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "480490": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4805930": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4806180": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4809140": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4809710": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4809750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4810500": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4813930": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "481510": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Night in the Woods",
+   "tarih": "2026-12-07"
+  },
+  "4815880": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "48190": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4819030": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4829780": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4832540": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4832970": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "What the Buck?!",
+   "tarih": "2026-12-07"
+  },
+  "4833750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4834760": {
+   "bulundu": true,
+   "sayfa": "Pool of Radiance: Ruins of Myth Drannor",
+   "tarih": "2026-12-07"
+  },
+  "4835780": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4835870": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4836460": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4838790": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4843460": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4845020": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "485510": {
+   "bulundu": true,
+   "motor": "Katana Engine",
+   "sayfa": "Nioh: Complete Edition",
+   "tarih": "2026-12-07"
+  },
+  "4856160": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4857130": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4863090": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4864810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4864900": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "48700": {
+   "bulundu": true,
+   "sayfa": "Mount & Blade: Warband",
+   "tarih": "2026-12-07"
+  },
+  "4873800": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4876650": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4877750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4880410": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4880820": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "488790": {
+   "bulundu": true,
+   "motor": "Snowdrop",
+   "sayfa": "South Park: The Fractured but Whole",
+   "tarih": "2026-12-07"
+  },
+  "488860": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4891550": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "489520": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Minion Masters",
+   "tarih": "2026-12-07"
+  },
+  "489830": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Creation Engine",
+   "sayfa": "The Elder Scrolls V: Skyrim Special Edition",
+   "tarih": "2026-12-07"
+  },
+  "4901540": {
+   "bulundu": true,
+   "sayfa": "Brick Buddies",
+   "tarih": "2026-12-07"
+  },
+  "4904200": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4908110": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4910040": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4914650": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4916560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4917630": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4921660": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4921720": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4926310": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "492720": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Tropico 6",
+   "tarih": "2026-12-07"
+  },
+  "4927420": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "493340": {
+   "bulundu": true,
+   "motor": "Cobra",
+   "sayfa": "Planet Coaster",
+   "tarih": "2026-12-07"
+  },
+  "4933810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "493490": {
+   "bulundu": true,
+   "motor": "Nebula Device",
+   "sayfa": "City Car Driving",
+   "tarih": "2026-12-07"
+  },
+  "493520": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "GTFO",
+   "tarih": "2026-12-07"
+  },
+  "4936460": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4938170": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "493900": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dungeons 3",
+   "tarih": "2026-12-07"
+  },
+  "4943970": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "494840": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Uboat",
+   "tarih": "2026-12-07"
+  },
+  "4950600": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4951840": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "49520": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Borderlands 2",
+   "tarih": "2026-12-07"
+  },
+  "4953360": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "495420": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4957910": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "495890": {
+   "bulundu": true,
+   "motor": "Construct 2",
+   "sayfa": "Montaro",
+   "tarih": "2026-12-07"
+  },
+  "4960970": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4962490": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4963980": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4967490": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4974620": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4977070": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "498240": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4982850": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4982860": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4983490": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4984400": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4984870": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Selkie's Salvage&Co.",
+   "tarih": "2026-12-07"
+  },
+  "4986750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4988440": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4989520": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4990840": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4992660": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4994890": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "4997370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "50": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GoldSrc",
+   "sayfa": "Half-Life: Opposing Force",
+   "tarih": "2026-12-07"
+  },
+  "500": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Left 4 Dead",
+   "tarih": "2026-12-07"
+  },
+  "5006500": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5007010": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5011370": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5012600": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "50130": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "501300": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "What Remains of Edith Finch",
+   "tarih": "2026-12-07"
+  },
+  "5017810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5017820": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5019180": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5019800": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "502500": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Ace Combat 7: Skies Unknown",
+   "tarih": "2026-12-07"
+  },
+  "5025010": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5028050": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5031210": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5032140": {
+   "bulundu": true,
+   "sayfa": "Cluttermancer: Tidy Up the Nightmare Alley",
+   "tarih": "2026-12-07"
+  },
+  "503560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "911 Operator",
+   "tarih": "2026-12-07"
+  },
+  "5036700": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5037170": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5037510": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5040220": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "504230": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Monocle Engine",
+   "sayfa": "Celeste",
+   "tarih": "2026-12-07"
+  },
+  "504370": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Battlerite",
+   "tarih": "2026-12-07"
+  },
+  "5044500": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5047230": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5051080": {
+   "bulundu": true,
+   "sayfa": "We Steal From Old People: The Game",
+   "tarih": "2026-12-07"
+  },
+  "5052450": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "505460": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Foxhole",
+   "tarih": "2026-12-07"
+  },
+  "5056390": {
+   "bulundu": true,
+   "sayfa": "Dead of the Brain",
+   "tarih": "2026-12-07"
+  },
+  "5062560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5062910": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5064010": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5064170": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "506610": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Five Nights at Freddy's: Sister Location",
+   "tarih": "2026-12-07"
+  },
+  "5069990": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5072430": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5075360": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5080430": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5083880": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "508440": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Totally Accurate Battle Simulator",
+   "tarih": "2026-12-07"
+  },
+  "5084410": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5088440": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5094940": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "509980": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Bigfoot",
+   "tarih": "2026-12-07"
+  },
+  "5101960": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5103870": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5105650": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5112040": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5113760": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5118500": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5119400": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "512900": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Streets of Rogue",
+   "tarih": "2026-12-07"
+  },
+  "5131440": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5132750": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5133900": {
+   "bulundu": true,
+   "sayfa": "Can 'Em All",
+   "tarih": "2026-12-07"
+  },
+  "5135440": {
+   "bulundu": true,
+   "sayfa": "DPS: Desktop Pension Squad",
+   "tarih": "2026-12-07"
+  },
+  "5136450": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "513710": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Scum",
+   "tarih": "2026-12-07"
+  },
+  "5147000": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5153830": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5160800": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "516750": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "My Summer Car",
+   "tarih": "2026-12-07"
+  },
+  "5168120": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5168960": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5175310": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "518790": {
+   "bulundu": true,
+   "motor": "Apex Engine",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "The Hunter: Call of the Wild",
+   "tarih": "2026-12-07"
+  },
+  "519860": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dusk",
+   "tarih": "2026-12-07"
+  },
+  "521890": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Hello Neighbor",
+   "tarih": "2026-12-07"
+  },
+  "524220": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "526870": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Satisfactory",
+   "tarih": "2026-12-07"
+  },
+  "527230": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "527430": {
+   "bulundu": true,
+   "sayfa": "Warhammer 40,000: Inquisitor",
+   "tarih": "2026-12-07"
+  },
+  "5275590": {
+   "bulundu": true,
+   "sayfa": "Dirt Town",
+   "tarih": "2026-12-07"
+  },
+  "529340": {
+   "bulundu": true,
+   "sayfa": "Victoria 3",
+   "tarih": "2026-12-07"
+  },
+  "531510": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Just Shapes & Beats",
+   "tarih": "2026-12-07"
+  },
+  "532210": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "5335510": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "534380": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "535930": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Two Point Hospital",
+   "tarih": "2026-12-07"
+  },
+  "536220": {
+   "bulundu": true,
+   "motor": "Telltale Tool",
+   "sayfa": "The Walking Dead: A New Frontier",
+   "tarih": "2026-12-07"
+  },
+  "541570": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "544810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "544920": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Darwin Project",
+   "tarih": "2026-12-07"
+  },
+  "546560": {
+   "bulundu": true,
+   "motor": "Source 2",
+   "sayfa": "Half-Life: Alyx",
+   "tarih": "2026-12-07"
+  },
+  "548430": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Deep Rock Galactic",
+   "tarih": "2026-12-07"
+  },
+  "550": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Left 4 Dead 2",
+   "tarih": "2026-12-07"
+  },
+  "550650": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Black Squad",
+   "tarih": "2026-12-07"
+  },
+  "550900": {
+   "bulundu": true,
+   "sayfa": "Metin2",
+   "tarih": "2026-12-07"
+  },
+  "55150": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "552100": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Brick Rigs",
+   "tarih": "2026-12-07"
+  },
+  "55230": {
+   "bulundu": true,
+   "fpsKilidi": 120,
+   "motor": "CTG",
+   "sayfa": "Saints Row: The Third",
+   "tarih": "2026-12-07"
+  },
+  "552500": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Autodesk Stingray Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Warhammer: Vermintide 2",
+   "tarih": "2026-12-07"
+  },
+  "552520": {
+   "bulundu": true,
+   "motor": "Dunia 2",
+   "sayfa": "Far Cry 5",
+   "tarih": "2026-12-07"
+  },
+  "552990": {
+   "bulundu": true,
+   "fpsKilidi": 75,
+   "motor": "Bigworld",
+   "sayfa": "World of Warships",
+   "tarih": "2026-12-07"
+  },
+  "553420": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tunic",
+   "tarih": "2026-12-07"
+  },
+  "553640": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "ICEY",
+   "tarih": "2026-12-07"
+  },
+  "553850": {
+   "bulundu": true,
+   "motor": "Autodesk Stingray Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Helldivers 2",
+   "tarih": "2026-12-07"
+  },
+  "554620": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "555160": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Pavlov VR",
+   "tarih": "2026-12-07"
+  },
+  "555220": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Detention",
+   "tarih": "2026-12-07"
+  },
+  "555570": {
+   "bulundu": true,
+   "sayfa": "Infestation: The New Z",
+   "tarih": "2026-12-07"
+  },
+  "557340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "My Friend Pedro",
+   "tarih": "2026-12-07"
+  },
+  "557600": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gorogoa",
+   "tarih": "2026-12-07"
+  },
+  "559650": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Witch It",
+   "tarih": "2026-12-07"
+  },
+  "560130": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Pillars of Eternity II: Deadfire",
+   "tarih": "2026-12-07"
+  },
+  "563560": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Alien Swarm: Reactive Drop",
+   "tarih": "2026-12-07"
+  },
+  "567640": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Danganronpa V3: Killing Harmony",
+   "tarih": "2026-12-07"
+  },
+  "568220": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "569480": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Kingdoms and Castles",
+   "tarih": "2026-12-07"
+  },
+  "570": {
+   "bulundu": true,
+   "motor": "Source",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Dota 2",
+   "tarih": "2026-12-07"
+  },
+  "570940": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "571740": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Golf It!",
+   "tarih": "2026-12-07"
+  },
+  "57300": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "HPL Engine",
+   "sayfa": "Amnesia: The Dark Descent",
+   "tarih": "2026-12-07"
+  },
+  "573090": {
+   "bulundu": true,
+   "sayfa": "Stormworks: Build and Rescue",
+   "tarih": "2026-12-07"
+  },
+  "578080": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "578310": {
+   "bulundu": true,
+   "sayfa": "Brain / Out",
+   "tarih": "2026-12-07"
+  },
+  "581320": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Insurgency: Sandstorm",
+   "tarih": "2026-12-07"
+  },
+  "582010": {
+   "bulundu": true,
+   "motor": "MT Framework",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Monster Hunter: World",
+   "tarih": "2026-12-07"
+  },
+  "582160": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Assassin's Creed Origins",
+   "tarih": "2026-12-07"
+  },
+  "582500": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "We Were Here",
+   "tarih": "2026-12-07"
+  },
+  "582660": {
+   "bulundu": true,
+   "motor": "Black Desert Engine",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Black Desert",
+   "tarih": "2026-12-07"
+  },
+  "583950": {
+   "bulundu": true,
+   "motor": "Source 2",
+   "sayfa": "Artifact",
+   "tarih": "2026-12-07"
+  },
+  "584400": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Retro Engine",
+   "sayfa": "Sonic Mania",
+   "tarih": "2026-12-07"
+  },
+  "585420": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Trailmakers",
+   "tarih": "2026-12-07"
+  },
+  "588430": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Fallout Shelter",
+   "tarih": "2026-12-07"
+  },
+  "588650": {
+   "bulundu": true,
+   "motor": "Heaps",
+   "sayfa": "Dead Cells",
+   "tarih": "2026-12-07"
+  },
+  "589290": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Holdfast: Nations At War",
+   "tarih": "2026-12-07"
+  },
+  "589590": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Kindergarten",
+   "tarih": "2026-12-07"
+  },
+  "589780": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "The Red Strings Club",
+   "tarih": "2026-12-07"
+  },
+  "589870": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Learn to Fly 3",
+   "tarih": "2026-12-07"
+  },
+  "590380": {
+   "bulundu": true,
+   "sayfa": "Into the Breach",
+   "tarih": "2026-12-07"
+  },
+  "594570": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "594650": {
+   "bulundu": true,
+   "motor": "CryEngine V",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Hunt: Showdown 1896",
+   "tarih": "2026-12-07"
+  },
+  "597170": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Clone Drone in the Danger Zone",
+   "tarih": "2026-12-07"
+  },
+  "599140": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Graveyard Keeper",
+   "tarih": "2026-12-07"
+  },
+  "6000": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2",
+   "sayfa": "Star Wars: Republic Commando",
+   "tarih": "2026-12-07"
+  },
+  "601150": {
+   "bulundu": true,
+   "motor": "RE Engine",
+   "sayfa": "Devil May Cry 5",
+   "tarih": "2026-12-07"
+  },
+  "601430": {
+   "bulundu": true,
+   "motor": "STEM Engine",
+   "sayfa": "The Evil Within 2",
+   "tarih": "2026-12-07"
+  },
+  "601510": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Yu-Gi-Oh! Duel Links",
+   "tarih": "2026-12-07"
+  },
+  "601840": {
+   "bulundu": true,
+   "sayfa": "Griftlands",
+   "tarih": "2026-12-07"
+  },
+  "6020": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "602520": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "CatSystem2",
+   "sayfa": "NEKOPARA Vol. 3",
+   "tarih": "2026-12-07"
+  },
+  "602960": {
+   "bulundu": true,
+   "motor": "MonoGame",
+   "sayfa": "Barotrauma",
+   "tarih": "2026-12-07"
+  },
+  "603850": {
+   "bulundu": true,
+   "motor": "Java",
+   "sayfa": "Age of History II",
+   "tarih": "2026-12-07"
+  },
+  "605740": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "6060": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "606150": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Moonlighter",
+   "tarih": "2026-12-07"
+  },
+  "606880": {
+   "bulundu": true,
+   "motor": "Silk",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "GreedFall",
+   "tarih": "2026-12-07"
+  },
+  "607080": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Psychonauts 2",
+   "tarih": "2026-12-07"
+  },
+  "609320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "FAR: Lone Sails",
+   "tarih": "2026-12-07"
+  },
+  "610370": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Desperados III",
+   "tarih": "2026-12-07"
+  },
+  "611790": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "House Party",
+   "tarih": "2026-12-07"
+  },
+  "612880": {
+   "bulundu": true,
+   "motor": "Id Tech 6",
+   "sayfa": "Wolfenstein II: The New Colossus",
+   "tarih": "2026-12-07"
+  },
+  "613100": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "House Flipper",
+   "tarih": "2026-12-07"
+  },
+  "613830": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Cocos2d",
+   "sayfa": "Chrono Trigger",
+   "tarih": "2026-12-07"
+  },
+  "617290": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Remnant: From the Ashes",
+   "tarih": "2026-12-07"
+  },
+  "617670": {
+   "bulundu": true,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Zup! S",
+   "tarih": "2026-12-07"
+  },
+  "620": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Source",
+   "olc": [
+    "dlss",
+    "xess"
+   ],
+   "sayfa": "Portal 2",
+   "tarih": "2026-12-07"
+  },
+  "620980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Beat Saber",
+   "tarih": "2026-12-07"
+  },
+  "621060": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "PC Building Simulator",
+   "tarih": "2026-12-07"
+  },
+  "621830": {
+   "bulundu": true,
+   "motor": "Kt Engine",
+   "sayfa": "WRC 7: FIA World Rally Championship",
+   "tarih": "2026-12-07"
+  },
+  "622650": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Bendy and the Ink Machine",
+   "tarih": "2026-12-07"
+  },
+  "625960": {
+   "bulundu": true,
+   "fpsKilidi": 45,
+   "motor": "GameMaker",
+   "sayfa": "Stoneshard",
+   "tarih": "2026-12-07"
+  },
+  "626690": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Sword Art Online: Fatal Bullet",
+   "tarih": "2026-12-07"
+  },
+  "627270": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Injustice 2",
+   "tarih": "2026-12-07"
+  },
+  "627690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Idle Champions of the Forgotten Realms",
+   "tarih": "2026-12-07"
+  },
+  "629730": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Blade & Sorcery",
+   "tarih": "2026-12-07"
+  },
+  "629760": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Mordhau",
+   "tarih": "2026-12-07"
+  },
+  "629820": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Maneater",
+   "tarih": "2026-12-07"
+  },
+  "630": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Alien Swarm",
+   "tarih": "2026-12-07"
+  },
+  "631510": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Devil May Cry HD Collection",
+   "tarih": "2026-12-07"
+  },
+  "632360": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Risk of Rain 2",
+   "tarih": "2026-12-07"
+  },
+  "632470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "633230": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "635260": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "CarX Drift Racing Online",
+   "tarih": "2026-12-07"
+  },
+  "636480": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ravenfield",
+   "tarih": "2026-12-07"
+  },
+  "637090": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "637650": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "638230": {
+   "bulundu": true,
+   "motor": "PhyreEngine",
+   "sayfa": "Journey",
+   "tarih": "2026-12-07"
+  },
+  "640820": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "641320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cooking Simulator",
+   "tarih": "2026-12-07"
+  },
+  "641990": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Escapists 2",
+   "tarih": "2026-12-07"
+  },
+  "644930": {
+   "bulundu": true,
+   "sayfa": "They Are Billions",
+   "tarih": "2026-12-07"
+  },
+  "645630": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Car Mechanic Simulator 2018",
+   "tarih": "2026-12-07"
+  },
+  "646570": {
+   "bulundu": true,
+   "motor": "libGDX",
+   "sayfa": "Slay the Spire",
+   "tarih": "2026-12-07"
+  },
+  "646910": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "The Crew 2",
+   "tarih": "2026-12-07"
+  },
+  "648100": {
+   "bulundu": true,
+   "sayfa": "Raging Loop",
+   "tarih": "2026-12-07"
+  },
+  "648350": {
+   "bulundu": true,
+   "motor": "Cobra",
+   "sayfa": "Jurassic World Evolution",
+   "tarih": "2026-12-07"
+  },
+  "648800": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Raft",
+   "tarih": "2026-12-07"
+  },
+  "650700": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "RPG Maker",
+   "sayfa": "Yume Nikki",
+   "tarih": "2026-12-07"
+  },
+  "653530": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Return of the Obra Dinn",
+   "tarih": "2026-12-07"
+  },
+  "65540": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "655500": {
+   "bulundu": true,
+   "sayfa": "MX Bikes",
+   "tarih": "2026-12-07"
+  },
+  "657200": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hand Simulator",
+   "tarih": "2026-12-07"
+  },
+  "65800": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Dungeon Defenders",
+   "tarih": "2026-12-07"
+  },
+  "666140": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "My Time at Portia",
+   "tarih": "2026-12-07"
+  },
+  "667970": {
+   "bulundu": true,
+   "sayfa": "VTOL VR",
+   "tarih": "2026-12-07"
+  },
+  "668580": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Atomic Heart",
+   "tarih": "2026-12-07"
+  },
+  "668630": {
+   "bulundu": true,
+   "motor": "KiriKiri",
+   "sayfa": "Tricolour Lovestory",
+   "tarih": "2026-12-07"
+  },
+  "669330": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Mechabellum",
+   "tarih": "2026-12-07"
+  },
+  "670290": {
+   "bulundu": true,
+   "sayfa": "Real Pool 3D - Poolians",
+   "tarih": "2026-12-07"
+  },
+  "671860": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "BattleBit Remastered",
+   "tarih": "2026-12-07"
+  },
+  "673880": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Warhammer 40,000: Mechanicus",
+   "tarih": "2026-12-07"
+  },
+  "673950": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Farm Together",
+   "tarih": "2026-12-07"
+  },
+  "674940": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Stick Fight: The Game",
+   "tarih": "2026-12-07"
+  },
+  "675010": {
+   "bulundu": true,
+   "motor": "VeeEngine",
+   "sayfa": "MudRunner",
+   "tarih": "2026-12-07"
+  },
+  "677620": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Splitgate",
+   "tarih": "2026-12-07"
+  },
+  "678950": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "678960": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Code Vein",
+   "tarih": "2026-12-07"
+  },
+  "680420": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Outriders",
+   "tarih": "2026-12-07"
+  },
+  "681280": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Descenders",
+   "tarih": "2026-12-07"
+  },
+  "682990": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Drug Dealer Simulator",
+   "tarih": "2026-12-07"
+  },
+  "683320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gris",
+   "tarih": "2026-12-07"
+  },
+  "6860": {
+   "bulundu": true,
+   "motor": "Glacier",
+   "sayfa": "Hitman: Blood Money",
+   "tarih": "2026-12-07"
+  },
+  "686060": {
+   "bulundu": true,
+   "sayfa": "Mewgenics",
+   "tarih": "2026-12-07"
+  },
+  "686810": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Hell Let Loose",
+   "tarih": "2026-12-07"
+  },
+  "688420": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "690640": {
+   "bulundu": true,
+   "sayfa": "Trine 4: The Nightmare Prince",
+   "tarih": "2026-12-07"
+  },
+  "690790": {
+   "bulundu": true,
+   "motor": "EGO",
+   "sayfa": "DiRT Rally 2.0",
+   "tarih": "2026-12-07"
+  },
+  "690830": {
+   "bulundu": true,
+   "motor": "Hurricane",
+   "sayfa": "Foundation",
+   "tarih": "2026-12-07"
+  },
+  "6910": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 1",
+   "olc": [
+    "dlss",
+    "xess"
+   ],
+   "sayfa": "Deus Ex",
+   "tarih": "2026-12-07"
+  },
+  "692850": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Bloodstained: Ritual of the Night",
+   "tarih": "2026-12-07"
+  },
+  "692890": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Roboquest",
+   "tarih": "2026-12-07"
+  },
+  "698670": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Scorn",
+   "tarih": "2026-12-07"
+  },
+  "698780": {
+   "bulundu": true,
+   "motor": "Ren'Py",
+   "sayfa": "Doki Doki Literature Club!",
+   "tarih": "2026-12-07"
+  },
+  "699130": {
+   "bulundu": true,
+   "motor": "Swarm Engine",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "World War Z",
+   "tarih": "2026-12-07"
+  },
+  "70": {
+   "bulundu": true,
+   "fpsKilidi": 100,
+   "motor": "GoldSrc",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Half-Life",
+   "tarih": "2026-12-07"
+  },
+  "700330": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "SCP: Secret Laboratory",
+   "tarih": "2026-12-07"
+  },
+  "701160": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "702670": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Donut County",
+   "tarih": "2026-12-07"
+  },
+  "703080": {
+   "bulundu": true,
+   "motor": "Cobra",
+   "sayfa": "Planet Zoo",
+   "tarih": "2026-12-07"
+  },
+  "704270": {
+   "bulundu": true,
+   "motor": "Apex Engine",
+   "sayfa": "Generation Zero",
+   "tarih": "2026-12-07"
+  },
+  "704850": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Thief Simulator",
+   "tarih": "2026-12-07"
+  },
+  "706990": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "707010": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "714120": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Little Misfortune",
+   "tarih": "2026-12-07"
+  },
+  "714210": {
+   "bulundu": true,
+   "sayfa": "Zula",
+   "tarih": "2026-12-07"
+  },
+  "719040": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Wasteland 3",
+   "tarih": "2026-12-07"
+  },
+  "72850": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Creation Engine",
+   "sayfa": "The Elder Scrolls V: Skyrim",
+   "tarih": "2026-12-07"
+  },
+  "728880": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Overcooked! 2",
+   "tarih": "2026-12-07"
+  },
+  "729040": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "730": {
+   "bulundu": true,
+   "motor": "Source 2",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Counter-Strike 2",
+   "tarih": "2026-12-07"
+  },
+  "731490": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Vicarious Visions Alchemy",
+   "sayfa": "Crash Bandicoot N. Sane Trilogy",
+   "tarih": "2026-12-07"
+  },
+  "732430": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Superflight",
+   "tarih": "2026-12-07"
+  },
+  "732690": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "736190": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Chinese Parents",
+   "tarih": "2026-12-07"
+  },
+  "736220": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Squad 44",
+   "tarih": "2026-12-07"
+  },
+  "736260": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Chowdren",
+   "sayfa": "Baba Is You",
+   "tarih": "2026-12-07"
+  },
+  "736590": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Operation: Harsh Doorstop",
+   "tarih": "2026-12-07"
+  },
+  "738060": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Freddy Fazbear's Pizzeria Simulator",
+   "tarih": "2026-12-07"
+  },
+  "738520": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Breathedge",
+   "tarih": "2026-12-07"
+  },
+  "739630": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Phasmophobia",
+   "tarih": "2026-12-07"
+  },
+  "740130": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "743450": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Monster Prom",
+   "tarih": "2026-12-07"
+  },
+  "744900": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dead Frontier 2",
+   "tarih": "2026-12-07"
+  },
+  "745920": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Temtem",
+   "tarih": "2026-12-07"
+  },
+  "746850": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cloudpunk",
+   "tarih": "2026-12-07"
+  },
+  "747660": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Five Nights at Freddy's: Security Breach",
+   "tarih": "2026-12-07"
+  },
+  "750520": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "750920": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "751060": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "751630": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "After the Fall",
+   "tarih": "2026-12-07"
+  },
+  "751780": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Forager",
+   "tarih": "2026-12-07"
+  },
+  "751820": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Black Future '88",
+   "tarih": "2026-12-07"
+  },
+  "752580": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "752590": {
+   "bulundu": true,
+   "motor": "Zouna",
+   "sayfa": "A Plague Tale: Innocence",
+   "tarih": "2026-12-07"
+  },
+  "752900": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "753420": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dungreed",
+   "tarih": "2026-12-07"
+  },
+  "753640": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Outer Wilds",
+   "tarih": "2026-12-07"
+  },
+  "753660": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "AtmaSphere",
+   "tarih": "2026-12-07"
+  },
+  "754120": {
+   "bulundu": true,
+   "sayfa": "Ninja Stealth 3",
+   "tarih": "2026-12-07"
+  },
+  "754150": {
+   "bulundu": true,
+   "sayfa": "Rolling Line",
+   "tarih": "2026-12-07"
+  },
+  "754350": {
+   "bulundu": true,
+   "sayfa": "Ninja Village War 2",
+   "tarih": "2026-12-07"
+  },
+  "754500": {
+   "bulundu": true,
+   "sayfa": "Plutocracy",
+   "tarih": "2026-12-07"
+  },
+  "754530": {
+   "bulundu": true,
+   "sayfa": "IL-2 Sturmovik: Cliffs of Dover Blitz Edition",
+   "tarih": "2026-12-07"
+  },
+  "754890": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Firmament",
+   "tarih": "2026-12-07"
+  },
+  "755500": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "755800": {
+   "bulundu": true,
+   "sayfa": "Hades' Star",
+   "tarih": "2026-12-07"
+  },
+  "755980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Deployment",
+   "tarih": "2026-12-07"
+  },
+  "756530": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "756800": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Contraband Police",
+   "tarih": "2026-12-07"
+  },
+  "757210": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "757240": {
+   "bulundu": true,
+   "sayfa": "Aimtastic",
+   "tarih": "2026-12-07"
+  },
+  "757300": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "757310": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Sable",
+   "tarih": "2026-12-07"
+  },
+  "757320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Atomicrops",
+   "tarih": "2026-12-07"
+  },
+  "757480": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Broken Reality",
+   "tarih": "2026-12-07"
+  },
+  "758190": {
+   "bulundu": true,
+   "sayfa": "Dragon Cliff",
+   "tarih": "2026-12-07"
+  },
+  "758330": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "sayfa": "Shenmue I & II",
+   "tarih": "2026-12-07"
+  },
+  "758370": {
+   "bulundu": true,
+   "sayfa": "Through the Ages",
+   "tarih": "2026-12-07"
+  },
+  "758690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Occupy Mars: The Game",
+   "tarih": "2026-12-07"
+  },
+  "758730": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Paw Patrol: On A Roll!",
+   "tarih": "2026-12-07"
+  },
+  "758870": {
+   "bulundu": true,
+   "sayfa": "Kynseed",
+   "tarih": "2026-12-07"
+  },
+  "758930": {
+   "bulundu": true,
+   "sayfa": "Captain Forever Trilogy",
+   "tarih": "2026-12-07"
+  },
+  "758980": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "758990": {
+   "bulundu": true,
+   "sayfa": "Ancient Warfare 3",
+   "tarih": "2026-12-07"
+  },
+  "759440": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "759740": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Ride 3",
+   "tarih": "2026-12-07"
+  },
+  "760060": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Mutant Year Zero: Road to Eden",
+   "tarih": "2026-12-07"
+  },
+  "760460": {
+   "bulundu": true,
+   "sayfa": "Weed",
+   "tarih": "2026-12-07"
+  },
+  "760640": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tennis Elbow 4",
+   "tarih": "2026-12-07"
+  },
+  "760650": {
+   "bulundu": true,
+   "sayfa": "Hammerting",
+   "tarih": "2026-12-07"
+  },
+  "760890": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "761030": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Earthlock",
+   "tarih": "2026-12-07"
+  },
+  "761170": {
+   "bulundu": true,
+   "sayfa": "Radical Dungeon Sweeper",
+   "tarih": "2026-12-07"
+  },
+  "761460": {
+   "bulundu": true,
+   "fpsKilidi": 40,
+   "motor": "Adventure Game Studio",
+   "sayfa": "Lamplight City",
+   "tarih": "2026-12-07"
+  },
+  "761600": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "761620": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Beholder 2",
+   "tarih": "2026-12-07"
+  },
+  "761830": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Mr. Prepper",
+   "tarih": "2026-12-07"
+  },
+  "761890": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Albion Online",
+   "tarih": "2026-12-07"
+  },
+  "761910": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Worbital",
+   "tarih": "2026-12-07"
+  },
+  "762220": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Afterparty",
+   "tarih": "2026-12-07"
+  },
+  "762560": {
+   "bulundu": true,
+   "sayfa": "ManaRocks",
+   "tarih": "2026-12-07"
+  },
+  "762650": {
+   "bulundu": true,
+   "sayfa": "Depraved",
+   "tarih": "2026-12-07"
+  },
+  "762830": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Telling Lies",
+   "tarih": "2026-12-07"
+  },
+  "762840": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Maquette",
+   "tarih": "2026-12-07"
+  },
+  "762940": {
+   "bulundu": true,
+   "sayfa": "Mineko's Night Market",
+   "tarih": "2026-12-07"
+  },
+  "763410": {
+   "bulundu": true,
+   "sayfa": "Long Live Santa!",
+   "tarih": "2026-12-07"
+  },
+  "763710": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "River City Melee Mach!!",
+   "tarih": "2026-12-07"
+  },
+  "763890": {
+   "bulundu": true,
+   "sayfa": "Wildermyth",
+   "tarih": "2026-12-07"
+  },
+  "764010": {
+   "bulundu": true,
+   "sayfa": "Insane Cold: Back to the Ice Age",
+   "tarih": "2026-12-07"
+  },
+  "764030": {
+   "bulundu": true,
+   "sayfa": "Realm Revolutions",
+   "tarih": "2026-12-07"
+  },
+  "764300": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "764570": {
+   "bulundu": true,
+   "sayfa": "Beavers Be Dammed",
+   "tarih": "2026-12-07"
+  },
+  "764790": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Messenger",
+   "tarih": "2026-12-07"
+  },
+  "765410": {
+   "bulundu": true,
+   "sayfa": "Bean Battles",
+   "tarih": "2026-12-07"
+  },
+  "765810": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Mars Horizon",
+   "tarih": "2026-12-07"
+  },
+  "766570": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Russian Fishing 4",
+   "tarih": "2026-12-07"
+  },
+  "7670": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2.5",
+   "sayfa": "BioShock",
+   "tarih": "2026-12-07"
+  },
+  "767390": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Dakar 18",
+   "tarih": "2026-12-07"
+  },
+  "767420": {
+   "bulundu": true,
+   "sayfa": "Wauies - The Pet Shop Game",
+   "tarih": "2026-12-07"
+  },
+  "767560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "War Robots",
+   "tarih": "2026-12-07"
+  },
+  "767930": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Assault Spy",
+   "tarih": "2026-12-07"
+  },
+  "768200": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "768450": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Nuts",
+   "tarih": "2026-12-07"
+  },
+  "768520": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Red Solstice 2: Survivors",
+   "tarih": "2026-12-07"
+  },
+  "769560": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "769920": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Odysseus Kosmos and his Robot Quest: Episode 1",
+   "tarih": "2026-12-07"
+  },
+  "769950": {
+   "bulundu": true,
+   "sayfa": "Panzer Strategy",
+   "tarih": "2026-12-07"
+  },
+  "769970": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "motor": "GameMaker",
+   "sayfa": "Bad Dream: Fever",
+   "tarih": "2026-12-07"
+  },
+  "770070": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "770100": {
+   "bulundu": true,
+   "sayfa": "One Deck Dungeon",
+   "tarih": "2026-12-07"
+  },
+  "770390": {
+   "bulundu": true,
+   "fpsKilidi": 100,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Draugen",
+   "tarih": "2026-12-07"
+  },
+  "770500": {
+   "bulundu": true,
+   "sayfa": "Goblin Gearshop",
+   "tarih": "2026-12-07"
+  },
+  "770810": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "771430": {
+   "bulundu": true,
+   "sayfa": "Evolva",
+   "tarih": "2026-12-07"
+  },
+  "772430": {
+   "bulundu": true,
+   "sayfa": "Hero of the Kingdom III",
+   "tarih": "2026-12-07"
+  },
+  "773370": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Exo One",
+   "tarih": "2026-12-07"
+  },
+  "773670": {
+   "bulundu": true,
+   "sayfa": "Delete",
+   "tarih": "2026-12-07"
+  },
+  "773790": {
+   "bulundu": true,
+   "sayfa": "Ostriv",
+   "tarih": "2026-12-07"
+  },
+  "773951": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Freeman: Guerrilla Warfare",
+   "tarih": "2026-12-07"
+  },
+  "774171": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Muse Dash",
+   "tarih": "2026-12-07"
+  },
+  "774181": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Rhythm Doctor",
+   "tarih": "2026-12-07"
+  },
+  "774201": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Heaven's Vault",
+   "tarih": "2026-12-07"
+  },
+  "774221": {
+   "bulundu": true,
+   "sayfa": "Nekomew's Potty Trouble",
+   "tarih": "2026-12-07"
+  },
+  "774241": {
+   "bulundu": true,
+   "sayfa": "Warhammer: Chaosbane",
+   "tarih": "2026-12-07"
+  },
+  "774291": {
+   "bulundu": true,
+   "sayfa": "Last Man Sitting",
+   "tarih": "2026-12-07"
+  },
+  "774351": {
+   "bulundu": true,
+   "sayfa": "Citystate",
+   "tarih": "2026-12-07"
+  },
+  "774361": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unity",
+   "sayfa": "Blasphemous",
+   "tarih": "2026-12-07"
+  },
+  "774461": {
+   "bulundu": true,
+   "sayfa": "The Jackbox Party Pack 5",
+   "tarih": "2026-12-07"
+  },
+  "774511": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "OROCHI 4",
+   "sayfa": "Megadimension Neptunia VIIR",
+   "tarih": "2026-12-07"
+  },
+  "774541": {
+   "bulundu": true,
+   "sayfa": "Species: Artificial Life, Real Evolution",
+   "tarih": "2026-12-07"
+  },
+  "774651": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Mighty Gunvolt Burst",
+   "tarih": "2026-12-07"
+  },
+  "774791": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Surgeon Simulator 2",
+   "tarih": "2026-12-07"
+  },
+  "774801": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Crab Champions",
+   "tarih": "2026-12-07"
+  },
+  "774861": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Project Winter",
+   "tarih": "2026-12-07"
+  },
+  "775500": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Scarlet Nexus",
+   "tarih": "2026-12-07"
+  },
+  "775620": {
+   "bulundu": true,
+   "sayfa": "Fight or Flight",
+   "tarih": "2026-12-07"
+  },
+  "775900": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "775940": {
+   "bulundu": true,
+   "sayfa": "Rise of Liberty",
+   "tarih": "2026-12-07"
+  },
+  "776960": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "777130": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Blush Blush",
+   "tarih": "2026-12-07"
+  },
+  "777150": {
+   "bulundu": true,
+   "sayfa": "Adventure Land - The Code MMORPG",
+   "tarih": "2026-12-07"
+  },
+  "777390": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "777470": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "778390": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Corpse Party: Book of Shadows",
+   "tarih": "2026-12-07"
+  },
+  "779290": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Stygian: Reign of the Old Ones",
+   "tarih": "2026-12-07"
+  },
+  "779340": {
+   "bulundu": true,
+   "sayfa": "Total War: Three Kingdoms",
+   "tarih": "2026-12-07"
+  },
+  "779360": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Instant Death",
+   "tarih": "2026-12-07"
+  },
+  "779430": {
+   "bulundu": true,
+   "sayfa": "Full Ace Tennis Simulator",
+   "tarih": "2026-12-07"
+  },
+  "780210": {
+   "bulundu": true,
+   "sayfa": "Freeways",
+   "tarih": "2026-12-07"
+  },
+  "780290": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gloomhaven",
+   "tarih": "2026-12-07"
+  },
+  "780310": {
+   "bulundu": true,
+   "motor": "Schmetterling",
+   "olc": [
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Riftbreaker",
+   "tarih": "2026-12-07"
+  },
+  "780350": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Unruly Heroes",
+   "tarih": "2026-12-07"
+  },
+  "780670": {
+   "bulundu": true,
+   "sayfa": "Fantasy of Expedition",
+   "tarih": "2026-12-07"
+  },
+  "781030": {
+   "bulundu": true,
+   "sayfa": "DK Online",
+   "tarih": "2026-12-07"
+  },
+  "781440": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "781480": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tech Support: Error Unknown",
+   "tarih": "2026-12-07"
+  },
+  "782250": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "782330": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "782660": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "782670": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "783170": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Ogre",
+   "sayfa": "Insomnia: The Ark",
+   "tarih": "2026-12-07"
+  },
+  "783210": {
+   "bulundu": true,
+   "motor": "Ogre",
+   "sayfa": "Aggressors: Ancient Rome",
+   "tarih": "2026-12-07"
+  },
+  "783550": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "783590": {
+   "bulundu": true,
+   "sayfa": "Age of Gladiators II: Rome",
+   "tarih": "2026-12-07"
+  },
+  "783840": {
+   "bulundu": true,
+   "sayfa": "Lakeview Valley",
+   "tarih": "2026-12-07"
+  },
+  "784080": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "MechWarrior 5: Mercenaries",
+   "tarih": "2026-12-07"
+  },
+  "784150": {
+   "bulundu": true,
+   "sayfa": "Workers & Resources: Soviet Republic",
+   "tarih": "2026-12-07"
+  },
+  "787480": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Phoenix Wright: Ace Attorney Trilogy",
+   "tarih": "2026-12-07"
+  },
+  "787860": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GIANTS Engine 8",
+   "sayfa": "Farming Simulator 19",
+   "tarih": "2026-12-07"
+  },
+  "788100": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Neon Abyss",
+   "tarih": "2026-12-07"
+  },
+  "7940": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "794260": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "799600": {
+   "bulundu": true,
+   "sayfa": "Cosmoteer: Starship Architect & Commander",
+   "tarih": "2026-12-07"
+  },
+  "80": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GoldSrc",
+   "sayfa": "Counter-Strike: Condition Zero",
+   "tarih": "2026-12-07"
+  },
+  "805550": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Assetto Corsa Competizione",
+   "tarih": "2026-12-07"
+  },
+  "812140": {
+   "bulundu": true,
+   "motor": "AnvilNext",
+   "sayfa": "Assassin's Creed Odyssey",
+   "tarih": "2026-12-07"
+  },
+  "813230": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "sayfa": "Animal Well",
+   "tarih": "2026-12-07"
+  },
+  "813630": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Supraland",
+   "tarih": "2026-12-07"
+  },
+  "813780": {
+   "bulundu": true,
+   "motor": "Genie",
+   "sayfa": "Age of Empires II: Definitive Edition",
+   "tarih": "2026-12-07"
+  },
+  "814380": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "814540": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "RPG Maker",
+   "sayfa": "Changed",
+   "tarih": "2026-12-07"
+  },
+  "815370": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Green Hell",
+   "tarih": "2026-12-07"
+  },
+  "8190": {
+   "bulundu": true,
+   "motor": "Avalanche Engine 2.0",
+   "sayfa": "Just Cause 2",
+   "tarih": "2026-12-07"
+  },
+  "823130": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Totally Accurate Battlegrounds",
+   "tarih": "2026-12-07"
+  },
+  "823500": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Boneworks",
+   "tarih": "2026-12-07"
+  },
+  "824270": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "834910": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Atlas",
+   "tarih": "2026-12-07"
+  },
+  "835960": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Talos Principle 2",
+   "tarih": "2026-12-07"
+  },
+  "837470": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Untitled Goose Game",
+   "tarih": "2026-12-07"
+  },
+  "838350": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "843380": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Super Animal Royale",
+   "tarih": "2026-12-07"
+  },
+  "844870": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "KurtzPel",
+   "tarih": "2026-12-07"
+  },
+  "845070": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "The Awesome Adventures of Captain Spirit",
+   "tarih": "2026-12-07"
+  },
+  "847370": {
+   "bulundu": true,
+   "motor": "Insomniac Engine",
+   "sayfa": "Sunset Overdrive",
+   "tarih": "2026-12-07"
+  },
+  "848450": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Subnautica: Below Zero",
+   "tarih": "2026-12-07"
+  },
+  "8500": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Trinity",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "EVE Online",
+   "tarih": "2026-12-07"
+  },
+  "850190": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Goat Simulator 3",
+   "tarih": "2026-12-07"
+  },
+  "851100": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Mogura Engine 2",
+   "sayfa": "Touhou Luna Nights",
+   "tarih": "2026-12-07"
+  },
+  "851850": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Dragon Ball Z: Kakarot",
+   "tarih": "2026-12-07"
+  },
+  "858210": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "GameMaker",
+   "sayfa": "Nova Drift",
+   "tarih": "2026-12-07"
+  },
+  "858810": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dawn of Man",
+   "tarih": "2026-12-07"
+  },
+  "858820": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Tribes of Midgard",
+   "tarih": "2026-12-07"
+  },
+  "880940": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Pummel Party",
+   "tarih": "2026-12-07"
+  },
+  "881020": {
+   "bulundu": true,
+   "motor": "Platinum Engine",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Granblue Fantasy: Relink",
+   "tarih": "2026-12-07"
+  },
+  "881100": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "motor": "Falling Everything Engine",
+   "sayfa": "Noita",
+   "tarih": "2026-12-07"
+  },
+  "883710": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "8850": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2.5",
+   "sayfa": "BioShock 2",
+   "tarih": "2026-12-07"
+  },
+  "8870": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "BioShock Infinite",
+   "tarih": "2026-12-07"
+  },
+  "892970": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Valheim",
+   "tarih": "2026-12-07"
+  },
+  "8930": {
+   "bulundu": true,
+   "motor": "LORE",
+   "sayfa": "Sid Meier's Civilization V",
+   "tarih": "2026-12-07"
+  },
+  "8980": {
+   "bulundu": false,
+   "tarih": "2026-12-07"
+  },
+  "899770": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Last Epoch",
+   "tarih": "2026-12-07"
+  },
+  "916440": {
+   "bulundu": true,
+   "motor": "RD3D",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Anno 1800",
+   "tarih": "2026-12-07"
+  },
+  "933110": {
+   "bulundu": true,
+   "motor": "BANG!",
+   "sayfa": "Age of Empires III: Definitive Edition",
+   "tarih": "2026-12-07"
+  },
+  "934700": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Dead Island 2",
+   "tarih": "2026-12-07"
+  },
+  "945360": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Among Us",
+   "tarih": "2026-12-07"
+  },
+  "949230": {
+   "bulundu": true,
+   "motor": "Unity",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Cities: Skylines II",
+   "tarih": "2026-12-07"
+  },
+  "960090": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Bloons TD 6",
+   "tarih": "2026-12-07"
+  },
+  "962130": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Grounded",
+   "tarih": "2026-12-07"
+  },
+  "976730": {
+   "bulundu": true,
+   "motor": "Halo Engine",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Halo: The Master Chief Collection",
+   "tarih": "2026-12-07"
+  },
+  "977400": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cell to Singularity - Evolution Never Ends",
+   "tarih": "2026-12-07"
+  },
+  "977950": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "A Dance of Fire and Ice",
+   "tarih": "2026-12-07"
+  },
+  "9900": {
+   "bulundu": true,
+   "motor": "Cryptic Engine",
+   "sayfa": "Star Trek Online",
+   "tarih": "2026-12-07"
+  },
+  "990080": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Hogwarts Legacy",
+   "tarih": "2026-12-07"
+  },
+  "99900": {
+   "bulundu": true,
+   "motor": "LWJGL",
+   "sayfa": "Spiral Knights",
+   "tarih": "2026-12-07"
+  }
+ }
+}

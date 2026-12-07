@@ -111,6 +111,8 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "ISLENEN", self.yollar["islenen"]),
                   mock.patch.object(Y, "BUTCE", self.yollar["butce"]),
                   mock.patch.object(Y, "HATALAR", self.yollar["hatalar"]),
+                  mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming"}),
+                  mock.patch.object(Y, "KANAL_TUR", {}),
                   mock.patch.object(Y, "YouTube", SahteYT), mock.patch.object(Y, "Gemini", SahteGemini),
                   mock.patch.dict(os.environ, {"YT_API_KEY": "sahte", "GEMINI_API_KEY": "sahte"})):
             p.start()
@@ -439,6 +441,23 @@ class Akis(unittest.TestCase):
         with open(ozet, encoding="utf-8") as f:
             self.assertIn("Gemini'ye giden istek: 1 (başarılı 1)", f.read())
 
+    def test_populer_kalibresiz_oyun_onceligi(self):
+        """Aynı sayfadaki videolardan önce kalibrasyonsuz en popüler oyun okunur."""
+        v_kalibreli = video_bolumlu("vk", [(30, "1080p Ultra")], 400, baslik="RTX 3060 | Kalibreli Oyun")
+        v_az_pop = video_bolumlu("va", [(30, "1080p Ultra")], 400, baslik="RTX 3060 | Az Populer")
+        v_cok_pop = video_bolumlu("vc", [(30, "1080p Ultra")], 400, baslik="RTX 3060 | Cok Populer")
+        oyunlar_sahte = [
+            {"id": 1, "ad": "Kalibreli Oyun", "takma": [], "sira": 0, "k": 1.1},
+            {"id": 2, "ad": "Cok Populer", "takma": [], "sira": 5},
+            {"id": 3, "ad": "Az Populer", "takma": [], "sira": 200},
+        ]
+        SahteYT.sayfalar = [["vk", "va", "vc"]]
+        SahteYT.videolar = {"vk": v_kalibreli, "va": v_az_pop, "vc": v_cok_pop}
+        gercek_oku = Y._oku
+        with mock.patch.object(Y, "_oku", side_effect=lambda p, b=None: oyunlar_sahte if str(p).endswith("oyunlar.json") else gercek_oku(p, b)):
+            self.calistir(adet=1)
+        self.assertEqual(self.oku("islenen", []), ["vc"], "önce kalibrasyonsuz ve sırası en önde olan Cok Populer seçilmeli")
+
 
 def http_hata(kod, kota=None):
     govde = {"error": {"message": "busy", "details": [{"violations": [{"quotaId": kota}]}] if kota else []}}
@@ -477,6 +496,13 @@ class IsAkislari(unittest.TestCase):
         self.assertIn("steps.oku.outputs.yeni_olcum != '0'", self.yt)
         self.assertIn("gonderildi=true", self.yt)
         self.assertIn("actions: write", self.yt)
+
+    def test_ekli_kanallar_gecerli_uc_kimligi(self):
+        self.assertGreaterEqual(len(Y.KANALLAR), 3)
+        for cid, ad in Y.KANALLAR.items():
+            self.assertRegex(cid, r"^UC[A-Za-z0-9_-]{22}$", ad)
+        for cid in Y.KANAL_TUR:
+            self.assertIn(cid, Y.KANALLAR)
 
 
 class Olcekleme(unittest.TestCase):
