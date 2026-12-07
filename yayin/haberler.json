@@ -1,7 +1,93 @@
 {
  "sema": 1,
- "tarih": "2026-12-06",
+ "tarih": "2026-12-07",
  "haberler": [
+  {
+   "id": "steam-1851095567586660",
+   "tur": "oyun",
+   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567586660",
+   "tarih": 1796635541,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "G.T.I. Security | Notice of penalties for violations",
+     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
+    },
+    "tr": {
+     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
+    },
+    "es": {
+     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
+     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
+    },
+    "pt": {
+     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
+     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
+    },
+    "de": {
+     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
+     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
+    },
+    "fr": {
+     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
+     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
+    },
+    "ru": {
+     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
+     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567585496",
+   "tur": "oyun",
+   "baslik": "Steam Topluluğu Öğeleri!",
+   "ozet": "Başlık zaten her şeyi açıklıyor! Kartlarda Edmango’nun hazırladığı 5 adet güzel sanat eseri yer alıyor; umarız beğenirsiniz! Kartları aldığınızda, Steam üzerinden sanat eserlerinin tam halini görebileceksiniz. Ayrıca…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567585496",
+   "tarih": 1796594852,
+   "kaynak": "Selkie's Salvage&Co.",
+   "oyunId": 4984870,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Steam Community Items!",
+     "ozet": "The title is pretty self explanatory! The cards feature 5 lovely artworks made by Edmango , we hope you'll like them! Once you get the cards themselves, you'll be able to look at the full artwork through Steam. There are also…"
+    },
+    "tr": {
+     "baslik": "Steam Topluluğu Öğeleri!",
+     "ozet": "Başlık zaten her şeyi açıklıyor! Kartlarda Edmango’nun hazırladığı 5 adet güzel sanat eseri yer alıyor; umarız beğenirsiniz! Kartları aldığınızda, Steam üzerinden sanat eserlerinin tam halini görebileceksiniz. Ayrıca…"
+    },
+    "es": {
+     "baslik": "¡Objetos de la comunidad de Steam!",
+     "ozet": "¡El título lo dice todo! Las tarjetas incluyen 5 preciosas ilustraciones creadas por Edmango; ¡esperamos que te gusten! Cuando tengas las tarjetas, podrás ver las ilustraciones completas a través de Steam. También hay…"
+    },
+    "pt": {
+     "baslik": "Itens da Comunidade do Steam!",
+     "ozet": "O título já diz tudo! Os cartões trazem 5 lindas ilustrações criadas por Edmango; esperamos que você goste delas! Assim que receber os cartões, você poderá ver as ilustrações completas pelo Steam. Há também…"
+    },
+    "de": {
+     "baslik": "Steam-Community-Gegenstände!",
+     "ozet": "Der Titel spricht eigentlich schon für sich! Auf den Karten sind 5 wunderschöne Kunstwerke von Edmango zu sehen – wir hoffen, sie gefallen euch! Sobald ihr die Karten erhalten habt, könnt ihr euch die Kunstwerke in voller Größe über Steam ansehen. Außerdem gibt es…"
+    },
+    "fr": {
+     "baslik": "Objets de la communauté Steam !",
+     "ozet": "Le titre parle de lui-même ! Les cartes présentent 5 superbes illustrations réalisées par Edmango, nous espérons qu'elles vous plairont ! Une fois que vous aurez reçu les cartes, vous pourrez découvrir les illustrations dans leur intégralité sur Steam. Il y a également…"
+    },
+    "ru": {
+     "baslik": "Предметы из сообщества Steam!",
+     "ozet": "Название говорит само за себя! На открытках изображены 5 прекрасных иллюстраций, созданных Edmango — надеемся, они вам понравятся! Как только вы получите сами открытки, вы сможете посмотреть полную версию иллюстраций в Steam. Кроме того…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851095567584673",
    "tur": "oyun",
@@ -5060,92 +5146,6 @@
     "ru": {
      "baslik": "Номинируйте игру «Phantom Blade Zero» на премию Steam Awards 2026 года",
      "ozet": "Игроки Steam, начался прием номинаций на премию Steam Awards 2026! ⚔️ Мы будем рады, если вы учтёте игру «Phantom Blade Zero» при выборе номинантов. Спасибо, что играете в нашу игру и поддерживаете нас! Проголосуйте за нас прямо сейчас 👉"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852980892",
-   "tur": "oyun",
-   "baslik": "2026 Steam Ödülleri adaylığı!",
-   "ozet": "Escape from Tarkov’un piyasaya sürülmesinden ve Steam’de yayınlanmasından bu yana tam bir yıl geçti. O zamandan beri pek çok şey oldu: yeni bir konum ve hikâye bölümü, sezonluk sistemin devreye girmesi, sayısız oyun ve teknik…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852980892",
-   "tarih": 1795608081,
-   "kaynak": "Escape from Tarkov",
-   "oyunId": 3932890,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "2026 Steam Awards nomination!",
-     "ozet": "A full year has passed since the release of Escape from Tarkov and its launch on Steam. A lot has happened since then: a new location and story chapter, the launch of the seasonal system, numerous gameplay and technical…"
-    },
-    "tr": {
-     "baslik": "2026 Steam Ödülleri adaylığı!",
-     "ozet": "Escape from Tarkov’un piyasaya sürülmesinden ve Steam’de yayınlanmasından bu yana tam bir yıl geçti. O zamandan beri pek çok şey oldu: yeni bir konum ve hikâye bölümü, sezonluk sistemin devreye girmesi, sayısız oyun ve teknik…"
-    },
-    "es": {
-     "baslik": "¡Nominación a los Premios Steam 2026!",
-     "ozet": "Ha pasado un año entero desde el lanzamiento de Escape from Tarkov y su llegada a Steam. Han pasado muchas cosas desde entonces: una nueva ubicación y un nuevo capítulo de la historia, la puesta en marcha del sistema de temporadas, numerosas mejoras en la jugabilidad y aspectos técnicos…"
-    },
-    "pt": {
-     "baslik": "Indicação ao Steam Awards 2026!",
-     "ozet": "Já se passou um ano inteiro desde o lançamento de Escape from Tarkov e sua estreia no Steam. Muita coisa aconteceu desde então: um novo local e um novo capítulo da história, o lançamento do sistema sazonal, inúmeras mudanças na jogabilidade e técnicas…"
-    },
-    "de": {
-     "baslik": "Nominierung für die Steam Awards 2026!",
-     "ozet": "Seit der Veröffentlichung von „Escape from Tarkov“ und dem Start auf Steam ist nun ein ganzes Jahr vergangen. Seitdem ist viel passiert: ein neuer Schauplatz und ein neues Story-Kapitel, die Einführung des Saison-Systems, zahlreiche Änderungen am Gameplay und an der Technik…"
-    },
-    "fr": {
-     "baslik": "Nomination aux Steam Awards 2026 !",
-     "ozet": "Une année entière s'est écoulée depuis la sortie d'Escape from Tarkov et son lancement sur Steam. Beaucoup de choses se sont passées depuis : un nouveau lieu et un nouveau chapitre de l'histoire, le lancement du système saisonnier, de nombreuses améliorations au niveau du gameplay et des aspects techniques…"
-    },
-    "ru": {
-     "baslik": "Номинация на премию Steam Awards 2026!",
-     "ozet": "Прошел целый год с момента выхода игры «Escape from Tarkov» и её запуска в Steam. С тех пор произошло многое: появились новая локация и новая глава сюжета, была введена система сезонов, а также были реализованы многочисленные игровые и технические…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852980286",
-   "tur": "oyun",
-   "baslik": "[Bakım Duyurusu] Planlı Bakım – 26 Kasım",
-   "ozet": "Herkese merhaba! DPS’nin sorunsuz bir şekilde çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 26 Kasım…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852980286",
-   "tarih": 1795595692,
-   "kaynak": "DPS: Desktop Pension Squad",
-   "oyunId": 5135440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "[Maintenance Notice] Scheduled Maintenance – November 26",
-     "ozet": "Hey everyone! We'll be performing server maintenance tomorrow to help keep DPS running smoothly. The game will be unavailable during maintenance, so please check the schedule below. ■ Maintenance Schedule Date & Time: November 26…"
-    },
-    "tr": {
-     "baslik": "[Bakım Duyurusu] Planlı Bakım – 26 Kasım",
-     "ozet": "Herkese merhaba! DPS’nin sorunsuz bir şekilde çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 26 Kasım…"
-    },
-    "es": {
-     "baslik": "[Aviso de mantenimiento] Mantenimiento programado – 26 de noviembre",
-     "ozet": "¡Hola a todos! Mañana realizaremos tareas de mantenimiento en el servidor para garantizar el buen funcionamiento de DPS. El juego no estará disponible durante el mantenimiento, así que consultad el horario que aparece a continuación. ■ Horario de mantenimiento Fecha y hora: 26 de noviembre…"
-    },
-    "pt": {
-     "baslik": "[Aviso de manutenção] Manutenção programada – 26 de novembro",
-     "ozet": "Olá a todos! Amanhã realizaremos uma manutenção no servidor para garantir o bom funcionamento do DPS. O jogo ficará indisponível durante a manutenção, portanto, verifiquem a programação abaixo. ■ Programação da manutenção Data e horário: 26 de novembro…"
-    },
-    "de": {
-     "baslik": "[Wartungshinweis] Geplante Wartungsarbeiten – 26. November",
-     "ozet": "Hallo zusammen! Morgen führen wir Serverwartungsarbeiten durch, um einen reibungslosen Betrieb von DPS zu gewährleisten. Während der Wartungsarbeiten ist das Spiel nicht verfügbar. Bitte beachtet den unten stehenden Zeitplan. ■ Zeitplan für die Wartungsarbeiten Datum und Uhrzeit: 26. November…"
-    },
-    "fr": {
-     "baslik": "[Avis de maintenance] Maintenance programmée – 26 novembre",
-     "ozet": "Salut à tous ! Nous allons effectuer une maintenance des serveurs demain afin d'assurer le bon fonctionnement de DPS. Le jeu ne sera pas accessible pendant la maintenance ; veuillez donc consulter le calendrier ci-dessous. ■ Calendrier de maintenance Date et heure : 26 novembre…"
-    },
-    "ru": {
-     "baslik": "[Уведомление о техническом обслуживании] Плановое техническое обслуживание — 26 ноября",
-     "ozet": "Привет всем! Завтра мы проведем техническое обслуживание серверов, чтобы обеспечить бесперебойную работу DPS. Во время технического обслуживания игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с расписанием ниже. ■ Расписание технического обслуживания Дата и время: 26 ноября…"
     }
    },
    "ceviri": true
