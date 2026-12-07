@@ -1,6 +1,7 @@
 # Kaldırır Mı? - YouTube benchmark videolarından FPS okuma (deneme)
-# Her gün 08:17 UTC'de (Türkiye 11:17) çalışır: Gemini'nin ücretsiz günlük sınırı Pasifik saatiyle gece yarısı
-# (kışın 08:00, yazın 07:00 UTC) sıfırlanır, böylece günün hakkı ilk iş burada kullanılır. Her "Günlük güncelleme"
+# Her gün 11:17 ve 17:17 UTC'de (Türkiye 14:17 ve 20:17) çalışır: Gemini'nin ücretsiz günlük sınırı Pasifik
+# saatiyle gece yarısı (kışın 08:00, yazın 07:00 UTC) sıfırlandığı için yoğun sıfırlanma saatinin dışında çalışır;
+# ilkinde geçici sunucu yoğunluğu olursa ikincisi kalan hakkı dener. Her "Günlük güncelleme"
 # bittiğinde de çalışır (GitHub'ın zamanlayıcısı bazen hiç çalışmıyor); o gün sınır daha önce dolduysa iş
 # hiç istek atmadan, hatasız biter (data/youtube/butce.json "dolu"). Elle de çalıştırılabilir:
 # Actions > "YouTube FPS" > Run workflow.
@@ -16,7 +17,8 @@ on:
     workflows: ["Günlük güncelleme"]
     types: [completed]
   schedule:
-    - cron: "17 8 * * *"      # 08:17 UTC = 11:17 Türkiye (Gemini sınırı 08:00 UTC'de sıfırlanır)
+    - cron: "17 11 * * *"     # 11:17 UTC = 14:17 Türkiye (sıfırlanma yoğunluğu dışında ilk deneme)
+    - cron: "17 17 * * *"     # 17:17 UTC = 20:17 Türkiye (yoğunlukta yarım kalırsa ikinci deneme)
   workflow_dispatch:
     inputs:
       adet:

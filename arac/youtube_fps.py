@@ -78,6 +78,7 @@ ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bö
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
 EN_FAZLA_DENEME = 2                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir, sonra video bırakılır
+EN_FAZLA_GECICI = 2                # arka arkaya bu kadar video geçici sunucu hatası verirse çalıştırma durur
 LOW1_ALT_ORAN = 0.20              # low1 < fps x bu oran ya da low1 > fps ise okuma hatası sayılır, kaydedilmez
 LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
               "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
@@ -620,11 +621,18 @@ class Gemini:
                 if deneme >= EN_FAZLA_DENEME:
                     if e.code == 429:
                         raise LimitDoldu(ayrinti) from e
-                    raise GeminiHatasi(f"HTTP {e.code}, {deneme} denemede de olmadı: {ayrinti}"[:200]) from e
+                    raise GeciciHata(f"HTTP {e.code}, {deneme} denemede de olmadı: {ayrinti}"[:200]) from e
                 m = re.search(r"tekrar dene: (\d+(?:\.\d+)?)s", ayrinti)
                 bekle = min(120, int(float(m.group(1))) + 2) if m else 20
                 print(f"   {bekle} sn bekleniyor...", flush=True)
                 time.sleep(bekle)
+            except (TimeoutError, urllib.error.URLError) as e:
+                print(f"   {model}: {e}", flush=True)
+                deneme += 1
+                if deneme >= EN_FAZLA_DENEME:
+                    raise GeciciHata(f"{e}, {deneme} denemede de olmadı"[:200]) from e
+                print("   20 sn bekleniyor...", flush=True)
+                time.sleep(20)
         self.basarili += 1
         time.sleep(ISTEK_ARASI)
         return cevap_coz(r)
@@ -729,6 +737,10 @@ class LimitDoldu(Exception):
 
 class GeminiHatasi(Exception):
     """Gemini'den kullanılabilir cevap alınamadı (meşgul, boş ya da beklenmedik cevap). Video başarısız sayılır."""
+
+
+class GeciciHata(GeminiHatasi):
+    """Sunucu yoğunluğu (5xx), zaman aşımı veya ağ hatası; videonun kendi suçu sayılmaz."""
 
 
 def cevap_coz(r):
@@ -913,7 +925,7 @@ def video_oku(gem, p, kanal_id, bugun):
     hata: video başarısız sayılacaksa nedeni · limit: Gemini sınırı dolduysa Google'ın mesajı.
     Numara hatasında videonun bu çalıştırmadaki BÜTÜN ölçümleri atılır; sınır ya da başka bir hatada
     önceki grupların doğrulanmış ölçümleri kalır."""
-    s = {"kayitlar": [], "adlar": {}, "satirlar": [], "hata": None, "limit": None}
+    s = {"kayitlar": [], "adlar": {}, "satirlar": [], "hata": None, "limit": None, "gecici": False}
     cok_gpu = False
     for grup in p["gruplar"]:
         try:
@@ -934,6 +946,10 @@ def video_oku(gem, p, kanal_id, bugun):
                     return s
         except LimitDoldu as e:
             s["limit"] = str(e)
+            break
+        except GeciciHata as e:
+            s["hata"] = f"Gemini hatası: {e}"[:200]
+            s["gecici"] = True
             break
         except Exception as e:  # noqa: BLE001  ağ / Gemini / bozuk cevap
             s["hata"] = f"Gemini hatası: {e}"[:200]
@@ -1042,7 +1058,7 @@ def cpu_video_plani(v, kanal_id, esl, olculen_cpu):
 
 def cpu_video_oku(gem, p, kanal_id, bugun, esl):
     """CPU karşılaştırma planının bölümlerini yan yana paneller halinde okur."""
-    s = {"kayitlar": [], "adlar": {}, "satirlar": [], "hata": None, "limit": None}
+    s = {"kayitlar": [], "adlar": {}, "satirlar": [], "hata": None, "limit": None, "gecici": False}
     izinli = set(p["cpular"])
     for grup in p["gruplar"]:
         try:
@@ -1053,6 +1069,10 @@ def cpu_video_oku(gem, p, kanal_id, bugun, esl):
                 return s
         except LimitDoldu as e:
             s["limit"] = str(e)
+            break
+        except GeciciHata as e:
+            s["hata"] = f"Gemini hatası: {e}"[:200]
+            s["gecici"] = True
             break
         except Exception as e:  # noqa: BLE001
             s["hata"] = f"Gemini hatası: {e}"[:200]
@@ -1154,7 +1174,7 @@ def calistir(adet=3):
     rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`)", ""]
     atlanan = []
     yeni = []
-    okunan, dur = 0, False   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
+    okunan, dur, ardisik_gecici = 0, False, 0   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
     # Sıra: önce GPU kanalları (oyun katsayısı k için öncelikli), sonra CPU karşılaştırma kanalları
     for kanal_id in sorted(KANALLAR, key=lambda k: KANAL_TUR.get(k, "gpu") == "cpu"):
         kanal_tur = KANAL_TUR.get(kanal_id, "gpu")
@@ -1228,12 +1248,25 @@ def calistir(adet=3):
                     dur = True
                     break
                 if s["hata"]:
-                    h = hatalar.setdefault(vid, {"sayi": 0})
-                    h.update(sayi=h["sayi"] + 1, son=bugun, neden=s["hata"])
-                    rapor.append(f"| — | {s['hata']} — başarısız {h['sayi']}/{EN_FAZLA_HATA}"
-                                 + (", video kalıcı olarak atlanacak" if h["sayi"] >= EN_FAZLA_HATA else "")
-                                 + " | | | |")
+                    if s.get("gecici"):
+                        ardisik_gecici += 1
+                        rapor.append(f"| — | {s['hata']} (geçici sunucu hatası, videoya yazılmadı) | | | |")
+                        if ardisik_gecici >= EN_FAZLA_GECICI:
+                            rapor.append(
+                                f"| — | Arka arkaya {ardisik_gecici} videoda geçici sunucu hatası; kota korunarak "
+                                "sonraki çalıştırmaya bırakıldı | | | |"
+                            )
+                            dur = True
+                            break
+                    else:
+                        ardisik_gecici = 0
+                        h = hatalar.setdefault(vid, {"sayi": 0})
+                        h.update(sayi=h["sayi"] + 1, son=bugun, neden=s["hata"])
+                        rapor.append(f"| — | {s['hata']} — başarısız {h['sayi']}/{EN_FAZLA_HATA}"
+                                     + (", video kalıcı olarak atlanacak" if h["sayi"] >= EN_FAZLA_HATA else "")
+                                     + " | | | |")
                 else:
+                    ardisik_gecici = 0
                     islenen.add(vid)
                     hatalar.pop(vid, None)
             if dur or kanal_dur:

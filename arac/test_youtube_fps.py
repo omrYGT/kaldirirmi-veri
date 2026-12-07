@@ -304,10 +304,20 @@ class Akis(unittest.TestCase):
         g = self.gercek_gemini_ile([http_hata(503), http_hata(503), gemini_yaniti])
         self.assertEqual(g, ["ana", "yedek", "ana"], "v için 2 deneme (ikincisi yedek), sonra w")
         h = self.oku("hatalar", {})
-        self.assertEqual(h["v"]["sayi"], 1)
-        self.assertIn("503", h["v"]["neden"])
+        self.assertNotIn("v", h, "geçici 503 hatası videonun kalıcı hata sayacına yazılmamalı")
         self.assertEqual(self.oku("islenen", []), ["w"])
         self.assertIn("Gemini'ye giden istek: 3 (başarılı 1)", self.rapor)
+
+    def test_arka_arkaya_iki_gecici_hatada_calistirma_durur(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v", "w", "x"]], {"v": video("v"), "w": video("w"), "x": video("x")}
+        g = self.gercek_gemini_ile([
+            http_hata(503), http_hata(503),
+            TimeoutError("The read operation timed out"), TimeoutError("The read operation timed out"),
+            gemini_yaniti,
+        ], adet=3)
+        self.assertEqual(g, ["ana", "yedek", "ana", "yedek"], "arka arkaya 2 geçici hatada x hiç denenmemeli")
+        self.assertEqual(self.oku("hatalar", {}), {})
+        self.assertFalse(self.oku("butce", {}).get("dolu", False))
 
     def test_503ten_sonra_ikinci_deneme_basarili(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
@@ -451,7 +461,8 @@ class IsAkislari(unittest.TestCase):
         cls.gunluk = open(os.path.join(kok, "gunluk.yml"), encoding="utf-8").read()
 
     def test_saat_ve_tetikler(self):
-        self.assertIn('cron: "17 8 * * *"', self.yt, "08:17 UTC = 11:17 Türkiye")
+        self.assertIn('cron: "17 11 * * *"', self.yt, "11:17 UTC = 14:17 Türkiye")
+        self.assertIn('cron: "17 17 * * *"', self.yt, "17:17 UTC = 20:17 Türkiye")
         self.assertNotIn('cron: "17 0 * * *"', self.yt)
         self.assertIn('workflows: ["Günlük güncelleme"]', self.yt, "Günlük güncellemeden sonraki tetik kalmalı")
 
