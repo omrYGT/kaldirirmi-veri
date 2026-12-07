@@ -36,6 +36,11 @@ uygulama_verisi.py bu dosyadaki katsayıyı elle ölçülmüş olanın yerine ku
   (yakinlik = ölçülen FPS / işlemci tavanı; >= 0.9. Kullanıcı grupları zaten toplu: en az 3 cihazın ortancası.)
   data/kalibrasyon_ozeti_son.json: {"degisti": "2026-12-06", "gruplar": [...]}  Supabase'in son cevabı (aynı
   toplu alanlar; cpu_sinirli.json'daki kullanıcı grupları gibi en az 3 cihazın ortancası, cihaz kimliği yok).
+YouTube kanal doğrulaması: referans kanal (zWORMz Gaming) dışındaki kanalların ölçümleri, aynı oyun + ekran
+kartı + ayar (+ çözünürlük, ölçekleme, FG/RT) çakışmalarında referansla karşılaştırılır. En az 3 çakışmada medyan
+fark %15'in altındaysa kanal "dogrulandi", değilse "kontrol"dür; "kontrol" kanalların ölçümleri k'ya girmez.
+Durum her hesapta ölçümlerden yeniden çıkarılır; data/youtube/ayar.json "kanallar" görünür kopyasıdır
+(youtube_fps.py yazar) ve "elle": "dogrulandi" | "kontrol" ile sabitlenebilir.
 """
 import datetime
 import json
@@ -288,19 +293,93 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     return sonuc
 
 
+REFERANS_KANAL = "UCYcVUqtQ0Bjl_h9qyWu969Q"   # zWORMz Gaming: okumaları videolarla elle doğrulanmış referans
+KANAL_FARK = 0.15            # çakışan ölçümlerde referansa medyan uzaklık bunun altındaysa kanal "dogrulandi"
+KANAL_EN_AZ_CAKISMA = 3      # karar için en az bu kadar oyun + kart + ayar çakışması
+
+
+def _cakisma_anahtari(k):
+    """İki kanalın ölçümü bu anahtar aynıysa karşılaştırılabilir (işlemci farklı olabilir)."""
+    if (k.get("durum") not in ("otomatik", "onayli") or k.get("sinirli") or not k.get("fps") or not k.get("oyun_id")
+            or not k.get("gpu") or not k.get("ayar")):
+        return None
+    return (k["oyun_id"], k["gpu"], k["ayar"], k.get("cozunurluk"), k.get("olcekleme"), bool(k.get("fg")),
+            bool(k.get("rt")), bool(k.get("dlss5")))
+
+
+def _medyan(v):
+    s = sorted(v)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def kanal_dogrulamasi(olcumler, kanallar=None, adlar=None):
+    """{kanal: {"durum": "dogrulandi" | "kontrol", "cakisma": n, "medyan_fark": 0.08, ...}}.
+    kanallar: ayar.json'daki eski kayıtlar ("ad" ve "elle" korunur); adlar: {kanal: ad} (youtube_fps.KANALLAR)."""
+    kanallar, adlar = kanallar or {}, adlar or {}
+    fpsler = {}
+    for k in olcumler:
+        a = _cakisma_anahtari(k)
+        if a and k.get("kanal"):
+            fpsler.setdefault(k["kanal"], {}).setdefault(a, []).append(float(k["fps"]))
+    ref = {a: _medyan(v) for a, v in fpsler.get(REFERANS_KANAL, {}).items()}
+    sonuc = {}
+    gorulen = {k["kanal"] for k in olcumler if k.get("kanal")}
+    for kanal in sorted(gorulen | set(kanallar) | set(adlar) | {REFERANS_KANAL}):
+        eski = kanallar.get(kanal) if isinstance(kanallar.get(kanal), dict) else {}
+        kayit = {}
+        if adlar.get(kanal) or eski.get("ad"):
+            kayit["ad"] = adlar.get(kanal) or eski["ad"]
+        if kanal == REFERANS_KANAL:
+            kayit.update(durum="dogrulandi", referans=True)
+        else:
+            farklar = [abs(_medyan(v) - ref[a]) / ref[a] for a, v in fpsler.get(kanal, {}).items() if a in ref]
+            medyan = _medyan(farklar) if farklar else None
+            durum = ("dogrulandi" if len(farklar) >= KANAL_EN_AZ_CAKISMA and medyan < KANAL_FARK else "kontrol")
+            if eski.get("elle") in ("dogrulandi", "kontrol"):
+                durum = kayit["elle"] = eski["elle"]
+            kayit.update(durum=durum, cakisma=len(farklar),
+                         medyan_fark=round(medyan, 3) if medyan is not None else None)
+        sonuc[kanal] = kayit
+    return sonuc
+
+
+def kanal_durumlarini_kaydet(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, adlar=None):
+    """ayar.json "kanallar"ı ölçümlerden yeniden yazar (değiştiyse). Dönüş: kanallar sözlüğü."""
+    try:
+        ayar = json.load(open(ayar_yol, encoding="utf-8"))
+        olcumler = json.load(open(olcum_yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    kanallar = kanal_dogrulamasi(olcumler, ayar.get("kanallar"), adlar)
+    if kanallar != ayar.get("kanallar"):
+        ayar["kanallar"] = kanallar
+        with open(ayar_yol, "w", encoding="utf-8") as f:
+            json.dump(ayar, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    return kanallar
+
+
+def dogrulanmis_kanallar(olcumler, kanallar=None):
+    """k'ya girebilecek kanalların kümesi."""
+    return {a for a, v in kanal_dogrulamasi(olcumler, kanallar).items() if v["durum"] == "dogrulandi"}
+
+
 def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
     """data/youtube/olcumler.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
     Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
-    kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış ölçümler."""
+    kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler."""
     try:
-        if not json.load(open(ayar_yol, encoding="utf-8")).get("kalibrasyona_kat"):
+        ayar = json.load(open(ayar_yol, encoding="utf-8"))
+        if not ayar.get("kalibrasyona_kat"):
             return []
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
     except (OSError, ValueError, AttributeError):
         return []
+    dogru = dogrulanmis_kanallar(olcumler, ayar.get("kanallar"))
     gruplar = []
     for k in olcumler:
-        if (k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+        if (k.get("kanal") in dogru and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in AYAR):
             gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],

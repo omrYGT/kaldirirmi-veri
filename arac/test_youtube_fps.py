@@ -105,8 +105,9 @@ class Akis(unittest.TestCase):
         self.gecici = tempfile.TemporaryDirectory()
         k = self.gecici.name
         self.yollar = {ad: os.path.join(k, ad + ".json")
-                       for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme")}
+                       for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar")}
         for p in (mock.patch.object(Y, "OLCUMLER", self.yollar["olcumler"]),
+                  mock.patch.object(Y, "AYAR_DOSYA", self.yollar["ayar"]),
                   mock.patch.object(Y, "OLCEKLEME", self.yollar["olcekleme"]),
                   mock.patch.object(Y, "ISLENEN", self.yollar["islenen"]),
                   mock.patch.object(Y, "BUTCE", self.yollar["butce"]),
@@ -150,6 +151,19 @@ class Akis(unittest.TestCase):
         yt, _ = self.calistir(adet=3)
         self.assertEqual(len(yt.sayfa_istekleri), Y.EN_FAZLA_SAYFA)
         self.assertEqual(yt.detay_istekleri, [])
+
+    def test_kanal_durumlari_ayar_dosyasina_yazilir(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True})
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", "UCyeni": "Yeni Kanal"}):
+            self.calistir()
+        ayar = self.oku("ayar", {})
+        self.assertTrue(ayar["kalibrasyona_kat"])
+        self.assertEqual(ayar["kanallar"]["UCYcVUqtQ0Bjl_h9qyWu969Q"],
+                         {"ad": "zWORMz Gaming", "durum": "dogrulandi", "referans": True})
+        self.assertEqual(ayar["kanallar"]["UCyeni"],
+                         {"ad": "Yeni Kanal", "durum": "kontrol", "cakisma": 0, "medyan_fark": None})
+        self.assertIn("Yeni Kanal: kontrol (0 çakışma)", self.rapor)
 
     def test_yedi_bolum_iki_istekte_okunur(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v", bolum_sayisi=7)}
@@ -852,7 +866,7 @@ class CpuVideolari(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             yollar = {ad: os.path.join(td, ad + ".json")
-                      for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme")}
+                      for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar")}
             Y._yaz(yollar["butce"], {
                 "tarih": Y.kota_gunu(), "saniye": 0,
                 "cpu_saniye": Y.CPU_GUNLUK_SANIYE, "cpu_istek": 0,
@@ -863,6 +877,7 @@ class CpuVideolari(unittest.TestCase):
             with mock.patch.object(Y, "KANALLAR", {"UC_CPU": "Test CPU"}), \
                  mock.patch.object(Y, "KANAL_TUR", {"UC_CPU": "cpu"}), \
                  mock.patch.object(Y, "OLCUMLER", yollar["olcumler"]), \
+                 mock.patch.object(Y, "AYAR_DOSYA", yollar["ayar"]), \
                  mock.patch.object(Y, "OLCEKLEME", yollar["olcekleme"]), \
                  mock.patch.object(Y, "ISLENEN", yollar["islenen"]), \
                  mock.patch.object(Y, "BUTCE", yollar["butce"]), \

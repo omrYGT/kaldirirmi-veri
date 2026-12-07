@@ -166,11 +166,21 @@ class Veri:
         return tablo.get(self.eski.get(ad, ad)) if ad else None
 
 
-def kalibrasyon_kaynagi(olcumler, haric=True):
+def kayitli_kanallar(yol=TK.YT_AYAR):
+    """data/youtube/ayar.json "kanallar" (ad ve "elle" sabitlemesi için)."""
+    try:
+        return json.load(open(yol, encoding="utf-8")).get("kanallar") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def kalibrasyon_kaynagi(olcumler, haric=True, kanallar=None):
     """topluluk_kalibrasyon.youtube_gruplari'nın seçtiği ölçümler (aynı koşul; test_geri_test kontrol eder).
-    haric: yanlış oyuna eşleşmiş videolar (HARIC_VIDEO) çıkarılır; False iken üretimdeki seçimin aynısı."""
+    haric: yanlış oyuna eşleşmiş videolar (HARIC_VIDEO) çıkarılır; False iken üretimdeki seçimin aynısı.
+    kanallar: ayar.json "kanallar" (None: dosyadan); doğrulanmamış ("kontrol") kanalların ölçümleri girmez."""
+    dogru = TK.dogrulanmis_kanallar(olcumler, kayitli_kanallar() if kanallar is None else kanallar)
     return [k for k in olcumler
-            if (not (haric and k.get("video") in HARIC_VIDEO) and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+            if (not (haric and k.get("video") in HARIC_VIDEO) and k.get("kanal") in dogru and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli")
                 and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in TK.AYAR)]
@@ -179,9 +189,12 @@ def kalibrasyon_kaynagi(olcumler, haric=True):
 def secim(veri, kontrol=False):
     """-> (değerlendirilecekler, [(ölçüm, dışlanma nedeni)])"""
     durumlar = ONAYLI + (("kontrol",) if kontrol else ())
+    kanal_durumu = TK.kanal_dogrulamasi(veri.olcumler, kayitli_kanallar())
     secilen, dislanan = [], []
     for k in veri.olcumler:
         o = veri.oyun.get(k.get("oyun_id"))
+        kd = kanal_durumu.get(k.get("kanal")) or {}
+        kanal_etiket = f"{kd.get('ad') or k.get('kanal') or '?'} ({kd.get('durum', 'kontrol')})"
         g, c = veri.parca(veri.gpu, k.get("gpu")), veri.parca(veri.cpu, k.get("cpu"))
         if k.get("tur") == "cpu":
             neden = "CPU karşılaştırma ölçümü"
@@ -202,7 +215,7 @@ def secim(veri, kontrol=False):
         elif not o or not g or not c:
             neden = "oyun / ekran kartı / işlemci tanınmadı"
         else:
-            secilen.append({"video": k["video"], "bas": k["bas"], "oyun_id": o["id"], "o": o, "g": g, "c": c,
+            secilen.append({"video": k["video"], "bas": k["bas"], "kanal": k.get("kanal"), "kanal_etiket": kanal_etiket, "oyun_id": o["id"], "o": o, "g": g, "c": c,
                             "ram": k.get("ram") or 16, "ayar": k["ayar"], "coz": k["cozunurluk"],
                             "fps": float(k["fps"])})
             continue
@@ -309,6 +322,8 @@ KIRILIM = (
     ("GPU sınıfı", lambda s: gpu_sinifi(s["g"])),
     ("Laptop / masaüstü", lambda s: "laptop" if s["g"].get("laptop") else "masaüstü"),
     ("Oyun kalibrasyonu", lambda s: "kalibreli (k var)" if s["k"] is not None else "kalibresiz (k yok)"),
+    # "kontrol" kanalların ölçümleri k'ya girmez ama burada değerlendirilir: referansa göre hatası görünür
+    ("Kanal", lambda s: s["kanal_etiket"]),
 )
 
 
@@ -485,6 +500,17 @@ def rapor(veri, kontrol=False):
          f"(olcumler.json'da {len(veri.olcumler)}; \"kontrol\" işaretliler {'dahil' if kontrol else 'hariç'}). "
          f"Kalibrasyon kaynağı: {len(kaynak)} YouTube ölçümü (kullanıcı bildirimi yok). "
          f"Karar için en az {EN_AZ_OLCUM} ölçüm ve {EN_AZ_OYUN} oyun gerekir.", ""]
+    r += ["## Kanallar", "",
+          f"Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az {TK.KANAL_EN_AZ_CAKISMA}) referansa medyan "
+          f"uzaklığı %{TK.KANAL_FARK * 100:.0f}'in altındaysa \"dogrulandi\" olur; \"kontrol\" kanalların ölçümleri k'ya "
+          "girmez (aşağıdaki tablolarda yine değerlendirilir).", "",
+          "| Kanal | Durum | Ölçüm | Çakışma | Medyan fark |", "|---|---|---|---|---|"]
+    for kanal, d in TK.kanal_dogrulamasi(veri.olcumler, kayitli_kanallar()).items():
+        n = sum(k.get("kanal") == kanal for k in veri.olcumler)
+        fark = "—" if d.get("medyan_fark") is None else "%{:.1f}".format(d["medyan_fark"] * 100)
+        r.append(f"| {d.get('ad', kanal)} | {d['durum']}{' (referans)' if d.get('referans') else ''}"
+                 f"{' (elle)' if d.get('elle') else ''} | {n} | {d.get('cakisma', '—')} | {fark} |")
+    r.append("")
     for m, ad in MODLAR.items():
         r += [f"## {ad.capitalize()} ({m})", ""] + kirilim_tablosu(taban[m]) + [""]
 

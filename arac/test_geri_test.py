@@ -66,12 +66,13 @@ class MotorAyni(Ortak):
 
 class KalibrasyonAyni(Ortak):
     def test_kaynak_ve_katsayilar_uretimle_ayni(self):
+        kanallar = G.kayitli_kanallar()
         with tempfile.TemporaryDirectory() as d:
             ayar = os.path.join(d, "ayar.json")
             with open(ayar, "w", encoding="utf-8") as f:
-                json.dump({"kalibrasyona_kat": True}, f)
+                json.dump({"kalibrasyona_kat": True, "kanallar": kanallar}, f)
             gruplar = TK.youtube_gruplari(G.OLCUMLER, ayar)
-        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler, haric=False)
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler, haric=False, kanallar=kanallar)
         self.assertEqual([(k["oyun_id"], k["gpu"], k["ayar"], k["fps"]) for k in kaynak],
                          [(g["oyun_id"], g["gpu"], g["ayar"], g["fps"]) for g in gruplar])
         parcalar = {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()),
@@ -79,6 +80,33 @@ class KalibrasyonAyni(Ortak):
         uretim = TK.katsayilari_hesapla(gruplar, self.oyunlar, parcalar, self.veri.elle)
         self.assertTrue(uretim)
         self.assertEqual(G.katsayilar(self.veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
+
+    def test_kanal_dogrulamasi_uretimle_ayni(self):
+        """İkinci bir kanal, referans ölçümlerinin kopyasıyla (x1.05: doğrulanır, x1.30: kontrol) ve elle
+        sabitlemeyle: geri_test.kalibrasyon_kaynagi = topluluk_kalibrasyon.youtube_gruplari."""
+        ref = [k for k in self.veri.olcumler if k.get("kanal") == TK.REFERANS_KANAL]
+        for carpan, kanallar, girer in ((1.05, {}, True), (1.30, {}, False),
+                                        (1.30, {"UCdiger": {"elle": "dogrulandi"}}, True),
+                                        (1.05, {"UCdiger": {"elle": "kontrol"}}, False)):
+            olcumler = self.veri.olcumler + [{**k, "kanal": "UCdiger", "video": "d-" + k["video"],
+                                              "fps": round(float(k["fps"]) * carpan, 1)} for k in ref]
+            with tempfile.TemporaryDirectory() as d:
+                o, a = os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json")
+                with open(o, "w", encoding="utf-8") as f:
+                    json.dump(olcumler, f)
+                with open(a, "w", encoding="utf-8") as f:
+                    json.dump({"kalibrasyona_kat": True, "kanallar": kanallar}, f)
+                gruplar = TK.youtube_gruplari(o, a)
+            kaynak = G.kalibrasyon_kaynagi(olcumler, haric=False, kanallar=kanallar)
+            self.assertEqual([(k["video"], k["bas"], k["fps"]) for k in kaynak],
+                             [(g["video"], g["bas"], g["fps"]) for g in gruplar], (carpan, kanallar))
+            self.assertEqual(any(k["video"].startswith("d-") for k in kaynak), girer, (carpan, kanallar))
+
+    def test_rapor_kanal_kirilimi(self):
+        metin = G.rapor(self.veri)
+        self.assertIn("## Kanallar", metin)
+        self.assertIn("dogrulandi (referans)", metin)
+        self.assertIn("| Kanal: ", metin)
 
     def test_fps_kilidi_kurali_uretimle_ayni(self):
         """Kalibrasyon kaynağındaki oyunlara yapay FPS kilidi verilir (bazı ölçümler kilide dayanır, bazıları değil):

@@ -50,7 +50,11 @@ import urllib.parse
 import urllib.request
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(KOK, "motor"))
+import topluluk_kalibrasyon as TK  # noqa: E402  (kanal doğrulaması)
+
 KLASOR = os.path.join(KOK, "data", "youtube")
+AYAR_DOSYA = os.path.join(KLASOR, "ayar.json")
 OLCUMLER = os.path.join(KLASOR, "olcumler.json")
 ISLENEN = os.path.join(KLASOR, "islenen2.json")
 BUTCE = os.path.join(KLASOR, "butce.json")
@@ -1301,6 +1305,8 @@ def calistir(adet=3):
     _yaz(BUTCE, butce)
     _yaz(OLCEKLEME, dict(sorted(olc_depo.items(), key=lambda x: int(x[0]))))
     kaydedilen = sum(_olcum_anahtar(k) in eski for k in olcumler)
+    # Kanal doğrulaması: referans dışı kanallar zWORMz ile çapraz kontrol edilene kadar "kontrol" (k'ya girmez)
+    kanallar = TK.kanal_durumlarini_kaydet(OLCUMLER, AYAR_DOSYA, adlar=KANALLAR)
     cikti_yaz(yeni_olcum=kaydedilen)
     if atlanan:
         rapor += ["", f"Atlanan video: {len(atlanan)}" + (" (ilk 20'si)" if len(atlanan) > 20 else "")] + atlanan[:20]
@@ -1309,6 +1315,10 @@ def calistir(adet=3):
                   f"Kalıcı atlanan: {sum(h.get('sayi', 0) >= EN_FAZLA_HATA for h in hatalar.values())} · "
                   f"YouTube kota: {yt.birim} birim · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk",
                "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili})"]
+    if kanallar:
+        rapor += ["", "Kanal doğrulaması: " + ", ".join(
+            f"{d.get('ad', a)}: {d['durum']}" + ("" if d.get("referans") else f" ({d.get('cakisma', 0)} çakışma)")
+            for a, d in kanallar.items())]
     ozet_yaz("\n".join(rapor))
 
 

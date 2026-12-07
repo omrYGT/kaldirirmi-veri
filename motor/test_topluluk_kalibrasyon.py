@@ -187,16 +187,93 @@ class CpuSinirli(unittest.TestCase):
                 json.dump({"kalibrasyona_kat": True}, f)
             with open(olcum, "w", encoding="utf-8") as f:
                 json.dump([
-                    {"tur": "cpu", "grup": "v1:30", "video": "v1", "bas": 30, "oyun_id": 100,
+                    {"tur": "cpu", "grup": "v1:30", "video": "v1", "bas": 30, "oyun_id": 100, "kanal": TK.REFERANS_KANAL,
                      "gpu": "RTX 4090", "cpu": "AMD Ryzen 5 5600", "cozunurluk": 1080, "ayar": "dusuk",
                      "olcekleme": "kapali", "fg": False, "rt": False, "fps": 180.0, "durum": "otomatik"},
-                    {"video": "v2", "bas": 40, "oyun_id": 100, "gpu": "RTX 4060", "cpu": "AMD Ryzen 7 9800X3D",
+                    {"video": "v2", "bas": 40, "oyun_id": 100, "kanal": TK.REFERANS_KANAL,
+                     "gpu": "RTX 4060", "cpu": "AMD Ryzen 7 9800X3D",
                      "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali", "fg": False, "rt": False,
                      "fps": 90.0, "durum": "otomatik"},
                 ], f)
             gruplar = TK.youtube_gruplari(olcum, ayar)
             self.assertEqual(len(gruplar), 1)
             self.assertEqual(gruplar[0]["video"], "v2")
+
+
+class KanalDogrulama(unittest.TestCase):
+    """Referans dışı kanal, zWORMz ile çapraz kontrol edilene kadar ("kontrol") k'ya girmez."""
+    REF = TK.REFERANS_KANAL
+
+    def olcum(self, kanal, oyun, gpu, fps, ayar="yuksek", coz=1080, video=None, **ek):
+        return {"video": video or f"{kanal}-{oyun}-{gpu}-{ayar}-{coz}", "bas": 10, "kanal": kanal, "oyun_id": oyun,
+                "gpu": gpu, "cpu": "AMD Ryzen 7 9800X3D", "cozunurluk": coz, "ayar": ayar, "olcekleme": "kapali",
+                "fg": False, "rt": False, "fps": fps, "durum": "otomatik", **ek}
+
+    def veri(self, carpan, n=3, coz=1080):
+        """Referansta n oyun; "UCdiger" aynı oyun + kart + ayarda referans x carpan, ayrıca çakışmasız 1 ölçüm."""
+        ref = [self.olcum(self.REF, 100 + i, "RTX 4060", 100.0) for i in range(n)]
+        diger = [self.olcum("UCdiger", 100 + i, "RTX 4060", 100.0 * carpan, coz=coz) for i in range(n)]
+        return ref + diger + [self.olcum("UCdiger", 500, "RTX 3060", 70.0)]
+
+    def gruplar(self, olcumler, kanallar=None):
+        with tempfile.TemporaryDirectory() as d:
+            o, a = os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json")
+            json.dump(olcumler, open(o, "w", encoding="utf-8"))
+            json.dump({"kalibrasyona_kat": True, **({"kanallar": kanallar} if kanallar else {})},
+                      open(a, "w", encoding="utf-8"))
+            return TK.youtube_gruplari(o, a)
+
+    def test_referans_her_zaman_dogrulandi_yeni_kanal_kontrol(self):
+        d = TK.kanal_dogrulamasi([self.olcum("UCyeni", 1, "RTX 4060", 60.0)], adlar={"UCyeni": "Yeni"})
+        self.assertEqual(d[self.REF], {"durum": "dogrulandi", "referans": True})
+        self.assertEqual(d["UCyeni"], {"ad": "Yeni", "durum": "kontrol", "cakisma": 0, "medyan_fark": None})
+        self.assertEqual(self.gruplar([self.olcum("UCyeni", 1, "RTX 4060", 60.0)]), [])
+
+    def test_yuzde_15_altinda_dogrulanir_ve_k_ya_girer(self):
+        d = TK.kanal_dogrulamasi(self.veri(1.10))
+        self.assertEqual(d["UCdiger"]["durum"], "dogrulandi")
+        self.assertEqual(d["UCdiger"]["cakisma"], 3)
+        self.assertAlmostEqual(d["UCdiger"]["medyan_fark"], 0.10)
+        kanal_sayisi = {}
+        for g in self.gruplar(self.veri(1.10)):
+            kanal_sayisi[g["video"].split("-")[0]] = kanal_sayisi.get(g["video"].split("-")[0], 0) + 1
+        self.assertEqual(kanal_sayisi, {self.REF: 3, "UCdiger": 4})   # çakışmasız ölçüm de artık girer
+
+    def test_yuzde_15_ve_ustu_ya_da_az_cakisma_kontrol_kalir(self):
+        self.assertEqual(TK.kanal_dogrulamasi(self.veri(1.16))["UCdiger"]["durum"], "kontrol")
+        self.assertEqual(TK.kanal_dogrulamasi(self.veri(0.80))["UCdiger"]["durum"], "kontrol")
+        self.assertEqual(TK.kanal_dogrulamasi(self.veri(1.02, n=2))["UCdiger"]["durum"], "kontrol")
+        self.assertEqual([g for g in self.gruplar(self.veri(1.3)) if g["video"].startswith("UCdiger")], [])
+
+    def test_farkli_cozunurluk_ya_da_onaysiz_olcum_cakisma_sayilmaz(self):
+        self.assertEqual(TK.kanal_dogrulamasi(self.veri(1.0, coz=1440))["UCdiger"]["cakisma"], 0)
+        v = self.veri(1.0)
+        for k in v:
+            if k["kanal"] == "UCdiger":
+                k["durum"] = "kontrol"
+        self.assertEqual(TK.kanal_dogrulamasi(v)["UCdiger"]["cakisma"], 0)
+
+    def test_elle_sabitleme(self):
+        d = TK.kanal_dogrulamasi(self.veri(1.5), {"UCdiger": {"ad": "Diğer", "elle": "dogrulandi"}})
+        self.assertEqual(d["UCdiger"]["durum"], "dogrulandi")
+        self.assertEqual(d["UCdiger"]["ad"], "Diğer")
+        d = TK.kanal_dogrulamasi(self.veri(1.0), {"UCdiger": {"elle": "kontrol"}})
+        self.assertEqual(d["UCdiger"]["durum"], "kontrol")
+
+    def test_kaydet_degismediyse_dokunmaz(self):
+        with tempfile.TemporaryDirectory() as d:
+            o, a = os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json")
+            json.dump(self.veri(1.05), open(o, "w", encoding="utf-8"))
+            json.dump({"kalibrasyona_kat": True, "_aciklama": "x"}, open(a, "w", encoding="utf-8"))
+            k = TK.kanal_durumlarini_kaydet(o, a, adlar={self.REF: "zWORMz Gaming"})
+            ayar = json.load(open(a, encoding="utf-8"))
+            self.assertEqual(ayar["_aciklama"], "x")
+            self.assertEqual(ayar["kanallar"], k)
+            self.assertEqual(k["UCdiger"]["durum"], "dogrulandi")
+            once = os.path.getmtime(a)
+            os.utime(a, (once - 100, once - 100))
+            TK.kanal_durumlarini_kaydet(o, a, adlar={self.REF: "zWORMz Gaming"})
+            self.assertEqual(os.path.getmtime(a), once - 100)
 
 
 class KilitSinirli(unittest.TestCase):
