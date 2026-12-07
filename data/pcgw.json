@@ -54,7 +54,6 @@
   },
   "-5": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "olc": [
     "fsr"
@@ -75,7 +74,6 @@
   },
   "-8": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "olc": [
     "dlss"
@@ -99,21 +97,18 @@
   },
   "10": {
    "bulundu": true,
-   "fpsKilidi": 72,
    "motor": "GoldSrc",
    "sayfa": "Counter-Strike",
    "tarih": "2026-12-07"
   },
   "10090": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "IW engine",
    "sayfa": "Call of Duty: World at War",
    "tarih": "2026-12-07"
   },
   "10150": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Titanium",
    "sayfa": "Prototype",
    "tarih": "2026-12-07"
@@ -165,7 +160,6 @@
   },
   "105600": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "XNA",
    "sayfa": "Terraria",
    "tarih": "2026-12-07"
@@ -210,7 +204,6 @@
   },
   "107100": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "XNA",
    "sayfa": "Bastion",
    "tarih": "2026-12-07"
@@ -268,14 +261,12 @@
   },
   "1089090": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Katana Engine",
    "sayfa": "One Piece: Pirate Warriors 4",
    "tarih": "2026-12-07"
   },
   "1089980": {
    "bulundu": true,
-   "fpsKilidi": 30,
    "motor": "Adobe AIR",
    "sayfa": "The Henry Stickmin Collection",
    "tarih": "2026-12-07"
@@ -357,7 +348,6 @@
   },
   "110800": {
    "bulundu": true,
-   "fpsKilidi": 30,
    "sayfa": "L.A. Noire",
    "tarih": "2026-12-07"
   },
@@ -461,6 +451,7 @@
   "113200": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Capped at 30 FPS",
    "motor": "Flash",
    "sayfa": "The Binding of Isaac",
    "tarih": "2026-12-07"
@@ -567,14 +558,12 @@
   },
   "1150690": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "RPG Maker",
    "sayfa": "OMORI",
    "tarih": "2026-12-07"
   },
   "1151340": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Creation Engine",
    "sayfa": "Fallout 76",
    "tarih": "2026-12-07"
@@ -692,6 +681,7 @@
   "1182620": {
    "bulundu": true,
    "fpsKilidi": 40,
+   "kilitNotu": "60 fps=false: Capped at 40 FPS",
    "motor": "mkxp",
    "sayfa": "Impostor Factory",
    "tarih": "2026-12-07"
@@ -806,7 +796,6 @@
   },
   "12200": {
    "bulundu": true,
-   "fpsKilidi": 30,
    "motor": "Gamebryo",
    "sayfa": "Bully: Scholarship Edition",
    "tarih": "2026-12-07"
@@ -817,7 +806,6 @@
   },
   "1222140": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Detroit: Become Human",
    "tarih": "2026-12-07"
   },
@@ -989,7 +977,6 @@
   },
   "1245620": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Elden Ring",
    "tarih": "2026-12-07"
   },
@@ -1149,7 +1136,6 @@
   },
   "1282730": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Loop Hero",
    "tarih": "2026-12-07"
@@ -1194,6 +1180,7 @@
   "1285670": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "motor": "GameMaker",
    "sayfa": "Post Void",
    "tarih": "2026-12-07"
@@ -1217,7 +1204,6 @@
   },
   "1289310": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "sayfa": "Helltaker",
    "tarih": "2026-12-07"
@@ -1259,7 +1245,6 @@
   },
   "130": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GoldSrc",
    "sayfa": "Half-Life: Blue Shift",
    "tarih": "2026-12-07"
@@ -1338,7 +1323,6 @@
   },
   "1335200": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "sayfa": "Action Taimanin",
    "tarih": "2026-12-07"
@@ -1351,7 +1335,6 @@
   },
   "1337520": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Risk of Rain Returns",
    "tarih": "2026-12-07"
@@ -1414,6 +1397,7 @@
   "1361510": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Game is locked at 60 FPS",
    "motor": "FNA",
    "sayfa": "Teenage Mutant Ninja Turtles: Shredder's Revenge",
    "tarih": "2026-12-07"
@@ -1426,7 +1410,6 @@
   },
   "1364780": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "RE Engine",
    "sayfa": "Street Fighter 6",
    "tarih": "2026-12-07"
@@ -1474,7 +1457,6 @@
   },
   "1382330": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Katana Engine",
    "olc": [
     "dlss",
@@ -1503,6 +1485,7 @@
   "1390350": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "60 fps=true: Capped at 60 FPS",
    "motor": "GameMaker",
    "sayfa": "Webbed",
    "tarih": "2026-12-07"
@@ -1540,7 +1523,6 @@
   },
   "1419170": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "My Singing Monsters",
    "tarih": "2026-12-07"
   },
@@ -1621,7 +1603,6 @@
   },
   "1449690": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Telltale Tool",
    "sayfa": "The Walking Dead: The Telltale Definitive Series",
    "tarih": "2026-12-07"
@@ -1635,6 +1616,7 @@
   "1451940": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Frame rate is capped at 30 FPS",
    "motor": "Unity",
    "sayfa": "Needy Streamer Overload",
    "tarih": "2026-12-07"
@@ -1762,6 +1744,7 @@
   "1515210": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "motor": "Unity",
    "sayfa": "The Past Within",
    "tarih": "2026-12-07"
@@ -1877,6 +1860,7 @@
   "1562700": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: The game is locked to 60 FPS",
    "motor": "Unity",
    "sayfa": "Sanabi",
    "tarih": "2026-12-07"
@@ -2181,7 +2165,6 @@
    "fg": [
     "dlss"
    ],
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 3",
    "olc": [
     "dlss",
@@ -2210,7 +2193,6 @@
   },
   "1761390": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Hatsune Miku: Project DIVA Mega Mix+",
    "tarih": "2026-12-07"
   },
@@ -2258,6 +2240,7 @@
   "1782120": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "60 fps=true: Locked to 60FPS",
    "motor": "GameMaker",
    "sayfa": "ZERO Sievert",
    "tarih": "2026-12-07"
@@ -2336,6 +2319,7 @@
   "1832640": {
    "bulundu": true,
    "fpsKilidi": 90,
+   "kilitNotu": "120 fps=false: Capped at 90 FPS",
    "motor": "Unreal Engine 4",
    "sayfa": "Mirror 2: Project X",
    "tarih": "2026-12-07"
@@ -2566,7 +2550,6 @@
   },
   "19680": {
    "bulundu": true,
-   "fpsKilidi": 29,
    "motor": "Unreal Engine 3",
    "sayfa": "Alice: Madness Returns",
    "tarih": "2026-12-07"
@@ -2577,7 +2560,6 @@
   },
   "1971870": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "olc": [
     "dlss",
@@ -2642,7 +2624,6 @@
   },
   "200260": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 3",
    "sayfa": "Batman: Arkham City",
    "tarih": "2026-12-07"
@@ -2667,14 +2648,12 @@
   },
   "201790": {
    "bulundu": true,
-   "fpsKilidi": 84,
    "motor": "Vision",
    "sayfa": "Orcs Must Die! 2",
    "tarih": "2026-12-07"
   },
   "201810": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "id Tech 5",
    "sayfa": "Wolfenstein: The New Order",
    "tarih": "2026-12-07"
@@ -2790,14 +2769,12 @@
   },
   "206190": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Gunpoint",
    "tarih": "2026-12-07"
   },
   "206420": {
    "bulundu": true,
-   "fpsKilidi": 120,
    "motor": "CTG",
    "sayfa": "Saints Row IV",
    "tarih": "2026-12-07"
@@ -2805,6 +2782,7 @@
   "206440": {
    "bulundu": true,
    "fpsKilidi": 40,
+   "kilitNotu": "60 fps=false: Locked at 40 fps",
    "motor": "RPG Maker",
    "sayfa": "To the Moon",
    "tarih": "2026-12-07"
@@ -2895,7 +2873,6 @@
   },
   "208650": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 3",
    "sayfa": "Batman: Arkham Knight",
    "tarih": "2026-12-07"
@@ -2949,7 +2926,6 @@
   },
   "21090": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Lithtech Jupiter EX",
    "sayfa": "F.E.A.R.",
    "tarih": "2026-12-07"
@@ -2979,6 +2955,7 @@
   "211820": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "sayfa": "Starbound",
    "tarih": "2026-12-07"
   },
@@ -3031,6 +3008,7 @@
   "213670": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Capped at 30 FPS",
    "motor": "Onyx",
    "sayfa": "South Park: The Stick of Truth",
    "tarih": "2026-12-07"
@@ -3058,7 +3036,6 @@
   },
   "2142790": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Fields of Mistria",
    "tarih": "2026-12-07"
@@ -3141,13 +3118,13 @@
   "219150": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "motor": "GameMaker",
    "sayfa": "Hotline Miami",
    "tarih": "2026-12-07"
   },
   "219640": {
    "bulundu": true,
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 3",
    "sayfa": "Chivalry: Medieval Warfare",
    "tarih": "2026-12-07"
@@ -3155,6 +3132,7 @@
   "219740": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "sayfa": "Don't Starve",
    "tarih": "2026-12-07"
   },
@@ -3166,7 +3144,6 @@
   },
   "219890": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 3",
    "sayfa": "Antichamber",
    "tarih": "2026-12-07"
@@ -3238,6 +3215,7 @@
   "221640": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "sayfa": "Super Hexagon",
    "tarih": "2026-12-07"
   },
@@ -3269,7 +3247,6 @@
   },
   "22300": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Gamebryo (TES Engine)",
    "sayfa": "Fallout 3",
    "tarih": "2026-12-07"
@@ -3283,6 +3260,7 @@
   "2231450": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: The framerate is tied to run at 60 FPS, capped at 60 FPS",
    "motor": "GameMaker",
    "sayfa": "Pizza Tower",
    "tarih": "2026-12-07"
@@ -3303,14 +3281,12 @@
   },
   "22370": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Gamebryo (TES Engine)",
    "sayfa": "Fallout 3",
    "tarih": "2026-12-07"
   },
   "223710": {
    "bulundu": true,
-   "fpsKilidi": 100,
    "motor": "GoldSrc",
    "sayfa": "Cry of Fear",
    "tarih": "2026-12-07"
@@ -3321,7 +3297,6 @@
   },
   "22380": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Gamebryo (TES Engine)",
    "sayfa": "Fallout: New Vegas",
    "tarih": "2026-12-07"
@@ -3430,6 +3405,7 @@
   "228280": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Game is capped at 30 FPS",
    "motor": "Infinity",
    "sayfa": "Baldur's Gate: Enhanced Edition",
    "tarih": "2026-12-07"
@@ -3449,6 +3425,7 @@
   "2291760": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Capped at 30 FPS",
    "motor": "Adobe AIR",
    "sayfa": "Papa's Freezeria Deluxe",
    "tarih": "2026-12-07"
@@ -3487,7 +3464,6 @@
   },
   "2310": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Quake engine",
    "olc": [
     "dlss",
@@ -3615,7 +3591,6 @@
   },
   "235600": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 2.5",
    "sayfa": "Tom Clancy's Splinter Cell: Blacklist",
    "tarih": "2026-12-07"
@@ -3653,7 +3628,6 @@
   },
   "236110": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 3",
    "sayfa": "Dungeon Defenders II",
    "tarih": "2026-12-07"
@@ -3707,7 +3681,6 @@
   },
   "237930": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "MonoGame",
    "sayfa": "Transistor",
    "tarih": "2026-12-07"
@@ -3720,7 +3693,6 @@
   },
   "237990": {
    "bulundu": true,
-   "fpsKilidi": 30,
    "motor": "Adobe AIR",
    "sayfa": "The Banner Saga",
    "tarih": "2026-12-07"
@@ -3739,7 +3711,6 @@
   },
   "238320": {
    "bulundu": true,
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 3",
    "sayfa": "Outlast",
    "tarih": "2026-12-07"
@@ -3773,6 +3744,7 @@
   "239030": {
    "bulundu": true,
    "fpsKilidi": 65,
+   "kilitNotu": "120 fps=false: Framerate is capped at 65 fps",
    "motor": "OpenFL",
    "sayfa": "Papers, Please",
    "tarih": "2026-12-07"
@@ -3792,6 +3764,7 @@
   "239350": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "sayfa": "Spelunky",
    "tarih": "2026-12-07"
   },
@@ -3870,13 +3843,13 @@
   "2420510": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "motor": "GameMaker",
    "sayfa": "HoloCure - Save the Fans!",
    "tarih": "2026-12-07"
   },
   "24240": {
    "bulundu": true,
-   "fpsKilidi": 130,
    "motor": "Diesel",
    "sayfa": "Payday: The Heist",
    "tarih": "2026-12-07"
@@ -3884,6 +3857,7 @@
   "242550": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "motor": "UbiArt Framework",
    "sayfa": "Rayman Legends",
    "tarih": "2026-12-07"
@@ -3950,7 +3924,6 @@
   },
   "244850": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "VRAGE",
    "sayfa": "Space Engineers",
    "tarih": "2026-12-07"
@@ -3958,6 +3931,7 @@
   "245170": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "motor": "Z-Engine",
    "sayfa": "Skullgirls 2nd Encore",
    "tarih": "2026-12-07"
@@ -3990,7 +3964,6 @@
   },
   "246900": {
    "bulundu": true,
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 3",
    "sayfa": "Viscera Cleanup Detail",
    "tarih": "2026-12-07"
@@ -4047,7 +4020,6 @@
   },
   "248820": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Risk of Rain",
    "tarih": "2026-12-07"
@@ -4083,6 +4055,7 @@
   "250900": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "sayfa": "The Binding of Isaac: Rebirth",
    "tarih": "2026-12-07"
   },
@@ -4160,7 +4133,6 @@
   },
   "254700": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Resident Evil 4 Ultimate HD Edition",
    "tarih": "2026-12-07"
   },
@@ -4178,6 +4150,7 @@
   "256290": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "motor": "UbiArt Framework",
    "sayfa": "Child of Light",
    "tarih": "2026-12-07"
@@ -4202,7 +4175,6 @@
   },
   "257850": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Hyper Light Drifter",
    "tarih": "2026-12-07"
@@ -4219,7 +4191,6 @@
   },
   "2600": {
    "bulundu": true,
-   "fpsKilidi": 92,
    "motor": "Source",
    "sayfa": "Vampire: The Masquerade - Bloodlines",
    "tarih": "2026-12-07"
@@ -4252,7 +4223,6 @@
   },
   "2622380": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Elden Ring Nightreign",
    "tarih": "2026-12-07"
   },
@@ -4305,7 +4275,6 @@
   },
   "264200": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "XNA",
    "sayfa": "One Finger Death Punch",
    "tarih": "2026-12-07"
@@ -4349,7 +4318,6 @@
   },
   "265930": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 3",
    "sayfa": "Goat Simulator",
    "tarih": "2026-12-07"
@@ -4422,7 +4390,6 @@
   },
   "268050": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "id Tech 5",
    "sayfa": "The Evil Within",
    "tarih": "2026-12-07"
@@ -4483,6 +4450,7 @@
   "274170": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Locked to 60 FPS",
    "motor": "GameBaker",
    "sayfa": "Hotline Miami 2: Wrong Number",
    "tarih": "2026-12-07"
@@ -4600,14 +4568,12 @@
   },
   "282140": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "HPL Engine",
    "sayfa": "SOMA",
    "tarih": "2026-12-07"
   },
   "282800": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "100% Orange Juice!",
    "tarih": "2026-12-07"
   },
@@ -4799,20 +4765,19 @@
   "298630": {
    "bulundu": true,
    "fpsKilidi": 45,
+   "kilitNotu": "60 fps=false: Frame rate is capped at 45 FPS",
    "motor": "Multimedia Fusion",
    "sayfa": "The Escapists",
    "tarih": "2026-12-07"
   },
   "2990": {
    "bulundu": true,
-   "fpsKilidi": 100,
    "motor": "ROMU Engine",
    "sayfa": "FlatOut 2",
    "tarih": "2026-12-07"
   },
   "299740": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "CryEngine (4th generation)",
    "sayfa": "Miscreated",
    "tarih": "2026-12-07"
@@ -4854,6 +4819,7 @@
   "304050": {
    "bulundu": true,
    "fpsKilidi": 100,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 100 FPS",
    "sayfa": "Trove",
    "tarih": "2026-12-07"
   },
@@ -4907,13 +4873,11 @@
   },
   "306020": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Bloons TD 5",
    "tarih": "2026-12-07"
   },
   "306130": {
    "bulundu": true,
-   "fpsKilidi": 100,
    "motor": "HeroEngine",
    "olc": [
     "dlss",
@@ -4944,7 +4908,6 @@
   },
   "307780": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 3",
    "sayfa": "Mortal Kombat X",
    "tarih": "2026-12-07"
@@ -4995,7 +4958,6 @@
   },
   "312530": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "XNA",
    "sayfa": "Duck Game",
    "tarih": "2026-12-07"
@@ -5020,7 +4982,6 @@
   },
   "313160": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GIANTS Engine 6",
    "sayfa": "Farming Simulator 15",
    "tarih": "2026-12-07"
@@ -5077,7 +5038,6 @@
   },
   "319510": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Clickteam Fusion",
    "sayfa": "Five Nights at Freddy's",
    "tarih": "2026-12-07"
@@ -5101,6 +5061,7 @@
   "322330": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "sayfa": "Don't Starve Together",
    "tarih": "2026-12-07"
   },
@@ -5127,7 +5088,6 @@
   },
   "323850": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "LÖVE",
    "sayfa": "Move or Die",
    "tarih": "2026-12-07"
@@ -5235,7 +5195,6 @@
   },
   "332800": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Clickteam Fusion",
    "sayfa": "Five Nights at Freddy's 2",
    "tarih": "2026-12-07"
@@ -5401,7 +5360,6 @@
   },
   "350080": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Id Tech 5",
    "sayfa": "Wolfenstein: The Old Blood",
    "tarih": "2026-12-07"
@@ -5413,7 +5371,6 @@
     "fsr",
     "xess"
    ],
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "olc": [
     "dlss",
@@ -5425,7 +5382,6 @@
   },
   "35140": {
    "bulundu": true,
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 3",
    "sayfa": "Batman: Arkham Asylum",
    "tarih": "2026-12-07"
@@ -5457,21 +5413,18 @@
   },
   "356670": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Spooky's Jump Scare Mansion",
    "tarih": "2026-12-07"
   },
   "35700": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Frozenbyte Engine",
    "sayfa": "Trine Enchanted Edition",
    "tarih": "2026-12-07"
   },
   "35720": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Frozenbyte Engine",
    "sayfa": "Trine 2",
    "tarih": "2026-12-07"
@@ -5512,14 +5465,12 @@
   },
   "361280": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Turmoil",
    "tarih": "2026-12-07"
   },
   "361420": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "sayfa": "Astroneer",
    "tarih": "2026-12-07"
@@ -5551,6 +5502,7 @@
   "363970": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Locked to 30 FPS",
    "motor": "Adobe AIR",
    "sayfa": "Clicker Heroes",
    "tarih": "2026-12-07"
@@ -5566,7 +5518,6 @@
   },
   "365450": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "FNA",
    "sayfa": "Hacknet",
    "tarih": "2026-12-07"
@@ -5719,7 +5670,6 @@
   },
   "377160": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Creation Engine",
    "olc": [
     "dlss",
@@ -5765,7 +5715,6 @@
   },
   "383080": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Sakura Clicker",
    "tarih": "2026-12-07"
@@ -5788,7 +5737,6 @@
   },
   "383980": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Rivals of Aether",
    "tarih": "2026-12-07"
@@ -5831,7 +5779,6 @@
   },
   "387290": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "sayfa": "Ori and the Blind Forest: Definitive Edition",
    "tarih": "2026-12-07"
@@ -5844,7 +5791,6 @@
   },
   "388090": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Clickteam Fusion",
    "sayfa": "Five Nights at Freddy's 4",
    "tarih": "2026-12-07"
@@ -5862,7 +5808,6 @@
   },
   "389730": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "sayfa": "Tekken 7",
    "tarih": "2026-12-07"
@@ -5890,6 +5835,7 @@
   "391540": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Frame rate is capped at 30 FPS",
    "motor": "GameMaker",
    "sayfa": "Undertale",
    "tarih": "2026-12-07"
@@ -5959,7 +5905,6 @@
   },
   "394690": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "sayfa": "Tower Unite",
    "tarih": "2026-12-07"
@@ -6013,7 +5958,6 @@
   },
   "400910": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Rabi-Ribi",
    "tarih": "2026-12-07"
   },
@@ -6043,7 +5987,6 @@
   },
   "40800": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Tommunism Engine",
    "sayfa": "Super Meat Boy",
    "tarih": "2026-12-07"
@@ -6114,6 +6057,7 @@
   "412830": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "motor": "N2System",
    "sayfa": "Steins;Gate",
    "tarih": "2026-12-07"
@@ -6121,6 +6065,7 @@
   "413150": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "60 fps=true: Capped at 60 FPS",
    "motor": "MonoGame",
    "sayfa": "Stardew Valley",
    "tarih": "2026-12-07"
@@ -6128,6 +6073,7 @@
   "413410": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Locked to 60 FPS in the Steam version",
    "motor": "SilverWare",
    "sayfa": "Danganronpa: Trigger Happy Havoc",
    "tarih": "2026-12-07"
@@ -6135,6 +6081,7 @@
   "413420": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Locked to 60 FPS",
    "motor": "SilverWare",
    "sayfa": "Danganronpa 2: Goodbye Despair",
    "tarih": "2026-12-07"
@@ -6208,7 +6155,6 @@
   },
   "420530": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "mkxp",
    "sayfa": "OneShot",
    "tarih": "2026-12-07"
@@ -6262,14 +6208,12 @@
   },
   "42700": {
    "bulundu": true,
-   "fpsKilidi": 91,
    "motor": "IW engine",
    "sayfa": "Call of Duty: Black Ops",
    "tarih": "2026-12-07"
   },
   "427290": {
    "bulundu": true,
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 4",
    "sayfa": "Vampyr",
    "tarih": "2026-12-07"
@@ -6282,7 +6226,6 @@
   },
   "427520": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Factorio",
    "tarih": "2026-12-07"
   },
@@ -6316,6 +6259,7 @@
   "429660": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "sayfa": "Tales of Berseria",
    "tarih": "2026-12-07"
   },
@@ -6340,6 +6284,7 @@
   "434570": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: FPS is capped at 60",
    "motor": "XNA",
    "sayfa": "Blood and Bacon",
    "tarih": "2026-12-07"
@@ -6414,6 +6359,7 @@
   "444640": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "sayfa": "Bloons TD Battles",
    "tarih": "2026-12-07"
   },
@@ -6430,7 +6376,6 @@
   },
   "447020": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GIANTS Engine 7",
    "sayfa": "Farming Simulator 17",
    "tarih": "2026-12-07"
@@ -6448,6 +6393,7 @@
   "447530": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Capped at 30 FPS",
    "motor": "GameMaker",
    "sayfa": "VA-11 Hall-A: Cyberpunk Bartender Action",
    "tarih": "2026-12-07"
@@ -6507,7 +6453,6 @@
   },
   "45760": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Super Street Fighter IV: Arcade Edition",
    "tarih": "2026-12-07"
   },
@@ -6523,7 +6468,6 @@
   },
   "460790": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Platinum Engine",
    "sayfa": "Bayonetta",
    "tarih": "2026-12-07"
@@ -6786,7 +6730,6 @@
   },
   "48000": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Limbo",
    "tarih": "2026-12-07"
   },
@@ -6964,7 +6907,6 @@
   },
   "489830": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Creation Engine",
    "sayfa": "The Elder Scrolls V: Skyrim Special Edition",
    "tarih": "2026-12-07"
@@ -7182,7 +7124,6 @@
   },
   "50": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GoldSrc",
    "sayfa": "Half-Life: Opposing Force",
    "tarih": "2026-12-07"
@@ -7282,7 +7223,6 @@
   },
   "504230": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Monocle Engine",
    "sayfa": "Celeste",
    "tarih": "2026-12-07"
@@ -7339,7 +7279,6 @@
   },
   "506610": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Clickteam Fusion",
    "sayfa": "Five Nights at Freddy's: Sister Location",
    "tarih": "2026-12-07"
@@ -7504,7 +7443,6 @@
   },
   "521890": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "sayfa": "Hello Neighbor",
    "tarih": "2026-12-07"
@@ -7549,7 +7487,6 @@
   },
   "531510": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "sayfa": "Just Shapes & Beats",
    "tarih": "2026-12-07"
@@ -7643,7 +7580,6 @@
   },
   "55230": {
    "bulundu": true,
-   "fpsKilidi": 120,
    "motor": "CTG",
    "sayfa": "Saints Row: The Third",
    "tarih": "2026-12-07"
@@ -7669,7 +7605,6 @@
   },
   "552990": {
    "bulundu": true,
-   "fpsKilidi": 75,
    "motor": "Bigworld",
    "sayfa": "World of Warships",
    "tarih": "2026-12-07"
@@ -7751,6 +7686,7 @@
   "567640": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "sayfa": "Danganronpa V3: Killing Harmony",
    "tarih": "2026-12-07"
   },
@@ -7785,7 +7721,6 @@
   },
   "57300": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "HPL Engine",
    "sayfa": "Amnesia: The Dark Descent",
    "tarih": "2026-12-07"
@@ -7848,7 +7783,6 @@
   },
   "584400": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Retro Engine",
    "sayfa": "Sonic Mania",
    "tarih": "2026-12-07"
@@ -7862,6 +7796,7 @@
   "588430": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "motor": "Unity",
    "sayfa": "Fallout Shelter",
    "tarih": "2026-12-07"
@@ -7886,14 +7821,12 @@
   },
   "589780": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "The Red Strings Club",
    "tarih": "2026-12-07"
   },
   "589870": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Learn to Fly 3",
    "tarih": "2026-12-07"
   },
@@ -7925,6 +7858,7 @@
   "599140": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "motor": "Unity",
    "sayfa": "Graveyard Keeper",
    "tarih": "2026-12-07"
@@ -7964,7 +7898,6 @@
   },
   "602520": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "CatSystem2",
    "sayfa": "NEKOPARA Vol. 3",
    "tarih": "2026-12-07"
@@ -8048,6 +7981,7 @@
   "613830": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "motor": "Cocos2d",
    "sayfa": "Chrono Trigger",
    "tarih": "2026-12-07"
@@ -8104,20 +8038,19 @@
   "625960": {
    "bulundu": true,
    "fpsKilidi": 45,
+   "kilitNotu": "60 fps=false: FPS locked to 45",
    "motor": "GameMaker",
    "sayfa": "Stoneshard",
    "tarih": "2026-12-07"
   },
   "626690": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "sayfa": "Sword Art Online: Fatal Bullet",
    "tarih": "2026-12-07"
   },
   "627270": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 3",
    "sayfa": "Injustice 2",
    "tarih": "2026-12-07"
@@ -8154,7 +8087,6 @@
   },
   "631510": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Devil May Cry HD Collection",
    "tarih": "2026-12-07"
   },
@@ -8233,7 +8165,6 @@
   },
   "646910": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "The Crew 2",
    "tarih": "2026-12-07"
   },
@@ -8256,7 +8187,6 @@
   },
   "650700": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "RPG Maker",
    "sayfa": "Yume Nikki",
    "tarih": "2026-12-07"
@@ -8389,7 +8319,6 @@
   },
   "682990": {
    "bulundu": true,
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 4",
    "sayfa": "Drug Dealer Simulator",
    "tarih": "2026-12-07"
@@ -8489,7 +8418,6 @@
   },
   "70": {
    "bulundu": true,
-   "fpsKilidi": 100,
    "motor": "GoldSrc",
    "olc": [
     "dlss",
@@ -8559,7 +8487,6 @@
   },
   "72850": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Creation Engine",
    "sayfa": "The Elder Scrolls V: Skyrim",
    "tarih": "2026-12-07"
@@ -8585,7 +8512,6 @@
   },
   "731490": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Vicarious Visions Alchemy",
    "sayfa": "Crash Bandicoot N. Sane Trilogy",
    "tarih": "2026-12-07"
@@ -8615,6 +8541,7 @@
   "736260": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "motor": "Chowdren",
    "sayfa": "Baba Is You",
    "tarih": "2026-12-07"
@@ -8627,7 +8554,6 @@
   },
   "738060": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Clickteam Fusion",
    "sayfa": "Freddy Fazbear's Pizzeria Simulator",
    "tarih": "2026-12-07"
@@ -8640,7 +8566,6 @@
   },
   "739630": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "olc": [
     "fsr"
@@ -8705,7 +8630,6 @@
   },
   "751780": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GameMaker",
    "sayfa": "Forager",
    "tarih": "2026-12-07"
@@ -8738,7 +8662,6 @@
   },
   "753640": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "sayfa": "Outer Wilds",
    "tarih": "2026-12-07"
@@ -8847,7 +8770,6 @@
   },
   "758330": {
    "bulundu": true,
-   "fpsKilidi": 30,
    "sayfa": "Shenmue I & II",
    "tarih": "2026-12-07"
   },
@@ -8899,7 +8821,6 @@
   },
   "760060": {
    "bulundu": true,
-   "fpsKilidi": 62,
    "motor": "Unreal Engine 4",
    "sayfa": "Mutant Year Zero: Road to Eden",
    "tarih": "2026-12-07"
@@ -8938,6 +8859,7 @@
   "761460": {
    "bulundu": true,
    "fpsKilidi": 40,
+   "kilitNotu": "60 fps=false: Frame rate is locked to 40 fps",
    "motor": "Adventure Game Studio",
    "sayfa": "Lamplight City",
    "tarih": "2026-12-07"
@@ -8972,7 +8894,6 @@
   },
   "762220": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "sayfa": "Afterparty",
    "tarih": "2026-12-07"
@@ -8995,7 +8916,6 @@
   },
   "762840": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unity",
    "sayfa": "Maquette",
    "tarih": "2026-12-07"
@@ -9088,7 +9008,6 @@
   },
   "767930": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "sayfa": "Assault Spy",
    "tarih": "2026-12-07"
@@ -9127,6 +9046,7 @@
   "769970": {
    "bulundu": true,
    "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Frame rate is locked to 30 FPS",
    "motor": "GameMaker",
    "sayfa": "Bad Dream: Fever",
    "tarih": "2026-12-07"
@@ -9143,6 +9063,7 @@
   "770390": {
    "bulundu": true,
    "fpsKilidi": 100,
+   "kilitNotu": "120 fps=false: Capped at 100 FPS",
    "motor": "Unreal Engine 4",
    "sayfa": "Draugen",
    "tarih": "2026-12-07"
@@ -9229,6 +9150,7 @@
   "774361": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "motor": "Unity",
    "sayfa": "Blasphemous",
    "tarih": "2026-12-07"
@@ -9240,7 +9162,6 @@
   },
   "774511": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "OROCHI 4",
    "sayfa": "Megadimension Neptunia VIIR",
    "tarih": "2026-12-07"
@@ -9253,6 +9174,7 @@
   "774651": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "sayfa": "Mighty Gunvolt Burst",
    "tarih": "2026-12-07"
   },
@@ -9320,6 +9242,7 @@
   "778390": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Framerate capped at 60 FPS",
    "sayfa": "Corpse Party: Book of Shadows",
    "tarih": "2026-12-07"
   },
@@ -9410,7 +9333,6 @@
   },
   "783170": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Ogre",
    "sayfa": "Insomnia: The Ark",
    "tarih": "2026-12-07"
@@ -9454,7 +9376,6 @@
   },
   "787860": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GIANTS Engine 8",
    "sayfa": "Farming Simulator 19",
    "tarih": "2026-12-07"
@@ -9480,7 +9401,6 @@
   },
   "80": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "GoldSrc",
    "sayfa": "Counter-Strike: Condition Zero",
    "tarih": "2026-12-07"
@@ -9503,7 +9423,6 @@
   },
   "813230": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "sayfa": "Animal Well",
    "tarih": "2026-12-07"
   },
@@ -9529,6 +9448,7 @@
   "814540": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Framerate is capped at 60 FPS",
    "motor": "RPG Maker",
    "sayfa": "Changed",
    "tarih": "2026-12-07"
@@ -9646,13 +9566,13 @@
   "851100": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped to 60 fps",
    "motor": "Mogura Engine 2",
    "sayfa": "Touhou Luna Nights",
    "tarih": "2026-12-07"
   },
   "851850": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Unreal Engine 4",
    "sayfa": "Dragon Ball Z: Kakarot",
    "tarih": "2026-12-07"
@@ -9660,6 +9580,7 @@
   "858210": {
    "bulundu": true,
    "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped to 60 FPS",
    "motor": "GameMaker",
    "sayfa": "Nova Drift",
    "tarih": "2026-12-07"
@@ -9694,7 +9615,6 @@
   },
   "881100": {
    "bulundu": true,
-   "fpsKilidi": 60,
    "motor": "Falling Everything Engine",
    "sayfa": "Noita",
    "tarih": "2026-12-07"

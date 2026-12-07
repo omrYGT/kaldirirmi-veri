@@ -196,12 +196,8 @@ def main(cikti=None):
     d5_yol = os.path.join(KOK, 'data', 'dlss5.json')
     dlss5_oyunlar = set(json.load(open(d5_yol, encoding='utf-8')).get('oyunlar', [])) if os.path.exists(d5_yol) else set()
     # Oyun içi kesin FPS kilidi: önce PCGamingWiki önbelleği, üzerine elle girilen data/fps_kilidi.json (her zaman kazanır)
-    fk_yol = os.path.join(KOK, 'data', 'fps_kilidi.json')
-    fk_veri = json.load(open(fk_yol, encoding='utf-8')) if os.path.exists(fk_yol) else {}
-    fps_kilitleri = pcgw.fps_kilitleri()
-    fps_kilitleri.update(fk_veri.get('kilitler', {}))
-    for haric_id in fk_veri.get('haric', []):
-        fps_kilitleri.pop(str(haric_id), None)
+    # ("haric"teki ayarlardan / ini ile açılabilen oyunlar hiç kilit almaz)
+    fps_kilitleri = pcgw.etkin_kilitler()
     ist_yol = os.path.join(KOK, 'data', 'istatistik.json')
     ist = json.load(open(ist_yol, encoding='utf-8')) if os.path.exists(ist_yol) else {}
     # Oyun başına görüntü ölçekleme desteği (motor/olcekleme_eslestir.py üretir): {"appid": ["dlss", "fsr", "xess"]}

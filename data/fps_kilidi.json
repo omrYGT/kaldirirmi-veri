@@ -1,5 +1,5 @@
 {
- "_aciklama": "Motor veya oyun içi kesin PC FPS kilidi (Hz/FPS). Yalnızca varsayılan PC sürümünde kilitli olduğu bilinen oyunlar eklenir. SEMA 1 uyumludur: oyunlar.json'a isteğe bağlı 'fpsKilidi' alanı olarak yazılır.",
+ "_aciklama": "Motor veya oyun içi kesin PC FPS kilidi (Hz/FPS). Yalnızca varsayılan PC sürümünde kilitli olduğu bilinen oyunlar eklenir. SEMA 1 uyumludur: oyunlar.json'a isteğe bağlı 'fpsKilidi' alanı olarak yazılır. 'haric': PCGamingWiki'de ya da burada kilitli görünse de ayarlardan / ini ile açılabilen (hackable) oyunlar; hiç kilit almaz. Nedenleri 'haric_notlar'da.",
  "kilitler": {
   "391540": 30,
   "110800": 30,
@@ -33,7 +33,20 @@
  },
  "haric": [
   "739630",
-  "1151340"
+  "1151340",
+  "-5",
+  "-8",
+  "3513350",
+  "1222140",
+  "753640",
+  "244850",
+  "72850",
+  "489830",
+  "377160",
+  "105600",
+  "110800",
+  "208650",
+  "1790600"
  ],
  "notlar": {
   "391540": "Undertale (30 FPS motor kilidi)",
@@ -65,5 +78,20 @@
   "1790600": "DRAGON BALL: Sparking! ZERO (60 FPS kilidi)",
   "208650": "Batman: Arkham Knight (90 FPS oyun içi üst sınır)",
   "381210": "Dead by Daylight (120 FPS oyun içi üst sınır)"
+ },
+ "haric_notlar": {
+  "-5": "Genshin Impact: PCGW 120 fps = hackable (oyun içi 30/45/60, açma yöntemi var)",
+  "-8": "Honkai: Star Rail: ayarlardan 120 FPS açılabiliyor (PCGW: hackable)",
+  "3513350": "Wuthering Waves: desteklenen kartlarda 120 FPS seçeneği (PCGW: hackable)",
+  "1222140": "Detroit: Become Human: PCGW 120 fps = hackable",
+  "753640": "Outer Wilds: PCGW 120 fps = hackable (fizik 60, görüntü açılabiliyor)",
+  "244850": "Space Engineers: PCGW 120 fps = hackable",
+  "72850": "Skyrim: ini ile açılabiliyor (PCGW: hackable)",
+  "489830": "Skyrim Special Edition: ini ile açılabiliyor (PCGW: hackable)",
+  "377160": "Fallout 4: iç Vsync kapatılınca 60 üstü (PCGW: hackable)",
+  "105600": "Terraria: PCGW 120 fps = hackable",
+  "110800": "L.A. Noire: PCGW 60 fps = hackable",
+  "208650": "Batman: Arkham Knight: ayarlarda 30/60/90, ini ile kaldırılabiliyor (PCGW: hackable)",
+  "1790600": "DRAGON BALL: Sparking! ZERO: PCGW 120 fps = hackable"
  }
 }

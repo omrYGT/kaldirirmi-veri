@@ -34,13 +34,18 @@ TEKNOLOJILER = ("dlss", "fsr", "xess")
 
 _YORUM_RE = re.compile(r"<!--.*?-->", re.S)
 _MOTOR_RE = re.compile(r"\{\{\s*Infobox game/row/engine\s*\|\s*((?:\[\[[^\]]+\]\]|[^|}\n])+)", re.I)
-_KISIT_BAGLAM_RE = re.compile(r"\b(cutscene|cutscenes|menu|menus|loading|lobby|replay|photo mode|ui)\b", re.I)
-_SERBEST_RE = re.compile(r"\b(uncapped|unlimited|unlocked)\b", re.I)
+# Oyunun yalnızca bir bölümüne / sürümüne ait kilit (ara sahne, çok oyunculu mod, GOG sürümü, fizik...) oyun kilidi sayılmaz
+_KISIT_BAGLAM_RE = re.compile(
+    r"\b(cutscene|cutscenes|menu|menus|loading|lobby|replay|photo mode|ui|multiplayer|online|hosting|"
+    r"physics|gog|epic games|game center|fighting ground|mode|modes)\b", re.I)
+# Kilidin açılabildiğini söyleyen not: "hackable" gibi kilit sayılmaz
+_SERBEST_RE = re.compile(
+    r"\b(uncapped|unlimited|unlocked|unlock|unlockable|uncap|hackable|remov\w*|disabl\w*|bypass\w*|"
+    r"fix|fixes|fixed|ini|config\w*|cfg|mod|mods|modding|tweak\w*|launch option\w*|command line|"
+    r"can be (?:raised|increased|changed|adjusted|set|lifted))\b", re.I)
+# Yalnızca açık ifade: "capped/locked/limited at|to X"
 _KILIT_KALIPLARI = (
     re.compile(r"\b(?:capped|locked|limited)\s+(?:at|to)\s+(?:a\s+maximum\s+of\s+)?(\d{2,3})\s*(?:fps|hz)?\b", re.I),
-    re.compile(r"\blimit\s+of\s+(\d{2,3})\s*(?:fps|hz)\b", re.I),
-    re.compile(r"\b(\d{2,3})\s*(?:fps|hz)\s*(?:cap|lock|limit)\b", re.I),
-    re.compile(r"\b(?:fps|frame\s*rate|framerate)\s*(?:cap|lock|limit)\s*(?:of|at|is|:)?\s*(\d{2,3})\b", re.I),
 )
 
 
@@ -83,6 +88,7 @@ def _teknolojiler(metin):
 
 
 def _not_kilidi(not_metin, alt, ust):
+    """Nottaki açık "capped/locked at X" ifadesi: (X, cümle) ya da None."""
     metin = re.sub(r"\{\{[^{}]*\}\}|\[\[|\]\]", " ", not_metin or "")
     if not metin.strip():
         return None
@@ -95,30 +101,42 @@ def _not_kilidi(not_metin, alt, ust):
             if m:
                 val = int(m.group(1))
                 if alt <= val <= ust:
-                    return val
+                    return val, c
+    return None
+
+
+def _kilit_bilgisi(v60, n60, v120, n120):
+    """Kesin FPS kilidi: (değer, PCGW notu) ya da None.
+
+    Yanlış kilit doğru tahmini bozar; emin olunmayan durumda kilit yok:
+      - "60 fps" ya da "120 fps" alanı "hackable" ise kilit yok (ayarlardan / ini ile açılabiliyor).
+      - Not kilidin açılabildiğini söylüyorsa (unlock, ini, mod, fix...) kilit yok.
+      - Yalnızca notta açıkça "capped/locked/limited at|to X" geçiyorsa X alınır; varsayılan 60
+        ya da nottaki çıplak sayı kilit sayılmaz.
+    """
+    v60 = (v60 or "").strip().lower()
+    v120 = (v120 or "").strip().lower()
+    if "hackable" in (v60, v120):
+        return None
+    if v60 == "false":
+        adaylar, alt, ust = [("60 fps", v60, n60)], 20, 60
+    elif v60 == "true" and v120 in ("false", "limited"):
+        # Kilit notu bazen "60 fps notes" alanında durur (ör. Stardew Valley: "Capped at 60 FPS.")
+        adaylar, alt, ust = [("120 fps", v120, n120), ("60 fps", v60, n60)], 60, 165
+    else:
+        return None
+    if any(_SERBEST_RE.search(re.sub(r"\{\{[^{}]*\}\}", " ", n or "")) for _, _, n in adaylar):
+        return None
+    for alan, deger, notu in adaylar:
+        bulunan = _not_kilidi(notu, alt, ust)
+        if bulunan is not None:
+            return bulunan[0], f"{alan}={deger}: {bulunan[1]}"
     return None
 
 
 def _fps_kilidi_coz(v60, n60, v120, n120):
-    v60 = (v60 or "").strip().lower()
-    v120 = (v120 or "").strip().lower()
-    if v60 in ("false", "hackable"):
-        kilit = _not_kilidi(n60, 20, 60)
-        if kilit is not None:
-            return kilit
-        if v60 == "false" and not _KISIT_BAGLAM_RE.search(n60 or "") and re.search(r"\b30\b", n60 or ""):
-            return 30
-        return None
-    if v60 == "true" and v120 in ("false", "hackable"):
-        if _SERBEST_RE.search(n120 or ""):
-            return None
-        kilit = _not_kilidi(n120, 61, 165)
-        return kilit if kilit is not None else 60
-    if v120 == "limited":
-        if _SERBEST_RE.search(n120 or ""):
-            return None
-        return _not_kilidi(n120, 60, 165)
-    return None
+    b = _kilit_bilgisi(v60, n60, v120, n120)
+    return b[0] if b else None
 
 
 def sayfa_coz(wikitext, sayfa_adi=""):
@@ -144,7 +162,7 @@ def sayfa_coz(wikitext, sayfa_adi=""):
     fg_val = _alan_oku(temiz, "framegen").lower()
     fg = [] if fg_val == "false" else _teknolojiler(_alan_oku(temiz, "framegen tech"))
 
-    kilit = _fps_kilidi_coz(
+    kilit_b = _kilit_bilgisi(
         _alan_oku(temiz, "60 fps"),
         _alan_oku(temiz, "60 fps notes"),
         _alan_oku(temiz, "120 fps"),
@@ -157,7 +175,8 @@ def sayfa_coz(wikitext, sayfa_adi=""):
         "motor": motor,
         "olc": olc,
         "fg": fg,
-        "fpsKilidi": kilit,
+        "fpsKilidi": kilit_b[0] if kilit_b else None,
+        "kilitNotu": kilit_b[1] if kilit_b else None,
     }
     return sonuc
 
@@ -293,6 +312,8 @@ def _kayit_olustur(cozulmus, bugun):
         kayit["fg"] = cozulmus["fg"]
     if cozulmus.get("fpsKilidi") is not None:
         kayit["fpsKilidi"] = cozulmus["fpsKilidi"]
+        if cozulmus.get("kilitNotu"):
+            kayit["kilitNotu"] = cozulmus["kilitNotu"][:300]
     return kayit
 
 
@@ -369,6 +390,43 @@ def guncelle(oyunlar, bugun, indir=None, en_fazla=GUNLUK_EN_FAZLA, yol=DOSYA,
     return sonuc
 
 
+def kilitleri_yenile(bugun, indir=None, yol=DOSYA, bekle=time.sleep):
+    """Önbellekte FPS kilidi olan oyunların sayfalarını 30 günü beklemeden yeniden sorar ve kilidi
+    güncel kuralla yeniden çözer (kural değişince eski kayıtları düzeltmek için). Yeni kural eskisinden
+    sıkı olduğundan kilidi olmayan oyunlara bakmak gerekmez.
+    Dönüş: {"sorulan", "kalkan": [{id, sayfa, eski}], "degisen": [{id, sayfa, eski, yeni}], "bulunamayan": [id]}"""
+    veri = oku(yol)
+    hedef = {}
+    for oid, k in veri["oyunlar"].items():
+        if isinstance(k, dict) and k.get("fpsKilidi") and k.get("sayfa"):
+            hedef.setdefault(k["sayfa"], []).append(oid)
+    basliklar = sorted(hedef)
+    sonuc = {"sorulan": sum(len(v) for v in hedef.values()), "kalkan": [], "degisen": [], "bulunamayan": []}
+    for i in range(0, len(basliklar), GRUP_BOYUTU):
+        if i:
+            bekle(BEKLEME)
+        paket = basliklar[i:i + GRUP_BOYUTU]
+        gelen = toplu_sor(paket, indir=indir)
+        if gelen is None:
+            sonuc["bulunamayan"] += [oid for b in paket for oid in hedef[b]]
+            continue
+        for b in paket:
+            for oid in hedef[b]:
+                eski = veri["oyunlar"][oid]
+                es = gelen.get(b)
+                if not es or not _eslesiyor_mu({"id": int(oid), "ad": b}, es[1]):
+                    sonuc["bulunamayan"].append(oid)
+                    continue
+                yeni = _kayit_olustur(es[1], bugun)
+                if yeni.get("fpsKilidi") is None:
+                    sonuc["kalkan"].append({"id": oid, "sayfa": b, "eski": eski["fpsKilidi"]})
+                elif yeni["fpsKilidi"] != eski["fpsKilidi"]:
+                    sonuc["degisen"].append({"id": oid, "sayfa": b, "eski": eski["fpsKilidi"], "yeni": yeni["fpsKilidi"]})
+                veri["oyunlar"][oid] = yeni
+    yaz(veri, yol)
+    return sonuc
+
+
 def fps_kilitleri(yol=DOSYA):
     """uygulama_verisi.py için: {"appid": 60, ...}."""
     sonuc = {}
@@ -376,6 +434,24 @@ def fps_kilitleri(yol=DOSYA):
         v = k.get("fpsKilidi") if isinstance(k, dict) else None
         if isinstance(v, int) and not isinstance(v, bool) and v > 0:
             sonuc[str(a)] = v
+    return sonuc
+
+
+ELLE_KILIT = os.path.join(KOK, "data", "fps_kilidi.json")
+
+
+def etkin_kilitler(yol=DOSYA, elle_yol=ELLE_KILIT):
+    """Uygulamaya giden FPS kilitleri: PCGamingWiki önbelleği, üzerine elle girilen data/fps_kilidi.json
+    "kilitler" (her zaman kazanır), sonra "haric"teki oyunlar çıkarılır. {"appid": 60, ...}"""
+    try:
+        with open(elle_yol, encoding="utf-8") as f:
+            elle = json.load(f)
+    except (OSError, ValueError):
+        elle = {}
+    sonuc = fps_kilitleri(yol)
+    sonuc.update({str(k): v for k, v in (elle.get("kilitler") or {}).items()})
+    for h in elle.get("haric") or []:
+        sonuc.pop(str(h), None)
     return sonuc
 
 
@@ -412,8 +488,13 @@ def _oyunlari_yukle():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="PCGamingWiki önbelleğini (data/pcgw.json) günceller")
     ap.add_argument("--en-fazla", type=int, default=None, help="En fazla kaç oyun sorulsun (varsayılan: tümü)")
+    ap.add_argument("--kilitleri-yenile", action="store_true",
+                    help="Sadece kilidi olan oyunları yeniden sor ve kilidi güncel kuralla çöz")
     args = ap.parse_args()
     bugun = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if args.kilitleri_yenile:
+        print(json.dumps(kilitleri_yenile(bugun), ensure_ascii=False, indent=1))
+        raise SystemExit(0)
     oyunlar = sorted(_oyunlari_yukle(), key=lambda o: o.get("sira", 10 ** 9))
     sonuc = guncelle(oyunlar, bugun, en_fazla=args.en_fazla, sure_siniri=30 * 60)
     print(f"PCGamingWiki ({bugun}): {sonuc}")

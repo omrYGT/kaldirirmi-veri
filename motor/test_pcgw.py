@@ -43,13 +43,15 @@ class SayfaCoz(unittest.TestCase):
         self.assertIsNone(s["fpsKilidi"])
 
     def test_fps_kilitleri_ve_istisnalar(self):
-        # Elden Ring: 60 fps true, 120 fps hackable -> 60
+        # Elden Ring: 120 fps hackable -> notta "Capped at 60" olsa da kilit sayılmaz
         elden = "|steam appid = 1245620\n|60 fps = true\n|120 fps = hackable\n|120 fps notes = Capped at 60 FPS."
-        self.assertEqual(P.sayfa_coz(elden)["fpsKilidi"], 60)
+        self.assertIsNone(P.sayfa_coz(elden)["fpsKilidi"])
 
-        # Undertale: 60 fps false + 30 FPS
+        # Undertale: 60 fps false + açık "capped at 30" notu
         under = "|steam appid = 391540\n|60 fps = false\n|60 fps notes = Frame rate is capped at 30 FPS."
-        self.assertEqual(P.sayfa_coz(under)["fpsKilidi"], 30)
+        s = P.sayfa_coz(under)
+        self.assertEqual(s["fpsKilidi"], 30)
+        self.assertEqual(s["kilitNotu"], "60 fps=false: Frame rate is capped at 30 FPS")
 
         # Dead by Daylight: 120 fps limited -> 120
         dbd = "|steam appid = 381210\n|60 fps = true\n|120 fps = limited\n|120 fps notes = Capped at 120 FPS."
@@ -62,6 +64,47 @@ class SayfaCoz(unittest.TestCase):
         # Cutscene / menu kilidi -> oyun içi kilit sayılmaz
         cutscene = "|steam appid = 11\n|60 fps = true\n|120 fps = limited\n|120 fps notes = Cutscenes are capped at 60 FPS."
         self.assertIsNone(P.sayfa_coz(cutscene)["fpsKilidi"])
+
+    def _kilit(self, v60, n60, v120, n120):
+        metin = f"|60 fps = {v60}\n|60 fps notes = {n60}\n|120 fps = {v120}\n|120 fps notes = {n120}\n"
+        return P.sayfa_coz(metin)["fpsKilidi"]
+
+    def test_hackable_asla_kilit_sayilmaz(self):
+        # Gerçek PCGW örnekleri: ayarlardan / ini / mod ile açılabilen oyunlar
+        self.assertIsNone(self._kilit("true", "Choice between 30, 45, and 60 FPS caps.", "hackable",
+                                      "See [[#Unlocking the Frame rate (FPS)|Unlocking the Frame rate (FPS)]]."))  # Genshin
+        self.assertIsNone(self._kilit("true", "", "hackable",
+                                      "Frame rate is capped at 60 FPS. See [[#High frame rate|High frame rate]]."))  # Skyrim SE
+        self.assertIsNone(self._kilit("true", "30 FPS or 60 FPS limit.", "hackable",
+                                      "See [[#High frame rate|High frame rate]]."))  # Detroit
+        self.assertIsNone(self._kilit("hackable", "Frame rate is capped at 30 FPS.", "hackable", ""))  # L.A. Noire
+        self.assertIsNone(self._kilit("true", "Locked to 60 FPS.", "hackable", "Use this mod."))  # Nightreign
+
+    def test_yalnizca_acik_capped_locked_ifadesi(self):
+        # 120 fps false ama not yok: eskiden varsayılan 60'tı, artık kilit yok
+        self.assertIsNone(self._kilit("true", "", "false", ""))
+        # Çıplak sayı ya da "60 FPS cap" kalıbı kilit sayılmaz
+        self.assertIsNone(self._kilit("false", "Runs at 30 FPS on most systems.", "false", ""))
+        self.assertIsNone(self._kilit("true", "", "false", "Has a 60 FPS cap."))
+        # Açık ifade: capped / locked / limited at|to X
+        self.assertEqual(self._kilit("true", "", "false", "Game is locked at 60 FPS."), 60)
+        self.assertEqual(self._kilit("true", "", "false", "Capped to 100 FPS."), 100)
+        self.assertEqual(self._kilit("true", "", "limited", "Capped at 120 FPS."), 120)
+        # Not "60 fps notes" alanında olabilir (Stardew Valley)
+        self.assertEqual(self._kilit("true", "Capped at 60 FPS.", "false", ""), 60)
+        # 60 fps true ve 120 fps true: kilit yok
+        self.assertIsNone(self._kilit("true", "Capped at 60 FPS.", "true", ""))
+
+    def test_acilabilir_ya_da_kismi_kilit_sayilmaz(self):
+        for notu in ("Capped at 60 FPS, can be unlocked in the settings.",
+                     "Capped at 60 FPS. Edit the .ini file to raise it.",
+                     "Capped at 60 FPS. Use a mod to remove the limit.",
+                     "Capped at 60 FPS; a community fix is available.",
+                     "The multiplayer mode is capped at 60 FPS.",
+                     "The GOG version is capped at 60 FPS.",
+                     "Internal render on item and player physics is capped at 60.",
+                     "Fighting Ground, online fights and Game Center are locked to 60 FPS."):
+            self.assertIsNone(self._kilit("true", "", "limited", notu), notu)
 
     def test_bos_satir_tasmaz_ve_false_bayraklari(self):
         wikitext = (
@@ -114,7 +157,8 @@ class GuncelleVeOnbellek(unittest.TestCase):
 
             s1 = P.guncelle(oyunlar, "2026-12-07", indir=takip, yol=yol, bekle=lambda _: None)
             self.assertEqual(s1, {"yeni": 3, "bulunan": 2, "hata": 0, "bekleyen": 0})
-            self.assertEqual(P.fps_kilitleri(yol), {"1245620": 60, "-5": 60})
+            # Elden Ring hackable, Genshin'de açık kilit notu yok: ikisi de kilit almaz
+            self.assertEqual(P.fps_kilitleri(yol), {})
             self.assertEqual(P.motorlar(yol), {"-5": "Unity"})
             self.assertFalse(P.oku(yol)["oyunlar"]["999999"]["bulundu"])
 
@@ -128,6 +172,65 @@ class GuncelleVeOnbellek(unittest.TestCase):
             s3 = P.guncelle(oyunlar, "2027-01-06", indir=takip, yol=yol, bekle=lambda _: None)
             self.assertEqual(s3["yeni"], 3)
             self.assertGreaterEqual(len(cagrilar), 1)
+
+
+class KilitleriYenileVeEtkin(unittest.TestCase):
+    def test_kilitleri_yenile_eski_kayitlari_duzeltir(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, "pcgw.json")
+            P.yaz({"gun": {}, "oyunlar": {
+                "1": {"tarih": "2026-12-01", "bulundu": True, "sayfa": "Eski Kilit", "fpsKilidi": 60, "motor": "X"},
+                "2": {"tarih": "2026-12-01", "bulundu": True, "sayfa": "Gercek Kilit", "fpsKilidi": 60},
+                "3": {"tarih": "2026-12-01", "bulundu": True, "sayfa": "Kilitsiz", "motor": "Y"},
+            }}, yol)
+            sorulan = []
+
+            def indir(basliklar):
+                sorulan.extend(basliklar)
+                sayfalar = dict([
+                    _sayfa(1, "Eski Kilit", "|steam appid = 1\n|60 fps = true\n|120 fps = hackable\n|120 fps notes = Capped at 60 FPS.\n{{Infobox game/row/engine|X}}"),
+                    _sayfa(2, "Gercek Kilit", "|steam appid = 2\n|60 fps = true\n|120 fps = false\n|120 fps notes = Locked to 60 FPS.\n"),
+                ])
+                return {"query": {"pages": sayfalar}}
+
+            r = P.kilitleri_yenile("2026-12-08", indir=indir, yol=yol, bekle=lambda _: None)
+            self.assertEqual(sorted(sorulan), ["Eski Kilit", "Gercek Kilit"])  # kilitsiz oyun sorulmaz
+            self.assertEqual(r["kalkan"], [{"id": "1", "sayfa": "Eski Kilit", "eski": 60}])
+            self.assertEqual(r["degisen"], [])
+            o = P.oku(yol)["oyunlar"]
+            self.assertNotIn("fpsKilidi", o["1"])
+            self.assertEqual(o["1"]["motor"], "X")
+            self.assertEqual(o["2"]["fpsKilidi"], 60)
+            self.assertEqual(o["2"]["kilitNotu"], "120 fps=false: Locked to 60 FPS")
+            self.assertEqual(o["3"], {"tarih": "2026-12-01", "bulundu": True, "sayfa": "Kilitsiz", "motor": "Y"})
+
+    def test_etkin_kilitler_elle_kazanir_haric_cikarir(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, "pcgw.json")
+            elle = os.path.join(d, "fps_kilidi.json")
+            P.yaz({"gun": {}, "oyunlar": {"1": {"fpsKilidi": 60}, "2": {"fpsKilidi": 30}, "3": {"fpsKilidi": 60}}}, yol)
+            with open(elle, "w", encoding="utf-8") as f:
+                json.dump({"kilitler": {"2": 45, "4": 120, "5": 60}, "haric": ["3", 5]}, f)
+            self.assertEqual(P.etkin_kilitler(yol, elle), {"1": 60, "2": 45, "4": 120})
+
+
+class GercekVeri(unittest.TestCase):
+    """data/pcgw.json ve data/fps_kilidi.json kural ile tutarlı mı"""
+
+    def test_pcgw_kilitleri_acik_notla_ve_haric_kilit_almaz(self):
+        o = P.oku()["oyunlar"]
+        for a, k in o.items():
+            if k.get("fpsKilidi"):
+                self.assertTrue(k.get("kilitNotu"), a)
+                self.assertRegex(k["kilitNotu"], r"(?i)(capped|locked|limited)\s+(at|to)", a)
+                self.assertNotRegex(k["kilitNotu"], r"(?i)hackable", a)
+        fk = json.load(open(P.ELLE_KILIT, encoding="utf-8"))
+        haric = set(map(str, fk["haric"]))
+        # Ayarlardan / ini ile açılabildiği bilinen oyunlar
+        for a in ("-5", "-8", "3513350", "1222140", "753640", "244850", "72850", "489830", "377160"):
+            self.assertIn(a, haric)
+        self.assertFalse(haric & set(P.etkin_kilitler()))
+        self.assertTrue(set(fk.get("haric_notlar", {})) <= haric)
 
 
 if __name__ == "__main__":
