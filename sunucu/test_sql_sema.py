@@ -1,0 +1,92 @@
+"""
+sunucu/*.sql statik kontrolü (veritabanına bağlanmaz).
+Her "on conflict (...)" hedefi, kurulum sırasında o dosyaya kadar (o dosya dahil) tanımlanmış bir
+unique / primary key kısıtıyla ya da benzersiz indeksle aynı sütun kümesi olmalı; yoksa Postgres her çağrıda
+"there is no unique or exclusion constraint matching the ON CONFLICT specification" hatası verir
+(tahmin_oyla, 5-7 Aralık 2026). fps_bildirimleri'nin v3'teki gibi bütün eski unique kısıtları silinip yenisi
+eklendiğinde eskiler sayılmaz.
+Kullanım:  python sunucu/test_sql_sema.py
+"""
+import os
+import re
+import unittest
+
+KLASOR = os.path.dirname(os.path.abspath(__file__))
+SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql")
+
+
+def _yorumsuz(metin):
+    return re.sub(r"--[^\n]*", "", metin)
+
+
+def _kume(sutunlar):
+    return frozenset(s.strip().lower() for s in sutunlar.split(","))
+
+
+def _bloklar(metin):
+    """create table ...( ... ); blokları: {tablo: gövde}"""
+    sonuc = {}
+    for m in re.finditer(r"create table if not exists public\.(\w+)\s*\((.*?)\n\);", metin, re.S | re.I):
+        sonuc[m.group(1)] = m.group(2)
+    return sonuc
+
+
+def benzersizler(metin, onceki):
+    """Bu dosya çalıştıktan sonra her tablonun benzersiz sütun kümeleri (onceki: önceki dosyalardan)."""
+    tablolar = {t: set(v) for t, v in onceki.items()}
+    for tablo, govde in _bloklar(metin).items():
+        if tablo in tablolar:       # "if not exists": tablo varsa tanım uygulanmaz
+            continue
+        tablolar[tablo] = {_kume(m.group(1)) for m in re.finditer(r"(?:unique|primary key)\s*\(([^)]*)\)", govde, re.I)}
+        for s in re.finditer(r"^\s*(\w+)\s[^,\n]*\bprimary key\b(?!\s*\()", govde, re.I | re.M):
+            tablolar[tablo].add(frozenset({s.group(1).lower()}))     # sütun düzeyinde: "ad text primary key"
+    # v2 / v3: bütün unique kısıtlarını silen döngü + yeni kısıt
+    for m in re.finditer(r"conrelid = 'public\.(\w+)'::regclass and contype = 'u'", metin):
+        tablolar[m.group(1)] = {k for k in tablolar.get(m.group(1), set()) if k == frozenset({"id"})}
+    for m in re.finditer(r"alter table public\.(\w+)\s+add constraint \w+\s+unique\s*\(([^)]*)\)", metin, re.I):
+        tablolar.setdefault(m.group(1), set()).add(_kume(m.group(2)))
+    for m in re.finditer(r"create unique index (?:if not exists )?\w+ on public\.(\w+)\s*\(([^)]*)\)", metin, re.I):
+        tablolar.setdefault(m.group(1), set()).add(_kume(m.group(2)))
+    return tablolar
+
+
+def cakismalar(metin):
+    """[(tablo, sütun kümesi)] her insert ... on conflict (...) için"""
+    sonuc = []
+    for m in re.finditer(r"insert into public\.(\w+)(?:\s+as\s+\w+)?\s*\(.*?on conflict\s*\(([^)]*)\)", metin, re.S | re.I):
+        sonuc.append((m.group(1), _kume(m.group(2))))
+    return sonuc
+
+
+class OnConflict(unittest.TestCase):
+    def test_her_on_conflict_hedefi_bir_benzersiz_kisitla_eslesir(self):
+        tablolar = {}
+        bulunan = 0
+        for ad in SIRA:
+            metin = _yorumsuz(open(os.path.join(KLASOR, ad), encoding="utf-8").read())
+            tablolar = benzersizler(metin, tablolar)
+            for tablo, kume in cakismalar(metin):
+                bulunan += 1
+                self.assertIn(kume, tablolar.get(tablo, set()), f"{ad}: {tablo} on conflict {sorted(kume)}")
+        self.assertGreaterEqual(bulunan, 6)
+
+    def test_tahmin_oyla_cihaz_oyun_basina_tek_oy(self):
+        metin = _yorumsuz(open(os.path.join(KLASOR, "guncelleme_v3_v4_ve_koruma.sql"), encoding="utf-8").read())
+        self.assertIn(("tahmin_oylari", frozenset({"cihaz", "oyun_id"})), cakismalar(metin))
+        guncelle = re.search(r"on conflict \(cihaz, oyun_id\)\s*do update set(.*?);", metin, re.S).group(1)
+        for alan in ("gpu", "cpu", "ram", "ayar", "cozunurluk", "tahmin_fps", "oy", "surum", "olusturma"):
+            self.assertRegex(guncelle, rf"\b{alan} = ", alan)
+
+    def test_eski_hata_yakalanir(self):
+        """Düzeltmeden önceki hâl (tablo zaten (cihaz, oyun_id) ile varken 5 sütunlu hedef) yakalanmalı."""
+        onceki = {"tahmin_oylari": {frozenset({"id"}), frozenset({"cihaz", "oyun_id"})}}
+        eski = ("create table if not exists public.tahmin_oylari (\n  id bigint primary key,\n"
+                "  unique (cihaz, oyun_id, gpu, ayar, cozunurluk)\n);\n"
+                "insert into public.tahmin_oylari (cihaz) values (1) on conflict (cihaz, oyun_id, gpu, ayar, cozunurluk) do nothing;")
+        tablolar = benzersizler(eski, onceki)
+        (tablo, kume), = cakismalar(eski)
+        self.assertNotIn(kume, tablolar[tablo])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

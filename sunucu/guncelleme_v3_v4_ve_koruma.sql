@@ -299,8 +299,30 @@ create table if not exists public.tahmin_oylari (
   tahmin_fps smallint not null check (tahmin_fps between 1 and 1000),
   oy smallint not null check (oy in (-1, 0, 1)),
   surum text check (char_length(surum) <= 20),
-  unique (cihaz, oyun_id, gpu, ayar, cozunurluk)
+  -- Bir cihazın bir oyuna tek oyu olur (canlı tablodaki benzersiz indeksle aynı). 07.12.2026'ya kadar burada
+  -- (cihaz, oyun_id, gpu, ayar, cozunurluk) yazıyordu; tablo zaten var olduğu için uygulanmadı ve
+  -- tahmin_oyla'nın "on conflict" hedefi hiçbir indeksle eşleşmedi (5 Aralık'tan beri bütün oylar 400 aldı).
+  unique (cihaz, oyun_id)
 );
+
+-- Tablo bu dosyadan önce başka bir tanımla kurulduysa: (cihaz, oyun_id) benzersiz indeksi yoksa ekle.
+-- "on conflict (cihaz, oyun_id)" bu indekse dayanır; varsa ikinci bir kopya açılmaz.
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_index i
+    where i.indrelid = 'public.tahmin_oylari'::regclass
+      and i.indisunique
+      and i.indpred is null
+      and (select array_agg(a.attname::text order by k.sira)
+           from unnest(i.indkey::smallint[]) with ordinality as k(attnum, sira)
+           join pg_attribute a on a.attrelid = i.indrelid and a.attnum = k.attnum)
+          in (array['cihaz', 'oyun_id'], array['oyun_id', 'cihaz'])
+  ) then
+    create unique index tahmin_oylari_cihaz_oyun_tekil on public.tahmin_oylari (cihaz, oyun_id);
+  end if;
+end $$;
 
 alter table public.tahmin_oylari enable row level security;
 revoke all on table public.tahmin_oylari from anon, authenticated;
@@ -328,8 +350,9 @@ begin
   values (
     p_cihaz, p_oyun_id, p_gpu, p_cpu, p_ram, p_ayar, p_cozunurluk, p_tahmin_fps, p_oy, p_surum
   )
-  on conflict (cihaz, oyun_id, gpu, ayar, cozunurluk)
-  do update set cpu = excluded.cpu, ram = excluded.ram, tahmin_fps = excluded.tahmin_fps,
+  on conflict (cihaz, oyun_id)
+  do update set gpu = excluded.gpu, cpu = excluded.cpu, ram = excluded.ram, ayar = excluded.ayar,
+                cozunurluk = excluded.cozunurluk, tahmin_fps = excluded.tahmin_fps,
                 oy = excluded.oy, surum = excluded.surum, olusturma = now();
 end;
 $$;

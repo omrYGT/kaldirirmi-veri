@@ -1,6 +1,8 @@
 -- Kaldırır Mı? — sunucu güncellemesi v2: çözünürlük (1080p / 1440p)
 -- v0.5.0 Play'e yüklenmeden önce Supabase > SQL Editor'da BİR KEZ çalıştırılır.
--- Birden fazla kez çalıştırmak güvenlidir. Var olan ölçümler silinmez; hepsi 1080p olarak işaretlenir.
+-- Var olan ölçümler silinmez; hepsi 1080p olarak işaretlenir. guncelleme_v3_v4_ve_koruma.sql uygulanmış
+-- veritabanında TEKRAR ÇALIŞTIRMA: benzersiz kısıtı 6 sütuna indirir, fps_bildir4'ün 8 sütunlu "on conflict"i
+-- eşleşmez. Yanlışlıkla çalıştırılırsa ardından v3 dosyasını yeniden çalıştır (kısıtı ve fonksiyonları onarır).
 -- Eski uygulama (v0.4.0) çalışmaya devam eder: onun gönderdiği ölçümler 1080p olarak kaydedilir.
 
 -- 1) Tabloya çözünürlük sütunu (eski ölçümler 1080p sayılır)

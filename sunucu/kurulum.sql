@@ -1,7 +1,9 @@
 -- Kaldırır Mı? — ortak FPS bildirimleri (v1)
 -- NOT: Yeni (sıfırdan) kurulumda önce bu dosyayı, sonra guncelleme_v2_cozunurluk.sql dosyasını çalıştır.
 -- Uygulama tabloya doğrudan erişemez; sadece aşağıdaki 4 fonksiyonu çağırabilir.
--- Bu dosyayı birden fazla kez çalıştırmak güvenlidir (var olanı bozmaz).
+-- Veri silmez; ama guncelleme_v3_v4_ve_koruma.sql uygulanmış veritabanında TEKRAR ÇALIŞTIRMA: fps_bildir'i
+-- 5 sütunlu "on conflict" ile geri yazar, tablodaki 8 sütunlu benzersiz kısıtla eşleşmez ve her çağrı hata verir.
+-- Yanlışlıkla çalıştırılırsa ardından guncelleme_v2_cozunurluk.sql değil, doğrudan v3 dosyasını çalıştır.
 
 create table if not exists public.fps_bildirimleri (
   id bigint generated always as identity primary key,
