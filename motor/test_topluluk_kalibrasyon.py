@@ -199,6 +199,63 @@ class CpuSinirli(unittest.TestCase):
             self.assertEqual(gruplar[0]["video"], "v2")
 
 
+class KilitSinirli(unittest.TestCase):
+    """Oyunun FPS kilidinin %95'ine ulaşan ölçüm k'ya girmez, "kilit_sinirli" olarak ayrıca saklanır."""
+    OYUN = {"id": 1, "oner": {"gpu": 50.0, "cpu": 50.0}, "min": {}, "fpsKilidi": 60}   # işlemci tavanı 200 FPS
+
+    def hesapla(self, olcum, gpu_fps=150, oyun=None, kaynak="youtube", **ek):
+        parcalar = {"gpu": [{"ad": "G", "puan": _kart(gpu_fps)}], "cpu": [{"ad": "C", "puan": 100.0}]}
+        grup = {"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": olcum,
+                "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": kaynak, **ek}
+        cpu, kilit = [], []
+        sonuc = TK.katsayilari_hesapla([grup], [oyun or self.OYUN], parcalar, {}, None, cpu, kilit_sinirli=kilit)
+        return sonuc, cpu, kilit
+
+    def test_fps_kilidi_degeri(self):
+        for deger, beklenen in ((60, 60), (30.0, 30), (0, None), (-5, None), (True, None), ("60", None), (None, None)):
+            self.assertEqual(TK.fps_kilidi({"fpsKilidi": deger}), beklenen, deger)
+        self.assertIsNone(TK.fps_kilidi({}))
+        self.assertIsNone(TK.kilit_yakinligi({}, 60))
+        self.assertAlmostEqual(TK.kilit_yakinligi(self.OYUN, 57), 0.95)
+
+    def test_kilide_dayanan_olcum_k_ya_girmez(self):
+        for olcum in (57, 59.5, 60, 61):                     # %95 sınırı dahil; kilidin biraz üstü de (okuma payı)
+            sonuc, cpu, kilit = self.hesapla(olcum, video="v", bas=30)
+            self.assertEqual((sonuc, cpu), ({}, []), olcum)
+            self.assertEqual(len(kilit), 1)
+            self.assertEqual((kilit[0]["kilit"], kilit[0]["fps"], kilit[0]["video"], kilit[0]["bas"], kilit[0]["kaynak"]),
+                             (60, float(olcum), "v", 30, "youtube"))
+            self.assertAlmostEqual(kilit[0]["yakinlik"], olcum / 60, places=3)
+
+    def test_kilidin_altindaki_olcum_k_ya_girer(self):
+        sonuc, cpu, kilit = self.hesapla(56.9)
+        self.assertIn("1", sonuc)
+        self.assertEqual((cpu, kilit), ([], []))
+
+    def test_kilidi_olmayan_oyun_etkilenmez(self):
+        oyun = {k: v for k, v in self.OYUN.items() if k != "fpsKilidi"}
+        sonuc, _, kilit = self.hesapla(60, oyun=oyun)
+        self.assertIn("1", sonuc)
+        self.assertEqual(kilit, [])
+
+    def test_kilit_islemci_kontrolunden_once(self):
+        """İşlemci tavanına da yakın ölçüm (tavan 60 FPS) cpu_sinirli değil kilit_sinirli sayılır."""
+        oyun = {**self.OYUN, "oner": {"gpu": 50.0, "cpu": 166.7}}
+        _, cpu, kilit = self.hesapla(59, oyun=oyun)
+        self.assertEqual((len(cpu), len(kilit)), (0, 1))
+
+    def test_kullanici_grubu_da_saklanir(self):
+        _, _, kilit = self.hesapla(60, kaynak="kullanici", cihaz_sayisi=TK.EN_AZ_CIHAZ)
+        self.assertEqual(kilit[0]["kaynak"], "kullanici")
+
+    def test_calistir_dosyaya_yazar(self):
+        with tempfile.TemporaryDirectory() as d:
+            yollar = {a: os.path.join(d, a + ".json") for a in ("k", "cpu", "kilit", "son")}
+            sonuc = TK.calistir(lambda: [], YAYIN, cikti=yollar["k"], cpu_cikti=yollar["cpu"],
+                                son_ozet=yollar["son"], kilit_cikti=yollar["kilit"])
+            self.assertEqual(len(json.load(open(yollar["kilit"], encoding="utf-8"))), sonuc["kilit_sinirli"])
+
+
 class SybilKorumasi(unittest.TestCase):
     OYUN = {"id": 1, "oner": {"gpu": 50.0, "cpu": 50.0}, "min": {}}   # 250 puanlı işlemcide tavan 500 FPS
     PARCA = {"gpu": [{"ad": "G", "puan": _kart(60)}], "cpu": [{"ad": "C", "puan": 250.0}]}

@@ -62,6 +62,7 @@ M = {
         "kart_tablo": "Popüler oyunlarda {kart} FPS", "oyun": "Oyun", "sonuc": "Sonuç",
         "seviye": {"ultra": "Ultra'da rahat", "yuksek": "Yüksek'te rahat", "orta": "Orta ayarda", "dusuk": "Düşük ayarda", "kaldirmaz": "Kaldırmaz"},
         "alt": "FPS değerleri tahminidir; gerçek sonuç sürücüye, oyun sahnesine ve ayarlara göre değişebilir. Veriler her gün güncellenir.",
+        "pcgw": "FPS kilidi ve ölçekleme bilgilerinin bir kısmı <a href=\"https://www.pcgamingwiki.com\" rel=\"nofollow\">PCGamingWiki</a>'den alınmıştır (CC BY-NC-SA 3.0).",
         "gizlilik": "Gizlilik", "diger_dil": "English", "guncelleme": "Son güncelleme",
         "sonuc_yok": "Oyun bulunamadı", "bulunamadi": "Sayfa bulunamadı", "ana_sayfa": "Ana sayfa",
         "nasil": "Nasıl çalışır?", "nasil_metin": "Kaldırır Mı?, oyunların sistem gereksinimlerini ekran kartı ve işlemci puanlarıyla karşılaştırır. Gerçek kullanıcı ölçümleri ve benchmark videolarıyla her gün kendini düzeltir. Kendi bilgisayarın için uygulamayı indir.",
@@ -99,6 +100,7 @@ M = {
         "kart_tablo": "{kart} FPS in popular games", "oyun": "Game", "sonuc": "Result",
         "seviye": {"ultra": "Smooth on Ultra", "yuksek": "Smooth on High", "orta": "On Medium", "dusuk": "On Low", "kaldirmaz": "Won't run"},
         "alt": "FPS values are estimates; real results vary with drivers, game scenes and settings. Data is updated daily.",
+        "pcgw": "Some of the FPS cap and upscaling information comes from <a href=\"https://www.pcgamingwiki.com\" rel=\"nofollow\">PCGamingWiki</a> (CC BY-NC-SA 3.0).",
         "gizlilik": "Privacy", "diger_dil": "Türkçe", "guncelleme": "Last updated",
         "sonuc_yok": "No game found", "bulunamadi": "Page not found", "ana_sayfa": "Home",
         "nasil": "How does it work?", "nasil_metin": "Will It Run? compares each game's system requirements with graphics card and processor scores, and corrects itself daily using real player measurements and benchmark videos. Get the app for your own PC.",
@@ -307,7 +309,7 @@ class Site:
 <main class="sar">
 {govde}
 </main>
-<footer><div class="sar">{m['alt']}<br>{m['guncelleme']}: {self.bugun} · <a href="{e(self.ayar['gizlilik'])}" rel="nofollow">{m['gizlilik']}</a></div></footer>
+<footer><div class="sar">{m['alt']}<br>{m['pcgw']}<br>{m['guncelleme']}: {self.bugun} · <a href="{e(self.ayar['gizlilik'])}" rel="nofollow">{m['gizlilik']}</a></div></footer>
 </body>
 </html>"""
 

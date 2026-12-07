@@ -243,6 +243,9 @@ def katsayilar(veri, kaynak, P=VARSAYILAN):
         fps = float(k["fps"])
         if not o or not g or not c or fps <= 0:
             continue
+        kilit = F._kilit_degeri(o)     # oyunun FPS kilidine dayanmış: k'ya girmez (kilit_sinirli)
+        if kilit is not None and fps / kilit >= TK.KILIT_YAKIN:
+            continue
         pc = F.pc_olustur(g, c, float(k.get("ram") or 16))
         if eski_kural:
             yakin = cpu_yakinligi({**o, "k": None}, pc, k["ayar"], 1080, P)

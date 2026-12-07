@@ -3,6 +3,7 @@ arac/geri_test.py'nin kendisinin doğruluğu: parametreli motor varsayılan ayar
 aynı mı, kalibrasyon topluluk_kalibrasyon ile aynı mı, sızıntı var mı, en küçük kareler bilinen çarpanları
 buluyor mu, karar kuralı. Ağa çıkmaz.  Kullanım:  python arac/test_geri_test.py
 """
+import copy
 import json
 import math
 import os
@@ -78,6 +79,28 @@ class KalibrasyonAyni(Ortak):
         uretim = TK.katsayilari_hesapla(gruplar, self.oyunlar, parcalar, self.veri.elle)
         self.assertTrue(uretim)
         self.assertEqual(G.katsayilar(self.veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
+
+    def test_fps_kilidi_kurali_uretimle_ayni(self):
+        """Kalibrasyon kaynağındaki oyunlara yapay FPS kilidi verilir (bazı ölçümler kilide dayanır, bazıları değil):
+        geri_test.katsayilar = topluluk_kalibrasyon.katsayilari_hesapla ve dışlanan ölçüm sayısı aynı."""
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler, haric=False)
+        en_dusuk = {}
+        for k in kaynak:
+            en_dusuk[k["oyun_id"]] = min(en_dusuk.get(k["oyun_id"], math.inf), float(k["fps"]))
+        kilitli = sorted(en_dusuk)[::2]                 # oyunların yarısında kilit = en düşük ölçüm (o ölçüm dışlanır)
+        veri = copy.copy(self.veri)
+        veri.oyun = {i: ({**o, "fpsKilidi": int(en_dusuk[i])} if i in kilitli else o) for i, o in self.veri.oyun.items()}
+        gruplar = [{"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],
+                    "ram": k.get("ram") or 16, "ayar": k["ayar"], "harita": "", "fps": k["fps"],
+                    "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube"} for k in kaynak]
+        parcalar = {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()),
+                    "eskiAdlar": self.veri.eski}
+        kilit = []
+        uretim = TK.katsayilari_hesapla(gruplar, list(veri.oyun.values()), parcalar, self.veri.elle,
+                                        kilit_sinirli=kilit)
+        self.assertGreaterEqual(len(kilit), len(kilitli))
+        self.assertEqual(G.katsayilar(veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
+        self.assertNotEqual(G.katsayilar(veri, kaynak), G.katsayilar(self.veri, kaynak), "kural hiçbir şeyi değiştirmedi")
 
     def test_cpu_yakinligi_uretimle_ayni(self):
         """geri_test.cpu_yakinligi = topluluk_kalibrasyon.cpu_yakinligi: bütün oyunlarda, zayıf / güçlü sistemde"""
