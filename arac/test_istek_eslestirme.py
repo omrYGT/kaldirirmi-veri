@@ -125,7 +125,8 @@ class IstenenOyunlar(unittest.TestCase):
         G.yaz(os.path.join(d, "oyun_istekleri.json"),
               {"cozulen": {}, "bulunamayan": {"asetto corsa": "2026-12-05", "gta 6": "2026-12-04"}})
         self.yama = mock.patch.multiple(G, DATA=d, GUNLUK=os.path.join(d, "gunluk_oyunlar.json"),
-                                        ISTEKLER=os.path.join(d, "oyun_istekleri.json"))
+                                        ISTEKLER=os.path.join(d, "oyun_istekleri.json"),
+                                        YOUTUBE_ISTEKLER=os.path.join(d, "youtube", "oyun_istekleri.json"))
         self.yama.start()
         self.populerlik_istekleri = []
         self.sayilar = {1307710: 3012, 684690: 66}
@@ -166,6 +167,23 @@ class IstenenOyunlar(unittest.TestCase):
         _, aranan2 = self.calistir(["asetto corsa", "grid"], {})
         self.assertEqual(aranan2, [])
         self.assertEqual(G.ISTEK_RAPORU["zaten_var"], 1)
+
+    def test_youtube_istekleri_ayni_akistan_gecer(self):
+        """YouTube FPS'in "oyun listede yok" videolarından açtığı istekler: uygulama isteklerinden sonra aranır,
+        listede olan "zaten_var" olur, Steam'de bulunamayan sessizce "bulunamayan"a düşer, 30 günden eski alınmaz."""
+        os.makedirs(os.path.dirname(G.YOUTUBE_ISTEKLER))
+        G.yaz(G.YOUTUBE_ISTEKLER, {"grid": "2026-12-04", "asetto corsa": "2026-12-04",
+                                   "bilinmeyen oyun xyz": "2026-12-05", "eski oyun": "2026-10-01"})
+        bulunan, aranan = self.calistir(["hades"], {"grid": GRID_ARAMA})
+        terimler = [u.split("term=")[1].split("&")[0] for u in aranan]
+        self.assertEqual(terimler, ["hades", "bilinmeyen%20oyun%20xyz", "grid"], "önce uygulama istekleri")
+        kayit = G.oku(G.ISTEKLER, {})
+        self.assertEqual(kayit["cozulen"], {"grid": 1307710})
+        self.assertEqual(kayit["zaten_var"], {"asetto corsa": 244210})
+        self.assertEqual(kayit["bulunamayan"]["bilinmeyen oyun xyz"], "2026-12-05")
+        self.assertNotIn("eski oyun", str(kayit))
+        self.assertEqual(bulunan, [1307710])
+        self.assertEqual((G.ISTEK_RAPORU["istek"], G.ISTEK_RAPORU["youtube"]), (1, 3))
 
     def test_gunluk_is_ayni_kurali_kullanir(self):
         # yeni_oyunlari_topla -> istenen_oyunlar -> steam_eslestir

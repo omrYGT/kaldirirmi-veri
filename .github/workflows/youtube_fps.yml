@@ -1,10 +1,14 @@
 # Kaldırır Mı? - YouTube benchmark videolarından FPS okuma (deneme)
-# Her gün 11:17 ve 17:17 UTC'de (Türkiye 14:17 ve 20:17) çalışır: Gemini'nin ücretsiz günlük sınırı Pasifik
-# saatiyle gece yarısı (kışın 08:00, yazın 07:00 UTC) sıfırlandığı için yoğun sıfırlanma saatinin dışında çalışır;
-# ilkinde geçici sunucu yoğunluğu olursa ikincisi kalan hakkı dener. Her "Günlük güncelleme"
-# bittiğinde de çalışır (GitHub'ın zamanlayıcısı bazen hiç çalışmıyor); o gün sınır daha önce dolduysa iş
-# hiç istek atmadan, hatasız biter (data/youtube/butce.json "dolu"). Elle de çalıştırılabilir:
-# Actions > "YouTube FPS" > Run workflow.
+# Günde 4 pencere: Türkiye saatiyle 11:17, 14:17, 18:17, 22:17 (08:17, 11:17, 15:17, 19:17 UTC). Gemini'nin günlük
+# sınırı Pasifik saatiyle gece yarısı (kışın 08:00, yazın 07:00 UTC) sıfırlanır; bir kota gününde bütün pencereler
+# toplam en fazla 20 istek atar (data/youtube/butce.json "istek"). Bir pencere geçici sunucu yoğunluğunda (503)
+# devre kesiciyle durur: kalan hak sonraki pencerelere kalır, 503 alan video "geçici" işaretlenir ve sonraki
+# pencerede önce denenir. Her "Günlük güncelleme" bittiğinde de çalışır (GitHub'ın zamanlayıcısı bazen hiç
+# çalışmıyor); o gün sınır daha önce dolduysa iş hiç istek atmadan, hatasız biter (butce.json "dolu").
+# Elle de çalıştırılabilir: Actions > "YouTube FPS" > Run workflow.
+# Listede olmayan oyunun videosu (ekran kartı bulunan) için otomatik oyun isteği açılır
+# (data/youtube/oyun_istekleri.json); yeni istek varsa "Oyun istekleri" işi başlatılır, oyun Steam'de bulunup
+# eklenirse video sonraki pencerede okunur.
 # En az 1 yeni ölçüm kaydedilirse "Günlük güncelleme" bir kez başlatılır (kaynak=youtube): kalibrasyon ve
 # yayin/ dosyaları aynı gün yenilenir. O çalıştırmanın adında "[youtube]" yazar ve bitince bu iş tekrar
 # başlamaz (sonsuz döngü olmaz).
@@ -17,8 +21,10 @@ on:
     workflows: ["Günlük güncelleme"]
     types: [completed]
   schedule:
-    - cron: "17 11 * * *"     # 11:17 UTC = 14:17 Türkiye (sıfırlanma yoğunluğu dışında ilk deneme)
-    - cron: "17 17 * * *"     # 17:17 UTC = 20:17 Türkiye (yoğunlukta yarım kalırsa ikinci deneme)
+    - cron: "17 8 * * *"      # 08:17 UTC = 11:17 Türkiye
+    - cron: "17 11 * * *"     # 11:17 UTC = 14:17 Türkiye
+    - cron: "17 15 * * *"     # 15:17 UTC = 18:17 Türkiye
+    - cron: "17 19 * * *"     # 19:17 UTC = 22:17 Türkiye
   workflow_dispatch:
     inputs:
       adet:
@@ -94,3 +100,16 @@ jobs:
         run: |
           gh workflow run gunluk.yml --repo "$DEPO" --ref "$DAL" -f kaynak=youtube
           echo "$YENI_OLCUM yeni ölçüm: Günlük güncelleme başlatıldı (kaynak=youtube)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Listede olmayan oyun için yeni istek varsa Oyun isteklerini başlat
+        if: >-
+          ${{ always() && steps.kaydet.outputs.gonderildi == 'true' &&
+              steps.oku.outputs.yeni_istek != '' && steps.oku.outputs.yeni_istek != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPO: ${{ github.repository }}
+          DAL: ${{ github.event.repository.default_branch }}
+          YENI_ISTEK: ${{ steps.oku.outputs.yeni_istek }}
+        run: |
+          gh workflow run oyun_istegi.yml --repo "$DEPO" --ref "$DAL"
+          echo "$YENI_ISTEK otomatik oyun isteği: Oyun istekleri başlatıldı" >> "$GITHUB_STEP_SUMMARY"

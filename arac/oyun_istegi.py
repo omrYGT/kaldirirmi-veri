@@ -56,7 +56,7 @@ def main():
     s = calistir(bugun)
     ozet = [
         f"## Oyun istekleri ({bugun})",
-        f"- İstek (son 30 gün): {G.ISTEK_RAPORU['istek']}, Steam'de eşleşen: {G.ISTEK_RAPORU['eslesen']}, "
+        f"- İstek (son 30 gün): {G.ISTEK_RAPORU['istek']} + YouTube'dan otomatik: {G.ISTEK_RAPORU['youtube']}, Steam'de eşleşen: {G.ISTEK_RAPORU['eslesen']}, "
         f"listede zaten olan: {G.ISTEK_RAPORU['zaten_var']}, bu çalıştırmada aranan: {G.ISTEK_RAPORU['aranan']}",
         f"- Listede olmayan istenen oyun: {len(s['bekleyen'])}",
         f"- Eklenen: {len(s['eklenen'])}" + (f" ({', '.join(s['eklenen'][:20])})" if s["eklenen"] else ""),

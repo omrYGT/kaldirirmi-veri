@@ -34,14 +34,14 @@ def video(vid, bolum_sayisi=4, baslik=BASLIK, aciklama_basi="CPU: AMD Ryzen 5 76
         t += 90
     satirlar.append(f"{t // 60}:{t % 60:02d} 1440p Ultra")
     sure = t + 90
-    return {"id": vid, "snippet": {"title": baslik, "description": "\n".join(satirlar)},
+    return {"id": vid, "snippet": {"title": baslik, "description": "\n".join(satirlar), "channelId": "UCYcVUqtQ0Bjl_h9qyWu969Q"},
             "contentDetails": {"duration": f"PT{sure // 60}M{sure % 60}S"}}
 
 
 def video_bolumlu(vid, bolumler, sure, baslik=BASLIK):
     """bolumler: [(başlangıç sn, etiket), ...] — açıklamaya "m:ss etiket" satırları olarak yazılır."""
     satirlar = ["CPU: AMD Ryzen 5 7600"] + [f"{t // 60}:{t % 60:02d} {ad}" for t, ad in bolumler]
-    return {"id": vid, "snippet": {"title": baslik, "description": "\n".join(satirlar)},
+    return {"id": vid, "snippet": {"title": baslik, "description": "\n".join(satirlar), "channelId": "UCYcVUqtQ0Bjl_h9qyWu969Q"},
             "contentDetails": {"duration": f"PT{sure // 60}M{sure % 60}S"}}
 
 
@@ -82,14 +82,17 @@ def dogru_cevap(kesitler):
 class SahteGemini(Y.Gemini):
     cevaplar = []   # sırayla: fonksiyon(kesitler) -> cevap, ya da fırlatılacak istisna
 
-    def __init__(self, anahtar, model=None):
-        self.anahtar, self.model, self.yedek = anahtar, "sahte", "sahte-yedek"
+    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK):
+        self.anahtar, self.model, self.yedek, self.hafif = anahtar, "sahte", "sahte-yedek", "sahte-hafif"
         self.gunluk_dolu, self.gonderilen, self.sure = set(), 0, 0
         self.istek = self.basarili = 0
+        self.istek_hakki, self.son_model = istek_hakki, None
         self.istekler, self.istemler = [], []
         SahteGemini.son = self
 
     def _sor(self, video_id, istem, bas=None, son=None, kesitler=None):
+        if self.istek >= self.istek_hakki:
+            raise Y.LimitDoldu(f"günlük toplam {Y.GUNLUK_ISTEK} istek sınırı doldu")
         self.istekler.append((video_id, kesitler))
         self.istemler.append(istem)
         self.istek += 1
@@ -105,13 +108,14 @@ class Akis(unittest.TestCase):
         self.gecici = tempfile.TemporaryDirectory()
         k = self.gecici.name
         self.yollar = {ad: os.path.join(k, ad + ".json")
-                       for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar")}
+                       for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen")}
         for p in (mock.patch.object(Y, "OLCUMLER", self.yollar["olcumler"]),
                   mock.patch.object(Y, "AYAR_DOSYA", self.yollar["ayar"]),
                   mock.patch.object(Y, "OLCEKLEME", self.yollar["olcekleme"]),
                   mock.patch.object(Y, "ISLENEN", self.yollar["islenen"]),
                   mock.patch.object(Y, "BUTCE", self.yollar["butce"]),
                   mock.patch.object(Y, "HATALAR", self.yollar["hatalar"]),
+                  mock.patch.object(Y, "ISTENEN", self.yollar["istenen"]),
                   mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming"}),
                   mock.patch.object(Y, "KANAL_TUR", {}),
                   mock.patch.object(Y, "YouTube", SahteYT), mock.patch.object(Y, "Gemini", SahteGemini),
@@ -315,25 +319,40 @@ class Akis(unittest.TestCase):
         self.rapor = cikti.getvalue()
         return gonderilen
 
-    def test_503te_bir_tekrar_sonra_sonraki_video(self):
+    def test_503te_uc_model_denenir_sonra_devre_kesici_pencereyi_durdurur(self):
+        """8 Aralık: 4 istek, 0 başarı. Artık: ana -> yedek -> hafif; üçü de 503 ise pencere durur (w denenmez),
+        v "geçici" işaretlenir (başarısızlık sayılmaz), kalan günlük hak sonraki pencerelere kalır."""
         SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
-        g = self.gercek_gemini_ile([http_hata(503), http_hata(503), gemini_yaniti])
-        self.assertEqual(g, ["ana", "yedek", "ana"], "v için 2 deneme (ikincisi yedek), sonra w")
+        g = self.gercek_gemini_ile([http_hata(503), http_hata(503), TimeoutError("timed out"), gemini_yaniti])
+        self.assertEqual(g, ["ana", "yedek", "hafif"], "w denenmemeli")
         h = self.oku("hatalar", {})
-        self.assertNotIn("v", h, "geçici 503 hatası videonun kalıcı hata sayacına yazılmamalı")
-        self.assertEqual(self.oku("islenen", []), ["w"])
-        self.assertIn("Gemini'ye giden istek: 3 (başarılı 1)", self.rapor)
+        self.assertEqual(h["v"]["sayi"], 0, "geçici hata kalıcı hata sayacına yazılmamalı")
+        self.assertTrue(h["v"]["gecici"])
+        self.assertEqual(self.oku("islenen", []), [])
+        butce = self.oku("butce", {})
+        self.assertEqual(butce["istek"], 3)
+        self.assertFalse(butce.get("dolu", False))
+        self.assertIn("Devre kesici", self.rapor)
+        self.assertIn("Gemini'ye giden istek: 3 (başarılı 0)", self.rapor)
 
-    def test_arka_arkaya_iki_gecici_hatada_calistirma_durur(self):
-        SahteYT.sayfalar, SahteYT.videolar = [["v", "w", "x"]], {"v": video("v"), "w": video("w"), "x": video("x")}
-        g = self.gercek_gemini_ile([
-            http_hata(503), http_hata(503),
-            TimeoutError("The read operation timed out"), TimeoutError("The read operation timed out"),
-            gemini_yaniti,
-        ], adet=3)
-        self.assertEqual(g, ["ana", "yedek", "ana", "yedek"], "arka arkaya 2 geçici hatada x hiç denenmemeli")
-        self.assertEqual(self.oku("hatalar", {}), {})
-        self.assertFalse(self.oku("butce", {}).get("dolu", False))
+    def test_gecici_video_sonraki_pencerede_once_denenir(self):
+        """Geçici işaretli video arşivin derinliklerinde olsa da (3. sayfa) sonraki pencerede ilk okunan olur."""
+        SahteYT.sayfalar = [["a"], ["b"], ["v"]]
+        SahteYT.videolar = {x: video(x) for x in "abv"}
+        Y._yaz(self.yollar["hatalar"], {"v": {"sayi": 0, "gecici": "2026-12-08"}})
+        yt, gem = self.calistir(adet=2)
+        self.assertEqual([v for v, _ in gem.istekler], ["v", "a"])
+        self.assertEqual(yt.detay_istekleri[0], ["v"], "önce geçici videonun ayrıntısı istenir")
+        self.assertNotIn(["v"], yt.detay_istekleri[1:], "aynı video ikinci kez planlanmaz")
+        self.assertNotIn("v", self.oku("hatalar", {}), "başarılı okuma geçici işaretini siler")
+        self.assertIn("önce denendi", self.rapor)
+
+    def test_hafif_model_cevap_verirse_olcum_onun_adiyla_kaydedilir(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        g = self.gercek_gemini_ile([http_hata(503), http_hata(503), gemini_yaniti], adet=1)
+        self.assertEqual(g, ["ana", "yedek", "hafif"])
+        self.assertEqual(self.oku("islenen", []), ["v"])
+        self.assertEqual({k["model"] for k in self.oku("olcumler", [])}, {"hafif"})
 
     def test_503ten_sonra_ikinci_deneme_basarili(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
@@ -341,6 +360,30 @@ class Akis(unittest.TestCase):
         self.assertEqual(g, ["ana", "yedek"])
         self.assertEqual(self.oku("islenen", []), ["v"])
         self.assertIn("Gemini'ye giden istek: 2 (başarılı 1)", self.rapor)
+
+    def test_gunluk_toplam_20_istek_pencereler_arasinda_paylasilir(self):
+        """Önceki pencereler 19 istek harcadıysa bu pencere 1 istek atar; 20'ye ulaşınca gün kapanır."""
+        SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0,
+                                      "istek": Y.GUNLUK_ISTEK - 1})
+        _, gem = self.calistir(adet=5)
+        self.assertEqual(len(gem.istekler), 1)
+        butce = self.oku("butce", {})
+        self.assertEqual(butce["istek"], Y.GUNLUK_ISTEK)
+        self.assertTrue(butce["dolu"])
+        self.assertIn(f"günlük toplam {Y.GUNLUK_ISTEK} Gemini isteği doldu".lower(), self.rapor.lower())
+        self.assertTrue(Y.kota_dolu_mu(butce, Y.kota_gunu()))
+        self.assertFalse(Y.kota_dolu_mu({"tarih": Y.kota_gunu(), "istek": 19}, Y.kota_gunu()))
+
+    def test_yedi_bolumlu_video_hakki_asarsa_yarim_kalir(self):
+        """Hak 1 istek, video 2 istek: ilk grup okunur, ikincisi sınır sayılır (hata değil), sonra devam eder."""
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v", bolum_sayisi=7)}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": Y.GUNLUK_ISTEK - 1})
+        _, gem = self.calistir()
+        self.assertEqual(len(gem.istekler), 1)
+        self.assertTrue(self.oku("olcumler", []))
+        self.assertNotIn("v", self.oku("islenen", []))
+        self.assertNotIn("v", self.oku("hatalar", {}))
 
     def test_gunluk_sinir_deneme_sayilmaz(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
@@ -352,8 +395,8 @@ class Akis(unittest.TestCase):
     def test_iki_modelin_sinir_dolunca_calistirma_durur_hata_sayilmaz(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
         gunluk = "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
-        g = self.gercek_gemini_ile([http_hata(429, gunluk), http_hata(429, gunluk)])
-        self.assertEqual(g, ["ana", "yedek"], "w denenmemeli")
+        g = self.gercek_gemini_ile([http_hata(429, gunluk), http_hata(429, gunluk), http_hata(429, gunluk)])
+        self.assertEqual(g, ["ana", "yedek", "hafif"], "w denenmemeli")
         self.assertEqual(self.oku("hatalar", {}), {})
         self.assertTrue(self.oku("butce", {})["dolu"])
         self.assertEqual(self.oku("butce", {})["tarih"], Y.kota_gunu())
@@ -370,7 +413,25 @@ class Akis(unittest.TestCase):
         self.assertIsNone(SahteGemini.son, "Gemini'ye (model listesi dahil) hiç gidilmemeli")
         self.assertIn("daha önceki bir çalıştırmada doldu", self.rapor)
         with open(cikti, encoding="utf-8") as f:
-            self.assertEqual(f.read(), "yeni_olcum=0\n")
+            self.assertEqual(f.read(), "yeni_olcum=0\nyeni_istek=0\n")
+
+    def test_listede_olmayan_oyun_icin_istek_acilir(self):
+        SahteYT.sayfalar = [["v", "w", "x", "y"]]
+        SahteYT.videolar = {"v": video("v", baslik="RTX 4060 - Gears Of War: E-Day - Is it Optimized?"),
+                            "w": video("w", baslik="RTX 4060 - GTA 6 - Can it run?"),
+                            "x": video("x", baslik="PS5 Pro - Gears Of War: E-Day - 4K"),
+                            "y": video("y", baslik="Some Unknown Game - 1080p")}
+        Y._yaz(self.yollar["istenen"], {"godfall": "2026-12-01"})
+        cikti = os.path.join(self.gecici.name, "cikti.txt")
+        with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": cikti}):
+            _, gem = self.calistir(adet=3)
+        self.assertEqual(gem.istekler, [])
+        istenen = self.oku("istenen", {})
+        self.assertEqual(sorted(istenen), ["gears of war e day", "godfall"], "GTA 6, konsol ve kartsız video istenmez")
+        self.assertNotIn("v", self.oku("islenen", []), "oyun eklenince sonraki çalıştırmada okunabilsin")
+        self.assertIn("otomatik oyun isteği: gears of war e day", self.rapor)
+        with open(cikti, encoding="utf-8") as f:
+            self.assertIn("yeni_istek=1", f.read())
 
     def test_yeni_kota_gununde_sayac_sifirlanir(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
@@ -434,7 +495,7 @@ class Akis(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": cikti}):
             self.calistir()
         with open(cikti, encoding="utf-8") as f:
-            self.assertEqual(f.read(), f"yeni_olcum={len(self.oku('olcumler', []))}\n")
+            self.assertEqual(f.read(), f"yeni_olcum={len(self.oku('olcumler', []))}\nyeni_istek=0\n")
         self.assertEqual(len(self.oku("olcumler", [])), 4)
 
     def test_olcekleme_destegi_bolum_adlarindan_kaydedilir(self):
@@ -494,9 +555,9 @@ class IsAkislari(unittest.TestCase):
         cls.gunluk = open(os.path.join(kok, "gunluk.yml"), encoding="utf-8").read()
 
     def test_saat_ve_tetikler(self):
-        self.assertIn('cron: "17 11 * * *"', self.yt, "11:17 UTC = 14:17 Türkiye")
-        self.assertIn('cron: "17 17 * * *"', self.yt, "17:17 UTC = 20:17 Türkiye")
-        self.assertNotIn('cron: "17 0 * * *"', self.yt)
+        """Günde 4 pencere: Türkiye 11:17, 14:17, 18:17, 22:17 (UTC+3)."""
+        cronlar = re.findall(r'cron: "(\d+) (\d+) \* \* \*"', self.yt)
+        self.assertEqual(sorted(((int(s) + 3) % 24, int(d)) for d, s in cronlar), [(11, 17), (14, 17), (18, 17), (22, 17)])
         self.assertIn('workflows: ["Günlük güncelleme"]', self.yt, "Günlük güncellemeden sonraki tetik kalmalı")
 
     def test_dongu_korumasi(self):
@@ -510,6 +571,11 @@ class IsAkislari(unittest.TestCase):
         self.assertIn("steps.oku.outputs.yeni_olcum != '0'", self.yt)
         self.assertIn("gonderildi=true", self.yt)
         self.assertIn("actions: write", self.yt)
+
+    def test_yeni_oyun_istegi_oyun_istekleri_isini_baslatir(self):
+        self.assertIn("steps.oku.outputs.yeni_istek != '0'", self.yt)
+        self.assertIn("gh workflow run oyun_istegi.yml", self.yt)
+        self.assertIn("git add data/youtube", self.yt, "otomatik istek dosyası data/youtube altında kaydedilir")
 
     def test_ekli_kanallar_gecerli_uc_kimligi(self):
         self.assertGreaterEqual(len(Y.KANALLAR), 3)
@@ -556,7 +622,72 @@ class KotaGunu(unittest.TestCase):
 
 class ModelliGemini(Y.Gemini):
     def _modeller(self):
-        return ["ana", "yedek"]
+        return ["ana", "yedek"], ["hafif"]
+
+
+class ModelSecimi(unittest.TestCase):
+    def test_hafif_model_google_listesinden(self):
+        """08.12.2026 hesaptaki liste (ListModels): önizleme, tts, image, omni modelleri alınmaz."""
+        adlar = ["gemini-2.5-flash-preview-tts", "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash",
+                 "gemini-2.5-flash-lite", "gemini-2.5-flash-image", "gemini-3-flash-preview",
+                 "gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite-image",
+                 "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-omni-1.2-flash", "gemini-3.6-flash",
+                 "gemini-3.7-flash", "gemini-3.8-flash", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
+        modeller = [{"name": "models/" + a, "supportedGenerationMethods": ["generateContent"]} for a in adlar]
+        modeller.append({"name": "models/gemini-9-flash-lite", "supportedGenerationMethods": ["embedContent"]})
+        flash, hafif = Y.Gemini.model_sec(modeller)
+        self.assertEqual(flash[:2], ["gemini-3.8-flash", "gemini-3.7-flash"])
+        self.assertEqual(hafif[0], "gemini-3.5-flash-lite")
+        self.assertNotIn("gemini-3.8-flash-lite-tts", hafif)
+        self.assertNotIn("gemini-3.1-flash-lite-preview", hafif)
+        self.assertFalse(any("lite" in m for m in flash))
+
+    def test_zincir_ve_yedek_ad(self):
+        class Listesiz(Y.Gemini):
+            def _modeller(self):
+                return [], []
+        g = Listesiz("x")
+        self.assertEqual(g.zincir, ["gemini-flash-latest", "gemini-flash-lite-latest"], "aynı model iki kez denenmez")
+
+
+class OyunIstegi(unittest.TestCase):
+    """"Oyun listede yok" videolarından otomatik oyun isteği."""
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.esl = Y.Eslestirici(json.load(open(os.path.join(kok, "yayin", "oyunlar.json"), encoding="utf-8")),
+                                json.load(open(os.path.join(kok, "yayin", "parcalar.json"), encoding="utf-8")))
+
+    def test_oyun_adi(self):
+        beklenen = {
+            "RTX 4060 - Hell Let Loose: Vietnam - Is it Optimized?": "hell let loose vietnam",
+            "RTX 5080 - Gears Of War: E-Day (Beta) - Good, but needs work!": "gears of war e day",
+            "GT 1030 - Silent Hill: Townfall - I got it to 30 FPS!! But at what cost?": "silent hill townfall",
+            "RTX 4060 - Samson.... Is it Optimized?? (LOL)": "samson",
+            "Godfall - RTX 3070 + i9 10900K - 1080p, 1440p & 4K - Epic Settings": "godfall",
+            "COD: Black Ops Cold War BETA - RTX 3080 + i9 10900K - 1080p, 1440p & 4K": "cod black ops cold war",
+            "Call of Duty: Warzone - Rebirth Island - RTX 3080 + i9 10900K - 1080p": "call of duty warzone",
+            "RTX 5090 - Fatekeeper - HOW IS THIS POSSIBLE????": "fatekeeper",
+            "GTX 1650 - STALKER 3: Update 2.0 - Test": "stalker 3",
+            # istek açılmaz: konsol, PC'de olmayan, yorum cümlesi, kart yok, oyun bölümü yok
+            "RTX 5090 vs PS5 Pro - Death Stranding 2": None,
+            "RTX 4060 - GTA 6 - Will it run?": None,
+            "AMD has Finally Done it! - FSR 4.1 on the RX 6900 XT Tested in 5 Games!": None,
+            "RTX 2070 in late 2026 - Worth Buying 8 Years Later?": None,
+            "RX 7900 GRE - FSR 4.1 is a Game Changer!! (1440p Test in 5 Games)": None,
+            "Rayman Legends Retold PC Requirements - I'm Sorry, WHAT?": None,
+            "Aniimo on the Minimum and Recommended GPUs! (GTX 970, RTX 3060)": None,
+            "Warzone : i9 10900K 5.2GHz + 32GB 3200MHz CL16 + RTX 3080 | 1080p Low | 180-190 FPS | Season 1": None,
+        }
+        for baslik, metin in beklenen.items():
+            self.assertEqual(Y.oyun_adi_basliktan(baslik, self.esl), metin, baslik)
+
+    def test_istek_kaydet_30_gunden_eskiyi_atar(self):
+        depo = {"eski oyun": "2026-10-01", "godfall": "2026-12-01"}
+        self.assertFalse(Y.istek_kaydet(depo, "godfall", "2026-12-08"), "zaten istenmiş: yeni sayılmaz")
+        self.assertTrue(Y.istek_kaydet(depo, "fatekeeper", "2026-12-08"))
+        self.assertEqual(depo, {"godfall": "2026-12-08", "fatekeeper": "2026-12-08"})
 
 
 class CevapCoz(unittest.TestCase):
@@ -632,6 +763,24 @@ class AltBaslik(unittest.TestCase):
             "GTX 1060 - Enshrouded - The Minimum Requirements GPU!": 1203620,
             "RTX 2080 - GTA 5 Enhanced with Ray Tracing!": 3240220,
             "RTX 4060 - Battlefield 6 - 1080p Low": 2807960,
+            # 08.12.2026: "oyun listede yok" diye atlanan ama listede olanlar (":" kuralı, sürüm ekleri, noktalar)
+            "GTX 980 Ti - The Witcher 3 Remastered & Next Gen - 11 Year Old GPU POWERHOUSE!": 292030,
+            "GTX 780 - The Witcher 3: Classic Edition - Old GPU? No Problem!": 292030,
+            "GT 1030 - The Witcher 3 Remastered - The Bare Minimum!": 292030,
+            "RTX 4060 - The Witcher 3 Wild Hunt Next Gen!": 292030,
+            "RTX 3060 - The Witcher 3: Wild Hunt - 1080p": 292030,
+            "GTX 1650 - STALKER 2: Update 2.0 - Why Is It BLUE?!?": 1643320,
+            "RTX 5070 - STALKER 2: Update 2.0 - Great Experience!": 1643320,
+            "RX 9070 XT - STALKER 2: Update 2.0 - This is Great!": 1643320,
+            "RTX 3060 - S.T.A.L.K.E.R. 2: Heart of Chornobyl - 1080p": 1643320,
+            "RTX 3060 - STALKER: Shadow of Chernobyl": 4500,
+            # gerçekten farklı oyunlar yine eşleşmez
+            "RTX 5090 - Hell Let Loose: Vietnam - UE5 Without Stuttering?!": None,
+            "RTX 4060 - Hell Let Loose: On the Front - Test": None,
+            "RTX 4060 - The Witcher 4 - Trailer": None,
+            "RTX 4060 - Death Stranding 2: On The Beach - Well Optimized?": None,
+            "Call of Duty: Warzone - Rebirth Island - RTX 3080 + i9 10900K - 1080p": None,
+            "RTX 4060 - Hell Let Loose: Update 15 - Test": 686810,
         }
         for baslik, oyun in beklenen.items():
             self.assertEqual(self.esl.oyun_basliktan(baslik), oyun, baslik)
@@ -666,6 +815,44 @@ class AltBaslik(unittest.TestCase):
         self.assertIsNone(esl.oyun_basliktan("Hell Let Loose: Vietnam!"))
         self.assertEqual(esl.oyun_basliktan("Hell Let Loose Remastered!"), 1, "ek sözcük ama ':' yok")
 
+    def test_ana_ad_ve_surum_ekleri(self):
+        esl = Y.Eslestirici([{"id": 1, "ad": "Kingdom Come: Deliverance"},
+                             {"id": 2, "ad": "Call of Duty: Modern Warfare III"},
+                             {"id": 3, "ad": "The Witcher 3: Wild Hunt — Remastered"},
+                             {"id": 4, "ad": "S.T.A.L.K.E.R. 2: Heart of Chornobyl"},
+                             {"id": 5, "ad": "S.T.A.L.K.E.R.: Shadow of Chernobyl"},
+                             {"id": 6, "ad": "S.T.A.L.K.E.R.: Call of Pripyat"},
+                             {"id": 7, "ad": "Hell Let Loose"}], {"gpu": [], "cpu": []})
+        self.assertNotIn("stalker", esl.ana, "3 oyunun ortak ana adı kullanılmaz")
+        self.assertEqual(esl.ana["stalker 2"], 4)
+        self.assertEqual(esl.ana["the witcher 3"], 3)
+        beklenen = {
+            "RTX 4060 - Kingdom Come - Test": 1,
+            "RTX 4060 - Kingdom Come: Deliverance 2": None,          # ana ad devam kuralını aşmaz
+            "RTX 4060 - Call of Duty: Modern Warfare 3": 2,
+            "RTX 4060 - Call of Duty: Modern Warfare 4": None,       # kendi adının başı ama başka numara
+            "RTX 4060 - Call of Duty: Black Ops 7": None,
+            "RTX 4060 - Call of Duty Black Ops 7": None,
+            "RTX 4060 - The Witcher 3 Remastered & Next Gen": 3,
+            "RTX 4060 - The Witcher 3: Classic Edition": 3,
+            "RTX 4060 - The Witcher 3 on GTX 780": 3,
+            "RTX 4060 - STALKER 2: Update 2.0": 4,
+            "RTX 4060 - Stalker 2 - 1080p": 4,
+            "RTX 4060 - STALKER - Test": None,                       # hangi STALKER olduğu belli değil
+            "RTX 4060 - Hell Let Loose: Vietnam": None,
+            "RTX 4060 - Hell Let Loose: Vietnam!": None,
+            "RTX 4060 - Hell Let Loose: Update 15": 7,
+            "RTX 4060 - Hell Let Loose: Classic Edition": 7,
+        }
+        for baslik, oyun in beklenen.items():
+            self.assertEqual(esl.oyun_basliktan(baslik), oyun, baslik)
+
+    def test_noktali_kisaltma(self):
+        self.assertEqual(Y.normal("S.T.A.L.K.E.R. 2: Heart of Chornobyl"), "stalker 2 heart of chornobyl")
+        self.assertEqual(Y.normal("F.E.A.R. 3"), "fear 3")
+        self.assertEqual(Y.normal("RTX 4060 - v1.2 Update"), "rtx 4060 v1 2 update", "sürüm numarası birleşmez")
+        self.assertEqual(Y.normal("Tom Clancy's The Division"), "tom clancy s the division")
+
     def test_alt_baslikli(self):
         self.assertTrue(Y.Eslestirici.alt_baslikli("Hell Let Loose: Vietnam", "hell let loose"))
         self.assertTrue(Y.Eslestirici.alt_baslikli("hell let loose™ :  vietnam", "hell let loose"))
@@ -674,6 +861,11 @@ class AltBaslik(unittest.TestCase):
         self.assertFalse(Y.Eslestirici.alt_baslikli("Call of Duty®: Modern Warfare® 4 - Test",
                                                     "call of duty modern warfare 4"))
         self.assertTrue(Y.Eslestirici.alt_baslikli("Call of Duty: Modern Warfare 4", "call of duty"))
+        self.assertFalse(Y.Eslestirici.alt_baslikli("STALKER 2: Update 2.0", "stalker 2"), "sürüm eki alt başlık değil")
+        self.assertFalse(Y.Eslestirici.alt_baslikli("The Witcher 3: Classic Edition", "the witcher 3"))
+        self.assertFalse(Y.Eslestirici.alt_baslikli("The Witcher 3: Wild Hunt", "the witcher 3",
+                                                    ["the witcher 3 wild hunt remastered"]), "kendi adının devamı")
+        self.assertTrue(Y.Eslestirici.alt_baslikli("Hell Let Loose: On the Front", "hell let loose"))
 
 
 class Etiketler(unittest.TestCase):

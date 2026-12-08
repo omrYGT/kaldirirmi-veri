@@ -99,7 +99,9 @@ def supabase_uyandir():
 
 ELLE = os.path.join(DATA, "elle_eklenecek.json")
 ISTEKLER = os.path.join(DATA, "oyun_istekleri.json")
-ISTEK_RAPORU = {"istek": 0, "eslesen": 0, "aranan": 0, "zaten_var": 0, "sure_doldu": False}
+# YouTube FPS işinin "oyun listede yok" videolarından açtığı otomatik istekler: {metin: son görülme günü}
+YOUTUBE_ISTEKLER = os.path.join(DATA, "youtube", "oyun_istekleri.json")
+ISTEK_RAPORU = {"istek": 0, "youtube": 0, "eslesen": 0, "aranan": 0, "zaten_var": 0, "sure_doldu": False}
 EN_AZ_KAPSAMA = 0.5   # kısmi eşleşmede istek, oyun adının en az yarısı kadar olmalı
 YAKINLIK = 0.9        # yazım hatası: istek ile listedeki ad arasındaki en düşük benzerlik oranı
 
@@ -242,6 +244,8 @@ def istenen_oyunlar(bugun, bitis=None):
       istek "zaten_var" olarak kapanır.
     - Kalanlar Steam'de aranır ve steam_eslestir kuralıyla eşleştirilir.
     Kayıt: data/oyun_istekleri.json (cozulen, zaten_var, bulunamayan). Bulunamayan bir ada 7 gün sonra tekrar bakılır.
+    YouTube FPS işinin otomatik istekleri (data/youtube/oyun_istekleri.json, son 30 gün) uygulama isteklerinden
+    sonra aynı kurallarla işlenir; Steam'de bulunamayan sessizce "bulunamayan"a düşer.
     bitis: time.monotonic() cinsinden süre sınırı (hızlı iş); dolunca kalan istekler Steam'de aranmaz, sonraki
     çalıştırmaya kalır."""
     kayit = oku(ISTEKLER, {})
@@ -249,6 +253,10 @@ def istenen_oyunlar(bugun, bitis=None):
     zaten_var = kayit.setdefault("zaten_var", {})
     bulunamayan = kayit.setdefault("bulunamayan", {})
     ozet = _supabase_cagir("oyun_istekleri_ozeti", {"p_gun": 30}) or []
+    sinir = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=30)).isoformat()
+    youtube = [m for m, g in sorted(oku(YOUTUBE_ISTEKLER, {}).items()) if g >= sinir
+               and m not in {(s or {}).get("metin") for s in ozet}]
+    ozet = list(ozet) + [{"metin": m} for m in youtube]
     adlar = liste_adlari() if ozet else {}
     bulunan, aranan, zaten, doldu = [], 0, 0, False
     populerlik = _populerlik_sorucu(bugun, bitis)
@@ -289,7 +297,8 @@ def istenen_oyunlar(bugun, bitis=None):
             bulunamayan[metin] = bugun
     if ozet or os.path.exists(ISTEKLER):
         yaz(ISTEKLER, kayit)
-    ISTEK_RAPORU.update(istek=len(ozet), eslesen=len(bulunan), aranan=aranan, zaten_var=zaten, sure_doldu=doldu)
+    ISTEK_RAPORU.update(istek=len(ozet) - len(youtube), youtube=len(youtube), eslesen=len(bulunan), aranan=aranan,
+                        zaten_var=zaten, sure_doldu=doldu)
     print(f"Oyun istekleri: {len(ozet)} istek, Steam'de eşleşen: {len(bulunan)}, listede zaten olan: {zaten}, "
           f"bugün aranan: {aranan}")
     return bulunan
@@ -468,7 +477,7 @@ def main():
         f"- Yeni oyunlarda tanınmayan parça: {len(taninmayan_yeni)}"
         + (f" ({', '.join(taninmayan_yeni[:20])})" if taninmayan_yeni else ""),
         f"- Yeni oyunlarda okunamayan gereksinim satırı: {len(rapor['okunamayan'])}",
-        f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}, "
+        f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']} + YouTube'dan otomatik: {ISTEK_RAPORU['youtube']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}, "
         f"listede zaten olan: {ISTEK_RAPORU['zaten_var']}",
         kapak_satiri,
         kal_satiri,

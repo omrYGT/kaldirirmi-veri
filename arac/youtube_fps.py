@@ -18,15 +18,22 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    "kontrol" diye işaretlenir. Ekranda varsa %1 low da okunur (0.1% low değil) ve isteğe bağlı "low1" alanına
    yazılır; FPS'ten büyük ya da FPS'in %20'sinden küçükse kaydedilmez, ölçüme not düşülür.
    Başlıkta oyun adından sonra ":" ve ek sözcük geliyorsa ("Hell Let Loose: Vietnam") ve o tam ad listede yoksa
-   video listedeki oyuna eşleştirilmez (ayrı bir oyun olabilir). Aynı ayar sadece kenar yumuşatması farklı birkaç kez ölçüldüyse önce TAA /
+   video listedeki oyuna eşleştirilmez (ayrı bir oyun olabilir); sürüm/güncelleme eki ise ("STALKER 2: Update 2.0",
+   "The Witcher 3: Classic Edition") aynı oyundur. Noktalı kısaltmalar birleşir ("S.T.A.L.K.E.R." = "STALKER");
+   tek oyuna ait ana ad ("The Witcher 3", listede "The Witcher 3: Wild Hunt — Remastered") da kabul edilir. Aynı ayar sadece kenar yumuşatması farklı birkaç kez ölçüldüyse önce TAA /
    varsayılan, yoksa DLAA / Native AA, en son FXAA / SMAA tutulur. Gemini'nin cevabındaki bölüm numaraları
    tam olarak 0..n-1 değilse okumalar yanlış bölüme yazılabilir: videonun o çalıştırmadaki bütün ölçümleri
    reddedilir.
 4. Video, bütün uygun bölümleri okununca "işlendi" sayılır; yarım kalan video sonraki çalıştırmada ölçülmemiş
    bölümlerinden devam eder. Başarısız okumalar sayılır; 3. başarısızlıkta video kalıcı olarak atlanır.
-   Gemini'nin sınırı dolması başarısızlık sayılmaz. Bir istek geçici hatada (503 vb.) en fazla 2 kez denenir
-   (ikincisi yedek modelle); boş ya da beklenmedik cevap da başarısızlık sayılır ve sonraki videoya geçilir.
-   Raporun sonunda Gemini'ye giden istek sayısı (başarılılar ayrı) yazar.
+   Gemini'nin sınırı dolması başarısızlık sayılmaz. Bir istek geçici hatada (503 vb.) sırayla ana, yedek ve hafif
+   (Flash-Lite) modelle denenir; üçü de olmazsa video "geçici" işaretlenir, çalıştırma (pencere) devre kesiciyle
+   durur ve video sonraki pencerede önce denenir. Bir kota gününde bütün pencereler toplam en fazla 20 istek atar.
+   Boş ya da beklenmedik cevap başarısızlık sayılır ve sonraki videoya geçilir. Raporun sonunda Gemini'ye giden
+   istek sayısı (başarılılar ayrı) yazar.
+5. Ekran kartı bulunan ama oyunu listede olmayan videonun oyun adı otomatik oyun isteği olur
+   (data/youtube/oyun_istekleri.json -> arac/gunluk.py istenen_oyunlar; konsol videoları ve GTA 6 hariç). Oyun
+   Steam'de bulunup eklenince video sonraki çalıştırmada okunur; bulunamazsa istek sessizce düşer.
 
 Kalıcı olarak sadece kendi çıkardığımız sayılar ve video kimliği saklanır (YouTube API kuralları:
 başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalıştırma raporunda görünür.
@@ -34,8 +41,10 @@ başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalı
 Çıktılar:
   data/youtube/olcumler.json   ölçümler (video + bölüm başına bir kayıt)
   data/youtube/islenen2.json   bitmiş video kimlikleri (tekrar işlenmesin)
-  data/youtube/hatalar.json    başarısız okumalar: {video: {"sayi", "son", "neden"}}; sayi 3 = kalıcı atla
-  data/youtube/butce.json      Gemini'nin günlük ücretsiz video süresi sayacı
+  data/youtube/hatalar.json    başarısız okumalar: {video: {"sayi", "son", "neden", "gecici"}}; sayi 3 = kalıcı
+                               atla; "gecici" (503 günü) = sonraki pencerede önce dene (başarısızlık sayılmaz)
+  data/youtube/butce.json      Gemini'nin günlük sayaçları (video süresi, istek; "dolu" = bugün bitti)
+  data/youtube/oyun_istekleri.json  listede olmayan oyunlar için otomatik istekler {ad: son görülme günü}
 Kullanım: python arac/youtube_fps.py [video_sayisi]      (varsayılan 3)
 """
 import datetime
@@ -85,8 +94,10 @@ ISTEK_ARASI = 15                   # istekler arası bekleme (dakikalık sınır
 ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bölüm (kesit); fazlası sonraki istekte
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
-EN_FAZLA_DENEME = 2                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir, sonra video bırakılır
-EN_FAZLA_GECICI = 2                # arka arkaya bu kadar video geçici sunucu hatası verirse çalıştırma durur
+EN_FAZLA_DENEME = 3                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir (ana, yedek, hafif model)
+EN_FAZLA_GECICI = 1                # devre kesici: bir video bütün modellerde geçici hata alırsa pencere durur; kalan
+                                   # günlük hak sonraki pencerelere kalır, video "geçici" işaretlenip önce denenir
+GUNLUK_ISTEK = 20                  # bütün pencereler toplamı: bir kota gününde Gemini'ye en fazla bu kadar istek
 LOW1_ALT_ORAN = 0.20              # low1 < fps x bu oran ya da low1 > fps ise okuma hatası sayılır, kaydedilmez
 LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
               "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
@@ -115,15 +126,31 @@ def _yaz(yol, veri):
         json.dump(veri, f, ensure_ascii=False, indent=1)
 
 
-def normal(s):
+def _kucuk(s):
+    """Küçük harf, ™/® yok; noktalı kısaltmalar birleşir: "S.T.A.L.K.E.R. 2" -> "stalker 2" (başlıklarda çoğunlukla
+    noktasız yazılır), "F.E.A.R." -> "fear"."""
     s = (s or "").lower().replace("™", "").replace("®", "").replace("’", "'")
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return re.sub(r"(?<![a-z0-9])(?:[a-z]\.){2,}[a-z]?(?![a-z0-9])", lambda m: m.group(0).replace(".", ""), s)
+
+
+def normal(s):
+    return re.sub(r"[^a-z0-9]+", " ", _kucuk(s)).strip()
 
 
 ROMA = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9", "x": "10"}
 # Oyun adından hemen sonra gelince başka (devam / yeniden yapım) oyunu gösteren sözcük: "Kingdom Come Deliverance 2",
 # "Rayman Legends Retold". O tam ad listede yoksa video listedeki oyuna eşleştirilmez.
 DEVAM = re.compile(r"[2-9]|ii|iii|iv|vi|vii|viii|ix|remake|retold|reforged|reborn|rebirth")
+# Oyun adından sonra gelince AYNI oyunu gösteren ekler (sürüm, güncelleme, test sözcükleri): "The Witcher 3:
+# Classic Edition", "STALKER 2: Update 2.0", "The Witcher 3 Remastered & Next Gen". ":" kuralı bunlarda işlemez.
+# normal() metnin başına uygulanır. "Hell Let Loose: Vietnam" gibi gerçek alt başlıklar bu listede yoktur.
+EK = re.compile(
+    r"(?:remaster(?:ed)?|next ?gen(?:eration)?|classic|enhanced|definitive|complete|ultimate|deluxe|goty"
+    r"|game of the year|director s cut|directors cut|anniversary|edition|update|patch|version|v ?\d+|\d+ \d+"
+    r"|ray ?tracing|rt|path ?tracing|dlss|fsr|xess|benchmark|tested|test|gameplay|performance|fps|pc|beta|demo"
+    r"|(?:on|at|in|with) (?:the |a |an )?(?:rtx|gtx|gt|rx|arc|radeon|geforce|intel|amd|nvidia|pc|\d)"
+    r"|max(?:ed)?|ultra|low|medium|high|epic|settings|vs|\d{3,4}p|4k|rtx|gtx|rx|arc|is it|can)"
+    r"(?: |$)")
 
 
 def roma_rakam(n):
@@ -346,24 +373,84 @@ class Eslestirici:
     def __init__(self, oyunlar, parcalar):
         self.oyun = {}
         self.tek_takma = set()   # tek sözcüklü takma adlar ("knight", "minecraft"): sadece başlık bölümünün başında
+        self.tam = {}            # {oyun id: [normal() tam adlar]}: ":" sonrası oyunun kendi adının devamı mı?
+        ana_aday = {}            # {ana ad: {oyun id}}
         for o in oyunlar:
             for i, ad in enumerate([o["ad"]] + (o.get("takma") or [])):
                 for k in dict.fromkeys((normal(ad), roma_rakam(normal(ad)))):
+                    if k:
+                        self.tam.setdefault(o["id"], []).append(k)
                     if k and k not in self.oyun:
                         self.oyun[k] = o["id"]
                         if i > 0 and " " not in k:
                             self.tek_takma.add(k)
+                # Ana ad: ilk ":" / " — " / " - " öncesi ("The Witcher 3: Wild Hunt — Remastered" -> "the witcher 3")
+                ana = normal(re.split(r":|\s[-–—]\s", _kucuk(ad), maxsplit=1)[0])
+                if ana and ana != normal(ad) and (" " in ana or re.search(r"\d", ana)):
+                    for k in dict.fromkeys((ana, roma_rakam(ana))):
+                        ana_aday.setdefault(k, set()).add(o["id"])
+        # Ana ad sadece tek oyuna aitse ve başka bir oyunun tam adı değilse ("stalker" 3 oyunun ana adı: kullanılmaz)
+        self.ana = {k: next(iter(v)) for k, v in ana_aday.items() if len(v) == 1 and k not in self.oyun}
         self.gpu = sorted(((_parca_normal(g["ad"]), g) for g in parcalar["gpu"]), key=lambda x: -len(x[0]))
         self.cpu = sorted(((_parca_normal(c["ad"]), c) for c in parcalar["cpu"]), key=lambda x: -len(x[0]))
 
     @staticmethod
-    def alt_baslikli(baslik, anahtar):
+    def _sonrasi(baslik, anahtar):
+        """Başlıkta anahtarın (normal() adı) her geçişinden sonraki ham metin (küçük harf, noktasız kısaltma)."""
+        metin = _kucuk(baslik)
+        desen = r"(?<![a-z0-9])" + r"[^a-z0-9]+".join(map(re.escape, anahtar.split())) + r"(?![a-z0-9])"
+        return [metin[m.end():] for m in re.finditer(desen, metin)]
+
+    @staticmethod
+    def _bolum(geri):
+        """Addan sonraki ham metnin, başlık bölümü bitene (" - ", "|", "(", "!" vb.) kadarki kısmı, normal()."""
+        return normal(re.split(r"\s+[-–—|]\s+|[|(\[/!?]|\s+vs\.?\s", geri, maxsplit=1)[0])
+
+    @staticmethod
+    def _ayni_oyun(anahtar, sonra, tam_adlar=()):
+        """Addan sonra gelen sözcükler (sonra: başlık bölümünün kalanı, normal()) aynı oyunu mu gösteriyor:
+        sürüm/güncelleme/test eki (EK) ya da oyunun kendi tam adının başı, ardından en fazla EK ("the witcher 3"
+        + "wild hunt next gen"). Devam tam adı bütünüyle tamamlıyorsa False: o zaman karar tam adın kurallarınındır
+        ("call of duty" + "warzone rebirth" -> "call of duty warzone" + devam sözcüğü)."""
+        if not sonra or EK.match(sonra):
+            return True
+        s, uygun = sonra.split(), False
+        for t in tam_adlar:
+            if not (t + " ").startswith(anahtar + " "):
+                continue
+            kalan = t[len(anahtar):].split()
+            n = 0
+            while n < len(kalan) and n < len(s) and kalan[n] == s[n]:
+                n += 1
+            if n and n == len(kalan):
+                return False
+            if n and (n == len(s) or EK.match(" ".join(s[n:]))):
+                uygun = True
+        return uygun
+
+    @staticmethod
+    def alt_baslikli(baslik, anahtar, tam_adlar=()):
         """Başlıkta oyun adından (normal() anahtarı) hemen sonra ":" ve bir sözcük geliyor mu? Örn. "Hell Let
         Loose: Vietnam" -> "hell let loose" için True. Bu ayrı bir oyun (devam / yan oyun) olabilir; tam adı
-        listede olsaydı daha uzun eşleşme olarak o seçilirdi."""
-        metin = (baslik or "").lower().replace("™", "").replace("®", "").replace("’", "'")
-        desen = r"(?<![a-z0-9])" + r"[^a-z0-9]+".join(map(re.escape, anahtar.split())) + r"(?![a-z0-9])"
-        return any(re.match(r"[ \t]*:[ \t]*[a-z0-9]", metin[m.end():]) for m in re.finditer(desen, metin))
+        listede olsaydı daha uzun eşleşme olarak o seçilirdi. Sayılmaz: ":" sonrası sürüm/güncelleme eki
+        ("STALKER 2: Update 2.0", "The Witcher 3: Classic Edition") ya da oyunun kendi adının başı (bkz. _ayni_oyun)."""
+        for geri in Eslestirici._sonrasi(baslik, anahtar):
+            m = re.match(r"[ \t]*:[ \t]*(?=[a-z0-9])", geri)
+            if m and not Eslestirici._ayni_oyun(anahtar, Eslestirici._bolum(geri[m.end():]), tam_adlar):
+                return True
+        return False
+
+    def ana_uygun(self, baslik, k):
+        """Ana ad ("the witcher 3", "stalker 2") sadece arkasından başka bir şey gelmiyorsa geçerli: başlık bölümü
+        bitiyor (" - ", "|", "(" vb.) ya da gelen sözcükler aynı oyunu gösteriyor (EK, kendi adının devamı).
+        "Call of Duty Black Ops 7" listedeki tek "Call of Duty: ..." oyununa eşleşmesin."""
+        tam = self.tam.get(self.ana[k], ())
+        for geri in self._sonrasi(baslik, k):
+            if re.match(r"\s*(?:$|[-–—|(\[/,!?]|\.(?!\d))", geri):
+                return True
+            if self._ayni_oyun(k, self._bolum(re.sub(r"^\s*:", "", geri)), tam):
+                return True
+        return False
 
     def devamli(self, t, k):
         """normal() başlıkta (t, boşlukla çevrili) k'nin her geçişinden sonra bir devam sözcüğü (DEVAM) mü geliyor
@@ -388,13 +475,21 @@ class Eslestirici:
         """Başlığın herhangi bir yerinde geçen en uzun oyun adı (kelime sınırlarıyla). Sayılmayanlar: adından sonra
         ":" ve ek sözcük gelen ("Hell Let Loose: Vietnam" listedeki "Hell Let Loose" değildir), adından sonra devam
         numarası ya da "Remake / Retold" gelen ("Kingdom Come Deliverance 2" listedeki 1. oyun değildir; Roma rakamı
-        ve rakam aynı sayılır) ve başlık bölümünün başında olmayan tek sözcüklü takma ad ("Dark Knight")."""
+        ve rakam aynı sayılır) ve başlık bölümünün başında olmayan tek sözcüklü takma ad ("Dark Knight").
+        ":" sonrası sürüm/güncelleme eki aynı oyundur ("STALKER 2: Update 2.0"). Tam ad geçmiyorsa tek oyuna ait
+        ana ad da kabul edilir, arkasından başka sözcük gelmiyorsa ("The Witcher 3 Remastered", bkz. ana_uygun)."""
         t = " " + normal(baslik) + " "
         en = None
         for k, v in self.oyun.items():
             if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0])
-                    and not self.alt_baslikli(baslik, k) and not self.devamli(t, k)
+                    and not self.alt_baslikli(baslik, k, self.tam.get(v, ())) and not self.devamli(t, k)
                     and (k not in self.tek_takma or self.bolum_basinda(baslik, k))):
+                en = (len(k), v)
+        for k, v in self.ana.items():
+            # Oyunun tam adı başlıkta geçiyorsa karar tam adın kurallarınındır (ana ad devam kuralını aşmasın:
+            # "Kingdom Come: Deliverance 2", "Call of Duty: Warzone Rebirth")
+            if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0])
+                    and not any(" " + a + " " in t for a in self.tam.get(v, ())) and self.ana_uygun(baslik, k)):
                 en = (len(k), v)
         if en:
             return en[1]
@@ -402,8 +497,8 @@ class Eslestirici:
         for parca in re.split(r"\s+[-–—|]\s+|[!?(]", baslik):
             v = self.oyun_bul(parca) if len(normal(parca)) >= 8 else None
             tp = " " + normal(parca) + " "
-            if v and not any(self.alt_baslikli(parca, k) or self.devamli(tp, k) for k, i in self.oyun.items()
-                             if i == v and tp.startswith(" " + k + " ")):
+            if v and not any(self.alt_baslikli(parca, k, self.tam.get(v, ())) or self.devamli(tp, k)
+                             for k, i in self.oyun.items() if i == v and tp.startswith(" " + k + " ")):
                 return v
         return None
 
@@ -562,31 +657,47 @@ class YouTube:
 
 # ------------------------------------------------------------------ Gemini
 class Gemini:
-    def __init__(self, anahtar, model=None):
+    def __init__(self, anahtar, model=None, istek_hakki=GUNLUK_ISTEK):
         self.anahtar = anahtar
-        liste = self._modeller()
+        liste, hafifler = self._modeller()
         self.model = model or os.environ.get("GEMINI_MODEL") or (liste[0] if liste else "gemini-flash-latest")
         self.yedek = next((m for m in liste if m != self.model), "gemini-flash-latest")
+        # Üçüncü yedek: video anlamayı destekleyen en yeni kararlı Flash-Lite (ör. gemini-3.5-flash-lite); daha hafif
+        # olduğu için yoğunlukta (503) çoğu zaman hâlâ cevap verir. Okuma doğruluğu yine sıra/tutarlılık kontrolünden geçer.
+        self.hafif = os.environ.get("GEMINI_HAFIF_MODEL") or (hafifler[0] if hafifler else "gemini-flash-lite-latest")
         self.gunluk_dolu = set()   # bugün günlük sınırı dolan modeller
+        self.istek_hakki = istek_hakki   # bu çalıştırmada atılabilecek en fazla istek (günlük toplamdan kalan)
         self.gonderilen = 0   # bu çalıştırmada Gemini'ye gönderilen video saniyesi
         self.sure = 0
         self.istek = 0        # bu çalıştırmada generateContent'e giden istek (hatalılar dahil)
         self.basarili = 0     # bunlardan cevap (HTTP 200) alınanlar
+        self.son_model = None  # son cevabı veren model (ölçüme yazılır)
+
+    @property
+    def zincir(self):
+        """Deneme sırası: ana model, yedek, hafif (Flash-Lite)."""
+        return list(dict.fromkeys((self.model, self.yedek, self.hafif)))
 
     def _modeller(self):
-        """Hesapta kullanılabilen 'flash' modelleri, en yeniden eskiye (lite/tts/image/live hariç)."""
+        """Hesapta kullanılabilen modeller, en yeniden eskiye: (flash'lar, flash-lite'lar). tts/image/live/audio/
+        önizleme (preview/exp) modelleri alınmaz; model adları Google'ın models listesinden gelir, uydurulmaz."""
         try:
             r = _istek(GEM + "models?pageSize=200", baslik={"x-goog-api-key": self.anahtar}, zaman=60)
         except urllib.error.URLError:
-            return []
-        adaylar = []
-        for m in r.get("models", []):
+            return [], []
+        return self.model_sec(r.get("models", []))
+
+    @staticmethod
+    def model_sec(modeller):
+        flash, hafif = [], []
+        for m in modeller:
             ad = m["name"].split("/")[-1]
-            if ("generateContent" in m.get("supportedGenerationMethods", []) and "flash" in ad
-                    and not re.search(r"lite|tts|image|live|audio|exp|preview|thinking", ad)):
-                v = re.search(r"gemini-(\d+(?:\.\d+)?)", ad)
-                adaylar.append((float(v.group(1)) if v else 0, "latest" not in ad, -len(ad), ad))
-        return [a[3] for a in sorted(adaylar, reverse=True)]
+            if ("generateContent" not in m.get("supportedGenerationMethods", []) or "flash" not in ad
+                    or re.search(r"tts|image|live|audio|exp|preview|thinking|omni", ad)):
+                continue
+            v = re.search(r"gemini-(\d+(?:\.\d+)?)", ad)
+            (hafif if "lite" in ad else flash).append((float(v.group(1)) if v else 0, "latest" not in ad, -len(ad), ad))
+        return [a[3] for a in sorted(flash, reverse=True)], [a[3] for a in sorted(hafif, reverse=True)]
 
     def _sor(self, video_id, istem, bas=None, son=None, kesitler=None):
         """Videonun sadece istenen aralıklarını, 5 saniyede 1 kareyle gönderir. kesitler=[(bas, son), ...] verilirse
@@ -603,14 +714,16 @@ class Gemini:
             "contents": [{"parts": videolar + [{"text": istem}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
-        # En fazla EN_FAZLA_DENEME deneme: geçici hatada (503 vb.) bir kez, yedek modelle tekrar; yine olmazsa
-        # video bırakılır (hata sayacına yazılır), sonraki videoya geçilir. Günlük sınırı dolan model (429 PerDay)
-        # deneme sayılmaz, diğer modele geçilir.
-        r, deneme, son_hata = None, 0, "iki modelin de günlük sınırı doldu"
+        # Geçici hatada (503 vb.) sıradaki modelle tekrar (ana -> yedek -> hafif), en fazla EN_FAZLA_DENEME deneme;
+        # hepsi olmazsa GeciciHata: video "geçici" işaretlenir, pencere devre kesiciyle durur. Günlük sınırı dolan
+        # model (429 PerDay) deneme sayılmaz, diğer modele geçilir. Her deneme günlük istek hakkından düşer.
+        r, deneme, son_hata = None, 0, "bütün modellerin günlük sınırı doldu"
         while r is None:
-            acik = [m for m in dict.fromkeys((self.model, self.yedek)) if m not in self.gunluk_dolu]
+            acik = [m for m in self.zincir if m not in self.gunluk_dolu]
             if not acik:
                 raise LimitDoldu(son_hata)
+            if self.istek >= self.istek_hakki:
+                raise LimitDoldu(f"günlük toplam {GUNLUK_ISTEK} istek sınırı doldu")
             model = acik[deneme % len(acik)]
             self.istek += 1
             try:
@@ -642,6 +755,7 @@ class Gemini:
                 print("   20 sn bekleniyor...", flush=True)
                 time.sleep(20)
         self.basarili += 1
+        self.son_model = model
         time.sleep(ISTEK_ARASI)
         return cevap_coz(r)
 
@@ -977,7 +1091,7 @@ def video_oku(gem, p, kanal_id, bugun):
                 "cpu": p["cpu"], "ram": p["ram"], "cozunurluk": b["cozunurluk"], "ayar": b["ayar"],
                 "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
                 "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
-                **d, "tarih": bugun, "model": gem.model})
+                **d, "tarih": bugun, "model": gem.son_model or gem.model})
     if cok_gpu:
         for k in s["kayitlar"]:
             k["durum"] = "kontrol"
@@ -1106,7 +1220,7 @@ def cpu_video_oku(gem, p, kanal_id, bugun, esl):
                     "cozunurluk": b["cozunurluk"], "ayar": b["ayar"], "olcekleme": b["olcekleme"],
                     "olcekleyici": b["olcekleyici"], "fg": b["fg"], "rt": b["rt"],
                     "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
-                    **d, "tarih": bugun, "model": gem.model,
+                    **d, "tarih": bugun, "model": gem.son_model or gem.model,
                 })
             if not okunan_panel:
                 s["satirlar"].append(f"| {b['ad_ham']} | okunamadı | | | |")
@@ -1147,8 +1261,57 @@ def ozet_yaz(metin):
 
 
 def kota_dolu_mu(butce, gun):
-    """Bu kota gününde iki modelin de günlük sınırı daha önce dolduysa True: iş hiç istek atmadan biter."""
-    return butce.get("tarih") == gun and bool(butce.get("dolu"))
+    """Bu kota gününde bütün modellerin günlük sınırı ya da günlük toplam istek sınırı (GUNLUK_ISTEK) daha önce
+    dolduysa True: iş hiç istek atmadan biter."""
+    return butce.get("tarih") == gun and (bool(butce.get("dolu")) or butce.get("istek", 0) >= GUNLUK_ISTEK)
+
+
+# "Oyun listede yok" videolarından otomatik oyun isteği (data/youtube/oyun_istekleri.json -> arac/gunluk.py
+# istenen_oyunlar: uygulamadaki "Oyun iste" ile aynı akış; Steam'de bulunamazsa sessizce atlanır).
+ISTENEN = os.path.join(KLASOR, "oyun_istekleri.json")
+ISTEK_GUN = 30                     # bu kadar gün içinde görülen adlar istenir (uygulama istekleriyle aynı pencere)
+KONSOL = re.compile(r"\b(ps5|ps4|playstation|xbox|series [xs]|switch ?2?|steam deck|rog ally|legion go|console)\b",
+                    re.I)
+# PC'de çıkmamış / çıkmayacak oyunlar: istek açılmaz
+PC_DISI = re.compile(r"\b(gta ?(6|vi)|grand theft auto ?(6|vi))\b", re.I)
+# Oyun adı değil, video yorumu / teknik konu: "AMD has Finally Done it", "FSR 4.1 is a Game Changer", "Worth Buying"
+YORUM = re.compile(r"\b(i|my|you|can it|is it|what|how|why|worth|finally|years? old|years? later|games|gpus?|igpu"
+                   r"|pc|dlss|fsr|xess|tested|testing|optimi[sz]ed|requirements?|minimum|recommended|vs|fps"
+                   r"|benchmark|settings|\d{3,4}p|4k|season \d+)\b")
+
+
+def oyun_adi_basliktan(baslik, esl):
+    """Listede olmayan oyunun adı (istek metni, normal()) ya da None. Oyun, ekran kartı bölümünün hemen yanındaki
+    başlık bölümüdür: kart başta ise ondan sonraki ("RTX 4060 - Gears of War: E-Day - ..."), değilse başlığın ilk
+    bölümü ("Godfall - RTX 3070 + i9 10900K - ...", "Call of Duty: Warzone - Rebirth Island - RTX 3080 ..."). ":" sonrası sürüm eki ve sondaki "beta/demo" atılır ("STALKER 2:
+    Update 2.0" -> "stalker 2"). Konsol videoları, PC'de olmayan oyunlar (GTA 6) ve yorum cümleleri None."""
+    if KONSOL.search(baslik or "") or PC_DISI.search(baslik or ""):
+        return None
+    parcalar = [p.strip() for p in re.split(r"\s+[-–—|]\s+|\|", baslik or "") if p.strip()]
+    kart = next((i for i, p in enumerate(parcalar) if esl.gpu_basliktan(p)), None)
+    if kart is None or len(parcalar) < 2:
+        return None
+    parca = parcalar[1] if kart == 0 else parcalar[0]
+    parca = re.split(r"\s[(\[]|[!?]|\.{2,}|…", parca)[0].strip(" :-–—")
+    if esl.gpu_basliktan(parca) or esl.cpular_basliktan(parca):
+        return None
+    ad = re.split(r"\s*:\s*", parca, maxsplit=1)
+    if len(ad) == 2 and EK.match(normal(ad[1]) + " "):
+        parca = ad[0]
+    metin = re.sub(r"( (beta|demo|early access))+$", "", normal(parca))
+    if not (3 <= len(metin) <= 80) or not re.search(r"[a-z]", metin) or len(metin.split()) > 8 or YORUM.search(metin):
+        return None
+    return metin
+
+
+def istek_kaydet(depo, metin, bugun):
+    """depo: {metin: son görülme günü}. ISTEK_GUN'den eski kayıtlar atılır. Yeni bir ad eklendiyse True."""
+    yeni = metin not in depo
+    depo[metin] = bugun
+    sinir = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=ISTEK_GUN)).isoformat()
+    for m in [m for m, g in depo.items() if g < sinir]:
+        del depo[m]
+    return yeni
 
 
 def calistir(adet=3):
@@ -1159,17 +1322,17 @@ def calistir(adet=3):
     butce = _oku(BUTCE, {})
     if kota_dolu_mu(butce, kota):
         # Bugünün Gemini sınırı daha önceki bir çalıştırmada doldu: YouTube kotası ve istek harcamadan bitir
-        ozet_yaz(f"# YouTube FPS okuma — {datetime.date.today().isoformat()}\n\nGemini'nin bugünkü ücretsiz "
-                 f"sınırı ({kota}, Pasifik saati) daha önceki bir çalıştırmada doldu; hiç istek atılmadı. "
-                 "Sınır Türkiye saatiyle 11:00'de (yazın 10:00) sıfırlanır.")
-        cikti_yaz(yeni_olcum=0)
+        ozet_yaz(f"# YouTube FPS okuma — {datetime.date.today().isoformat()}\n\nGemini'nin bugünkü sınırı "
+                 f"({kota}, Pasifik saati; günlük toplam {GUNLUK_ISTEK} istek) daha önceki bir çalıştırmada doldu; "
+                 "hiç istek atılmadı. Sınır Türkiye saatiyle 11:00'de (yazın 10:00) sıfırlanır.")
+        cikti_yaz(yeni_olcum=0, yeni_istek=0)
         return
     if butce.get("tarih") != kota:
-        butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0}
+        butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0}
     else:
-        butce.setdefault("cpu_saniye", 0)
-        butce.setdefault("cpu_istek", 0)
-    yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar)
+        for a in ("saniye", "cpu_saniye", "cpu_istek", "istek"):
+            butce.setdefault(a, 0)
+    yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar, istek_hakki=GUNLUK_ISTEK - butce["istek"])
     oyunlar_listesi = _oku(os.path.join(KOK, "yayin", "oyunlar.json"), [])
     esl = Eslestirici(oyunlar_listesi, _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
     oyun_sira = {o["id"]: o.get("sira", 10 ** 9) for o in oyunlar_listesi if "id" in o}
@@ -1180,117 +1343,151 @@ def calistir(adet=3):
     olculen_cpu = {(k["video"], k["bas"], k["cpu"]) for k in olcumler if k.get("tur") == "cpu" and k.get("cpu")}
     bugun = datetime.date.today().isoformat()
     olc_depo = _oku(OLCEKLEME, {})
+    istenen = _oku(ISTENEN, {})
+    yeni_istek = []
 
-    rapor = [f"# YouTube FPS okuma — {bugun}", f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`)", ""]
+    rapor = [f"# YouTube FPS okuma — {bugun}",
+             f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`, hafif yedek: `{gem.hafif}`) · "
+             f"bugünkü istek hakkı: {gem.istek_hakki}/{GUNLUK_ISTEK}", ""]
     atlanan = []
     yeni = []
-    okunan, dur, ardisik_gecici = 0, False, 0   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
-    # Sıra: önce GPU kanalları (oyun katsayısı k için öncelikli), sonra CPU karşılaştırma kanalları
+    durum = {"okunan": 0, "dur": False}   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
+    denenen = set()   # bu çalıştırmada planı çıkarılan videolar (öncelikli geçişte bakılanlar tekrar bakılmaz)
+
+    def planla(v, kanal_id, kanal_tur):
+        """Planı çıkarır; okunmayacaksa atlanana yazar (ve gerekirse oyun isteği açar), okunacaksa planı döndürür."""
+        p = cpu_video_plani(v, kanal_id, esl, olculen_cpu) if kanal_tur == "cpu" else video_plani(v, kanal_id, esl, olculen)
+        vid = p["vid"]
+        denenen.add(vid)
+        if kanal_tur != "cpu":
+            olcekleme_kaydet(olc_depo, p["oyun_id"], vid, p["teknik"])
+        link = f"https://youtu.be/{vid}"
+        if p["durum"] == "oku":
+            return p, link
+        atlanan.append(f"- atlandı: [{p['baslik'][:80]}]({link}) — {p['neden']}")
+        if p["durum"] == "bitti":
+            islenen.add(vid)
+            hatalar.pop(vid, None)
+        elif kanal_tur != "cpu" and p.get("gpu") and not p.get("oyun_id"):
+            metin = oyun_adi_basliktan(p["baslik"], esl)
+            if metin and istek_kaydet(istenen, metin, bugun):
+                yeni_istek.append(metin)
+        return None
+
+    def oku(p, link, kanal_id, kanal_tur):
+        """Bir videoyu okur, raporlar. Dönüş: None (devam), "kanal" (bu kanal bitti), "dur" (çalıştırma bitti)."""
+        vid = p["vid"]
+        if durum["okunan"] >= adet:
+            return "dur"
+        if butce["istek"] >= GUNLUK_ISTEK:
+            rapor.append(f"- Günlük toplam {GUNLUK_ISTEK} Gemini isteği doldu, kalanlar yarın.")
+            return "dur"
+        if butce["saniye"] + p["tahmini"] > GUNLUK_VIDEO_SANIYE:
+            rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
+            return "dur"
+        istek = len(p["gruplar"])
+        if kanal_tur == "cpu" and (butce["cpu_saniye"] + p["tahmini"] > CPU_GUNLUK_SANIYE
+                                   or butce["cpu_istek"] + istek > CPU_GUNLUK_ISTEK):
+            rapor.append("- Günlük CPU video payı (2 saat / 6 istek) doldu, kalan CPU videoları yarın.")
+            return "kanal"
+        durum["okunan"] += 1
+        oncelikli = " · _önceki pencerede geçici hata aldı, önce denendi_" if hatalar.get(vid, {}).get("gecici") else ""
+        if kanal_tur == "cpu":
+            rapor.extend(["", f"## [{p['baslik']}]({link}) (CPU)",
+                          f"Kart: **{p['gpu']}** · İşlemciler: {', '.join(p['cpular'])} · RAM: {p['ram'] or '?'} GB"
+                          f" · {len(p['uygun'])} bölüm, {istek} istek" + oncelikli,
+                          "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"])
+        else:
+            rapor.extend(["", f"## [{p['baslik']}]({link})",
+                          f"Kart: **{p['gpu']}** · İşlemci: {p['cpu'] or p['cpu_ham'] or '?'} · RAM: {p['ram'] or '?'} GB"
+                          + (f" · {len(p['uygun'])} bölüm, {istek} istek" if p["uygun"]
+                             else " · _bölümleri Gemini videodan buldu_") + oncelikli,
+                          "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"])
+        print(f">> {durum['okunan']}/{adet} okunuyor: {p['baslik'][:70]} ({p['sure'] // 60} dk, {istek} istek)",
+              flush=True)
+        once, once_istek = gem.gonderilen, gem.istek
+        s = cpu_video_oku(gem, p, kanal_id, bugun, esl) if kanal_tur == "cpu" else video_oku(gem, p, kanal_id, bugun)
+        harcanan_sn = gem.gonderilen - once
+        butce["saniye"] += harcanan_sn
+        butce["istek"] += gem.istek - once_istek
+        if kanal_tur == "cpu":
+            butce["cpu_saniye"] += harcanan_sn
+            butce["cpu_istek"] += gem.istek - once_istek
+        yeni.extend(s["kayitlar"])
+        # sıra kontrolü önceki çalıştırmalarda ölçülmüş bölümlerle birlikte (CPU videoları hariç)
+        if kanal_tur != "cpu":
+            sira_kontrol([k for k in olcumler + yeni if k["video"] == vid])
+        for k in s["kayitlar"]:
+            etiket = s["adlar"].get(k["bas"], "?")
+            if k.get("tur") == "cpu":
+                etiket = f"{etiket} ({k['cpu']})"
+            rapor.append(f"| {etiket} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
+                         f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
+        rapor.extend(s["satirlar"])
+        if s["limit"]:
+            rapor.extend(["| — | Gemini sınırı doldu; kalan bölümler ve videolar sonraki çalıştırmada | | | |",
+                          "", f"**Sebep:** `{s['limit']}`"])
+            return "dur"
+        if s["hata"] and s.get("gecici"):
+            # Devre kesici: bütün modellerde geçici hata (503 vb.). Video "geçici" işaretlenir (başarısızlık
+            # sayılmaz) ve sonraki pencerede önce denenir; kalan günlük hak sonraki pencerelere kalır.
+            h = hatalar.setdefault(vid, {"sayi": 0})
+            h["gecici"] = bugun
+            rapor.extend([f"| — | {s['hata']} (geçici sunucu hatası, videoya yazılmadı) | | | |",
+                          f"| — | Devre kesici: pencere durdu, kalan günlük hak ({GUNLUK_ISTEK - butce['istek']} istek) "
+                          "sonraki pencerelere bırakıldı; bu video orada önce denenecek | | | |"])
+            return "dur"
+        if s["hata"]:
+            h = hatalar.setdefault(vid, {"sayi": 0})
+            h.pop("gecici", None)
+            h.update(sayi=h["sayi"] + 1, son=bugun, neden=s["hata"])
+            rapor.append(f"| — | {s['hata']} — başarısız {h['sayi']}/{EN_FAZLA_HATA}"
+                         + (", video kalıcı olarak atlanacak" if h["sayi"] >= EN_FAZLA_HATA else "") + " | | | |")
+            return None
+        islenen.add(vid)
+        hatalar.pop(vid, None)
+        if kanal_tur != "cpu" and p.get("oyun_id"):
+            kalibreli.add(p["oyun_id"])
+        return None
+
+    # 1) Önceki pencerede geçici hata (503) alan videolar önce
+    oncelik = [v for v, h in hatalar.items() if h.get("gecici") and v not in islenen and v not in kalici]
+    for i in range(0, len(oncelik), 50):
+        for v in yt.detaylar(oncelik[i:i + 50]):
+            kanal_id = v["snippet"].get("channelId")
+            if kanal_id not in KANALLAR or durum["dur"]:
+                continue
+            kanal_tur = KANAL_TUR.get(kanal_id, "gpu")
+            plan = planla(v, kanal_id, kanal_tur)
+            if plan and oku(*plan, kanal_id, kanal_tur) == "dur":
+                durum["dur"] = True
+    # 2) Kanallar: önce GPU kanalları (oyun katsayısı k için öncelikli), sonra CPU karşılaştırma kanalları
     for kanal_id in sorted(KANALLAR, key=lambda k: KANAL_TUR.get(k, "gpu") == "cpu"):
+        if durum["dur"]:
+            break
         kanal_tur = KANAL_TUR.get(kanal_id, "gpu")
         if kanal_tur == "cpu" and cpu_hedef_doldu_mu(olcumler + yeni):
             rapor.append(f"- CPU hedefi ({CPU_HEDEF_OLCUM}+ ölçüm, {CPU_HEDEF_OYUN}+ oyun) doldu; CPU kanalı atlandı.")
             continue
-        kanal_dur = False
         for sayfa in yt.yuklemeler(kanal_id):
-            # işlenmiş ve kalıcı atlanan videoların ayrıntısı istenmez
+            # işlenmiş, kalıcı atlanan ve bu çalıştırmada bakılmış videoların ayrıntısı istenmez
             adaylar = []
-            for idx, v in enumerate(yt.detaylar([i for i in sayfa if i not in islenen and i not in kalici])):
-                p = cpu_video_plani(v, kanal_id, esl, olculen_cpu) if kanal_tur == "cpu" else video_plani(v, kanal_id, esl, olculen)
-                vid = p["vid"]
-                if kanal_tur != "cpu":
-                    olcekleme_kaydet(olc_depo, p["oyun_id"], vid, p["teknik"])
-                link = f"https://youtu.be/{vid}"
-                if p["durum"] != "oku":
-                    atlanan.append(f"- atlandı: [{p['baslik'][:80]}]({link}) — {p['neden']}")
-                    if p["durum"] == "bitti":
-                        islenen.add(vid)
-                        hatalar.pop(vid, None)
-                    continue
-                adaylar.append((idx, p, link))
+            for idx, v in enumerate(yt.detaylar([i for i in sayfa
+                                                 if i not in islenen and i not in kalici and i not in denenen])):
+                plan = planla(v, kanal_id, kanal_tur)
+                if plan:
+                    adaylar.append((idx, *plan))
             if kanal_tur != "cpu":
                 adaylar.sort(key=lambda x: (x[1]["oyun_id"] in kalibreli, oyun_sira.get(x[1]["oyun_id"], 10 ** 9), x[0]))
+            sonuc = None
             for _, p, link in adaylar:
-                vid = p["vid"]
-                if okunan >= adet:
-                    dur = True
+                sonuc = oku(p, link, kanal_id, kanal_tur)
+                if sonuc:
                     break
-                if butce["saniye"] + p["tahmini"] > GUNLUK_VIDEO_SANIYE:
-                    rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
-                    dur = True
-                    break
-                istek = len(p["gruplar"])
-                if kanal_tur == "cpu" and (butce["cpu_saniye"] + p["tahmini"] > CPU_GUNLUK_SANIYE
-                                           or butce["cpu_istek"] + istek > CPU_GUNLUK_ISTEK):
-                    rapor.append("- Günlük CPU video payı (2 saat / 6 istek) doldu, kalan CPU videoları yarın.")
-                    kanal_dur = True
-                    break
-                okunan += 1
-                if kanal_tur == "cpu":
-                    rapor += ["", f"## [{p['baslik']}]({link}) (CPU)",
-                              f"Kart: **{p['gpu']}** · İşlemciler: {', '.join(p['cpular'])} · RAM: {p['ram'] or '?'} GB"
-                              f" · {len(p['uygun'])} bölüm, {istek} istek",
-                              "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
-                else:
-                    rapor += ["", f"## [{p['baslik']}]({link})",
-                              f"Kart: **{p['gpu']}** · İşlemci: {p['cpu'] or p['cpu_ham'] or '?'} · RAM: {p['ram'] or '?'} GB"
-                              + (f" · {len(p['uygun'])} bölüm, {istek} istek" if p["uygun"]
-                                 else " · _bölümleri Gemini videodan buldu_"),
-                              "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"]
-                print(f">> {okunan}/{adet} okunuyor: {p['baslik'][:70]} ({p['sure'] // 60} dk, {istek} istek)",
-                      flush=True)
-                once = gem.gonderilen
-                once_istek = gem.istek
-                s = cpu_video_oku(gem, p, kanal_id, bugun, esl) if kanal_tur == "cpu" else video_oku(gem, p, kanal_id, bugun)
-                harcanan_sn = gem.gonderilen - once
-                butce["saniye"] += harcanan_sn
-                if kanal_tur == "cpu":
-                    butce["cpu_saniye"] += harcanan_sn
-                    butce["cpu_istek"] += gem.istek - once_istek
-                yeni += s["kayitlar"]
-                # sıra kontrolü önceki çalıştırmalarda ölçülmüş bölümlerle birlikte (CPU videoları hariç)
-                if kanal_tur != "cpu":
-                    sira_kontrol([k for k in olcumler + yeni if k["video"] == vid])
-                for k in s["kayitlar"]:
-                    etiket = s["adlar"].get(k["bas"], "?")
-                    if k.get("tur") == "cpu":
-                        etiket = f"{etiket} ({k['cpu']})"
-                    rapor.append(f"| {etiket} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
-                                 f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
-                rapor += s["satirlar"]
-                if s["limit"]:
-                    rapor += ["| — | Gemini ücretsiz sınırı doldu; kalan bölümler ve videolar sonraki çalıştırmada | | | |",
-                              "", f"**Google'ın mesajı:** `{s['limit']}`"]
-                    dur = True
-                    break
-                if s["hata"]:
-                    if s.get("gecici"):
-                        ardisik_gecici += 1
-                        rapor.append(f"| — | {s['hata']} (geçici sunucu hatası, videoya yazılmadı) | | | |")
-                        if ardisik_gecici >= EN_FAZLA_GECICI:
-                            rapor.append(
-                                f"| — | Arka arkaya {ardisik_gecici} videoda geçici sunucu hatası; kota korunarak "
-                                "sonraki çalıştırmaya bırakıldı | | | |"
-                            )
-                            dur = True
-                            break
-                    else:
-                        ardisik_gecici = 0
-                        h = hatalar.setdefault(vid, {"sayi": 0})
-                        h.update(sayi=h["sayi"] + 1, son=bugun, neden=s["hata"])
-                        rapor.append(f"| — | {s['hata']} — başarısız {h['sayi']}/{EN_FAZLA_HATA}"
-                                     + (", video kalıcı olarak atlanacak" if h["sayi"] >= EN_FAZLA_HATA else "")
-                                     + " | | | |")
-                else:
-                    ardisik_gecici = 0
-                    islenen.add(vid)
-                    hatalar.pop(vid, None)
-                    if kanal_tur != "cpu" and p.get("oyun_id"):
-                        kalibreli.add(p["oyun_id"])
-            if dur or kanal_dur:
+            if sonuc == "dur":
+                durum["dur"] = True
+            if sonuc:
                 break
-        if dur:
-            break
 
     def _olcum_anahtar(k):
         return (k.get("tur") == "cpu", k["video"], k["bas"], k.get("cpu") if k.get("tur") == "cpu" else None)
@@ -1300,21 +1497,28 @@ def calistir(adet=3):
     _yaz(OLCUMLER, olcumler)
     _yaz(ISLENEN, sorted(islenen))
     _yaz(HATALAR, dict(sorted(hatalar.items())))
-    if gem.gunluk_dolu >= {gem.model, gem.yedek}:
+    if set(gem.zincir) <= gem.gunluk_dolu or butce["istek"] >= GUNLUK_ISTEK:
         butce["dolu"] = True       # bu kota gününün sonraki çalıştırmaları hiç istek atmadan biter
     _yaz(BUTCE, butce)
     _yaz(OLCEKLEME, dict(sorted(olc_depo.items(), key=lambda x: int(x[0]))))
+    if istenen or os.path.exists(ISTENEN):
+        _yaz(ISTENEN, dict(sorted(istenen.items())))
     kaydedilen = sum(_olcum_anahtar(k) in eski for k in olcumler)
     # Kanal doğrulaması: referans dışı kanallar zWORMz ile çapraz kontrol edilene kadar "kontrol" (k'ya girmez)
     kanallar = TK.kanal_durumlarini_kaydet(OLCUMLER, AYAR_DOSYA, adlar=KANALLAR)
-    cikti_yaz(yeni_olcum=kaydedilen)
+    cikti_yaz(yeni_olcum=kaydedilen, yeni_istek=len(yeni_istek))
     if atlanan:
         rapor += ["", f"Atlanan video: {len(atlanan)}" + (" (ilk 20'si)" if len(atlanan) > 20 else "")] + atlanan[:20]
+    if yeni_istek:
+        rapor += ["", f"Listede olmayan oyunlar için otomatik oyun isteği: {', '.join(yeni_istek)} "
+                      "(Steam'de bulunursa eklenir; video sonraki çalıştırmada okunur)"]
     rapor += ["", f"Yeni ölçüm: **{len(yeni)}** (otomatik onay: {sum(k['durum'] == 'otomatik' for k in yeni)}, "
                   f"kontrol: {sum(k['durum'] == 'kontrol' for k in yeni)}) · Toplam: {len(olcumler)} · "
                   f"Kalıcı atlanan: {sum(h.get('sayi', 0) >= EN_FAZLA_HATA for h in hatalar.values())} · "
+                  f"Geçici (sonraki pencerede önce): {sum(bool(h.get('gecici')) for h in hatalar.values())} · "
                   f"YouTube kota: {yt.birim} birim · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk",
-               "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili})"]
+               "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili}) · "
+                   f"bugün toplam: {butce['istek']}/{GUNLUK_ISTEK}"]
     if kanallar:
         rapor += ["", "Kanal doğrulaması: " + ", ".join(
             f"{d.get('ad', a)}: {d['durum']}" + ("" if d.get("referans") else f" ({d.get('cakisma', 0)} çakışma)")
