@@ -1453,5 +1453,40 @@
   "pop": 7.958,
   "eklenme": "2026-12-08",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4150720,
+  "ad": "Drunken Goddess Reflux",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "8 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 366,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1796731148",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows10/11 64bit\nProcessor: Core i5-9400\nMemory: 8 GB RAM\nGraphics: GeForce GTX1050 Ti 4GB\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows10/11 64bit",
+     "islemci": "Core i5-9400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX1050 Ti 4GB",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows10/11 64bit",
+    "alanlar": {
+     "isletim_sistemi": "Windows10/11 64bit"
+    }
+   }
+  },
+  "pop": 9.091,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
  }
 ]
