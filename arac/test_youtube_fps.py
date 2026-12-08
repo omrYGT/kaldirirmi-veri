@@ -81,6 +81,7 @@ def dogru_cevap(kesitler):
 
 class SahteGemini(Y.Gemini):
     cevaplar = []   # sırayla: fonksiyon(kesitler) -> cevap, ya da fırlatılacak istisna
+    modeller = []   # sırayla: cevabı veren model (boşsa ana model)
 
     def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK):
         self.anahtar, self.model, self.yedek, self.hafif = anahtar, "sahte", "sahte-yedek", "sahte-hafif"
@@ -90,7 +91,8 @@ class SahteGemini(Y.Gemini):
         self.istekler, self.istemler = [], []
         SahteGemini.son = self
 
-    def _sor(self, video_id, istem, bas=None, son=None, kesitler=None):
+    def _sor(self, video_id, istem, bas=None, son=None, kesitler=None, yalniz_ana=False):
+        self.yalniz_ana = getattr(self, "yalniz_ana", []) + [yalniz_ana]
         if self.istek >= self.istek_hakki:
             raise Y.LimitDoldu(f"günlük toplam {Y.GUNLUK_ISTEK} istek sınırı doldu")
         self.istekler.append((video_id, kesitler))
@@ -100,6 +102,7 @@ class SahteGemini(Y.Gemini):
         if isinstance(c, Exception):
             raise c
         self.basarili += 1
+        self.son_model = self.modeller.pop(0) if self.modeller else self.model
         return c(kesitler)
 
 
@@ -125,6 +128,7 @@ class Akis(unittest.TestCase):
         os.environ.pop("GITHUB_STEP_SUMMARY", None)
         os.environ.pop("GITHUB_OUTPUT", None)
         SahteGemini.cevaplar = []
+        SahteGemini.modeller = []
 
     def tearDown(self):
         self.gecici.cleanup()
@@ -433,6 +437,95 @@ class Akis(unittest.TestCase):
         with open(cikti, encoding="utf-8") as f:
             self.assertIn("yeni_istek=1", f.read())
 
+    # ---- hafif model (Flash-Lite) okumaları ana modelle doğrulanır
+    def hafif_oku(self, *fps):
+        """v videosunun 1080p bölümleri hafif modelle okunur."""
+        v = video_bolumlu("v", [(30, "1080p Low"), (150, "1080p Ultra")], 400)
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": v}
+        SahteGemini.cevaplar, SahteGemini.modeller = [fpsli_cevap(*fps)], ["sahte-hafif"]
+        self.calistir()
+        return {k["bas"]: k for k in self.oku("olcumler", [])}
+
+    def test_hafif_model_okumasi_kontrol_kalir_kye_girmez(self):
+        k = self.hafif_oku(80, 50)
+        self.assertEqual({x["durum"] for x in k.values()}, {"kontrol"})
+        self.assertEqual({x["dogrulama"] for x in k.values()}, {"bekliyor"})
+        self.assertEqual(k[30]["kesit"], [35, 150])
+        self.assertEqual(k[30]["model"], "sahte-hafif")
+        self.assertIn(Y.HAFIF_NOT, k[30]["not"])
+        self.assertIn("v", self.oku("islenen", []), "video işlendi sayılır; doğrulama ayrı yürür")
+        self.assertIn("Hafif model okumaları: 2 (doğrulanan 0)", self.rapor)
+        # k: topluluk kalibrasyonu sadece otomatik/onaylı ölçümleri alır
+        self.assertEqual([x for x in k.values() if x["durum"] in ("otomatik", "onayli")], [])
+
+    def test_ana_model_ile_uyusursa_otomatik(self):
+        self.hafif_oku(80, 50)
+        SahteGemini.cevaplar = [fpsli_cevap(84, 46)]          # %5 ve %8.7 fark: ikisi de %10 içinde
+        cikti = os.path.join(self.gecici.name, "cikti.txt")
+        with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": cikti}):
+            _, gem = self.calistir()
+        self.assertEqual(gem.istekler, [("v", [(35, 150), (155, 275)])], "aynı kesitler, tek istek")
+        self.assertEqual(gem.yalniz_ana, [True], "doğrulama sadece ana modelle")
+        k = {x["bas"]: x for x in self.oku("olcumler", [])}
+        self.assertEqual((k[30]["durum"], k[30]["dogrulama"], k[30]["fps"], k[30]["dogrulama_fps"]),
+                         ("otomatik", "dogrulandi", 80.0, 84.0))
+        self.assertEqual(k[30]["dogrulayan"], "sahte")
+        self.assertNotIn("not", k[30])
+        self.assertNotIn("kesit", k[30])
+        self.assertIn("Hafif model okumaları: 2 (doğrulanan 2)", self.rapor)
+        self.assertIn("bu pencerede: doğrulanan 2, uyuşmayan 0", self.rapor)
+        with open(cikti, encoding="utf-8") as f:
+            self.assertIn("yeni_olcum=2", f.read(), "durum değişince Günlük güncelleme çalışmalı")
+
+    def test_uyusmazsa_ana_modelin_okumasi_kalir(self):
+        self.hafif_oku(80, 50)
+        SahteGemini.cevaplar = [fpsli_cevap(95, 49)]          # Low %16 farklı, Ultra %2
+        self.calistir()
+        k = {x["bas"]: x for x in self.oku("olcumler", [])}
+        self.assertEqual((k[30]["fps"], k[30]["model"], k[30]["dogrulama"], k[30]["hafif_fps"], k[30]["durum"]),
+                         (95.0, "sahte", "uyusmadi", 80.0, "otomatik"))
+        self.assertIn("ana modelin okuması kaldı", k[30]["not"])
+        self.assertEqual((k[150]["fps"], k[150]["dogrulama"], k[150]["durum"]), (50.0, "dogrulandi", "otomatik"))
+        self.assertIn("Hafif model okumaları: 2 (doğrulanan 1)", self.rapor)
+
+    def test_dogrulanan_degerlerle_ayar_sirasi_yeniden_kontrol_edilir(self):
+        self.hafif_oku(80, 50)
+        SahteGemini.cevaplar = [fpsli_cevap(80, 90)]          # Ultra uyuşmaz: ana model Ultra > Low okudu
+        self.calistir()
+        k = {x["bas"]: x for x in self.oku("olcumler", [])}
+        self.assertEqual(k[30]["durum"], "kontrol")
+        self.assertIn("ayar sırası tutarsız", k[30]["not"])
+
+    def test_ana_model_okuyamazsa_iki_denemede_birakilir(self):
+        self.hafif_oku(80, 50)
+        bos = lambda kes: {"bolumler": [{"bolum": i, "okumalar": []} for i in range(len(kes))]}
+        SahteGemini.cevaplar = [bos]
+        self.calistir()
+        self.assertEqual({x["dogrulama"] for x in self.oku("olcumler", [])}, {"bekliyor"})
+        SahteGemini.cevaplar = [bos]
+        self.calistir()
+        k = self.oku("olcumler", [])
+        self.assertEqual({x["dogrulama"] for x in k}, {"okunamadi"})
+        self.assertEqual({x["durum"] for x in k}, {"kontrol"})
+        _, gem = self.calistir()
+        self.assertEqual(gem.istekler, [], "bırakılan doğrulama tekrar istek harcamaz")
+
+    def test_ana_model_mesgulse_dogrulama_beklenir_okuma_devam_eder(self):
+        """Gerçek _sor: doğrulamada ana model 503 -> tek deneme, yedeğe geçilmez; sonra normal okuma yapılır."""
+        Y._yaz(self.yollar["olcumler"], [{
+            "video": "eski", "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q", "bas": 30, "oyun_id": 1091500,
+            "gpu": "RTX 3060 12GB", "cpu": None, "ram": None, "cozunurluk": 1080, "ayar": "dusuk",
+            "olcekleme": "kapali", "olcekleyici": None, "fg": False, "rt": False, "fps": 80.0, "low1": None,
+            "okuma": 5, "yayilim": 0.0, "durum": "kontrol", "dogrulama": "bekliyor", "kesit": [35, 150],
+            "not": Y.HAFIF_NOT, "tarih": "2026-12-08", "model": "hafif"}])
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        g = self.gercek_gemini_ile([http_hata(503), gemini_yaniti], adet=1)
+        self.assertEqual(g, ["ana", "ana"], "doğrulama: sadece ana, tek deneme; sonra v ana modelle okunur")
+        k = {x["video"]: x for x in self.oku("olcumler", [])}
+        self.assertEqual(k["eski"]["dogrulama"], "bekliyor")
+        self.assertEqual(self.oku("islenen", []), ["v"])
+        self.assertEqual(self.oku("hatalar", {}), {}, "doğrulamadaki 503 videoyu geçici işaretlemez")
+
     def test_yeni_kota_gununde_sayac_sifirlanir(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
         Y._yaz(self.yollar["butce"], {"tarih": "2026-01-01", "saniye": 9999, "dolu": True})
@@ -648,6 +741,47 @@ class ModelSecimi(unittest.TestCase):
                 return [], []
         g = Listesiz("x")
         self.assertEqual(g.zincir, ["gemini-flash-latest", "gemini-flash-lite-latest"], "aynı model iki kez denenmez")
+
+
+class HafifDogrulama(unittest.TestCase):
+    def kayit(self, **ek):
+        k = {"video": "v", "bas": 30, "fps": 100.0, "low1": 70.0, "okuma": 5, "yayilim": 0.1, "durum": "kontrol",
+             "dogrulama": "bekliyor", "kesit": [35, 150], "model": "hafif", "not": Y.HAFIF_NOT}
+        k.update(ek)
+        return k
+
+    def test_yuzde_on_siniri(self):
+        for ana, sonuc in ((110.0, "dogrulandi"), (91.0, "dogrulandi"), (89.0, "uyusmadi"), (112.0, "uyusmadi")):
+            k = self.kayit()
+            d = {"fps": ana, "low1": None, "okuma": 5, "yayilim": 0.05, "durum": "otomatik"}
+            self.assertEqual(Y.dogrulama_uygula(k, d, "ana"), sonuc, ana)
+
+    def test_birden_fazla_kart_notu_kontrolde_tutar(self):
+        k = self.kayit(**{"not": Y.HAFIF_NOT + "; ekranda birden fazla kart"})
+        Y.dogrulama_uygula(k, {"fps": 101.0, "low1": None, "okuma": 5, "yayilim": 0, "durum": "otomatik"}, "ana")
+        self.assertEqual((k["durum"], k["not"]), ("kontrol", "ekranda birden fazla kart"))
+
+    def test_ana_modelin_okumasi_tutarsizsa_kontrol(self):
+        k = self.kayit()
+        Y.dogrulama_uygula(k, {"fps": 102.0, "low1": None, "okuma": 5, "yayilim": 0.4, "durum": "kontrol"}, "ana")
+        self.assertEqual((k["dogrulama"], k["durum"]), ("dogrulandi", "kontrol"))
+
+    def test_cpu_paneli_ayri_karsilastirilir(self):
+        class Gem:
+            model, hafif, son_model, gunluk_dolu = "ana", "hafif", "ana", set()
+
+            def cpu_oku(self, vid, bolumler, cpular, yalniz_ana=False):
+                self.cagri = (vid, [Y.kesit(b) for b in bolumler], cpular, yalniz_ana)
+                return {"bolumler": [{"bolum": 0, "paneller": [
+                    {"cpu": "AMD Ryzen 7 9800X3D", "okumalar": [{"fps": 150}] * 5},
+                    {"cpu": "Intel Core i5-12400F", "okumalar": [{"fps": 80}] * 5}]}]}
+        olcumler = [self.kayit(tur="cpu", cpu="AMD Ryzen 7 9800X3D", fps=145.0),
+                    self.kayit(tur="cpu", cpu="Intel Core i5-12400F", fps=100.0)]
+        gem, sayac = Gem(), {"dogrulandi": 0, "uyusmadi": 0, "okunamadi": 0}
+        self.assertEqual(Y.dogrula(gem, olcumler, sayac), {"v"})
+        self.assertEqual(gem.cagri, ("v", [(35, 150)], ["AMD Ryzen 7 9800X3D", "Intel Core i5-12400F"], True))
+        self.assertEqual([k["dogrulama"] for k in olcumler], ["dogrulandi", "uyusmadi"])
+        self.assertEqual(olcumler[1]["fps"], 80.0)
 
 
 class OyunIstegi(unittest.TestCase):
