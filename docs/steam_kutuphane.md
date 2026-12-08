@@ -13,6 +13,15 @@ Epic hesabına giriş ya da oturum bilgisi kullanılmaz. Listede olmayan oyunlar
 Steam oyunları `steam:<appid>` metniyle (günlük iş `arac/gunluk.py` bunu arama yapmadan appid olarak alır),
 Epic oyunları adlarıyla.
 
+## Steam Aile
+
+Steam'in aile kütüphanesi için resmi API'si yok; belgelenmemiş uç nokta oturum çerezi istiyor ve
+**kullanılmıyor**. Bunun yerine Kütüphanem'de "Aile üyesi ekle" ile en fazla 5 üyenin profil linki / özel adı
+eklenir; her biri aynı `steam-kutuphane` fonksiyonuyla çekilir (sadece sahip olunan oyunlar) ve "Aile" rozetiyle
+birleştirilir. Üyeler sadece cihazda saklanır. Profili gizli üye "Profil gizli" uyarısı alır, diğerleri yine gelir.
+Fonksiyonda değişiklik yok. Windows'ta aile paylaşımıyla kurulan oyunların `appmanifest` dosyası normal oyunlarla
+aynıdır (sadece `LastOwner` başka hesaptır), bu yüzden onlar da "kurulu" sayılır.
+
 ## Edge Function: `steam-kutuphane`
 
 - Girdi (POST, JSON): `{"girdi": "<SteamID64 | profil linki | özel ad>"}`
@@ -79,6 +88,8 @@ Sunucumuz bu kimliği ve gelen listeyi saklamaz, kaydetmez ve başka hiçbir ama
 önlemek için IP adresinin tek yönlü özeti en fazla bir dakika bellekte tutulur. Gelen liste yalnızca oyun
 numaralarından oluşur ve sadece cihazında saklanır; Ayarlar → "İçe aktarılan listeyi sil" ile silebilirsin.
 Steam istek listendeki oyunlar uygulamadaki İstek listem'e eklenir ve silme işlemiyle oradan da çıkarılır.
+Aile üyesi eklersen, girdiğin profil linkleri yalnızca cihazında saklanır ve oyun listelerini almak için aynı
+şekilde sunucumuz üzerinden Steam'e iletilir; sunucumuz bunları saklamaz.
 
 Windows'ta uygulama, bilgisayarındaki Steam ve Epic Games Launcher dosyalarından kurulu oyunları ve en son
 giriş yapılan Steam hesabının kimliğini ve görünen adını okur. Bu bilgiler bilgisayarından çıkmaz; Steam kimliği
@@ -98,6 +109,8 @@ log or use this ID or the returned list for any other purpose. To prevent abuse,
 address is kept in memory for at most one minute. The returned list contains only game numbers and is stored only
 on your device; you can delete it in Settings → "Delete imported list". Games from your Steam wishlist are added
 to My wishlist in the app and are removed from it when you delete the imported list.
+If you add family members, the profile links you enter are stored only on your device and are passed through
+our server to Steam in the same way to get their game lists; our server does not store them.
 
 On Windows, the app reads installed games and the ID and display name of the most recently signed-in Steam
 account from Steam and Epic Games Launcher files on your computer. This information does not leave your computer;
