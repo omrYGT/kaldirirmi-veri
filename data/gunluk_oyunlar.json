@@ -1606,5 +1606,296 @@
   "pop": 12.343,
   "eklenme": "2026-12-08",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4465480,
+  "ad": "Counter-Strike:Global Offensive",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "21 Aug, 2012",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4465480/a7ec167096e887d775d775fbb8b7b5efc4186291/header.jpg?t=1774635693",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows® 7/Vista/XP\nProcessor: Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better\nMemory: 2 GB RAM\nGraphics: Video card must be 256 MB or more and should be a DirectX 9-compatible with support for Pixel Shader 3.0\nDirectX: Version 9.0c\nStorage: 15 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7/Vista/XP",
+     "islemci": "Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Video card must be 256 MB or more and should be a DirectX 9-compatible with support for Pixel Shader 3.0",
+     "directx": "Version 9.0c",
+     "depolama": "15 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2524890,
+  "ad": "Pixel Gun 3D: PC Edition",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "2 Apr, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2524890/7230af207a5a3d4107d4969ac66fd2093dd6dfdf/header.jpg?t=1792184403",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (x64) - Windows 11 (x64)\nProcessor: Intel Core i5 4th Generation and above\nMemory: 8 GB RAM\nGraphics: Geforce GTX 600 Series or equivalent or better\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space\nVR Support: no",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (x64) - Windows 11 (x64)",
+     "islemci": "Intel Core i5 4th Generation and above",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Geforce GTX 600 Series or equivalent or better",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (x64) - Windows 11 (x64)\nProcessor: Intel Core i5-6600K or AMD Ryzen R5 1600 processor\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 Ti or AMD Radeon RX 580\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space\nVR Support: no",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (x64) - Windows 11 (x64)",
+     "islemci": "Intel Core i5-6600K or AMD Ryzen R5 1600 processor",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050 Ti or AMD Radeon RX 580",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1568590,
+  "ad": "Goose Goose Duck",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Massively Multiplayer",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "3 Oct, 2021",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1568590/header.jpg?t=1778102536",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7\nProcessor: Intel Core2 Duo 2.4ghz+\nMemory: 2 GB RAM\nGraphics: Integrated Graphics\nDirectX: Version 9.0\nNetwork: Broadband Internet connection\nStorage: 400 MB available space\nAdditional Notes: Proximity Chat Req 10Mbps Up/Down",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Intel Core2 Duo 2.4ghz+",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Integrated Graphics",
+     "directx": "Version 9.0",
+     "depolama": "400 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i-5  2.8Ghz\nMemory: 4 GB RAM\nGraphics: Nvidia 600 Series GPU or Equivalent\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 500 MB available space\nAdditional Notes: Proximity Chat Req 10Mbps Up/Down",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i-5  2.8Ghz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia 600 Series GPU or Equivalent",
+     "directx": "Version 11",
+     "depolama": "500 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 360,
+  "ad": "Half-Life Deathmatch: Source",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 May, 2006",
+  "yakinda": false,
+  "inceleme": 4428,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/360/header.jpg?t=1745368549",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows® 7 (32/64-bit)/Vista/XP\nProcessor: 1.7 GHz Processor, requires support for SSE\nMemory: 1024 MB RAM\nDirectX: Version 8.1\nNetwork: Broadband Internet connection\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7 (32/64-bit)/Vista/XP",
+     "islemci": "1.7 GHz Processor, requires support for SSE",
+     "ram": "1024 MB RAM",
+     "directx": "Version 8.1",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.337,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 320,
+  "ad": "Half-Life 2: Deathmatch",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 Nov, 2004",
+  "yakinda": false,
+  "inceleme": 10326,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/320/header.jpg?t=1749481506",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 1.2 GHz Processor, 256MB RAM, DirectX 7 level graphics card, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: 2.4 GHz Processor, 512MB RAM, DirectX 9 level graphics card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.44,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3263320,
+  "ad": "Carry The Glass",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "23 Oct, 2024",
+  "yakinda": false,
+  "inceleme": 2944,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3263320/e73515ea166913132353f23817c9709c24d691f4/header.jpg?t=1793815849",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-4460 or AMD Ryzen 3 1200\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 Ti 4 GB or AMD Radeon RX 570 4 GB\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-4460 or AMD Ryzen 3 1200",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050 Ti 4 GB or AMD Radeon RX 570 4 GB",
+     "directx": "Version 12",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 or 11 64-bit\nProcessor: Intel Core i5-8400 or AMD Ryzen 5 2600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660 Super or AMD Radeon RX 5600 XT\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 2 GB available space\nAdditional Notes: SSD recommended.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or 11 64-bit",
+     "islemci": "Intel Core i5-8400 or AMD Ryzen 5 2600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660 Super or AMD Radeon RX 5600 XT",
+     "directx": "Version 12",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 11.805,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3156330,
+  "ad": "Anomaly President",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG",
+   "Early Access"
+  ],
+  "cikis_tarihi": "3 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 1527,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3156330/5756dc9789e189357b071b3708e2349f3d870175/header.jpg?t=1796755808",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: Intel Core i5-3470 / AMD FX-6300\nMemory: 4 GB RAM\nGraphics: GeForce GTX 660 / Radeon HD 7870\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-3470 / AMD FX-6300",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 660 / Radeon HD 7870",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.95,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 870780,
+  "ad": "CONTROL Ultimate Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "27 Aug, 2020",
+  "yakinda": false,
+  "inceleme": 53680,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/ec621653454cdad232187af4eb79f23c05aceca5/header.jpg?t=1781607969",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7, 64-bit\nProcessor: Intel Core i5-4690 / AMD FX 4350\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 780 / AMD Radeon R9 280X\nDirectX: Version 11\nStorage: 42 GB available space\nAdditional Notes: Additional Features: Widescreen support 21:9 / Remappable controls / Uncapped frame-rate / G-Sync / Freesync support",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 64-bit",
+     "islemci": "Intel Core i5-4690 / AMD FX 4350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 780 / AMD Radeon R9 280X",
+     "directx": "Version 11",
+     "depolama": "42 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10, 64-bit\nProcessor: Intel Core i5-7600K / AMD Ryzen 5 1600X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660/1060 / AMD Radeon RX 580 AMD | For Ray Tracing: GeForce RTX 2060\nDirectX: Version 12\nStorage: 42 GB available space\nAdditional Notes: Additional Features: Widescreen support 21:9 / Remappable controls / Uncapped frame-rate / G-Sync / Freesync support",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10, 64-bit",
+     "islemci": "Intel Core i5-7600K / AMD Ryzen 5 1600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660/1060 / AMD Radeon RX 580 AMD | For Ray Tracing: GeForce RTX 2060",
+     "directx": "Version 12",
+     "depolama": "42 GB available space"
+    }
+   }
+  },
+  "pop": 15.587,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
  }
 ]
