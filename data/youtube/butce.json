@@ -1,6 +1,8 @@
 {
  "tarih": "2026-12-08",
- "saniye": 56,
+ "saniye": 2245,
  "cpu_saniye": 0,
- "cpu_istek": 0
+ "cpu_istek": 0,
+ "istek": 20,
+ "dolu": true
 }
