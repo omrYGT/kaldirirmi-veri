@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 5,
+  "sayi": 8,
   "tarih": "2026-12-08"
  },
  "oyunlar": {
@@ -2001,6 +2001,10 @@
    "motor": "Unity",
    "sayfa": "A Little to the Left",
    "tarih": "2026-12-07"
+  },
+  "1636440": {
+   "bulundu": false,
+   "tarih": "2026-12-08"
   },
   "1637320": {
    "bulundu": true,
@@ -4462,6 +4466,20 @@
    "sayfa": "Supermarket Together",
    "tarih": "2026-12-07"
   },
+  "2713000": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Zouna",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Resonance: A Plague Tale Legacy",
+   "tarih": "2026-12-08"
+  },
   "2725260": {
    "bulundu": true,
    "motor": "Unreal Engine 5",
@@ -4558,6 +4576,22 @@
    "motor": "Unity",
    "sayfa": "The WereCleaner",
    "tarih": "2026-12-07"
+  },
+  "2806050": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Halo: Campaign Evolved",
+   "tarih": "2026-12-08"
   },
   "2807960": {
    "bulundu": true,

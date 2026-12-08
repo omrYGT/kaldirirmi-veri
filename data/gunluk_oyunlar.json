@@ -1488,5 +1488,123 @@
   "pop": 9.091,
   "eklenme": "2026-12-08",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2806050,
+  "ad": "Halo: Campaign Evolved",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "28 Jul, 2026",
+  "yakinda": false,
+  "inceleme": 13713,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2806050/30d8542d35d7919b34e5f5dbe955d04c3f99e6da/header.jpg?t=1786379031",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: AMD Ryzen 5 3600 or Intel Core i7-10700K\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 6600, Intel Arc A580 or Nvidia Ge-Force RTX 2060 Super\nStorage: 100 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "AMD Ryzen 5 3600 or Intel Core i7-10700K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "AMD Radeon RX 6600, Intel Arc A580 or Nvidia Ge-Force RTX 2060 Super",
+     "depolama": "100 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: AMD Ryzen 7 7700 or Intel Core i7-12700K\nMemory: 32 GB RAM\nGraphics: AMD Radeon RX 9070 or Nvidia 3080 Ti\nStorage: 100 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "AMD Ryzen 7 7700 or Intel Core i7-12700K",
+     "ram": "32 GB RAM",
+     "ekran_karti": "AMD Radeon RX 9070 or Nvidia 3080 Ti",
+     "depolama": "100 GB available space"
+    }
+   }
+  },
+  "pop": 13.809,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2713000,
+  "ad": "Resonance: A Plague Tale Legacy",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "27 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 5172,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2713000/fd497979801c646561040243e1aa64a73d11f13a/header.jpg?t=1790254824",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-bit\nProcessor: AMD Ryzen 3 3100 / Intel Core i3-12100\nMemory: 16 GB RAM\nGraphics: 6 GB VRAM, AMD Radeon RX 5500 XT / Nvidia GeForce GTX 1060\nDirectX: Version 12\nStorage: 75 GB available space\nAdditional Notes: SSD Required. CPU with 4 Cores / 8 Threads required. GPU with DX12.1 / Shader Model 6.6 required. 30 FPS in 1920x1080 with \"Low\" preset.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "AMD Ryzen 3 3100 / Intel Core i3-12100",
+     "ram": "16 GB RAM",
+     "ekran_karti": "6 GB VRAM, AMD Radeon RX 5500 XT / Nvidia GeForce GTX 1060",
+     "directx": "Version 12",
+     "depolama": "75 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-bit\nProcessor: AMD Ryzen 5 5600X / Intel Core i5-12400F\nMemory: 16 GB RAM\nGraphics: 8GB VRAM, AMD Radeon RX 6700 XT / Nvidia GeForce RTX 3060 Ti\nDirectX: Version 12\nStorage: 75 GB available space\nAdditional Notes: SSD Required. CPU with 4 Cores / 8 Threads required. GPU with DX12.1 / Shader Model 6.6 required. 60 FPS in 1920x1080 with the \"Ultra\" preset.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "AMD Ryzen 5 5600X / Intel Core i5-12400F",
+     "ram": "16 GB RAM",
+     "ekran_karti": "8GB VRAM, AMD Radeon RX 6700 XT / Nvidia GeForce RTX 3060 Ti",
+     "directx": "Version 12",
+     "depolama": "75 GB available space"
+    }
+   }
+  },
+  "pop": 12.539,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1636440,
+  "ad": "SILENT HILL: Townfall",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "23 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 4449,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1636440/0ed1cb4bc30631f95b92f7f13bb06c15d49b4afa/header.jpg?t=1792553312",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11 x64\nProcessor: AMD Ryzen 5 3600 / Intel i7-8700K\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 Super / AMD Radeon RX 6600\nDirectX: Version 12\nStorage: 75 GB available space\nSound Card: Windows Compatible Audio Device\nAdditional Notes: Playing on minimum requirements should enable to play on Low settings at 1080p 30fps.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 x64",
+     "islemci": "AMD Ryzen 5 3600 / Intel i7-8700K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2060 Super / AMD Radeon RX 6600",
+     "directx": "Version 12",
+     "depolama": "75 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 x64\nProcessor: AMD Ryzen 7 5700X / Intel i7-9700K\nMemory: 32 GB RAM\nGraphics: NVIDIA GeForce RTX 3080 / AMD Radeon RX 7800 XT\nDirectX: Version 12\nStorage: 75 GB available space\nSound Card: Windows Compatible Audio Device\nAdditional Notes: Playing on recommended requirements should enable play on High settings at 4K 30fps (using DLSS,FSR or TSR Balanced mode).",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 x64",
+     "islemci": "AMD Ryzen 7 5700X / Intel i7-9700K",
+     "ram": "32 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3080 / AMD Radeon RX 7800 XT",
+     "directx": "Version 12",
+     "depolama": "75 GB available space"
+    }
+   }
+  },
+  "pop": 12.343,
+  "eklenme": "2026-12-08",
+  "kaynak": "gunluk"
  }
 ]
