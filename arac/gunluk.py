@@ -238,11 +238,16 @@ def _sure_doldu(bitis):
     return bitis is not None and time.monotonic() > bitis
 
 
+STEAM_ISTEGI = re.compile(r"steam:(\d{1,10})", re.I)   # uygulamanın içe aktarmadan gönderdiği appid isteği
+
+
 def istenen_oyunlar(bugun, bitis=None):
     """Uygulamadaki "Oyun iste" isteklerini işler, Steam'de bulunanların appid'lerini döndürür.
     - Listede zaten olan oyun (yazım hatasıyla istense de, bkz. listede_benzeri) Steam'de aranmaz;
       istek "zaten_var" olarak kapanır.
     - Kalanlar Steam'de aranır ve steam_eslestir kuralıyla eşleştirilir.
+    - "steam:<appid>" biçimindeki istekler (uygulamada "Steam'den içe aktar" > listede olmayan oyunlar) aranmaz:
+      appid doğrudan kullanılır. Oyun değilse (DLC, program) ya da şartları tutmuyorsa oyunlari_ekle eklemez.
     Kayıt: data/oyun_istekleri.json (cozulen, zaten_var, bulunamayan). Bulunamayan bir ada 7 gün sonra tekrar bakılır.
     YouTube FPS işinin otomatik istekleri (data/youtube/oyun_istekleri.json, son 30 gün) uygulama isteklerinden
     sonra aynı kurallarla işlenir; Steam'de bulunamayan sessizce "bulunamayan"a düşer.
@@ -263,6 +268,10 @@ def istenen_oyunlar(bugun, bitis=None):
     for satir in ozet:
         metin = (satir or {}).get("metin") or ""
         if not metin:
+            continue
+        appid = STEAM_ISTEGI.fullmatch(metin.strip())
+        if appid:
+            bulunan.append(int(appid.group(1)))
             continue
         if metin in cozulen:
             bulunan.append(int(cozulen[metin]))

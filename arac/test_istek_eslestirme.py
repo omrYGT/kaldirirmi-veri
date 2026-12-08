@@ -168,6 +168,13 @@ class IstenenOyunlar(unittest.TestCase):
         self.assertEqual(aranan2, [])
         self.assertEqual(G.ISTEK_RAPORU["zaten_var"], 1)
 
+    def test_steam_appid_istegi_aranmadan_kullanilir(self):
+        # Uygulamada "Steam'den içe aktar": listede olmayan oyunlar "steam:<appid>" diye istenir
+        bulunan, aranan = self.calistir(["steam:1091500", "STEAM:730", "steam:abc", "steam:1 2"], {})
+        self.assertEqual(bulunan, [1091500, 730])
+        self.assertEqual(len(aranan), 2)  # geçersiz olanlar ad gibi aranır (bulunamaz)
+        self.assertNotIn("steam:1091500", G.oku(G.ISTEKLER, {}).get("cozulen", {}))
+
     def test_youtube_istekleri_ayni_akistan_gecer(self):
         """YouTube FPS'in "oyun listede yok" videolarından açtığı istekler: uygulama isteklerinden sonra aranır,
         listede olan "zaten_var" olur, Steam'de bulunamayan sessizce "bulunamayan"a düşer, 30 günden eski alınmaz."""
