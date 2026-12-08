@@ -1,7 +1,93 @@
 {
  "sema": 1,
- "tarih": "2026-12-07",
+ "tarih": "2026-12-08",
  "haberler": [
+  {
+   "id": "steam-1851095567589435",
+   "tur": "oyun",
+   "baslik": "Dota 2 Güncellemesi - 7 Aralık 2026",
+   "ozet": "Son birkaç gün içinde çeşitli hata düzeltmeleri ve iyileştirmeler yaptık: Midway of Madness [*] oyunlarında artık oynadığınızda Görme Taşları kazanıyorsunuz ve Cogliacci yenildiğinde yarım Candyworks yeniden çekme hakkı elde ediyorsunuz [*] Kazanılan Cogs artık her bir… için %10 oranında artıyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435",
+   "tarih": 1796687563,
+   "kaynak": "Dota 2",
+   "oyunId": 570,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Dota 2 Update - 12/7/2026",
+     "ozet": "Over the past few days we've made various bug fixes and improvements: Midway of Madness [*] Games now award Seeing Stones for playing and half a candyworks reroll if Cogliacci is defeated [*] Cogs earned now scale by 10% for each…"
+    },
+    "tr": {
+     "baslik": "Dota 2 Güncellemesi - 7 Aralık 2026",
+     "ozet": "Son birkaç gün içinde çeşitli hata düzeltmeleri ve iyileştirmeler yaptık: Midway of Madness [*] oyunlarında artık oynadığınızda Görme Taşları kazanıyorsunuz ve Cogliacci yenildiğinde yarım Candyworks yeniden çekme hakkı elde ediyorsunuz [*] Kazanılan Cogs artık her bir… için %10 oranında artıyor…"
+    },
+    "es": {
+     "baslik": "Actualización de Dota 2 - 7 de diciembre de 2026",
+     "ozet": "En los últimos días hemos realizado varias correcciones de errores y mejoras: los juegos de «Midway of Madness» [*] ahora otorgan «Seeing Stones» por jugar y media repetición de tirada en Candyworks si se derrota a Cogliacci [*] Los «Cogs» obtenidos ahora aumentan un 10 % por cada…"
+    },
+    "pt": {
+     "baslik": "Atualização do Dota 2 – 7/12/2026",
+     "ozet": "Nos últimos dias, fizemos várias correções de bugs e melhorias: os jogos da série “Midway of Madness” [*] agora concedem Pedras da Visão por jogar e meia chance de repetição na Candyworks se Cogliacci for derrotado [*] Os Cogs ganhos agora aumentam em 10% a cada…"
+    },
+    "de": {
+     "baslik": "Dota 2-Update – 7.12.2026",
+     "ozet": "In den letzten Tagen haben wir verschiedene Fehlerbehebungen und Verbesserungen vorgenommen: Bei „Midway of Madness“ [*] gibt es nun „Seeing Stones“ als Belohnung für das Spielen und einen halben „Candyworks“-Neustart, wenn Cogliacci besiegt wird [*] Die verdienten „Cogs“ skalieren nun um 10 % für jeden…"
+    },
+    "fr": {
+     "baslik": "Mise à jour de Dota 2 - 7 décembre 2026",
+     "ozet": "Au cours des derniers jours, nous avons apporté diverses corrections de bugs et améliorations : les jeux « Midway of Madness » [*] rapportent désormais des « Seeing Stones » lorsque vous y jouez, ainsi qu’un demi-relance de « Candyworks » si Cogliacci est vaincu [*] Les « Cogs » gagnés augmentent désormais de 10 % pour chaque…"
+    },
+    "ru": {
+     "baslik": "Обновление Dota 2 — 7 декабря 2026 г.",
+     "ozet": "За последние несколько дней мы исправили ряд ошибок и внесли различные улучшения: в игре «Midway of Madness» [*] теперь за прохождение выдаются «Камни видения», а за победу над Коглиаччи — половина переигрывания в «Candyworks» [*] Количество зарабатываемых «Cogs» теперь увеличивается на 10 % за каждый…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851095567588736",
+   "tur": "oyun",
+   "baslik": "Soğuk bölgeye şık bir şekilde dalın",
+   "ozet": "Outlands’a kış resmen geldi! Apex Legends™’teki en büyük savaş için ekipmanlarınızı parlatın ve arkadaşlarınızla bir takım oluşturun. Oyuna girin ve Gold World’s Edge Tren Silah Tılsımı’nı kazanarak tatil havanızı gösterin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588736",
+   "tarih": 1796670795,
+   "kaynak": "Apex Legends™",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Drop into the cold zone in style",
+     "ozet": "Winter has officially arrived in the Outlands! Shine up your loadout and squad up with your friends for the ultimate battle in Apex Legends™. Boot up and claim the Gold World's Edge Train Weapon charm to show off your holiday…"
+    },
+    "tr": {
+     "baslik": "Soğuk bölgeye şık bir şekilde dalın",
+     "ozet": "Outlands’a kış resmen geldi! Apex Legends™’teki en büyük savaş için ekipmanlarınızı parlatın ve arkadaşlarınızla bir takım oluşturun. Oyuna girin ve Gold World’s Edge Tren Silah Tılsımı’nı kazanarak tatil havanızı gösterin…"
+    },
+    "es": {
+     "baslik": "Adéntrate en la zona fría con estilo",
+     "ozet": "¡El invierno ha llegado oficialmente a las Tierras Exteriores! Pon a punto tu equipamiento y forma un equipo con tus amigos para la batalla definitiva en Apex Legends™. Entra en el juego y hazte con el amuleto de arma «Tren de World’s Edge» dorado para presumir de tu estilo navideño…"
+    },
+    "pt": {
+     "baslik": "Entre na zona fria com estilo",
+     "ozet": "O inverno chegou oficialmente às Outlands! Deixe seu equipamento em dia e junte-se aos seus amigos para a batalha definitiva em Apex Legends™. Entre no jogo e ganhe o amuleto de arma “Gold World’s Edge Train” para exibir seu visual festivo…"
+    },
+    "de": {
+     "baslik": "Tauchen Sie stilvoll in die Kältezone ein",
+     "ozet": "Der Winter ist offiziell in den Outlands angekommen! Bringt eure Ausrüstung auf Vordermann und schließt euch mit euren Freunden zusammen, um die ultimative Schlacht in Apex Legends™ zu bestreiten. Startet das Spiel und holt euch den goldenen „World’s Edge Train“-Waffenanhänger, um eure Festtagsstimmung zu zeigen …"
+    },
+    "fr": {
+     "baslik": "Plongez dans la zone froide avec style",
+     "ozet": "L'hiver est officiellement arrivé dans les Outlands ! Peaufinez votre équipement et formez une équipe avec vos amis pour la bataille ultime dans Apex Legends™. Lancez le jeu et remportez le charm d'arme « Train d'Or de World's Edge » pour afficher votre style pour les fêtes…"
+    },
+    "ru": {
+     "baslik": "Отправляйтесь в холодную зону со стилем",
+     "ozet": "Зима официально наступила в «Запределье»! Приведите в порядок своё снаряжение и объединитесь с друзьями для участия в грандиозном сражении в Apex Legends™. Запустите игру и получите золотой брелок «Поезд на краю мира», чтобы продемонстрировать свой праздничный наряд…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851095567588007",
    "tur": "oyun",
@@ -5060,92 +5146,6 @@
     "ru": {
      "baslik": "Обновление 12.5.0",
      "ozet": "Вот и настала та самая неделя, когда одна из команд заберет трофей домой. Завтра стартует Grand Major 2026! Приготовьтесь к трём дням напряжённых сражений в прямом эфире с DreamHack Stockholm. Увидимся на месте или онлайн, участники! МАГАЗИН…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852983756",
-   "tur": "oyun",
-   "baslik": "V1.2.0 Güncellemesi! “Sınıf Temizliği” Geldi! Steam Ödülleri Adaylık Süreci Başladı!",
-   "ozet": "Merhaba, öğretmenler ve öğrenciler! Artık herkesin el ele verip temizlik yapma zamanı geldi! Süpürgeleriniz hazır mı? 🧹 V1.2.0 sürümü artık yayında! Yepyeni “Sınıf Temizliği” modunun yanı sıra, bu güncelleme birkaç yeni özellik de getiriyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852983756",
-   "tarih": 1795661988,
-   "kaynak": "Worst Class Ever",
-   "oyunId": 5175310,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "V1.2.0 Update! “Classroom Cleanup” Is Here! Steam Awards Nominations Are Open!",
-     "ozet": "Hello, teachers and students! It's time for everyone to pitch in and clean up! Got your brooms ready? 🧹 Version V1.2.0 is now live! Alongside the brand-new “Classroom Cleanup” mode, this update also brings several new features…"
-    },
-    "tr": {
-     "baslik": "V1.2.0 Güncellemesi! “Sınıf Temizliği” Geldi! Steam Ödülleri Adaylık Süreci Başladı!",
-     "ozet": "Merhaba, öğretmenler ve öğrenciler! Artık herkesin el ele verip temizlik yapma zamanı geldi! Süpürgeleriniz hazır mı? 🧹 V1.2.0 sürümü artık yayında! Yepyeni “Sınıf Temizliği” modunun yanı sıra, bu güncelleme birkaç yeni özellik de getiriyor…"
-    },
-    "es": {
-     "baslik": "¡Actualización a la versión 1.2.0! ¡Ya está aquí «Classroom Cleanup»! ¡Ya están abiertas las nominaciones a los Steam Awards!",
-     "ozet": "¡Hola, profesores y alumnos! ¡Es hora de que todos echemos una mano y limpiemos! ¿Tenéis las escobas preparadas? 🧹 ¡Ya está disponible la versión V1.2.0! Además del nuevo modo «Limpieza del aula», esta actualización también incluye varias funciones nuevas…"
-    },
-    "pt": {
-     "baslik": "Atualização V1.2.0! “Classroom Cleanup” já está disponível! As indicações para o Steam Awards estão abertas!",
-     "ozet": "Olá, professores e alunos! É hora de todos darem uma mãozinha na limpeza! Já prepararam suas vassouras? 🧹 A versão V1.2.0 já está disponível! Além do novíssimo modo “Limpeza da Sala de Aula”, essa atualização também traz vários novos recursos…"
-    },
-    "de": {
-     "baslik": "Update V1.2.0! „Classroom Cleanup“ ist da! Die Nominierungen für die Steam Awards sind eröffnet!",
-     "ozet": "Hallo, liebe Lehrer und Schüler! Es ist Zeit, dass alle mit anpacken und aufräumen! Habt ihr eure Besen schon bereit? 🧹 Version V1.2.0 ist jetzt verfügbar! Neben dem brandneuen Modus „Klassenzimmer aufräumen“ bringt dieses Update auch einige neue Funktionen mit sich…"
-    },
-    "fr": {
-     "baslik": "Mise à jour V1.2.0 ! « Classroom Cleanup » est disponible ! Les nominations aux Steam Awards sont ouvertes !",
-     "ozet": "Bonjour à tous, professeurs et élèves ! C'est le moment de mettre la main à la pâte et de faire le ménage ! Vous avez sorti vos balais ? 🧹 La version V1.2.0 est désormais disponible ! Outre le tout nouveau mode « Nettoyage de la salle de classe », cette mise à jour apporte également plusieurs nouvelles fonctionnalités…"
-    },
-    "ru": {
-     "baslik": "Обновление V1.2.0! Вышла игра «Classroom Cleanup»! Начался прием номинаций на Steam Awards!",
-     "ozet": "Привет, учителя и ученики! Пришло время всем вместе взяться за уборку! Метелки уже готовы? 🧹 Версия V1.2.0 уже доступна! Помимо совершенно нового режима «Уборка в классе», это обновление также включает в себя несколько новых функций…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852983749",
-   "tur": "oyun",
-   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]Öldürüldüklerinde oyuncuların yeniden doğmaması sorunu giderildi",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852983749",
-   "tarih": 1795661845,
-   "kaynak": "Team Fortress 2",
-   "oyunId": 440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Team Fortress 2 Update Released",
-     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: [*]Fixed clients not respawning when killed"
-    },
-    "tr": {
-     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]Öldürüldüklerinde oyuncuların yeniden doğmaması sorunu giderildi"
-    },
-    "es": {
-     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
-     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes son los siguientes: [*]Se ha corregido el error por el que los jugadores no reaparecían tras morir"
-    },
-    "pt": {
-     "baslik": "Atualização do Team Fortress 2 lançada",
-     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: [*]Corrigido o problema em que os jogadores não reapareciam após serem mortos"
-    },
-    "de": {
-     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
-     "ozet": "Es wurde ein Update für Team Fortress 2 veröffentlicht. Das Update wird automatisch installiert, sobald du Team Fortress 2 neu startest. Zu den wichtigsten Änderungen gehören: [*]Es wurde ein Fehler behoben, durch den Spieler nach ihrem Tod nicht wieder ins Spiel zurückkehrten"
-    },
-    "fr": {
-     "baslik": "Sortie de la mise à jour de Team Fortress 2",
-     "ozet": "Une mise à jour de Team Fortress 2 a été publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Les principales modifications sont les suivantes : [*]Correction d'un problème empêchant les joueurs de réapparaître après avoir été tués"
-    },
-    "ru": {
-     "baslik": "Вышло обновление для Team Fortress 2",
-     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: [*]Исправлена ошибка, из-за которой клиенты не появлялись после гибели"
     }
    },
    "ceviri": true

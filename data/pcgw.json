@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 1579,
-  "tarih": "2026-12-07"
+  "sayi": 4,
+  "tarih": "2026-12-08"
  },
  "oyunlar": {
   "-1": {
@@ -153,6 +153,10 @@
   "104900": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1049590": {
+   "bulundu": false,
+   "tarih": "2026-12-08"
   },
   "10500": {
    "bulundu": false,
@@ -638,6 +642,10 @@
   "1172620": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1173510": {
+   "bulundu": false,
+   "tarih": "2026-12-08"
   },
   "1174180": {
    "bulundu": true,
@@ -4343,6 +4351,19 @@
    "sayfa": "Age of Mythology: Extended Edition",
    "tarih": "2026-12-07"
   },
+  "2668510": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "RAGE",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Red Dead Redemption",
+   "tarih": "2026-12-08"
+  },
   "2670630": {
    "bulundu": true,
    "sayfa": "Supermarket Simulator",
@@ -4677,6 +4698,10 @@
    "motor": "Unreal Engine 3",
    "sayfa": "Fable Anniversary",
    "tarih": "2026-12-07"
+  },
+  "2886090": {
+   "bulundu": false,
+   "tarih": "2026-12-08"
   },
   "289070": {
    "bulundu": false,
