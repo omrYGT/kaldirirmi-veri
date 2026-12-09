@@ -11,6 +11,7 @@ import contextlib
 import io
 import json
 import os
+import random
 import re
 import sys
 import tempfile
@@ -52,15 +53,18 @@ def fpsli_cevap(*fps):
 
 
 class SahteYT(Y.YouTube):
-    sayfalar, videolar = [], {}
+    sayfalar, videolar, aramalar = [], {}, {}   # aramalar: {sorgu: [video kimlikleri]}
 
     def __init__(self, anahtar):
         super().__init__(anahtar)
-        self.sayfa_istekleri, self.detay_istekleri = [], []
+        self.sayfa_istekleri, self.detay_istekleri, self.arama_istekleri = [], [], []
         SahteYT.son = self
 
     def _get(self, yol, **p):
         self.birim += 1
+        if yol == "search":
+            self.arama_istekleri.append((p["channelId"], p["q"]))
+            return {"items": [{"id": {"kind": "youtube#video", "videoId": v}} for v in self.aramalar.get(p["q"], [])]}
         if yol == "playlistItems":
             i = int(p.get("pageToken") or 0)
             self.sayfa_istekleri.append(i)
@@ -111,7 +115,8 @@ class Akis(unittest.TestCase):
         self.gecici = tempfile.TemporaryDirectory()
         k = self.gecici.name
         self.yollar = {ad: os.path.join(k, ad + ".json")
-                       for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen")}
+                       for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen",
+                                  "populer")}
         for p in (mock.patch.object(Y, "OLCUMLER", self.yollar["olcumler"]),
                   mock.patch.object(Y, "AYAR_DOSYA", self.yollar["ayar"]),
                   mock.patch.object(Y, "OLCEKLEME", self.yollar["olcekleme"]),
@@ -119,6 +124,8 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "BUTCE", self.yollar["butce"]),
                   mock.patch.object(Y, "HATALAR", self.yollar["hatalar"]),
                   mock.patch.object(Y, "ISTENEN", self.yollar["istenen"]),
+                  mock.patch.object(Y, "POPULER", self.yollar["populer"]),
+                  mock.patch.object(Y, "POPULER_EN_AZ", 0),
                   mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming"}),
                   mock.patch.object(Y, "KANAL_TUR", {}),
                   mock.patch.object(Y, "YouTube", SahteYT), mock.patch.object(Y, "Gemini", SahteGemini),
@@ -129,6 +136,7 @@ class Akis(unittest.TestCase):
         os.environ.pop("GITHUB_OUTPUT", None)
         SahteGemini.cevaplar = []
         SahteGemini.modeller = []
+        SahteYT.aramalar = {}
 
     def tearDown(self):
         self.gecici.cleanup()
@@ -526,6 +534,96 @@ class Akis(unittest.TestCase):
         self.assertEqual(self.oku("islenen", []), ["v"])
         self.assertEqual(self.oku("hatalar", {}), {}, "doğrulamadaki 503 videoyu geçici işaretlemez")
 
+    # ---- popüler oyun kotası
+    HAVUZ = {730: "Counter-Strike 2", 570: "Dota 2", 105600: "Terraria", 892970: "Valheim", 252950: "Rocket League",
+             413150: "Stardew Valley", -1: "VALORANT"}
+
+    def populer_kur(self, videolu=None, kanal_sayfasi=()):
+        """Havuz = HAVUZ'daki oyunlar; videolu: {oyun id: video sayısı} (aramada bulunur). kanal_sayfasi: kanalın
+        yüklemelerindeki videolar ({kimlik: başlık})."""
+        videolu = {i: 1 for i in self.HAVUZ} if videolu is None else videolu
+        for p in (mock.patch.object(Y, "POPULER_EN_AZ", 5),
+                  mock.patch.object(Y, "populer_havuz", lambda oyunlar, n=100: [o for o in oyunlar if o["id"] in self.HAVUZ])):
+            p.start()
+            self.addCleanup(p.stop)
+        SahteYT.videolar, SahteYT.aramalar = {}, {}
+        for oid, adet in (videolu.items() if isinstance(videolu, dict) else ((o, 1) for o in videolu)):
+            ad = self.HAVUZ[oid]
+            ids = [f"p{oid}_{i}" for i in range(adet)]
+            SahteYT.aramalar[ad] = ids
+            for v in ids:
+                SahteYT.videolar[v] = video(v, baslik=f"RTX 3060 - {ad} - 1080p Low, Medium, High, Ultra")
+        SahteYT.sayfalar = [list(kanal_sayfasi)]
+        for v, baslik in dict(kanal_sayfasi).items():
+            SahteYT.videolar[v] = video(v, baslik=baslik)
+
+    def test_populer_kota_en_az_5_once_doldurulur(self):
+        self.populer_kur(kanal_sayfasi={"n1": BASLIK.replace("Cyberpunk 2077", "Hogwarts Legacy")})
+        Y._yaz(self.yollar["ayar"], {"kanallar": {"UCYcVUqtQ0Bjl_h9qyWu969Q": {"durum": "dogrulandi"}}})
+        yt, gem = self.calistir(adet=20)
+        okunan = [v for v, _ in gem.istekler]
+        self.assertEqual(len([v for v in okunan if v.startswith("p")]), 5, "en az 5 popüler; sonra kanal akışı")
+        self.assertTrue(all(v.startswith("p") for v in okunan[:5]), "popüler kota pencerenin başında")
+        butce = self.oku("butce", {})
+        self.assertEqual(butce["populer"], 5)
+        self.assertEqual(len(butce["populer_oyunlar"]), 5)
+        secilen = self.oku("populer", {})["secilen"]
+        self.assertEqual(len(secilen), 5)
+        self.assertEqual({a[0] for a in yt.arama_istekleri}, {"UCYcVUqtQ0Bjl_h9qyWu969Q"})
+        self.assertEqual(len(yt.arama_istekleri), 5, "5 oyun bulununca arama durur")
+        self.assertIn("Popüler: 5/5-10 okundu (", self.rapor)
+        self.assertIn("search.list: 5 × 100", self.rapor)
+        self.assertGreaterEqual(yt.birim, 500)
+        # aynı gün sonraki pencere: kota (en az) dolu, popüler arama yapılmaz
+        yt2, _ = self.calistir(adet=20)
+        self.assertEqual(yt2.arama_istekleri, [])
+
+    def test_populer_ust_sinir_10(self):
+        """Kanal akışı havuzdaki oyunları da okur; popüler sayaç 10'a ulaşınca havuz oyunları o gün okunmaz."""
+        self.populer_kur(videolu={}, kanal_sayfasi={
+            "a": "RTX 3060 - Counter-Strike 2 - 1080p", "b": "RTX 3060 - Dota 2 - 1080p",
+            "n": BASLIK.replace("Cyberpunk 2077", "Hogwarts Legacy")})
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 9, "populer": 9,
+                                      "populer_oyunlar": [252950], "arama": 0})
+        _, gem = self.calistir(adet=20)
+        okunan = [v for v, _ in gem.istekler]
+        self.assertEqual(len([v for v in okunan if v in "ab"]), 1, "9 + 1 = 10: ikinci havuz oyunu okunmaz")
+        self.assertIn("n", okunan, "havuz dışı video okunur")
+        butce = self.oku("butce", {})
+        self.assertEqual(butce["populer"], 10)
+        self.assertEqual(len({"a", "b"} & set(self.oku("islenen", []))), 1, "okunmayan yarın okunabilsin")
+
+    def test_alt_sinir_altindayken_son_pencerede_once_populer(self):
+        """Günün son penceresi: 17 istek harcanmış, popüler 2 -> kalan 3 isteğin hepsi önce popüler kotaya."""
+        self.populer_kur(kanal_sayfasi={"n": BASLIK.replace("Cyberpunk 2077", "Hogwarts Legacy")})
+        Y._yaz(self.yollar["hatalar"], {"n": {"sayi": 0, "gecici": "2026-12-09"}})
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 17, "populer": 2, "populer_oyunlar": [],
+                                      "arama": 0})
+        _, gem = self.calistir(adet=20)
+        self.assertEqual([v[0] for v, _ in gem.istekler], ["p", "p", "p"], "geçici video bile popülerden sonra")
+        self.assertEqual(self.oku("butce", {})["populer"], 5)
+
+    def test_video_yok_onbellegi_14_gun(self):
+        self.populer_kur(videolu={730: 1})
+        _, gem = self.calistir(adet=20)
+        depo = self.oku("populer", {})
+        self.assertEqual(len(depo["video_yok"]), len(self.HAVUZ) - 1, "videosu olmayan her oyun önbelleğe")
+        self.assertEqual(depo["secilen"], {"730": Y.datetime.date.today().isoformat()})
+        self.assertEqual([v for v, _ in gem.istekler], ["p730_0"], "video bulunamayan oyuna Gemini isteği gitmez")
+        self.assertIn("video bulunamayan: ", self.rapor)
+        self.assertIn("VALORANT", self.rapor.split("video bulunamayan: ")[1])
+        # ertesi pencere: hepsi ya seçildi (7 gün) ya video yok (14 gün): hiç arama yapılmaz
+        yt2, _ = self.calistir(adet=20)
+        self.assertEqual(yt2.arama_istekleri, [])
+
+    def test_gunluk_arama_siniri(self):
+        self.populer_kur(videolu={})
+        with mock.patch.object(Y, "GUNLUK_ARAMA", 3):
+            yt, _ = self.calistir(adet=20)
+        self.assertEqual(len(yt.arama_istekleri), 3)
+        self.assertIn("arama sınırı", self.rapor)
+        self.assertEqual(len(self.oku("populer", {})["video_yok"]), 3)
+
     def test_yeni_kota_gununde_sayac_sifirlanir(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
         Y._yaz(self.yollar["butce"], {"tarih": "2026-01-01", "saniye": 9999, "dolu": True})
@@ -741,6 +839,61 @@ class ModelSecimi(unittest.TestCase):
                 return [], []
         g = Listesiz("x")
         self.assertEqual(g.zincir, ["gemini-flash-latest", "gemini-flash-lite-latest"], "aynı model iki kez denenmez")
+
+
+class PopulerSecim(unittest.TestCase):
+    def havuz(self, *ids):
+        return [{"id": i, "ad": str(i), "sira": n} for n, i in enumerate(ids)]
+
+    def test_havuz_siraya_gore_ilk_100(self):
+        oyunlar = [{"id": i, "sira": 200 - i} for i in range(150)] + [{"id": -1, "sira": 0}, {"id": 999}]
+        h = Y.populer_havuz(oyunlar)
+        self.assertEqual(len(h), 100)
+        self.assertEqual(h[0]["id"], -1, "Steam dışı (VALORANT) dahil")
+        self.assertNotIn(999, [o["id"] for o in h], "sirası olmayan alınmaz")
+
+    def test_agirlik(self):
+        self.assertEqual([Y.populer_agirlik(n) for n in (0, 1, 3, 4, 7, 8, 30)], [8, 4, 4, 2, 2, 1, 1])
+
+    def test_agirlikli_secim_olcumsuz_once(self):
+        """Ölçümü olmayan (ağırlık 8) ile 8+ ölçümlü (ağırlık 1): ilki ~%89 olasılıkla önde."""
+        havuz = self.havuz(1, 2)
+        onde = sum(Y.populer_sirasi(havuz, {2: 10}, {}, "2026-12-10", random.Random(i))[0]["id"] == 1
+                   for i in range(2000))
+        self.assertGreater(onde / 2000, 0.84)
+        self.assertLess(onde / 2000, 0.94)
+        # az ölçümlü (ağırlık 4) de 8+ ölçümlüden önde gelme eğiliminde
+        onde = sum(Y.populer_sirasi(self.havuz(3, 2), {3: 2, 2: 10}, {}, "2026-12-10", random.Random(i))[0]["id"] == 3
+                   for i in range(2000))
+        self.assertGreater(onde / 2000, 0.75)
+
+    def test_ayni_gun_ayni_sira(self):
+        havuz = self.havuz(*range(30))
+        a = [o["id"] for o in Y.populer_sirasi(havuz, {}, {}, "2026-12-10")]
+        self.assertEqual(a, [o["id"] for o in Y.populer_sirasi(havuz, {}, {}, "2026-12-10")])
+        self.assertNotEqual(a, [o["id"] for o in Y.populer_sirasi(havuz, {}, {}, "2026-12-11")])
+
+    def test_7_gun_tekrar_yasagi_ve_14_gun_video_yok(self):
+        havuz = self.havuz(1, 2, 3, 4)
+        depo = {"secilen": {"1": "2026-12-04", "2": "2026-12-03"},      # 6 gün önce: yasak; 7 gün önce: serbest
+                "video_yok": {"3": "2026-11-27", "4": "2026-11-26"}}   # 13 gün önce: aranmaz; 14 gün önce: aranır
+        ids = {o["id"] for o in Y.populer_sirasi(havuz, {}, depo, "2026-12-10")}
+        self.assertEqual(ids, {2, 4})
+        Y.populer_temizle(depo, "2026-12-10")
+        self.assertEqual(depo, {"secilen": {"1": "2026-12-04"}, "video_yok": {"3": "2026-11-27"}})
+
+    def test_arama_sorgusu_ve_onayli_kanallar(self):
+        self.assertEqual(Y.arama_sorgusu("Minecraft: Java Edition 1.8.9 (PvP)"), "Minecraft: Java Edition 1.8.9")
+        self.assertEqual(Y.arama_sorgusu("Apex Legends™"), "Apex Legends")
+        with tempfile.TemporaryDirectory() as k:
+            yol = os.path.join(k, "ayar.json")
+            Y._yaz(yol, {"kanallar": {"UCTRVJFBQxb-aCNzBQ--g4pg": {"durum": "dogrulandi"},
+                                      "UCYcVUqtQ0Bjl_h9qyWu969Q": {"durum": "dogrulandi"},
+                                      "UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "dogrulandi"}}})
+            self.assertEqual(Y.onayli_kanallar(yol), ["UCYcVUqtQ0Bjl_h9qyWu969Q", "UCTRVJFBQxb-aCNzBQ--g4pg"],
+                             "CPU kanalı aranmaz")
+            Y._yaz(yol, {"kanallar": {"UCTRVJFBQxb-aCNzBQ--g4pg": {"durum": "kontrol"}}})
+            self.assertEqual(Y.onayli_kanallar(yol), ["UCYcVUqtQ0Bjl_h9qyWu969Q"], "onaylı yoksa referans kanal")
 
 
 class HafifDogrulama(unittest.TestCase):
@@ -1208,6 +1361,9 @@ class CpuVideolari(unittest.TestCase):
                  mock.patch.object(Y, "ISLENEN", yollar["islenen"]), \
                  mock.patch.object(Y, "BUTCE", yollar["butce"]), \
                  mock.patch.object(Y, "HATALAR", yollar["hatalar"]), \
+                 mock.patch.object(Y, "ISTENEN", os.path.join(td, "istenen.json")), \
+                 mock.patch.object(Y, "POPULER", os.path.join(td, "populer.json")), \
+                 mock.patch.object(Y, "POPULER_EN_AZ", 0), \
                  mock.patch.object(Y, "YouTube", SahteYT), \
                  mock.patch.object(Y, "Gemini", SahteGemini), \
                  mock.patch.dict(os.environ, {"YT_API_KEY": "sahte", "GEMINI_API_KEY": "sahte"}):

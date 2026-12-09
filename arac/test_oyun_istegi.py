@@ -36,6 +36,7 @@ class OyunIstegi(unittest.TestCase):
                                 GUNLUK=os.path.join(k, "data", "gunluk_oyunlar.json"),
                                 ATLANAN=os.path.join(k, "data", "gunluk_atlanan.json"),
                                 ISTEKLER=os.path.join(k, "data", "oyun_istekleri.json"),
+                                YOUTUBE_ISTEKLER=os.path.join(k, "data", "youtube", "oyun_istekleri.json"),
                                 BEKLEME=0),
             # Uzun adımlar bu işte hiç çağrılmamalı
             mock.patch.object(G.haberler, "uret", side_effect=AssertionError("haberler çalıştı")),
