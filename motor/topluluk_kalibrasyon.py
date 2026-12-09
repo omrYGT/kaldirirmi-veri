@@ -302,6 +302,21 @@ REFERANS_KANAL = "UCYcVUqtQ0Bjl_h9qyWu969Q"   # zWORMz Gaming: okumaları videol
 KANAL_FARK = 0.15            # çakışan ölçümlerde referansa medyan uzaklık bunun altındaysa kanal "dogrulandi"
 KANAL_EN_AZ_CAKISMA = 3      # karar için en az bu kadar oyun + kart + ayar çakışması
 LAPTOP_EN_AZ_CIHAZ = 2       # laptop kanalının topluluk çakışması: o oyun + kart + ayarda en az bu kadar cihaz
+# Laptop kanallarının kartları için topluluk bildirimlerinde kabul edilen TGP aralığı (W); watt'ı boş bildirim dahil.
+# Benchmark Blitzz: RTX 3050 Laptop 4GB 75 W, RTX 5050 Laptop 85 W.
+LAPTOP_TGP_ARALIK = {"RTX 3050 Laptop 4GB": (60, 90), "RTX 5050 Laptop": (70, 100)}
+
+
+def laptop_toplulugu(cagir, araliklar=None):
+    """Kart başına TGP aralığıyla laptop_dogrulama_ozeti satırları; her çağrıdan yalnız o kartın satırları alınır.
+    cagir(govde) -> satırlar ya da None. Herhangi bir çağrı olmazsa None (önceki sonuç korunur)."""
+    satirlar = []
+    for gpu, (en_az, en_cok) in (araliklar or LAPTOP_TGP_ARALIK).items():
+        r = cagir({"p_en_az": LAPTOP_EN_AZ_CIHAZ, "p_watt_min": en_az, "p_watt_max": en_cok})
+        if r is None:
+            return None
+        satirlar += [x for x in r if x.get("gpu") == gpu]
+    return satirlar
 
 
 def _cakisma_anahtari(k):

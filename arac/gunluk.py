@@ -462,9 +462,10 @@ def main():
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     try:
-        # Laptop YouTube kanallarının topluluk doğrulaması (oyun + laptop kart + ayar, 1080p, en az 2 cihaz)
-        lap = topluluk_kalibrasyon.laptop_dogrulamasi_kaydet(
-            _supabase_cagir("laptop_dogrulama_ozeti", {"p_en_az": topluluk_kalibrasyon.LAPTOP_EN_AZ_CIHAZ}))
+        # Laptop YouTube kanallarının topluluk doğrulaması (oyun + laptop kart + ayar, 1080p, en az 2 cihaz;
+        # kart başına TGP aralığı: 3050 60–90 W, 5050 70–100 W, watt'ı boş bildirim dahil)
+        lap = topluluk_kalibrasyon.laptop_dogrulamasi_kaydet(topluluk_kalibrasyon.laptop_toplulugu(
+            lambda govde: _supabase_cagir("laptop_dogrulama_ozeti", govde)))
         lap_satiri = ("- Laptop kanal doğrulaması: Supabase'e ulaşılamadı, önceki sonuç korundu" if lap is None else
                       "- Laptop kanal doğrulaması: " + (", ".join(
                           f"{v.get('ad', a)}: {(v.get('topluluk') or {}).get('cakisma', 0)}/"

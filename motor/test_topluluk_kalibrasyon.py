@@ -333,6 +333,29 @@ class LaptopToplulukDogrulamasi(unittest.TestCase):
         self.assertIsNone(sonuc)
         self.assertNotIn("topluluk", ayar["kanallar"][self.BB])
 
+    def test_kart_basina_tgp_araligiyla_cagrilir(self):
+        cagrilar = []
+
+        def cagir(govde):
+            cagrilar.append(govde)
+            return [{"gpu": "RTX 3050 Laptop 4GB", "oyun_id": 1}, {"gpu": "RTX 5050 Laptop", "oyun_id": 2},
+                    {"gpu": "RTX 4060 Laptop", "oyun_id": 3}]
+        r = TK.laptop_toplulugu(cagir)
+        self.assertEqual(cagrilar, [{"p_en_az": 2, "p_watt_min": 60, "p_watt_max": 90},
+                                    {"p_en_az": 2, "p_watt_min": 70, "p_watt_max": 100}])
+        self.assertEqual(r, [{"gpu": "RTX 3050 Laptop 4GB", "oyun_id": 1}, {"gpu": "RTX 5050 Laptop", "oyun_id": 2}],
+                         "her çağrıdan yalnız aralığı verilen kart")
+        self.assertIsNone(TK.laptop_toplulugu(lambda g: None))
+
+    def test_sql_tgp_filtresi(self):
+        sql = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sunucu",
+                                "guncelleme_v5_laptop_dogrulama.sql"), encoding="utf-8").read()
+        self.assertIn("p_watt_min smallint default null", sql)
+        self.assertIn("p_watt_max smallint default null", sql)
+        self.assertIn("x.gpu_watt is null or", sql, "watt'ı boş (Bilmiyorum) bildirimler dahil")
+        self.assertIn("laptop_dogrulama_ozeti(integer, smallint, smallint) to anon", sql)
+        self.assertIn("drop function if exists public.laptop_dogrulama_ozeti(integer);", sql)
+
     def test_laptop_olmayan_kanal_topluluk_yoluyla_dogrulanmaz(self):
         d = TK.kanal_dogrulamasi(self.olcumler(), {self.BB: {"topluluk": {"cakisma": 5, "medyan_fark": 0.01}}})
         self.assertEqual(d[self.BB]["durum"], "kontrol")

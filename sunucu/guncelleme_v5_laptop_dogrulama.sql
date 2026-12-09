@@ -6,8 +6,14 @@
 -- Tek tek bildirimler, cihaz kimlikleri, işlemci / RAM / watt gelmez. Günlük güncelleme (arac/gunluk.py)
 -- bununla laptop kanallarının (ör. Benchmark Blitzz) ölçümlerini karşılaştırır; depoya yalnız çakışma sayısı ve
 -- medyan fark yazılır.
+-- TGP: p_watt_min / p_watt_max verilirse watt'ı yazılı bildirim bu aralıkta olmalı; watt'ı boş bildirimler
+-- (kullanıcı "Bilmiyorum" demiş) her zaman dahildir. Günlük, kart başına test laptopunun TGP aralığıyla çağırır.
 
-create or replace function public.laptop_dogrulama_ozeti(p_en_az integer default 2)
+drop function if exists public.laptop_dogrulama_ozeti(integer);
+
+create or replace function public.laptop_dogrulama_ozeti(p_en_az integer default 2,
+                                                          p_watt_min smallint default null,
+                                                          p_watt_max smallint default null)
 returns table (oyun_id integer, gpu text, ayar text, fps real, cihaz_sayisi integer)
 language sql
 stable
@@ -25,11 +31,13 @@ as $$
     and x.cozunurluk = 1080
     and x.olcekleme = 'kapali'
     and not x.dlss5
+    and (x.gpu_watt is null or ((p_watt_min is null or x.gpu_watt >= p_watt_min)
+                                and (p_watt_max is null or x.gpu_watt <= p_watt_max)))
   group by x.oyun_id, x.gpu, x.ayar
   having count(distinct x.cihaz) >= greatest(coalesce(p_en_az, 2), 2);
 $$;
 
-revoke all on function public.laptop_dogrulama_ozeti(integer) from public;
-grant execute on function public.laptop_dogrulama_ozeti(integer) to anon, authenticated;
+revoke all on function public.laptop_dogrulama_ozeti(integer, smallint, smallint) from public;
+grant execute on function public.laptop_dogrulama_ozeti(integer, smallint, smallint) to anon, authenticated;
 
 notify pgrst, 'reload schema';
