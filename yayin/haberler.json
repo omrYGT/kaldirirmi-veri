@@ -3,6 +3,49 @@
  "tarih": "2026-12-09",
  "haberler": [
   {
+   "id": "steam-1851729137108504",
+   "tur": "oyun",
+   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]Mann vs. Machine için güvenlik düzeltmeleri",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137108504",
+   "tarih": 1796776477,
+   "kaynak": "Team Fortress 2",
+   "oyunId": 440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Team Fortress 2 Update Released",
+     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: [*]Security fixes for Mann vs. Machine"
+    },
+    "tr": {
+     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]Mann vs. Machine için güvenlik düzeltmeleri"
+    },
+    "es": {
+     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
+     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: [*]Correcciones de seguridad para «Mann vs. Machine»"
+    },
+    "pt": {
+     "baslik": "Lançamento da atualização do Team Fortress 2",
+     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: [*]Correções de segurança para o modo Mann vs. Machine"
+    },
+    "de": {
+     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
+     "ozet": "Ein Update für Team Fortress 2 wurde veröffentlicht. Das Update wird automatisch installiert, sobald du Team Fortress 2 neu startest. Zu den wichtigsten Änderungen gehören: [*]Sicherheitskorrekturen für „Mann vs. Machine“"
+    },
+    "fr": {
+     "baslik": "Sortie de la mise à jour de Team Fortress 2",
+     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Les principales modifications sont les suivantes : [*]Corrections de sécurité pour le mode « Mann vs. Machine »"
+    },
+    "ru": {
+     "baslik": "Вышло обновление для Team Fortress 2",
+     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения включают: [*]Исправления, связанные с безопасностью в режиме «Манн против машин»"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137108401",
    "tur": "oyun",
    "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
@@ -5105,49 +5148,6 @@
     "ru": {
      "baslik": "Всё ради тебя! — «Киберпанк: Эджераннерс 2: Следующая легенда Эджераннерс»",
      "ozet": "Второй сезон «Cyberpunk: Edgerunners» познакомил нас с новыми персонажами, которые вошли в элитный клуб абсолютных легенд Найт-Сити 🙌 В этом выпуске рубрики «It’s All About You» мы рассказываем о вашей любви к ним! Приятного просмотра! ✨ А вы, может быть, такой…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852989678",
-   "tur": "oyun",
-   "baslik": "Son şans: Rip It! Card Collector’ı Steam Ödülleri’ne aday gösterin",
-   "ozet": "Steam Ödülleri adaylık geri sayımı başladı! Booster paketlerini açmak ve CritKin kartlarını toplamak yeni tutkunuz mu oldu? Harika. Sana güvenebileceğimizi biliyorduk, Acemi! Eğer Rip It! Card Collector kütüphanende kendine bir yer edindiyse…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852989678",
-   "tarih": 1795786771,
-   "kaynak": "Rip It! Card Collector",
-   "oyunId": 5088440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Last chance: Nominate Rip It! Card Collector for the Steam Awards",
-     "ozet": "The Steam Award nomination countdown is on! Is opening booster packs and collecting CritKin cards your new passion? Excellent. We knew we could count on you, Recruit! If Rip It! Card Collector has earned a place in your library…"
-    },
-    "tr": {
-     "baslik": "Son şans: Rip It! Card Collector’ı Steam Ödülleri’ne aday gösterin",
-     "ozet": "Steam Ödülleri adaylık geri sayımı başladı! Booster paketlerini açmak ve CritKin kartlarını toplamak yeni tutkunuz mu oldu? Harika. Sana güvenebileceğimizi biliyorduk, Acemi! Eğer Rip It! Card Collector kütüphanende kendine bir yer edindiyse…"
-    },
-    "es": {
-     "baslik": "Última oportunidad: ¡Nomina a «Rip It! Card Collector» para los Steam Awards!",
-     "ozet": "¡Ya ha comenzado la cuenta atrás para las nominaciones a los Steam Awards! ¿Tu nueva pasión es abrir sobres y coleccionar cartas de CritKin? Estupendo. ¡Sabíamos que podíamos contar contigo, recluta! Si «Rip It! Card Collector» se ha ganado un hueco en tu colección…"
-    },
-    "pt": {
-     "baslik": "Última chance: Indique o “Rip It! Card Collector” para o Steam Awards",
-     "ozet": "A contagem regressiva para as indicações ao Steam Award já começou! Abrir pacotes de cartas e colecionar cartas do CritKin é sua nova paixão? Ótimo. Sabíamos que podíamos contar com você, Recruta! Se o “Rip It! Card Collector” conquistou um lugar na sua coleção…"
-    },
-    "de": {
-     "baslik": "Letzte Chance: Nominiert „Rip It! Card Collector“ für die Steam Awards",
-     "ozet": "Der Countdown für die Nominierungen zu den Steam Awards läuft! Ist das Öffnen von Booster-Packs und das Sammeln von CritKin-Karten deine neue Leidenschaft? Großartig. Wir wussten, dass wir auf dich zählen können, Rekrut! Wenn „Rip It! Card Collector“ einen Platz in deiner Sammlung gefunden hat …"
-    },
-    "fr": {
-     "baslik": "Dernière chance : proposez la candidature de « Rip It! Card Collector » aux Steam Awards",
-     "ozet": "Le compte à rebours pour les nominations aux Steam Awards a commencé ! Ouvrir des boosters et collectionner les cartes CritKin, c'est ta nouvelle passion ? Parfait. On savait qu'on pouvait compter sur toi, Recrue ! Si « Rip It ! Card Collector » a trouvé sa place dans ta bibliothèque…"
-    },
-    "ru": {
-     "baslik": "Последний шанс: номинируйте игру «Rip It! Card Collector» на премию Steam Awards",
-     "ozet": "Начался обратный отсчёт до церемонии вручения наград Steam! Открытие бустер-паков и коллекционирование карт CritKin стало твоим новым увлечением? Отлично. Мы знали, что можем на тебя рассчитывать, новобранец! Если игра «Rip It! Card Collector» заняла место в твоей библиотеке…"
     }
    },
    "ceviri": true
