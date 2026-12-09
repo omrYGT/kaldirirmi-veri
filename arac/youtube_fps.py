@@ -38,8 +38,10 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    Steam'de bulunup eklenince video sonraki çalıştırmada okunur; bulunamazsa istek sessizce düşer.
 6. Popüler oyun kotası: günlük 20 isteğin en az 5, en fazla 10'u "sira"sı en iyi 100 oyuna (Steam dışı dahil).
    Her pencere önce bu kotayı (en az 5) doldurur: oyunlar ağırlıklı rastgele seçilir (YouTube ölçümü olmayan en
-   önde, 8+ ölçümlü en geride; 7 gün tekrar seçilmez), onaylı kanallarda search.list ile aranır (100 kota birimi;
-   günde en fazla 20 arama). Video bulunamazsa Gemini isteği harcanmaz, oyun 14 gün aranmaz
+   önde, 8+ ölçümlü en geride; 7 gün tekrar seçilmez). Önce kanalların son 50 videosunda (2 birim), yoksa
+   search.list ile (100 birim; günde en fazla 20) aranır; sıra önce onaylı kanal (zWORMz), sonra "kontrol"
+   kanalları (kanal doğrulanana kadar ölçümleri k'ya girmez, çakışmaları doğrulama sayacına yazılır). Hiçbir
+   kanalda video bulunamazsa Gemini isteği harcanmaz, oyun 14 gün aranmaz
    (data/youtube/populer.json). 10'a ulaşınca havuz oyunlarının videoları o gün okunmaz. Diğer kurallar (hafif
    model "kontrol", kanal doğrulaması, cpu_sinirli / kilit_sinirli) aynen geçerlidir.
 
@@ -1435,11 +1437,23 @@ def arama_sorgusu(ad):
     return re.sub(r"\s+", " ", ad).strip()
 
 
-def onayli_kanallar(ayar_yolu=None):
-    """ayar.json'da "dogrulandi" durumundaki GPU kanalları (KANALLAR sırasıyla). ayar.json yoksa referans kanal."""
+def populer_kanallari(ayar_yolu=None):
+    """Popüler aramada kanal sırası: önce ayar.json'da "dogrulandi" olanlar, sonra "kontrol"dekiler (KANALLAR
+    sırasıyla; CPU karşılaştırma kanalı dahil). Kontrol kanalının ölçümleri mevcut kurala tabidir: kanal
+    doğrulanana kadar kalibrasyona girmez (topluluk_kalibrasyon.youtube_gruplari), ama ölçüm durumu "otomatik"
+    kaldığı için zWORMz ile çakışmaları kanal doğrulama sayacına yazılır."""
     kanallar = (_oku(ayar_yolu or AYAR_DOSYA, {}) or {}).get("kanallar") or {}
-    sonuc = [k for k in KANALLAR if KANAL_TUR.get(k, "gpu") == "gpu" and (kanallar.get(k) or {}).get("durum") == "dogrulandi"]
-    return sonuc or [k for k in KANALLAR if KANAL_TUR.get(k, "gpu") == "gpu"][:1]
+    onayli = [k for k in KANALLAR if (kanallar.get(k) or {}).get("durum") == "dogrulandi" or k == TK.REFERANS_KANAL]
+    return onayli + [k for k in KANALLAR if k not in onayli]
+
+
+def plan_oyunlari(p, tum=False):
+    """Planın oyunları: GPU videosunda başlıktaki oyun, CPU karşılaştırmasında okunacak (tum=True: bütün uygun)
+    bölümlerin oyunları."""
+    if p.get("tur") == "cpu":
+        bolumler = (p.get("uygun") or []) if tum else [b for g in (p.get("gruplar") or []) for b in (g or [])]
+        return {b.get("oyun_id") for b in bolumler if b and b.get("oyun_id") is not None}
+    return {p["oyun_id"]} if p.get("oyun_id") is not None else set()
 
 
 def populer_temizle(depo, gun):
@@ -1520,7 +1534,7 @@ def calistir(adet=3):
         return
     if butce.get("tarih") != kota:
         butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0,
-                 "populer": 0, "populer_oyunlar": [], "arama": 0}
+                 "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0}
     else:
         for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama"):
             butce.setdefault(a, 0)
@@ -1584,7 +1598,8 @@ def calistir(adet=3):
             rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
             return "dur"
         istek = len(p["gruplar"])
-        populer = kanal_tur != "cpu" and p.get("oyun_id") in havuz_id
+        p_oyunlar = plan_oyunlari(p) & havuz_id
+        populer = bool(p_oyunlar)
         if populer and butce["populer"] + istek > POPULER_EN_FAZLA:
             return None         # bugünün popüler üst sınırı: havuzdaki oyunun videosu bugün okunmaz
         if kanal_tur == "cpu" and (butce["cpu_saniye"] + p["tahmini"] > CPU_GUNLUK_SANIYE
@@ -1596,13 +1611,15 @@ def calistir(adet=3):
         if kanal_tur == "cpu":
             rapor.extend(["", f"## [{p['baslik']}]({link}) (CPU)",
                           f"Kart: **{p['gpu']}** · İşlemciler: {', '.join(p['cpular'])} · RAM: {p['ram'] or '?'} GB"
-                          f" · {len(p['uygun'])} bölüm, {istek} istek" + oncelikli,
+                          f" · {len(p['uygun'])} bölüm, {istek} istek · Kanal: {KANALLAR.get(kanal_id, kanal_id)}"
+                          + oncelikli,
                           "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"])
         else:
             rapor.extend(["", f"## [{p['baslik']}]({link})",
                           f"Kart: **{p['gpu']}** · İşlemci: {p['cpu'] or p['cpu_ham'] or '?'} · RAM: {p['ram'] or '?'} GB"
                           + (f" · {len(p['uygun'])} bölüm, {istek} istek" if p["uygun"]
-                             else " · _bölümleri Gemini videodan buldu_") + oncelikli,
+                             else " · _bölümleri Gemini videodan buldu_")
+                          + f" · Kanal: {KANALLAR.get(kanal_id, kanal_id)}" + oncelikli,
                           "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"])
         print(f">> {durum['okunan']}/{adet} okunuyor: {p['baslik'][:70]} ({p['sure'] // 60} dk, {istek} istek)",
               flush=True)
@@ -1613,9 +1630,11 @@ def calistir(adet=3):
         butce["istek"] += gem.istek - once_istek
         if populer:
             butce["populer"] += gem.istek - once_istek
-            if p["oyun_id"] not in butce["populer_oyunlar"]:
-                butce["populer_oyunlar"].append(p["oyun_id"])
-            pop_depo.setdefault("secilen", {})[str(p["oyun_id"])] = bugun
+            for oid in sorted(p_oyunlar):
+                if oid not in butce["populer_oyunlar"]:
+                    butce["populer_oyunlar"].append(oid)
+                butce.setdefault("populer_kanal", {})[str(oid)] = KANALLAR.get(kanal_id, kanal_id)
+                pop_depo.setdefault("secilen", {})[str(oid)] = bugun
         if kanal_tur == "cpu":
             butce["cpu_saniye"] += harcanan_sn
             butce["cpu_istek"] += gem.istek - once_istek
@@ -1656,44 +1675,69 @@ def calistir(adet=3):
             kalibreli.add(p["oyun_id"])
         return None
 
-    # P) Popüler kota: günün en az POPULER_EN_AZ isteği havuz oyunlarına; her pencere önce bunu doldurur
+    # P) Popüler kota: günün en az POPULER_EN_AZ isteği havuz oyunlarına; her pencere önce bunu doldurur.
+    # Aday oyun için önce kanalların son 50 videosunda (playlistItems + videos.list, kanal başına 2 birim, pencere
+    # başına bir kez) eşleşme aranır; yoksa search.list (100 birim) önce onaylı, sonra kontrol kanallarında.
     if butce["populer"] < POPULER_EN_AZ:
         olcum_sayisi = {}
         for k in olcumler:
             if k.get("tur") != "cpu" and k.get("oyun_id") is not None:
                 olcum_sayisi[k["oyun_id"]] = olcum_sayisi.get(k["oyun_id"], 0) + 1
-        kanallar_onayli = onayli_kanallar()
+        kanal_sirasi = populer_kanallari()
+        son50 = {}
+
+        def uygun_video(videolar, kanal_id, oid):
+            """videolar arasında oid için okunacak ilk videonun planı (durumu "bitti" olanlar işlenmiş sayılır)."""
+            kanal_tur = KANAL_TUR.get(kanal_id, "gpu")
+            for v in videolar:
+                if v["id"] in islenen or v["id"] in kalici or v["id"] in denenen:
+                    continue
+                pl = (cpu_video_plani(v, kanal_id, esl, olculen_cpu) if kanal_tur == "cpu"
+                      else video_plani(v, kanal_id, esl, olculen))
+                if oid not in plan_oyunlari(pl, tum=True):
+                    continue
+                if pl["durum"] == "bitti":
+                    islenen.add(pl["vid"])
+                elif pl["durum"] == "oku" and oid in plan_oyunlari(pl):
+                    return pl
+            return None
+
         for o in populer_sirasi(havuz, olcum_sayisi, pop_depo, bugun):
             if butce["populer"] >= POPULER_EN_AZ or durum["dur"]:
                 break
-            if butce["arama"] + len(kanallar_onayli) > GUNLUK_ARAMA:
-                rapor.append(f"- Günlük YouTube arama sınırı ({GUNLUK_ARAMA} search.list) doldu; popüler kota "
-                             "sonraki pencereye / yarına kaldı.")
-                break
-            bulunan = None
-            for kanal_id in kanallar_onayli:
-                ids = yt.ara(kanal_id, arama_sorgusu(o.get("ad")))
-                butce["arama"] += 1
-                ids = [i for i in ids if i not in islenen and i not in kalici and i not in denenen]
-                for v in yt.detaylar(ids):
-                    pl = video_plani(v, kanal_id, esl, olculen)
-                    if pl["oyun_id"] != o["id"]:
-                        continue
-                    if pl["durum"] == "bitti":
-                        islenen.add(pl["vid"])
-                        continue
-                    if pl["durum"] == "oku":
-                        bulunan = (pl, kanal_id)
-                        break
-                if bulunan:
+            bulunan, tam_arandi = None, True
+            for kanal_id in kanal_sirasi:          # 1) son 50 video (ucuz)
+                if kanal_id not in son50:
+                    ids = next(iter(yt.yuklemeler(kanal_id, en_fazla_sayfa=1)), [])
+                    son50[kanal_id] = yt.detaylar([i for i in ids if i not in islenen and i not in kalici])
+                pl = uygun_video(son50[kanal_id], kanal_id, o["id"])
+                if pl:
+                    bulunan = (pl, kanal_id)
                     break
             if not bulunan:
-                pop_depo.setdefault("video_yok", {})[str(o["id"])] = bugun   # 14 gün aranmaz
+                for kanal_id in kanal_sirasi:      # 2) search.list
+                    if butce["arama"] >= GUNLUK_ARAMA:
+                        tam_arandi = False
+                        break
+                    ids = yt.ara(kanal_id, arama_sorgusu(o.get("ad")))
+                    butce["arama"] += 1
+                    ids = [i for i in ids if i not in islenen and i not in kalici and i not in denenen]
+                    pl = uygun_video(yt.detaylar(ids), kanal_id, o["id"])
+                    if pl:
+                        bulunan = (pl, kanal_id)
+                        break
+            if not bulunan:
+                if not tam_arandi:
+                    rapor.append(f"- Günlük YouTube arama sınırı ({GUNLUK_ARAMA} search.list) doldu; popüler kota "
+                                 "sonraki pencereye / yarına kaldı.")
+                    break
+                # "video yok" ancak bütün kanallarda (son 50 + arama) bulunamazsa: 14 gün aranmaz
+                pop_depo.setdefault("video_yok", {})[str(o["id"])] = bugun
                 pop_video_yok.append(o.get("ad", str(o["id"])))
                 continue
             pl, kanal_id = bulunan
             denenen.add(pl["vid"])
-            if oku(pl, f"https://youtu.be/{pl['vid']}", kanal_id, "gpu") == "dur":
+            if oku(pl, f"https://youtu.be/{pl['vid']}", kanal_id, KANAL_TUR.get(kanal_id, "gpu")) in ("dur",):
                 durum["dur"] = True
             pop_depo.setdefault("secilen", {})[str(o["id"])] = bugun
     # 0) Hafif model (Flash-Lite) okumalarının ana modelle doğrulaması: ana model müsaitse aynı kesit yeniden okunur
@@ -1778,7 +1822,8 @@ def calistir(adet=3):
                   f"YouTube kota: {yt.birim} birim (search.list: {yt.arama} × {ARAMA_BIRIM}; bugün "
                   f"{butce['arama']} arama) · Bugün Gemini'ye giden video: {butce['saniye'] // 60} dk",
                "", f"Popüler: {butce['populer']}/{POPULER_EN_AZ}-{POPULER_EN_FAZLA} okundu ("
-                   + (", ".join(oyun_ad.get(i, str(i)) for i in butce["populer_oyunlar"]) or "—")
+                   + (", ".join(f"{oyun_ad.get(i, str(i))} [{butce.get('populer_kanal', {}).get(str(i), '?')}]"
+                                for i in butce["populer_oyunlar"]) or "—")
                    + "), video bulunamayan: " + (", ".join(pop_video_yok) or "—")
                    + f" (önbellekte {len(pop_depo.get('video_yok', {}))} oyun, {VIDEO_YOK_GUN} gün aranmaz)",
                "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili}) · "

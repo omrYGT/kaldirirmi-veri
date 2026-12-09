@@ -53,7 +53,8 @@ def fpsli_cevap(*fps):
 
 
 class SahteYT(Y.YouTube):
-    sayfalar, videolar, aramalar = [], {}, {}   # aramalar: {sorgu: [video kimlikleri]}
+    sayfalar, videolar, aramalar = [], {}, {}   # aramalar: {sorgu ya da (kanal, sorgu): [video kimlikleri]}
+    kanal_sayfalari = {}                           # {kanal: sayfalar}; yoksa sayfalar
 
     def __init__(self, anahtar):
         super().__init__(anahtar)
@@ -64,12 +65,16 @@ class SahteYT(Y.YouTube):
         self.birim += 1
         if yol == "search":
             self.arama_istekleri.append((p["channelId"], p["q"]))
-            return {"items": [{"id": {"kind": "youtube#video", "videoId": v}} for v in self.aramalar.get(p["q"], [])]}
+            ids = self.aramalar.get((p["channelId"], p["q"]), self.aramalar.get(p["q"], []))
+            return {"items": [{"id": {"kind": "youtube#video", "videoId": v}} for v in ids]}
         if yol == "playlistItems":
             i = int(p.get("pageToken") or 0)
             self.sayfa_istekleri.append(i)
-            r = {"items": [{"contentDetails": {"videoId": v}} for v in self.sayfalar[i]]}
-            if i + 1 < len(self.sayfalar):
+            sayfalar = self.kanal_sayfalari.get("UC" + p["playlistId"][2:], self.sayfalar)
+            if not sayfalar:
+                return {"items": []}
+            r = {"items": [{"contentDetails": {"videoId": v}} for v in sayfalar[i]]}
+            if i + 1 < len(sayfalar):
                 r["nextPageToken"] = str(i + 1)
             return r
         ids = p["id"].split(",")
@@ -136,7 +141,7 @@ class Akis(unittest.TestCase):
         os.environ.pop("GITHUB_OUTPUT", None)
         SahteGemini.cevaplar = []
         SahteGemini.modeller = []
-        SahteYT.aramalar = {}
+        SahteYT.aramalar, SahteYT.kanal_sayfalari = {}, {}
 
     def tearDown(self):
         self.gecici.cleanup()
@@ -624,6 +629,66 @@ class Akis(unittest.TestCase):
         self.assertIn("arama sınırı", self.rapor)
         self.assertEqual(len(self.oku("populer", {})["video_yok"]), 3)
 
+    # ---- popüler arama kapsamı: onaylı kanal -> kontrol kanalları, son 50 video önbelleği
+    ZW, TI, TG = "UCYcVUqtQ0Bjl_h9qyWu969Q", "UCTRVJFBQxb-aCNzBQ--g4pg", "UCueyCLPsCxjk1ZwtAmu6Gvw"
+
+    def uc_kanal(self, aramalar=None, kanal_sayfalari=None):
+        for p in (mock.patch.object(Y, "KANALLAR", {self.ZW: "zWORMz Gaming", self.TI: "Tech Imperium",
+                                                    self.TG: "Testing Games"}),
+                  mock.patch.object(Y, "KANAL_TUR", {self.TG: "cpu"}),
+                  mock.patch.object(Y, "POPULER_EN_AZ", 1),
+                  mock.patch.object(Y, "populer_havuz",
+                                    lambda oyunlar, n=100: [o for o in oyunlar if o["id"] in (730, 570)])):
+            p.start()
+            self.addCleanup(p.stop)
+        Y._yaz(self.yollar["ayar"], {"kanallar": {self.ZW: {"durum": "dogrulandi"}, self.TI: {"durum": "kontrol"},
+                                                  self.TG: {"durum": "kontrol"}}})
+        SahteYT.sayfalar, SahteYT.kanal_sayfalari = [], kanal_sayfalari or {}
+        SahteYT.aramalar = aramalar or {}
+        SahteYT.videolar = {"ti730": video("ti730", baslik="Counter-Strike 2 - RTX 3060 + R5 5600X - 1080p"),
+                            "zw730": video("zw730", baslik="RTX 3060 - Counter-Strike 2 - 1080p")}
+
+    def test_onayli_kanalda_yoksa_kontrol_kanalindan_okunur(self):
+        self.uc_kanal(aramalar={(self.TI, "Counter-Strike 2"): ["ti730"]})
+        with mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 730)):
+            yt, gem = self.calistir(adet=5)
+        self.assertEqual([c for c, _ in yt.arama_istekleri], [self.ZW, self.TI], "önce onaylı kanal, sonra kontrol")
+        self.assertEqual([v for v, _ in gem.istekler], ["ti730"])
+        self.assertIn("Counter-Strike 2 [Tech Imperium]", self.rapor)
+        self.assertIn("Kanal: Tech Imperium", self.rapor)
+        k = self.oku("olcumler", [])
+        self.assertEqual({x["kanal"] for x in k}, {self.TI})
+        self.assertNotIn("730", self.oku("populer", {}).get("video_yok", {}))
+
+    def test_video_yok_ancak_uc_kanalda_da_yoksa(self):
+        self.uc_kanal(aramalar={(self.TG, "Dota 2"): []})
+        with mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 570)):
+            yt, gem = self.calistir(adet=5)
+        dota = [c for c, q in yt.arama_istekleri if q == "Dota 2"]
+        self.assertEqual(dota, [self.ZW, self.TI, self.TG], "üç kanalın hepsinde aranır")
+        self.assertIn("570", self.oku("populer", {})["video_yok"])
+        self.assertEqual(gem.istekler, [])
+
+    def test_arama_siniri_kanallarin_ortasinda_dolarsa_video_yok_yazilmaz(self):
+        self.uc_kanal()
+        with mock.patch.object(Y, "GUNLUK_ARAMA", 2), \
+                mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 570)):
+            yt, _ = self.calistir(adet=5)
+        self.assertEqual(len(yt.arama_istekleri), 2)
+        self.assertNotIn("570", self.oku("populer", {}).get("video_yok", {}), "TG'de aranmadı: önbelleğe yazılmaz")
+        self.assertIn("arama sınırı", self.rapor)
+
+    def test_son_50_videoda_bulunursa_search_list_kullanilmaz(self):
+        self.uc_kanal(kanal_sayfalari={self.ZW: [["zw730", "x"]]})
+        SahteYT.videolar["x"] = video("x", baslik=BASLIK.replace("Cyberpunk 2077", "Hogwarts Legacy"))
+        with mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 730)):
+            yt, gem = self.calistir(adet=5)
+        self.assertEqual(yt.arama_istekleri, [])
+        self.assertEqual(yt.arama, 0)
+        self.assertEqual(gem.istekler[0][0], "zw730")
+        self.assertIn("Counter-Strike 2 [zWORMz Gaming]", self.rapor)
+        self.assertIn("search.list: 0 × 100", self.rapor)
+
     def test_yeni_kota_gununde_sayac_sifirlanir(self):
         SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
         Y._yaz(self.yollar["butce"], {"tarih": "2026-01-01", "saniye": 9999, "dolu": True})
@@ -890,10 +955,45 @@ class PopulerSecim(unittest.TestCase):
             Y._yaz(yol, {"kanallar": {"UCTRVJFBQxb-aCNzBQ--g4pg": {"durum": "dogrulandi"},
                                       "UCYcVUqtQ0Bjl_h9qyWu969Q": {"durum": "dogrulandi"},
                                       "UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "dogrulandi"}}})
-            self.assertEqual(Y.onayli_kanallar(yol), ["UCYcVUqtQ0Bjl_h9qyWu969Q", "UCTRVJFBQxb-aCNzBQ--g4pg"],
-                             "CPU kanalı aranmaz")
-            Y._yaz(yol, {"kanallar": {"UCTRVJFBQxb-aCNzBQ--g4pg": {"durum": "kontrol"}}})
-            self.assertEqual(Y.onayli_kanallar(yol), ["UCYcVUqtQ0Bjl_h9qyWu969Q"], "onaylı yoksa referans kanal")
+            self.assertEqual(Y.populer_kanallari(yol), list(Y.KANALLAR))
+            Y._yaz(yol, {"kanallar": {"UCTRVJFBQxb-aCNzBQ--g4pg": {"durum": "kontrol"},
+                                      "UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "kontrol"}}})
+            self.assertEqual(Y.populer_kanallari(yol)[0], "UCYcVUqtQ0Bjl_h9qyWu969Q", "referans kanal her zaman önce")
+            self.assertEqual(set(Y.populer_kanallari(yol)[1:]), {"UCTRVJFBQxb-aCNzBQ--g4pg", "UCueyCLPsCxjk1ZwtAmu6Gvw"})
+            Y._yaz(yol, {"kanallar": {"UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "dogrulandi"}}})
+            self.assertEqual(Y.populer_kanallari(yol)[:2], ["UCYcVUqtQ0Bjl_h9qyWu969Q", "UCueyCLPsCxjk1ZwtAmu6Gvw"],
+                             "doğrulanan kanal kontrol kanalından önce")
+
+    def test_plan_oyunlari(self):
+        self.assertEqual(Y.plan_oyunlari({"oyun_id": 730}), {730})
+        self.assertEqual(Y.plan_oyunlari({"oyun_id": None}), set())
+        cpu = {"tur": "cpu", "uygun": [{"oyun_id": 730}, {"oyun_id": 570}, {"oyun_id": None}],
+               "gruplar": [[{"oyun_id": 570}]]}
+        self.assertEqual(Y.plan_oyunlari(cpu), {570}, "okunacak bölümler")
+        self.assertEqual(Y.plan_oyunlari(cpu, tum=True), {730, 570})
+
+    def test_kontrol_kanali_olcumu_kalibrasyona_girmez_ama_cakisma_sayilir(self):
+        """Mevcut kural: kontrol kanalının ölçümü "otomatik" kalır (çakışma sayacına girer), kanal doğrulanana
+        kadar youtube_gruplari'na (k) girmez; 3 uyuşan çakışmada kanal doğrulanır ve ölçümleri k'ya girer."""
+        def olcum(kanal, oyun, fps):
+            return {"kanal": kanal, "video": kanal + str(oyun), "bas": 30, "oyun_id": oyun, "gpu": "RTX 3060 12GB",
+                    "cpu": "AMD Ryzen 7 9800X3D", "ram": 32, "cozunurluk": 1080, "ayar": "ultra",
+                    "olcekleme": "kapali", "fg": False, "rt": False, "fps": fps, "durum": "otomatik"}
+        zw, ti = "UCYcVUqtQ0Bjl_h9qyWu969Q", "UCTRVJFBQxb-aCNzBQ--g4pg"
+        olcumler = [olcum(zw, 730, 300.0), olcum(ti, 730, 310.0)]
+        with tempfile.TemporaryDirectory() as k:
+            oy, ay = os.path.join(k, "o.json"), os.path.join(k, "a.json")
+            Y._yaz(oy, olcumler)
+            Y._yaz(ay, {"kalibrasyona_kat": True})
+            Y.TK.kanal_durumlarini_kaydet(oy, ay, adlar={zw: "zWORMz Gaming", ti: "Tech Imperium"})
+            ayar = Y._oku(ay, {})
+            self.assertEqual((ayar["kanallar"][ti]["durum"], ayar["kanallar"][ti]["cakisma"]), ("kontrol", 1))
+            self.assertEqual({g["video"] for g in Y.TK.youtube_gruplari(oy, ay)}, {zw + "730"})
+            olcumler += [olcum(zw, 570, 100.0), olcum(ti, 570, 104.0), olcum(zw, 440, 200.0), olcum(ti, 440, 195.0)]
+            Y._yaz(oy, olcumler)
+            Y.TK.kanal_durumlarini_kaydet(oy, ay, adlar={zw: "zWORMz Gaming", ti: "Tech Imperium"})
+            self.assertEqual(Y._oku(ay, {})["kanallar"][ti]["durum"], "dogrulandi")
+            self.assertIn(ti + "730", {g["video"] for g in Y.TK.youtube_gruplari(oy, ay)})
 
 
 class HafifDogrulama(unittest.TestCase):
