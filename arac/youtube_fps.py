@@ -1446,9 +1446,14 @@ def populer_kanallari(ayar_yolu=None):
     sırasıyla; CPU karşılaştırma kanalı dahil). Kontrol kanalının ölçümleri mevcut kurala tabidir: kanal
     doğrulanana kadar kalibrasyona girmez (topluluk_kalibrasyon.youtube_gruplari), ama ölçüm durumu "otomatik"
     kaldığı için zWORMz ile çakışmaları kanal doğrulama sayacına yazılır."""
-    kanallar = (_oku(ayar_yolu or AYAR_DOSYA, {}) or {}).get("kanallar") or {}
-    onayli = [k for k in KANALLAR if (kanallar.get(k) or {}).get("durum") == "dogrulandi" or k == TK.REFERANS_KANAL]
+    onayli = onayli_kanallar(ayar_yolu)
     return onayli + [k for k in KANALLAR if k not in onayli]
+
+
+def onayli_kanallar(ayar_yolu=None):
+    """Ölçümleri k'ya giren kanallar: referans (zWORMz) ve ayar.json'da "dogrulandi" olanlar (KANALLAR sırasıyla)."""
+    kanallar = (_oku(ayar_yolu or AYAR_DOSYA, {}) or {}).get("kanallar") or {}
+    return [k for k in KANALLAR if (kanallar.get(k) or {}).get("durum") == "dogrulandi" or k == TK.REFERANS_KANAL]
 
 
 def gpu_sinifi(gpu):
@@ -1736,6 +1741,7 @@ def calistir(adet=3):
             if k.get("tur") != "cpu" and k.get("oyun_id") is not None:
                 olcum_sayisi[k["oyun_id"]] = olcum_sayisi.get(k["oyun_id"], 0) + 1
         kanal_sirasi = populer_kanallari()
+        onayli = set(onayli_kanallar())
         son50 = {}
 
         def son50_al(kanal_id):
@@ -1763,9 +1769,12 @@ def calistir(adet=3):
             return bulunan
 
         def sec(adaylar):
-            """(plan, kanal_id, kanal_sırası, video_sırası) adaylarını kart ağırlığına göre sıralar (eşitlikte önce
-            onaylı kanal, sonra yeni video); günlük payı dolmuş RTX 50 / RX 9000 videoları ayrı döner."""
-            adaylar = sorted(adaylar, key=lambda a: (-gpu_agirligi(a[0]), a[2], a[3]))
+            """(plan, kanal_id, kanal_sırası, video_sırası) adaylarını sıralar: onaylı kanalın ×3 / ×1.5 (×0.5'ten
+            büyük) videoları önce, çünkü kontrol kanalı ölçümleri kanal doğrulanana kadar k'ya girmez; kontrol
+            kanalı ancak onaylı kanalda video yoksa ya da onun adayları yalnız ×0.5 (RTX 50 / RX 9000) ise öne
+            geçer. Sonra kart ağırlığı, kanal sırası, video sırası. Günlük payı dolmuş RTX 50 / RX 9000 ayrı döner."""
+            adaylar = sorted(adaylar, key=lambda a: (not (a[1] in onayli and gpu_agirligi(a[0]) > 0.5),
+                                                     -gpu_agirligi(a[0]), a[2], a[3]))
             dolu = butce["yeni_nesil"] >= YENI_NESIL_GUNLUK
             return ([a for a in adaylar if not (dolu and yeni_nesil_mi(a[0]))],
                     [a for a in adaylar if dolu and yeni_nesil_mi(a[0])])

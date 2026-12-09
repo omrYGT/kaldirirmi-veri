@@ -865,6 +865,31 @@ class Akis(unittest.TestCase):
         self.assertEqual((b["populer"], b["yeni_nesil"]), (1, 3), "popüler kota sayacı yine işler; pay aşılmaz")
         self.assertIn("Popüler: 1/2-10 okundu (Counter-Strike 2 [Tech Imperium])", self.rapor)
 
+    def populer_aday(self, zw_kart, ti_kart="GTX 1650"):
+        """CS2 için zWORMz'da zw_kart (None: video yok), Tech Imperium'da ti_kart videosu; okunan ilk video."""
+        self.uc_kanal(kanal_sayfalari={self.ZW: [["zw730"] if zw_kart else []], self.TI: [["ti730"]]})
+        if zw_kart:
+            SahteYT.videolar["zw730"] = self.kartli("zw730", zw_kart, "Counter-Strike 2")
+        SahteYT.videolar["ti730"] = self.kartli("ti730", ti_kart, "Counter-Strike 2")
+        with mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 730)):
+            _, gem = self.calistir(adet=1)
+        return gem.istekler[0][0]
+
+    def test_populer_onayli_kanal_x3_ya_da_x15_ise_once_o(self):
+        self.assertEqual(self.populer_aday("RTX 4060"), "zw730", "onaylı ×1.5, kontrol ×3'ün önünde")
+
+    def test_populer_onayli_kanal_x3_kontrol_x3(self):
+        self.assertEqual(self.populer_aday("RTX 2060"), "zw730")
+
+    def test_populer_onayli_kanal_yalniz_x05_ise_kontrol_one_gecer(self):
+        self.assertEqual(self.populer_aday("RTX 5070"), "ti730")
+
+    def test_populer_onayli_kanalda_video_yoksa_kontrol(self):
+        self.assertEqual(self.populer_aday(None), "ti730")
+
+    def test_populer_ikisi_de_x05_ise_onayli_once(self):
+        self.assertEqual(self.populer_aday("RTX 5070", "RX 9070 XT"), "zw730", "eşit ağırlıkta kanal sırası")
+
     def test_populer_kota_pay_bosken_yeni_nesil_okunur_ust_sinir_10_korunur(self):
         self.uc_kanal(kanal_sayfalari={self.ZW: [["zw570"]]})
         SahteYT.videolar["zw570"] = self.kartli("zw570", "RX 9070 XT", "Dota 2")
