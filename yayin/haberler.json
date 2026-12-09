@@ -1,7 +1,50 @@
 {
  "sema": 1,
- "tarih": "2026-12-08",
+ "tarih": "2026-12-09",
  "haberler": [
+  {
+   "id": "steam-1851729137108401",
+   "tur": "oyun",
+   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Mutlu Smissmas 2026! [*]Etkinlik süresince TF2 oynayan tüm oyuncular…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137108401",
+   "tarih": 1796772970,
+   "kaynak": "Team Fortress 2",
+   "oyunId": 440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Team Fortress 2 Update Released",
+     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: Happy Smissmas 2026! [*]All players who play TF2 during the event will receive…"
+    },
+    "tr": {
+     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Mutlu Smissmas 2026! [*]Etkinlik süresince TF2 oynayan tüm oyuncular…"
+    },
+    "es": {
+     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
+     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: ¡Feliz Smissmas 2026! [*]Todos los jugadores que jueguen a TF2 durante el evento recibirán…"
+    },
+    "pt": {
+     "baslik": "Lançamento da atualização do Team Fortress 2",
+     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: Feliz Smissmas 2026! [*]Todos os jogadores que jogarem o TF2 durante o evento receberão…"
+    },
+    "de": {
+     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
+     "ozet": "Ein Update für Team Fortress 2 wurde veröffentlicht. Das Update wird automatisch installiert, sobald ihr Team Fortress 2 neu startet. Zu den wichtigsten Änderungen gehören: Frohe Smissmas 2026! [*]Alle Spieler, die während des Events TF2 spielen, erhalten…"
+    },
+    "fr": {
+     "baslik": "Sortie de la mise à jour de Team Fortress 2",
+     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Voici les principales modifications : Joyeux Smissmas 2026 ! [*]Tous les joueurs qui joueront à TF2 pendant l'événement recevront…"
+    },
+    "ru": {
+     "baslik": "Вышло обновление для Team Fortress 2",
+     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: Счастливого Смиссмаса 2026! [*]Все игроки, которые будут играть в TF2 во время мероприятия, получат…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851095567593100",
    "tur": "oyun",
@@ -5105,49 +5148,6 @@
     "ru": {
      "baslik": "Последний шанс: номинируйте игру «Rip It! Card Collector» на премию Steam Awards",
      "ozet": "Начался обратный отсчёт до церемонии вручения наград Steam! Открытие бустер-паков и коллекционирование карт CritKin стало твоим новым увлечением? Отлично. Мы знали, что можем на тебя рассчитывать, новобранец! Если игра «Rip It! Card Collector» заняла место в твоей библиотеке…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852989024",
-   "tur": "oyun",
-   "baslik": "Steam Ödülleri: Adaylık için son 3 gün!",
-   "ozet": "Bu yılki Steam Ödülleri için en sevdiğiniz oyunları aday göstermek için geriye sadece 3 gün kaldı! ROB RUN’dan keyif alıyorsanız, iki kategoride desteğinizi bekliyoruz: [*] Tarif Edilemez [/*][*] En Kötü Oynadığınız Oyun [/*] Henüz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852989024",
-   "tarih": 1795775114,
-   "kaynak": "ROB RUN",
-   "oyunId": 4262460,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Steam Awards: 3 Days to Nominate!",
-     "ozet": "There are only 3 days left to nominate your favorite games for this year's Steam Awards! If you've been enjoying ROB RUN, we'd love your support in two categories: [*] Defies Description [/*][*] Best Game You Suck At [/*] Haven't…"
-    },
-    "tr": {
-     "baslik": "Steam Ödülleri: Adaylık için son 3 gün!",
-     "ozet": "Bu yılki Steam Ödülleri için en sevdiğiniz oyunları aday göstermek için geriye sadece 3 gün kaldı! ROB RUN’dan keyif alıyorsanız, iki kategoride desteğinizi bekliyoruz: [*] Tarif Edilemez [/*][*] En Kötü Oynadığınız Oyun [/*] Henüz…"
-    },
-    "es": {
-     "baslik": "Premios Steam: ¡Quedan 3 días para presentar candidaturas!",
-     "ozet": "¡Solo quedan 3 días para nominar tus juegos favoritos para los Steam Awards de este año! Si te ha gustado ROB RUN, nos encantaría que nos apoyaras en dos categorías: [*] «Indescriptible» [/*][*] «El mejor juego en el que eres un desastre» [/*] «Aún no he…»"
-    },
-    "pt": {
-     "baslik": "Prêmios Steam: faltam 3 dias para as indicações!",
-     "ozet": "Faltam apenas 3 dias para indicar seus jogos favoritos para o Steam Awards deste ano! Se você tem curtido o ROB RUN, adoraríamos contar com seu apoio em duas categorias: [*] “Defies Description” [/*][*] “Melhor Jogo em que você é péssimo” [/*] “Ainda não…”"
-    },
-    "de": {
-     "baslik": "Steam Awards: Noch 3 Tage Zeit für Nominierungen!",
-     "ozet": "Es bleiben nur noch 3 Tage, um eure Lieblingsspiele für die diesjährigen Steam Awards zu nominieren! Wenn euch „ROB RUN“ gefallen hat, würden wir uns über eure Unterstützung in zwei Kategorien freuen: [*] „Defies Description“ [/*][*] „Best Game You Suck At“ [/*] „Haven't…“"
-    },
-    "fr": {
-     "baslik": "Steam Awards : il reste 3 jours pour proposer vos nominations !",
-     "ozet": "Il ne reste plus que 3 jours pour proposer vos jeux préférés aux Steam Awards de cette année ! Si vous avez aimé ROB RUN, nous serions ravis de bénéficier de votre soutien dans deux catégories : [*] « Indéfinissable » [/*][*] « Le jeu auquel vous êtes le plus nul » [/*] « Je n'ai pas encore… »"
-    },
-    "ru": {
-     "baslik": "Награды Steam: осталось 3 дня для подачи номинаций!",
-     "ozet": "Осталось всего 3 дня, чтобы номинировать свои любимые игры на Steam Awards этого года! Если вам понравилась игра ROB RUN, мы будем рады вашей поддержке в двух номинациях: [*] «Не поддается описанию» [/*][*] «Лучшая игра, в которую вы играете плохо» [/*] «Еще не…»"
     }
    },
    "ceviri": true
