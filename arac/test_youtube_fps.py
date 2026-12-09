@@ -789,6 +789,94 @@ class Akis(unittest.TestCase):
             self.calistir(adet=1)
         self.assertEqual(self.oku("islenen", []), ["vc"], "önce kalibrasyonsuz ve sırası en önde olan Cok Populer seçilmeli")
 
+    # ---- ekran kartı önceliği: GTX 10/16, RTX 20/30... ×3; RTX 40 ×1.5; RTX 50 / RX 9000 ×0.5 ve günde en fazla 3 istek
+    def kartli(self, vid, kart, oyun="Cyberpunk 2077"):
+        return video(vid, baslik=f"{kart} | {oyun} - 1080p Low, Medium, High, Ultra")
+
+    def test_kanal_gecisi_ayni_oyunda_yuksek_agirlikli_kart_once(self):
+        SahteYT.sayfalar = [["r5", "r4", "g10", "rx9"]]
+        SahteYT.videolar = {"r5": self.kartli("r5", "RTX 5070"), "r4": self.kartli("r4", "RTX 4060"),
+                            "g10": self.kartli("g10", "GTX 1060"), "rx9": self.kartli("rx9", "RX 9070 XT")}
+        _, gem = self.calistir(adet=4)
+        self.assertEqual([v for v, _ in gem.istekler], ["g10", "r4", "r5", "rx9"],
+                         "×3 -> ×1.5 -> ×0.5 (eşitlikte sayfa sırası)")
+        b = self.oku("butce", {})
+        self.assertEqual(b["yeni_nesil"], 2)
+        self.assertEqual(b["gpu_dagilim"], {"yuksek": 1, "normal": 1, "dusuk": 2})
+        self.assertIn("GPU dağılımı bugün: GTX/RTX20-30: 1, RTX40/RX7000: 1, RTX50/RX9000: 2/3", self.rapor)
+
+    def test_gunluk_3_siniri_butce_harcamadan_atlar_ertesi_gun_aday(self):
+        ids = ["n1", "n2", "n3", "n4", "n5"]
+        SahteYT.sayfalar = [ids + ["eski"]]
+        SahteYT.videolar = {v: self.kartli(v, "RTX 5070") for v in ids}
+        SahteYT.videolar["eski"] = self.kartli("eski", "RTX 2060", "Hogwarts Legacy")
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 6, "yeni_nesil": 1})
+        _, gem = self.calistir(adet=10)
+        self.assertEqual([v for v, _ in gem.istekler], ["eski", "n1", "n2"], "1 + 2 = 3; kalan RTX 50 atlanır")
+        b = self.oku("butce", {})
+        self.assertEqual((b["yeni_nesil"], b["istek"]), (3, 9), "atlanan videolar istek harcamaz")
+        self.assertEqual(set(self.oku("islenen", [])), {"eski", "n1", "n2"}, "atlananlar işlenmiş sayılmaz")
+        self.assertIn("RTX50/RX9000: 3/3", self.rapor)
+        # aynı gün sonraki pencere: pay dolu, hiç RTX 50 isteği gitmez
+        _, gem = self.calistir(adet=10)
+        self.assertEqual(gem.istekler, [])
+        # ertesi kota günü: sayaç sıfırlanır, kalanlar yine aday
+        b = self.oku("butce", {})
+        b["tarih"] = "2026-01-01"
+        Y._yaz(self.yollar["butce"], b)
+        _, gem = self.calistir(adet=10)
+        self.assertEqual([v for v, _ in gem.istekler], ["n3", "n4", "n5"])
+
+    def test_cpu_videosu_gpu_sinirina_ve_agirligina_takilmaz(self):
+        v = CpuVideolari._cpu_video(None, "cv1", bolum_sayisi=2)
+        v["snippet"]["description"] = v["snippet"]["description"].replace("RTX 4090", "RTX 5090")
+        SahteYT.sayfalar, SahteYT.videolar = [["cv1"]], {"cv1": v}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 3, "yeni_nesil": 3})
+        with mock.patch.object(Y, "KANALLAR", {"UC_CPU": "Testing Games"}), \
+                mock.patch.object(Y, "KANAL_TUR", {"UC_CPU": "cpu"}):
+            _, gem = self.calistir(adet=3)
+        self.assertEqual([v for v, _ in gem.istekler], ["cv1"], "RTX 5090'lı CPU videosu pay dolu olsa da okunur")
+        b = self.oku("butce", {})
+        self.assertEqual(b["yeni_nesil"], 3, "CPU videosu RTX 50 sayacına yazılmaz")
+        self.assertEqual(b["cpu_istek"], 1, "CPU payı kuralı işler")
+        self.assertEqual(b["gpu_dagilim"], {"cpu": 1})
+        self.assertIn("CPU videosu (sınırsız): 1", self.rapor)
+
+    def test_populer_kotada_yuksek_agirlikli_kart_ve_3_siniri(self):
+        """Popüler oyunda da: aynı oyunun adaylarından eski kartın videosu seçilir (kontrol kanalında olsa bile);
+        yalnız RTX 50 videosu olan oyun pay doluysa atlanır (video yok yazılmaz, seçilmiş sayılmaz)."""
+        self.uc_kanal(kanal_sayfalari={self.ZW: [["zw730", "zw570"]], self.TI: [["ti730"]]})
+        SahteYT.videolar.update({
+            "zw730": self.kartli("zw730", "RTX 5070", "Counter-Strike 2"),
+            "ti730": self.kartli("ti730", "GTX 1650", "Counter-Strike 2"),
+            "zw570": self.kartli("zw570", "RTX 5080", "Dota 2")})
+        with mock.patch.object(Y, "POPULER_EN_AZ", 2), \
+                mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 730)):
+            Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 3, "yeni_nesil": 3})
+            yt, gem = self.calistir(adet=5)
+        self.assertEqual([v for v, _ in gem.istekler][:1], ["ti730"], "GTX 1650 (×3) RTX 5070'ten (×0.5) önce")
+        self.assertNotIn("zw570", [v for v, _ in gem.istekler])
+        self.assertNotIn("zw730", [v for v, _ in gem.istekler])
+        depo = self.oku("populer", {})
+        self.assertEqual(set(depo["secilen"]), {"730"})
+        self.assertNotIn("570", depo.get("video_yok", {}), "videosu var, yalnız bugünkü payı dolu")
+        self.assertIn("yalnız RTX 50 / RX 9000 videosu olan (yarın): Dota 2", self.rapor)
+        b = self.oku("butce", {})
+        self.assertEqual((b["populer"], b["yeni_nesil"]), (1, 3), "popüler kota sayacı yine işler; pay aşılmaz")
+        self.assertIn("Popüler: 1/2-10 okundu (Counter-Strike 2 [Tech Imperium])", self.rapor)
+
+    def test_populer_kota_pay_bosken_yeni_nesil_okunur_ust_sinir_10_korunur(self):
+        self.uc_kanal(kanal_sayfalari={self.ZW: [["zw570"]]})
+        SahteYT.videolar["zw570"] = self.kartli("zw570", "RX 9070 XT", "Dota 2")
+        with mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 570)):
+            Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 9, "populer": 9, "yeni_nesil": 2,
+                                          "populer_oyunlar": [252950]})
+            _, gem = self.calistir(adet=5)
+        self.assertEqual([v for v, _ in gem.istekler], ["zw570"])
+        b = self.oku("butce", {})
+        self.assertEqual((b["populer"], b["yeni_nesil"]), (10, 3))
+
+
 
 def http_hata(kod, kota=None):
     govde = {"error": {"message": "busy", "details": [{"violations": [{"quotaId": kota}]}] if kota else []}}
@@ -1471,6 +1559,33 @@ class CpuVideolari(unittest.TestCase):
                     Y.calistir(adet=3)
             self.assertEqual(SahteGemini.son.istek, 0, "CPU günlük süre payı dolunca istek atılmamalı")
             self.assertIn("Günlük CPU video payı", out.getvalue())
+
+
+class GpuOnceligi(unittest.TestCase):
+    def test_siniflar(self):
+        beklenen = {
+            "GTX 1060 6GB": "yuksek", "GTX 1650": "yuksek", "GTX 1660 Super": "yuksek", "GTX 1050 Ti Laptop": "yuksek",
+            "RTX 2060 12GB": "yuksek", "RTX 3050 Laptop 4GB": "yuksek", "RTX 3060 12GB": "yuksek",
+            "RX 580 8GB": "yuksek", "RX 5700 XT": "yuksek", "RX 6600": "yuksek", "Arc A770 16GB": "yuksek",
+            "GTX 960 4GB": "normal", "RTX 4060": "normal", "RTX 4070 Laptop": "normal", "RX 7800 XT": "normal",
+            "RTX 5070": "dusuk", "RTX 5090": "dusuk", "RTX 5060 Laptop": "dusuk", "RX 9070 XT": "dusuk",
+            "GT 1030": None, "RX 480": None, "Radeon 780M": None, None: None, "": None}
+        for kart, sinif in beklenen.items():
+            self.assertEqual(Y.gpu_sinifi(kart), sinif, kart)
+
+    def test_agirlik_sirasi_ve_cpu_notr(self):
+        a = [Y.gpu_agirligi({"gpu": k}) for k in ("GTX 1060 6GB", "RTX 4060", "GT 1030", "RTX 5070")]
+        self.assertEqual(a, [3.0, 1.5, 1.0, 0.5])
+        self.assertEqual(Y.gpu_agirligi({"tur": "cpu", "gpu": "RTX 5090"}), 1.0)
+        self.assertTrue(Y.yeni_nesil_mi({"gpu": "RX 9070 XT"}))
+        self.assertFalse(Y.yeni_nesil_mi({"tur": "cpu", "gpu": "RTX 5090"}))
+
+    def test_ozet_satiri(self):
+        b = {"yeni_nesil": 3, "gpu_dagilim": {"yuksek": 9, "normal": 4, "dusuk": 3, "cpu": 2}}
+        self.assertEqual(Y.gpu_dagilim_satiri(b), "GPU dağılımı bugün: GTX/RTX20-30: 9, RTX40/RX7000: 4, "
+                                                  "RTX50/RX9000: 3/3 · CPU videosu (sınırsız): 2")
+        self.assertEqual(Y.gpu_dagilim_satiri({}), "GPU dağılımı bugün: GTX/RTX20-30: 0, RTX40/RX7000: 0, "
+                                                   "RTX50/RX9000: 0/3")
 
 
 if __name__ == "__main__":

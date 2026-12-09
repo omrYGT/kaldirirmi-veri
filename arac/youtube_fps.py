@@ -120,6 +120,10 @@ POPULER_TEKRAR_GUN = 7
 VIDEO_YOK_GUN = 14
 ARAMA_BIRIM = 100                  # YouTube Data API search.list maliyeti
 GUNLUK_ARAMA = 20                  # günde en fazla bu kadar search.list (2000 birim; günlük kota 10.000)
+# Ekran kartı önceliği: eski/orta nesil kartların ölçümleri çoğalsın, en yeni nesil azalsın (tamamen kesilmeden).
+# CPU karşılaştırma videoları (KANAL_TUR "cpu") bu ağırlığa ve üst sınıra takılmaz; CPU payı kurallarıyla okunur.
+GPU_AGIRLIK = {"yuksek": 3.0, "normal": 1.5, "dusuk": 0.5, None: 1.0}
+YENI_NESIL_GUNLUK = 3              # günlük Gemini isteklerinin en fazla bu kadarı RTX 50 / RX 9000 videolarına
 HAFIF_FARK = 0.10                  # hafif model okuması ana modelinkinden en fazla bu kadar farklıysa doğrulanır
 EN_FAZLA_DOGRULAMA = 2             # ana model bölümü bu kadar denemede okuyamazsa doğrulama bırakılır ("kontrol" kalır)
 HAFIF_NOT = "hafif model okuması, ana modelle doğrulanacak"
@@ -1447,6 +1451,37 @@ def populer_kanallari(ayar_yolu=None):
     return onayli + [k for k in KANALLAR if k not in onayli]
 
 
+def gpu_sinifi(gpu):
+    """Kart adı -> öncelik sınıfı. yuksek: GTX 10/16, RTX 20/30, RX 500/5000/6000, Arc A; normal: GTX 900, RTX 40,
+    RX 7000; dusuk: RTX 50, RX 9000 (masaüstü ve Laptop aynı); tanınmayan (GT 1030, iGPU, RX 400...) None."""
+    g = (gpu or "").upper()
+    if re.search(r"\bARC\s*A\d{3}", g):
+        return "yuksek"
+    m = re.search(r"\b(GTX|RTX)\s*(\d{3,4})\b", g)
+    if m:
+        n = int(m.group(2))
+        if m.group(1) == "GTX":
+            return ("normal" if 900 <= n < 1000 else
+                    "yuksek" if 1000 <= n < 1100 or 1600 <= n < 1700 else None)
+        return {20: "yuksek", 30: "yuksek", 40: "normal", 50: "dusuk"}.get(n // 100) if n >= 1000 else None
+    m = re.search(r"\bRX\s*(\d{3,4})\b", g)
+    if m:
+        n = int(m.group(1))
+        return ("yuksek" if 500 <= n < 600 or 5000 <= n < 7000 else
+                "normal" if 7000 <= n < 8000 else "dusuk" if 9000 <= n < 10000 else None)
+    return None
+
+
+def gpu_agirligi(p):
+    """Planın seçim ağırlığı; CPU karşılaştırma videoları nötr (1.0), kart önceliğine girmez."""
+    return 1.0 if p.get("tur") == "cpu" else GPU_AGIRLIK[gpu_sinifi(p.get("gpu"))]
+
+
+def yeni_nesil_mi(p):
+    """Günlük üst sınıra (YENI_NESIL_GUNLUK) tabi mi: RTX 50 / RX 9000 GPU videosu (CPU videosu değil)."""
+    return p.get("tur") != "cpu" and gpu_sinifi(p.get("gpu")) == "dusuk"
+
+
 def plan_oyunlari(p, tum=False):
     """Planın oyunları: GPU videosunda başlıktaki oyun, CPU karşılaştırmasında okunacak (tum=True: bütün uygun)
     bölümlerin oyunları."""
@@ -1519,6 +1554,14 @@ def istek_kaydet(depo, metin, bugun):
     return yeni
 
 
+def gpu_dagilim_satiri(butce):
+    """Günlük özet satırı: bugün Gemini'ye giden isteklerin kart sınıfına göre dağılımı."""
+    d = butce.get("gpu_dagilim", {})
+    ek = [f"{ad}: {d[a]}" for a, ad in (("diger", "diğer kart"), ("cpu", "CPU videosu (sınırsız)")) if d.get(a)]
+    return (f"GPU dağılımı bugün: GTX/RTX20-30: {d.get('yuksek', 0)}, RTX40/RX7000: {d.get('normal', 0)}, "
+            f"RTX50/RX9000: {butce.get('yeni_nesil', 0)}/{YENI_NESIL_GUNLUK}" + (" · " + ", ".join(ek) if ek else ""))
+
+
 def calistir(adet=3):
     yt_anahtar, gem_anahtar = os.environ.get("YT_API_KEY"), os.environ.get("GEMINI_API_KEY")
     if not yt_anahtar or not gem_anahtar:
@@ -1534,11 +1577,13 @@ def calistir(adet=3):
         return
     if butce.get("tarih") != kota:
         butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0,
-                 "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0}
+                 "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0, "yeni_nesil": 0,
+                 "gpu_dagilim": {}}
     else:
-        for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama"):
+        for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama", "yeni_nesil"):
             butce.setdefault(a, 0)
         butce.setdefault("populer_oyunlar", [])
+        butce.setdefault("gpu_dagilim", {})
     yt, gem = YouTube(yt_anahtar), Gemini(gem_anahtar, istek_hakki=GUNLUK_ISTEK - butce["istek"])
     oyunlar_listesi = _oku(os.path.join(KOK, "yayin", "oyunlar.json"), [])
     esl = Eslestirici(oyunlar_listesi, _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
@@ -1557,6 +1602,7 @@ def calistir(adet=3):
     oyun_ad = {o["id"]: o.get("ad", str(o["id"])) for o in oyunlar_listesi if "id" in o}
     pop_depo = populer_temizle(_oku(POPULER, {}), bugun)
     pop_video_yok = []      # bu pencerede onaylı kanallarda videosu bulunamayan popüler oyunlar
+    pop_yeni_nesil = []     # videosu yalnız günlük payı dolmuş RTX 50 / RX 9000 kartlarla olan popüler oyunlar
 
     rapor = [f"# YouTube FPS okuma — {bugun}",
              f"Gemini modeli: `{gem.model}` (yedek: `{gem.yedek}`, hafif yedek: `{gem.hafif}`) · "
@@ -1602,6 +1648,8 @@ def calistir(adet=3):
         populer = bool(p_oyunlar)
         if populer and butce["populer"] + istek > POPULER_EN_FAZLA:
             return None         # bugünün popüler üst sınırı: havuzdaki oyunun videosu bugün okunmaz
+        if yeni_nesil_mi(p) and butce["yeni_nesil"] + istek > YENI_NESIL_GUNLUK:
+            return None         # RTX 50 / RX 9000 günlük payı doldu: bütçe harcanmaz, video yarın yine aday
         if kanal_tur == "cpu" and (butce["cpu_saniye"] + p["tahmini"] > CPU_GUNLUK_SANIYE
                                    or butce["cpu_istek"] + istek > CPU_GUNLUK_ISTEK):
             rapor.append("- Günlük CPU video payı (2 saat / 6 istek) doldu, kalan CPU videoları yarın.")
@@ -1638,6 +1686,10 @@ def calistir(adet=3):
         if kanal_tur == "cpu":
             butce["cpu_saniye"] += harcanan_sn
             butce["cpu_istek"] += gem.istek - once_istek
+        sinif = "cpu" if p.get("tur") == "cpu" else (gpu_sinifi(p.get("gpu")) or "diger")
+        butce["gpu_dagilim"][sinif] = butce["gpu_dagilim"].get(sinif, 0) + gem.istek - once_istek
+        if yeni_nesil_mi(p):
+            butce["yeni_nesil"] += gem.istek - once_istek
         yeni.extend(s["kayitlar"])
         # sıra kontrolü önceki çalıştırmalarda ölçülmüş bölümlerle birlikte (CPU videoları hariç)
         if kanal_tur != "cpu":
@@ -1686,9 +1738,17 @@ def calistir(adet=3):
         kanal_sirasi = populer_kanallari()
         son50 = {}
 
-        def uygun_video(videolar, kanal_id, oid):
-            """videolar arasında oid için okunacak ilk videonun planı (durumu "bitti" olanlar işlenmiş sayılır)."""
+        def son50_al(kanal_id):
+            if kanal_id not in son50:
+                ids = next(iter(yt.yuklemeler(kanal_id, en_fazla_sayfa=1)), [])
+                son50[kanal_id] = yt.detaylar([i for i in ids if i not in islenen and i not in kalici])
+            return son50[kanal_id]
+
+        def uygun_videolar(videolar, kanal_id, oid):
+            """videolar arasında oid için okunacak videoların planları, video sırasıyla (durumu "bitti" olanlar
+            işlenmiş sayılır)."""
             kanal_tur = KANAL_TUR.get(kanal_id, "gpu")
+            bulunan = []
             for v in videolar:
                 if v["id"] in islenen or v["id"] in kalici or v["id"] in denenen:
                     continue
@@ -1699,34 +1759,43 @@ def calistir(adet=3):
                 if pl["durum"] == "bitti":
                     islenen.add(pl["vid"])
                 elif pl["durum"] == "oku" and oid in plan_oyunlari(pl):
-                    return pl
-            return None
+                    bulunan.append(pl)
+            return bulunan
+
+        def sec(adaylar):
+            """(plan, kanal_id, kanal_sırası, video_sırası) adaylarını kart ağırlığına göre sıralar (eşitlikte önce
+            onaylı kanal, sonra yeni video); günlük payı dolmuş RTX 50 / RX 9000 videoları ayrı döner."""
+            adaylar = sorted(adaylar, key=lambda a: (-gpu_agirligi(a[0]), a[2], a[3]))
+            dolu = butce["yeni_nesil"] >= YENI_NESIL_GUNLUK
+            return ([a for a in adaylar if not (dolu and yeni_nesil_mi(a[0]))],
+                    [a for a in adaylar if dolu and yeni_nesil_mi(a[0])])
 
         for o in populer_sirasi(havuz, olcum_sayisi, pop_depo, bugun):
             if butce["populer"] >= POPULER_EN_AZ or durum["dur"]:
                 break
-            bulunan, tam_arandi = None, True
-            for kanal_id in kanal_sirasi:          # 1) son 50 video (ucuz)
-                if kanal_id not in son50:
-                    ids = next(iter(yt.yuklemeler(kanal_id, en_fazla_sayfa=1)), [])
-                    son50[kanal_id] = yt.detaylar([i for i in ids if i not in islenen and i not in kalici])
-                pl = uygun_video(son50[kanal_id], kanal_id, o["id"])
-                if pl:
-                    bulunan = (pl, kanal_id)
-                    break
-            if not bulunan:
-                for kanal_id in kanal_sirasi:      # 2) search.list
+            # 1) bütün kanalların son 50 videosu (ucuz): aynı oyunun adayları arasında yüksek ağırlıklı kart önce
+            adaylar, bekleyen = sec([(pl, kanal_id, ki, n) for ki, kanal_id in enumerate(kanal_sirasi)
+                                     for n, pl in enumerate(uygun_videolar(son50_al(kanal_id), kanal_id, o["id"]))])
+            tam_arandi = True
+            if not adaylar:
+                for ki, kanal_id in enumerate(kanal_sirasi):      # 2) search.list, okunabilir aday bulunana kadar
                     if butce["arama"] >= GUNLUK_ARAMA:
                         tam_arandi = False
                         break
                     ids = yt.ara(kanal_id, arama_sorgusu(o.get("ad")))
                     butce["arama"] += 1
                     ids = [i for i in ids if i not in islenen and i not in kalici and i not in denenen]
-                    pl = uygun_video(yt.detaylar(ids), kanal_id, o["id"])
-                    if pl:
-                        bulunan = (pl, kanal_id)
+                    a, b = sec([(pl, kanal_id, ki, n)
+                                for n, pl in enumerate(uygun_videolar(yt.detaylar(ids), kanal_id, o["id"]))])
+                    bekleyen += b
+                    if a:
+                        adaylar = a
                         break
-            if not bulunan:
+            if not adaylar:
+                if bekleyen:
+                    # videosu var ama yalnız RTX 50 / RX 9000 ile ve bugünkü payları doldu: yarın yine aday
+                    pop_yeni_nesil.append(o.get("ad", str(o["id"])))
+                    continue
                 if not tam_arandi:
                     rapor.append(f"- Günlük YouTube arama sınırı ({GUNLUK_ARAMA} search.list) doldu; popüler kota "
                                  "sonraki pencereye / yarına kaldı.")
@@ -1735,11 +1804,16 @@ def calistir(adet=3):
                 pop_depo.setdefault("video_yok", {})[str(o["id"])] = bugun
                 pop_video_yok.append(o.get("ad", str(o["id"])))
                 continue
-            pl, kanal_id = bulunan
-            denenen.add(pl["vid"])
-            if oku(pl, f"https://youtu.be/{pl['vid']}", kanal_id, KANAL_TUR.get(kanal_id, "gpu")) in ("dur",):
-                durum["dur"] = True
-            pop_depo.setdefault("secilen", {})[str(o["id"])] = bugun
+            for pl, kanal_id, _, _ in adaylar:
+                once_okunan = durum["okunan"]
+                sonuc = oku(pl, f"https://youtu.be/{pl['vid']}", kanal_id, KANAL_TUR.get(kanal_id, "gpu"))
+                if sonuc == "dur":
+                    durum["dur"] = True
+                if durum["okunan"] > once_okunan:
+                    denenen.add(pl["vid"])
+                    pop_depo.setdefault("secilen", {})[str(o["id"])] = bugun
+                if sonuc or durum["okunan"] > once_okunan:
+                    break
     # 0) Hafif model (Flash-Lite) okumalarının ana modelle doğrulaması: ana model müsaitse aynı kesit yeniden okunur
     dogrulama = {"dogrulandi": 0, "uyusmadi": 0, "okunamadi": 0}
     once, once_istek = gem.gonderilen, gem.istek
@@ -1779,7 +1853,9 @@ def calistir(adet=3):
                 if plan:
                     adaylar.append((idx, *plan))
             if kanal_tur != "cpu":
-                adaylar.sort(key=lambda x: (x[1]["oyun_id"] in kalibreli, oyun_sira.get(x[1]["oyun_id"], 10 ** 9), x[0]))
+                # kalibresiz oyunlar önce; aynı katmanda yüksek ağırlıklı kart (GTX 10/16, RTX 20/30...) önce
+                adaylar.sort(key=lambda x: (x[1]["oyun_id"] in kalibreli, -gpu_agirligi(x[1]),
+                                            oyun_sira.get(x[1]["oyun_id"], 10 ** 9), x[0]))
             sonuc = None
             for _, p, link in adaylar:
                 sonuc = oku(p, link, kanal_id, kanal_tur)
@@ -1825,7 +1901,10 @@ def calistir(adet=3):
                    + (", ".join(f"{oyun_ad.get(i, str(i))} [{butce.get('populer_kanal', {}).get(str(i), '?')}]"
                                 for i in butce["populer_oyunlar"]) or "—")
                    + "), video bulunamayan: " + (", ".join(pop_video_yok) or "—")
-                   + f" (önbellekte {len(pop_depo.get('video_yok', {}))} oyun, {VIDEO_YOK_GUN} gün aranmaz)",
+                   + f" (önbellekte {len(pop_depo.get('video_yok', {}))} oyun, {VIDEO_YOK_GUN} gün aranmaz)"
+                   + (f", yalnız RTX 50 / RX 9000 videosu olan (yarın): {', '.join(pop_yeni_nesil)}"
+                      if pop_yeni_nesil else ""),
+               "", gpu_dagilim_satiri(butce),
                "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili}) · "
                    f"bugün toplam: {butce['istek']}/{GUNLUK_ISTEK}",
                "", f"Hafif model okumaları: {sum(bool(k.get('dogrulama')) for k in olcumler)} "
