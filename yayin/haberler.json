@@ -3,6 +3,307 @@
  "tarih": "2026-12-09",
  "haberler": [
   {
+   "id": "steam-1851729137110157",
+   "tur": "oyun",
+   "baslik": "2.61.0.67 Güncellemesi",
+   "ozet": "Ekonomi ve Araştırma [*] P1Y1 mod. 11, Firefly F.Mk.I ile aynı gruba alınmıştır. [/*] Kontroller [*] Aynı tuşa uzun, çift ve tek basışlara atanan eylemler artık şu şekilde önceliklendirilmektedir: [*] Eğer tuş…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137110157",
+   "tarih": 1796819020,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Update 2.61.0.67",
+     "ozet": "Economy and Research [*] The P1Y1 mod. 11 has been grouped with the Firefly F.Mk.I . [/*] Controls [*] Actions bound to long, double and single presses of the same key are now prioritized the following way: [*] If the button is…"
+    },
+    "tr": {
+     "baslik": "2.61.0.67 Güncellemesi",
+     "ozet": "Ekonomi ve Araştırma [*] P1Y1 mod. 11, Firefly F.Mk.I ile aynı gruba alınmıştır. [/*] Kontroller [*] Aynı tuşa uzun, çift ve tek basışlara atanan eylemler artık şu şekilde önceliklendirilmektedir: [*] Eğer tuş…"
+    },
+    "es": {
+     "baslik": "Actualización 2.61.0.67",
+     "ozet": "Economía e investigación [*] El P1Y1 mod. 11 se ha agrupado con el Firefly F.Mk.I. [/*] Controles [*] Las acciones asociadas a pulsaciones largas, dobles y simples de la misma tecla ahora se priorizan de la siguiente manera: [*] Si el botón es…"
+    },
+    "pt": {
+     "baslik": "Atualização 2.61.0.67",
+     "ozet": "Economia e Pesquisa [*] O P1Y1 mod. 11 foi agrupado com o Firefly F.Mk.I. [/*] Controles [*] As ações associadas a pressionamentos longos, duplos e simples da mesma tecla agora são priorizadas da seguinte maneira: [*] Se a tecla for…"
+    },
+    "de": {
+     "baslik": "Update 2.61.0.67",
+     "ozet": "Wirtschaft und Forschung [*] Das Modell P1Y1 Mod. 11 wurde der Firefly F.Mk.I zugeordnet. [/*] Steuerung [*] Aktionen, die dem langen, doppelten und einmaligen Drücken derselben Taste zugeordnet sind, werden nun wie folgt priorisiert: [*] Wenn die Taste…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 2.61.0.67",
+     "ozet": "Économie et recherche [*] Le modèle P1Y1 n° 11 a été regroupé avec le Firefly F.Mk.I. [/*] Commandes [*] Les actions associées aux appuis longs, doubles et simples sur une même touche sont désormais classées par ordre de priorité comme suit : [*] Si la touche est…"
+    },
+    "ru": {
+     "baslik": "Обновление 2.61.0.67",
+     "ozet": "Экономика и исследования [*] Модель P1Y1, версия 11, была отнесена к классу Firefly F.Mk.I. [/*] Управление [*] Действия, привязанные к длительному, двойному и одиночному нажатию одной и той же клавиши, теперь имеют следующий приоритет: [*] Если кнопка…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137110145",
+   "tur": "oyun",
+   "baslik": "FM27 27.2.0 Güncellemesi Yayınlandı",
+   "ozet": "Merhaba arkadaşlar, PC sürümündeki FM27 için 27.2.0 Güncellemesi’nin şu anda dağıtılmaya başlandığını teyit ediyoruz. Güncellemenin kullanıma sunulması biraz zaman alabilir; güncellemenin devreye girmesini hızlandırmak için hesabınızdan çıkış yapıp tekrar giriş yapmayı deneyebilirsiniz. Şunları bulabilirsiniz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137110145",
+   "tarih": 1796818738,
+   "kaynak": "Football Manager 27",
+   "oyunId": 4530370,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "FM27 27.2.0 Update Out Now",
+     "ozet": "Hey everyone, Confirming that Update 27.2.0 for FM27 on PC is rolling out now. Please allow time for the update to become available, and consider logging out and back in to your account to help trigger the update. You can find…"
+    },
+    "tr": {
+     "baslik": "FM27 27.2.0 Güncellemesi Yayınlandı",
+     "ozet": "Merhaba arkadaşlar, PC sürümündeki FM27 için 27.2.0 Güncellemesi’nin şu anda dağıtılmaya başlandığını teyit ediyoruz. Güncellemenin kullanıma sunulması biraz zaman alabilir; güncellemenin devreye girmesini hızlandırmak için hesabınızdan çıkış yapıp tekrar giriş yapmayı deneyebilirsiniz. Şunları bulabilirsiniz…"
+    },
+    "es": {
+     "baslik": "Ya está disponible la actualización FM27 27.2.0",
+     "ozet": "Hola a todos: Os confirmamos que la actualización 27.2.0 para FM27 en PC ya se está distribuyendo. Por favor, esperad un rato a que la actualización esté disponible y, si es necesario, salid de vuestra cuenta y volved a iniciar sesión para ayudar a que se active la actualización. Podéis encontrar…"
+    },
+    "pt": {
+     "baslik": "Atualização FM27 27.2.0 já está disponível",
+     "ozet": "Olá a todos, confirmamos que a atualização 27.2.0 para o FM27 no PC já está sendo lançada. Aguarde um pouco até que a atualização fique disponível e considere sair e entrar novamente na sua conta para ajudar a acionar a atualização. Você pode encontrar…"
+    },
+    "de": {
+     "baslik": "FM27-Update 27.2.0 jetzt verfügbar",
+     "ozet": "Hallo zusammen, wir bestätigen, dass das Update 27.2.0 für FM27 auf dem PC derzeit ausgerollt wird. Bitte habt etwas Geduld, bis das Update verfügbar ist, und meldet euch gegebenenfalls einmal von eurem Konto ab und wieder an, um das Update zu aktivieren. Ihr findet…"
+    },
+    "fr": {
+     "baslik": "La mise à jour FM27 27.2.0 est désormais disponible",
+     "ozet": "Salut à tous, nous vous confirmons que la mise à jour 27.2.0 pour FM27 sur PC est en cours de déploiement. Veuillez patienter le temps que la mise à jour soit disponible, et pensez à vous déconnecter puis à vous reconnecter à votre compte pour faciliter son installation. Vous pouvez trouver…"
+    },
+    "ru": {
+     "baslik": "Вышло обновление FM27 версии 27.2.0",
+     "ozet": "Привет всем! Подтверждаем, что обновление 27.2.0 для FM27 на ПК уже начинает распространяться. Пожалуйста, подождите некоторое время, пока обновление станет доступным, и попробуйте выйти из учетной записи и снова войти в неё, чтобы ускорить запуск обновления. Вы можете найти…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137109812",
+   "tur": "oyun",
+   "baslik": "10 Aralık (Perşembe) Sürüm 8.8 1. Güncelleme İçeriği",
+   "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. * Bu duyuruda yer alan güncelleme detayları, 10 Aralık (Perşembe) tarihli bakımın ardından oyuna uygulanacak ve her bir içerik takvimi duyurulduğu şekilde devam edecektir. Güncelleme detayları ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109812",
+   "tarih": 1796812252,
+   "kaynak": "Epic Seven",
+   "oyunId": 5019180,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "12/10 (Thu) Version 8.8 1st Update Content",
+     "ozet": "Hello, Heirs. This is GM Dominiel. * The update details provided in this notice will be applied in-game after the maintenance on 12/10 (Thu), with each content schedule proceeding as announced. Please note that update details and…"
+    },
+    "tr": {
+     "baslik": "10 Aralık (Perşembe) Sürüm 8.8 1. Güncelleme İçeriği",
+     "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. * Bu duyuruda yer alan güncelleme detayları, 10 Aralık (Perşembe) tarihli bakımın ardından oyuna uygulanacak ve her bir içerik takvimi duyurulduğu şekilde devam edecektir. Güncelleme detayları ve…"
+    },
+    "es": {
+     "baslik": "10/12 (jueves) Contenido de la primera actualización de la versión 8.8",
+     "ozet": "Hola, herederos. Soy el GM Dominiel. * Los detalles de la actualización que se indican en este aviso se aplicarán en el juego tras el mantenimiento del jueves 10 de diciembre, y el calendario de cada contenido se desarrollará tal y como se ha anunciado. Tened en cuenta que los detalles de la actualización y…"
+    },
+    "pt": {
+     "baslik": "10/12 (qui) Conteúdo da 1ª atualização da versão 8.8",
+     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. * Os detalhes da atualização fornecidos neste aviso serão aplicados no jogo após a manutenção do dia 10/12 (qui), com cada cronograma de conteúdo ocorrendo conforme anunciado. Observe que os detalhes da atualização e…"
+    },
+    "de": {
+     "baslik": "10.12. (Do) Inhalt des ersten Updates für Version 8.8",
+     "ozet": "Hallo, Erben. Hier spricht GM Dominiel. * Die in dieser Mitteilung aufgeführten Update-Details werden nach der Wartung am 10.12. (Do) im Spiel umgesetzt, wobei der Zeitplan für die einzelnen Inhalte wie angekündigt abläuft. Bitte beachtet, dass die Update-Details und…"
+    },
+    "fr": {
+     "baslik": "10/12 (jeu.) Contenu de la 1re mise à jour de la version 8.8",
+     "ozet": "Bonjour à tous, chers héritiers. Ici GM Dominiel. * Les détails de la mise à jour fournis dans cette annonce seront appliqués dans le jeu après la maintenance du jeudi 10 décembre, et chaque calendrier de contenu se déroulera comme prévu. Veuillez noter que les détails de la mise à jour et…"
+    },
+    "ru": {
+     "baslik": "10 декабря (четв.) Содержание первого обновления версии 8.8",
+     "ozet": "Здравствуйте, Наследники. Это GM Dominiel. * Сведения об обновлении, приведенные в этом уведомлении, будут внедрены в игру после технического обслуживания 10 декабря (четверг), при этом график выхода каждого контента будет соблюдаться в соответствии с анонсом. Обратите внимание, что сведения об обновлении и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137109767",
+   "tur": "oyun",
+   "baslik": "Hotfix #8 için Değişiklik Günlüğü: v1.0.2.4",
+   "ozet": "Hotfix 1.0.2.4 Sürümü için Değişiklik Günlüğü: 1321983 Değişiklik Günlüğü [*] Üs içinde evcil hayvanların oyuncuların yolunu tıkadığı durumların sayısı azaltıldı. Hâlâ, gelecek bir güncellemede ele alınacak bazı sorunlar mevcuttur; örneğin, evcil hayvanların…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109767",
+   "tarih": 1796811224,
+   "kaynak": "Enshrouded",
+   "oyunId": 1203620,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Changelog for Hotfix #8: v1.0.2.4",
+     "ozet": "Changelog for Hotfix 1.0.2.4 Version is: 1321983 Changelog [*] Reduced cases where pets blocked the path of players in the base. There are still some remaining issues that will be addressed in a future update, such as when pets…"
+    },
+    "tr": {
+     "baslik": "Hotfix #8 için Değişiklik Günlüğü: v1.0.2.4",
+     "ozet": "Hotfix 1.0.2.4 Sürümü için Değişiklik Günlüğü: 1321983 Değişiklik Günlüğü [*] Üs içinde evcil hayvanların oyuncuların yolunu tıkadığı durumların sayısı azaltıldı. Hâlâ, gelecek bir güncellemede ele alınacak bazı sorunlar mevcuttur; örneğin, evcil hayvanların…"
+    },
+    "es": {
+     "baslik": "Registro de cambios de la corrección n.º 8: v1.0.2.4",
+     "ozet": "Registro de cambios de la corrección 1.0.2.4. Versión: 1321983. Registro de cambios [*] Se han reducido los casos en los que las mascotas bloqueaban el paso a los jugadores en la base. Todavía quedan algunos problemas pendientes que se solucionarán en una futura actualización, como cuando las mascotas…"
+    },
+    "pt": {
+     "baslik": "Registro de alterações da correção #8: v1.0.2.4",
+     "ozet": "Lista de alterações da correção 1.0.2.4. Versão: 1321983 Lista de alterações [*] Reduzimos os casos em que os animais de estimação bloqueavam o caminho dos jogadores na base. Ainda há alguns problemas pendentes que serão resolvidos em uma atualização futura, como quando os animais de estimação…"
+    },
+    "de": {
+     "baslik": "Änderungsprotokoll für Hotfix Nr. 8: v1.0.2.4",
+     "ozet": "Änderungsprotokoll für Hotfix 1.0.2.4 Version: 1321983 Änderungsprotokoll [*] Es wurden Fälle reduziert, in denen Begleiter den Weg der Spieler in der Basis versperrten. Es gibt noch einige verbleibende Probleme, die in einem zukünftigen Update behoben werden, beispielsweise wenn Begleiter…"
+    },
+    "fr": {
+     "baslik": "Journal des modifications du correctif n° 8 : v1.0.2.4",
+     "ozet": "Journal des modifications du correctif 1.0.2.4. Version : 1321983 Journal des modifications [*] Réduction des cas où les familiers bloquaient le passage des joueurs dans la base. Il reste encore quelques problèmes qui seront corrigés lors d'une prochaine mise à jour, notamment lorsque les familiers…"
+    },
+    "ru": {
+     "baslik": "Список изменений для исправления № 8: версия 1.0.2.4",
+     "ozet": "Список изменений для исправления 1.0.2.4. Версия: 1321983. Список изменений [*] Уменьшено количество случаев, когда питомцы преграждали путь игрокам на базе. Остались некоторые проблемы, которые будут устранены в будущем обновлении, например, когда питомцы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137109324",
+   "tur": "oyun",
+   "baslik": "[Bakım Duyurusu] Planlı Bakım – 10 Aralık",
+   "ozet": "Herkese merhaba! DPS’nin sorunsuz çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 10 Aralık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109324",
+   "tarih": 1796800782,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "[Maintenance Notice] Scheduled Maintenance – Dec 10",
+     "ozet": "Hey everyone! We'll be performing server maintenance tomorrow to help keep DPS running smoothly. The game will be unavailable during maintenance, so please check the schedule below. ■ Maintenance Schedule Date & Time: December 10…"
+    },
+    "tr": {
+     "baslik": "[Bakım Duyurusu] Planlı Bakım – 10 Aralık",
+     "ozet": "Herkese merhaba! DPS’nin sorunsuz çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 10 Aralık…"
+    },
+    "es": {
+     "baslik": "[Aviso de mantenimiento] Mantenimiento programado – 10 de diciembre",
+     "ozet": "¡Hola a todos! Mañana realizaremos tareas de mantenimiento en el servidor para garantizar el buen funcionamiento de DPS. El juego no estará disponible durante el mantenimiento, así que consultad el horario que aparece a continuación. ■ Horario de mantenimiento Fecha y hora: 10 de diciembre…"
+    },
+    "pt": {
+     "baslik": "[Aviso de manutenção] Manutenção programada – 10 de dezembro",
+     "ozet": "Olá a todos! Amanhã realizaremos uma manutenção no servidor para garantir o bom funcionamento do DPS. O jogo ficará indisponível durante a manutenção; portanto, verifiquem a programação abaixo. ■ Programação da manutenção Data e horário: 10 de dezembro…"
+    },
+    "de": {
+     "baslik": "[Wartungshinweis] Geplante Wartungsarbeiten – 10. Dezember",
+     "ozet": "Hallo zusammen! Morgen führen wir Serverwartungsarbeiten durch, um einen reibungslosen Betrieb von DPS zu gewährleisten. Während der Wartungsarbeiten ist das Spiel nicht verfügbar. Bitte beachtet den unten stehenden Zeitplan. ■ Zeitplan für die Wartungsarbeiten Datum und Uhrzeit: 10. Dezember…"
+    },
+    "fr": {
+     "baslik": "[Avis de maintenance] Maintenance programmée – 10 décembre",
+     "ozet": "Salut à tous ! Nous effectuerons demain une maintenance des serveurs afin d'assurer le bon fonctionnement de DPS. Le jeu ne sera pas accessible pendant la maintenance ; veuillez donc consulter le calendrier ci-dessous. ■ Calendrier de maintenance Date et heure : 10 décembre…"
+    },
+    "ru": {
+     "baslik": "[Уведомление о техническом обслуживании] Плановое техническое обслуживание — 10 декабря",
+     "ozet": "Привет всем! Завтра мы проведем техническое обслуживание серверов, чтобы обеспечить бесперебойную работу DPS. Во время технического обслуживания игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с расписанием ниже. ■ Расписание технического обслуживания Дата и время: 10 декабря…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137109291",
+   "tur": "oyun",
+   "baslik": "PUBG: BATTLEGROUNDS Haftalık Hesap Engelleme Duyurusu (30 Kasım – 6 Aralık)",
+   "ozet": "Duyurunun tamamını buradan okuyun!",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109291",
+   "tarih": 1796799642,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/6)",
+     "ozet": "Read the full announcement here!"
+    },
+    "tr": {
+     "baslik": "PUBG: BATTLEGROUNDS Haftalık Hesap Engelleme Duyurusu (30 Kasım – 6 Aralık)",
+     "ozet": "Duyurunun tamamını buradan okuyun!"
+    },
+    "es": {
+     "baslik": "PUBG: BATTLEGROUNDS - Aviso sobre las suspensiones semanales (del 30 de noviembre al 6 de diciembre)",
+     "ozet": "¡Lee aquí el comunicado completo!"
+    },
+    "pt": {
+     "baslik": "Aviso sobre suspensões semanais do PUBG: BATTLEGROUNDS (30/11 a 6/12)",
+     "ozet": "Leia o comunicado completo aqui!"
+    },
+    "de": {
+     "baslik": "PUBG: BATTLEGROUNDS – Mitteilung zu den wöchentlichen Sperren (30.11.–6.12.)",
+     "ozet": "Lesen Sie hier die vollständige Ankündigung!"
+    },
+    "fr": {
+     "baslik": "PUBG: BATTLEGROUNDS – Avis hebdomadaire concernant les suspensions (du 30 novembre au 6 décembre)",
+     "ozet": "Lisez l'annonce complète ici !"
+    },
+    "ru": {
+     "baslik": "PUBG: BATTLEGROUNDS — Еженедельное уведомление о блокировках (30.11–6.12)",
+     "ozet": "Ознакомьтесь с полным текстом объявления здесь!"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137109259",
+   "tur": "oyun",
+   "baslik": "V1.3.0 Güncellemesi: Sanat Dersi Başladı! Fırçanı eline al ve usta bir sanatçı ol!",
+   "ozet": "Merhaba, öğretmenler ve öğrenciler! Ding-ding-ding! Ders başladı! Ve bugünün dersi… Sanat Dersi! 🎨 Bu güncellemeyle yepyeni bir Sanat Dersi oyun modu geliyor! Ayrıca oyunun etkileşimlerinde de yeni iyileştirmeler yaptık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109259",
+   "tarih": 1796798523,
+   "kaynak": "Worst Class Ever",
+   "oyunId": 5175310,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "V1.3.0 Update:Art Class Is Here! Pick Up Your Brush and Become a Master Artist!",
+     "ozet": "Hello, teachers and students! Ding-ding-ding! Class is in session! And today's lesson is... Art Class ! 🎨 This update introduces a brand-new Art Class game mode! We've also made further improvements to the game's interactions…"
+    },
+    "tr": {
+     "baslik": "V1.3.0 Güncellemesi: Sanat Dersi Başladı! Fırçanı eline al ve usta bir sanatçı ol!",
+     "ozet": "Merhaba, öğretmenler ve öğrenciler! Ding-ding-ding! Ders başladı! Ve bugünün dersi… Sanat Dersi! 🎨 Bu güncellemeyle yepyeni bir Sanat Dersi oyun modu geliyor! Ayrıca oyunun etkileşimlerinde de yeni iyileştirmeler yaptık…"
+    },
+    "es": {
+     "baslik": "Actualización V1.3.0: ¡Ya está aquí la clase de arte! ¡Coge tu pincel y conviértete en un maestro del arte!",
+     "ozet": "¡Hola, profesores y alumnos! ¡Ding-ding-ding! ¡Empieza la clase! Y la lección de hoy es... ¡Clase de Arte! 🎨 ¡Esta actualización presenta un nuevo modo de juego de Clase de Arte! También hemos introducido nuevas mejoras en las interacciones del juego…"
+    },
+    "pt": {
+     "baslik": "Atualização V1.3.0: A aula de arte já chegou! Pegue seu pincel e torne-se um mestre da arte!",
+     "ozet": "Olá, professores e alunos! Ding-ding-ding! A aula começou! E a aula de hoje é... Aula de Arte! 🎨 Esta atualização traz um modo de jogo totalmente novo: a Aula de Arte! Também fizemos mais melhorias nas interações do jogo…"
+    },
+    "de": {
+     "baslik": "Update V1.3.0: Der Kunstunterricht hat begonnen! Schnapp dir deinen Pinsel und werde zum Meisterkünstler!",
+     "ozet": "Hallo, liebe Lehrer und Schüler! Ding-ding-ding! Der Unterricht beginnt! Und das Thema der heutigen Stunde ist … Kunstunterricht! 🎨 Mit diesem Update führen wir einen brandneuen Spielmodus „Kunstunterricht“ ein! Außerdem haben wir die Interaktionen im Spiel weiter verbessert …"
+    },
+    "fr": {
+     "baslik": "Mise à jour V1.3.0 : le cours d'art est arrivé ! Prenez vos pinceaux et devenez un maître de l'art !",
+     "ozet": "Bonjour à tous les professeurs et élèves ! Ding-ding-ding ! Le cours commence ! Et le thème du jour est… le cours d'arts plastiques ! 🎨 Cette mise à jour introduit un tout nouveau mode de jeu « Cours d'arts plastiques » ! Nous avons également apporté de nouvelles améliorations aux interactions du jeu…"
+    },
+    "ru": {
+     "baslik": "Обновление V1.3.0: «Урок рисования» уже здесь! Возьмите кисть и станьте мастером живописи!",
+     "ozet": "Здравствуйте, учителя и ученики! Динь-динь-динь! Урок начинается! А сегодня у нас… урок рисования! 🎨 В этом обновлении представлен совершенно новый игровой режим «Урок рисования»! Мы также внесли дальнейшие улучшения в игровые взаимодействия…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137108504",
    "tur": "oyun",
    "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
@@ -4847,307 +5148,6 @@
     "ru": {
      "baslik": "Обновление V19.5: Ты мне нужна (игла)...",
      "ozet": "Всем привет! У нас для вас очередное обновление, которое называется «I Need(le) You». На этот раз мы сосредоточились на улучшении игрового опыта, а также на реализации функций и исправлении ошибок, о которых просило сообщество. Мы знаем о массированных негативных оценках и о…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852993391",
-   "tur": "oyun",
-   "baslik": "Anadolu’nun Ruhu: Dominik ile Biyomlar Oluşturmak",
-   "ozet": "Sisli yeşil dağlardan Akdeniz kıyı şeridine kadar, Türkiye inanılmaz çeşitlilikte doğal manzaralara ev sahipliği yapıyor. Euro Truck Simulator 2 için yakında çıkacak olan “Soul of Anatolia” DLC’mizde bu çeşitliliği hayata geçirmek için…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852993391",
-   "tarih": 1795881654,
-   "kaynak": "Euro Truck Simulator 2",
-   "oyunId": 227300,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Soul of Anatolia: Building Biomes with Dominik",
-     "ozet": "From misty green mountains to Mediterranean coastlines, Türkiye is home to an incredible variety of natural landscapes. Bringing this diversity to life in our upcoming Soul of Anatolia DLC for Euro Truck Simulator 2 requires a…"
-    },
-    "tr": {
-     "baslik": "Anadolu’nun Ruhu: Dominik ile Biyomlar Oluşturmak",
-     "ozet": "Sisli yeşil dağlardan Akdeniz kıyı şeridine kadar, Türkiye inanılmaz çeşitlilikte doğal manzaralara ev sahipliği yapıyor. Euro Truck Simulator 2 için yakında çıkacak olan “Soul of Anatolia” DLC’mizde bu çeşitliliği hayata geçirmek için…"
-    },
-    "es": {
-     "baslik": "El alma de Anatolia: Creando biomas con Dominik",
-     "ozet": "Desde las brumosas montañas verdes hasta las costas mediterráneas, Turquía alberga una increíble variedad de paisajes naturales. Para dar vida a esta diversidad en nuestro próximo DLC «Soul of Anatolia» para Euro Truck Simulator 2 se necesita un…"
-    },
-    "pt": {
-     "baslik": "Alma da Anatólia: Construindo biomas com Dominik",
-     "ozet": "De montanhas verdes envoltas em névoa às costas mediterrâneas, a Turquia abriga uma incrível variedade de paisagens naturais. Dar vida a essa diversidade em nosso próximo DLC “Soul of Anatolia” para o Euro Truck Simulator 2 exige um…"
-    },
-    "de": {
-     "baslik": "„Soul of Anatolia“: Biome bauen mit Dominik",
-     "ozet": "Von nebelverhangenen grünen Bergen bis hin zu mediterranen Küsten – die Türkei beherbergt eine unglaubliche Vielfalt an Naturlandschaften. Um diese Vielfalt in unserem kommenden DLC „Soul of Anatolia“ für „Euro Truck Simulator 2“ zum Leben zu erwecken, bedarf es…"
-    },
-    "fr": {
-     "baslik": "L'âme de l'Anatolie : créer des biomes avec Dominik",
-     "ozet": "Des montagnes verdoyantes et brumeuses aux côtes méditerranéennes, la Turquie abrite une incroyable variété de paysages naturels. Pour donner vie à cette diversité dans notre prochain DLC « Soul of Anatolia » pour Euro Truck Simulator 2, il faut…"
-    },
-    "ru": {
-     "baslik": "«Душа Анатолии»: создание биомов с Домиником",
-     "ozet": "От затуманенных зеленых гор до побережья Средиземного моря — Турция славится невероятным разнообразием природных ландшафтов. Чтобы воплотить это разнообразие в нашем грядущем дополнении «Душа Анатолии» для Euro Truck Simulator 2, потребуется…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852992316",
-   "tur": "oyun",
-   "baslik": "Phantom Blade Zero — Güncelleme Notları (Sürüm 1.0304629)",
-   "ozet": "Herkese merhaba. İşte bu güncellemedeki değişiklikler. Güncelleme dosyasının boyutu 7 GB. PC’de güncelleme yapmadan önce: Üçüncü taraf modlar. Bazı üçüncü taraf modlar bu güncellemeyle uyumsuz olabilir. Yüklemiş olduğunuz modlar varsa, şunu öneririz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852992316",
-   "tarih": 1795844413,
-   "kaynak": "Phantom Blade Zero",
-   "oyunId": 4115450,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Phantom Blade Zero — Patch Notes (Version 1.0304629)",
-     "ozet": "Hello, everyone. Here are the changes in this update. Patch download size 7 GB Before Updating on PC - Third-party mods. Some third-party mods may be incompatible with this update. If you have mods installed, we recommend…"
-    },
-    "tr": {
-     "baslik": "Phantom Blade Zero — Güncelleme Notları (Sürüm 1.0304629)",
-     "ozet": "Herkese merhaba. İşte bu güncellemedeki değişiklikler. Güncelleme dosyasının boyutu 7 GB. PC’de güncelleme yapmadan önce: Üçüncü taraf modlar. Bazı üçüncü taraf modlar bu güncellemeyle uyumsuz olabilir. Yüklemiş olduğunuz modlar varsa, şunu öneririz…"
-    },
-    "es": {
-     "baslik": "Phantom Blade Zero — Notas del parche (Versión 1.0304629)",
-     "ozet": "Hola a todos. Estas son las novedades de esta actualización. Tamaño de la descarga del parche: 7 GB. Antes de actualizar en el ordenador: mods de terceros. Es posible que algunos mods de terceros no sean compatibles con esta actualización. Si tienes mods instalados, te recomendamos…"
-    },
-    "pt": {
-     "baslik": "Phantom Blade Zero — Notas da atualização (Versão 1.0304629)",
-     "ozet": "Olá a todos. Aqui estão as mudanças desta atualização. Tamanho do download da atualização: 7 GB. Antes de atualizar no PC – Mods de terceiros. Alguns mods de terceiros podem ser incompatíveis com esta atualização. Se você tiver mods instalados, recomendamos…"
-    },
-    "de": {
-     "baslik": "Phantom Blade Zero – Patch-Hinweise (Version 1.0304629)",
-     "ozet": "Hallo zusammen. Hier sind die Änderungen in diesem Update. Downloadgröße des Patches: 7 GB. Vor dem Update auf dem PC – Mods von Drittanbietern: Einige Mods von Drittanbietern sind möglicherweise nicht mit diesem Update kompatibel. Wenn ihr Mods installiert habt, empfehlen wir…"
-    },
-    "fr": {
-     "baslik": "Phantom Blade Zero — Notes de mise à jour (version 1.0304629)",
-     "ozet": "Bonjour à tous. Voici les modifications apportées par cette mise à jour. Taille du patch : 7 Go. Avant de procéder à la mise à jour sur PC : mods tiers. Certains mods tiers peuvent être incompatibles avec cette mise à jour. Si vous avez installé des mods, nous vous recommandons…"
-    },
-    "ru": {
-     "baslik": "Phantom Blade Zero — Сведения об обновлении (версия 1.0304629)",
-     "ozet": "Всем привет. Вот какие изменения внесены в этом обновлении. Размер загрузки обновления — 7 ГБ. Перед обновлением на ПК — сторонние моды. Некоторые сторонние моды могут быть несовместимы с этим обновлением. Если у вас установлены моды, мы рекомендуем…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852991326",
-   "tur": "oyun",
-   "baslik": "Warframe: Tau, 9 Aralık’ta Çıkıyor",
-   "ozet": "Warframe’de yeni bir dönem 9 Aralık’ta başlıyor! Origin Sistemi’ni 13 yıl boyunca keşfettikten sonra, Warframe: Tau’nun tüm platformlarda piyasaya sürülmesiyle birlikte yepyeni bir yıldız haritasına adım atmanın zamanı geldi! Mafyanın kol gezdiği metropolü keşfedin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852991326",
-   "tarih": 1795811603,
-   "kaynak": "Warframe",
-   "oyunId": 230410,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Warframe: Tau Available December 9",
-     "ozet": "A new era of Warframe begins December 9! After 13 years of exploring the Origin System, it’s time to venture into an entirely new star chart when Warframe: Tau launches on all platforms! Explore the mafia-riddled metropolis of…"
-    },
-    "tr": {
-     "baslik": "Warframe: Tau, 9 Aralık’ta Çıkıyor",
-     "ozet": "Warframe’de yeni bir dönem 9 Aralık’ta başlıyor! Origin Sistemi’ni 13 yıl boyunca keşfettikten sonra, Warframe: Tau’nun tüm platformlarda piyasaya sürülmesiyle birlikte yepyeni bir yıldız haritasına adım atmanın zamanı geldi! Mafyanın kol gezdiği metropolü keşfedin…"
-    },
-    "es": {
-     "baslik": "Warframe: Tau, disponible a partir del 9 de diciembre",
-     "ozet": "¡El 9 de diciembre comienza una nueva era de Warframe! Tras 13 años explorando el Sistema Origin, ¡ha llegado el momento de adentrarse en un mapa estelar completamente nuevo con el lanzamiento de Warframe: Tau en todas las plataformas! Explora la metrópolis plagada de mafias de…"
-    },
-    "pt": {
-     "baslik": "Warframe: Tau estará disponível em 9 de dezembro",
-     "ozet": "Uma nova era de Warframe começa em 9 de dezembro! Após 13 anos explorando o Sistema Origin, é hora de se aventurar em um mapa estelar totalmente novo com o lançamento de Warframe: Tau em todas as plataformas! Explore a metrópole dominada pela máfia de…"
-    },
-    "de": {
-     "baslik": "Warframe: Tau ab dem 9. Dezember erhältlich",
-     "ozet": "Am 9. Dezember beginnt eine neue Ära von Warframe! Nach 13 Jahren der Erkundung des Origin-Systems ist es an der Zeit, sich in eine völlig neue Sternenkarte zu wagen, wenn Warframe: Tau auf allen Plattformen erscheint! Erkundet die von der Mafia beherrschte Metropole von…"
-    },
-    "fr": {
-     "baslik": "Warframe : Tau disponible le 9 décembre",
-     "ozet": "Une nouvelle ère commence pour Warframe le 9 décembre ! Après 13 ans passés à explorer le système Origin, il est temps de s'aventurer dans une toute nouvelle carte stellaire avec le lancement de Warframe : Tau sur toutes les plateformes ! Explorez la métropole gangrenée par la mafia de…"
-    },
-    "ru": {
-     "baslik": "Warframe: Тау — доступно с 9 декабря",
-     "ozet": "9 декабря начнется новая эра Warframe! После 13 лет исследований системы «Оригин» пришло время отправиться в совершенно новые космические просторы — игра Warframe: Tau выходит на всех платформах! Исследуйте пронизанный мафией мегаполис…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852990900",
-   "tur": "oyun",
-   "baslik": "1.0.10 Güncellemesi",
-   "ozet": "Bu hafta, JOHN GLEEP’i oynayan herkese minnettarım. Teşekkürlerimi göstermek amacıyla, sıkça talep edilen bazı özellikleri içeren bir “Yaşam Kalitesi” güncellemesi sunuyorum. Henüz yapmadıysanız, lütfen… üzerine olumlu bir yorum bırakın.",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852990900",
-   "tarih": 1795803939,
-   "kaynak": "JOHN GLEEP",
-   "oyunId": 4739500,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Patch 1.0.10",
-     "ozet": "This week I'm grateful for all you playing JOHN GLEEP.As a demonstration of my thanks, here is a Quality-of-Life update that includes some commonly requested features. If you haven't already, please leave a positive review on the…"
-    },
-    "tr": {
-     "baslik": "1.0.10 Güncellemesi",
-     "ozet": "Bu hafta, JOHN GLEEP’i oynayan herkese minnettarım. Teşekkürlerimi göstermek amacıyla, sıkça talep edilen bazı özellikleri içeren bir “Yaşam Kalitesi” güncellemesi sunuyorum. Henüz yapmadıysanız, lütfen… üzerine olumlu bir yorum bırakın."
-    },
-    "es": {
-     "baslik": "Parche 1.0.10",
-     "ozet": "Esta semana estoy muy agradecido a todos los que jugáis a JOHN GLEEP. Como muestra de mi agradecimiento, aquí tenéis una actualización que mejora la calidad de vida del juego e incluye algunas funciones que se han solicitado con frecuencia. Si aún no lo habéis hecho, por favor, dejad una reseña positiva en el…"
-    },
-    "pt": {
-     "baslik": "Atualização 1.0.10",
-     "ozet": "Esta semana, estou muito grato a todos vocês que jogam JOHN GLEEP. Como forma de agradecimento, aqui está uma atualização voltada para a melhoria da experiência do usuário, que inclui alguns recursos muito solicitados. Se ainda não o fez, por favor, deixe uma avaliação positiva na…"
-    },
-    "de": {
-     "baslik": "Patch 1.0.10",
-     "ozet": "Diese Woche bin ich euch allen dankbar, die ihr JOHN GLEEP spielt. Als Zeichen meiner Dankbarkeit gibt es hier ein Update zur Verbesserung der Benutzerfreundlichkeit, das einige häufig nachgefragte Funktionen enthält. Falls ihr es noch nicht getan habt, hinterlasst bitte eine positive Bewertung auf der…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 1.0.10",
-     "ozet": "Cette semaine, je tiens à vous remercier tous de jouer à JOHN GLEEP. Pour vous exprimer ma gratitude, voici une mise à jour visant à améliorer la qualité de vie du jeu, qui inclut certaines fonctionnalités souvent demandées. Si ce n’est pas déjà fait, n’hésitez pas à laisser un avis positif sur…"
-    },
-    "ru": {
-     "baslik": "Обновление 1.0.10",
-     "ozet": "На этой неделе я благодарен всем, кто играет в JOHN GLEEP. В знак благодарности я представляю обновление, направленное на улучшение удобства игры, в которое включены некоторые часто запрашиваемые функции. Если вы ещё этого не сделали, пожалуйста, оставьте положительный отзыв на…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852990422",
-   "tur": "oyun",
-   "baslik": "3.26.3.16 Güncelleme Notları",
-   "ozet": "Değişiklikler [*] Bu yama, esas olarak sunucu denetimiyle ilgili küçük değişiklikler içermektedir. [/*] Hatırlatmak isteriz ki, beklenmedik sunucu davetlerini kabul ederken veya güvenmediğiniz kişilerin sunucularına katılırken lütfen dikkatli olun. Bu yılın başlarında biz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852990422",
-   "tarih": 1795798733,
-   "kaynak": "Unturned",
-   "oyunId": 304930,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "3.26.3.16 Patch Notes",
-     "ozet": "Changes [*] This patch is primarily minor changes related to server moderation. [/*] As a reminder, please use caution when accepting unexpected server invites or joining servers from people you do not trust. Earlier this year we…"
-    },
-    "tr": {
-     "baslik": "3.26.3.16 Güncelleme Notları",
-     "ozet": "Değişiklikler [*] Bu yama, esas olarak sunucu denetimiyle ilgili küçük değişiklikler içermektedir. [/*] Hatırlatmak isteriz ki, beklenmedik sunucu davetlerini kabul ederken veya güvenmediğiniz kişilerin sunucularına katılırken lütfen dikkatli olun. Bu yılın başlarında biz…"
-    },
-    "es": {
-     "baslik": "3.26.3.16 Notas de la actualización",
-     "ozet": "Cambios [*] Este parche incluye principalmente cambios menores relacionados con la moderación del servidor. [/*] Os recordamos que debéis tener cuidado al aceptar invitaciones inesperadas a servidores o al uniros a servidores de personas en las que no confiáis. A principios de este año, nosotros…"
-    },
-    "pt": {
-     "baslik": "3.26.3.16 Notas da atualização",
-     "ozet": "Alterações [*] Este patch traz principalmente pequenas alterações relacionadas à moderação do servidor. [/*] Lembramos que é preciso ter cuidado ao aceitar convites inesperados para entrar em servidores ou ao ingressar em servidores de pessoas em quem você não confia. No início deste ano, nós…"
-    },
-    "de": {
-     "baslik": "3.26.3.16 Patch-Hinweise",
-     "ozet": "Änderungen [*] Dieser Patch enthält hauptsächlich kleinere Änderungen im Zusammenhang mit der Servermoderation. [/*] Zur Erinnerung: Seid bitte vorsichtig, wenn ihr unerwartete Server-Einladungen annehmt oder Servern beitretet, die von Personen stammen, denen ihr nicht vertraut. Anfang dieses Jahres haben wir…"
-    },
-    "fr": {
-     "baslik": "3.26.3.16 Notes de mise à jour",
-     "ozet": "Modifications [*] Ce correctif apporte principalement des modifications mineures liées à la modération des serveurs. [/*] Pour rappel, faites preuve de prudence lorsque vous acceptez des invitations inattendues à rejoindre un serveur ou lorsque vous rejoignez des serveurs proposés par des personnes en qui vous n'avez pas confiance. Plus tôt cette année, nous…"
-    },
-    "ru": {
-     "baslik": "3.26.3.16 Изменения в обновлении",
-     "ozet": "Изменения [*] Этот патч в основном содержит незначительные изменения, связанные с модерацией серверов. [/*] Напоминаем: будьте осторожны, принимая неожиданные приглашения на серверы или присоединяясь к серверам от людей, которым вы не доверяете. Ранее в этом году мы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852990035",
-   "tur": "oyun",
-   "baslik": "Hollow Knight: Silksong - Sea of Sorrow, 11 Aralık’ta tüm oyuncular için ücretsiz olacak!",
-   "ozet": "“Sea of Sorrow”da oyuncular, Pharloom’un unutulmuş okyanusunun hem üstünde hem de altında, adalar arasında, kalelerden geçerek ve dalgaların altındaki derin mağaralara doğru bir yolculuğa çıkacaklar. Bütün bir yılı, bu macerayı tüm o… ile doldurmakla geçirdik.",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852990035",
-   "tarih": 1795792360,
-   "kaynak": "Hollow Knight: Silksong",
-   "oyunId": 1030300,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, free for all players December 11!",
-     "ozet": "In Sea of Sorrow, players will voyage above and beneath Pharloom’s forgotten ocean, across islands, through forts and into deep caverns beneath the waves. We’ve spent the whole year stuffing this adventure full with all the…"
-    },
-    "tr": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, 11 Aralık’ta tüm oyuncular için ücretsiz olacak!",
-     "ozet": "“Sea of Sorrow”da oyuncular, Pharloom’un unutulmuş okyanusunun hem üstünde hem de altında, adalar arasında, kalelerden geçerek ve dalgaların altındaki derin mağaralara doğru bir yolculuğa çıkacaklar. Bütün bir yılı, bu macerayı tüm o… ile doldurmakla geçirdik."
-    },
-    "es": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, ¡gratis para todos los jugadores a partir del 11 de diciembre!",
-     "ozet": "En «Sea of Sorrow», los jugadores navegarán por encima y por debajo del océano olvidado de Pharloom, atravesando islas, fortalezas y profundas cavernas bajo las olas. Nos hemos pasado todo el año llenando esta aventura con todo lo…"
-    },
-    "pt": {
-     "baslik": "Hollow Knight: Silksong – Sea of Sorrow, gratuito para todos os jogadores a partir de 11 de dezembro!",
-     "ozet": "Em “Sea of Sorrow”, os jogadores navegarão por cima e por baixo do oceano esquecido de Pharloom, passando por ilhas, atravessando fortes e mergulhando em cavernas profundas sob as ondas. Passamos o ano inteiro enchendo essa aventura com tudo o que…"
-    },
-    "de": {
-     "baslik": "Hollow Knight: Silksong – Sea of Sorrow, ab dem 11. Dezember für alle Spieler kostenlos!",
-     "ozet": "In „Sea of Sorrow“ begeben sich die Spieler auf eine Reise über und unter dem vergessenen Ozean von Pharloom, über Inseln hinweg, durch Festungen und in tiefe Höhlen unter den Wellen. Wir haben das ganze Jahr damit verbracht, dieses Abenteuer mit all den …"
-    },
-    "fr": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, accessible gratuitement à tous les joueurs dès le 11 décembre !",
-     "ozet": "Dans « Sea of Sorrow », les joueurs navigueront à la surface et dans les profondeurs de l’océan oublié de Pharloom, traverseront des îles, exploreront des forts et s’aventureront dans de profondes cavernes sous les vagues. Nous avons passé toute l’année à enrichir cette aventure de tous les…"
-    },
-    "ru": {
-     "baslik": "Hollow Knight: Silksong — «Море скорби» — с 11 декабря бесплатно для всех игроков!",
-     "ozet": "В игре «Море скорби» игроки будут путешествовать над и под заброшенным океаном Фарлума, по островам, через крепости и вглубь пещер под волнами. Мы потратили целый год на то, чтобы наполнить это приключение всем…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852989830",
-   "tur": "oyun",
-   "baslik": "Her Şey Senin İçin! — Cyberpunk: Edgerunners 2: Bir Sonraki Edgerunners Efsanesi",
-   "ozet": "Cyberpunk: Edgerunners 2, Night City’nin efsanelerden oluşan seçkin kulübüne katılan yeni bir dizi karakteri bizlerle tanıştırdı 🙌 “It’s All About You” serisinin bu bölümü, onlara duyduğunuz sevgiyi gözler önüne seriyor! Keyfini çıkarın! ✨ Siz biraz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852989830",
-   "tarih": 1795789226,
-   "kaynak": "Cyberpunk 2077",
-   "oyunId": 1091500,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "It’s All About You! — Cyberpunk: Edgerunners 2: The Next Edgerunners Legend",
-     "ozet": "Cyberpunk: Edgerunners 2 introduced us to a new range of characters who have joined Night City’s elite club of absolute legends 🙌 This episode of “It’s All About You” showcases your love for them! Enjoy! ✨ Are you something of a…"
-    },
-    "tr": {
-     "baslik": "Her Şey Senin İçin! — Cyberpunk: Edgerunners 2: Bir Sonraki Edgerunners Efsanesi",
-     "ozet": "Cyberpunk: Edgerunners 2, Night City’nin efsanelerden oluşan seçkin kulübüne katılan yeni bir dizi karakteri bizlerle tanıştırdı 🙌 “It’s All About You” serisinin bu bölümü, onlara duyduğunuz sevgiyi gözler önüne seriyor! Keyfini çıkarın! ✨ Siz biraz…"
-    },
-    "es": {
-     "baslik": "¡Todo gira en torno a ti! — Cyberpunk: Edgerunners 2: La próxima leyenda de Edgerunners",
-     "ozet": "«Cyberpunk: Edgerunners 2» nos ha presentado a una nueva hornada de personajes que se han unido al selecto club de leyendas absolutas de Night City 🙌 ¡Este episodio de «It’s All About You» pone de manifiesto el cariño que les tienes! ¡Disfrútalo! ✨ ¿Eres un poco…"
-    },
-    "pt": {
-     "baslik": "É tudo sobre você! — Cyberpunk: Edgerunners 2: A próxima lenda dos Edgerunners",
-     "ozet": "Cyberpunk: Edgerunners 2 nos apresentou um novo grupo de personagens que se juntaram ao seleto clube das lendas absolutas de Night City 🙌 Este episódio de “It’s All About You” mostra o quanto vocês os amam! Aproveitem! ✨ Você é meio que um…"
-    },
-    "de": {
-     "baslik": "Es dreht sich alles um dich! — Cyberpunk: Edgerunners 2: Die nächste Edgerunners-Legende",
-     "ozet": "„Cyberpunk: Edgerunners 2“ hat uns eine ganze Reihe neuer Charaktere vorgestellt, die nun zum elitären Kreis der absoluten Legenden von Night City gehören 🙌 Diese Folge von „It’s All About You“ zeigt, wie sehr ihr sie liebt! Viel Spaß! ✨ Seid ihr vielleicht so etwas wie…"
-    },
-    "fr": {
-     "baslik": "Tout tourne autour de toi ! — Cyberpunk : Edgerunners 2 : La prochaine légende des Edgerunners",
-     "ozet": "« Cyberpunk : Edgerunners 2 » nous a présenté une nouvelle brochette de personnages qui ont rejoint le club très fermé des légendes absolues de Night City 🙌 Cet épisode de « It’s All About You » met en avant l’amour que vous leur portez ! Profitez-en bien ! ✨ Êtes-vous plutôt du genre…"
-    },
-    "ru": {
-     "baslik": "Всё ради тебя! — «Киберпанк: Эджераннерс 2: Следующая легенда Эджераннерс»",
-     "ozet": "Второй сезон «Cyberpunk: Edgerunners» познакомил нас с новыми персонажами, которые вошли в элитный клуб абсолютных легенд Найт-Сити 🙌 В этом выпуске рубрики «It’s All About You» мы рассказываем о вашей любви к ним! Приятного просмотра! ✨ А вы, может быть, такой…"
     }
    },
    "ceviri": true
