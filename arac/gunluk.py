@@ -461,6 +461,17 @@ def main():
                       if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
+    try:
+        # Laptop YouTube kanallarının topluluk doğrulaması (oyun + laptop kart + ayar, 1080p, en az 2 cihaz)
+        lap = topluluk_kalibrasyon.laptop_dogrulamasi_kaydet(
+            _supabase_cagir("laptop_dogrulama_ozeti", {"p_en_az": topluluk_kalibrasyon.LAPTOP_EN_AZ_CIHAZ}))
+        lap_satiri = ("- Laptop kanal doğrulaması: Supabase'e ulaşılamadı, önceki sonuç korundu" if lap is None else
+                      "- Laptop kanal doğrulaması: " + (", ".join(
+                          f"{v.get('ad', a)}: {(v.get('topluluk') or {}).get('cakisma', 0)}/"
+                          f"{topluluk_kalibrasyon.KANAL_EN_AZ_CAKISMA} çakışma (topluluk), {v['durum']}"
+                          for a, v in lap.items()) or "laptop kanalı yok"))
+    except Exception as e:  # noqa: BLE001 - doğrulama oyun listesini durdurmamalı
+        lap_satiri = f"- Laptop kanal doğrulaması: yapılamadı ({e})"
     rapor = oyun_listesini_yaz(kalibrasyon_sonra=True)
     taninmayan_yeni = [x["ad"] for x in rapor["parcalar"] if x["durum"] == "taninmadi" and x["yeni"]]
 
@@ -490,6 +501,7 @@ def main():
         f"listede zaten olan: {ISTEK_RAPORU['zaten_var']}",
         kapak_satiri,
         kal_satiri,
+        lap_satiri,
         yt_olc_satiri,
         steam_satiri,
         pcgw_satiri,

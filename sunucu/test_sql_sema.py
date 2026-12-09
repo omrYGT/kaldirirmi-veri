@@ -12,7 +12,8 @@ import re
 import unittest
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
-SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql")
+SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql",
+        "guncelleme_v5_laptop_dogrulama.sql")
 
 
 def _yorumsuz(metin):

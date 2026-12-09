@@ -52,6 +52,21 @@ def fpsli_cevap(*fps):
                                           for i in range(len(kesitler))]}
 
 
+def blitzz_video(vid, baslik="Cyberpunk 2077 Update v2.5 | RTX 3050 & RTX 5050 Laptop – DLSS, Frame Generation",
+                  aciklama=None, sure=440):
+    """Benchmark Blitzz biçimi: kart başlık satırları, "▶️" işaretli zaman damgaları, çözünürlük bölümde değil
+    notta (1920×1080). 3050: Low, Medium (+ ölçekli Low DLSS Q, okunmaz); 5050: High, Ultra."""
+    if aciklama is None:
+        aciklama = "\n".join([
+            "Timestamps 🕜", "", "Rtx 3050 4GB Laptop", "",
+            "▶️ 0:00 – (3050) System Specs", "▶️ 0:15 – Low DLAA Native", "▶️ 1:35 – Medium DLAA Native",
+            "▶️ 2:55 – Low DLSS Q", "", "Rtx 5050 8GB Laptop", "",
+            "▶️ 4:00 – (5050) System Specs", "▶️ 4:20 – High DLAA Native", "▶️ 5:40 – Ultra DLAA Native", "",
+            "📌 General Notes:", "- Gameplay is benchmarked at 1920×1080 across both laptops."])
+    return {"id": vid, "snippet": {"title": baslik, "description": aciklama, "channelId": "UCAB89lnjc4d84tWcJ3T01gw"},
+            "contentDetails": {"duration": f"PT{sure // 60}M{sure % 60}S"}}
+
+
 class SahteYT(Y.YouTube):
     sayfalar, videolar, aramalar = [], {}, {}   # aramalar: {sorgu ya da (kanal, sorgu): [video kimlikleri]}
     kanal_sayfalari = {}                           # {kanal: sayfalar}; yoksa sayfalar
@@ -789,6 +804,48 @@ class Akis(unittest.TestCase):
             self.calistir(adet=1)
         self.assertEqual(self.oku("islenen", []), ["vc"], "önce kalibrasyonsuz ve sırası en önde olan Cok Populer seçilmeli")
 
+    # ---- laptop kanalı (Benchmark Blitzz): bölüm bölüm kart, TGP, iki kartlı videoda RTX 50 payı
+    BB = "UCAB89lnjc4d84tWcJ3T01gw"
+
+    def test_laptop_iki_kartli_video_pay_doluysa_3050_okunur_5050_yarin(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["bb"]], {"bb": blitzz_video("bb")}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 3, "yeni_nesil": 3})
+        Y._yaz(self.yollar["ayar"], {"kanallar": {self.BB: {"ad": "Benchmark Blitzz", "durum": "kontrol", "laptop": True,
+                                                            "topluluk": {"cakisma": 1, "medyan_fark": 0.04}}}})
+        with mock.patch.object(Y, "KANALLAR", {self.BB: "Benchmark Blitzz"}):
+            _, gem = self.calistir(adet=3)
+            self.assertEqual(len(gem.istekler), 1, "yalnız RTX 3050 grubu; RTX 5050 isteği pay dolu")
+            k = self.oku("olcumler", [])
+            self.assertEqual({(x["gpu"], x["tgp"], x["cozunurluk"]) for x in k}, {("RTX 3050 Laptop 4GB", 75, 1080)})
+            self.assertEqual(sorted(x["ayar"] for x in k), ["dusuk", "orta"])
+            self.assertEqual(self.oku("islenen", []), [], "yarım video bitmiş sayılmaz")
+            b = self.oku("butce", {})
+            self.assertEqual((b["yeni_nesil"], b["istek"], b["gpu_dagilim"]), (3, 4, {"yuksek": 1}))
+            self.assertIn("Kart: **RTX 3050 Laptop 4GB + RTX 5050 Laptop** (RTX 3050 Laptop 4GB: 75 W, "
+                          "RTX 5050 Laptop: 85 W) · _RTX 50 / RX 9000 bölümleri", self.rapor)
+            self.assertIn("Benchmark Blitzz: 1/3 çakışma (topluluk), medyan fark %4 · durum: kontrol", self.rapor)
+            ayar = self.oku("ayar", {})["kanallar"][self.BB]
+            self.assertEqual((ayar["laptop"], ayar["topluluk"]["cakisma"]), (True, 1), "YouTube FPS bunları silmez")
+            # ertesi kota günü: yalnız kalan RTX 5050 bölümleri, sonra video biter
+            b["tarih"] = "2026-01-01"
+            Y._yaz(self.yollar["butce"], b)
+            _, gem = self.calistir(adet=3)
+        self.assertEqual(len(gem.istekler), 1)
+        self.assertEqual([k_[0] for k_ in gem.istekler[0][1]], [265, 345], "kesit = başlangıç + 5 sn")
+        k = [x for x in self.oku("olcumler", []) if x["gpu"] == "RTX 5050 Laptop"]
+        self.assertEqual({(x["tgp"], x["ayar"]) for x in k}, {(85, "yuksek"), (85, "ultra")})
+        self.assertEqual(self.oku("islenen", []), ["bb"])
+        self.assertEqual(self.oku("butce", {})["yeni_nesil"], 1)
+
+    def test_laptop_listede_olmayan_oyun_butce_harcamadan_atlanir_istek_acilmaz(self):
+        SahteYT.sayfalar = [["ab"]]
+        SahteYT.videolar = {"ab": blitzz_video("ab", baslik="Astro Bot — Native PC Port | RTX 3050, RTX 5050 Laptop")}
+        with mock.patch.object(Y, "KANALLAR", {self.BB: "Benchmark Blitzz"}):
+            _, gem = self.calistir(adet=3)
+        self.assertEqual(gem.istekler, [])
+        self.assertEqual(self.oku("istenen", {}), {})
+        self.assertIn("oyun listede yok", self.rapor)
+
     # ---- ekran kartı önceliği: GTX 10/16, RTX 20/30... ×3; RTX 40 ×1.5; RTX 50 / RX 9000 ×0.5 ve günde en fazla 3 istek
     def kartli(self, vid, kart, oyun="Cyberpunk 2077"):
         return video(vid, baslik=f"{kart} | {oyun} - 1080p Low, Medium, High, Ultra")
@@ -1072,7 +1129,8 @@ class PopulerSecim(unittest.TestCase):
             Y._yaz(yol, {"kanallar": {"UCTRVJFBQxb-aCNzBQ--g4pg": {"durum": "kontrol"},
                                       "UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "kontrol"}}})
             self.assertEqual(Y.populer_kanallari(yol)[0], "UCYcVUqtQ0Bjl_h9qyWu969Q", "referans kanal her zaman önce")
-            self.assertEqual(set(Y.populer_kanallari(yol)[1:]), {"UCTRVJFBQxb-aCNzBQ--g4pg", "UCueyCLPsCxjk1ZwtAmu6Gvw"})
+            self.assertEqual(set(Y.populer_kanallari(yol)[1:]), {"UCTRVJFBQxb-aCNzBQ--g4pg", "UCueyCLPsCxjk1ZwtAmu6Gvw",
+                                                                 "UCAB89lnjc4d84tWcJ3T01gw"})
             Y._yaz(yol, {"kanallar": {"UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "dogrulandi"}}})
             self.assertEqual(Y.populer_kanallari(yol)[:2], ["UCYcVUqtQ0Bjl_h9qyWu969Q", "UCueyCLPsCxjk1ZwtAmu6Gvw"],
                              "doğrulanan kanal kontrol kanalından önce")
@@ -1611,6 +1669,57 @@ class GpuOnceligi(unittest.TestCase):
                                                   "RTX50/RX9000: 3/3 · CPU videosu (sınırsız): 2")
         self.assertEqual(Y.gpu_dagilim_satiri({}), "GPU dağılımı bugün: GTX/RTX20-30: 0, RTX40/RX7000: 0, "
                                                    "RTX50/RX9000: 0/3")
+
+
+class LaptopKanali(unittest.TestCase):
+    BB = "UCAB89lnjc4d84tWcJ3T01gw"
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.parcalar = Y._oku(os.path.join(kok, "yayin", "parcalar.json"), {})
+        cls.esl = Y.Eslestirici(Y._oku(os.path.join(kok, "yayin", "oyunlar.json"), []), cls.parcalar)
+
+    def plan(self, **k):
+        return Y.video_plani(blitzz_video("bb", **k), self.BB, self.esl, set())
+
+    def test_tablo_kartlari_parcalarda_laptop_ve_agirlik(self):
+        laptoplar = {g["ad"] for g in self.parcalar["gpu"] if g.get("laptop")}
+        for ad, _ in Y.KANAL_LAPTOP[self.BB].values():
+            self.assertIn(ad, laptoplar)
+        self.assertEqual(Y.gpu_sinifi("RTX 3050 Laptop 4GB"), "yuksek")
+        self.assertEqual(Y.gpu_sinifi("RTX 5050 Laptop"), "dusuk")
+
+    def test_iki_kartli_video_bolum_bolum_kart_tgp_ve_1080p(self):
+        p = self.plan()
+        self.assertEqual(p["durum"], "oku")
+        self.assertEqual(p["kartlar"], ["RTX 3050 Laptop 4GB", "RTX 5050 Laptop"])
+        self.assertEqual([(b["bas"], b["gpu"], b["tgp"], b["cozunurluk"], b["ayar"]) for b in p["uygun"]],
+                         [(15, "RTX 3050 Laptop 4GB", 75, 1080, "dusuk"), (95, "RTX 3050 Laptop 4GB", 75, 1080, "orta"),
+                          (260, "RTX 5050 Laptop", 85, 1080, "yuksek"), (340, "RTX 5050 Laptop", 85, 1080, "ultra")])
+        self.assertEqual([[b["bas"] for b in g] for g in p["gruplar"]], [[15, 95], [260, 340]],
+                         "bir istekte tek kart; yüksek ağırlıklı (3050) önce")
+        self.assertEqual(Y.gpu_agirligi(p), 3.0)
+        self.assertFalse(Y.yeni_nesil_mi(p), "yalnız 5050 istekleri sınıra girer")
+
+    def test_1920x1080_notu_yoksa_etiketsiz_bolum_okunmaz(self):
+        a = blitzz_video("bb")["snippet"]["description"].replace("1920×1080", "native resolution")
+        self.assertEqual(self.plan(aciklama=a)["durum"], "bitti")
+
+    def test_basliktaki_tek_kart_ve_aciklamadaki_test_sistemi(self):
+        a = "▶️ 0:15 – Low\n▶️ 1:35 – High\nTested at 1920x1080"
+        p = self.plan(baslik="Cyberpunk 2077 | RTX 5050 Laptop - Low vs High", aciklama=a, sure=200)
+        self.assertEqual({(b["gpu"], b["tgp"]) for b in p["uygun"]}, {("RTX 5050 Laptop", 85)})
+        self.assertTrue(Y.yeni_nesil_mi(p))
+        p = self.plan(baslik="Cyberpunk 2077 - Low vs High", aciklama=a + "\nSystem: ASUS TUF F15 (RTX 3050 4GB, 75W)",
+                      sure=200)
+        self.assertEqual({b["gpu"] for b in p["uygun"]}, {"RTX 3050 Laptop 4GB"})
+
+    def test_kart_yoksa_atlanir(self):
+        p = self.plan(baslik="Cyberpunk 2077 - Low vs High", aciklama="▶️ 0:15 – Low\n▶️ 1:35 – High\n1920x1080",
+                      sure=200)
+        self.assertEqual(p["durum"], "atla", "okunabilir bölüm var ama kart yok: atla (eşleştirme düzelirse tekrar)")
+        self.assertIn("ekran kartı bulunamadı", p["neden"])
 
 
 if __name__ == "__main__":

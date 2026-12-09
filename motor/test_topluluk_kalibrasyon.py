@@ -276,6 +276,68 @@ class KanalDogrulama(unittest.TestCase):
             self.assertEqual(os.path.getmtime(a), once - 100)
 
 
+class LaptopToplulukDogrulamasi(unittest.TestCase):
+    """Laptop kanalı: zWORMz'la çakışmaz; topluluk ortancasıyla (oyun + kart + ayar, 1080p, en az 2 cihaz)."""
+    BB, KART = "UCAB89lnjc4d84tWcJ3T01gw", "RTX 3050 Laptop 4GB"
+
+    def olcum(self, oyun, fps, ayar="yuksek", coz=1080):
+        return {"video": f"v{oyun}{ayar}{coz}", "bas": 10, "kanal": self.BB, "oyun_id": oyun, "gpu": self.KART,
+                "cpu": None, "cozunurluk": coz, "ayar": ayar, "olcekleme": "kapali", "fg": False, "rt": False,
+                "fps": fps, "durum": "otomatik", "tgp": 75}
+
+    def topluluk(self, carpan, cihaz=2):
+        return [{"oyun_id": 100 + i, "gpu": self.KART, "ayar": "yuksek", "fps": 60.0 * carpan, "cihaz_sayisi": cihaz}
+                for i in range(3)]
+
+    def olcumler(self):
+        return [self.olcum(100 + i, 60.0) for i in range(3)]
+
+    def test_siki_eslesme(self):
+        self.assertEqual(len(TK.topluluk_farklari(self.olcumler(), self.BB, self.topluluk(1.1))), 3)
+        self.assertEqual(TK.topluluk_farklari(self.olcumler(), self.BB, self.topluluk(1.0, cihaz=1)), [],
+                         "tek cihazlık grup sayılmaz")
+        farkli_ayar = [dict(r, ayar="dusuk") for r in self.topluluk(1.0)]
+        self.assertEqual(TK.topluluk_farklari(self.olcumler(), self.BB, farkli_ayar), [], "ayar seviyesi aynı olmalı")
+        self.assertEqual(TK.topluluk_farklari([self.olcum(100, 60.0, coz=1440)], self.BB, self.topluluk(1.0)), [])
+        baska_kart = [dict(r, gpu="RTX 3050 Laptop 6GB") for r in self.topluluk(1.0)]
+        self.assertEqual(TK.topluluk_farklari(self.olcumler(), self.BB, baska_kart), [])
+
+    def kaydet(self, topluluk, olcumler=None):
+        with tempfile.TemporaryDirectory() as d:
+            o, a = os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json")
+            json.dump(olcumler or self.olcumler(), open(o, "w", encoding="utf-8"))
+            json.dump({"kalibrasyona_kat": True, "kanallar": {
+                TK.REFERANS_KANAL: {"ad": "zWORMz Gaming", "durum": "dogrulandi", "referans": True},
+                self.BB: {"ad": "Benchmark Blitzz", "durum": "kontrol", "laptop": True}}}, open(a, "w", encoding="utf-8"))
+            sonuc = TK.laptop_dogrulamasi_kaydet(topluluk, o, a)
+            metin = open(a, encoding="utf-8").read()
+            return sonuc, json.loads(metin), metin
+
+    def test_3_cakisma_yuzde_15_altinda_dogrulanir_ve_k_ya_girer(self):
+        sonuc, ayar, metin = self.kaydet(self.topluluk(1.1))
+        k = ayar["kanallar"][self.BB]
+        self.assertEqual((k["durum"], k["laptop"], k["topluluk"]), ("dogrulandi", True,
+                                                                      {"cakisma": 3, "medyan_fark": 0.091}))
+        self.assertEqual(list(sonuc), [self.BB])
+        self.assertNotIn("66.0", metin, "topluluğun FPS değerleri depoya yazılmaz")
+        # doğrulanan laptop kanalı youtube_gruplari'nda (k) yer alır; durum ölçümlerden yeniden hesaplanınca korunur
+        self.assertEqual(TK.kanal_dogrulamasi(self.olcumler(), ayar["kanallar"])[self.BB]["durum"], "dogrulandi")
+
+    def test_az_cakisma_ya_da_buyuk_fark_kontrol(self):
+        self.assertEqual(self.kaydet(self.topluluk(1.2))[1]["kanallar"][self.BB]["durum"], "kontrol")
+        self.assertEqual(self.kaydet(self.topluluk(1.0)[:2])[1]["kanallar"][self.BB]["topluluk"]["cakisma"], 2)
+        self.assertEqual(self.kaydet(self.topluluk(1.0)[:2])[1]["kanallar"][self.BB]["durum"], "kontrol")
+
+    def test_supabase_yoksa_dokunulmaz(self):
+        sonuc, ayar, _ = self.kaydet(None)
+        self.assertIsNone(sonuc)
+        self.assertNotIn("topluluk", ayar["kanallar"][self.BB])
+
+    def test_laptop_olmayan_kanal_topluluk_yoluyla_dogrulanmaz(self):
+        d = TK.kanal_dogrulamasi(self.olcumler(), {self.BB: {"topluluk": {"cakisma": 5, "medyan_fark": 0.01}}})
+        self.assertEqual(d[self.BB]["durum"], "kontrol")
+
+
 class KilitSinirli(unittest.TestCase):
     """Oyunun FPS kilidinin %95'ine ulaşan ölçüm k'ya girmez, "kilit_sinirli" olarak ayrıca saklanır."""
     OYUN = {"id": 1, "oner": {"gpu": 50.0, "cpu": 50.0}, "min": {}, "fpsKilidi": 60}   # işlemci tavanı 200 FPS

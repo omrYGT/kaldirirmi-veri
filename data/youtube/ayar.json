@@ -2,6 +2,13 @@
  "_aciklama": "YouTube'dan okunan FPS'ler oyun katsayılarına katılsın mı? Gemini okumalarını videolarla karşılaştırıp doğru bulunca true yap.",
  "kalibrasyona_kat": true,
  "kanallar": {
+  "UCAB89lnjc4d84tWcJ3T01gw": {
+   "ad": "Benchmark Blitzz",
+   "durum": "kontrol",
+   "cakisma": 0,
+   "medyan_fark": null,
+   "laptop": true
+  },
   "UCTRVJFBQxb-aCNzBQ--g4pg": {
    "ad": "Tech Imperium",
    "durum": "kontrol",

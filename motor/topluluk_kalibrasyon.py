@@ -41,6 +41,11 @@ kartı + ayar (+ çözünürlük, ölçekleme, FG/RT) çakışmalarında referan
 fark %15'in altındaysa kanal "dogrulandi", değilse "kontrol"dür; "kontrol" kanalların ölçümleri k'ya girmez.
 Durum her hesapta ölçümlerden yeniden çıkarılır; data/youtube/ayar.json "kanallar" görünür kopyasıdır
 (youtube_fps.py yazar) ve "elle": "dogrulandi" | "kontrol" ile sabitlenebilir.
+Laptop kanalları ("laptop": true; ör. Benchmark Blitzz): referans kanal masaüstü kart kullandığı için çakışma
+olmaz. Bunların ikinci doğrulama yolu topluluktur: Günlük, Supabase "laptop_dogrulama_ozeti"nden (oyun + laptop
+kart + ayar, 1080p, ölçeklemesiz; en az 2 cihazın ortancası) kanalın aynı oyun + kart + ayar seviyesindeki
+1080p ölçümleriyle çakışmaları sayar. Eşik aynı: en az 3 çakışma, medyan fark %15'in altında. ayar.json'a sadece
+sonuç yazılır ("topluluk": {"cakisma", "medyan_fark"}); topluluğun FPS değerleri depoya hiç yazılmaz.
 """
 import datetime
 import json
@@ -296,6 +301,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
 REFERANS_KANAL = "UCYcVUqtQ0Bjl_h9qyWu969Q"   # zWORMz Gaming: okumaları videolarla elle doğrulanmış referans
 KANAL_FARK = 0.15            # çakışan ölçümlerde referansa medyan uzaklık bunun altındaysa kanal "dogrulandi"
 KANAL_EN_AZ_CAKISMA = 3      # karar için en az bu kadar oyun + kart + ayar çakışması
+LAPTOP_EN_AZ_CIHAZ = 2       # laptop kanalının topluluk çakışması: o oyun + kart + ayarda en az bu kadar cihaz
 
 
 def _cakisma_anahtari(k):
@@ -336,10 +342,20 @@ def kanal_dogrulamasi(olcumler, kanallar=None, adlar=None):
             farklar = [abs(_medyan(v) - ref[a]) / ref[a] for a, v in fpsler.get(kanal, {}).items() if a in ref]
             medyan = _medyan(farklar) if farklar else None
             durum = ("dogrulandi" if len(farklar) >= KANAL_EN_AZ_CAKISMA and medyan < KANAL_FARK else "kontrol")
+            if eski.get("laptop"):
+                # ikinci yol: topluluk çakışmaları (Günlük hesaplar; burada sadece sonucu korunur)
+                t = eski.get("topluluk") if isinstance(eski.get("topluluk"), dict) else {}
+                if (t.get("cakisma") or 0) >= KANAL_EN_AZ_CAKISMA and t.get("medyan_fark") is not None \
+                        and t["medyan_fark"] < KANAL_FARK:
+                    durum = "dogrulandi"
             if eski.get("elle") in ("dogrulandi", "kontrol"):
                 durum = kayit["elle"] = eski["elle"]
             kayit.update(durum=durum, cakisma=len(farklar),
                          medyan_fark=round(medyan, 3) if medyan is not None else None)
+            if eski.get("laptop"):
+                kayit["laptop"] = True
+                if isinstance(eski.get("topluluk"), dict):
+                    kayit["topluluk"] = eski["topluluk"]
         sonuc[kanal] = kayit
     return sonuc
 
@@ -358,6 +374,48 @@ def kanal_durumlarini_kaydet(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, adlar=None
             json.dump(ayar, f, ensure_ascii=False, indent=1)
             f.write("\n")
     return kanallar
+
+
+def topluluk_farklari(olcumler, kanal, topluluk, en_az=LAPTOP_EN_AZ_CIHAZ):
+    """Laptop kanalının ölçümleriyle topluluk ortancaları arasındaki göreli farklar (çakışma başına bir tane).
+    Sıkı eşleşme: oyun + kart + ayar seviyesi, 1080p, ölçekleme / FG / RT / DLSS 5 kapalı, topluluk grubunda en
+    az en_az cihaz. topluluk: laptop_dogrulama_ozeti satırları {oyun_id, gpu, ayar, fps, cihaz_sayisi}."""
+    tp = {(r.get("oyun_id"), r.get("gpu"), r.get("ayar")): float(r["fps"]) for r in topluluk or []
+          if (r.get("cihaz_sayisi") or 0) >= en_az and r.get("fps")}
+    fpsler = {}
+    for k in olcumler:
+        if (k.get("kanal") != kanal or k.get("tur") == "cpu" or not _cakisma_anahtari(k)
+                or k.get("cozunurluk") != 1080 or k.get("olcekleme") != "kapali" or k.get("fg") or k.get("rt")
+                or k.get("dlss5")):
+            continue
+        fpsler.setdefault((k["oyun_id"], k["gpu"], k["ayar"]), []).append(float(k["fps"]))
+    return [abs(_medyan(v) - tp[a]) / tp[a] for a, v in sorted(fpsler.items(), key=str) if a in tp]
+
+
+def laptop_dogrulamasi_kaydet(topluluk, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
+    """Günlük: "laptop": true kanallar için topluluk çakışmalarını ayar.json'a yazar (sadece sayı ve medyan fark)
+    ve durumu yeniden hesaplar. topluluk None (Supabase'e ulaşılamadı): dosyaya dokunulmaz, None döner.
+    Dönüş: {kanal: kayıt} (sadece laptop kanalları)."""
+    if topluluk is None:
+        return None
+    try:
+        ayar = json.load(open(ayar_yol, encoding="utf-8"))
+        olcumler = json.load(open(olcum_yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    kanallar = {a: dict(v) for a, v in (ayar.get("kanallar") or {}).items()}
+    for kanal, d in kanallar.items():
+        if d.get("laptop"):
+            f = topluluk_farklari(olcumler, kanal, topluluk)
+            m = _medyan(f) if f else None
+            d["topluluk"] = {"cakisma": len(f), "medyan_fark": round(m, 3) if m is not None else None}
+    yeni = kanal_dogrulamasi(olcumler, kanallar)
+    if yeni != ayar.get("kanallar"):
+        ayar["kanallar"] = yeni
+        with open(ayar_yol, "w", encoding="utf-8") as f:
+            json.dump(ayar, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    return {a: v for a, v in yeni.items() if v.get("laptop")}
 
 
 def dogrulanmis_kanallar(olcumler, kanallar=None):
