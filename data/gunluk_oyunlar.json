@@ -2049,5 +2049,115 @@
   "pop": 10.074,
   "eklenme": "2026-12-10",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2828020,
+  "ad": "Citystate Metropolis",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy",
+   "Free To Play",
+   "Early Access"
+  ],
+  "cikis_tarihi": "10 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828020/202d4765edcc3372f2a406cee58d38cc63139d5a/header.jpg?t=1796920160",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64 Bit / Windows 11\nProcessor: Intel i3-10300 / AMD Ryzen 5 3600\nMemory: 12 GB RAM\nGraphics: NVIDIA GTX 1060 (6GB) / AMD RX 5600XT (6GB)\nDirectX: Version 12\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit / Windows 11",
+     "islemci": "Intel i3-10300 / AMD Ryzen 5 3600",
+     "ram": "12 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1060 (6GB) / AMD RX 5600XT (6GB)",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64 Bit / Windows 11\nProcessor: Intel i5-12400 / AMD Ryzen 5 7600\nMemory: 16 GB RAM\nGraphics: NVIDIA RTX 3060ti (8GB) / AMD RX 6600 XT (8GB)\nDirectX: Version 12\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit / Windows 11",
+     "islemci": "Intel i5-12400 / AMD Ryzen 5 7600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA RTX 3060ti (8GB) / AMD RX 6600 XT (8GB)",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-10",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3164960,
+  "ad": "Hold The Mine",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "10 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 368,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164960/20f280140be264f93fc6d0caedb9638756e6243c/header_alt_assets_0.jpg?t=1796928468",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: TBD\nProcessor: TBD\nGraphics: TBD",
+    "alanlar": {
+     "isletim_sistemi": "TBD",
+     "islemci": "TBD",
+     "ekran_karti": "TBD"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: TBD\nProcessor: TBD\nGraphics: TBD",
+    "alanlar": {
+     "isletim_sistemi": "TBD",
+     "islemci": "TBD",
+     "ekran_karti": "TBD"
+    }
+   }
+  },
+  "pop": 9.098,
+  "eklenme": "2026-12-10",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2453660,
+  "ad": "Hoop Land",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "10 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 802,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2453660/header.jpg?t=1796925619",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 (SP1+), Windows 10 and Windows 11, 64-bit versions only.\nProcessor: X64 architecture with SSE2 instruction set support.\nMemory: 4 GB RAM\nGraphics: DX10, DX11, and DX12-capable GPUs.\nDirectX: Version 10\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 (SP1+), Windows 10 and Windows 11, 64-bit versions only.",
+     "islemci": "X64 architecture with SSE2 instruction set support.",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DX10, DX11, and DX12-capable GPUs.",
+     "directx": "Version 10",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.112,
+  "eklenme": "2026-12-10",
+  "kaynak": "gunluk"
  }
 ]

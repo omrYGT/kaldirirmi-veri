@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 4,
+  "sayi": 7,
   "tarih": "2026-12-10"
  },
  "oyunlar": {
@@ -3958,6 +3958,10 @@
    "sayfa": "Skullgirls 2nd Encore",
    "tarih": "2026-12-07"
   },
+  "2453660": {
+   "bulundu": false,
+   "tarih": "2026-12-10"
+  },
   "2456740": {
    "bulundu": true,
    "fg": [
@@ -4648,6 +4652,10 @@
    "sayfa": "100% Orange Juice!",
    "tarih": "2026-12-07"
   },
+  "2828020": {
+   "bulundu": false,
+   "tarih": "2026-12-10"
+  },
   "2828860": {
    "bulundu": true,
    "motor": "Unreal Engine 5",
@@ -5124,6 +5132,10 @@
    "motor": "Unity",
    "sayfa": "Schedule I",
    "tarih": "2026-12-07"
+  },
+  "3164960": {
+   "bulundu": false,
+   "tarih": "2026-12-10"
   },
   "317360": {
    "bulundu": true,

@@ -737,7 +737,47 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "2 GHc +"
+  },
+  {
+   "oyun": "Hold The Mine",
+   "id": 3164960,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "TBD"
+  },
+  {
+   "oyun": "Hold The Mine",
+   "id": 3164960,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "TBD"
+  },
+  {
+   "oyun": "Hold The Mine",
+   "id": 3164960,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "TBD"
+  },
+  {
+   "oyun": "Hold The Mine",
+   "id": 3164960,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "TBD"
+  },
+  {
+   "oyun": "Hoop Land",
+   "id": 2453660,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "X64 architecture with SSE2 instruction set support."
   }
  ],
- "okunamayan_toplam": 221
+ "okunamayan_toplam": 226
 }
