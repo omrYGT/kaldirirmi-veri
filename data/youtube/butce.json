@@ -1,23 +1,26 @@
 {
  "tarih": "2026-12-10",
- "saniye": 27,
+ "saniye": 311,
  "cpu_saniye": 0,
- "cpu_istek": 3,
- "istek": 5,
- "populer": 3,
+ "cpu_istek": 6,
+ "istek": 12,
+ "populer": 9,
  "populer_oyunlar": [
   1091500,
   1174180,
-  3932890
+  3932890,
+  381210
  ],
  "populer_kanal": {
   "1091500": "Testing Games",
   "1174180": "Testing Games",
-  "3932890": "Testing Games"
+  "3932890": "Testing Games",
+  "381210": "zWORMz Gaming"
  },
- "arama": 3,
+ "arama": 4,
  "yeni_nesil": 0,
  "gpu_dagilim": {
-  "cpu": 3
+  "cpu": 6,
+  "yuksek": 3
  }
 }
