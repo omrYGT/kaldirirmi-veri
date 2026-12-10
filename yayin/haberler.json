@@ -3,6 +3,307 @@
  "tarih": "2026-12-10",
  "haberler": [
   {
+   "id": "steam-1851729137114405",
+   "tur": "oyun",
+   "baslik": "Sıcak Bir Kış Geliyor ve Sezon Ortası Denge Ayarlamaları",
+   "ozet": "Merhaba, oyuncular: 10 Aralık’ta, hizmet kesintisi olmadan bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114405",
+   "tarih": 1796907647,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Cozy Winter Is Coming & Mid-Season Balance Adjustments",
+     "ozet": "Hello, operators: We'll be rolling out an update on 12/10 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the…"
+    },
+    "tr": {
+     "baslik": "Sıcak Bir Kış Geliyor ve Sezon Ortası Denge Ayarlamaları",
+     "ozet": "Merhaba, oyuncular: 10 Aralık’ta, hizmet kesintisi olmadan bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…"
+    },
+    "es": {
+     "baslik": "Se acerca un invierno acogedor y ajustes de equilibrio a mitad de temporada",
+     "ozet": "Hola, operadores: El 10 de diciembre lanzaremos una actualización sin interrupciones en el servicio. La jugabilidad y el emparejamiento no se verán afectados durante la actualización. Si experimentáis algún problema tras la actualización, reiniciad el juego para completar el…"
+    },
+    "pt": {
+     "baslik": "O inverno aconchegante está chegando e os ajustes de equilíbrio no meio da temporada",
+     "ozet": "Olá, jogadores: Estaremos lançando uma atualização no dia 10/12, sem interrupção no serviço. A jogabilidade e o emparelhamento não serão afetados durante a atualização. Se você encontrar algum problema após a atualização, reinicie o jogo para concluir o…"
+    },
+    "de": {
+     "baslik": "„Cozy Winter Is Coming“ & Anpassungen der Bilanz zur Saisonmitte",
+     "ozet": "Hallo, liebe Spieler: Am 10.12. werden wir ein Update ohne Ausfallzeiten bereitstellen. Das Gameplay und das Matchmaking werden während des Updates nicht beeinträchtigt. Sollten nach dem Update Probleme auftreten, startet das Spiel bitte neu, um den Vorgang abzuschließen…"
+    },
+    "fr": {
+     "baslik": "« Un hiver douillet s'annonce » et ajustements de l'équilibre en milieu de saison",
+     "ozet": "Bonjour à tous les opérateurs : nous allons déployer une mise à jour le 10 décembre sans interruption de service. Le gameplay et le matchmaking ne seront pas affectés pendant la mise à jour. Si vous rencontrez des problèmes après la mise à jour, veuillez redémarrer le jeu pour terminer la…"
+    },
+    "ru": {
+     "baslik": "«Уютная зима» приближается и корректировки баланса в середине сезона",
+     "ozet": "Здравствуйте, игроки! 10 декабря мы проведем обновление без остановки серверов. Обновление не повлияет на игровой процесс и подбор игроков. Если после обновления у вас возникнут какие-либо проблемы, пожалуйста, перезапустите игру, чтобы завершить…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137114402",
+   "tur": "oyun",
+   "baslik": "Yok Etmenin Kanatları: 8.0.1",
+   "ozet": "Kaptan Morris, Marfark’ta “Yönetilen Demokrasi”nin zorlukla yeniden tesis edildiğini bildirmek üzere buraya geldi; ancak Vernen Wells ve Bekvam III’teki mega şehirlerimiz hâlâ alevler içinde! Otomaton donanmasının kuşatması altındaki vatandaşlar, Helldivers’ı çağırıyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114402",
+   "tarih": 1796907643,
+   "kaynak": "HELLDIVERS™ 2",
+   "oyunId": 553850,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Wings of Annihilation: 8.0.1",
+     "ozet": "Release Captain Morris here to report that Managed Democracy is tenuously restored on Marfark but our megacities on Vernen Wells and Bekvam III still burn! Citizens under siege by the Automaton armada call for the Helldivers…"
+    },
+    "tr": {
+     "baslik": "Yok Etmenin Kanatları: 8.0.1",
+     "ozet": "Kaptan Morris, Marfark’ta “Yönetilen Demokrasi”nin zorlukla yeniden tesis edildiğini bildirmek üzere buraya geldi; ancak Vernen Wells ve Bekvam III’teki mega şehirlerimiz hâlâ alevler içinde! Otomaton donanmasının kuşatması altındaki vatandaşlar, Helldivers’ı çağırıyor…"
+    },
+    "es": {
+     "baslik": "Alas de la Aniquilación: 8.0.1",
+     "ozet": "El capitán Morris se pone en contacto para informar de que la «democracia controlada» se ha restablecido de forma precaria en Marfark, ¡pero nuestras megaciudades de Vernen Wells y Bekvam III siguen en llamas! Los ciudadanos, sitiados por la armada de autómatas, piden la ayuda de los Helldivers…"
+    },
+    "pt": {
+     "baslik": "Asas da Aniquilação: 8.0.1",
+     "ozet": "O Capitão Morris entra em contato para informar que a Democracia Controlada foi restaurada de forma precária em Marfark, mas nossas megacidades em Vernen Wells e Bekvam III ainda estão em chamas! Os cidadãos sitiados pela armada dos Autômatos clamam pela ajuda dos Helldivers…"
+    },
+    "de": {
+     "baslik": "Wings of Annihilation: 8.0.1",
+     "ozet": "Captain Morris meldet sich hier, um zu berichten, dass die „Managed Democracy“ auf Marfark zwar notdürftig wiederhergestellt wurde, unsere Megastädte auf Vernen Wells und Bekvam III jedoch weiterhin in Flammen stehen! Die Bürger, die von der Automaton-Armada belagert werden, rufen nach den Helldivers…"
+    },
+    "fr": {
+     "baslik": "Wings of Annihilation : 8.0.1",
+     "ozet": "Le capitaine Morris intervient ici pour signaler que la « démocratie contrôlée » a été rétablie de justesse sur Marfark, mais que nos mégapoles de Vernen Wells et Bekvam III sont toujours en proie aux flammes ! Les citoyens assiégés par l’armada des Automates appellent à l’aide les Helldivers…"
+    },
+    "ru": {
+     "baslik": "«Крылья уничтожения»: 8.0.1",
+     "ozet": "Капитан Моррис сообщает, что на Марфарке «Управляемая демократия» с трудом восстановлена, но наши мегаполисы на Вернен-Уэллс и Беквам III по-прежнему горят! Граждане, осажденные армадой автоматонов, взывают к «Хеллдайверам»…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137114246",
+   "tur": "oyun",
+   "baslik": "Ön sipariş: VBCI/T40",
+   "ozet": "Bugün, 40 mm top ve “ateşle ve unut” füzeleriyle donatılmış VBCI Mark II IFV prototipi için ön siparişler başladı! VBCI/T40 Ön Sipariş - VBCI/T40 Paketi Steam üzerinden Gaijin Store’a ulaşmak için oyun içi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114246",
+   "tarih": 1796904238,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Pre-order: VBCI/T40",
+     "ozet": "Today, pre-orders for a prototype of the VBCI Mark II IFV have started, equipped with a 40 mm cannon and fire and forget missiles! VBCI/T40 Pre-order - VBCI/T40 Pack To get to the Gaijin Store through Steam, go to the in-game…"
+    },
+    "tr": {
+     "baslik": "Ön sipariş: VBCI/T40",
+     "ozet": "Bugün, 40 mm top ve “ateşle ve unut” füzeleriyle donatılmış VBCI Mark II IFV prototipi için ön siparişler başladı! VBCI/T40 Ön Sipariş - VBCI/T40 Paketi Steam üzerinden Gaijin Store’a ulaşmak için oyun içi…"
+    },
+    "es": {
+     "baslik": "Reserva: VBCI/T40",
+     "ozet": "¡Hoy han comenzado los pedidos anticipados de un prototipo del vehículo de combate de infantería (VCI) VBCI Mark II, equipado con un cañón de 40 mm y misiles «disparar y olvidar»! Pedido anticipado del VBCI/T40 - Paquete VBCI/T40. Para acceder a la tienda de Gaijin a través de Steam, ve a la sección del juego…"
+    },
+    "pt": {
+     "baslik": "Pré-venda: VBCI/T40",
+     "ozet": "Hoje começaram as pré-vendas de um protótipo do veículo de combate de infantaria (IFV) VBCI Mark II, equipado com um canhão de 40 mm e mísseis do tipo “disparar e esquecer”! Pré-venda do VBCI/T40 – Pacote VBCI/T40 Para acessar a Loja Gaijin pelo Steam, vá até a seção no jogo…"
+    },
+    "de": {
+     "baslik": "Vorbestellung: VBCI/T40",
+     "ozet": "Ab heute können Vorbestellungen für einen Prototyp des Schützenpanzers VBCI Mark II aufgegeben werden, der mit einer 40-mm-Kanone und „Fire-and-Forget“-Raketen ausgestattet ist! VBCI/T40-Vorbestellung – VBCI/T40-Paket Um über Steam zum Gaijin Store zu gelangen, geht im Spiel auf…"
+    },
+    "fr": {
+     "baslik": "Précommande : VBCI/T40",
+     "ozet": "Les précommandes d'un prototype du véhicule de combat d'infanterie VBCI Mark II, équipé d'un canon de 40 mm et de missiles « tir et oublie », ont commencé aujourd'hui ! Précommande VBCI/T40 - Pack VBCI/T40 Pour accéder à la boutique Gaijin via Steam, rendez-vous dans le jeu…"
+    },
+    "ru": {
+     "baslik": "Предзаказ: VBCI/T40",
+     "ozet": "Сегодня начался прием предзаказов на прототип БМП VBCI Mark II, оснащенный 40-мм пушкой и ракетами типа «выстрелил и забыл»! Предзаказ VBCI/T40 — набор VBCI/T40. Чтобы перейти в магазин Gaijin Store через Steam, откройте в игре…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137114087",
+   "tur": "oyun",
+   "baslik": "AH-64DJP (AT), YAH-64’ün Yarışmayı Kazanmasının Yıldönümü Nedeniyle Geri Dönüyor!",
+   "ozet": "Cheyenne projesinin iptal edilmesinin ardından, ABD Kara Kuvvetleri, Gelişmiş Saldırı Helikopteri geliştirilmesi için bir ihale duyurdu. İki tasarım final aşamasına ulaştı: Bell firmasının YAH-63’ü ve Hughes firmasının YAH-64’ü. Aralık ayında…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114087",
+   "tarih": 1796900783,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "The AH-64DJP (AT) Returns for the Anniversary of the YAH-64’s Competition Win!",
+     "ozet": "Following the cancellation of the Cheyenne project, the U.S. Army announced a competition to develop an Advanced Attack Helicopter. Two designs reached the final stage: the YAH-63 from Bell and the YAH-64 from Hughes. On December…"
+    },
+    "tr": {
+     "baslik": "AH-64DJP (AT), YAH-64’ün Yarışmayı Kazanmasının Yıldönümü Nedeniyle Geri Dönüyor!",
+     "ozet": "Cheyenne projesinin iptal edilmesinin ardından, ABD Kara Kuvvetleri, Gelişmiş Saldırı Helikopteri geliştirilmesi için bir ihale duyurdu. İki tasarım final aşamasına ulaştı: Bell firmasının YAH-63’ü ve Hughes firmasının YAH-64’ü. Aralık ayında…"
+    },
+    "es": {
+     "baslik": "¡El AH-64DJP (AT) vuelve con motivo del aniversario de la victoria del YAH-64 en el concurso!",
+     "ozet": "Tras la cancelación del proyecto Cheyenne, el Ejército de los Estados Unidos convocó un concurso para desarrollar un helicóptero de ataque avanzado. Dos diseños llegaron a la fase final: el YAH-63 de Bell y el YAH-64 de Hughes. En diciembre…"
+    },
+    "pt": {
+     "baslik": "O AH-64DJP (AT) retorna para comemorar o aniversário da vitória do YAH-64 na competição!",
+     "ozet": "Após o cancelamento do projeto Cheyenne, o Exército dos EUA anunciou um concurso para o desenvolvimento de um helicóptero de ataque avançado. Dois projetos chegaram à fase final: o YAH-63, da Bell, e o YAH-64, da Hughes. Em dezembro…"
+    },
+    "de": {
+     "baslik": "Der AH-64DJP (AT) kehrt zum Jahrestag des Wettbewerbserfolgs des YAH-64 zurück!",
+     "ozet": "Nach der Einstellung des Cheyenne-Projekts schrieb die US-Armee einen Wettbewerb zur Entwicklung eines modernen Kampfhubschraubers aus. Zwei Entwürfe schafften es in die Endrunde: der YAH-63 von Bell und der YAH-64 von Hughes. Am Dezember…"
+    },
+    "fr": {
+     "baslik": "L'AH-64DJP (AT) fait son retour à l'occasion de l'anniversaire de la victoire du YAH-64 au concours !",
+     "ozet": "À la suite de l'annulation du projet Cheyenne, l'armée américaine a lancé un appel d'offres pour la mise au point d'un hélicoptère d'attaque de nouvelle génération. Deux modèles ont atteint la phase finale : le YAH-63 de Bell et le YAH-64 de Hughes. En décembre…"
+    },
+    "ru": {
+     "baslik": "AH-64DJP (AT) возвращается к годовщине победы YAH-64 в конкурсе!",
+     "ozet": "После закрытия проекта «Шайенн» Армия США объявила конкурс на разработку усовершенствованного ударного вертолёта. На финальный этап вышли два проекта: YAH-63 от компании «Белл» и YAH-64 от компании «Хьюз». В декабре…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137113923",
+   "tur": "oyun",
+   "baslik": "11.5. Sezon: Dracula Kadroya Katılıyor // Dev Vision 24. Sayı | Marvel Rivals",
+   "ozet": "Guangguang ve Zhiyong, Dev Vision 24. Bölüm: Dracula Kadroya Katılıyor! 🦇 ile geri döndü! En sevdiğimiz ikili, 11 Aralık (UTC) tarihinde Sezon 11.5 ile gelecek en yeni içerikleri anlatırken siz de arkanıza yaslanıp rahatlayın! Kış temalı…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113923",
+   "tarih": 1796897641,
+   "kaynak": "Marvel Rivals",
+   "oyunId": 2767030,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Season 11.5: Dracula Joins the Roster // Dev Vision Vol. 24 | Marvel Rivals",
+     "ozet": "Guangguang and Zhiyong are back for Dev Vision Vol. 24: Dracula Joins the Roster! 🦇 Kick back and relax as our favorite duo dishes out all the newest content arriving on December 11 (UTC) with Season 11.5! From winter-themed…"
+    },
+    "tr": {
+     "baslik": "11.5. Sezon: Dracula Kadroya Katılıyor // Dev Vision 24. Sayı | Marvel Rivals",
+     "ozet": "Guangguang ve Zhiyong, Dev Vision 24. Bölüm: Dracula Kadroya Katılıyor! 🦇 ile geri döndü! En sevdiğimiz ikili, 11 Aralık (UTC) tarihinde Sezon 11.5 ile gelecek en yeni içerikleri anlatırken siz de arkanıza yaslanıp rahatlayın! Kış temalı…"
+    },
+    "es": {
+     "baslik": "Temporada 11.5: Drácula se une al plantel // Dev Vision, n.º 24 | Marvel Rivals",
+     "ozet": "¡Guangguang y Zhiyong vuelven con el episodio n.º 24 de Dev Vision: «¡Drácula se une al plantel!» 🦇 ¡Ponte cómodo y relájate mientras nuestro dúo favorito nos desvela todas las novedades que llegarán el 11 de diciembre (UTC) con la temporada 11.5! Desde contenido con temática invernal…"
+    },
+    "pt": {
+     "baslik": "Temporada 11.5: Drácula entra para o elenco // Visão dos Desenvolvedores, vol. 24 | Marvel Rivals",
+     "ozet": "Guangguang e Zhiyong estão de volta para o Dev Vision Vol. 24: Drácula entra para o elenco! 🦇 Sente-se e relaxe enquanto nossa dupla favorita apresenta todas as novidades que chegam no dia 11 de dezembro (UTC) com a Temporada 11.5! Desde conteúdos com tema de inverno…"
+    },
+    "de": {
+     "baslik": "Staffel 11.5: Dracula wird Teil des Teams // Dev Vision, Ausgabe 24 | Marvel Rivals",
+     "ozet": "Guangguang und Zhiyong sind zurück in „Dev Vision“, Folge 24: Dracula stößt zum Kader hinzu! 🦇 Lehnt euch zurück und entspannt euch, während unser Lieblingsduo euch alle brandneuen Inhalte vorstellt, die am 11. Dezember (UTC) mit Saison 11.5 erscheinen! Von winterlichen…"
+    },
+    "fr": {
+     "baslik": "Saison 11.5 : Dracula rejoint l'équipe // Dev Vision n° 24 | Marvel Rivals",
+     "ozet": "Guangguang et Zhiyong sont de retour pour le Dev Vision n° 24 : Dracula rejoint l'équipe ! 🦇 Installez-vous confortablement et détendez-vous tandis que notre duo préféré vous dévoile toutes les nouveautés qui arriveront le 11 décembre (UTC) avec la saison 11.5 ! Des contenus sur le thème de l'hiver…"
+    },
+    "ru": {
+     "baslik": "Сезон 11.5: Дракула пополняет состав // «Видение разработчиков», выпуск 24 | Marvel Rivals",
+     "ozet": "Гуангуан и Чжиюн возвращаются в выпуске Dev Vision № 24: «Дракула пополняет состав»! 🦇 Устройтесь поудобнее и расслабьтесь, пока наш любимый дуэт рассказывает обо всех новинках, которые появятся 11 декабря (UTC) вместе с 11.5 сезоном! Начиная с зимней тематики…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137113922",
+   "tur": "oyun",
+   "baslik": "Marvel Rivals Sürüm 20261211 Güncelleme Notları - 11.5. Sezon Başlıyor!",
+   "ozet": "Selamlar, Rakipler! 11.5. Sezonda, Vampirlerin Efendisi’nin bizzat geri dönüşüne tanık olurken, ebedi gece bir kez daha çöküyor! Bu güncelleme, 11 Aralık 2026 tarihinde saat 09:00:00 (UTC) ‘da başlayacak ve tahmini bakım süresi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113922",
+   "tarih": 1796897622,
+   "kaynak": "Marvel Rivals",
+   "oyunId": 2767030,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Marvel Rivals Version 20261211 Patch Notes - Season 11.5 Begins!",
+     "ozet": "Greetings, Rivals! In Season 11.5, the eternal night descends once more as we witness the return of the Lord of the Vampires himself! This update begins on December 11th, 2026, at 09 : 00 : 00 (UTC) , with estimated maintenance…"
+    },
+    "tr": {
+     "baslik": "Marvel Rivals Sürüm 20261211 Güncelleme Notları - 11.5. Sezon Başlıyor!",
+     "ozet": "Selamlar, Rakipler! 11.5. Sezonda, Vampirlerin Efendisi’nin bizzat geri dönüşüne tanık olurken, ebedi gece bir kez daha çöküyor! Bu güncelleme, 11 Aralık 2026 tarihinde saat 09:00:00 (UTC) ‘da başlayacak ve tahmini bakım süresi…"
+    },
+    "es": {
+     "baslik": "Notas del parche de Marvel Rivals, versión 20261211: ¡Comienza la temporada 11.5!",
+     "ozet": "¡Saludos, rivales! En la temporada 11.5, la noche eterna vuelve a cernirse sobre nosotros y asistimos al regreso del mismísimo Señor de los Vampiros. Esta actualización comienza el 11 de diciembre de 2026 a las 09:00:00 (UTC), con un mantenimiento estimado…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização do Marvel Rivals, versão 20261211 – Começa a 11ª temporada e meia!",
+     "ozet": "Saudações, rivais! Na Temporada 11.5, a noite eterna volta a se instalar enquanto testemunhamos o retorno do próprio Senhor dos Vampiros! Esta atualização começa no dia 11 de dezembro de 2026, às 09:00:00 (UTC), com manutenção prevista…"
+    },
+    "de": {
+     "baslik": "Marvel Rivals Version 20261211 – Patch-Hinweise – Saison 11.5 beginnt!",
+     "ozet": "Seid gegrüßt, Rivalen! In Saison 11.5 bricht erneut die ewige Nacht herein, während wir die Rückkehr des Fürsten der Vampire höchstpersönlich miterleben! Dieses Update beginnt am 11. Dezember 2026 um 09:00:00 Uhr (UTC), mit voraussichtlichen Wartungsarbeiten…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261211 - Début de la saison 11.5 !",
+     "ozet": "Bonjour à tous, rivaux ! Dans la saison 11.5, la nuit éternelle s'abat une nouvelle fois sur nous, alors que nous assistons au retour du Seigneur des vampires en personne ! Cette mise à jour débutera le 11 décembre 2026 à 09 h 00 min 00 s (UTC), avec une maintenance prévue…"
+    },
+    "ru": {
+     "baslik": "Marvel Rivals, версия 20261211: список изменений — старт 11.5 сезона!",
+     "ozet": "Привет, соперники! В сезоне 11.5 вновь наступает вечная ночь, и мы становимся свидетелями возвращения самого Повелителя вампиров! Это обновление начнётся 11 декабря 2026 года в 09:00:00 (UTC), с ориентировочным временем технического обслуживания…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137113873",
+   "tur": "oyun",
+   "baslik": "Jingle Blast, 12.7.0 güncellemesiyle yayında!",
+   "ozet": "KIZAK ZAMANI! Blast Off geri döndü, artık 6'ya 6 olarak! 12 yarışmacı, ilk kez karla kaplanan Starlight Hollow'un gökyüzüne yükseliyor ve her çatı, sokak ve donmuş nehri havada patlamalarla dolu bir ortama dönüştürüyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113873",
+   "tarih": 1796896841,
+   "kaynak": "THE FINALS",
+   "oyunId": 2073850,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Jingle Blast is live with update 12.7.0!",
+     "ozet": "IT'S TIME TO SLEIGH! Blast Off is back, now in 6v6! 12 Contestants take to the skies over Starlight Hollow , covered in snow for the first time , turning every rooftop, street and frozen river into an explosive mid-air…"
+    },
+    "tr": {
+     "baslik": "Jingle Blast, 12.7.0 güncellemesiyle yayında!",
+     "ozet": "KIZAK ZAMANI! Blast Off geri döndü, artık 6'ya 6 olarak! 12 yarışmacı, ilk kez karla kaplanan Starlight Hollow'un gökyüzüne yükseliyor ve her çatı, sokak ve donmuş nehri havada patlamalarla dolu bir ortama dönüştürüyor…"
+    },
+    "es": {
+     "baslik": "¡Ya está disponible la versión 12.7.0 de Jingle Blast!",
+     "ozet": "¡ES HORA DE LANZARSE! ¡Vuelve «Blast Off», ahora en formato 6 contra 6! Doce concursantes surcan los cielos de Starlight Hollow, cubierto de nieve por primera vez, convirtiendo cada tejado, cada calle y cada río helado en un explosivo escenario en el aire…"
+    },
+    "pt": {
+     "baslik": "O Jingle Blast já está no ar com a atualização 12.7.0!",
+     "ozet": "É HORA DE ARRASAR! O Blast Off está de volta, agora no modo 6x6! 12 competidores voam pelos céus de Starlight Hollow, coberta de neve pela primeira vez, transformando cada telhado, rua e rio congelado em uma batalha explosiva no ar…"
+    },
+    "de": {
+     "baslik": "„Jingle Blast“ ist mit dem Update 12.7.0 jetzt live!",
+     "ozet": "ES IST ZEIT FÜR EINE RASANTE FAHRT! „Blast Off“ ist zurück – jetzt im 6-gegen-6-Modus! 12 Teilnehmer erheben sich in die Lüfte über Starlight Hollow, das zum ersten Mal schneebedeckt ist, und verwandeln jedes Dach, jede Straße und jeden zugefrorenen Fluss in ein explosives Spektakel in der Luft…"
+    },
+    "fr": {
+     "baslik": "Jingle Blast est désormais disponible avec la mise à jour 12.7.0 !",
+     "ozet": "C'EST L'HEURE DE FAIRE DES FOLIES ! Blast Off est de retour, désormais en mode 6 contre 6 ! 12 participants s'élancent dans les airs au-dessus de Starlight Hollow, recouverte de neige pour la première fois, transformant chaque toit, chaque rue et chaque rivière gelée en un champ de bataille explosif en plein ciel…"
+    },
+    "ru": {
+     "baslik": "Jingle Blast вышел в эфир с обновлением 12.7.0!",
+     "ozet": "ВРЕМЯ ВЫХОДИТЬ НА ЛЬД! «Blast Off» возвращается — теперь в формате 6 на 6! 12 участников взмывают в небо над Старлайт-Холлоу, впервые покрытым снегом, превращая каждую крышу, улицу и замерзшую реку в взрывоопасную арену в воздухе…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137113431",
    "tur": "oyun",
    "baslik": "Güncelleme",
@@ -4855,305 +5156,6 @@
     "ru": {
      "baslik": "Отчет о работе картографической службы — Обновление 44.2",
      "ozet": "Ознакомьтесь с полным текстом объявления здесь!"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853002005",
-   "tur": "oyun",
-   "baslik": "Aralık 2026 Mağaza Güncellemesi",
-   "ozet": "Duyurunun tamamını buradan okuyun!",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002005",
-   "tarih": 1796104802,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "December Store Update 2026",
-     "ozet": "Read the full announcement here!"
-    },
-    "tr": {
-     "baslik": "Aralık 2026 Mağaza Güncellemesi",
-     "ozet": "Duyurunun tamamını buradan okuyun!"
-    },
-    "es": {
-     "baslik": "Novedades de la tienda de diciembre de 2026",
-     "ozet": "¡Lee aquí el comunicado completo!"
-    },
-    "pt": {
-     "baslik": "Atualização da loja de dezembro de 2026",
-     "ozet": "Leia o comunicado completo aqui!"
-    },
-    "de": {
-     "baslik": "Laden-Update Dezember 2026",
-     "ozet": "Lesen Sie hier die vollständige Ankündigung!"
-    },
-    "fr": {
-     "baslik": "Actualités du magasin – décembre 2026",
-     "ozet": "Lisez l'annonce complète ici !"
-    },
-    "ru": {
-     "baslik": "Новости магазина за декабрь 2026 года",
-     "ozet": "Ознакомьтесь с полным текстом объявления здесь!"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853001716",
-   "tur": "oyun",
-   "baslik": "Tesis Duyurusu 1.0.3: Türkçe",
-   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.3 Sayın Envanter Sorumlusu, çalışma talimatlarınız artık Türkçe olarak da mevcuttur. Yeni Dil: Türkçe [*] Playrooms artık tamamen Türkçe olarak oynanabilir…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853001716",
-   "tarih": 1796096477,
-   "kaynak": "Playrooms",
-   "oyunId": 5037510,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Facility Notice 1.0.3: Turkish",
-     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.3 Dear Inventory Associate, your work instructions are now also available in Turkish. New Language: Turkish (Türkçe) [*] Playrooms is now fully playable in Turkish…"
-    },
-    "tr": {
-     "baslik": "Tesis Duyurusu 1.0.3: Türkçe",
-     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.3 Sayın Envanter Sorumlusu, çalışma talimatlarınız artık Türkçe olarak da mevcuttur. Yeni Dil: Türkçe [*] Playrooms artık tamamen Türkçe olarak oynanabilir…"
-    },
-    "es": {
-     "baslik": "Aviso sobre las instalaciones 1.0.3: turco",
-     "ozet": "De: Gestión de instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.3 Estimado responsable de inventario: tus instrucciones de trabajo ya están disponibles también en turco. Nuevo idioma: turco (Türkçe) [*] Ahora se puede jugar a «Playrooms» íntegramente en turco…"
-    },
-    "pt": {
-     "baslik": "Aviso da Instituição 1.0.3: Turco",
-     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.3 Prezado(a) Colaborador(a) de Estoque, suas instruções de trabalho agora também estão disponíveis em turco. Novo idioma: Turco (Türkçe) [*] O “Playrooms” agora pode ser jogado integralmente em turco…"
-    },
-    "de": {
-     "baslik": "Hinweis zur Einrichtung 1.0.3: Türkisch",
-     "ozet": "Von: Facility Management Betreff: Wartungsarbeiten, Version 1.0.3 Sehr geehrte Mitarbeiterin, sehr geehrter Mitarbeiter der Bestandsverwaltung, Ihre Arbeitsanweisungen sind nun auch auf Türkisch verfügbar. Neue Sprache: Türkisch (Türkçe) [*] „Playrooms“ ist nun vollständig auf Türkisch spielbar…"
-    },
-    "fr": {
-     "baslik": "Avis concernant les installations 1.0.3 : turc",
-     "ozet": "De : Gestion des installations Objet : Travaux de maintenance, version 1.0.3 Cher collaborateur chargé de l'inventaire, vos consignes de travail sont désormais également disponibles en turc. Nouvelle langue : turc (Türkçe) [*] Playrooms est désormais entièrement jouable en turc…"
-    },
-    "ru": {
-     "baslik": "Уведомление об объекте 1.0.3: турецкий язык",
-     "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.3 Уважаемый сотрудник отдела инвентаризации! Ваши рабочие инструкции теперь доступны также на турецком языке. Новый язык: турецкий (Türkçe) [*] Игра «Playrooms» теперь полностью доступна на турецком языке…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "nvidia-621.47",
-   "tur": "surucu",
-   "baslik": "NVIDIA yeni Game Ready sürücüsünü yayınladı: 621.47",
-   "ozet": "updates supporting DLSS, RTX technologies includi için hazırlanmış yeni sürücü. GeForce Experience ya da NVIDIA uygulamasından ya da NVIDIA'nın sitesinden indirebilirsin.",
-   "url": "https://www.nvidia.com/en-us/drivers/details/288950/",
-   "tarih": 1796083200,
-   "kaynak": "NVIDIA",
-   "marka": "NVIDIA",
-   "dil": "tr",
-   "orijinal": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "NVIDIA yeni Game Ready sürücüsünü yayınladı: 621.47",
-     "ozet": "updates supporting DLSS, RTX technologies includi için hazırlanmış yeni sürücü. GeForce Experience ya da NVIDIA uygulamasından ya da NVIDIA'nın sitesinden indirebilirsin."
-    },
-    "en": {
-     "baslik": "NVIDIA released a new Game Ready driver: 621.47",
-     "ozet": "New driver optimized for updates supporting DLSS, RTX technologies includi. Download it from the NVIDIA app, GeForce Experience or NVIDIA's website."
-    },
-    "es": {
-     "baslik": "NVIDIA lanza un nuevo controlador Game Ready: 621.47",
-     "ozet": "Nuevo controlador optimizado para updates supporting DLSS, RTX technologies includi. Descárgalo desde la aplicación NVIDIA, GeForce Experience o la web de NVIDIA."
-    },
-    "pt": {
-     "baslik": "NVIDIA lança novo driver Game Ready: 621.47",
-     "ozet": "Novo driver otimizado para updates supporting DLSS, RTX technologies includi. Baixe pelo app da NVIDIA, pelo GeForce Experience ou pelo site da NVIDIA."
-    },
-    "de": {
-     "baslik": "NVIDIA veröffentlicht neuen Game Ready-Treiber: 621.47",
-     "ozet": "Neuer Treiber, optimiert für updates supporting DLSS, RTX technologies includi. Download über die NVIDIA App, GeForce Experience oder die NVIDIA-Website."
-    },
-    "fr": {
-     "baslik": "NVIDIA publie un nouveau pilote Game Ready : 621.47",
-     "ozet": "Nouveau pilote optimisé pour updates supporting DLSS, RTX technologies includi. Téléchargez-le via l'application NVIDIA, GeForce Experience ou le site de NVIDIA."
-    },
-    "ru": {
-     "baslik": "NVIDIA выпустила новый драйвер Game Ready: 621.47",
-     "ozet": "Новый драйвер, оптимизированный для updates supporting DLSS, RTX technologies includi. Скачать его можно в приложении NVIDIA, GeForce Experience или на сайте NVIDIA."
-    }
-   }
-  },
-  {
-   "id": "steam-1850460853000827",
-   "tur": "oyun",
-   "baslik": "PGC 2026: Eleme Aşaması CANLI!",
-   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri dönüyor! Kendi takımınızı kurun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853000827",
-   "tarih": 1796076957,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "PGC 2026: Eleme Aşaması CANLI!",
-     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri dönüyor! Kendi takımınızı kurun…"
-    },
-    "en": {
-     "baslik": "PGC 2026: Qualifying Round LIVE!",
-     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world’s best teams prepare to compete for the PUBG Global Championship 2026 (PGC 2026) title, PUBG Fantasy—first introduced at PNC 2026—is back! Build your own team…"
-    },
-    "es": {
-     "baslik": "PGC 2026: ¡Fase de clasificación EN DIRECTO!",
-     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título del PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, presentado por primera vez en el PNC 2026! Crea tu propio equipo…"
-    },
-    "pt": {
-     "baslik": "PGC 2026: Fase de Eliminatórias AO VIVO!",
-     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título do PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, apresentado pela primeira vez no PNC 2026, está de volta! Monte sua própria equipe…"
-    },
-    "de": {
-     "baslik": "PGC 2026: Qualifikationsrunde LIVE!",
-     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem ganz besonderen Ereignis! Während sich die besten Teams der Welt auf den Kampf um den Titel bei der PUBG Global Championship 2026 (PGC 2026) vorbereiten, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes Team zusammen…"
-    },
-    "fr": {
-     "baslik": "PGC 2026 : Phase de qualification EN DIRECT !",
-     "ozet": "PUBG: BATTLEGROUNDS : rendez le PGC 2026 encore plus exceptionnel ! Alors que les meilleures équipes du monde se préparent à s'affronter pour remporter le titre du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, dévoilé pour la première fois lors du PNC 2026, fait son grand retour ! Créez votre propre équipe…"
-    },
-    "ru": {
-     "baslik": "PGC 2026: Отборочный этап — ПРЯМАЯ ТРАНСЛЯЦИЯ!",
-     "ozet": "Сделайте PGC 2026 в PUBG: BATTLEGROUNDS ещё более особенным! Пока лучшие команды мира готовятся к борьбе за титул чемпиона PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Соберите свою собственную команду…"
-    }
-   },
-   "orijinal": "tr"
-  },
-  {
-   "id": "steam-1850460853000739",
-   "tur": "oyun",
-   "baslik": "Devstream 199'e Genel Bakış",
-   "ozet": "Warframe: Tau, 9 Aralık’ta geliyor ve 2026’nın son Devstream’imizde izleyicilere sunacak çok şeyimiz vardı. Ekip, Fornax ve Perita’ya hiç olmadığı kadar derinlemesine girdi ve bu bölgelerin merkezlerini ve Görevlerini, Ödül Avları da dahil olmak üzere, daha yakından inceleme fırsatı sundu…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853000739",
-   "tarih": 1796075014,
-   "kaynak": "Warframe",
-   "oyunId": 230410,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Devstream 199 Overview",
-     "ozet": "Warframe: Tau is coming December 9 , and we had plenty to show during our final Devstream of 2026. The team went further into Fornax and Perita than ever before, offering a closer look at its hubs and Missions, including Bounties…"
-    },
-    "tr": {
-     "baslik": "Devstream 199'e Genel Bakış",
-     "ozet": "Warframe: Tau, 9 Aralık’ta geliyor ve 2026’nın son Devstream’imizde izleyicilere sunacak çok şeyimiz vardı. Ekip, Fornax ve Perita’ya hiç olmadığı kadar derinlemesine girdi ve bu bölgelerin merkezlerini ve Görevlerini, Ödül Avları da dahil olmak üzere, daha yakından inceleme fırsatı sundu…"
-    },
-    "es": {
-     "baslik": "Resumen del Devstream 199",
-     "ozet": "Warframe: Tau llegará el 9 de diciembre, y tuvimos mucho que mostrar durante nuestro último Devstream de 2026. El equipo se adentró más que nunca en Fornax y Perita, ofreciendo una visión más detallada de sus centros y misiones, incluidas las recompensas…"
-    },
-    "pt": {
-     "baslik": "Visão geral do Devstream 199",
-     "ozet": "Warframe: Tau chega em 9 de dezembro, e tivemos muito o que mostrar durante nossa última transmissão com a equipe de desenvolvimento de 2026. A equipe explorou Fornax e Perita mais a fundo do que nunca, oferecendo uma visão mais detalhada de seus centros e missões, incluindo as recompensas…"
-    },
-    "de": {
-     "baslik": "Devstream 199 – Überblick",
-     "ozet": "Warframe: Tau erscheint am 9. Dezember, und in unserem letzten Devstream des Jahres 2026 hatten wir jede Menge zu zeigen. Das Team hat Fornax und Perita so ausführlich wie nie zuvor vorgestellt und einen genaueren Einblick in die dortigen Zentren und Missionen gewährt, darunter auch Kopfgeldjagden…"
-    },
-    "fr": {
-     "baslik": "Présentation du Devstream 199",
-     "ozet": "Warframe : Tau sortira le 9 décembre, et nous avons eu beaucoup de choses à dévoiler lors de notre dernier Devstream de 2026. L'équipe s'est aventurée plus loin que jamais dans Fornax et Perita, offrant un aperçu détaillé de leurs zones centrales et de leurs missions, y compris les primes…"
-    },
-    "ru": {
-     "baslik": "Обзор Devstream 199",
-     "ozet": "Warframe: обновление «Tau» выйдет 9 декабря, и в ходе нашего последнего Devstream 2026 года нам было что показать. Команда проникла в Форнакс и Периту глубже, чем когда-либо прежде, и предложила подробнее ознакомиться с их центрами и миссиями, включая задания на награду…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853000324",
-   "tur": "oyun",
-   "baslik": "KAIROS’TA BU AY",
-   "ozet": "Merhaba Vault Avcıları! “Bu Ay Kairos’ta” başlıklı yazımıza hoş geldiniz. Bu düzenli yayınımızda, geliştirici güncellemelerinden topluluk haberlerine ve daha fazlasına kadar Borderlands 4 dünyasında yaşanan her şeyi sizlerle paylaşıyoruz. Her ay burada olacağız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853000324",
-   "tarih": 1796066300,
-   "kaynak": "Borderlands® 4",
-   "oyunId": 1285190,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "THIS MONTH ON KAIROS",
-     "ozet": "Hey Vault Hunters! Welcome to “This Month on Kairos” - a recurring post where we share everything happening across the world of Borderlands 4 , from developer updates to community highlights and beyond. Every month, we'll be here…"
-    },
-    "tr": {
-     "baslik": "KAIROS’TA BU AY",
-     "ozet": "Merhaba Vault Avcıları! “Bu Ay Kairos’ta” başlıklı yazımıza hoş geldiniz. Bu düzenli yayınımızda, geliştirici güncellemelerinden topluluk haberlerine ve daha fazlasına kadar Borderlands 4 dünyasında yaşanan her şeyi sizlerle paylaşıyoruz. Her ay burada olacağız…"
-    },
-    "es": {
-     "baslik": "ESTE MES EN KAIROS",
-     "ozet": "¡Hola, cazadores del Vault! Bienvenidos a «Este mes en Kairos», una sección periódica en la que compartimos todo lo que ocurre en el mundo de Borderlands 4, desde novedades de los desarrolladores hasta lo más destacado de la comunidad y mucho más. Cada mes, estaremos aquí…"
-    },
-    "pt": {
-     "baslik": "NESTE MÊS NA KAIROS",
-     "ozet": "Olá, Caçadores do Vault! Sejam bem-vindos ao “Este Mês no Kairos” — uma postagem recorrente onde compartilhamos tudo o que está acontecendo no mundo de Borderlands 4, desde atualizações dos desenvolvedores até destaques da comunidade e muito mais. Todos os meses, estaremos aqui…"
-    },
-    "de": {
-     "baslik": "DIESEN MONAT BEI KAIROS",
-     "ozet": "Hallo, Vault-Jäger! Willkommen bei „This Month on Kairos“ – einem regelmäßigen Beitrag, in dem wir euch über alle Neuigkeiten aus der Welt von Borderlands 4 informieren, von Entwickler-Updates bis hin zu Highlights aus der Community und vielem mehr. Jeden Monat sind wir hier für euch…"
-    },
-    "fr": {
-     "baslik": "CE MOIS-CI DANS KAIROS",
-     "ozet": "Salut les chasseurs de coffres ! Bienvenue dans « Ce mois-ci sur Kairos », une rubrique régulière où nous partageons tout ce qui se passe dans l'univers de Borderlands 4, des actualités des développeurs aux moments forts de la communauté, et bien plus encore. Chaque mois, nous serons là…"
-    },
-    "ru": {
-     "baslik": "В ЭТОМ МЕСЯЦЕ В «КАИРОС»",
-     "ozet": "Привет, охотники за сокровищами! Добро пожаловать в рубрику «В этом месяце в Kairos» — регулярную рубрику, в которой мы рассказываем обо всём, что происходит в мире Borderlands 4: от новостей от разработчиков до самых ярких событий в сообществе и не только. Каждый месяц мы будем здесь…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853000120",
-   "tur": "oyun",
-   "baslik": "The Game Awards’ta “PLAYERS’ VOICE” ödülüne aday gösterildik – oylama başladı!",
-   "ozet": "Herkese merhaba! Aldığımız tüm destek karşısında hâlâ hayranlık duyuyoruz (PC Gamer, Queen’s Domain’i “şimdiye kadar yapılmış en iyi Metroidvania oyunu” olarak nitelendiren ve 93/100 puan veren bir inceleme yayınladı) ama az önce gerçekten çılgın bir haber aldık…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853000120",
-   "tarih": 1796062528,
-   "kaynak": "Queen's Domain",
-   "oyunId": 1799840,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "We're nominated for The Game Awards - “PLAYERS' VOICE” award - votes now open!",
-     "ozet": "Hello everyone! We're still blown away with all the support we are getting (PC Gamer just published a review calling Queen’s Domain “the finest metroidvania ever made” and giving it a 93/100) but we just got really crazy news…"
-    },
-    "tr": {
-     "baslik": "The Game Awards’ta “PLAYERS’ VOICE” ödülüne aday gösterildik – oylama başladı!",
-     "ozet": "Herkese merhaba! Aldığımız tüm destek karşısında hâlâ hayranlık duyuyoruz (PC Gamer, Queen’s Domain’i “şimdiye kadar yapılmış en iyi Metroidvania oyunu” olarak nitelendiren ve 93/100 puan veren bir inceleme yayınladı) ama az önce gerçekten çılgın bir haber aldık…"
-    },
-    "es": {
-     "baslik": "Estamos nominados a los premios The Game Awards —en la categoría «PLAYERS' VOICE»—. ¡Ya se puede votar!",
-     "ozet": "¡Hola a todos! Seguimos alucinados con todo el apoyo que estamos recibiendo (PC Gamer acaba de publicar una reseña en la que califica a Queen’s Domain como «el mejor metroidvania jamás creado» y le otorga una puntuación de 93/100), pero acabamos de recibir una noticia realmente alucinante…"
-    },
-    "pt": {
-     "baslik": "Fomos indicados ao The Game Awards — na categoria “PLAYERS' VOICE” — e a votação já está aberta!",
-     "ozet": "Olá a todos! Ainda estamos impressionados com todo o apoio que estamos recebendo (a PC Gamer acaba de publicar uma resenha chamando Queen’s Domain de “o melhor metroidvania já feito” e atribuindo-lhe uma nota de 93/100), mas acabamos de receber uma notícia realmente incrível…"
-    },
-    "de": {
-     "baslik": "Wir sind für die „The Game Awards“ nominiert – in der Kategorie „PLAYERS' VOICE“ – die Abstimmung hat begonnen!",
-     "ozet": "Hallo zusammen! Wir sind immer noch total überwältigt von der ganzen Unterstützung, die wir bekommen (PC Gamer hat gerade eine Rezension veröffentlicht, in der „Queen’s Domain“ als „das beste Metroidvania aller Zeiten“ bezeichnet und mit 93/100 bewertet wurde), aber jetzt haben wir gerade eine wirklich verrückte Neuigkeit erhalten…"
-    },
-    "fr": {
-     "baslik": "Nous sommes nominés aux Game Awards dans la catégorie « PLAYERS' VOICE » : le vote est désormais ouvert !",
-     "ozet": "Bonjour à tous ! Nous sommes toujours aussi impressionnés par tout le soutien que nous recevons (PC Gamer vient de publier une critique qualifiant Queen’s Domain de « meilleur Metroidvania jamais créé » et lui attribuant une note de 93/100), mais nous venons d’apprendre une nouvelle vraiment incroyable…"
-    },
-    "ru": {
-     "baslik": "Мы номинированы на премию The Game Awards в номинации «PLAYERS' VOICE» — голосование уже началось!",
-     "ozet": "Всем привет! Мы до сих пор в восторге от той поддержки, которую получаем (журнал PC Gamer только что опубликовал рецензию, в которой назвал Queen’s Domain «лучшей игрой в жанре метроидвании из всех, что когда-либо создавались», и поставил ей оценку 93 из 100), но только что к нам поступила просто потрясающая новость…"
     }
    },
    "ceviri": true

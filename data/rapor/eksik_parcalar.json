@@ -729,6 +729,15 @@
    "yeni": false
   }
  ],
- "okunamayan": [],
- "okunamayan_toplam": 220
+ "okunamayan": [
+  {
+   "oyun": "Epic Auto Towers",
+   "id": 2116060,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "2 GHc +"
+  }
+ ],
+ "okunamayan_toplam": 221
 }

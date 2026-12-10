@@ -2015,5 +2015,39 @@
   "pop": 8.239,
   "eklenme": "2026-12-10",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2116060,
+  "ad": "Epic Auto Towers",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "10 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 779,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2116060/header.jpg?t=1796904865",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7, 8, 10, 11\nProcessor: 2 GHc +\nMemory: 512 MB RAM\nGraphics: 512 mb\nDirectX: Version 9.0c\nStorage: 100 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, 10, 11",
+     "islemci": "2 GHc +",
+     "ram": "512 MB RAM",
+     "ekran_karti": "512 mb",
+     "directx": "Version 9.0c",
+     "depolama": "100 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.074,
+  "eklenme": "2026-12-10",
+  "kaynak": "gunluk"
  }
 ]
