@@ -205,15 +205,12 @@
   "low1": null,
   "okuma": 5,
   "yayilim": 0.28,
-  "durum": "kontrol",
+  "durum": "otomatik",
   "tarih": "2026-12-08",
   "model": "gemini-3.5-flash-lite",
-  "dogrulama": "bekliyor",
-  "kesit": [
-   454,
-   481
-  ],
-  "not": "hafif model okuması, ana modelle doğrulanacak"
+  "dogrulama": "dogrulandi",
+  "dogrulayan": "gemini-3.8-flash",
+  "dogrulama_fps": 47.0
  },
  {
   "video": "6W4rd158bzQ",

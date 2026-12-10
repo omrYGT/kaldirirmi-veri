@@ -1,8 +1,23 @@
 {
- "tarih": "2026-12-09",
- "saniye": 1398,
+ "tarih": "2026-12-10",
+ "saniye": 27,
  "cpu_saniye": 0,
- "cpu_istek": 0,
- "istek": 20,
- "dolu": true
+ "cpu_istek": 3,
+ "istek": 5,
+ "populer": 3,
+ "populer_oyunlar": [
+  1091500,
+  1174180,
+  3932890
+ ],
+ "populer_kanal": {
+  "1091500": "Testing Games",
+  "1174180": "Testing Games",
+  "3932890": "Testing Games"
+ },
+ "arama": 3,
+ "yeni_nesil": 0,
+ "gpu_dagilim": {
+  "cpu": 3
+ }
 }
