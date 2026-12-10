@@ -3,6 +3,178 @@
  "tarih": "2026-12-10",
  "haberler": [
   {
+   "id": "steam-1851729137113431",
+   "tur": "oyun",
+   "baslik": "Güncelleme",
+   "ozet": "Herkese merhaba! ROB RUN için küçük bir deneysel güncelleme paylaşıyorum. [*] Şehirde, partiye dahil olan oyuncuların katılamayacağı geçici bir Solo modu eklendi. Bu modda, Solo bonusları devre dışı bırakılıyor ve polis sayısı üçe indiriliyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113431",
+   "tarih": 1796888946,
+   "kaynak": "ROB RUN",
+   "oyunId": 4262460,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Update",
+     "ozet": "Hey everyone! Here’s a small experimental update for ROB RUN. [*] Added a temporary Solo mode in the city that players in a party cannot join. In this mode, Solo bonuses are disabled and the number of cops is reduced to three…"
+    },
+    "tr": {
+     "baslik": "Güncelleme",
+     "ozet": "Herkese merhaba! ROB RUN için küçük bir deneysel güncelleme paylaşıyorum. [*] Şehirde, partiye dahil olan oyuncuların katılamayacağı geçici bir Solo modu eklendi. Bu modda, Solo bonusları devre dışı bırakılıyor ve polis sayısı üçe indiriliyor…"
+    },
+    "es": {
+     "baslik": "Actualización",
+     "ozet": "¡Hola a todos! Aquí tenéis una pequeña actualización experimental para ROB RUN. [*] Se ha añadido un modo «Solo» temporal en la ciudad al que los jugadores de un grupo no pueden unirse. En este modo, las bonificaciones de «Solo» están desactivadas y el número de policías se reduce a tres…"
+    },
+    "pt": {
+     "baslik": "Atualização",
+     "ozet": "Olá, pessoal! Aqui vai uma pequena atualização experimental para o ROB RUN. [*] Adicionamos um modo Solo temporário na cidade, no qual os jogadores de um grupo não podem participar. Nesse modo, os bônus do modo Solo estão desativados e o número de policiais é reduzido para três…"
+    },
+    "de": {
+     "baslik": "Aktualisierung",
+     "ozet": "Hallo zusammen! Hier ist ein kleines experimentelles Update für ROB RUN. [*] Es wurde ein vorübergehender Solo-Modus in der Stadt hinzugefügt, an dem Spieler in einer Gruppe nicht teilnehmen können. In diesem Modus sind die Solo-Boni deaktiviert und die Anzahl der Polizisten auf drei reduziert…"
+    },
+    "fr": {
+     "baslik": "Mise à jour",
+     "ozet": "Salut tout le monde ! Voici une petite mise à jour expérimentale pour ROB RUN. [*] Ajout d'un mode Solo temporaire en ville, auquel les joueurs faisant partie d'un groupe ne peuvent pas participer. Dans ce mode, les bonus Solo sont désactivés et le nombre de flics est réduit à trois…"
+    },
+    "ru": {
+     "baslik": "Обновление",
+     "ozet": "Привет всем! Вот небольшое экспериментальное обновление для ROB RUN. [*] Добавлен временный режим «Соло» в городе, к которому игроки из группы не могут присоединиться. В этом режиме бонусы за одиночную игру отключены, а количество полицейских сокращено до трёх…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137113395",
+   "tur": "oyun",
+   "baslik": "12/10 (Perşembe) Bakım Duyurusu",
+   "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. Epic Seven bakım çalışmaları 10 Aralık (Perşembe) saat 07:30 UTC’de sona ermiştir. Bakım süresince göstermiş olduğunuz sabır ve anlayış için Mirasçılarımıza teşekkür ederiz. ■ 10 Aralık (Perşembe) Bakım…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113395",
+   "tarih": 1796888071,
+   "kaynak": "Epic Seven",
+   "oyunId": 5019180,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "12/10 (Thu) Maintenance Notice",
+     "ozet": "Hello, Heirs. This is GM Dominiel. The Epic Seven maintenance has ended on 12/10 (Thu) 07:30 UTC. We want to thank our Heirs for their patience and understanding during the maintenance period. ■ 12/10 (Thu) Maintenance…"
+    },
+    "tr": {
+     "baslik": "12/10 (Perşembe) Bakım Duyurusu",
+     "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. Epic Seven bakım çalışmaları 10 Aralık (Perşembe) saat 07:30 UTC’de sona ermiştir. Bakım süresince göstermiş olduğunuz sabır ve anlayış için Mirasçılarımıza teşekkür ederiz. ■ 10 Aralık (Perşembe) Bakım…"
+    },
+    "es": {
+     "baslik": "10 de diciembre (jueves) Aviso de mantenimiento",
+     "ozet": "Hola, Herederos. Soy GM Dominiel. El mantenimiento de Epic Seven ha finalizado el 10 de diciembre (jueves) a las 07:30 UTC. Queremos agradecer a nuestros Herederos su paciencia y comprensión durante el periodo de mantenimiento. ■ Mantenimiento del 10 de diciembre (jueves)…"
+    },
+    "pt": {
+     "baslik": "10/12 (qui) Aviso de manutenção",
+     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. A manutenção do Epic Seven foi concluída no dia 10/12 (qui) às 07h30 UTC. Gostaríamos de agradecer aos nossos Herdeiros pela paciência e compreensão durante o período de manutenção. ■ Manutenção de 10/12 (qui)…"
+    },
+    "de": {
+     "baslik": "10.12. (Do) Hinweis zu Wartungsarbeiten",
+     "ozet": "Hallo, Erben. Hier spricht GM Dominiel. Die Wartungsarbeiten an Epic Seven wurden am 10.12. (Do) um 07:30 Uhr UTC abgeschlossen. Wir möchten uns bei unseren Erben für ihre Geduld und ihr Verständnis während der Wartungsarbeiten bedanken. ■ Wartungsarbeiten am 10.12. (Do)…"
+    },
+    "fr": {
+     "baslik": "10/12 (jeu.) Avis de maintenance",
+     "ozet": "Bonjour à tous, chers Héritiers. Ici GM Dominiel. La maintenance d’Epic Seven s’est terminée le jeudi 10 décembre à 07h30 UTC. Nous tenons à remercier nos Héritiers pour leur patience et leur compréhension pendant cette période de maintenance. ■ Maintenance du jeudi 10 décembre…"
+    },
+    "ru": {
+     "baslik": "10 декабря (четв.) Уведомление о техническом обслуживании",
+     "ozet": "Здравствуйте, Наследники. Это GM Доминиэль. Техническое обслуживание игры Epic Seven завершилось 10 декабря (четв.) в 07:30 по UTC. Мы хотим поблагодарить наших Наследников за терпение и понимание во время технического обслуживания. ■ Техническое обслуживание 10 декабря (четв.)…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137113022",
+   "tur": "oyun",
+   "baslik": "Sürüm 2.07.00 Güncelleme Notları",
+   "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Önemli Güncellemeler Güncelleme Takvimi Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Durumu görmek için lütfen aşağıdaki Güncelleme bölümüne bakınız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113022",
+   "tarih": 1796878964,
+   "kaynak": "Crimson Desert",
+   "oyunId": 3321460,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Patch Notes Version 2.07.00",
+     "ozet": "Fellow Greymanes, Here are the fixes and improvements that have been added this patch. Major Updates Update Schedule The patch is rolling out across all platforms. Please refer to the Update section below to see the state of the…"
+    },
+    "tr": {
+     "baslik": "Sürüm 2.07.00 Güncelleme Notları",
+     "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Önemli Güncellemeler Güncelleme Takvimi Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Durumu görmek için lütfen aşağıdaki Güncelleme bölümüne bakınız…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización, versión 2.07.00",
+     "ozet": "Estimados Greymanes: A continuación os presentamos las correcciones y mejoras que se han incorporado en este parche. Actualizaciones principales Calendario de actualizaciones El parche se está implementando en todas las plataformas. Consultad la sección «Actualizaciones» que aparece a continuación para ver el estado de…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização – Versão 2.07.00",
+     "ozet": "Caros Greymanes, Aqui estão as correções e melhorias que foram adicionadas nesta atualização. Principais atualizações Cronograma de atualizações A atualização está sendo lançada em todas as plataformas. Consulte a seção “Atualizações” abaixo para verificar o status da…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise Version 2.07.00",
+     "ozet": "Liebe Greymanes, hier sind die Korrekturen und Verbesserungen, die mit diesem Patch hinzugefügt wurden. Wichtige Updates Zeitplan für Updates Der Patch wird derzeit auf allen Plattformen ausgerollt. Im Abschnitt „Update“ weiter unten findet ihr den aktuellen Stand der…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de la version 2.07.00",
+     "ozet": "Chers Greymanes, voici les corrections et améliorations apportées par ce patch. Mises à jour majeures Calendrier des mises à jour Le patch est en cours de déploiement sur toutes les plateformes. Veuillez vous reporter à la section « Mise à jour » ci-dessous pour connaître l'état d'avancement de…"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении версии 2.07.00",
+     "ozet": "Дорогие Греймены! Ниже представлены исправления и улучшения, добавленные в этом обновлении. Основные обновления График обновлений Обновление постепенно распространяется на все платформы. Пожалуйста, ознакомьтесь с разделом «Обновления» ниже, чтобы узнать о состоянии…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137113005",
+   "tur": "oyun",
+   "baslik": "💀 [Güncelleme Notları] v1.0.10 Güncellemesi – “Supply Rush” ile tanışın!",
+   "ozet": "Herkese merhaba! v1.0.10 sürümünde sizler için yeni bir şeyimiz var: Supply Rush! Bir Bölüm Boss’unda takılıp kalmanın ne kadar sinir bozucu olabileceğini biliyoruz, özellikle de bu durum daha önceki aşamalara geri dönüp daha iyi ekipman toplamak için saatlerce uğraşmak anlamına geldiğinde…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113005",
+   "tarih": 1796878772,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "💀 [Patch Notes] v1.0.10 Update – Introducing Supply Rush!",
+     "ozet": "Hey everyone! We've got something new for you in v1.0.10: Supply Rush! We know getting stuck on a Chapter Boss can be frustrating, especially when it means heading back to earlier stages and spending ages farming for better gear…"
+    },
+    "tr": {
+     "baslik": "💀 [Güncelleme Notları] v1.0.10 Güncellemesi – “Supply Rush” ile tanışın!",
+     "ozet": "Herkese merhaba! v1.0.10 sürümünde sizler için yeni bir şeyimiz var: Supply Rush! Bir Bölüm Boss’unda takılıp kalmanın ne kadar sinir bozucu olabileceğini biliyoruz, özellikle de bu durum daha önceki aşamalara geri dönüp daha iyi ekipman toplamak için saatlerce uğraşmak anlamına geldiğinde…"
+    },
+    "es": {
+     "baslik": "💀 [Notas del parche] Actualización v1.0.10: ¡Presentamos «Supply Rush»!",
+     "ozet": "¡Hola a todos! Tenemos una novedad para vosotros en la versión 1.0.10: ¡Supply Rush! Sabemos que quedarse atascado en un jefe de capítulo puede ser frustrante, sobre todo cuando eso implica volver a fases anteriores y pasar una eternidad farmando para conseguir mejor equipamiento…"
+    },
+    "pt": {
+     "baslik": "💀 [Notas da atualização] Atualização v1.0.10 – Apresentando o Supply Rush!",
+     "ozet": "Oi, pessoal! Temos uma novidade para vocês na versão 1.0.10: o Supply Rush! Sabemos que ficar preso em um chefe de capítulo pode ser frustrante, principalmente quando isso significa voltar a fases anteriores e passar uma eternidade farmando para conseguir equipamentos melhores…"
+    },
+    "de": {
+     "baslik": "💀 [Patch-Hinweise] Update v1.0.10 – Wir stellen „Supply Rush“ vor!",
+     "ozet": "Hallo zusammen! In Version 1.0.10 haben wir etwas Neues für euch: „Supply Rush“! Wir wissen, dass es frustrierend sein kann, wenn man an einem Kapitelboss feststeckt – vor allem, wenn man dafür zu früheren Levels zurückkehren und ewig nach besserer Ausrüstung suchen muss …"
+    },
+    "fr": {
+     "baslik": "💀 [Notes de mise à jour] Mise à jour v1.0.10 – Découverte de « Supply Rush » !",
+     "ozet": "Salut à tous ! On a une nouveauté pour vous dans la version 1.0.10 : « Supply Rush » ! On sait bien que se retrouver bloqué face à un boss de chapitre peut être frustrant, surtout quand ça implique de revenir sur des niveaux précédents et de passer un temps fou à farmer pour obtenir un meilleur équipement…"
+    },
+    "ru": {
+     "baslik": "💀 [Информация об обновлении] Обновление v1.0.10 — представляем режим «Supply Rush»!",
+     "ozet": "Привет всем! В версии 1.0.10 у нас для вас есть новинка: «Supply Rush»! Мы понимаем, что застрять на боссе главы может быть очень неприятно, особенно когда приходится возвращаться на предыдущие уровни и тратить уйму времени на фарм лучшего снаряжения…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137112123",
    "tur": "oyun",
    "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
@@ -4985,176 +5157,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1850460852999409",
-   "tur": "oyun",
-   "baslik": "PvE, Topside: Ceasefire haritasına geri dönüyor",
-   "ozet": "Raiders, Birkaç hafta önce PvE eşleştirme seçeneğiyle ilgili bir test yaptık ve elde ettiğimiz bulguları sizlerle paylaşacağımıza söz vermiştik. O zamandan beri milyonlarca raid oynadınız, binlerce anket doldurduğunuz ve bu konu hakkında bolca konuştunuz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852999409",
-   "tarih": 1796052720,
-   "kaynak": "ARC Raiders",
-   "oyunId": 1808500,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "PvE is returning to Topside: Ceasefire map condition",
-     "ozet": "Raiders, A few weeks ago we ran a test of a PvE matchmaking toggle and we promised to come back and tell you what we learned. Since then, you've played millions of raids, filled in thousands of surveys and talked about it a lot…"
-    },
-    "tr": {
-     "baslik": "PvE, Topside: Ceasefire haritasına geri dönüyor",
-     "ozet": "Raiders, Birkaç hafta önce PvE eşleştirme seçeneğiyle ilgili bir test yaptık ve elde ettiğimiz bulguları sizlerle paylaşacağımıza söz vermiştik. O zamandan beri milyonlarca raid oynadınız, binlerce anket doldurduğunuz ve bu konu hakkında bolca konuştunuz…"
-    },
-    "es": {
-     "baslik": "Vuelve el PvE a Topside: condición del mapa «Ceasefire»",
-     "ozet": "Raiders, hace unas semanas realizamos una prueba con una opción para activar o desactivar el emparejamiento en PvE y os prometimos que volveríamos para contaros lo que habíamos aprendido. Desde entonces, habéis jugado millones de incursiones, habéis rellenado miles de encuestas y habéis hablado mucho sobre ello…"
-    },
-    "pt": {
-     "baslik": "O PvE está voltando ao Topside: condição do mapa “Ceasefire”",
-     "ozet": "Raiders, há algumas semanas, realizamos um teste com uma opção para ativar ou desativar o matchmaking no PvE e prometemos voltar para contar o que aprendemos. Desde então, vocês jogaram milhões de raids, responderam a milhares de pesquisas e falaram muito sobre o assunto…"
-    },
-    "de": {
-     "baslik": "PvE kehrt nach Topside zurück: Kartenstatus „Ceasefire“",
-     "ozet": "Raiders, vor einigen Wochen haben wir einen Test mit einer Umschaltfunktion für das PvE-Matchmaking durchgeführt und versprochen, euch später darüber zu berichten, was wir dabei gelernt haben. Seitdem habt ihr Millionen von Raids gespielt, Tausende von Umfragen ausgefüllt und viel darüber diskutiert …"
-    },
-    "fr": {
-     "baslik": "Le mode PvE fait son retour sur Topside : condition de la carte « Ceasefire »",
-     "ozet": "Raiders, il y a quelques semaines, nous avons testé une option permettant d'activer ou de désactiver le matchmaking en PvE, et nous vous avions promis de revenir vers vous pour vous faire part de nos conclusions. Depuis, vous avez participé à des millions de raids, répondu à des milliers de questionnaires et beaucoup discuté de ce sujet…"
-    },
-    "ru": {
-     "baslik": "PvE возвращается на карту «Topside: Ceasefire»",
-     "ozet": "«Рейдеры», несколько недель назад мы провели тестирование функции включения/выключения подбора игроков для PvE и пообещали вернуться и рассказать вам о полученных результатах. С тех пор вы провели миллионы рейдов, заполнили тысячи анкет и много об этом говорили…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852998841",
-   "tur": "oyun",
-   "baslik": "Sürüm 2.06.01 Güncelleme Notları",
-   "ozet": "Sevgili Greymanlar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998841",
-   "tarih": 1796043462,
-   "kaynak": "Crimson Desert",
-   "oyunId": 3321460,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Patch Notes Version 2.06.01",
-     "ozet": "Fellow Greymanes, Here are the fixes and improvements that have been added this patch. Update Schedule The patch is rolling out across all platforms. Please refer to the Update section below to see the state of the patch for each…"
-    },
-    "tr": {
-     "baslik": "Sürüm 2.06.01 Güncelleme Notları",
-     "ozet": "Sevgili Greymanlar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…"
-    },
-    "es": {
-     "baslik": "Notas de la actualización, versión 2.06.01",
-     "ozet": "Estimados Greymanes: A continuación os presentamos las correcciones y mejoras que se han incorporado en este parche. Calendario de actualizaciones: El parche se está implementando en todas las plataformas. Consultad la sección «Actualizaciones» más abajo para ver el estado del parche en cada una de ellas…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização – Versão 2.06.01",
-     "ozet": "Caros Greymanes, aqui estão as correções e melhorias que foram adicionadas nesta atualização. Cronograma de atualização: A atualização está sendo lançada em todas as plataformas. Consulte a seção “Atualização” abaixo para verificar o status da atualização em cada…"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise Version 2.06.01",
-     "ozet": "Liebe Greyman-Fans, hier sind die Fehlerbehebungen und Verbesserungen, die mit diesem Patch hinzugefügt wurden. Zeitplan für das Update Der Patch wird derzeit auf allen Plattformen ausgerollt. Im Abschnitt „Update“ weiter unten findet ihr den aktuellen Stand des Patches für die einzelnen Plattformen…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 2.06.01",
-     "ozet": "Chers Greymanes, voici les corrections et améliorations apportées par ce patch. Calendrier de mise à jour Le patch est en cours de déploiement sur toutes les plateformes. Veuillez consulter la section « Mise à jour » ci-dessous pour connaître l'état d'avancement du patch sur chacune d'entre elles…"
-    },
-    "ru": {
-     "baslik": "Сведения об обновлении версии 2.06.01",
-     "ozet": "Дорогие Greymanes! Ниже приведены исправления и улучшения, добавленные в этом обновлении. График обновлений Обновление постепенно распространяется на все платформы. Пожалуйста, ознакомьтесь с разделом «Обновления» ниже, чтобы узнать о статусе обновления для каждой…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852998685",
-   "tur": "oyun",
-   "baslik": "Dragon Tank Etkinliği’nde T-34-85 (TPO-50)’i kazanın!",
-   "ozet": "1950’lerde, efsanevi T-34-85, birçok ülkenin ordusunda hizmet vererek hâlâ müthiş bir güç olarak kalırken, tasarımcılar da bu tankın muharebe yeteneklerini artırmanın yollarını aramaya devam ettiler. Çin’de ise, kendini kanıtlamış 85 mm’lik top…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998685",
-   "tarih": 1796040316,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "Dragon Tank Etkinliği’nde T-34-85 (TPO-50)’i kazanın!",
-     "ozet": "1950’lerde, efsanevi T-34-85, birçok ülkenin ordusunda hizmet vererek hâlâ müthiş bir güç olarak kalırken, tasarımcılar da bu tankın muharebe yeteneklerini artırmanın yollarını aramaya devam ettiler. Çin’de ise, kendini kanıtlamış 85 mm’lik top…"
-    },
-    "en": {
-     "baslik": "Win a T-34-85 (TPO-50) in the Dragon Tank Event!",
-     "ozet": "In the 1950s, while the legendary T-34-85 remained a formidable force in the armies of many countries, designers continued to seek ways to enhance this tank’s combat capabilities. In China, meanwhile, the proven 85 mm gun…"
-    },
-    "es": {
-     "baslik": "¡Gana un T-34-85 (TPO-50) en el evento «Dragon Tank»!",
-     "ozet": "En la década de 1950, mientras el legendario T-34-85 seguía prestando servicio en los ejércitos de numerosos países y continuaba siendo una fuerza formidable, los diseñadores seguían buscando formas de mejorar las capacidades de combate de este tanque. En China, por su parte, el probado cañón de 85 mm…"
-    },
-    "pt": {
-     "baslik": "Ganhe um T-34-85 (TPO-50) no Evento Dragon Tank!",
-     "ozet": "Na década de 1950, enquanto o lendário T-34-85 continuava em serviço nos exércitos de vários países, mantendo-se uma força formidável, os projetistas continuavam buscando maneiras de aumentar as capacidades de combate desse tanque. Na China, por sua vez, o comprovado canhão de 85 mm…"
-    },
-    "de": {
-     "baslik": "Gewinnt den T-34-85 (TPO-50) beim „Dragon Tank“-Event!",
-     "ozet": "In den 1950er Jahren war der legendäre T-34-85 in den Streitkräften vieler Länder im Einsatz und galt nach wie vor als gewaltige Kampfkraft, während die Konstrukteure weiterhin nach Möglichkeiten suchten, die Kampffähigkeiten dieses Panzers zu verbessern. In China hingegen war die bewährte 85-mm-Kanone…"
-    },
-    "fr": {
-     "baslik": "Gagnez un T-34-85 (TPO-50) lors de l'événement « Dragon Tank » !",
-     "ozet": "Dans les années 1950, alors que le légendaire T-34-85 restait une force redoutable au service des armées de nombreux pays, les concepteurs continuaient à chercher des moyens d’améliorer ses capacités de combat. En Chine, quant à elle, le canon de 85 mm, qui avait déjà fait ses preuves…"
-    },
-    "ru": {
-     "baslik": "Выиграйте Т-34-85 (TPO-50) в рамках акции «Dragon Tank»!",
-     "ozet": "В 1950-х годах, когда легендарный Т-34-85 по-прежнему оставался грозной силой, находясь на вооружении армий многих стран, конструкторы продолжали искать способы повысить боевые возможности этого танка. В Китае же проверенная на практике 85-мм пушка…"
-    }
-   },
-   "orijinal": "tr"
-  },
-  {
-   "id": "steam-1850460852998526",
-   "tur": "oyun",
-   "baslik": "Aziz Andrew Günü için üç adet çıkartma!",
-   "ozet": "Nasılsınız, çocuklar? Bugün İskoçya, Aziz Andrews Günü’nü kutluyor! Kutlamaya katılmanız için İskoç Saltire çıkartmasını ve elde edebileceğiniz iki yepyeni tarihi İskoç çıkartmasını yeniden sunuyoruz. “Curse of Scotland” ve “Ad…”",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998526",
-   "tarih": 1796036986,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "Aziz Andrew Günü için üç adet çıkartma!",
-     "ozet": "Nasılsınız, çocuklar? Bugün İskoçya, Aziz Andrews Günü’nü kutluyor! Kutlamaya katılmanız için İskoç Saltire çıkartmasını ve elde edebileceğiniz iki yepyeni tarihi İskoç çıkartmasını yeniden sunuyoruz. “Curse of Scotland” ve “Ad…”"
-    },
-    "en": {
-     "baslik": "Three stickers for St. Andrew's Day!",
-     "ozet": "How are you, kids? Today, Scotland is celebrating St. Andrew’s Day! To help you join in the celebration, we’re bringing back the Scottish Saltire sticker and two brand-new historical Scottish stickers you can collect: “Curse of Scotland” and “Ad…”"
-    },
-    "es": {
-     "baslik": "¡Tres pegatinas para el día de San Andrés!",
-     "ozet": "¿Qué tal, chicos? ¡Hoy Escocia celebra el Día de San Andrés! Para que podáis uniros a la celebración, volvemos a ofreceros la pegatina del Saltire escocés y dos nuevas pegatinas históricas de Escocia que podéis conseguir: «Curse of Scotland» y «Ad…»"
-    },
-    "pt": {
-     "baslik": "Três adesivos para o Dia de Santo André!",
-     "ozet": "Como estão, crianças? Hoje a Escócia comemora o Dia de Santo André! Para que vocês possam participar da comemoração, estamos relançando o adesivo da bandeira escocesa (Saltire) e dois novos adesivos históricos da Escócia que vocês poderão ganhar: “Curse of Scotland” e “Ad…”"
-    },
-    "de": {
-     "baslik": "Drei Aufkleber zum St.-Andreas-Tag!",
-     "ozet": "Wie geht es euch, Kinder? Heute feiert Schottland den St.-Andreas-Tag! Damit ihr an den Feierlichkeiten teilnehmen könnt, bieten wir euch erneut den „Scottish Saltire“-Sticker sowie zwei brandneue historische schottische Sticker an, die ihr euch sichern könnt: „Curse of Scotland“ und „Ad…“"
-    },
-    "fr": {
-     "baslik": "Trois autocollants pour la Saint-André !",
-     "ozet": "Comment allez-vous, les enfants ? Aujourd’hui, l’Écosse célèbre la Saint-André ! Pour vous permettre de participer aux festivités, nous vous proposons à nouveau l’autocollant du Saltire écossais ainsi que deux tout nouveaux autocollants historiques écossais que vous pourrez obtenir : « Curse of Scotland » et « Ad… »"
-    },
-    "ru": {
-     "baslik": "Три наклейки ко Дню святого Андрея!",
-     "ozet": "Как дела, ребята? Сегодня Шотландия отмечает День святого Андрея! Чтобы вы могли присоединиться к празднованию, мы вновь предлагаем вам наклейку с шотландским крестом «Салтир», а также две совершенно новые наклейки, посвящённые шотландской истории: «Curse of Scotland» и «Ad…»"
-    }
-   },
-   "orijinal": "tr"
   }
  ]
 }

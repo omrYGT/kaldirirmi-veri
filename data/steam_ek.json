@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 2,
+  "sayi": 3,
   "tarih": "2026-12-10"
  },
  "oyunlar": {
@@ -8421,6 +8421,17 @@
    ],
    "olumlu": 89,
    "tarih": "2026-12-05"
+  },
+  "4452700": {
+   "inceleme": 190,
+   "mod": [
+    "tek",
+    "cok",
+    "coop",
+    "yerel"
+   ],
+   "olumlu": 36,
+   "tarih": "2026-12-10"
   },
   "445980": {
    "inceleme": 17373,

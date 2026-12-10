@@ -1978,5 +1978,42 @@
   "pop": 15.786,
   "eklenme": "2026-12-10",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4452700,
+  "ad": "STAGE TOUR",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "9 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 190,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4452700/7074777401ca32c928e7702567ee08c282ff7393/header.jpg?t=1796885758",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Pentium Dual-Core G620 / FX-4100 X4\nMemory: 8 GB RAM\nGraphics: GeForce GTX 460 / Radeon HD 7770\nStorage: 15 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Pentium Dual-Core G620 / FX-4100 X4",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 460 / Radeon HD 7770",
+     "depolama": "15 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11\nProcessor: Core i3-8100 / Ryzen 3 1200\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1050 Ti / Radeon R9 380\nStorage: 15 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11",
+     "islemci": "Core i3-8100 / Ryzen 3 1200",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 1050 Ti / Radeon R9 380",
+     "depolama": "15 GB available space"
+    }
+   }
+  },
+  "pop": 8.239,
+  "eklenme": "2026-12-10",
+  "kaynak": "gunluk"
  }
 ]
