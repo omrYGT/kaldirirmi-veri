@@ -7,7 +7,11 @@
    "durum": "kontrol",
    "cakisma": 0,
    "medyan_fark": null,
-   "laptop": true
+   "laptop": true,
+   "topluluk": {
+    "cakisma": 0,
+    "medyan_fark": null
+   }
   },
   "UCTRVJFBQxb-aCNzBQ--g4pg": {
    "ad": "Tech Imperium",

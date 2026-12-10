@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 0,
-  "tarih": "2026-12-09"
+  "sayi": 2,
+  "tarih": "2026-12-10"
  },
  "oyunlar": {
   "-1": {
@@ -4859,6 +4859,22 @@
    "sayfa": "Day of Defeat: Source",
    "tarih": "2026-12-07"
   },
+  "3008130": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Chrome Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Dying Light: The Beast",
+   "tarih": "2026-12-10"
+  },
   "301640": {
    "bulundu": true,
    "motor": "Asura",
@@ -7648,6 +7664,10 @@
    ],
    "sayfa": "Deep Rock Galactic",
    "tarih": "2026-12-07"
+  },
+  "5484940": {
+   "bulundu": false,
+   "tarih": "2026-12-10"
   },
   "550": {
    "bulundu": true,

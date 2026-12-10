@@ -1,7 +1,265 @@
 {
  "sema": 1,
- "tarih": "2026-12-09",
+ "tarih": "2026-12-10",
  "haberler": [
+  {
+   "id": "steam-1851729137112123",
+   "tur": "oyun",
+   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Önemli değişiklikler şunlardır: [*] Donanım ekranında PDA ve Sapper Festivizer modellerinin görüntülenmemesi sorunu giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112123",
+   "tarih": 1796854708,
+   "kaynak": "Team Fortress 2",
+   "oyunId": 440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Team Fortress 2 Update Released",
+     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: [*] Fixed PDA and Sapper Festivizer models not drawing in the loadout screen…"
+    },
+    "tr": {
+     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Önemli değişiklikler şunlardır: [*] Donanım ekranında PDA ve Sapper Festivizer modellerinin görüntülenmemesi sorunu giderildi…"
+    },
+    "es": {
+     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
+     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: [*] Se ha corregido un error por el que los modelos de la PDA y del Sapper Festivizer no se mostraban en la pantalla de equipamiento…"
+    },
+    "pt": {
+     "baslik": "Lançamento da atualização do Team Fortress 2",
+     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: [*] Corrigido o problema em que os modelos do PDA e do Sapper Festivizer não eram exibidos na tela de equipamento…"
+    },
+    "de": {
+     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
+     "ozet": "Es wurde ein Update für Team Fortress 2 veröffentlicht. Das Update wird automatisch installiert, sobald Sie Team Fortress 2 neu starten. Zu den wichtigsten Änderungen gehören: [*] Es wurde ein Fehler behoben, durch den die Modelle des PDA und des Sapper Festivizers im Ausrüstungsbildschirm nicht angezeigt wurden…"
+    },
+    "fr": {
+     "baslik": "Sortie de la mise à jour de Team Fortress 2",
+     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Voici les principales modifications : [*] Correction d'un problème empêchant l'affichage des modèles du PDA et du Sapper Festivizer dans l'écran d'équipement…"
+    },
+    "ru": {
+     "baslik": "Вышло обновление для Team Fortress 2",
+     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: [*] Исправлена ошибка, из-за которой модели PDA и Sapper Festivizer не отображались на экране снаряжения…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137112094",
+   "tur": "oyun",
+   "baslik": "YENİ KAHRAMAN: BEX & BOGG",
+   "ozet": "Hayatı boyunca herkes, Bex’e (ikinci sınıf genç cadı) Bogg Shuggoth’u (Dünya Yiyici) bizim dünyamıza çağırmamasını söylemişti; oysa Bogg Shuggoth, karanlıkta ona fısıldayarak onu bizim dünyamıza çağırmasını istediğinde her zaman gerçekten kibar görünüyordu…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094",
+   "tarih": 1796854132,
+   "kaynak": "Dota 2",
+   "oyunId": 570,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "NEW HERO: BEX & BOGG",
+     "ozet": "Her whole life, everyone's told Bex (junior witch second class) not to summon Bogg Shuggoth (the World Devourer) into our world, even though he always seemed really nice when he whispered to her in the dark to summon him into our…"
+    },
+    "tr": {
+     "baslik": "YENİ KAHRAMAN: BEX & BOGG",
+     "ozet": "Hayatı boyunca herkes, Bex’e (ikinci sınıf genç cadı) Bogg Shuggoth’u (Dünya Yiyici) bizim dünyamıza çağırmamasını söylemişti; oysa Bogg Shuggoth, karanlıkta ona fısıldayarak onu bizim dünyamıza çağırmasını istediğinde her zaman gerçekten kibar görünüyordu…"
+    },
+    "es": {
+     "baslik": "NUEVOS HÉROES: BEX Y BOGG",
+     "ozet": "Durante toda su vida, todo el mundo le ha dicho a Bex (bruja novata de segunda clase) que no invoque a Bogg Shuggoth (el Devorador del Mundo) a nuestro mundo, aunque él siempre parecía muy simpático cuando le susurraba en la oscuridad que lo invocara a nuestro…"
+    },
+    "pt": {
+     "baslik": "NOVO HERÓI: BEX & BOGG",
+     "ozet": "Durante toda a vida, todos disseram à Bex (bruxa júnior de segunda classe) para não invocar Bogg Shuggoth (o Devorador do Mundo) para o nosso mundo, embora ele sempre parecesse muito simpático quando sussurrava para ela no escuro, pedindo que ela o invocasse para o nosso…"
+    },
+    "de": {
+     "baslik": "NEUER HELD: BEX & BOGG",
+     "ozet": "Ihr ganzes Leben lang haben alle Bex (eine junge Hexe zweiter Klasse) gewarnt, Bogg Shuggoth (den Weltenverschlinger) nicht in unsere Welt zu beschwören, obwohl er immer so nett wirkte, wenn er ihr im Dunkeln zuflüsterte, sie solle ihn in unsere …"
+    },
+    "fr": {
+     "baslik": "NOUVEAUX HÉROS : BEX ET BOGG",
+     "ozet": "Toute sa vie, tout le monde a répété à Bex (jeune sorcière de deuxième classe) de ne pas invoquer Bogg Shuggoth (le Dévoreur du Monde) dans notre monde, même s’il avait toujours l’air vraiment gentil quand il lui murmurait dans l’obscurité de l’invoquer dans notre…"
+    },
+    "ru": {
+     "baslik": "НОВЫЙ ГЕРОЙ: БЕКС И БОГГ",
+     "ozet": "Всю свою жизнь всем приходилось повторять Бекс (юной ведьме второго класса), чтобы она не вызывала Богга Шуггота (Пожирателя Миров) в наш мир, хотя он всегда казался ей очень милым, когда шептал ей в темноте, чтобы она вызвала его в наш…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137111927",
+   "tur": "oyun",
+   "baslik": "Apex Legends: Son Güncelleme - 09.12.2026",
+   "ozet": "🛠️DÜZELTİLDİ: C.A.R. SMG Geliştirici Notu: C.A.R., Cipher’da yakın mesafe meta oyununda hakimiyet kuruyordu. Bu değişiklikler, silahın TTK’sını biraz artırıyor, uzun süreli çatışmalarda ve 1’e 2+ senaryolarda verdiği hasarı azaltıyor ve silahı daha az…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111927",
+   "tarih": 1796850515,
+   "kaynak": "Apex Legends™",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Apex Legends: Latest Update - 12/09/2026",
+     "ozet": "🛠️ADJUSTED: C.A.R. SMG Dev Note: The C.A.R. has been dominating the Cipher close-quarters meta. These changes increase its TTK slightly, reduce its damage output in extended firefights & 1 v 2+ scenarios, and make it less…"
+    },
+    "tr": {
+     "baslik": "Apex Legends: Son Güncelleme - 09.12.2026",
+     "ozet": "🛠️DÜZELTİLDİ: C.A.R. SMG Geliştirici Notu: C.A.R., Cipher’da yakın mesafe meta oyununda hakimiyet kuruyordu. Bu değişiklikler, silahın TTK’sını biraz artırıyor, uzun süreli çatışmalarda ve 1’e 2+ senaryolarda verdiği hasarı azaltıyor ve silahı daha az…"
+    },
+    "es": {
+     "baslik": "Apex Legends: Última actualización - 9 de diciembre de 2026",
+     "ozet": "🛠️MODIFICADO: Notas de desarrollo del C.A.R. (SMG): El C.A.R. ha estado dominando el meta de combate cuerpo a cuerpo en Cipher. Estos cambios aumentan ligeramente su tiempo de muerte (TTK), reducen su daño en tiroteos prolongados y en situaciones de 1 contra 2 o más, y lo hacen menos…"
+    },
+    "pt": {
+     "baslik": "Apex Legends: Última atualização – 09/12/2026",
+     "ozet": "🛠️AJUSTADO: Nota de desenvolvimento da C.A.R. SMG: A C.A.R. tem dominado o meta de combate corpo a corpo no Cipher. Essas mudanças aumentam ligeiramente seu TTK, reduzem o dano causado em tiroteios prolongados e em cenários de 1 contra 2 ou mais, e a tornam menos…"
+    },
+    "de": {
+     "baslik": "Apex Legends: Neuestes Update – 09.12.2026",
+     "ozet": "🛠️ANGEPASST: C.A.R. SMG – Entwicklerhinweis: Die C.A.R. hat das Nahkampf-Meta in „Cipher“ dominiert. Diese Änderungen erhöhen ihre TTK leicht, verringern ihren Schaden in längeren Feuergefechten und in 1-gegen-2+-Situationen und machen sie weniger…"
+    },
+    "fr": {
+     "baslik": "Apex Legends : dernière mise à jour - 09/12/2026",
+     "ozet": "🛠️MODIFICATION : Note des développeurs sur le C.A.R. (SMG) : Le C.A.R. domine actuellement la méta des combats rapprochés dans Cipher. Ces modifications augmentent légèrement son temps de mise hors de combat (TTK), réduisent ses dégâts lors d'échanges de tirs prolongés et dans les situations de 1 contre 2 ou plus, et le rendent moins…"
+    },
+    "ru": {
+     "baslik": "Apex Legends: Последнее обновление — 09.12.2026",
+     "ozet": "🛠️ИЗМЕНЕНО: Заметка разработчиков по пистолету-пулемету C.A.R.: C.A.R. доминировал в мета-игре на ближнем бою в режиме «Cipher». Эти изменения слегка увеличивают время, необходимое для убийства (TTK), снижают наносимый урон в длительных перестрелках и в ситуациях «1 на 2+», а также делают его менее…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137111825",
+   "tur": "oyun",
+   "baslik": "Kullervo Prime Erişimi",
+   "ozet": "Anında erişim avantajından yararlanın ve platformunuza ve tercihlerinize göre Silahlar, Prime, Komple ve Aksesuar Paketleri arasından seçim yaparak istediğiniz Prime öğelerini edinin. Ayrıca Kullervo Prime’ı ve onun…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111825",
+   "tarih": 1796848257,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Kullervo Prime Access",
+     "ozet": "Take advantage of instant access and acquire the Prime items you want by selecting from the Weapons , Prime , Complete and Accessories Packs, depending on your platform and preferences. You can also earn Kullervo Prime and his…"
+    },
+    "tr": {
+     "baslik": "Kullervo Prime Erişimi",
+     "ozet": "Anında erişim avantajından yararlanın ve platformunuza ve tercihlerinize göre Silahlar, Prime, Komple ve Aksesuar Paketleri arasından seçim yaparak istediğiniz Prime öğelerini edinin. Ayrıca Kullervo Prime’ı ve onun…"
+    },
+    "es": {
+     "baslik": "Kullervo Prime Access",
+     "ozet": "Aprovecha el acceso inmediato y hazte con los artículos Prime que desees eligiendo entre los paquetes de armas, Prime, completos y de accesorios, según tu plataforma y tus preferencias. También puedes conseguir a Kullervo Prime y su…"
+    },
+    "pt": {
+     "baslik": "Kullervo Prime Access",
+     "ozet": "Aproveite o acesso imediato e adquira os itens Prime que você deseja, escolhendo entre os pacotes de Armas, Prime, Completo e Acessórios, dependendo da sua plataforma e das suas preferências. Você também pode ganhar o Kullervo Prime e seu…"
+    },
+    "de": {
+     "baslik": "Kullervo Prime Access",
+     "ozet": "Nutzen Sie den sofortigen Zugriff und sichern Sie sich die gewünschten Prime-Gegenstände, indem Sie je nach Plattform und Vorlieben aus den Paketen „Waffen“, „Prime“, „Komplett“ und „Zubehör“ auswählen. Außerdem können Sie Kullervo Prime und seine…"
+    },
+    "fr": {
+     "baslik": "Kullervo Prime Access",
+     "ozet": "Profitez d'un accès immédiat et obtenez les objets Prime de votre choix en sélectionnant parmi les packs « Armes », « Prime », « Complets » et « Accessoires », en fonction de votre plateforme et de vos préférences. Vous pouvez également gagner Kullervo Prime et son…"
+    },
+    "ru": {
+     "baslik": "Kullervo Prime Access",
+     "ozet": "Воспользуйтесь мгновенным доступом и получите желаемые предметы Prime, выбрав наборы «Оружие», «Prime», «Полный набор» и «Аксессуары» в зависимости от вашей платформы и предпочтений. Вы также можете получить Куллерво Прайм и его…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137111087",
+   "tur": "oyun",
+   "baslik": "Warframe: Tau - Ücretsiz Güncelleme Şimdi Kullanılabilir",
+   "ozet": "Şimdiye kadarki en iddialı güncellememizle, yepyeni ve sürekli gelişen bir yıldız sisteminin başlangıcına katılın. Warframe: Tau, Warframe’in yeni çağına girişiniz olacak. YENİ BİR SİSTEME UYANIN Keşfedilmemiş gezegenler, uydular ve diğer gök cisimleri…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111087",
+   "tarih": 1796834208,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Warframe: Tau - Free Update Available Now",
+     "ozet": "Join us for the start of a brand-new, evolving star system with our most ambitious update yet. Warframe: Tau is your introduction to the next era of Warframe. AWAKEN TO A NEW SYSTEM Uncharted planets, moons and other celestial…"
+    },
+    "tr": {
+     "baslik": "Warframe: Tau - Ücretsiz Güncelleme Şimdi Kullanılabilir",
+     "ozet": "Şimdiye kadarki en iddialı güncellememizle, yepyeni ve sürekli gelişen bir yıldız sisteminin başlangıcına katılın. Warframe: Tau, Warframe’in yeni çağına girişiniz olacak. YENİ BİR SİSTEME UYANIN Keşfedilmemiş gezegenler, uydular ve diğer gök cisimleri…"
+    },
+    "es": {
+     "baslik": "Warframe: Tau - Actualización gratuita ya disponible",
+     "ozet": "Acompáñanos en el inicio de un sistema estelar totalmente nuevo y en constante evolución con nuestra actualización más ambiciosa hasta la fecha. Warframe: Tau es tu puerta de entrada a la próxima era de Warframe. DESPIERTA A UN NUEVO SISTEMA: planetas inexplorados, lunas y otros cuerpos celestes…"
+    },
+    "pt": {
+     "baslik": "Warframe: Tau – Atualização gratuita já disponível",
+     "ozet": "Junte-se a nós no início de um sistema estelar totalmente novo e em constante evolução, com nossa atualização mais ambiciosa até agora. Warframe: Tau é a sua introdução à próxima era do Warframe. DESPERTE PARA UM NOVO SISTEMA Planetas inexplorados, luas e outros corpos celestes…"
+    },
+    "de": {
+     "baslik": "Warframe: Tau – Kostenloses Update jetzt verfügbar",
+     "ozet": "Seid dabei, wenn mit unserem bislang ambitioniertesten Update ein brandneues, sich ständig weiterentwickelndes Sternensystem entsteht. Warframe: Tau ist euer Einstieg in die nächste Ära von Warframe. ENTDECKT EIN NEUES SYSTEM Unerforschte Planeten, Monde und andere Himmelskörper…"
+    },
+    "fr": {
+     "baslik": "Warframe : Tau - Mise à jour gratuite disponible dès maintenant",
+     "ozet": "Rejoignez-nous pour découvrir un tout nouveau système stellaire en constante évolution grâce à notre mise à jour la plus ambitieuse à ce jour. Warframe : Tau vous fait entrer dans la nouvelle ère de Warframe. DÉCOUVREZ UN NOUVEAU SYSTÈME Des planètes inexplorées, des lunes et d’autres corps célestes…"
+    },
+    "ru": {
+     "baslik": "Warframe: Tau — бесплатное обновление уже доступно",
+     "ozet": "Присоединяйтесь к нам, чтобы стать свидетелями зарождения совершенно новой, развивающейся звездной системы в рамках нашего самого амбициозного обновления на сегодняшний день. Warframe: Tau — это ваш путь в новую эру Warframe. ОТКРОЙТЕ ДЛЯ СЕБЯ НОВУЮ СИСТЕМУ Неизведанные планеты, спутники и другие небесные…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137110745",
+   "tur": "oyun",
+   "baslik": "War Thunder’da denizaltılar!",
+   "ozet": "Spectre 35 güncellemesiyle oyuna yeni bir araç türü geliyor: Denizaltılar! Denizaltılar, sıradan bir gemi serisi değildir. Oyuna farklı bir ritim, farklı taktikler ve tamamen farklı bir savaş deneyimi getiriyorlar…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137110745",
+   "tarih": 1796828707,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Submarines in War Thunder!",
+     "ozet": "In the Spectre 35 update, a new type of vehicle is coming to the game: Submarines! Submarines are not just another line of vessels. They bring a different rhythm, different tactics, and an entirely different combat experience…"
+    },
+    "tr": {
+     "baslik": "War Thunder’da denizaltılar!",
+     "ozet": "Spectre 35 güncellemesiyle oyuna yeni bir araç türü geliyor: Denizaltılar! Denizaltılar, sıradan bir gemi serisi değildir. Oyuna farklı bir ritim, farklı taktikler ve tamamen farklı bir savaş deneyimi getiriyorlar…"
+    },
+    "es": {
+     "baslik": "¡Submarinos en War Thunder!",
+     "ozet": "En la actualización Spectre 35, llega al juego un nuevo tipo de vehículo: ¡los submarinos! Los submarinos no son simplemente otra clase de embarcaciones. Aportan un ritmo diferente, tácticas distintas y una experiencia de combate totalmente diferente…"
+    },
+    "pt": {
+     "baslik": "Submarinos no War Thunder!",
+     "ozet": "Na atualização Spectre 35, um novo tipo de veículo chegará ao jogo: os submarinos! Os submarinos não são apenas mais uma linha de embarcações. Eles trazem um ritmo diferente, táticas diferentes e uma experiência de combate totalmente diferente…"
+    },
+    "de": {
+     "baslik": "U-Boote in War Thunder!",
+     "ozet": "Mit dem Spectre-35-Update hält ein neuer Fahrzeugtyp Einzug ins Spiel: U-Boote! U-Boote sind nicht einfach nur eine weitere Fahrzeugklasse. Sie sorgen für einen anderen Spielrhythmus, andere Taktiken und ein völlig neues Kampferlebnis …"
+    },
+    "fr": {
+     "baslik": "Les sous-marins dans War Thunder !",
+     "ozet": "Dans la mise à jour Spectre 35, un nouveau type de véhicule fait son apparition dans le jeu : les sous-marins ! Les sous-marins ne sont pas simplement une nouvelle catégorie de navires. Ils apportent un rythme différent, des tactiques différentes et une expérience de combat totalement nouvelle…"
+    },
+    "ru": {
+     "baslik": "Подводные лодки в War Thunder!",
+     "ozet": "В обновлении Spectre 35 в игре появится новый тип транспортных средств: подводные лодки! Подводные лодки — это не просто очередная линейка судов. Они привносят в игру новый ритм, новые тактики и совершенно иной боевой опыт…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851729137110157",
    "tur": "oyun",
@@ -4897,260 +5155,6 @@
     }
    },
    "orijinal": "tr"
-  },
-  {
-   "id": "steam-1850460852998192",
-   "tur": "oyun",
-   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998192",
-   "tarih": 1796029434,
-   "kaynak": "Delta Force",
-   "oyunId": 2507950,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "G.T.I. Security | Notice of penalties for violations",
-     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
-    },
-    "tr": {
-     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
-    },
-    "es": {
-     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
-     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
-    },
-    "pt": {
-     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
-     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
-    },
-    "de": {
-     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
-     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
-    },
-    "fr": {
-     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
-     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
-    },
-    "ru": {
-     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
-     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "duyuru-surum-0-6-0",
-   "tur": "duyuru",
-   "baslik": "0.6.0 yayında: liste artık her gün güncelleniyor",
-   "ozet": "Yeni çıkan oyunlar ve ekran kartları uygulama güncellemesi beklemeden geliyor. Yeni çıkanlar bölümü, paylaşma ve kapağı büyütme de eklendi.",
-   "url": "",
-   "tarih": 1795996800,
-   "kaynak": "Kaldırır Mı?",
-   "dil": "tr",
-   "orijinal": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "0.6.0 yayında: liste artık her gün güncelleniyor",
-     "ozet": "Yeni çıkan oyunlar ve ekran kartları uygulama güncellemesi beklemeden geliyor. Yeni çıkanlar bölümü, paylaşma ve kapağı büyütme de eklendi."
-    },
-    "en": {
-     "baslik": "Version 0.6.0 is now live: the list is now updated daily",
-     "ozet": "Newly released games and graphics cards are available without waiting for an app update. A \"New Releases\" section, along with sharing and cover image enlargement features, has also been added."
-    },
-    "es": {
-     "baslik": "Versión 0.6.0 ya está disponible: la lista se actualiza ahora todos los días",
-     "ozet": "Los nuevos juegos y tarjetas gráficas llegan sin tener que esperar a que se actualice la aplicación. También se han añadido la sección de novedades, la opción para compartir y la posibilidad de ampliar la portada."
-    },
-    "pt": {
-     "baslik": "Versão 0.6.0 já está disponível: a lista agora é atualizada diariamente",
-     "ozet": "Os novos jogos e placas de vídeo estão chegando sem precisar esperar pela atualização do aplicativo. Também foram adicionadas as seções “Novidades”, “Compartilhar” e “Ampliar capa”."
-    },
-    "de": {
-     "baslik": "Version 0.6.0 ist verfügbar: Die Liste wird nun täglich aktualisiert",
-     "ozet": "Neu erschienene Spiele und Grafikkarten werden nun ohne Wartezeit auf ein App-Update bereitgestellt. Außerdem wurden die Rubrik „Neuerscheinungen“, die Funktion zum Teilen sowie die Vergrößerung des Titelbildes hinzugefügt."
-    },
-    "fr": {
-     "baslik": "Version 0.6.0 disponible : la liste est désormais mise à jour tous les jours",
-     "ozet": "Les nouveaux jeux et cartes graphiques sont désormais disponibles sans avoir à attendre la mise à jour de l'application. Une section « Nouveautés » a également été ajoutée, ainsi que des fonctionnalités de partage et d'agrandissement de la vignette."
-    },
-    "ru": {
-     "baslik": "Вышла версия 0.6.0: список теперь обновляется ежедневно",
-     "ozet": "Новые игры и видеокарты появляются без необходимости ждать обновления приложения. Также добавлены раздел «Новинки», функция «Поделиться» и возможность увеличения обложки."
-    }
-   }
-  },
-  {
-   "id": "duyuru-windows-store",
-   "tur": "duyuru",
-   "baslik": "Kaldırır Mı? artık Windows'ta",
-   "ozet": "Windows sürümü Microsoft Store'da yayında. Geniş ekran için yan menülü görünümüyle, telefondaki aynı oyun listesi ve tahminlerle.",
-   "url": "",
-   "tarih": 1795996800,
-   "kaynak": "Kaldırır Mı?",
-   "dil": "tr",
-   "orijinal": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "Kaldırır Mı? artık Windows'ta",
-     "ozet": "Windows sürümü Microsoft Store'da yayında. Geniş ekran için yan menülü görünümüyle, telefondaki aynı oyun listesi ve tahminlerle."
-    },
-    "en": {
-     "baslik": "\"Will It Remove It?\" is now available on Windows",
-     "ozet": "The Windows version is now available on the Microsoft Store. It features a side-menu layout optimized for wide screens, along with the same game list and recommendations as on your phone."
-    },
-    "es": {
-     "baslik": "¿Se puede desinstalar? Ya en Windows",
-     "ozet": "La versión para Windows ya está disponible en Microsoft Store. Con una vista con menú lateral para pantalla grande, y con la misma lista de juegos y predicciones que en el móvil."
-    },
-    "pt": {
-     "baslik": "Será que funciona? Agora no Windows",
-     "ozet": "A versão para Windows já está disponível na Microsoft Store. Com visualização em tela ampla com menu lateral, a mesma lista de jogos e as mesmas recomendações do celular."
-    },
-    "de": {
-     "baslik": "„Kaldırır Mı?“ jetzt auch unter Windows",
-     "ozet": "Die Windows-Version ist im Microsoft Store erhältlich. Mit einer Ansicht mit Seitenmenü für den großen Bildschirm sowie derselben Spieleliste und denselben Vorhersagen wie auf dem Smartphone."
-    },
-    "fr": {
-     "baslik": "« Kaldırır Mı ? » est désormais disponible sous Windows",
-     "ozet": "La version Windows est disponible sur le Microsoft Store. Elle propose un affichage avec menu latéral adapté aux grands écrans, ainsi que la même liste de jeux et les mêmes recommandations que sur mobile."
-    },
-    "ru": {
-     "baslik": "«Удалить?» теперь в Windows",
-     "ozet": "Версия для Windows уже доступна в Microsoft Store. С режимом просмотра с боковым меню для широкого экрана, а также с тем же списком игр и рекомендациями, что и на телефоне."
-    }
-   }
-  },
-  {
-   "id": "steam-1850460852995983",
-   "tur": "oyun",
-   "baslik": "MOD Yapmadan Önce Bir Düşün",
-   "ozet": "Sevgili #BestCommunityEver, Yıllar boyunca, modding topluluğumuzun yaratıcılığı, yeteneği ve tutkusu bizi sürekli olarak hayran bırakmıştır. Küçük iyileştirmelerden, tamamen yeni özellikler getiren iddialı projelere kadar ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995983",
-   "tarih": 1795968007,
-   "kaynak": "Euro Truck Simulator 2",
-   "oyunId": 227300,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Think Before You MOD",
-     "ozet": "Dear #BestCommunityEver, Over the years, we've been continually amazed by the creativity, talent, and passion of our modding community. From small improvements to ambitious projects that introduce entirely new features and…"
-    },
-    "tr": {
-     "baslik": "MOD Yapmadan Önce Bir Düşün",
-     "ozet": "Sevgili #BestCommunityEver, Yıllar boyunca, modding topluluğumuzun yaratıcılığı, yeteneği ve tutkusu bizi sürekli olarak hayran bırakmıştır. Küçük iyileştirmelerden, tamamen yeni özellikler getiren iddialı projelere kadar ve…"
-    },
-    "es": {
-     "baslik": "Piénsalo bien antes de hacer un MOD",
-     "ozet": "Querida #BestCommunityEver: A lo largo de los años, no hemos dejado de sorprendernos por la creatividad, el talento y la pasión de nuestra comunidad de modders. Desde pequeñas mejoras hasta proyectos ambiciosos que introducen funciones totalmente nuevas y…"
-    },
-    "pt": {
-     "baslik": "Pense antes de usar o MOD",
-     "ozet": "Prezada #BestCommunityEver, Ao longo dos anos, temos ficado continuamente impressionados com a criatividade, o talento e a paixão da nossa comunidade de modding. Desde pequenas melhorias até projetos ambiciosos que introduzem recursos totalmente novos e…"
-    },
-    "de": {
-     "baslik": "Überleg es dir gut, bevor du den MOD installierst",
-     "ozet": "Liebe #BestCommunityEver, im Laufe der Jahre haben wir immer wieder staunen müssen über die Kreativität, das Talent und die Leidenschaft unserer Modding-Community. Von kleinen Verbesserungen bis hin zu ambitionierten Projekten, die völlig neue Funktionen einführen und…"
-    },
-    "fr": {
-     "baslik": "Réfléchissez avant de modifier le jeu",
-     "ozet": "Chère #BestCommunityEver, Au fil des années, nous n'avons cessé d'être impressionnés par la créativité, le talent et la passion de notre communauté de moddeurs. Qu'il s'agisse de petites améliorations ou de projets ambitieux qui introduisent des fonctionnalités entièrement nouvelles et…"
-    },
-    "ru": {
-     "baslik": "Подумай, прежде чем устанавливать мод",
-     "ozet": "Дорогие участники #BestCommunityEver! На протяжении многих лет мы не перестаем удивляться творческому потенциалу, таланту и энтузиазму нашего сообщества моддеров. От небольших улучшений до амбициозных проектов, которые вводят совершенно новые функции и…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852995433",
-   "tur": "oyun",
-   "baslik": "1.1.4 Güncelleme Notları",
-   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! Rift Nightmare artık yayında! Kendi Zorluk Eklerini seçin, Nightmare Boss’larıyla mücadele edin ve Primordial ekipmanları ile Infinity kazanın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995433",
-   "tarih": 1795953801,
-   "kaynak": "Legend of Defenders",
-   "oyunId": 4740930,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "1.1.4 Update Notes",
-     "ozet": "Greetings, Castle Lords! Thank you all so much for your love and support of Legend of Defenders! Rift Nightmare is now live! Pick your own Challenge Affixes, take on Nightmare Bosses, and earn Primordial equipment and Infinity…"
-    },
-    "tr": {
-     "baslik": "1.1.4 Güncelleme Notları",
-     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! Rift Nightmare artık yayında! Kendi Zorluk Eklerini seçin, Nightmare Boss’larıyla mücadele edin ve Primordial ekipmanları ile Infinity kazanın…"
-    },
-    "es": {
-     "baslik": "1.1.4 Notas de la actualización",
-     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias a todos por vuestro cariño y apoyo a Legend of Defenders! ¡Ya está disponible «Rift Nightmare»! Elige tus propios afijos de desafío, enfréntate a los jefes de la pesadilla y consigue equipo Primordial e Infinity…"
-    },
-    "pt": {
-     "baslik": "1.1.4 Notas de atualização",
-     "ozet": "Saudações, Senhores do Castelo! Muito obrigado a todos pelo carinho e apoio ao Legend of Defenders! O Rift Nightmare já está disponível! Escolham seus próprios afixos de desafio, enfrentem os chefes do Nightmare e ganhem equipamentos Primordiais e Infinity…"
-    },
-    "de": {
-     "baslik": "1.1.4 Hinweise zur Aktualisierung",
-     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank an euch alle für eure Begeisterung und Unterstützung für „Legend of Defenders“! „Rift Nightmare“ ist jetzt live! Wählt eure eigenen Herausforderungs-Affixe aus, stellt euch den Albtraum-Bossen und erhaltet „Primordial“-Ausrüstung und „Infinity“ …"
-    },
-    "fr": {
-     "baslik": "1.1.4 Notes de mise à jour",
-     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci à vous tous pour votre passion et votre soutien envers Legend of Defenders ! « Rift Nightmare » est désormais disponible ! Choisissez vos propres affixes de défi, affrontez les boss du mode Cauchemar et gagnez de l'équipement Primordial et de l'Infinity…"
-    },
-    "ru": {
-     "baslik": "1.1.4 Примечания к обновлению",
-     "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо всем за любовь и поддержку игры «Legend of Defenders»! Режим «Rift Nightmare» уже доступен! Выбирайте свои собственные аффиксы испытаний, сражайтесь с боссами режима «Nightmare» и зарабатывайте экипировку «Primordial» и «Infinity»…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460852995253",
-   "tur": "oyun",
-   "baslik": "V19.5 Güncellemesi: Sana (iğne) ihtiyacım var...",
-   "ozet": "Herkese hoş geldiniz! Sizler için yeni bir güncellememiz var; bu güncellemenin adı “I Need(le) You”. Bu sefer yaşam kalitesini iyileştirmeye odaklandık; ayrıca topluluğun talep ettiği özellikleri ve hata düzeltmelerini de ekledik. İnceleme bombardımanını ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852995253",
-   "tarih": 1795948645,
-   "kaynak": "Find The Needle",
-   "oyunId": 5160800,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Update V19.5: I Need(le) You...",
-     "ozet": "Welcome everyone! We have another update for you, and this one is called I Need(le) You This time we focused on quality of life, plus the features and bug fixes the community asked for. We know about the review bombing and the…"
-    },
-    "tr": {
-     "baslik": "V19.5 Güncellemesi: Sana (iğne) ihtiyacım var...",
-     "ozet": "Herkese hoş geldiniz! Sizler için yeni bir güncellememiz var; bu güncellemenin adı “I Need(le) You”. Bu sefer yaşam kalitesini iyileştirmeye odaklandık; ayrıca topluluğun talep ettiği özellikleri ve hata düzeltmelerini de ekledik. İnceleme bombardımanını ve…"
-    },
-    "es": {
-     "baslik": "Actualización V19.5: Te necesito (aguja)...",
-     "ozet": "¡Bienvenidos a todos! Tenemos otra actualización para vosotros, y esta se llama «I Need(le) You». En esta ocasión nos hemos centrado en la calidad de vida, además de en las funciones y correcciones de errores que nos ha pedido la comunidad. Somos conscientes del bombardeo de reseñas negativas y del…"
-    },
-    "pt": {
-     "baslik": "Atualização V19.5: Eu preciso de você...",
-     "ozet": "Sejam todos bem-vindos! Temos mais uma atualização para vocês, e desta vez ela se chama “I Need(le) You”. Desta vez, nos concentramos na qualidade de vida, além dos recursos e correções de bugs solicitados pela comunidade. Estamos cientes do bombardeio de avaliações negativas e do…"
-    },
-    "de": {
-     "baslik": "Update V19.5: Ich brauche dich (Nadel)...",
-     "ozet": "Herzlich willkommen, liebe Community! Wir haben wieder ein Update für euch, und dieses Mal heißt es „I Need(le) You“. Diesmal haben wir uns auf die Spielqualität konzentriert sowie auf die von der Community gewünschten Funktionen und Fehlerbehebungen. Wir wissen von den negativen Bewertungen und dem…"
-    },
-    "fr": {
-     "baslik": "Mise à jour V19.5 : J'ai besoin de toi...",
-     "ozet": "Bienvenue à tous ! Nous avons une nouvelle mise à jour pour vous, intitulée « I Need(le) You ». Cette fois-ci, nous nous sommes concentrés sur l'amélioration de l'expérience utilisateur, ainsi que sur les fonctionnalités et les corrections de bugs demandées par la communauté. Nous sommes au courant du « review bombing » et du…"
-    },
-    "ru": {
-     "baslik": "Обновление V19.5: Ты мне нужна (игла)...",
-     "ozet": "Всем привет! У нас для вас очередное обновление, которое называется «I Need(le) You». На этот раз мы сосредоточились на улучшении игрового опыта, а также на реализации функций и исправлении ошибок, о которых просило сообщество. Мы знаем о массированных негативных оценках и о…"
-    }
-   },
-   "ceviri": true
   }
  ]
 }
