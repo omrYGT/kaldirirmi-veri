@@ -3,6 +3,92 @@
  "tarih": "2026-12-11",
  "haberler": [
   {
+   "id": "steam-1851729137118370",
+   "tur": "oyun",
+   "baslik": "Sürüm 2.07.01 Güncelleme Notları",
+   "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137118370",
+   "tarih": 1796978593,
+   "kaynak": "Crimson Desert",
+   "oyunId": 3321460,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Patch Notes Version 2.07.01",
+     "ozet": "Fellow Greymanes, Here are the fixes and improvements that have been added this patch. Update Schedule The patch is rolling out across all platforms. Please refer to the Update section below to see the state of the patch for each…"
+    },
+    "tr": {
+     "baslik": "Sürüm 2.07.01 Güncelleme Notları",
+     "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…"
+    },
+    "es": {
+     "baslik": "Notas del parche, versión 2.07.01",
+     "ozet": "Estimados Greymanes: A continuación os presentamos las correcciones y mejoras que se han incorporado en este parche. Calendario de actualizaciones: El parche se está implementando en todas las plataformas. Consultad la sección «Actualizaciones» más abajo para ver el estado del parche en cada una de ellas…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização – Versão 2.07.01",
+     "ozet": "Caros Greymanes, aqui estão as correções e melhorias que foram adicionadas nesta atualização. Cronograma de atualização: A atualização está sendo lançada em todas as plataformas. Consulte a seção “Atualização” abaixo para verificar o status da atualização em cada…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise Version 2.07.01",
+     "ozet": "Liebe Greyman-Fans, hier sind die Fehlerbehebungen und Verbesserungen, die mit diesem Patch hinzugefügt wurden. Zeitplan für das Update Der Patch wird derzeit auf allen Plattformen ausgerollt. Im Abschnitt „Update“ weiter unten findet ihr den aktuellen Stand des Patches für die einzelnen…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de la version 2.07.01",
+     "ozet": "Chers Greymanes, voici les corrections et améliorations apportées par ce patch. Calendrier de mise à jour Le patch est en cours de déploiement sur toutes les plateformes. Veuillez consulter la section « Mise à jour » ci-dessous pour connaître l'état d'avancement du patch sur chacune d'entre elles…"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении версии 2.07.01",
+     "ozet": "Дорогие Греймены! Ниже приведены исправления и улучшения, добавленные в этом обновлении. График обновлений Обновление постепенно распространяется на все платформы. Пожалуйста, ознакомьтесь с разделом «Обновления» ниже, чтобы узнать о статусе обновления для каждой…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137118024",
+   "tur": "oyun",
+   "baslik": "[Bilinen Sorun] “Supply Rush” Sonrası Aşama Tekrarı Devre Dışı Kalıyor",
+   "ozet": "Herkese merhaba! “Supply Rush”tan sonra Ana Sahneye geri döndüğünüzde “Stage Repeat” özelliğinin devre dışı kaldığına dair bir hata tespit ettik. ■ Ne oluyor? Rush Puanlarınız bittiğinde ve daha önce bulunduğunuz Ana Sahneye geri döndüğünüzde, “Stage Repeat”…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137118024",
+   "tarih": 1796971756,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "[Known Issue] Stage Repeat Turning Off After Supply Rush",
+     "ozet": "Hey everyone! We've found a bug where Stage Repeat turns off when you return to your Main Stage after Supply Rush. ■ What's Happening Once you run out of Rush Points and return to the Main Stage you were on, Stage Repeat…"
+    },
+    "tr": {
+     "baslik": "[Bilinen Sorun] “Supply Rush” Sonrası Aşama Tekrarı Devre Dışı Kalıyor",
+     "ozet": "Herkese merhaba! “Supply Rush”tan sonra Ana Sahneye geri döndüğünüzde “Stage Repeat” özelliğinin devre dışı kaldığına dair bir hata tespit ettik. ■ Ne oluyor? Rush Puanlarınız bittiğinde ve daha önce bulunduğunuz Ana Sahneye geri döndüğünüzde, “Stage Repeat”…"
+    },
+    "es": {
+     "baslik": "[Problema conocido] La repetición de la fase se desactiva tras la «Supply Rush»",
+     "ozet": "¡Hola a todos! Hemos detectado un error por el que la función «Repetición de fase» se desactiva al volver a la fase principal tras una «Rush de suministros». ■ Qué ocurre: una vez que se agotan los puntos Rush y vuelves a la fase principal en la que te encontrabas, la función «Repetición de fase»…"
+    },
+    "pt": {
+     "baslik": "[Problema conhecido] A repetição da fase é desativada após o “Supply Rush”",
+     "ozet": "Olá, pessoal! Descobrimos um bug em que a função “Repetição de Fase” é desativada quando você volta para a Fase Principal após o “Supply Rush”. ■ O que acontece: quando você fica sem Pontos de Rush e volta para a Fase Principal em que estava, a função “Repetição de Fase”…"
+    },
+    "de": {
+     "baslik": "[Bekanntes Problem] Die Wiederholung der Etappe wird nach dem „Supply Rush“ deaktiviert",
+     "ozet": "Hallo zusammen! Wir haben einen Fehler entdeckt, bei dem die „Stage Repeat“-Funktion deaktiviert wird, wenn ihr nach dem „Supply Rush“ zur Hauptbühne zurückkehrt. ■ Was passiert: Sobald euch die Rush-Punkte ausgehen und ihr zur Hauptbühne zurückkehrt, auf der ihr euch zuvor befunden habt, wird die „Stage Repeat“-Funktion…"
+    },
+    "fr": {
+     "baslik": "[Problème connu] La fonction de répétition de niveau se désactive après un « Supply Rush »",
+     "ozet": "Salut à tous ! Nous avons repéré un bug qui désactive la fonction « Répétition de niveau » lorsque vous revenez à votre niveau principal après un « Supply Rush ». ■ Que se passe-t-il ? Une fois que vous n'avez plus de points Rush et que vous revenez au niveau principal où vous vous trouviez, la fonction « Répétition de niveau »…"
+    },
+    "ru": {
+     "baslik": "[Известная проблема] Повтор этапа отключается после «Наплыва ресурсов»",
+     "ozet": "Привет всем! Мы обнаружили ошибку, из-за которой функция «Повтор уровня» отключается при возвращении на главный уровень после «Спецоперации по снабжению». ■ Что происходит: как только у вас заканчиваются очки «Спецоперации» и вы возвращаетесь на тот же главный уровень, на котором находились ранее, функция «Повтор уровня»…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137117950",
    "tur": "oyun",
    "baslik": "Ek hikâye içeriği ve Yıldönümü Sürümü 19 Mart 2027’de yayınlanacak!",
@@ -5070,92 +5156,6 @@
     "ru": {
      "baslik": "Список изменений для исправления № 6: версия 1.0.2.2",
      "ozet": "Список изменений для исправления 1.0.2.2. Версия: 1313305 (без изменений). Это исправление предназначено только для клиентской части и не требует обновления сервера. Список изменений [*] Исправлена ошибка в версиях на упрощённом и традиционном китайском языках, приводившая к сбоям при…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853004082",
-   "tur": "oyun",
-   "baslik": "TennoCon 2027 biletleri 10 Şubat'ta satışa çıkıyor",
-   "ozet": "Tarihi ajandana işaretle, Tenno! Warframe’in en büyük kutlaması 16-17 Temmuz 2027 tarihlerinde Ontario, Londra’ya geri dönüyor. Biletler 10 Şubat saat 14:00 (ET) itibarıyla Eventbrite’ta satışa sunulacak. On ikinci TennoCon’umuzda hayranların en sevdiği canlı performans gecesi geri dönüyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004082",
-   "tarih": 1796141666,
-   "kaynak": "Warframe",
-   "oyunId": 230410,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "TennoCon 2027 Tickets Go on Sale February 10",
-     "ozet": "Save the date, Tenno! Warframe’s biggest celebration returns to London, Ontario on July 16-17, 2027. Tickets go live on Eventbrite starting February 10 at 2 p.m. ET Our twelfth TennoCon brings back the fan favorite night of live…"
-    },
-    "tr": {
-     "baslik": "TennoCon 2027 biletleri 10 Şubat'ta satışa çıkıyor",
-     "ozet": "Tarihi ajandana işaretle, Tenno! Warframe’in en büyük kutlaması 16-17 Temmuz 2027 tarihlerinde Ontario, Londra’ya geri dönüyor. Biletler 10 Şubat saat 14:00 (ET) itibarıyla Eventbrite’ta satışa sunulacak. On ikinci TennoCon’umuzda hayranların en sevdiği canlı performans gecesi geri dönüyor…"
-    },
-    "es": {
-     "baslik": "Las entradas para la TennoCon 2027 saldrán a la venta el 10 de febrero",
-     "ozet": "¡Apúntate la fecha, Tenno! La mayor celebración de Warframe vuelve a Londres (Ontario) los días 16 y 17 de julio de 2027. Las entradas estarán disponibles en Eventbrite a partir del 10 de febrero a las 14:00 h (hora del Este). Nuestra duodécima TennoCon recupera la noche de actuaciones en directo favorita de los fans…"
-    },
-    "pt": {
-     "baslik": "Os ingressos para a TennoCon 2027 estarão à venda a partir de 10 de fevereiro",
-     "ozet": "Reserve a data, Tenno! A maior celebração do Warframe volta a London, Ontário, nos dias 16 e 17 de julho de 2027. Os ingressos estarão disponíveis no Eventbrite a partir de 10 de fevereiro, às 14h (horário do Leste). Nossa décima segunda TennoCon traz de volta a noite de apresentações ao vivo favorita dos fãs…"
-    },
-    "de": {
-     "baslik": "Der Vorverkauf für die TennoCon 2027 beginnt am 10. Februar",
-     "ozet": "Merkt euch das Datum vor, Tenno! Warframes größtes Fest kehrt am 16. und 17. Juli 2027 nach London, Ontario, zurück. Der Ticketverkauf startet am 10. Februar um 14:00 Uhr ET auf Eventbrite. Bei unserer zwölften TennoCon gibt es wieder den bei den Fans so beliebten Live-Abend…"
-    },
-    "fr": {
-     "baslik": "Les billets pour le TennoCon 2027 seront mis en vente le 10 février",
-     "ozet": "Réservez la date, Tenno ! Le plus grand événement de Warframe revient à London, en Ontario, les 16 et 17 juillet 2027. La vente des billets débutera sur Eventbrite le 10 février à 14 h (heure de l'Est). Notre douzième TennoCon marque le retour de la soirée de concerts en direct préférée des fans…"
-    },
-    "ru": {
-     "baslik": "Билеты на TennoCon 2027 поступят в продажу 10 февраля",
-     "ozet": "Запишите дату, Тенно! Крупнейший фестиваль Warframe вновь пройдет в Лондоне (Онтарио) 16–17 июля 2027 года. Продажа билетов на Eventbrite начнется 10 февраля в 14:00 по восточному времени. На нашем двенадцатом TennoCon вновь состоится любимое фанатами вечернее шоу с живыми выступлениями…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853004019",
-   "tur": "oyun",
-   "baslik": "Toplulukda Öne Çıkanlar: Antrenörler",
-   "ozet": "Euro Truck Simulator 2 için Coaches DLC’sinin yayınlanmasından bu yana, pek çoğunuzun yük taşımacılığından yolcu taşımacılığına geçip yepyeni bir yolculuğa çıkmasını görmek gerçekten inanılmazdı! İlk yolcu seferlerinizden itibaren ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004019",
-   "tarih": 1796140834,
-   "kaynak": "Euro Truck Simulator 2",
-   "oyunId": 227300,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Community Spotlight: Coaches",
-     "ozet": "Since the release of the Coaches DLC for Euro Truck Simulator 2 , it has been incredible to see so many of you trading cargo for passengers and setting off on a whole new kind of journey! From your first passenger services and…"
-    },
-    "tr": {
-     "baslik": "Toplulukda Öne Çıkanlar: Antrenörler",
-     "ozet": "Euro Truck Simulator 2 için Coaches DLC’sinin yayınlanmasından bu yana, pek çoğunuzun yük taşımacılığından yolcu taşımacılığına geçip yepyeni bir yolculuğa çıkmasını görmek gerçekten inanılmazdı! İlk yolcu seferlerinizden itibaren ve…"
-    },
-    "es": {
-     "baslik": "En primer plano: los entrenadores",
-     "ozet": "Desde el lanzamiento del DLC «Coaches» para Euro Truck Simulator 2, ¡ha sido increíble ver cómo muchos de vosotros habéis cambiado la carga por pasajeros y os habéis embarcado en un tipo de viaje totalmente nuevo! Desde vuestros primeros servicios de transporte de pasajeros y…"
-    },
-    "pt": {
-     "baslik": "Destaque da Comunidade: Treinadores",
-     "ozet": "Desde o lançamento do DLC “Coaches” para o Euro Truck Simulator 2, tem sido incrível ver tantos de vocês trocando cargas por passageiros e partindo para um tipo de viagem totalmente novo! Desde seus primeiros serviços de transporte de passageiros e…"
-    },
-    "de": {
-     "baslik": "Im Fokus der Community: Trainer",
-     "ozet": "Seit der Veröffentlichung des „Coaches“-DLCs für „Euro Truck Simulator 2“ ist es einfach unglaublich zu sehen, wie viele von euch nun statt Fracht Passagiere befördern und sich auf eine ganz neue Art von Reise begeben! Von euren ersten Fahrten mit Passagieren und…"
-    },
-    "fr": {
-     "baslik": "Pleins feux sur la communauté : les entraîneurs",
-     "ozet": "Depuis la sortie du DLC « Coaches » pour Euro Truck Simulator 2, c'est incroyable de voir que vous êtes si nombreux à troquer les marchandises contre des passagers et à vous lancer dans un tout nouveau type d'aventure ! Depuis vos premiers trajets avec des passagers et…"
-    },
-    "ru": {
-     "baslik": "В центре внимания сообщества: тренеры",
-     "ozet": "С момента выхода дополнения «Coaches» для Euro Truck Simulator 2 было просто потрясающе наблюдать, как многие из вас переключились с перевозки грузов на перевозку пассажиров и отправились в совершенно новое путешествие! Начиная с ваших первых рейсов с пассажирами и…"
     }
    },
    "ceviri": true
