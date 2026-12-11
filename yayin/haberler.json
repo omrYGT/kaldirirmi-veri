@@ -1,7 +1,308 @@
 {
  "sema": 1,
- "tarih": "2026-12-10",
+ "tarih": "2026-12-11",
  "haberler": [
+  {
+   "id": "steam-1851729137117950",
+   "tur": "oyun",
+   "baslik": "Ek hikâye içeriği ve Yıldönümü Sürümü 19 Mart 2027’de yayınlanacak!",
+   "ozet": "Uzun zamandır beklenen ek hikâye “Echoes of Spencer”, 19 Mart 2027’de Resident Evil Requiem’e geliyor! Hound Wolf Squad’ın genç bir üyesi olan Canine’in hayatta kalma mücadelesini ve ana hikâyeye giden olayları takip edin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117950",
+   "tarih": 1796970306,
+   "kaynak": "Resident Evil Requiem",
+   "oyunId": 3764200,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Additional story content and Anniversary Edition will launch on Mar 19, 2027!",
+     "ozet": "The long-awaited additional story 'Echoes of Spencer' will be coming to Resident Evil Requiem on March 19, 2027! Follow the survival story of Canine, a young member of the Hound Wolf Squad, and the events that lead up to the main…"
+    },
+    "tr": {
+     "baslik": "Ek hikâye içeriği ve Yıldönümü Sürümü 19 Mart 2027’de yayınlanacak!",
+     "ozet": "Uzun zamandır beklenen ek hikâye “Echoes of Spencer”, 19 Mart 2027’de Resident Evil Requiem’e geliyor! Hound Wolf Squad’ın genç bir üyesi olan Canine’in hayatta kalma mücadelesini ve ana hikâyeye giden olayları takip edin…"
+    },
+    "es": {
+     "baslik": "¡El contenido adicional de la historia y la Edición Aniversario saldrán a la venta el 19 de marzo de 2027!",
+     "ozet": "¡La tan esperada historia adicional «Echoes of Spencer» llegará a Resident Evil Requiem el 19 de marzo de 2027! Sigue la historia de supervivencia de Canine, un joven miembro del escuadrón Hound Wolf, y los acontecimientos que conducen a la trama principal…"
+    },
+    "pt": {
+     "baslik": "Conteúdo adicional da história e a Edição de Aniversário serão lançados em 19 de março de 2027!",
+     "ozet": "A tão esperada história adicional “Echoes of Spencer” chegará ao Resident Evil Requiem em 19 de março de 2027! Acompanhe a história de sobrevivência de Canine, um jovem membro do Esquadrão Hound Wolf, e os eventos que antecedem a história principal…"
+    },
+    "de": {
+     "baslik": "Am 19. März 2027 erscheinen zusätzliche Story-Inhalte und die Jubiläumsausgabe!",
+     "ozet": "Die lang erwartete Zusatzgeschichte „Echoes of Spencer“ erscheint am 19. März 2027 in Resident Evil Requiem! Verfolge die Überlebensgeschichte von Canine, einem jungen Mitglied der Hound Wolf Squad, und die Ereignisse, die zum Haupt…"
+    },
+    "fr": {
+     "baslik": "Du contenu supplémentaire pour l'histoire et l'édition anniversaire seront disponibles le 19 mars 2027 !",
+     "ozet": "L'histoire supplémentaire tant attendue, « Echoes of Spencer », sera disponible dans Resident Evil Requiem le 19 mars 2027 ! Suivez l'histoire de survie de Canine, un jeune membre de l'escouade Hound Wolf, et les événements qui ont mené à l'intrigue principale…"
+    },
+    "ru": {
+     "baslik": "Дополнительный сюжетный контент и юбилейное издание появятся 19 марта 2027 года!",
+     "ozet": "Долгожданная дополнительная история «Эхо Спенсера» появится в игре Resident Evil Requiem 19 марта 2027 года! Следите за историей выживания Кайна, молодого члена отряда «Хаунд-Волф», и за событиями, которые привели к основной…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137117898",
+   "tur": "oyun",
+   "baslik": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı",
+   "ozet": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı. Tüm ödüller arasında bu ödül bizim için özellikle anlamlı. Geri bildirimlerini paylaşan ve bize destek olan Greyman’lar olmasaydı bunu başaramazdık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117898",
+   "tarih": 1796968982,
+   "kaynak": "Crimson Desert",
+   "oyunId": 3321460,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Crimson Desert Wins “Best Community Support” at The Game Awards",
+     "ozet": "Crimson Desert has won the Best Community Support award at The Game Awards . Of all the awards, this one is especially meaningful to us. We couldn’t have done it without the Greymanes who have shared their feedback, supported us…"
+    },
+    "tr": {
+     "baslik": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı",
+     "ozet": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı. Tüm ödüller arasında bu ödül bizim için özellikle anlamlı. Geri bildirimlerini paylaşan ve bize destek olan Greyman’lar olmasaydı bunu başaramazdık…"
+    },
+    "es": {
+     "baslik": "«Crimson Desert» gana el premio al «Mejor apoyo de la comunidad» en los Game Awards",
+     "ozet": "Crimson Desert ha ganado el premio al «Mejor apoyo de la comunidad» en los Game Awards. De todos los premios, este es especialmente significativo para nosotros. No lo habríamos conseguido sin los Greymanes, que han compartido sus opiniones y nos han apoyado…"
+    },
+    "pt": {
+     "baslik": "Crimson Desert ganha o prêmio de “Melhor Apoio à Comunidade” no The Game Awards",
+     "ozet": "Crimson Desert ganhou o prêmio de Melhor Apoio da Comunidade no The Game Awards. De todos os prêmios, este é especialmente significativo para nós. Não teríamos conseguido sem os Greymanes, que compartilharam seus comentários e nos apoiaram…"
+    },
+    "de": {
+     "baslik": "„Crimson Desert“ gewinnt bei den Game Awards den Preis für den „Besten Community-Support“",
+     "ozet": "„Crimson Desert“ hat bei den Game Awards den Preis für den besten Community-Support gewonnen. Von allen Auszeichnungen bedeutet uns diese ganz besonders viel. Ohne die Greymanes, die uns ihr Feedback gegeben und uns unterstützt haben, hätten wir das nicht geschafft …"
+    },
+    "fr": {
+     "baslik": "« Crimson Desert » remporte le prix du « Meilleur soutien communautaire » aux Game Awards",
+     "ozet": "Crimson Desert a remporté le prix du « Meilleur soutien communautaire » lors des Game Awards. Parmi toutes ces récompenses, celle-ci revêt une importance particulière à nos yeux. Nous n’aurions jamais pu y parvenir sans les Greymanes, qui nous ont fait part de leurs commentaires et nous ont soutenus…"
+    },
+    "ru": {
+     "baslik": "Crimson Desert получила награду «Лучшая поддержка сообщества» на церемонии The Game Awards",
+     "ozet": "Игра «Crimson Desert» получила награду «Лучшая поддержка сообщества» на церемонии The Game Awards. Из всех наград именно эта имеет для нас особое значение. Мы бы не смогли этого добиться без Greymanes, которые делились с нами своими отзывами, поддерживали нас…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137117814",
+   "tur": "oyun",
+   "baslik": "[STEAM] Steam İstemcisi Başlatma Sorunu Çözüldü",
+   "ozet": "Merhaba Heirs. Ben GM Dominiel. Steam’de bir hata mesajının görünmesi ve oyunun düzgün bir şekilde başlatılmasını engelleyen sorun giderildi. Artık oyunu normal şekilde oynayabilirsiniz. Lütfen Steam istemcinizi yeniden başlatın ve oturum açın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117814",
+   "tarih": 1796967615,
+   "kaynak": "Epic Seven",
+   "oyunId": 5019180,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "[STEAM] Steam Client Launch Issue Resolved",
+     "ozet": "Hello Heirs. This is GM Dominiel. An issue where the error message appeared and prevented the game from launching properly on Steam has been resolved. You can now play the game normally. Please restart your Steam client and log…"
+    },
+    "tr": {
+     "baslik": "[STEAM] Steam İstemcisi Başlatma Sorunu Çözüldü",
+     "ozet": "Merhaba Heirs. Ben GM Dominiel. Steam’de bir hata mesajının görünmesi ve oyunun düzgün bir şekilde başlatılmasını engelleyen sorun giderildi. Artık oyunu normal şekilde oynayabilirsiniz. Lütfen Steam istemcinizi yeniden başlatın ve oturum açın…"
+    },
+    "es": {
+     "baslik": "[STEAM] Se ha resuelto el problema de inicio del cliente de Steam",
+     "ozet": "Hola, herederos. Soy GM Dominiel. Se ha resuelto el problema por el que aparecía un mensaje de error que impedía que el juego se iniciara correctamente en Steam. Ahora podéis jugar con normalidad. Por favor, reiniciad vuestro cliente de Steam e iniciad sesión…"
+    },
+    "pt": {
+     "baslik": "[STEAM] Problema na inicialização do cliente do Steam resolvido",
+     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. O problema que fazia com que uma mensagem de erro aparecesse e impedisse que o jogo fosse iniciado corretamente no Steam já foi resolvido. Agora vocês podem jogar normalmente. Reiniciem o cliente do Steam e façam login…"
+    },
+    "de": {
+     "baslik": "[STEAM] Problem beim Start des Steam-Clients behoben",
+     "ozet": "Hallo, Heirs. Hier spricht GM Dominiel. Das Problem, bei dem eine Fehlermeldung angezeigt wurde und das Spiel auf Steam nicht ordnungsgemäß gestartet werden konnte, wurde behoben. Ihr könnt das Spiel nun wie gewohnt spielen. Bitte startet euren Steam-Client neu und meldet euch an…"
+    },
+    "fr": {
+     "baslik": "[STEAM] Problème de lancement du client Steam résolu",
+     "ozet": "Bonjour à tous, chers héritiers. Ici GM Dominiel. Le problème qui provoquait l'affichage d'un message d'erreur et empêchait le jeu de se lancer correctement sur Steam a été résolu. Vous pouvez désormais jouer normalement. Veuillez redémarrer votre client Steam et vous connecter…"
+    },
+    "ru": {
+     "baslik": "[STEAM] Проблема с запуском клиента Steam устранена",
+     "ozet": "Привет, Наследники. Это GM Dominiel. Проблема, из-за которой появлялось сообщение об ошибке и не позволяла игре нормально запускаться в Steam, устранена. Теперь вы можете играть в игру в обычном режиме. Пожалуйста, перезапустите клиент Steam и войдите…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137117309",
+   "tur": "oyun",
+   "baslik": "Cyberpunk: Night City Stories’e hoş geldiniz",
+   "ozet": "Night City’de herkesin bir hikâyesi vardır. Cyberpunk 2077 evreninde geçen bu yepyeni animasyon antolojisi, Night City’nin dört bir yanından farklı bakış açılarından sekiz bağımsız hikâyeyi anlatarak umutları, hayalleri, yakınlığı ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117309",
+   "tarih": 1796959551,
+   "kaynak": "Cyberpunk 2077",
+   "oyunId": 1091500,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Welcome to Cyberpunk: Night City Stories",
+     "ozet": "In Night City, every body has a story. Set in the world of Cyberpunk 2077, this brand-new animated anthology tells eight standalone stories from different perspectives across Night City, exploring the hopes, dreams, intimacy, and…"
+    },
+    "tr": {
+     "baslik": "Cyberpunk: Night City Stories’e hoş geldiniz",
+     "ozet": "Night City’de herkesin bir hikâyesi vardır. Cyberpunk 2077 evreninde geçen bu yepyeni animasyon antolojisi, Night City’nin dört bir yanından farklı bakış açılarından sekiz bağımsız hikâyeyi anlatarak umutları, hayalleri, yakınlığı ve…"
+    },
+    "es": {
+     "baslik": "Bienvenidos a Cyberpunk: Night City Stories",
+     "ozet": "En Night City, todo el mundo tiene una historia. Ambientada en el universo de Cyberpunk 2077, esta nueva antología animada narra ocho historias independientes desde diferentes perspectivas en toda Night City, explorando las esperanzas, los sueños, la intimidad y…"
+    },
+    "pt": {
+     "baslik": "Bem-vindo a Cyberpunk: Night City Stories",
+     "ozet": "Em Night City, todo mundo tem uma história. Ambientada no universo de Cyberpunk 2077, esta nova antologia animada conta oito histórias independentes a partir de diferentes perspectivas em Night City, explorando as esperanças, os sonhos, a intimidade e…"
+    },
+    "de": {
+     "baslik": "Willkommen bei „Cyberpunk: Night City Stories“",
+     "ozet": "In Night City hat jeder seine eigene Geschichte. Diese brandneue Animations-Anthologie spielt in der Welt von Cyberpunk 2077 und erzählt acht in sich abgeschlossene Geschichten aus unterschiedlichen Perspektiven in ganz Night City, die sich mit Hoffnungen, Träumen, Intimität und …"
+    },
+    "fr": {
+     "baslik": "Bienvenue dans Cyberpunk : Night City Stories",
+     "ozet": "À Night City, chacun a son histoire. Se déroulant dans l’univers de Cyberpunk 2077, cette toute nouvelle anthologie animée raconte huit histoires indépendantes vues sous différents angles à travers Night City, explorant les espoirs, les rêves, l’intimité et…"
+    },
+    "ru": {
+     "baslik": "Добро пожаловать в «Киберпанк: Истории Найт-Сити»",
+     "ozet": "В Найт-Сити у каждого есть своя история. Действие этой совершенно новой анимационной антологии разворачивается в мире Cyberpunk 2077 и рассказывает восемь самостоятельных историй, показанных с разных точек зрения по всему Найт-Сити, в которых раскрываются надежды, мечты, личные отношения и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137116843",
+   "tur": "oyun",
+   "baslik": "The Witcher 4 — Uçurumun Kenarındaki Dünya | The Game Awards 2026 Sinematik Fragmanı",
+   "ozet": "Dünyanın üzerinde korkunç bir değişim beliriyor… “Kürelerin Birleşimi” geri dönüyor. Kıtada karanlık anomaliler yayılıyor ve beraberinde tuhaf yaratıklar getiriyor. Bu dehşet verici varlıklar ortaya çıkarken, Ciri kendi yoluna çıkmaya karar verir…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116843",
+   "tarih": 1796952277,
+   "kaynak": "The Witcher 3: Wild Hunt — Remastered",
+   "oyunId": 292030,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "The Witcher 4 — World on the Brink | The Game Awards 2026 Cinematic Trailer",
+     "ozet": "A wicked change looms over the world… The Conjunction of the Spheres is returning. Dark anomalies ripple across the Continent, bringing strange creatures in their wake. As these terrors emerge, Ciri chooses to embark upon her own…"
+    },
+    "tr": {
+     "baslik": "The Witcher 4 — Uçurumun Kenarındaki Dünya | The Game Awards 2026 Sinematik Fragmanı",
+     "ozet": "Dünyanın üzerinde korkunç bir değişim beliriyor… “Kürelerin Birleşimi” geri dönüyor. Kıtada karanlık anomaliler yayılıyor ve beraberinde tuhaf yaratıklar getiriyor. Bu dehşet verici varlıklar ortaya çıkarken, Ciri kendi yoluna çıkmaya karar verir…"
+    },
+    "es": {
+     "baslik": "The Witcher 4 — Un mundo al borde del abismo | Tráiler cinematográfico de The Game Awards 2026",
+     "ozet": "Un cambio funesto se cierne sobre el mundo… La Conjunción de las Esferas está a punto de volver. Las anomalías oscuras se extienden por todo el continente, trayendo a su paso extrañas criaturas. A medida que surgen estos terrores, Ciri decide emprender su propio…"
+    },
+    "pt": {
+     "baslik": "The Witcher 4 — Um mundo à beira do abismo | Trailer cinematográfico do The Game Awards 2026",
+     "ozet": "Uma mudança terrível paira sobre o mundo… A Conjunção das Esferas está voltando. Anomalias sombrias se espalham pelo Continente, trazendo criaturas estranhas em seu rastro. À medida que esses terrores surgem, Ciri decide embarcar em sua própria…"
+    },
+    "de": {
+     "baslik": "The Witcher 4 – Eine Welt am Abgrund | Cinematic-Trailer zu den Game Awards 2026",
+     "ozet": "Eine schreckliche Veränderung droht der Welt… Die Konjunktion der Sphären kehrt zurück. Dunkle Anomalien breiten sich über den Kontinent aus und bringen seltsame Kreaturen mit sich. Während diese Schrecken auftauchen, beschließt Ciri, sich auf ihre eigene Reise zu begeben…"
+    },
+    "fr": {
+     "baslik": "The Witcher 4 — Un monde au bord du gouffre | Bande-annonce cinématique des Game Awards 2026",
+     "ozet": "Un changement funeste plane sur le monde… La Conjonction des Sphères est de retour. Des anomalies ténébreuses se propagent à travers le continent, entraînant dans leur sillage d’étranges créatures. Alors que ces horreurs font leur apparition, Ciri décide de se lancer dans sa propre…"
+    },
+    "ru": {
+     "baslik": "«Ведьмак 4 — Мир на грани» | Кинематографический трейлер The Game Awards 2026",
+     "ozet": "Над миром нависает зловещая перемена… Возвращается «Соединение сфер». По континенту прокатываются мрачные аномалии, принося с собой странных существ. По мере появления этих ужасов Цири решает отправиться в своё собственное…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137116747",
+   "tur": "oyun",
+   "baslik": "Apex Legends: Son Güncelleme 10 Aralık 2026",
+   "ozet": "DÜZELTİLDİ: [*] Diamond Goliath Maçlarında “Özet > Deneyim” sekmesinde yanlış bir girişin görüntülenmesi sorunu [/*][*] Oyuncuların trende yeniden doğduktan sonra geçici olarak zarar görmez durumdayken düşmanlara saldırabilmesi sorunu…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116747",
+   "tarih": 1796950530,
+   "kaynak": "Apex Legends™",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Apex Legends: Latest Update 12/10/2026",
+     "ozet": "FIXED: [*] An issue in Diamond Goliath Matches where the Summary > Experience tab displayed an incorrect entry costs [/*][*] An issue where players could attack enemies while temporarily invulnerable after respawning on the train…"
+    },
+    "tr": {
+     "baslik": "Apex Legends: Son Güncelleme 10 Aralık 2026",
+     "ozet": "DÜZELTİLDİ: [*] Diamond Goliath Maçlarında “Özet > Deneyim” sekmesinde yanlış bir girişin görüntülenmesi sorunu [/*][*] Oyuncuların trende yeniden doğduktan sonra geçici olarak zarar görmez durumdayken düşmanlara saldırabilmesi sorunu…"
+    },
+    "es": {
+     "baslik": "Apex Legends: Última actualización del 10 de diciembre de 2026",
+     "ozet": "CORREGIDO: [*] Un problema en las partidas de Diamond Goliath por el que la pestaña «Resumen > Experiencia» mostraba unos costes de entrada incorrectos [/*][*] Un problema por el que los jugadores podían atacar a los enemigos mientras eran temporalmente invulnerables tras reaparecer en el tren…"
+    },
+    "pt": {
+     "baslik": "Apex Legends: Última atualização em 10/12/2026",
+     "ozet": "CORRIGIDO: [*] Um problema nas partidas do Diamond Goliath em que a aba Resumo > Experiência exibia um valor incorreto de custos de entrada [/*][*] Um problema em que os jogadores podiam atacar inimigos enquanto estavam temporariamente invulneráveis após reaparecerem no trem…"
+    },
+    "de": {
+     "baslik": "Apex Legends: Neuestes Update vom 10.12.2026",
+     "ozet": "BEHOBEN: [*] Ein Problem in „Diamond Goliath“-Matches, bei dem auf der Registerkarte „Zusammenfassung > Erfahrung“ falsche Einträge angezeigt wurden [/*][*] Ein Problem, bei dem Spieler Gegner angreifen konnten, während sie nach dem Respawn im Zug vorübergehend unverwundbar waren…"
+    },
+    "fr": {
+     "baslik": "Apex Legends : dernière mise à jour du 10 décembre 2026",
+     "ozet": "CORRIGÉ : [*] Un problème survenant lors des matchs « Diamond Goliath » : l'onglet « Expérience » de la section « Résumé » affichait des coûts d'entrée erronés [/*][*] Un problème permettant aux joueurs d'attaquer des ennemis alors qu'ils étaient temporairement invulnérables après avoir réapparu dans le train…"
+    },
+    "ru": {
+     "baslik": "Apex Legends: Последнее обновление от 10.12.2026",
+     "ozet": "ИСПРАВЛЕНО: [*] Проблема в матчах «Алмазный Голиаф», из-за которой на вкладке «Сводка» > «Опыт» отображалась неверная стоимость входа [/*][*] Проблема, из-за которой игроки могли атаковать противников, находясь в состоянии временной неуязвимости после возрождения в поезде…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137116521",
+   "tur": "oyun",
+   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]“Adjust Unusual” kaydırma çubuğunun… için duman efektini de etkilemesi sorunu giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116521",
+   "tarih": 1796943024,
+   "kaynak": "Team Fortress 2",
+   "oyunId": 440,
+   "dil": "tr",
+   "orijinal": "en",
+   "diller": {
+    "en": {
+     "baslik": "Team Fortress 2 Update Released",
+     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: [*]Fixed the Adjust Unusual slider also affecting the smoke effect for…"
+    },
+    "tr": {
+     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]“Adjust Unusual” kaydırma çubuğunun… için duman efektini de etkilemesi sorunu giderildi…"
+    },
+    "es": {
+     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
+     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: [*]Se ha corregido un error por el que el control deslizante «Ajustar inusual» también afectaba al efecto de humo de…"
+    },
+    "pt": {
+     "baslik": "Lançamento da atualização do Team Fortress 2",
+     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: [*]Corrigimos um problema em que o controle deslizante “Ajustar Incomum” também afetava o efeito de fumaça para…"
+    },
+    "de": {
+     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
+     "ozet": "Ein Update für Team Fortress 2 wurde veröffentlicht. Das Update wird automatisch installiert, sobald du Team Fortress 2 neu startest. Zu den wichtigsten Änderungen gehören: [*]Es wurde behoben, dass der Schieberegler „Unusual anpassen“ auch den Raucheffekt für … beeinflusste."
+    },
+    "fr": {
+     "baslik": "Sortie de la mise à jour de Team Fortress 2",
+     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Voici les principales modifications : [*]Correction d'un bug qui faisait que le curseur « Adjust Unusual » affectait également l'effet de fumée pour…"
+    },
+    "ru": {
+     "baslik": "Вышло обновление для Team Fortress 2",
+     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: [*]Исправлена ошибка, из-за которой ползунок «Настроить необычное» также влиял на эффект дыма для…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851729137115638",
    "tur": "oyun",
@@ -4855,307 +5156,6 @@
     "ru": {
      "baslik": "В центре внимания сообщества: тренеры",
      "ozet": "С момента выхода дополнения «Coaches» для Euro Truck Simulator 2 было просто потрясающе наблюдать, как многие из вас переключились с перевозки грузов на перевозку пассажиров и отправились в совершенно новое путешествие! Начиная с ваших первых рейсов с пассажирами и…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853004016",
-   "tur": "oyun",
-   "baslik": "“Vital Signal” Operasyonu Başladı",
-   "ozet": "“Vital Signal” Operasyonu Başladı “Vital Signal” Operasyonu başladı ve Siege deneyimine önemli iyileştirmeler getiriyor. Doc karakterinin tamamen yenilenmesinden Sıralamalı Oyun güncellemelerine, yeni stratejik fırsatlara ve sosyal özelliklere kadar, bu…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004016",
-   "tarih": 1796140833,
-   "kaynak": "Tom Clancy's Rainbow Six Siege",
-   "oyunId": 359550,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Operation Vital Signal Is Live",
-     "ozet": "Operation Vital Signal Is Live Operation Vital Signal has arrived, delivering meaningful improvements to the Siege experience. From Doc's complete remaster to Ranked updates, new strategic opportunities, and social features, this…"
-    },
-    "tr": {
-     "baslik": "“Vital Signal” Operasyonu Başladı",
-     "ozet": "“Vital Signal” Operasyonu Başladı “Vital Signal” Operasyonu başladı ve Siege deneyimine önemli iyileştirmeler getiriyor. Doc karakterinin tamamen yenilenmesinden Sıralamalı Oyun güncellemelerine, yeni stratejik fırsatlara ve sosyal özelliklere kadar, bu…"
-    },
-    "es": {
-     "baslik": "La operación «Vital Signal» ya está en marcha",
-     "ozet": "La operación «Vital Signal» ya está en marcha. La operación «Vital Signal» ya está aquí y trae consigo mejoras significativas para la experiencia de «Siege». Desde la remasterización completa de Doc hasta las actualizaciones del modo clasificatorio, pasando por nuevas oportunidades estratégicas y funciones sociales, esto…"
-    },
-    "pt": {
-     "baslik": "A Operação Vital Signal já está em andamento",
-     "ozet": "A Operação Vital Signal já está no ar. A Operação Vital Signal chegou, trazendo melhorias significativas para a experiência do Siege. Desde a remasterização completa do Doc até atualizações no modo Classificado, novas oportunidades estratégicas e recursos sociais, isso…"
-    },
-    "de": {
-     "baslik": "Die Operation „Vital Signal“ läuft",
-     "ozet": "Die Operation „Vital Signal“ ist live Die Operation „Vital Signal“ ist da und bringt bedeutende Verbesserungen für das „Siege“-Erlebnis mit sich. Von der kompletten Überarbeitung von „Doc“ über Updates für den Ranglistenmodus bis hin zu neuen strategischen Möglichkeiten und sozialen Funktionen – diese…"
-    },
-    "fr": {
-     "baslik": "L'opération « Vital Signal » est lancée",
-     "ozet": "L'opération « Vital Signal » est lancée L'opération « Vital Signal » est désormais disponible et apporte des améliorations significatives à l'expérience de « Siege ». De la refonte complète de Doc aux mises à jour du mode Classé, en passant par de nouvelles opportunités stratégiques et des fonctionnalités sociales, cette…"
-    },
-    "ru": {
-     "baslik": "Операция «Vital Signal» началась",
-     "ozet": "Операция «Vital Signal» запущена. Операция «Vital Signal» уже здесь и приносит существенные улучшения в игровой процесс режима «Осада». От полной переработки персонажа Дока до обновлений рейтингового режима, новых стратегических возможностей и социальных функций — это…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853003822",
-   "tur": "oyun",
-   "baslik": "Yapım Aşamasında: Leopard A3A1",
-   "ozet": "Yeni bir erken dönem Leopard’a merhaba deyin! V. Seviye’deki tank yelpazesine yeni bir MBT’nin eklenmesinin zamanı gelmişti; bir sonraki büyük güncellemede bu tankı oynamayı sabırsızlıkla bekleyebilirsiniz! Leopard A3A1: Almanya için V. Seviye’de bir MBT Bir bakışta: [*] Yeni kaynaklı…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003822",
-   "tarih": 1796137530,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Work-In-Progress: Leopard A3A1",
-     "ozet": "Say hallo to a new early Leopard! It’s about time a new MBT joined the lineup in Rank V, and you can look forward to playing it in the next major update! Leopard A3A1: An MBT for Germany at Rank V At a glance: [*] New welded…"
-    },
-    "tr": {
-     "baslik": "Yapım Aşamasında: Leopard A3A1",
-     "ozet": "Yeni bir erken dönem Leopard’a merhaba deyin! V. Seviye’deki tank yelpazesine yeni bir MBT’nin eklenmesinin zamanı gelmişti; bir sonraki büyük güncellemede bu tankı oynamayı sabırsızlıkla bekleyebilirsiniz! Leopard A3A1: Almanya için V. Seviye’de bir MBT Bir bakışta: [*] Yeni kaynaklı…"
-    },
-    "es": {
-     "baslik": "En desarrollo: Leopard A3A1",
-     "ozet": "¡Dale la bienvenida a un nuevo Leopard en fase inicial! Ya era hora de que un nuevo carro de combate principal (MBT) se incorporara a la gama del rango V, ¡y podrás disfrutarlo en la próxima gran actualización! Leopard A3A1: un carro de combate principal (MBT) para Alemania en el rango V. De un vistazo: [*] Nuevo soldado…"
-    },
-    "pt": {
-     "baslik": "Em andamento: Leopard A3A1",
-     "ozet": "Dê as boas-vindas a um novo Leopard antigo! Já estava na hora de um novo MBT se juntar à linha no Rank V, e você poderá jogá-lo na próxima grande atualização! Leopard A3A1: Um MBT para a Alemanha no Rank V Em resumo: [*] Novo chassi soldado…"
-    },
-    "de": {
-     "baslik": "In Arbeit: Leopard A3A1",
-     "ozet": "Sagt „Hallo“ zu einem neuen frühen Leopard! Es wurde auch Zeit, dass ein neuer Kampfpanzer in Rang V das Sortiment ergänzt, und ihr könnt euch darauf freuen, ihn im nächsten großen Update zu spielen! Leopard A3A1: Ein Kampfpanzer für Deutschland in Rang V Auf einen Blick: [*] Neuer geschweißter…"
-    },
-    "fr": {
-     "baslik": "En cours de réalisation : Leopard A3A1",
-     "ozet": "Découvrez le tout nouveau Leopard ! Il était grand temps qu’un nouveau char de combat principal (MBT) vienne compléter la gamme au rang V, et vous pourrez le piloter dès la prochaine mise à jour majeure ! Leopard A3A1 : un MBT allemand de rang V En bref : [*] Nouveau châssis soudé…"
-    },
-    "ru": {
-     "baslik": "В процессе разработки: Leopard A3A1",
-     "ozet": "Познакомьтесь с новой ранней версией «Леопарда»! Наконец-то в линейку танков V уровня пополнился новый основной боевой танк, и вы сможете опробовать его в следующем крупном обновлении! «Леопард» A3A1: основной боевой танк Германии V уровня. Краткий обзор: [*] Новая сварная…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853003813",
-   "tur": "oyun",
-   "baslik": "Duyuru - Phasmophobia’nın Aralık Güncellemesi",
-   "ozet": "Hoş geldiniz, Hayalet Avcıları. Phasmophobia için “Resonance” güncellemesini yayınlamamız sanki daha geçen hafta gibi geliyor, ama şimdiden bir sonraki güncellemeyle ilgili haberlerle karşınızdayız. Bu yılın son güncellemesi 8 Aralık 2026’da yayınlanacak…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003813",
-   "tarih": 1796137398,
-   "kaynak": "Phasmophobia",
-   "oyunId": 739630,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Announcing - Phasmophobia's December Update",
-     "ozet": "Welcome back, Ghost Hunters. It feels like just last week that we released the Resonance update for Phasmophobia, but we’re already back with news on the next update. Our final update of the year will launch December 8th, 2026…"
-    },
-    "tr": {
-     "baslik": "Duyuru - Phasmophobia’nın Aralık Güncellemesi",
-     "ozet": "Hoş geldiniz, Hayalet Avcıları. Phasmophobia için “Resonance” güncellemesini yayınlamamız sanki daha geçen hafta gibi geliyor, ama şimdiden bir sonraki güncellemeyle ilgili haberlerle karşınızdayız. Bu yılın son güncellemesi 8 Aralık 2026’da yayınlanacak…"
-    },
-    "es": {
-     "baslik": "Anuncio: Actualización de diciembre de Phasmophobia",
-     "ozet": "Bienvenidos de nuevo, cazafantasmas. Parece que fue ayer cuando lanzamos la actualización «Resonance» para Phasmophobia, pero ya estamos de vuelta con novedades sobre la próxima actualización. Nuestra última actualización del año se lanzará el 8 de diciembre de 2026…"
-    },
-    "pt": {
-     "baslik": "Anúncio – Atualização de dezembro do Phasmophobia",
-     "ozet": "Bem-vindos de volta, Caçadores de Fantasmas. Parece que foi só na semana passada que lançamos a atualização “Resonance” para o Phasmophobia, mas já estamos de volta com novidades sobre a próxima atualização. Nossa última atualização do ano será lançada no dia 8 de dezembro de 2026…"
-    },
-    "de": {
-     "baslik": "Ankündigung – Das Dezember-Update für „Phasmophobia“",
-     "ozet": "Willkommen zurück, Ghost Hunters. Es kommt mir vor, als hätten wir erst letzte Woche das „Resonance“-Update für Phasmophobia veröffentlicht, doch schon sind wir wieder da mit Neuigkeiten zum nächsten Update. Unser letztes Update des Jahres erscheint am 8. Dezember 2026…"
-    },
-    "fr": {
-     "baslik": "Annonce : mise à jour de décembre de Phasmophobia",
-     "ozet": "Bon retour parmi nous, chasseurs de fantômes. On dirait que ça ne fait qu’une semaine que nous avons sorti la mise à jour « Resonance » pour Phasmophobia, mais nous sommes déjà de retour avec des nouvelles concernant la prochaine mise à jour. Notre dernière mise à jour de l’année sortira le 8 décembre 2026…"
-    },
-    "ru": {
-     "baslik": "Объявление — декабрьское обновление Phasmophobia",
-     "ozet": "С возвращением, «Охотники за привидениями»! Кажется, будто совсем недавно мы выпустили обновление «Resonance» для Phasmophobia, но мы уже готовы поделиться новостями о следующем обновлении. Наше последнее обновление в этом году выйдет 8 декабря 2026 года…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853003629",
-   "tur": "oyun",
-   "baslik": "Helldivers 2, yepyeni bir Essential Warbond olan Helldrivers’ı piyasaya sürdü",
-   "ozet": "Essential Warbond Helldivers’ı sizlere tanıtıyoruz; bu Warbond, daha önce gördüklerinizden biraz farklı görünüyor. Son derece odaklanmış, kompakt ve aynı derecede etkileyici bir silah, zırh ve eşya seçkisini keşfetmek istedik; hepsi de…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003629",
-   "tarih": 1796134692,
-   "kaynak": "HELLDIVERS™ 2",
-   "oyunId": 553850,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Helldivers 2 Releases Helldrivers: an all-new Essential Warbond",
-     "ozet": "Introducing the Essential Warbond Helldivers, this Warbond looks a little different than you have seen before. We wanted to explore a highly focused, compact, just-as-bombastic selection of weapons, armor, and items wrapped up to…"
-    },
-    "tr": {
-     "baslik": "Helldivers 2, yepyeni bir Essential Warbond olan Helldrivers’ı piyasaya sürdü",
-     "ozet": "Essential Warbond Helldivers’ı sizlere tanıtıyoruz; bu Warbond, daha önce gördüklerinizden biraz farklı görünüyor. Son derece odaklanmış, kompakt ve aynı derecede etkileyici bir silah, zırh ve eşya seçkisini keşfetmek istedik; hepsi de…"
-    },
-    "es": {
-     "baslik": "Helldivers 2 lanza «Helldrivers»: un nuevo Warbond esencial",
-     "ozet": "Te presentamos el Warbond «Helldivers: Essential»: este Warbond tiene un aspecto un poco diferente al que estás acostumbrado. Queríamos explorar una selección de armas, armaduras y objetos muy específica, compacta y tan espectacular como siempre, todo ello reunido en…"
-    },
-    "pt": {
-     "baslik": "Helldivers 2 lança o Helldrivers: um Warbond Essential totalmente novo",
-     "ozet": "Apresentamos o Warbond “Essential Warbond Helldivers”: este Warbond é um pouco diferente do que vocês já viram antes. Queríamos explorar uma seleção altamente direcionada, compacta e igualmente espetacular de armas, armaduras e itens, reunidos para…"
-    },
-    "de": {
-     "baslik": "„Helldivers 2“ veröffentlicht „Helldrivers“: einen brandneuen „Essential Warbond“",
-     "ozet": "Wir stellen euch den „Essential Warbond Helldivers“ vor – dieser Warbond sieht ein wenig anders aus als das, was ihr bisher kennt. Wir wollten eine sehr fokussierte, kompakte und dennoch ebenso bombastische Auswahl an Waffen, Rüstungen und Gegenständen zusammenstellen, verpackt in…"
-    },
-    "fr": {
-     "baslik": "Helldivers 2 lance « Helldrivers » : un tout nouveau Warbond « Essential »",
-     "ozet": "Voici le Warbond « Essential Warbond Helldivers » : ce Warbond est un peu différent de ce que vous avez pu voir jusqu’à présent. Nous avons souhaité proposer une sélection d’armes, d’armures et d’objets très ciblée, compacte, mais tout aussi spectaculaire, le tout regroupé pour…"
-    },
-    "ru": {
-     "baslik": "В игре «Helldivers 2» вышел «Helldrivers»: совершенно новый набор «Essential Warbond»",
-     "ozet": "Представляем вам «Essential Warbond Helldivers» — этот Warbond выглядит немного иначе, чем те, что вы видели раньше. Мы хотели создать узконаправленный, компактный, но не менее впечатляющий набор оружия, брони и предметов, объединенный в…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853003599",
-   "tur": "oyun",
-   "baslik": "ROB RUN: Güncelleme",
-   "ozet": "Herkese merhaba! ​ROB RUN’da yepyeni bir dizi değişiklik var! Size kolaylık sağlamak amacıyla bunları iki kategoriye ayırdık. ​ Hile Önleme [*] ​Hile yapanlarla mücadele etmek için bir dizi teknik değişiklik yaptık. Mevcut durumun farkındayız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003599",
-   "tarih": 1796134232,
-   "kaynak": "ROB RUN",
-   "oyunId": 4262460,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "ROB RUN: Update",
-     "ozet": "Hey everyone! ​We’ve got a fresh batch of changes in ROB RUN! For your convenience, we’ve divided them into two categories. ​ Anti-Cheat [*] ​Made a number of technical changes to combat cheaters. We are aware of the existing…"
-    },
-    "tr": {
-     "baslik": "ROB RUN: Güncelleme",
-     "ozet": "Herkese merhaba! ​ROB RUN’da yepyeni bir dizi değişiklik var! Size kolaylık sağlamak amacıyla bunları iki kategoriye ayırdık. ​ Hile Önleme [*] ​Hile yapanlarla mücadele etmek için bir dizi teknik değişiklik yaptık. Mevcut durumun farkındayız…"
-    },
-    "es": {
-     "baslik": "ROB RUN: Actualización",
-     "ozet": "¡Hola a todos! ​¡Tenemos una nueva tanda de cambios en ROB RUN! Para que os resulte más fácil, los hemos dividido en dos categorías. ​ Sistema anti-trampas [*] ​Se han realizado varios cambios técnicos para combatir a los tramposos. Somos conscientes de que…"
-    },
-    "pt": {
-     "baslik": "ROB RUN: Atualização",
-     "ozet": "Olá, pessoal! ​Temos uma nova série de mudanças no ROB RUN! Para facilitar, dividimos essas mudanças em duas categorias. ​ Antitrapaça [*] ​Fizemos várias alterações técnicas para combater os trapaceiros. Estamos cientes das..."
-    },
-    "de": {
-     "baslik": "ROB RUN: Aktuelles",
-     "ozet": "Hallo zusammen! ​Wir haben wieder eine Reihe neuer Änderungen in ROB RUN vorgenommen! Der Übersichtlichkeit halber haben wir sie in zwei Kategorien unterteilt. ​ Anti-Cheat [*] ​Es wurden einige technische Änderungen vorgenommen, um Cheater zu bekämpfen. Wir sind uns der bestehenden…"
-    },
-    "fr": {
-     "baslik": "ROB RUN : Mise à jour",
-     "ozet": "Salut à tous ! ​Nous avons apporté une nouvelle série de modifications à ROB RUN ! Pour vous faciliter la tâche, nous les avons classées en deux catégories. ​ Système anti-triche [*] ​Nous avons procédé à plusieurs modifications techniques pour lutter contre les tricheurs. Nous sommes conscients que…"
-    },
-    "ru": {
-     "baslik": "ROB RUN: Новости",
-     "ozet": "Привет всем! ​В игре ROB RUN появился новый набор изменений! Для вашего удобства мы разделили их на две категории. ​ Система защиты от читерства [*] ​Внесены ряд технических изменений для борьбы с читерами. Нам известно о существующих…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853003545",
-   "tur": "oyun",
-   "baslik": "2.61.0.55 Güncellemesi",
-   "ozet": "Uçaklar [*] Fırlatma anında füzelerin uçağın arkasında görünebilmesine neden olan bir sorun giderildi. ( Rapor ). [/*] Kara Araçları [*] Namludan fırlatılan ATGM’lerin, ateşlendiğinde engellerin içinden geçebilmesine neden olan bir sorun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003545",
-   "tarih": 1796133510,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Update 2.61.0.55",
-     "ozet": "Aircraft [*] An issue where missiles could appear behind the aircraft at the moment of launch has been fixed. ( Report ). [/*] Ground Vehicles [*] An issue where barrel-launched ATGMs could pass through obstacles if fired while…"
-    },
-    "tr": {
-     "baslik": "2.61.0.55 Güncellemesi",
-     "ozet": "Uçaklar [*] Fırlatma anında füzelerin uçağın arkasında görünebilmesine neden olan bir sorun giderildi. ( Rapor ). [/*] Kara Araçları [*] Namludan fırlatılan ATGM’lerin, ateşlendiğinde engellerin içinden geçebilmesine neden olan bir sorun…"
-    },
-    "es": {
-     "baslik": "Actualización 2.61.0.55",
-     "ozet": "Aeronaves [*] Se ha solucionado un problema por el que los misiles podían aparecer detrás de la aeronave en el momento del lanzamiento. (Informar). [/*] Vehículos terrestres [*] Se ha solucionado un problema por el que los misiles antitanque lanzados desde un cañón podían atravesar obstáculos si se disparaban mientras…"
-    },
-    "pt": {
-     "baslik": "Atualização 2.61.0.55",
-     "ozet": "Aeronaves [*] Foi corrigido um problema em que mísseis podiam aparecer atrás da aeronave no momento do lançamento. (Relatório). [/*] Veículos terrestres [*] Foi corrigido um problema em que ATGMs lançados por canhão podiam atravessar obstáculos se disparados enquanto…"
-    },
-    "de": {
-     "baslik": "Update 2.61.0.55",
-     "ozet": "Flugzeuge [*] Ein Problem, bei dem Raketen im Moment des Abschusses hinter dem Flugzeug erscheinen konnten, wurde behoben. (Melden). [/*] Bodenfahrzeuge [*] Ein Problem, bei dem aus einem Lauf abgefeuerte Panzerabwehrraketen Hindernisse durchdringen konnten, wenn sie abgefeuert wurden, während…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 2.61.0.55",
-     "ozet": "Aéronefs [*] Un problème qui faisait apparaître des missiles derrière l'aéronef au moment du tir a été corrigé. ( Signaler ). [/*] Véhicules terrestres [*] Un problème qui permettait aux missiles antichars tirés depuis un canon de traverser des obstacles lorsqu'ils étaient tirés pendant que…"
-    },
-    "ru": {
-     "baslik": "Обновление 2.61.0.55",
-     "ozet": "Летательные аппараты [*] Исправлена проблема, из-за которой ракеты могли появляться позади летательного аппарата в момент запуска. (Сообщить). [/*] Наземные транспортные средства [*] Исправлена проблема, из-за которой противотанковые ракеты, запускаемые из ствола, могли проходить сквозь препятствия при стрельбе во время…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1850460853003344",
-   "tur": "oyun",
-   "baslik": "Muhtemelen Çalınmış Olana Giden Uzun Yol",
-   "ozet": "Herkese merhaba! Oyunumuzun bugünkü haline nasıl geldiği konusunda biraz bilgi paylaşmanın iyi bir fikir olacağını düşündüm. Beni tanımayanlar için: Ben Bei Ning (贝宁, Discord’da Amba olarak da bilinirim), Probably Stolen’ın baş geliştiricisiyim…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003344",
-   "tarih": 1796130190,
-   "kaynak": "Probably Stolen - Cyberpunk Shopkeeper Sim",
-   "oyunId": 4348910,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "The Long Road to Probably Stolen",
-     "ozet": "Hello, everyone! I thought it would be a good idea to share a little about how our game became what it is. For those who don't know me, I'm Bei Ning (贝宁, also known as Amba on Discord), the lead developer behind Probably Stolen…"
-    },
-    "tr": {
-     "baslik": "Muhtemelen Çalınmış Olana Giden Uzun Yol",
-     "ozet": "Herkese merhaba! Oyunumuzun bugünkü haline nasıl geldiği konusunda biraz bilgi paylaşmanın iyi bir fikir olacağını düşündüm. Beni tanımayanlar için: Ben Bei Ning (贝宁, Discord’da Amba olarak da bilinirim), Probably Stolen’ın baş geliştiricisiyim…"
-    },
-    "es": {
-     "baslik": "El largo camino hacia lo que probablemente sea un robo",
-     "ozet": "¡Hola a todos! He pensado que sería una buena idea contaros un poco cómo nuestro juego llegó a ser lo que es. Para los que no me conozcáis, soy Bei Ning (贝宁, también conocido como Amba en Discord), el desarrollador principal de «Probably Stolen»…"
-    },
-    "pt": {
-     "baslik": "A longa jornada até o que provavelmente foi roubado",
-     "ozet": "Olá a todos! Achei que seria uma boa ideia compartilhar um pouco sobre como nosso jogo se tornou o que é hoje. Para quem não me conhece, sou Bei Ning (贝宁, também conhecido como Amba no Discord), o desenvolvedor-chefe por trás do Probably Stolen…"
-    },
-    "de": {
-     "baslik": "Der lange Weg zum vermutlich gestohlenen",
-     "ozet": "Hallo zusammen! Ich dachte, es wäre eine gute Idee, euch ein wenig darüber zu erzählen, wie unser Spiel zu dem geworden ist, was es heute ist. Für diejenigen, die mich noch nicht kennen: Ich bin Bei Ning (贝宁, auf Discord auch bekannt als Amba), der leitende Entwickler hinter „Probably Stolen“…"
-    },
-    "fr": {
-     "baslik": "Le long chemin vers un objet probablement volé",
-     "ozet": "Bonjour à tous ! J'ai pensé que ce serait une bonne idée de vous raconter un peu comment notre jeu est devenu ce qu'il est aujourd'hui. Pour ceux qui ne me connaissent pas, je m'appelle Bei Ning (贝宁, également connu sous le nom d'Amba sur Discord), et je suis le développeur principal de « Probably Stolen »…"
-    },
-    "ru": {
-     "baslik": "Долгий путь к тому, что, вероятно, было украдено",
-     "ozet": "Всем привет! Я подумал, что было бы неплохо немного рассказать о том, как наша игра стала такой, какая она есть. Для тех, кто меня не знает: я — Бэй Нин (贝宁, в Discord меня зовут Amba), ведущий разработчик игры «Probably Stolen»…"
     }
    },
    "ceviri": true
