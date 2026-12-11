@@ -22,6 +22,15 @@ aşılmasın diye önce Türkçe ve İngilizce, sonra diğer dillerde başlıkla
 yaklaşınca kalanlar o gün çevrilmez (uygulama o alanı İngilizce gösterir). Anahtar yoksa ya da DeepL'e
 ulaşılamazsa haber orijinal dilinde kalır.
 
+Tam metin (0.9.x+): Steam duyurularının tam içeriği (BBCode/HTML) basit bloklara çevrilir ve her haber ayrı
+dosyaya yazılır: yayin/haber/<id>.json {"sema", "id", "tur", "baslik", "kaynak", "url", "tarih", "kapak",
+"orijinal", "bloklar": [{"t": "p"|"h"|"li", "x"} | {"t": "img"|"link", "u"}], "diller": {dil: [bloklar]}}.
+haberler.json'a yalnız "kapak" (ilk görsel, yoksa oyunun kapakUrl'si) ve "detay": true/false eklenir.
+Tam metin her dile çevrilir ama haber başına en fazla TAM_METIN_SINIR karakter; sonrası orijinal dilde kalır ve
+bloğa "ceviri": false yazılır. DeepL'in aylık kullanımı %80'i geçtiyse (ya da kullanım bilgisi alınamazsa) o gün
+yeni haberlerin tam metni çevrilmez (başlık/özet çevirisi sürer); önbellekteki çeviriler kullanılmaya devam eder.
+Sürücü ve Kaldırır Mı? duyurularının tam metin kaynağı yok: "detay": false. Listeden düşen haberin dosyası silinir.
+
 Bir kaynak o gün ulaşılamazsa önceki dosyadaki haberleri kaybolmaz: eski ve yeni haberler birleştirilir,
 sadece süresi dolanlar (oyun haberleri 21 gün, diğerleri 45 gün) düşer.
 
@@ -63,6 +72,9 @@ DEEPL_HEDEF = {"tr": "TR", "en": "EN-US", "es": "ES", "pt": "PT-BR", "de": "DE",
 DEEPL_KAYNAK = {"tr": "TR", "en": "EN"}
 BUTCE_ORANI = 0.9  # DeepL aylık sınırının en fazla bu kadarı kullanılır
 YEDEK_BUTCE = 20000  # kullanım bilgisi alınamazsa bir çalışmada en fazla bu kadar karakter gönderilir
+TAM_METIN_SINIR = 2500  # haber başına çevrilen tam metin karakteri (her hedef dilde aynı bölüm)
+TAM_METIN_ORANI = 0.8  # aylık DeepL kullanımı bunu geçtiyse yeni haberlerin tam metni çevrilmez
+STEAM_RESIM_KOK = "https://clan.akamai.steamstatic.com/images"
 DUYURULAR = os.path.join(KOK, "data", "duyurular.json")
 CEVIRI_ONBELLEK = os.path.join(KOK, "data", "ceviri_onbellek.json")
 
@@ -85,7 +97,7 @@ def _oku(yol, bos):
 
 _BBCODE_IMG = re.compile(r"\[img[^\]]*\].*?\[/img\]", re.I | re.S)
 _BBCODE_VIDEO = re.compile(r"\[(previewyoutube|video)[^\]]*\].*?\[/\1\]", re.I | re.S)
-_BBCODE = re.compile(r"\[/?[a-z][a-z0-9*]*(?:[ =][^\]]*)?\]", re.I)  # [b], [url=...], [p align="start"]
+_BBCODE = re.compile(r"\[/?(?:[a-z][a-z0-9*]*|\*)(?:[ =][^\]]*)?\]", re.I)  # [b], [url=...], [p align="start"], [*]
 _HTML = re.compile(r"<[^>]+>")
 _STEAM_RESIM = re.compile(r"\{STEAM_CLAN_IMAGE\}\S*", re.I)
 _ADRES = re.compile(r"https?://\S+")
@@ -109,6 +121,122 @@ def temizle(metin, en_fazla=230):
         return m
     kes = m[:en_fazla].rsplit(" ", 1)[0].rstrip(",.;:-–")
     return kes + "…"
+
+
+# ---------------------------------------------------------------- tam metin -> bloklar
+
+_IMG = re.compile(r"\[img([^\]]*)\](.*?)\[/img\]", re.I | re.S)
+_HTML_IMG = re.compile(r"<img\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"'][^>]*>", re.I)
+_YOUTUBE = re.compile(r"\[previewyoutube\s*=?\s*\"?([\w-]{6,})[^\]]*\].*?\[/previewyoutube\]", re.I | re.S)
+_IFRAME_YT = re.compile(r"<iframe\b[^>]*?youtube(?:-nocookie)?\.com/embed/([\w-]{6,})[^>]*>.*?</iframe>", re.I | re.S)
+_VIDEO = re.compile(r"\[video\b([^\]]*)\].*?\[/video\]", re.I | re.S)
+_BASLIK = re.compile(r"\[(h[1-6])[^\]]*\](.*?)\[/\1\]|<(h[1-6])\b[^>]*>(.*?)</\3>", re.I | re.S)
+_SATIR_SONU = re.compile(r"\[/?(?:p|br|hr|list|olist|quote|table|tr|carousel|code|spoiler)\b[^\]]*\]"
+                         r"|</?(?:p|br|hr|div|ul|ol|blockquote|table|tr)\b[^>]*>", re.I)
+_HUCRE = re.compile(r"\[/t[dh]\]|</t[dh]>", re.I)
+_MADDE = re.compile(r"\[\*\]|<li\b[^>]*>", re.I)
+_MADDE_SONU = re.compile(r"\[/\*\]|</li>", re.I)
+_ISARET = "\x00"
+
+
+def resim_adresi(u):
+    """{STEAM_CLAN_IMAGE}/... yer tutucusunu gerçek adrese çevirir; http(s) değilse None."""
+    u = html.unescape((u or "").strip().strip("\"'"))
+    u = re.sub(r"\{STEAM_CLAN_IMAGE\}", STEAM_RESIM_KOK, u, flags=re.I)
+    if u.startswith("//"):
+        u = "https:" + u
+    return u if re.match(r"https?://\S+$", u) else None
+
+
+def _isaret(tur, deger):
+    deger = re.sub(r"\s+", " ", deger or "").strip()
+    return f"\n{_ISARET}{tur}{_ISARET}{deger}\n" if deger else "\n"
+
+
+def _img(m):
+    oz, ic = m.group(1), m.group(2)
+    src = re.search(r"src\s*=\s*\"?([^\"\s\]]+)", oz, re.I) or re.match(r"\s*=\s*\"?([^\"\s\]]+)", oz)
+    return _isaret("img", resim_adresi(src.group(1) if src else ic) or "")
+
+
+def _video(m):
+    oz = m.group(1)
+    for alan in ("mp4", "webm"):
+        a = re.search(alan + r"\s*=\s*\"([^\"]+)\"", oz, re.I)
+        if a and resim_adresi(a.group(1)):
+            return _isaret("link", resim_adresi(a.group(1)))
+    return "\n"
+
+
+def _duz(metin):
+    """Satır içi kalan BBCode/HTML'yi atar, HTML kaçışlarını çözer, boşlukları sadeleştirir."""
+    m = _BBCODE.sub("", metin)
+    m = _HTML.sub("", m)
+    m = html.unescape(m)
+    m = m.replace("\\[", "[").replace("\\]", "]")
+    m = re.sub(r"\\+(?=\s|$)", " ", m)
+    return re.sub(r"\s+", " ", m).strip(" ·")
+
+
+def bloklara_ayir(icerik):
+    """Steam duyurusunun BBCode/HTML karışık içeriği -> [{"t": "p"|"h"|"li", "x"} | {"t": "img"|"link", "u"}].
+    Görseller gerçek adrese çevrilir, YouTube ve video gömmeleri "link" olur; biçim artığı kalmaz."""
+    if not icerik:
+        return []
+    m = icerik.replace("\r", "")
+    m = _IMG.sub(_img, m)
+    m = _HTML_IMG.sub(lambda x: _isaret("img", resim_adresi(x.group(1)) or ""), m)
+    m = _YOUTUBE.sub(lambda x: _isaret("link", f"https://www.youtube.com/watch?v={x.group(1)}"), m)
+    m = _IFRAME_YT.sub(lambda x: _isaret("link", f"https://www.youtube.com/watch?v={x.group(1)}"), m)
+    m = _VIDEO.sub(_video, m)
+    m = _BASLIK.sub(lambda x: _isaret("h", _duz(x.group(2) if x.group(2) is not None else x.group(4))), m)
+    m = _MADDE.sub(f"\n{_ISARET}li{_ISARET}", m)
+    m = _MADDE_SONU.sub("\n", m)
+    m = _HUCRE.sub(" · ", m)
+    m = _SATIR_SONU.sub("\n", m)
+    bloklar = []
+    bos_madde = False       # "[*][p]metin[/p]": maddenin metni sonraki satırda
+    for satir in m.split("\n"):
+        if satir.startswith(_ISARET):
+            _, tur, deger = satir.split(_ISARET, 2)
+            bos_madde = tur == "li" and not _duz(deger)
+            if bos_madde:
+                continue
+        else:
+            tur, deger = "p", satir
+            if bos_madde and _duz(deger):
+                tur, bos_madde = "li", False
+        if tur in ("img", "link"):
+            if deger and not (bloklar and bloklar[-1] == {"t": tur, "u": deger}):
+                bloklar.append({"t": tur, "u": deger})
+            continue
+        x = _duz(deger)
+        if not x:
+            continue
+        if tur == "p" and resim_adresi(x) and " " not in x:
+            bloklar.append({"t": "link", "u": resim_adresi(x)})     # tek başına adres satırı
+        else:
+            bloklar.append({"t": tur, "x": x})
+    return bloklar
+
+
+def kapak_secimi(bloklar, oyun=None):
+    """Haberin kapak görseli: ilk görsel bloğu, yoksa oyunun kapakUrl'si."""
+    return next((b["u"] for b in bloklar if b["t"] == "img"), None) or (oyun or {}).get("kapakUrl")
+
+
+def ceviri_bolumu(bloklar, sinir=TAM_METIN_SINIR):
+    """Çevrilecek metin bloklarının sıra numaraları: baştan, toplam karakter sınırı aşılmadan (sınırı aşan ilk
+    bloktan sonrası orijinal dilde kalır)."""
+    secilen, toplam = [], 0
+    for i, b in enumerate(bloklar):
+        if "x" not in b:
+            continue
+        if toplam + len(b["x"]) > sinir:
+            break
+        secilen.append(i)
+        toplam += len(b["x"])
+    return secilen
 
 
 # ---------------------------------------------------------------- kaynaklar
@@ -252,6 +380,7 @@ def oyun_haberleri(oyun, simdi, indir=_indir):
             "oyunId": oyun["id"],
             "dil": "en",
             "orijinal": "en",
+            "_icerik": h.get("contents") or "",   # tam metin: ayrı dosyaya gider, haberler.json'a yazılmaz
         })
         if len(sonuc) >= OYUN_BASINA:
             break
@@ -361,10 +490,13 @@ def _hazirla(h):
     return h["diller"][orj]
 
 
-def cevir(haberler, anahtar=None, gonder=None, onbellek_yolu=CEVIRI_ONBELLEK, kullanim=None):
+def cevir(haberler, anahtar=None, gonder=None, onbellek_yolu=CEVIRI_ONBELLEK, kullanim=None, detaylar=None,
+          istatistik=None):
     """Haberlerin eksik dillerini doldurur. Kaç metnin yeni çevrildiğini döndürür.
     Önceden çevrilmiş metinler önbellekten gelir; DeepL'e sadece yeni metinler gider ve aylık sınır aşılmaz.
-    kullanim: (kullanilan, sinir) döndüren fonksiyon (denemeler için); verilmezse DeepL'e sorulur."""
+    kullanim: (kullanilan, sinir) döndüren fonksiyon (denemeler için); verilmezse DeepL'e sorulur.
+    detaylar: {haber id: detay} — tam metin blokları (başlık/özetten sonra, aylık %80'e kadar) çevrilir ve
+    detay["diller"] doldurulur. istatistik: verilirse "kullanim_orani", "tam_metin_cevrilen" yazılır."""
     anahtar = anahtar if anahtar is not None else os.environ.get("DEEPL_KEY", "").strip()
     onbellek = _oku(onbellek_yolu, {})
     kayitli = dict(onbellek)  # dosyadaki hali (değiştiyse yeniden yazılır)
@@ -386,11 +518,14 @@ def cevir(haberler, anahtar=None, gonder=None, onbellek_yolu=CEVIRI_ONBELLEK, ku
     isler.sort(key=lambda i: (i[0], i[1]))
 
     # 2) Önbellekte olmayanları bütçe içinde seç
+    k = None
     if anahtar:
         k = kullanim() if kullanim else deepl_kullanim(anahtar)
         butce = max(0, int(k[1] * BUTCE_ORANI) - k[0]) if k else YEDEK_BUTCE
     else:
         butce = 0
+    if istatistik is not None:
+        istatistik["kullanim_orani"] = round(k[0] / k[1], 3) if k and k[1] else None
     secilen = {}  # (kaynak, hedef) -> [metin]
     harcanan = 0
     for _, _, kay, hed, m in isler:
@@ -400,6 +535,28 @@ def cevir(haberler, anahtar=None, gonder=None, onbellek_yolu=CEVIRI_ONBELLEK, ku
             continue  # daha kısa bir metin hâlâ sığabilir
         secilen.setdefault((kay, hed), []).append(m)
         harcanan += len(m)
+
+    # 2b) Tam metin: haber başına TAM_METIN_SINIR karakter, her hedef dilde; kullanım %80'i geçmeyecek kadar.
+    # Kullanım bilgisi yoksa (anahtar yok / DeepL'e ulaşılamadı) yeni tam metin çevrilmez. Bir haberin bütün
+    # dilleri birlikte seçilir (bütçe yetmezse o haber hiç çevrilmez, ertesi gün yeniden denenir).
+    tam_butce = max(0, int(k[1] * TAM_METIN_ORANI) - k[0] - harcanan) if k else 0
+    tam_cevrilen = 0
+    for hid, det in sorted((detaylar or {}).items(), key=lambda x: -int(x[1].get("tarih", 0))):
+        kay = det.get("orijinal", "en")
+        if kay not in DEEPL_KAYNAK:
+            continue
+        metinler = [det["bloklar"][i]["x"] for i in ceviri_bolumu(det["bloklar"])]
+        gerek = [(hed, m) for hed in DILLER if hed != kay for m in dict.fromkeys(metinler)
+                 if _anahtar(m, hed) not in onbellek and m not in secilen.get((kay, hed), [])]
+        if not gerek:
+            continue
+        uzunluk = sum(len(m) for _, m in gerek)
+        if uzunluk > tam_butce:
+            continue
+        for hed, m in gerek:
+            secilen.setdefault((kay, hed), []).append(m)
+        tam_butce -= uzunluk
+        tam_cevrilen += 1
 
     # 3) Çevir
     yeni_cevrilen = 0
@@ -438,6 +595,31 @@ def cevir(haberler, anahtar=None, gonder=None, onbellek_yolu=CEVIRI_ONBELLEK, ku
             h["ceviri"] = True
         else:
             h.pop("ceviri", None)
+    # Tam metin: her dilde çevrilecek bölümün hepsi önbellekteyse o dil yazılır; sınırdan sonrası orijinal,
+    # "ceviri": false. Bölümü eksik dil yazılmaz (uygulama orijinali gösterir).
+    for det in (detaylar or {}).values():
+        kay = det.get("orijinal", "en")
+        bolum = set(ceviri_bolumu(det["bloklar"]))
+        diller = {}
+        for dil in DILLER:
+            if dil == kay or not bolum:
+                continue
+            anahtarlar = {i: _anahtar(det["bloklar"][i]["x"], dil) for i in bolum}
+            if not all(a in onbellek for a in anahtarlar.values()):
+                continue
+            liste = []
+            for i, b in enumerate(det["bloklar"]):
+                if i in bolum:
+                    kullanilan[anahtarlar[i]] = onbellek[anahtarlar[i]]
+                    liste.append({**b, "x": onbellek[anahtarlar[i]]})
+                elif "x" in b:
+                    liste.append({**b, "ceviri": False})
+                else:
+                    liste.append(dict(b))
+            diller[dil] = liste
+        det["diller"] = diller
+    if istatistik is not None:
+        istatistik["tam_metin_cevrilen"] = tam_cevrilen
     # Önbellekte sadece listede hâlâ duran haberlerin çevirileri kalır (dosya büyümez)
     if kullanilan != kayitli and (kullanilan or os.path.exists(onbellek_yolu)):
         os.makedirs(os.path.dirname(onbellek_yolu), exist_ok=True)
@@ -468,8 +650,60 @@ def birlestir(eski, yeni, simdi):
     return kalan[:EN_FAZLA_HABER]
 
 
+def detay_dosyalari(haberler, klasor, oyunlar=None):
+    """Steam haberlerinin tam metin detayları: bugün indirilen içerikten (_icerik) ya da önceki dosyadan.
+    haberler'e "kapak" ve "detay" yazar, _icerik alanını siler. Dönüş: {id: detay} (çevrilmemiş hâliyle)."""
+    oyun = {o.get("id"): o for o in oyunlar or []}
+    detaylar = {}
+    for h in haberler:
+        icerik = h.pop("_icerik", None)
+        if h.get("tur") != "oyun":
+            h["detay"] = False
+            h.pop("kapak", None)
+            continue
+        eski = _oku(os.path.join(klasor, f"{h['id']}.json"), {})
+        bloklar = bloklara_ayir(icerik) if icerik else eski.get("bloklar") or []
+        if not any("x" in b for b in bloklar):
+            h["detay"] = False
+            h.pop("kapak", None)
+            continue
+        kapak = kapak_secimi(bloklar, oyun.get(h.get("oyunId")))
+        det = {"sema": SEMA, "id": h["id"], "tur": "oyun", "baslik": (h.get("diller") or {}).get(
+                   h.get("orijinal", "en"), {}).get("baslik") or h.get("baslik", ""),
+               "kaynak": h.get("kaynak") or "Steam", "url": h.get("url") or
+               f"https://store.steampowered.com/news/app/{h.get('oyunId')}", "tarih": h.get("tarih"),
+               "kapak": kapak, "orijinal": h.get("orijinal", "en"), "bloklar": bloklar}
+        detaylar[h["id"]] = det
+        h["detay"] = True
+        if kapak:
+            h["kapak"] = kapak
+        else:
+            h.pop("kapak", None)
+    return detaylar
+
+
+def detaylari_yaz(detaylar, klasor):
+    """yayin/haber/<id>.json dosyalarını yazar (değiştiyse); listede olmayan haberlerin dosyalarını siler.
+    Dönüş: (yazılan, silinen)."""
+    os.makedirs(klasor, exist_ok=True)
+    yazilan = 0
+    for hid, det in detaylar.items():
+        yol = os.path.join(klasor, f"{hid}.json")
+        if _oku(yol, None) != det:
+            with open(yol + ".gecici", "w", encoding="utf-8") as f:
+                json.dump(det, f, ensure_ascii=False, separators=(",", ":"))
+            os.replace(yol + ".gecici", yol)
+            yazilan += 1
+    silinen = 0
+    for ad in os.listdir(klasor):
+        if ad.endswith(".json") and ad[:-5] not in detaylar:
+            os.remove(os.path.join(klasor, ad))
+            silinen += 1
+    return yazilan, silinen
+
+
 def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
-    """yayin/haberler.json'u üretir. Özet sözlüğü döndürür."""
+    """yayin/haberler.json'u ve yayin/haber/<id>.json detaylarını üretir. Özet sözlüğü döndürür."""
     simdi = int(time.time())
     bugun = datetime.datetime.now(datetime.timezone.utc).date()
     if oyunlar is None:
@@ -490,7 +724,11 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
             time.sleep(bekle)
 
     haberler = birlestir(eski, yeni, simdi)
-    cevrilen = cevir(haberler)
+    klasor = os.path.join(cikti, "haber")
+    detaylar = detay_dosyalari(haberler, klasor, oyunlar)
+    ist = {}
+    cevrilen = cevir(haberler, detaylar=detaylar, istatistik=ist)
+    yazilan, silinen = detaylari_yaz(detaylar, klasor)
     # Başlık ya da özet değiştiyse de (ör. temizleme düzeldiyse) dosya yeniden yazılır
     if haberler != eski or not os.path.exists(yol):
         os.makedirs(cikti, exist_ok=True)
@@ -501,7 +739,10 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
         os.replace(gecici, yol)
     return {"toplam": len(haberler), "surucu": surucu["baslik"] if surucu else None, "oyun": oyun_sayisi,
             "cevrilen": cevrilen, "ingilizce": sum(1 for h in haberler if h.get("dil") == "en"),
-            "eksik": eksik_dil_sayisi(haberler)}
+            "eksik": eksik_dil_sayisi(haberler), "detay": len(detaylar), "detay_yazilan": yazilan,
+            "detay_silinen": silinen, "tam_metin_cevrilen": ist.get("tam_metin_cevrilen", 0),
+            "tam_metin_dilli": sum(1 for x in detaylar.values() if x.get("diller")),
+            "deepl_kullanim": ist.get("kullanim_orani")}
 
 
 if __name__ == "__main__":
