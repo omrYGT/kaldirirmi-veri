@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 3,
+  "sayi": 4,
   "tarih": "2026-12-11"
  },
  "oyunlar": {
@@ -4471,6 +4471,16 @@
    "motor": "GameMaker",
    "sayfa": "Hero Siege",
    "tarih": "2026-12-07"
+  },
+  "2694490": {
+   "bulundu": true,
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Path of Exile 2",
+   "tarih": "2026-12-11"
   },
   "269950": {
    "bulundu": true,

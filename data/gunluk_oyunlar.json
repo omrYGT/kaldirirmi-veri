@@ -2272,5 +2272,48 @@
   "pop": 13.361,
   "eklenme": "2026-12-11",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2694490,
+  "ad": "Path of Exile 2",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "11 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 173493,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797012584",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: Intel® Core™ i7-7700 or AMD™ Ryzen 5 2500x\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 (3GB), Intel® Arc™ A380, or ATI Radeon™ RX 470\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\nAdditional Notes: A GPU with at least 3GB of VRAM is required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core™ i7-7700 or AMD™ Ryzen 5 2500x",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 960 (3GB), Intel® Arc™ A380, or ATI Radeon™ RX 470",
+     "directx": "Version 12",
+     "depolama": "155 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel® Core™ i5-10500 or AMD™ Ryzen 5 3700X\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce® RTX 2060, Intel® Arc™ A770, or ATI Radeon™ RX 5600XT\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\nAdditional Notes: Solid State Storage is recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core™ i5-10500 or AMD™ Ryzen 5 3700X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® RTX 2060, Intel® Arc™ A770, or ATI Radeon™ RX 5600XT",
+     "directx": "Version 12",
+     "depolama": "155 GB available space"
+    }
+   }
+  },
+  "pop": 17.116,
+  "eklenme": "2026-12-11",
+  "kaynak": "gunluk"
  }
 ]

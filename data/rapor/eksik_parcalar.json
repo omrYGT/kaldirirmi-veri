@@ -78,6 +78,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "RYZEN 5 3700X",
+   "sayi": 1,
+   "oyunlar": [
+    "Path of Exile 2"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-4340",
    "sayi": 6,
    "oyunlar": [
