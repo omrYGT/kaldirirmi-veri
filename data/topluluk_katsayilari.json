@@ -27,6 +27,13 @@
   "kullanici": 0,
   "youtube": 1
  },
+ "221100": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.217,
+  "kullanici": 0,
+  "youtube": 1
+ },
  "2406770": {
   "cihaz": 3,
   "grup": 1,
@@ -35,18 +42,25 @@
   "youtube": 1
  },
  "2483190": {
-  "cihaz": 15,
-  "grup": 5,
-  "k": 1.181,
+  "cihaz": 21,
+  "grup": 7,
+  "k": 1.116,
   "kullanici": 0,
-  "youtube": 5
+  "youtube": 7
+ },
+ "2531310": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.045,
+  "kullanici": 0,
+  "youtube": 1
  },
  "2806050": {
-  "cihaz": 6,
-  "grup": 2,
-  "k": 1.181,
+  "cihaz": 12,
+  "grup": 4,
+  "k": 1.109,
   "kullanici": 0,
-  "youtube": 2
+  "youtube": 4
  },
  "2807960": {
   "cihaz": 24,
@@ -75,6 +89,13 @@
   "k": 0.742,
   "kullanici": 0,
   "youtube": 2
+ },
+ "3764200": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.07,
+  "kullanici": 0,
+  "youtube": 1
  },
  "3768760": {
   "cihaz": 15,

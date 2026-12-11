@@ -1,5 +1,33 @@
 [
  {
+  "ayar": "dusuk",
+  "bas": 14,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 1600",
+  "fps": 111.0,
+  "gpu": "GTX 1060 6GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 221100,
+  "ram": 16.0,
+  "video": "Cx1--bZhNdM",
+  "yakinlik": 1.11
+ },
+ {
+  "ayar": "orta",
+  "bas": 224,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 1600",
+  "fps": 105.0,
+  "gpu": "GTX 1060 6GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 221100,
+  "ram": 16.0,
+  "video": "Cx1--bZhNdM",
+  "yakinlik": 1.05
+ },
+ {
   "ayar": "ultra",
   "bas": 1112,
   "cihaz": 3,

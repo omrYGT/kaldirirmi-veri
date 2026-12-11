@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 1,
+  "sayi": 3,
   "tarih": "2026-12-11"
  },
  "oyunlar": {
@@ -2559,6 +2559,15 @@
    ],
    "sayfa": "Subnautica 2",
    "tarih": "2026-12-07"
+  },
+  "1963610": {
+   "bulundu": true,
+   "motor": "Godot",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Road to Vostok",
+   "tarih": "2026-12-11"
   },
   "1966720": {
    "bulundu": true,
@@ -5266,6 +5275,22 @@
    "motor": "Unity",
    "sayfa": "ShellShock Live",
    "tarih": "2026-12-07"
+  },
+  "3280350": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Decima",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Death Stranding 2: On the Beach",
+   "tarih": "2026-12-11"
   },
   "329050": {
    "bulundu": true,
