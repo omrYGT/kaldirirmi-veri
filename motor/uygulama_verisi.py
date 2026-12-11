@@ -45,7 +45,12 @@ TAKMA = {
     1091500: ["cp2077", "cyberpunk"], 1174180: ["rdr2", "rdr 2", "red dead"], 570: ["dota"], 440: ["tf2"],
     1938090: ["cod", "call of duty", "warzone"], 2357570: ["ow", "ow2"], 1085660: ["d2"], 413150: ["sdv"],
     1771300: ["kcd2", "kingdom come"],
+    4080220: ["fifa", "fifa27", "fc27", "eafc"],   # EA SPORTS FC 27 (FC 26'daki "fifa" de kalır)
 }
+
+# Popülerlik sırasında elle öne alma: {appid: önüne geçeceği appid}. Uygulama aramada sonuçları liste
+# sırasında gösterdiği için ortak takma adlı serilerde yeni oyun eskisinin hemen önüne konur.
+ONCE = {4080220: 3405690}   # "fifa": FC 27, FC 26'dan önce
 
 ETIKETLER = {
     "islemci": r"(?:Processor|CPU|İşlemci)",
@@ -53,6 +58,17 @@ ETIKETLER = {
     "ekran_karti": r"(?:Graphics(?:\s+Card|\s+Processor)?|Video(?:\s+Card)?|GPU|Ekran Kartı)",
     "directx": r"(?:DirectX|DirectX Version)",
 }
+
+
+def elle_once_al(out, once=None):
+    """ONCE tablosundaki oyunu, önüne geçeceği oyunun hemen önüne taşır (ikisi de listedeyse ve zaten önde değilse)."""
+    once = ONCE if once is None else once
+    for oyun, hedef in once.items():
+        idler = [o['id'] for o in out]
+        if oyun in idler and hedef in idler and idler.index(oyun) > idler.index(hedef):
+            o = out.pop(idler.index(oyun))
+            out.insert(idler.index(hedef), o)
+    return out
 
 
 def depolama_bilgisi(gereksinim):
@@ -314,6 +330,7 @@ def main(cikti=None):
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
     if ist:
         out.sort(key=lambda o: (-o['_pop'], o['_steamSira']))
+    out = elle_once_al(out)
     for sira, o in enumerate(out):
         o['sira'] = sira
         del o['_pop'], o['_steamSira']

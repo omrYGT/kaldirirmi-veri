@@ -34,6 +34,24 @@ def olcum(**k):
     return o
 
 
+class FifaTakmaVeSira(unittest.TestCase):
+    def test_fc27_takma_adlari(self):
+        self.assertEqual(uygulama_verisi.TAKMA[4080220], ["fifa", "fifa27", "fc27", "eafc"])
+
+    def test_elle_once_al(self):
+        out = [{'id': i} for i in (1, 3405690, 2, 4080220, 5)]
+        self.assertEqual([o['id'] for o in uygulama_verisi.elle_once_al(out)], [1, 4080220, 3405690, 2, 5])
+        zaten = [{'id': 4080220}, {'id': 3405690}]
+        self.assertEqual([o['id'] for o in uygulama_verisi.elle_once_al(zaten)], [4080220, 3405690])
+        self.assertEqual([o['id'] for o in uygulama_verisi.elle_once_al([{'id': 4080220}])], [4080220])
+
+    def test_yayinda_fifa_aramasi(self):
+        oyunlar = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'yayin', 'oyunlar.json'), encoding='utf-8'))
+        oyunlar = oyunlar['oyunlar'] if isinstance(oyunlar, dict) else oyunlar
+        fifa = [o['id'] for o in sorted(oyunlar, key=lambda o: o['sira']) if 'fifa' in o.get('takma', [])]
+        self.assertEqual(fifa[:2], [4080220, 3405690])
+
+
 class Kanit(unittest.TestCase):
     def test_alanlar_ve_kanal_adi(self):
         k = kanit.kanitlar([olcum(fps=113.6, low1=96.4)])[100]
