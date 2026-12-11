@@ -216,7 +216,23 @@ class TamMetinCevirisi(unittest.TestCase):
                                            {"t": "p", "x": "a" * 300, "ceviri": False},
                                            {"t": "p", "x": "b" * 400, "ceviri": False}], dil)
         self.assertEqual(diller["tr"][1]["x"], "tr:" + "a" * 300)
+        self.assertEqual(json.load(open(self.butce, encoding="utf-8"))["uyusmaz"], 4)
         self.assertEqual(diller["pt"][2]["x"], "pt:" + "b" * 400)
+
+    def test_cevrilmeden_donen_dil_ceviri_false_kisa_adlar_ayni_kalabilir(self):
+        cumle = "Search for treasure across lonely islands and befriend a cast of salty seabugs"
+        kaynak = [{"t": "h", "x": "Sea of Sorrow"}, {"t": "p", "x": cumle}, {"t": "li", "x": "Geekay Esports (GK)"}]
+        det = {"steam-1": {"id": "steam-1", "tarih": 1, "orijinal": "en", "bloklar": kaynak}}
+        g = SahteGemini(bozuk={"tr": lambda c: [dict(b, x=k["x"]) for b, k in zip(c, kaynak)],    # 11.12 Silksong
+                               "es": lambda c: [c[0], c[1], dict(c[2], x="Geekay Esports (GK)")]})  # ad aynı: doğru
+        s = self.cevir(det, g)
+        diller = det["steam-1"]["diller"]
+        self.assertTrue(all(b.get("ceviri") is False for b in diller["tr"]), "Türkçe çevrilmeden döndü")
+        self.assertEqual(diller["es"][1]["x"], "es:" + cumle)
+        self.assertEqual(diller["es"][2]["x"], "Geekay Esports (GK)")
+        self.assertEqual(s["uyusmaz"], 1)
+        self.assertFalse(H.cevrilmemis(kaynak, [{"t": "h", "x": "Sea of Sorrow"}, {"t": "p", "x": "Issız adalarda hazine ara"},
+                                                {"t": "li", "x": "Geekay Esports (GK)"}]))
 
     def test_gunluk_15_istek_siniri_ayri_sayac(self):
         g = SahteGemini()
@@ -237,11 +253,14 @@ class TamMetinCevirisi(unittest.TestCase):
         det = {"steam-2": _detay(100, hid="steam-2", tarih=2), "steam-1": _detay(100, hid="steam-1", tarih=1)}
         s = self.cevir(det, g)
         self.assertEqual((s["cevrilen"], s["atlanan"], s["istek"]), (1, 1, 3), "503: iki deneme, haber yarına")
+        self.assertEqual((s["tekrar"], s["hata"], s["uyusmaz"], s["kota"]), (1, 1, 0, False))
+        self.assertEqual(json.load(open(self.butce, encoding="utf-8"))["tekrar"], 1, "sebep logsuz da görülsün")
         self.assertNotIn("diller", det["steam-2"])
         g = SahteGemini(hata=[H.GeminiKota("HTTP 429")])
         det = {f"steam-{i}": _detay(100, hid=f"steam-{i}", tarih=i) for i in range(3)}
         s = self.cevir(det, g, gun=BASLANGIC + GUN)
         self.assertEqual((s["cevrilen"], s["atlanan"], len(g.istekler)), (0, 3, 1), "429: o gün başka istek yok")
+        self.assertTrue(s["kota"])
 
     def test_anahtar_yoksa_atlanir(self):
         s = H.tam_metin_cevir({"steam-1": _detay(100)}, anahtar="", gonder=SahteGemini(), butce_yolu=self.butce)

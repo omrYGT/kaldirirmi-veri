@@ -45508,42 +45508,6 @@
     }
   },
   {
-    "appid": 4910040,
-    "ad": "GeForce 8800 GTX - 20 Years of a Legend",
-    "ucretsiz": true,
-    "turler": [
-      "Casual",
-      "Simulation",
-      "Free To Play"
-    ],
-    "cikis_tarihi": "5 Nov, 2026",
-    "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4910040/9f9dfcc6b9072d6b920121590c7ee51368747ad8/header.jpg?t=1793881976",
-    "gereksinim": {
-      "minimum": {
-        "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 build 1909.1350 and newer with DirectX 12 support\nProcessor: Quad-core Intel or AMD, 2.5 GHz or faster\nMemory: 32 GB RAM\nGraphics: NVIDIA RTX 4070\nDirectX: Version 12\nStorage: 30 GB available space\nAdditional Notes: Nvidia Geforce Driver 621.12 or later is required",
-        "alanlar": {
-          "isletim_sistemi": "Windows 10 build 1909.1350 and newer with DirectX 12 support",
-          "islemci": "Quad-core Intel or AMD, 2.5 GHz or faster",
-          "ram": "32 GB RAM",
-          "ekran_karti": "NVIDIA RTX 4070",
-          "directx": "Version 12",
-          "depolama": "30 GB available space"
-        }
-      },
-      "onerilen": {
-        "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 build 1909.1350 and newer with DirectX 12 support\nProcessor: Quad-core Intel or AMD, 2.5 GHz or faster\nMemory: 32 GB RAM\nGraphics: NVIDIA RTX 5080\nDirectX: Version 12\nStorage: 30 GB available space\nAdditional Notes: Nvidia Geforce Driver 621.12 or later is required",
-        "alanlar": {
-          "isletim_sistemi": "Windows 10 build 1909.1350 and newer with DirectX 12 support",
-          "islemci": "Quad-core Intel or AMD, 2.5 GHz or faster",
-          "ram": "32 GB RAM",
-          "ekran_karti": "NVIDIA RTX 5080",
-          "directx": "Version 12",
-          "depolama": "30 GB available space"
-        }
-      }
-    }
-  },
-  {
     "appid": 4856160,
     "ad": "Conquest of Empires 3",
     "ucretsiz": true,

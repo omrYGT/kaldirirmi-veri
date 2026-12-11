@@ -348,6 +348,7 @@ def bilinen_oyunlar():
     bilinen = {int(g["appid"]) for g in oku(os.path.join(DATA, "oyunlar.json"), [])}
     bilinen |= {int(g["appid"]) for g in oku(os.path.join(DATA, "ek_steam_oyunlari.json"), [])}
     bilinen |= {int(g["appid"]) for g in oku(GUNLUK, [])}
+    bilinen |= uygulama_verisi.haric_oyunlar()   # oyun olmayan Steam uygulamaları (data/haric_oyunlar.json)
     atlanan = {int(k): v for k, v in oku(ATLANAN, {}).items()}
     return bilinen, atlanan
 
@@ -486,7 +487,10 @@ def main():
                                                     if haber.get("deepl_kullanim") is not None else "bilinmiyor") + ")"
                         f"\n- Tam metin çevirisi: {haber.get('tam_metin_cevrilen', 0)} haber (Gemini), "
                         f"atlanan: {haber.get('tam_metin_atlanan', 0)} (bugün {haber.get('tam_metin_istek', 0)}/"
-                        f"{haberler.TAM_METIN_GUNLUK} istek; çevirisi olan: {haber.get('tam_metin_dilli', 0)})")
+                        f"{haberler.TAM_METIN_GUNLUK} istek; 503 tekrarı: {haber.get('tam_metin_tekrar', 0)}, "
+                        f"hata (ertesi güne): {haber.get('tam_metin_hata', 0)}, yapısı tutmayan dil: "
+                        f"{haber.get('tam_metin_uyusmaz', 0)}" + (", 429: bugün durdu" if haber.get('tam_metin_kota') else "")
+                        + f"; çevirisi olan: {haber.get('tam_metin_dilli', 0)})")
     except Exception as e:  # noqa: BLE001 - haberler hiçbir zaman oyun listesini durdurmamalı
         haber_satiri = f"- Haberler: üretilemedi ({e})"
 

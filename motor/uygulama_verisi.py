@@ -168,6 +168,15 @@ def populerlik_puani(ist):
     return math.log10(olumlu + 1) * 2 + math.log10(sahip + 1)
 
 
+def haric_oyunlar(yol=None):
+    """data/haric_oyunlar.json'daki appid'ler (Steam'de "game" görünen ama oyun olmayan uygulamalar)."""
+    yol = yol or os.path.join(KOK, 'data', 'haric_oyunlar.json')
+    try:
+        return {int(a) for a in json.load(open(yol, encoding='utf-8')).get('oyunlar', {})}
+    except (OSError, ValueError):
+        return set()
+
+
 def main(cikti=None):
     d = json.load(open(os.path.join(KOK, 'data', 'oyunlar.json'), encoding='utf-8'))
     # Ek kaynaklar: SteamSpy listesinde görünmeyen Steam oyunları ve Steam dışı oyunlar (elle girilmiş,
@@ -181,6 +190,9 @@ def main(cikti=None):
                 if g['appid'] not in gorulen:
                     d.append(g)
                     gorulen.add(g['appid'])
+    # Oyun olmayan Steam uygulamaları (teknoloji demosu vb., data/haric_oyunlar.json) yayına girmez
+    haric = haric_oyunlar()
+    d = [g for g in d if g['appid'] not in haric]
     # Gerçek ölçümlerden türetilmiş oyun katsayıları (kalibrasyon/oyun_katsayi.py)
     kat_yol = os.path.join(KOK, 'data', 'oyun_katsayilari.json')
     katsayi = json.load(open(kat_yol)) if os.path.exists(kat_yol) else {}

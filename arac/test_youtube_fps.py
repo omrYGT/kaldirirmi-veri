@@ -1336,7 +1336,8 @@ class AltBaslik(unittest.TestCase):
             "RTX 5090 - Hell Let Loose: Vietnam - UE5 Without Stuttering?!": None,
             "RTX 4060 - Hell Let Loose: On the Front - Test": None,
             "RTX 4060 - The Witcher 4 - Trailer": None,
-            "RTX 4060 - Death Stranding 2: On The Beach - Well Optimized?": None,
+            # 11.12.2026'da listeye girdi (YouTube oyun isteği); devam oyunu Director's Cut (1850570) ile eşleşmez
+            "RTX 4060 - Death Stranding 2: On The Beach - Well Optimized?": 3280350,
             "Call of Duty: Warzone - Rebirth Island - RTX 3080 + i9 10900K - 1080p": None,
             "RTX 4060 - Hell Let Loose: Update 15 - Test": 686810,
         }
@@ -1669,6 +1670,36 @@ class GpuOnceligi(unittest.TestCase):
                                                   "RTX50/RX9000: 3/3 · CPU videosu (sınırsız): 2")
         self.assertEqual(Y.gpu_dagilim_satiri({}), "GPU dağılımı bugün: GTX/RTX20-30: 0, RTX40/RX7000: 0, "
                                                    "RTX50/RX9000: 0/3")
+
+
+class DonanimIncelemesi(unittest.TestCase):
+    """Donanım inceleme / karşılaştırma videoları otomatik oyun isteği üretmez."""
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.esl = Y.Eslestirici(Y._oku(os.path.join(kok, "yayin", "oyunlar.json"), []),
+                                Y._oku(os.path.join(kok, "yayin", "parcalar.json"), {}))
+
+    def test_inceleme_videolari_istek_uretmez(self):
+        for baslik in ('Playing "GeForce 8800 GTX - 20 Years of a Legend" - So Nostalgic! (5090 Gets Rekt)',
+                       "RTX 3060 - GeForce 8800 GTX - 20 Years of a Legend",
+                       "RTX 5070 Review - Tested in 25 Games",
+                       "RX 9070 XT vs RTX 5070 - Hogwarts Legacy Remastered",
+                       "Radeon HD 7970 - 14 Years Later - Still Good?"):
+            self.assertIsNone(Y.oyun_adi_basliktan(baslik, self.esl), baslik)
+
+    def test_normal_benchmark_istek_uretir(self):
+        self.assertEqual(Y.oyun_adi_basliktan("RTX 4060 - Hollow Cathedral - 1080p Low, Medium, High", self.esl),
+                         "hollow cathedral")
+
+    def test_haric_oyun_yayina_girmez_ve_tekrar_eklenmez(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "motor"))
+        import uygulama_verisi
+        self.assertIn(4910040, uygulama_verisi.haric_oyunlar())
+        self.assertNotIn(4910040, {o["id"] for o in Y._oku(os.path.join(Y.KOK, "yayin", "oyunlar.json"), [])})
+        import gunluk
+        self.assertIn(4910040, gunluk.bilinen_oyunlar()[0], "günlük iş bilinen sayar, bir daha eklemez")
 
 
 class LaptopKanali(unittest.TestCase):

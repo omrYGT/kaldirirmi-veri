@@ -29,7 +29,7 @@ haberler.json'a yalnız "kapak" (ilk görsel, yoksa oyunun kapakUrl'si) ve "deta
 Tam metin Gemini (GEMINI_MODEL) ile çevrilir, DeepL'e hiç gitmez (DeepL yalnız başlık + özet): haber başına TEK
 istek, girdi bloklar (JSON), çıktı 6 dilin blokları. Haber başına en fazla TAM_METIN_SINIR karakter çevrilir;
 sonrası orijinal dilde kalır ve bloğa "ceviri": false yazılır. Bir dilin blok sayısı / türü / görsel adresi
-tutmazsa o dilin bütün metin blokları "ceviri": false (orijinal) kalır. Günde en fazla TAM_METIN_GUNLUK istek
+tutmazsa ya da dil çevrilmeden (İngilizce) dönmüşse o dilin bütün metin blokları "ceviri": false (orijinal) kalır. Günde en fazla TAM_METIN_GUNLUK istek
 (data/haber_ceviri_butce.json; YouTube FPS'in Gemini bütçesinden ayrı). 503'te bir kez daha denenir, olmazsa o
 haber ertesi güne kalır; 429'da o gün başka istek atılmaz. Çeviriler detay dosyasında durur ("diller" ve kaynak
 blokların özeti "ceviri_ozet"); bloklar değişmedikçe haber tekrar çevrilmez.
@@ -652,6 +652,14 @@ def blok_yapisi_ayni(kaynak, ceviri):
     return True
 
 
+def cevrilmemis(kaynak, ceviri):
+    """Dil çevrilmeden dönmüş mü: cümle bloklarının (6+ kelime, 40+ karakter) en az yarısı kaynakla aynı.
+    Kısa bloklar (takım, sürüm, ürün adları) aynı kalabilir; onlara bakılmaz."""
+    cumle = [(k["x"], c["x"]) for k, c in zip(kaynak, ceviri)
+             if "x" in k and len(k["x"]) >= 40 and len(k["x"].split()) >= 6]
+    return bool(cumle) and sum(a == b for a, b in cumle) * 2 >= len(cumle)
+
+
 def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20):
     """Blokları TEK istekte 6 dile çevirir: {dil: bloklar ya da None (yapı tutmadı)}. 503'te aynı modelle bir kez
     daha denenir (flash-lite -> flash-lite). sayac: {"istek": n} her istekte artar."""
@@ -668,6 +676,8 @@ def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20):
         except GeminiGecici:
             if deneme == 1 or (sayac is not None and sayac["istek"] >= TAM_METIN_GUNLUK):
                 raise
+            if sayac is not None:
+                sayac["tekrar"] = sayac.get("tekrar", 0) + 1      # 503 sonrası ikinci deneme
             if bekle:
                 time.sleep(bekle)
     try:
@@ -675,7 +685,8 @@ def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20):
     except (KeyError, IndexError, TypeError, ValueError):
         veri = {}
     veri = veri if isinstance(veri, dict) else {}
-    return {dil: veri.get(dil) if blok_yapisi_ayni(bloklar, veri.get(dil)) else None for dil in TAM_METIN_DILLER}
+    return {dil: veri.get(dil) if blok_yapisi_ayni(bloklar, veri.get(dil))
+            and not cevrilmemis(bloklar, veri.get(dil)) else None for dil in TAM_METIN_DILLER}
 
 
 def ceviri_ozeti(bloklar):
@@ -697,12 +708,16 @@ def _dil_bloklari(bloklar, son, ceviri):
 
 def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BUTCE, simdi=None, bekle=20):
     """Detayların tam metnini Gemini ile çevirir (yeniden eskiye; daha önce çevrilmişler atlanır).
-    Dönüş: {"cevrilen": haber, "atlanan": haber (bugün yapılamayan), "istek": bugün toplam istek}."""
+    Dönüş: {"cevrilen": haber, "atlanan": haber (bugün yapılamayan), "istek", "tekrar" (503 sonrası ikinci deneme),
+    "hata" (ertesi güne kalan haber), "uyusmaz" (yapısı tutmayan dil), "kota" (429)}; günlük sayaçlar
+    data/haber_ceviri_butce.json'da da durur (log olmadan sebep görülsün)."""
     anahtar = anahtar if anahtar is not None else os.environ.get("GEMINI_API_KEY", "").strip()
     gun = kota_gunu(simdi)
     butce = _oku(butce_yolu, {})
     if butce.get("tarih") != gun:
         butce = {"tarih": gun, "istek": 0}
+    for a in ("tekrar", "hata", "uyusmaz"):
+        butce.setdefault(a, 0)
     once = dict(butce)
     sonuc = {"cevrilen": 0, "atlanan": 0}
     durdu = False
@@ -721,13 +736,16 @@ def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BU
             ceviriler = gemini_cevir(det["bloklar"][:son + 1], anahtar, gonder, butce, bekle)
         except GeminiKota as e:
             print(f"  Gemini tam metin: {e}; kalanlar yarın")
+            butce["kota"] = True
             durdu = True
             sonuc["atlanan"] += 1
             continue
         except Exception as e:  # noqa: BLE001 - 503 ya da ağ: haber ertesi güne
             print(f"  Gemini tam metin ({det['id']}): {e}; ertesi güne")
+            butce["hata"] += 1
             sonuc["atlanan"] += 1
             continue
+        butce["uyusmaz"] += sum(c is None for c in ceviriler.values())
         det["diller"] = {dil: _dil_bloklari(det["bloklar"], son, c) for dil, c in ceviriler.items()}
         det["ceviri_ozet"] = ozet
         det["ceviri_model"] = GEMINI_MODEL
@@ -736,7 +754,7 @@ def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BU
         os.makedirs(os.path.dirname(butce_yolu), exist_ok=True)
         with open(butce_yolu, "w", encoding="utf-8") as f:
             json.dump(butce, f, ensure_ascii=False)
-    sonuc["istek"] = butce["istek"]
+    sonuc.update({a: butce.get(a, 0) for a in ("istek", "tekrar", "hata", "uyusmaz")}, kota=bool(butce.get("kota")))
     return sonuc
 
 
@@ -858,7 +876,8 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
             "cevrilen": cevrilen, "ingilizce": sum(1 for h in haberler if h.get("dil") == "en"),
             "eksik": eksik_dil_sayisi(haberler), "detay": len(detaylar), "detay_yazilan": yazilan,
             "detay_silinen": silinen, "tam_metin_cevrilen": tam["cevrilen"], "tam_metin_atlanan": tam["atlanan"],
-            "tam_metin_istek": tam["istek"], "tam_metin_dilli": sum(1 for x in detaylar.values() if x.get("diller")),
+            "tam_metin_istek": tam["istek"], "tam_metin_tekrar": tam["tekrar"], "tam_metin_hata": tam["hata"],
+            "tam_metin_uyusmaz": tam["uyusmaz"], "tam_metin_kota": tam["kota"], "tam_metin_dilli": sum(1 for x in detaylar.values() if x.get("diller")),
             "deepl_kullanim": ist.get("kullanim_orani")}
 
 

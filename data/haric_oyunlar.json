@@ -1,0 +1,10 @@
+{
+ "_aciklama": "Steam'de \"game\" türünde görünen ama oyun olmayan uygulamalar (teknoloji demosu, benchmark aracı). yayin/oyunlar.json'a girmez, günlük iş bir daha eklemez.",
+ "oyunlar": {
+  "4910040": {
+   "ad": "GeForce 8800 GTX - 20 Years of a Legend",
+   "neden": "yarı etkileşimli teknoloji demosu (Steam açıklaması)",
+   "tarih": "2026-12-11"
+  }
+ }
+}

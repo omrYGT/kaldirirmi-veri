@@ -1593,12 +1593,24 @@ YORUM = re.compile(r"\b(i|my|you|can it|is it|what|how|why|worth|finally|years? 
                    r"|benchmark|settings|\d{3,4}p|4k|season \d+)\b")
 
 
+# Donanım inceleme / karşılaştırma videosu: başlıkta kart / işlemci adı + bu sözcükler ("GeForce 8800 GTX - 20 Years
+# of a Legend", "RTX 5070 Review", "RX 9070 XT vs RTX 5070"). Oyun isteği üretmez.
+DONANIM = re.compile(r"\b(geforce|radeon|nvidia|amd|intel|ryzen|core ?i[3579]|(?:gtx|rtx|rx|hd|gt) ?\d{3,4}|"
+                     r"arc ?[ab]\d{3}|\d{4} ?(?:ti|xtx|xt|super))\b", re.I)
+INCELEME = re.compile(r"\b(legend(ary)?|reviews?|vs\.?|versus|years?|unboxing|retrospective|anniversary|history|"
+                      r"revisit(ed)?|tested in \d+ games)\b", re.I)
+
+
+def donanim_incelemesi(baslik):
+    return bool(DONANIM.search(baslik or "") and INCELEME.search(baslik or ""))
+
+
 def oyun_adi_basliktan(baslik, esl):
     """Listede olmayan oyunun adı (istek metni, normal()) ya da None. Oyun, ekran kartı bölümünün hemen yanındaki
     başlık bölümüdür: kart başta ise ondan sonraki ("RTX 4060 - Gears of War: E-Day - ..."), değilse başlığın ilk
     bölümü ("Godfall - RTX 3070 + i9 10900K - ...", "Call of Duty: Warzone - Rebirth Island - RTX 3080 ..."). ":" sonrası sürüm eki ve sondaki "beta/demo" atılır ("STALKER 2:
     Update 2.0" -> "stalker 2"). Konsol videoları, PC'de olmayan oyunlar (GTA 6) ve yorum cümleleri None."""
-    if KONSOL.search(baslik or "") or PC_DISI.search(baslik or ""):
+    if KONSOL.search(baslik or "") or PC_DISI.search(baslik or "") or donanim_incelemesi(baslik):
         return None
     parcalar = [p.strip() for p in re.split(r"\s+[-–—|]\s+|\|", baslik or "") if p.strip()]
     kart = next((i for i, p in enumerate(parcalar) if esl.gpu_basliktan(p)), None)
@@ -1606,8 +1618,8 @@ def oyun_adi_basliktan(baslik, esl):
         return None
     parca = parcalar[1] if kart == 0 else parcalar[0]
     parca = re.split(r"\s[(\[]|[!?]|\.{2,}|…", parca)[0].strip(" :-–—")
-    if esl.gpu_basliktan(parca) or esl.cpular_basliktan(parca):
-        return None
+    if esl.gpu_basliktan(parca) or esl.cpular_basliktan(parca) or DONANIM.search(parca):
+        return None     # "oyun" bölümü bir donanım adı (listede olmayan eski kartlar dahil: "GeForce 8800 GTX")
     ad = re.split(r"\s*:\s*", parca, maxsplit=1)
     if len(ad) == 2 and EK.match(normal(ad[1]) + " "):
         parca = ad[0]
