@@ -8,7 +8,9 @@ import os
 import re
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import haberler as H  # noqa: E402
@@ -146,68 +148,139 @@ def _haber(hid="steam-1", tarih=1):
     return {"id": hid, "tur": "oyun", "baslik": "Title", "ozet": "Sum", "tarih": tarih, "orijinal": "en", "dil": "en"}
 
 
+class SahteGemini:
+    """Gemini generateContent taklidi: istemdeki blokları her dile "dil:metin" diye çevirir.
+    bozuk: {dil: fonksiyon(bloklar) -> bloklar} o dilin cevabını bozar. hata: sırayla fırlatılacak istisnalar."""
+
+    def __init__(self, bozuk=None, hata=None):
+        self.istekler, self.bozuk, self.hata = [], bozuk or {}, list(hata or [])
+
+    def __call__(self, govde):
+        istem = govde["contents"][0]["parts"][0]["text"]
+        bloklar = json.loads(istem.split("Blocks:\n", 1)[1])
+        self.istekler.append(bloklar)
+        if self.hata:
+            raise self.hata.pop(0)
+        cevap = {}
+        for dil in H.TAM_METIN_DILLER:
+            c = [({"t": b["t"], "x": f"{dil}:{b['x']}"} if "x" in b else dict(b)) for b in bloklar]
+            cevap[dil] = self.bozuk.get(dil, lambda x: x)(c)
+        return {"candidates": [{"content": {"parts": [{"text": json.dumps(cevap, ensure_ascii=False)}]}}]}
+
+
 class TamMetinCevirisi(unittest.TestCase):
+    """Tam metin Gemini ile (haber başına tek istek, günde en fazla 15); DeepL'e hiç gitmez."""
+
     def setUp(self):
         self.d = tempfile.TemporaryDirectory()
         self.addCleanup(self.d.cleanup)
-        self.onbellek = os.path.join(self.d.name, "o.json")
-        self.giden = []
+        self.butce = os.path.join(self.d.name, "butce.json")
 
-    def gonder(self, govde):
-        self.giden.append(govde)
-        return {"translations": [{"text": f"{govde['target_lang']}:{m}"} for m in govde["text"]]}
+    def cevir(self, detaylar, gemini, gun=BASLANGIC):
+        return H.tam_metin_cevir(detaylar, anahtar="k", gonder=gemini, butce_yolu=self.butce, bekle=0,
+                                 simdi=datetime.datetime.fromtimestamp(gun, datetime.timezone.utc))
 
-    def cevir(self, haberler, detaylar, kullanilan=100_000, sinir=500_000):
-        ist = {}
-        H.cevir(haberler, anahtar="k:fx", gonder=self.gonder, onbellek_yolu=self.onbellek,
-                kullanim=lambda: (kullanilan, sinir), detaylar=detaylar, istatistik=ist)
-        return ist
-
-    def gonderilen(self):
-        return sum(len(m) for g in self.giden for m in g["text"])
-
-    def test_haber_basina_2500_sinir_sonrasi_orijinal_ceviri_false(self):
+    def test_tek_istek_2500_sinir_sonrasi_orijinal_ve_tekrar_cevrilmez(self):
+        g = SahteGemini()
         det = {"steam-1": _detay(1000, 1000, 1000)}
-        ist = self.cevir([_haber()], det)
-        self.assertEqual(ist["tam_metin_cevrilen"], 1)
+        s = self.cevir(det, g)
+        self.assertEqual((s["cevrilen"], s["atlanan"], s["istek"]), (1, 0, 1))
+        self.assertEqual([len(b.get("x", "")) for b in g.istekler[0]], [0, 1000, 1000], "yalnız 2500'e kadarki bölüm")
         diller = det["steam-1"]["diller"]
-        self.assertEqual(set(diller), set(H.DILLER) - {"en"})
+        self.assertEqual(set(diller), set(H.TAM_METIN_DILLER))
         tr = diller["tr"]
         self.assertEqual(tr[0], {"t": "img", "u": "https://i/a.jpg"})
-        self.assertEqual([b["x"][:3] for b in tr[1:3]], ["TR:", "TR:"])
-        self.assertEqual(tr[3], {"t": "p", "x": "c" * 1000, "ceviri": False}, "2500'ü aşan blok orijinal")
-        tam = [len(m) for g in self.giden for m in g["text"] if len(m) >= 1000]
-        self.assertEqual(sum(tam), 2000 * 6, "her hedef dilde en fazla 2500 (burada 2000)")
-        # aynı metin tekrar çevrilmez (önbellek)
-        self.giden.clear()
-        det2 = {"steam-1": _detay(1000, 1000, 1000)}
-        self.cevir([_haber()], det2)
-        self.assertEqual(self.giden, [])
-        self.assertEqual(det2["steam-1"]["diller"]["de"][1]["x"], "DE:" + "a" * 1000)
+        self.assertEqual(tr[1], {"t": "p", "x": "tr:" + "a" * 1000})
+        self.assertEqual(tr[3], {"t": "p", "x": "c" * 1000, "ceviri": False}, "sınırı aşan blok orijinal")
+        self.assertEqual(det["steam-1"]["ceviri_model"], "gemini-3.5-flash-lite")
+        # aynı haber tekrar çevrilmez
+        self.assertEqual(self.cevir(det, g)["cevrilen"], 0)
+        self.assertEqual(len(g.istekler), 1)
 
-    def test_kullanim_yuzde_80_ustundeyse_tam_metin_cevrilmez_baslik_cevrilir(self):
-        det = {"steam-1": _detay(500)}
-        h = _haber()
-        ist = self.cevir([h], det, kullanilan=410_000)
-        self.assertEqual(ist["tam_metin_cevrilen"], 0)
-        self.assertEqual(det["steam-1"]["diller"], {})
-        self.assertEqual(self.gonderilen(), (len("Title") + len("Sum")) * 6, "yalnız başlık/özet")
-        self.assertEqual(h["diller"]["tr"]["baslik"], "TR:Title")
-        self.assertEqual(ist["kullanim_orani"], 0.82)
+    def test_istem_teknik_terimleri_ve_adlari_korur(self):
+        istem = H.ceviri_istemi([{"t": "p", "x": "DLSS"}])
+        for terim in ("game names", "Low, Medium, High, Ultra", "numbers", "DLSS, FSR", "FPS"):
+            self.assertIn(terim, istem)
 
-    def test_yuzde_80_sinirini_gececek_haber_bolunmez_atlanir(self):
-        det = {"steam-1": _detay(2000, tarih=2, hid="steam-1"), "steam-2": _detay(100, tarih=1, hid="steam-2")}
-        # 400.000 - 390.000 - başlık/özet = ~9.900 karakter: 2000×6 sığmaz, 100×6 sığar
-        ist = self.cevir([_haber("steam-1", 2), _haber("steam-2", 1)], det, kullanilan=390_000)
-        self.assertEqual(det["steam-1"]["diller"], {})
-        self.assertEqual(set(det["steam-2"]["diller"]), set(H.DILLER) - {"en"})
-        self.assertEqual(ist["tam_metin_cevrilen"], 1)
+    def test_blok_yapisi_korunmazsa_o_dil_ceviri_false(self):
+        g = SahteGemini(bozuk={
+            "de": lambda c: c[:-1],                                                 # eksik blok
+            "fr": lambda c: [dict(c[0], u="https://baska/a.jpg")] + c[1:],          # görsel adresi değişmiş
+            "es": lambda c: [c[0], dict(c[1], t="h")] + c[2:],                      # tür değişmiş
+            "ru": lambda c: [c[0], {"t": "p", "x": ""}] + c[2:]})                   # boş metin
+        det = {"steam-1": _detay(300, 400)}
+        self.cevir(det, g)
+        diller = det["steam-1"]["diller"]
+        for dil in ("de", "fr", "es", "ru"):
+            self.assertEqual(diller[dil], [{"t": "img", "u": "https://i/a.jpg"},
+                                           {"t": "p", "x": "a" * 300, "ceviri": False},
+                                           {"t": "p", "x": "b" * 400, "ceviri": False}], dil)
+        self.assertEqual(diller["tr"][1]["x"], "tr:" + "a" * 300)
+        self.assertEqual(diller["pt"][2]["x"], "pt:" + "b" * 400)
 
-    def test_kullanim_bilinmiyorsa_tam_metin_cevrilmez(self):
-        det = {"steam-1": _detay(300)}
-        H.cevir([_haber()], anahtar="k:fx", gonder=self.gonder, onbellek_yolu=self.onbellek, kullanim=lambda: None,
-                detaylar=det)
-        self.assertEqual(det["steam-1"]["diller"], {})
+    def test_gunluk_15_istek_siniri_ayri_sayac(self):
+        g = SahteGemini()
+        det = {f"steam-{i}": _detay(100, hid=f"steam-{i}", tarih=i) for i in range(20)}
+        s = self.cevir(det, g)
+        self.assertEqual((s["cevrilen"], s["atlanan"], s["istek"]), (15, 5, 15))
+        self.assertEqual({k for k, v in det.items() if not v.get("diller")}, {f"steam-{i}" for i in range(5)},
+                         "en yeniler önce")
+        self.assertEqual(json.load(open(self.butce, encoding="utf-8"))["istek"], 15)
+        s = self.cevir(det, g)                                                # aynı gün
+        self.assertEqual((s["cevrilen"], s["atlanan"]), (0, 5))
+        self.assertEqual(len(g.istekler), 15)
+        s = self.cevir(det, g, gun=BASLANGIC + GUN)                          # ertesi gün
+        self.assertEqual((s["cevrilen"], s["atlanan"], s["istek"]), (5, 0, 5))
+
+    def test_503_bir_kez_daha_denenir_sonra_ertesi_gune_429_durdurur(self):
+        g = SahteGemini(hata=[H.GeminiGecici("HTTP 503"), H.GeminiGecici("HTTP 503")])
+        det = {"steam-2": _detay(100, hid="steam-2", tarih=2), "steam-1": _detay(100, hid="steam-1", tarih=1)}
+        s = self.cevir(det, g)
+        self.assertEqual((s["cevrilen"], s["atlanan"], s["istek"]), (1, 1, 3), "503: iki deneme, haber yarına")
+        self.assertNotIn("diller", det["steam-2"])
+        g = SahteGemini(hata=[H.GeminiKota("HTTP 429")])
+        det = {f"steam-{i}": _detay(100, hid=f"steam-{i}", tarih=i) for i in range(3)}
+        s = self.cevir(det, g, gun=BASLANGIC + GUN)
+        self.assertEqual((s["cevrilen"], s["atlanan"], len(g.istekler)), (0, 3, 1), "429: o gün başka istek yok")
+
+    def test_anahtar_yoksa_atlanir(self):
+        s = H.tam_metin_cevir({"steam-1": _detay(100)}, anahtar="", gonder=SahteGemini(), butce_yolu=self.butce)
+        self.assertEqual((s["cevrilen"], s["atlanan"]), (0, 1))
+
+    def test_deepl_tam_metin_icin_cagrilmaz_youtube_butcesine_dokunmaz(self):
+        govde = "Paragraph " + "lorem ipsum " * 40
+        simdi = int(time.time())
+
+        def indir(adres):
+            if "GetNewsForApp" in adres:
+                return {"appnews": {"newsitems": [{"gid": "9", "title": "Patch", "date": simdi, "url": "https://s/9",
+                                                   "feedname": "steam_community_announcements",
+                                                   "contents": f"[h2]Notes[/h2][p]{govde}[/p]"}]}}
+            return {}
+        deepl_giden, gemini = [], SahteGemini()
+        yt_butce = os.path.join(H.KOK, "data", "youtube", "butce.json")
+        yt_once = open(yt_butce, encoding="utf-8").read() if os.path.exists(yt_butce) else None
+        cikti = os.path.join(self.d.name, "yayin")
+        gercek_cevir, gercek_tam = H.cevir, H.tam_metin_cevir
+        with mock.patch.dict(os.environ, {"DEEPL_KEY": "d:fx", "GEMINI_API_KEY": "g"}), \
+                mock.patch.object(H, "deepl_kullanim", lambda a: (0, 500_000)), \
+                mock.patch.object(H, "deepl_cevir", lambda m, *a, **k: deepl_giden.extend(m) or [f"Ç{x}" for x in m]), \
+                mock.patch.object(H, "_gemini_gonder", lambda govde_, a: gemini(govde_)), \
+                mock.patch.object(H, "cevir", lambda hs, **k: gercek_cevir(
+                    hs, onbellek_yolu=os.path.join(self.d.name, "o.json"), **k)), \
+                mock.patch.object(H, "tam_metin_cevir", lambda ds: gercek_tam(ds, butce_yolu=self.butce, bekle=0)), \
+                mock.patch.object(H, "elle_duyurular", lambda s: []):
+            ozet = H.uret(cikti, oyunlar=[{"id": 10, "ad": "Oyun"}], indir=indir, bekle=0)
+        self.assertTrue(deepl_giden, "başlık/özet DeepL'e gider")
+        self.assertFalse(any(govde.strip() in m for m in deepl_giden), "tam metin DeepL'e gitmez")
+        self.assertTrue(all(len(m) <= 240 for m in deepl_giden))
+        self.assertEqual(len(gemini.istekler), 1)
+        self.assertEqual((ozet["tam_metin_cevrilen"], ozet["tam_metin_atlanan"]), (1, 0))
+        det = json.load(open(os.path.join(cikti, "haber", "steam-9.json"), encoding="utf-8"))
+        self.assertEqual(det["diller"]["tr"][0], {"t": "h", "x": "tr:Notes"})
+        yt_sonra = open(yt_butce, encoding="utf-8").read() if os.path.exists(yt_butce) else None
+        self.assertEqual(yt_sonra, yt_once, "YouTube FPS'in Gemini bütçesi (butce.json) değişmez")
+        self.assertEqual(json.load(open(self.butce, encoding="utf-8"))["istek"], 1)
 
 
 class DetayDosyalari(unittest.TestCase):
@@ -235,11 +308,18 @@ class DetayDosyalari(unittest.TestCase):
             dosya = json.load(open(os.path.join(klasor, "steam-5.json"), encoding="utf-8"))
             self.assertEqual((dosya["kaynak"], dosya["url"]), ("War Thunder", "https://store.steampowered.com/news/app/236390/view/5"))
             self.assertEqual(dosya["bloklar"][1], {"t": "h", "x": "Patch 1.2 notes"})
+            # önceki çeviri detay dosyasında durur; bloklar aynıysa taşınır (tekrar istenmez)
+            dosya.update(diller={"tr": dosya["bloklar"]}, ceviri_ozet=H.ceviri_ozeti(dosya["bloklar"]))
+            with open(os.path.join(klasor, "steam-5.json"), "w", encoding="utf-8") as f:
+                json.dump(dosya, f)
             # ertesi gün içerik gelmezse (Steam'e ulaşılamadı) önceki dosyadaki bloklar kullanılır
             ertesi = [dict(_haber("steam-5"), kaynak="War Thunder", oyunId=236390, url="u")]
             det2 = H.detay_dosyalari(ertesi, klasor)
             self.assertEqual(det2["steam-5"]["bloklar"], dosya["bloklar"])
             self.assertTrue(ertesi[0]["detay"])
+            self.assertEqual(det2["steam-5"]["diller"], {"tr": dosya["bloklar"]})
+            self.assertEqual(H.tam_metin_cevir(det2, anahtar="k", gonder=SahteGemini(),
+                                               butce_yolu=os.path.join(d, "b.json"))["cevrilen"], 0)
 
 
 if __name__ == "__main__":

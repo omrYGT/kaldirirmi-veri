@@ -43,6 +43,8 @@ jobs:
           # Gizli (secret) anahtar ASLA kullanılmaz: gunluk.py publishable olmayan anahtarı reddeder.
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           DEEPL_KEY: ${{ secrets.DEEPL_KEY }}
+          # Haberlerin tam metin çevirisi (motor/haberler.py, günde en fazla 15 istek; YouTube FPS bütçesinden ayrı)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python arac/gunluk.py
 
       - name: Değişiklik varsa kaydet

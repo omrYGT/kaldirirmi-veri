@@ -481,10 +481,12 @@ def main():
         haber_satiri = (f"- Haberler: {haber['toplam']} haber (bugün bulunan oyun duyurusu: {haber['oyun']}; "
                         f"sürücü: {haber['surucu'] or 'ulaşılamadı'}; yeni çevrilen metin: {haber['cevrilen']}; "
                         f"çevrilemeyen haber: {haber['ingilizce']}; başlığı eksik dil: {haber['eksik']}; "
-                        f"tam metin: {haber.get('detay', 0)} haber, bugün çevrilen {haber.get('tam_metin_cevrilen', 0)}, "
-                        f"çevirisi olan {haber.get('tam_metin_dilli', 0)}, silinen dosya {haber.get('detay_silinen', 0)}; "
+                        f"tam metinli: {haber.get('detay', 0)}, silinen dosya {haber.get('detay_silinen', 0)}; "
                         "DeepL aylık kullanım: " + (f"%{haber['deepl_kullanim'] * 100:.0f}"
-                                                    if haber.get("deepl_kullanim") is not None else "bilinmiyor") + ")")
+                                                    if haber.get("deepl_kullanim") is not None else "bilinmiyor") + ")"
+                        f"\n- Tam metin çevirisi: {haber.get('tam_metin_cevrilen', 0)} haber (Gemini), "
+                        f"atlanan: {haber.get('tam_metin_atlanan', 0)} (bugün {haber.get('tam_metin_istek', 0)}/"
+                        f"{haberler.TAM_METIN_GUNLUK} istek; çevirisi olan: {haber.get('tam_metin_dilli', 0)})")
     except Exception as e:  # noqa: BLE001 - haberler hiçbir zaman oyun listesini durdurmamalı
         haber_satiri = f"- Haberler: üretilemedi ({e})"
 
