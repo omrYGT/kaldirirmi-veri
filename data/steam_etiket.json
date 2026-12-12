@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 265,
+  "sayi": 300,
   "tarih": "2026-12-12"
  },
  "oyunlar": {
@@ -650,6 +650,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1196590": {
+   "etiket": [
+    "Survival Horror",
+    "Horror",
+    "First-Person",
+    "Singleplayer",
+    "Action",
+    "Sexual Content",
+    "Zombies",
+    "Gore",
+    "Story Rich",
+    "VR",
+    "FPS",
+    "Atmospheric",
+    "Violent",
+    "Psychological Horror",
+    "Dark",
+    "Survival",
+    "Adventure",
+    "Multiplayer",
+    "Open World",
+    "Nudity"
+   ],
+   "tarih": "2026-12-12"
+  },
   "1203220": {
    "etiket": [
     "Battle Royale",
@@ -747,6 +772,31 @@
     "Adventure",
     "Cartoony",
     "Nudity"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "1222680": {
+   "etiket": [
+    "Racing",
+    "Multiplayer",
+    "Open World",
+    "Driving",
+    "Singleplayer",
+    "Action",
+    "Co-op",
+    "Adventure",
+    "Combat Racing",
+    "Online Co-Op",
+    "Controller",
+    "Arcade",
+    "Atmospheric",
+    "Third Person",
+    "PvP",
+    "Sports",
+    "Character Customization",
+    "First-Person",
+    "Destruction",
+    "Split Screen"
    ],
    "tarih": "2026-12-12"
   },
@@ -925,6 +975,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1286830": {
+   "etiket": [
+    "Free to Play",
+    "MMORPG",
+    "Multiplayer",
+    "Character Customization",
+    "Open World",
+    "RPG",
+    "Story Rich",
+    "Choices Matter",
+    "Massively Multiplayer",
+    "Sci-fi",
+    "Space",
+    "Adventure",
+    "Action",
+    "Third Person",
+    "PvP",
+    "Atmospheric",
+    "Action RPG",
+    "Controller",
+    "Party-Based RPG",
+    "Great Soundtrack"
+   ],
+   "tarih": "2026-12-12"
+  },
   "1289310": {
    "etiket": [
     "Free to Play",
@@ -997,6 +1072,31 @@
     "Singleplayer",
     "Immersive",
     "LGBTQ+"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "1313140": {
+   "etiket": [
+    "Base-Building",
+    "Action Roguelike",
+    "Cute",
+    "Cult",
+    "Singleplayer",
+    "Dungeon Crawler",
+    "Rogue-lite",
+    "Colony Sim",
+    "Character Customization",
+    "Dark Humor",
+    "Building",
+    "2D",
+    "Adventure",
+    "Action",
+    "Faith",
+    "Fantasy",
+    "Funny",
+    "Controller",
+    "Colorful",
+    "Indie"
    ],
    "tarih": "2026-12-12"
   },
@@ -1262,6 +1362,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1604030": {
+   "etiket": [
+    "Survival",
+    "Open World",
+    "Base-Building",
+    "Vampires",
+    "Multiplayer",
+    "Crafting",
+    "Online Co-Op",
+    "PvE",
+    "Building",
+    "Character Customization",
+    "Sandbox",
+    "PvP",
+    "Exploration",
+    "Action-Adventure",
+    "Dark Fantasy",
+    "Top-Down",
+    "Singleplayer",
+    "Massively Multiplayer",
+    "Adventure",
+    "Action"
+   ],
+   "tarih": "2026-12-12"
+  },
   "1623730": {
    "etiket": [
     "Open World",
@@ -1513,6 +1638,31 @@
    "etiket": [],
    "tarih": "2026-12-12"
   },
+  "1817070": {
+   "etiket": [
+    "Open World",
+    "Superhero",
+    "Action",
+    "Singleplayer",
+    "Story Rich",
+    "Adventure",
+    "Combat",
+    "Action-Adventure",
+    "Third Person",
+    "Parkour",
+    "Comic Book",
+    "Exploration",
+    "Beautiful",
+    "Stealth",
+    "Great Soundtrack",
+    "Funny",
+    "Atmospheric",
+    "Controller",
+    "Sci-fi",
+    "Multiplayer"
+   ],
+   "tarih": "2026-12-12"
+  },
   "1868140": {
    "etiket": [
     "Pixel Graphics",
@@ -1585,6 +1735,31 @@
     "Gore",
     "Third-Person Shooter",
     "Third Person"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "1942280": {
+   "etiket": [
+    "Rogue-like",
+    "Singleplayer",
+    "Bullet Hell",
+    "Action Roguelike",
+    "Local Co-Op",
+    "Bullet Heaven",
+    "Multiplayer",
+    "Survival",
+    "Arena Shooter",
+    "Rogue-lite",
+    "Sci-fi",
+    "Replay Value",
+    "Top-Down Shooter",
+    "Hack and Slash",
+    "Arcade",
+    "Co-op",
+    "Casual",
+    "2D",
+    "Action",
+    "Controller"
    ],
    "tarih": "2026-12-12"
   },
@@ -1729,6 +1904,31 @@
    "etiket": [],
    "tarih": "2026-12-12"
   },
+  "208650": {
+   "etiket": [
+    "Action",
+    "Open World",
+    "Superhero",
+    "Stealth",
+    "Singleplayer",
+    "Third Person",
+    "Adventure",
+    "Detective",
+    "Story Rich",
+    "Fighting",
+    "Atmospheric",
+    "Dark",
+    "Comic Book",
+    "Beat 'em up",
+    "Puzzle",
+    "Horror",
+    "Sandbox",
+    "Epic",
+    "Strategy",
+    "Multiplayer"
+   ],
+   "tarih": "2026-12-12"
+  },
   "2101960": {
    "etiket": [],
    "tarih": "2026-12-12"
@@ -1808,6 +2008,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "219150": {
+   "etiket": [
+    "Great Soundtrack",
+    "Violent",
+    "Action",
+    "Indie",
+    "Pixel Graphics",
+    "Top-Down",
+    "Gore",
+    "1980s",
+    "Fast-Paced",
+    "Retro",
+    "Psychedelic",
+    "Difficult",
+    "Singleplayer",
+    "Surreal",
+    "Top-Down Shooter",
+    "2D",
+    "Shooter",
+    "Addictive",
+    "Atmospheric",
+    "Music"
+   ],
+   "tarih": "2026-12-12"
+  },
   "219990": {
    "etiket": [
     "Action RPG",
@@ -1855,6 +2080,56 @@
     "Multiplayer",
     "Puzzle",
     "Moddable"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "220200": {
+   "etiket": [
+    "Space",
+    "Simulation",
+    "Sandbox",
+    "Physics",
+    "Science",
+    "Space Sim",
+    "Building",
+    "Moddable",
+    "Education",
+    "Indie",
+    "Singleplayer",
+    "Open World",
+    "Exploration",
+    "Funny",
+    "Sci-fi",
+    "Difficult",
+    "Adventure",
+    "Strategy",
+    "Replay Value",
+    "Comedy"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "220240": {
+   "etiket": [
+    "Open World",
+    "FPS",
+    "Action",
+    "Adventure",
+    "Multiplayer",
+    "Shooter",
+    "Stealth",
+    "Co-op",
+    "First-Person",
+    "Hunting",
+    "Singleplayer",
+    "Story Rich",
+    "Survival",
+    "Sandbox",
+    "Online Co-Op",
+    "Nudity",
+    "Atmospheric",
+    "Crafting",
+    "Colorful",
+    "RPG"
    ],
    "tarih": "2026-12-12"
   },
@@ -1933,6 +2208,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "223470": {
+   "etiket": [
+    "Violent",
+    "Dark Humor",
+    "Open World",
+    "First-Person",
+    "Funny",
+    "Comedy",
+    "Sandbox",
+    "Moddable",
+    "Third Person",
+    "Gore",
+    "FPS",
+    "Action",
+    "Dark Comedy",
+    "Multiplayer",
+    "Shooter",
+    "Singleplayer",
+    "Classic",
+    "Adventure",
+    "Satire",
+    "Indie"
+   ],
+   "tarih": "2026-12-12"
+  },
   "223710": {
    "etiket": [
     "Horror",
@@ -1980,6 +2280,31 @@
     "Shooter",
     "Sandbox",
     "Third Person"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "224260": {
+   "etiket": [
+    "Free to Play",
+    "Zombies",
+    "Multiplayer",
+    "Survival",
+    "Horror",
+    "Co-op",
+    "Online Co-Op",
+    "Action",
+    "FPS",
+    "First-Person",
+    "Survival Horror",
+    "Shooter",
+    "Post-apocalyptic",
+    "Open World",
+    "Realistic",
+    "Indie",
+    "Atmospheric",
+    "Mod",
+    "Adventure",
+    "Massively Multiplayer"
    ],
    "tarih": "2026-12-12"
   },
@@ -2035,6 +2360,10 @@
     "Casual",
     "Indie"
    ],
+   "tarih": "2026-12-12"
+  },
+  "2288340": {
+   "etiket": [],
    "tarih": "2026-12-12"
   },
   "230410": {
@@ -2191,6 +2520,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "238320": {
+   "etiket": [
+    "Horror",
+    "First-Person",
+    "Survival Horror",
+    "Atmospheric",
+    "Psychological Horror",
+    "Gore",
+    "Singleplayer",
+    "Survival",
+    "Multiplayer",
+    "Dark",
+    "Adventure",
+    "Action",
+    "Stealth",
+    "Indie",
+    "Nudity",
+    "Parkour",
+    "Difficult",
+    "Walking Simulator",
+    "Co-op",
+    "Sci-fi"
+   ],
+   "tarih": "2026-12-12"
+  },
   "238960": {
    "etiket": [
     "Free to Play",
@@ -2263,6 +2617,31 @@
     "Survival",
     "Simulation",
     "Sandbox"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "240720": {
+   "etiket": [
+    "Psychological Horror",
+    "Difficult",
+    "Singleplayer",
+    "Physics",
+    "Philosophical",
+    "Horror",
+    "Funny",
+    "Platformer",
+    "Indie",
+    "Dark Humor",
+    "Casual",
+    "Survival Horror",
+    "Replay Value",
+    "Adventure",
+    "Comedy",
+    "Action",
+    "Story Rich",
+    "Great Soundtrack",
+    "Strategy",
+    "Third Person"
    ],
    "tarih": "2026-12-12"
   },
@@ -2635,6 +3014,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "268500": {
+   "etiket": [
+    "Strategy",
+    "Turn-Based Combat",
+    "Tactical",
+    "Character Customization",
+    "RPG",
+    "Turn-Based Tactics",
+    "Singleplayer",
+    "Sci-fi",
+    "War",
+    "Military",
+    "PvE",
+    "Isometric",
+    "Perma Death",
+    "Post-apocalyptic",
+    "Turn-Based Strategy",
+    "Turn-Based",
+    "Alternate History",
+    "Grid-Based Movement",
+    "Top-Down",
+    "Logic"
+   ],
+   "tarih": "2026-12-12"
+  },
   "268910": {
    "etiket": [
     "Difficult",
@@ -2797,8 +3201,58 @@
    "etiket": [],
    "tarih": "2026-12-12"
   },
+  "281990": {
+   "etiket": [
+    "Space",
+    "Strategy",
+    "Grand Strategy",
+    "Sci-fi",
+    "4X",
+    "Exploration",
+    "Sandbox",
+    "Simulation",
+    "Multiplayer",
+    "Real-Time with Pause",
+    "Singleplayer",
+    "Moddable",
+    "Management",
+    "Diplomacy",
+    "Military",
+    "Futuristic",
+    "Replay Value",
+    "Great Soundtrack",
+    "Procedural Generation",
+    "Atmospheric"
+   ],
+   "tarih": "2026-12-12"
+  },
   "2828020": {
    "etiket": [],
+   "tarih": "2026-12-12"
+  },
+  "2835570": {
+   "etiket": [
+    "Multiplayer",
+    "Dark",
+    "Gambling",
+    "Horror",
+    "First-Person",
+    "Strategy",
+    "Singleplayer",
+    "Indie",
+    "Psychological",
+    "3D",
+    "Gore",
+    "Psychological Horror",
+    "Puzzle",
+    "Action",
+    "Rogue-like",
+    "Experimental",
+    "Simulation",
+    "Surreal",
+    "FPS",
+    "Rogue-lite"
+   ],
    "tarih": "2026-12-12"
   },
   "284160": {
@@ -3078,6 +3532,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "305620": {
+   "etiket": [
+    "Survival",
+    "Open World Survival Craft",
+    "Open World",
+    "Exploration",
+    "Atmospheric",
+    "Singleplayer",
+    "First-Person",
+    "Adventure",
+    "Crafting",
+    "Sandbox",
+    "Simulation",
+    "Post-apocalyptic",
+    "Indie",
+    "Walking Simulator",
+    "Co-op",
+    "Survival Horror",
+    "Strategy",
+    "Difficult",
+    "Action",
+    "Horror"
+   ],
+   "tarih": "2026-12-12"
+  },
   "3059520": {
    "etiket": [
     "Racing",
@@ -3282,6 +3761,31 @@
     "Singleplayer",
     "Action",
     "Rogue-like"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "323190": {
+   "etiket": [
+    "City Builder",
+    "Survival",
+    "Resource Management",
+    "Strategy",
+    "Post-apocalyptic",
+    "Colony Sim",
+    "Steampunk",
+    "Building",
+    "Base-Building",
+    "Singleplayer",
+    "Management",
+    "Simulation",
+    "Choices Matter",
+    "Atmospheric",
+    "Economy",
+    "Difficult",
+    "Dark",
+    "RTS",
+    "Great Soundtrack",
+    "Real-Time with Pause"
    ],
    "tarih": "2026-12-12"
   },
@@ -3518,6 +4022,31 @@
   },
   "3606480": {
    "etiket": [],
+   "tarih": "2026-12-12"
+  },
+  "361420": {
+   "etiket": [
+    "Multiplayer",
+    "Open World Survival Craft",
+    "Open World",
+    "Space",
+    "Survival",
+    "Exploration",
+    "Base-Building",
+    "Co-op",
+    "Sandbox",
+    "Adventure",
+    "Building",
+    "Crafting",
+    "Automation",
+    "Sci-fi",
+    "Singleplayer",
+    "Third Person",
+    "Colorful",
+    "Atmospheric",
+    "Simulation",
+    "Indie"
+   ],
    "tarih": "2026-12-12"
   },
   "362890": {
@@ -3911,6 +4440,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "397540": {
+   "etiket": [
+    "RPG",
+    "Looter Shooter",
+    "Multiplayer",
+    "FPS",
+    "Online Co-Op",
+    "Loot",
+    "Open World",
+    "Co-op",
+    "Action",
+    "Shooter",
+    "Singleplayer",
+    "Co-op Campaign",
+    "Gore",
+    "First-Person",
+    "Violent",
+    "Nudity",
+    "Adventure",
+    "Comedy",
+    "Great Soundtrack",
+    "Epic"
+   ],
+   "tarih": "2026-12-12"
+  },
   "400": {
    "etiket": [
     "Puzzle",
@@ -3991,6 +4545,31 @@
     "Lore-Rich",
     "Atmospheric",
     "Dating Sim"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "412020": {
+   "etiket": [
+    "Post-apocalyptic",
+    "FPS",
+    "Singleplayer",
+    "Open World",
+    "Story Rich",
+    "Atmospheric",
+    "Action",
+    "Horror",
+    "First-Person",
+    "Survival",
+    "Shooter",
+    "Adventure",
+    "Stealth",
+    "Exploration",
+    "Survival Horror",
+    "Great Soundtrack",
+    "Violent",
+    "Gore",
+    "Psychological Horror",
+    "Sci-fi"
    ],
    "tarih": "2026-12-12"
   },
@@ -4489,6 +5068,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "516750": {
+   "etiket": [
+    "Automobile Sim",
+    "Simulation",
+    "Open World",
+    "Driving",
+    "Survival",
+    "Realistic",
+    "First-Person",
+    "Building",
+    "Singleplayer",
+    "Racing",
+    "Funny",
+    "Sandbox",
+    "Multiplayer",
+    "Difficult",
+    "Psychological Horror",
+    "Early Access",
+    "Perma Death",
+    "Comedy",
+    "Indie",
+    "Adventure"
+   ],
+   "tarih": "2026-12-12"
+  },
   "518790": {
    "etiket": [
     "Hunting",
@@ -4511,6 +5115,31 @@
     "Sports",
     "Controller",
     "Strategy"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "524220": {
+   "etiket": [
+    "Hack and Slash",
+    "RPG",
+    "Great Soundtrack",
+    "Story Rich",
+    "Female Protagonist",
+    "Action",
+    "Spectacle fighter",
+    "Open World",
+    "JRPG",
+    "Anime",
+    "Post-apocalyptic",
+    "Singleplayer",
+    "Robots",
+    "Atmospheric",
+    "Sci-fi",
+    "Nudity",
+    "Adventure",
+    "Bullet Hell",
+    "Character Action Game",
+    "Violent"
    ],
    "tarih": "2026-12-12"
   },
@@ -4872,6 +5501,56 @@
    ],
    "tarih": "2026-12-12"
   },
+  "582160": {
+   "etiket": [
+    "Open World",
+    "Assassins",
+    "Action-Adventure",
+    "Historical",
+    "RPG",
+    "Action",
+    "Stealth",
+    "Parkour",
+    "Adventure",
+    "Singleplayer",
+    "Third Person",
+    "Story Rich",
+    "Multiplayer",
+    "Action RPG",
+    "Exploration",
+    "Atmospheric",
+    "Mythology",
+    "3D",
+    "Cinematic",
+    "Lore-Rich"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "588430": {
+   "etiket": [
+    "Free to Play",
+    "Base-Building",
+    "Survival",
+    "Post-apocalyptic",
+    "Singleplayer",
+    "Management",
+    "Simulation",
+    "Strategy",
+    "2D",
+    "Building",
+    "Casual",
+    "Crafting",
+    "Adventure",
+    "Multiplayer",
+    "Sandbox",
+    "RPG",
+    "Funny",
+    "Atmospheric",
+    "Action",
+    "Great Soundtrack"
+   ],
+   "tarih": "2026-12-12"
+  },
   "588650": {
    "etiket": [
     "Adventure",
@@ -4972,6 +5651,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "629760": {
+   "etiket": [
+    "Medieval",
+    "Multiplayer",
+    "First-Person",
+    "Gore",
+    "Swordplay",
+    "PvP",
+    "Online Co-Op",
+    "Action",
+    "Fighting",
+    "Hack and Slash",
+    "PvE",
+    "Character Customization",
+    "Third Person",
+    "Team-Based",
+    "Realistic",
+    "Competitive",
+    "Historical",
+    "Indie",
+    "FPS",
+    "Survival"
+   ],
+   "tarih": "2026-12-12"
+  },
   "632360": {
    "etiket": [
     "Third-Person Shooter",
@@ -4994,6 +5698,31 @@
     "Soundtrack",
     "Early Access",
     "Bullet Hell"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "632470": {
+   "etiket": [
+    "RPG",
+    "Story Rich",
+    "Choices Matter",
+    "Detective",
+    "Isometric",
+    "Atmospheric",
+    "Singleplayer",
+    "Point & Click",
+    "CRPG",
+    "Noir",
+    "Surreal",
+    "Visual Novel",
+    "Funny",
+    "Exploration",
+    "Adventure",
+    "Indie",
+    "Open World",
+    "Character Customization",
+    "Sexual Content",
+    "Great Soundtrack"
    ],
    "tarih": "2026-12-12"
   },
@@ -5044,6 +5773,31 @@
     "Indie",
     "Strategy",
     "Massively Multiplayer"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "671860": {
+   "etiket": [
+    "FPS",
+    "Multiplayer",
+    "Shooter",
+    "Military",
+    "Destruction",
+    "Massively Multiplayer",
+    "War",
+    "PvP",
+    "Action",
+    "Tactical",
+    "First-Person",
+    "Team-Based",
+    "Combat",
+    "Gun Customization",
+    "Class-Based",
+    "Voxel",
+    "3D",
+    "Character Customization",
+    "Indie",
+    "Early Access"
    ],
    "tarih": "2026-12-12"
   },
@@ -5251,6 +6005,56 @@
    ],
    "tarih": "2026-12-12"
   },
+  "761890": {
+   "etiket": [
+    "MMORPG",
+    "Free to Play",
+    "Open World",
+    "Massively Multiplayer",
+    "Sandbox",
+    "RPG",
+    "Multiplayer",
+    "Crafting",
+    "PvP",
+    "Survival",
+    "Loot",
+    "PvE",
+    "Economy",
+    "Medieval",
+    "Co-op",
+    "Fantasy",
+    "Strategy",
+    "Action",
+    "Singleplayer",
+    "Difficult"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "774171": {
+   "etiket": [
+    "Music",
+    "Rhythm",
+    "Anime",
+    "Cute",
+    "Sexual Content",
+    "Female Protagonist",
+    "Great Soundtrack",
+    "Casual",
+    "Singleplayer",
+    "2D",
+    "Colorful",
+    "Hentai",
+    "Indie",
+    "Difficult",
+    "Action",
+    "Funny",
+    "Arcade",
+    "Beautiful",
+    "Nudity",
+    "Psychological Horror"
+   ],
+   "tarih": "2026-12-12"
+  },
   "782330": {
    "etiket": [
     "Gore",
@@ -5451,6 +6255,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "945360": {
+   "etiket": [
+    "Multiplayer",
+    "Social Deduction",
+    "Online Co-Op",
+    "Space",
+    "Survival",
+    "2D",
+    "Funny",
+    "Party Game",
+    "Psychological",
+    "Co-op",
+    "Cartoony",
+    "Local Multiplayer",
+    "Casual",
+    "PvP",
+    "Minigames",
+    "Sci-fi",
+    "Action",
+    "Aliens",
+    "Colorful",
+    "Top-Down"
+   ],
+   "tarih": "2026-12-12"
+  },
   "949230": {
    "etiket": [
     "City Builder",
@@ -5473,6 +6302,31 @@
     "Mod",
     "Great Soundtrack",
     "Psychological Horror"
+   ],
+   "tarih": "2026-12-12"
+  },
+  "960090": {
+   "etiket": [
+    "Tower Defense",
+    "Strategy",
+    "Multiplayer",
+    "Singleplayer",
+    "Online Co-Op",
+    "Co-op",
+    "Family Friendly",
+    "Casual",
+    "3D",
+    "Cartoony",
+    "Sandbox",
+    "Great Soundtrack",
+    "2D",
+    "Difficult",
+    "Touch-Friendly",
+    "Cute",
+    "Funny",
+    "Addictive",
+    "Survival",
+    "Action"
    ],
    "tarih": "2026-12-12"
   },

@@ -2315,5 +2315,44 @@
   "pop": 17.116,
   "eklenme": "2026-12-11",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2288340,
+  "ad": "ACE COMBAT 8: WINGS OF THEVE",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 25619,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/eafc0bd06e9872144cfe3ec344ee697c24532775/header_alt_assets_0.jpg?t=1796699261",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i7-10700K / AMD Ryzen 5 3600X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060[6 GB] / AMD Radeon RX 6600 XT[8 GB]\nDirectX: Version 12\nStorage: 150 GB available space\nAdditional Notes: This game requires an SSD, a hardware ray tracing-enabled graphics card, and DirectX 12 with Shader Model 6.6 or higher. Estimated performance: 1920×1080(Upscale)/30fps with graphics settings at \"Low\". Framerate might drop in graphics-intensive scenes.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i7-10700K / AMD Ryzen 5 3600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2060[6 GB] / AMD Radeon RX 6600 XT[8 GB]",
+     "directx": "Version 12",
+     "depolama": "150 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i7-12700K / AMD Ryzen 5 5600X\nMemory: 32 GB RAM\nGraphics: NVIDIA GeForce RTX 3070[8 GB] / AMD Radeon RX 6800 [16 GB]\nDirectX: Version 12\nStorage: 150 GB available space\nAdditional Notes: This game requires an SSD, a hardware ray tracing-enabled graphics card, and DirectX 12 with Shader Model 6.6 or higher. Estimated performance: 1920x1080(Upscale)/60fps with graphics settings at \"MEDIUM\". Framerate might drop in graphics-intensive scenes.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i7-12700K / AMD Ryzen 5 5600X",
+     "ram": "32 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3070[8 GB] / AMD Radeon RX 6800 [16 GB]",
+     "directx": "Version 12",
+     "depolama": "150 GB available space"
+    }
+   }
+  },
+  "pop": 14.624,
+  "eklenme": "2026-12-12",
+  "kaynak": "gunluk"
  }
 ]

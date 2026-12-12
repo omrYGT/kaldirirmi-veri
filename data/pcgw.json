@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 1,
   "tarih": "2026-12-12"
  },
  "oyunlar": {
@@ -3452,6 +3452,10 @@
    "motor": "ROMU Engine",
    "sayfa": "Wreckfest",
    "tarih": "2026-12-07"
+  },
+  "2288340": {
+   "bulundu": false,
+   "tarih": "2026-12-12"
   },
   "2290180": {
    "bulundu": true,
