@@ -40,5 +40,33 @@
   "ram": 32.0,
   "video": "MiPl6yRQbLQ",
   "yakinlik": 1.014
+ },
+ {
+  "ayar": "ultra",
+  "bas": 1382,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 9800X3D",
+  "fps": 150.0,
+  "gpu": "RTX 5090",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2806050,
+  "ram": 32.0,
+  "video": "AVNgFB5STjs",
+  "yakinlik": 1.092
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 1804,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 9800X3D",
+  "fps": 160.0,
+  "gpu": "RX 9070 XT",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2806050,
+  "ram": 32.0,
+  "video": "ahpHUXT1_Bw",
+  "yakinlik": 1.165
  }
 ]
