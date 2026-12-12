@@ -95,6 +95,15 @@ class Guncelleme(unittest.TestCase):
         self.calistir([1, 2, 9], bugun="2026-12-01")           # 1: 30 gün
         self.assertEqual(self.istenen, [1])
 
+    def test_bos_etiket_7_gunde_dolu_30_gunde(self):
+        v = E.oku(self.yol)
+        v["oyunlar"] = {"1": {"tarih": "2026-12-01", "etiket": []}, "2": {"tarih": "2026-12-01", "etiket": ["RPG"]}}
+        E.yaz(v, self.yol)
+        self.calistir([1, 2], bugun="2026-12-07")              # 6 gün: ikisi de sorulmaz
+        self.assertEqual(self.istenen, [])
+        self.calistir([1, 2], bugun="2026-12-08")              # 7 gün: sadece boş olan
+        self.assertEqual(self.istenen, [1])
+
     def test_sure_siniri(self):
         zaman = iter(range(0, 1000, 100))
         s = E.guncelle([1, 2, 3, 4], "2026-12-12", self.indir, yol=self.yol, bekle=lambda _: None,

@@ -22,6 +22,7 @@ import time
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ONBELLEK = os.path.join(KOK, "data", "steam_etiket.json")
 YENILEME_GUN = 30
+BOS_YENILEME_GUN = 7       # SteamSpy'da etiketi boş dönen (çoğu yeni) oyun daha erken yeniden sorulur
 GUNLUK_EN_FAZLA = 300
 BEKLEME = 1.1             # SteamSpy appdetails: saniyede en fazla 1 istek
 SURE_SINIRI = 6 * 60      # günlük işin 30 dakikalık sınırı için bir çalıştırmada en fazla 6 dakika
@@ -105,8 +106,8 @@ def _yas(kayit, bugun):
 
 
 def sorulacaklar(appidler, onbellek, bugun):
-    """Önce hiç sorulmamışlar (verilen sırayla: çağıran yeni oyunları başa koyar), sonra 30 günü geçenler
-    (en eskisi önce). Steam dışı (eksi / sıfır numaralı) oyunlar atlanır."""
+    """Önce hiç sorulmamışlar (verilen sırayla: çağıran yeni oyunları başa koyar), sonra 30 günü (etiketi boşsa 7 günü)
+    geçenler (en eskisi önce). Steam dışı (eksi / sıfır numaralı) oyunlar atlanır."""
     yeni, eski = [], []
     for a in dict.fromkeys(appidler):
         if not isinstance(a, int) or isinstance(a, bool) or a <= 0:
@@ -115,7 +116,7 @@ def sorulacaklar(appidler, onbellek, bugun):
         yas = _yas(kayit, bugun) if isinstance(kayit, dict) else None
         if yas is None:
             yeni.append(a)
-        elif yas >= YENILEME_GUN:
+        elif yas >= (YENILEME_GUN if kayit.get("etiket") else BOS_YENILEME_GUN):
             eski.append((kayit["tarih"], a))
     return yeni + [a for _, a in sorted(eski)]
 
