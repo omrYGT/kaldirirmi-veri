@@ -428,6 +428,13 @@ def oyun_listesini_yaz(kalibrasyon_sonra=False):
     return rapor
 
 
+def _turler(sayilar):
+    """{"HTTP 503": 4, "zaman aşımı": 1} -> " (HTTP 503: 4, zaman aşımı: 1)"; boşsa ""."""
+    if not isinstance(sayilar, dict) or not sayilar:
+        return ""
+    return " (" + ", ".join(f"{k}: {v}" for k, v in sorted(sayilar.items(), key=lambda x: -x[1])) + ")"
+
+
 def main():
     bugun = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     print(f"Günlük güncelleme: {bugun}")
@@ -533,8 +540,11 @@ def main():
                         f"\n- Tam metin çevirisi: {haber.get('tam_metin_cevrilen', 0)} haber (Gemini), "
                         f"atlanan: {haber.get('tam_metin_atlanan', 0)} (bugün {haber.get('tam_metin_istek', 0)}/"
                         f"{haberler.TAM_METIN_GUNLUK} istek; 503 tekrarı: {haber.get('tam_metin_tekrar', 0)}, "
-                        f"hata (ertesi güne): {haber.get('tam_metin_hata', 0)}, yapısı tutmayan dil: "
-                        f"{haber.get('tam_metin_uyusmaz', 0)}" + (", 429: bugün durdu" if haber.get('tam_metin_kota') else "")
+                        f"hata (ertesi güne): {haber.get('tam_metin_hata', 0)}{_turler(haber.get('tam_metin_hata_turu'))}, "
+                        f"yapısı tutmayan dil: {haber.get('tam_metin_uyusmaz', 0)}{_turler(haber.get('tam_metin_uyusmaz_neden'))}"
+                        + (f", önceki günden yeniden denenen haber: {haber['tam_metin_yeniden']}"
+                           if haber.get('tam_metin_yeniden') else "")
+                        + (", 429: bugün durdu" if haber.get('tam_metin_kota') else "")
                         + f"; çevirisi olan: {haber.get('tam_metin_dilli', 0)})")
     except Exception as e:  # noqa: BLE001 - haberler hiçbir zaman oyun listesini durdurmamalı
         haber_satiri = f"- Haberler: üretilemedi ({e})"

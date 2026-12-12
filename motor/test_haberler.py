@@ -155,7 +155,8 @@ class SahteGemini:
     def __init__(self, bozuk=None, hata=None):
         self.istekler, self.bozuk, self.hata = [], bozuk or {}, list(hata or [])
 
-    def __call__(self, govde):
+    def __call__(self, govde, model=None):
+        self.modeller = getattr(self, "modeller", []) + [model]
         istem = govde["contents"][0]["parts"][0]["text"]
         bloklar = json.loads(istem.split("Blocks:\n", 1)[1])
         self.istekler.append(bloklar)
@@ -284,7 +285,7 @@ class TamMetinCevirisi(unittest.TestCase):
         with mock.patch.dict(os.environ, {"DEEPL_KEY": "d:fx", "GEMINI_API_KEY": "g"}), \
                 mock.patch.object(H, "deepl_kullanim", lambda a: (0, 500_000)), \
                 mock.patch.object(H, "deepl_cevir", lambda m, *a, **k: deepl_giden.extend(m) or [f"Ç{x}" for x in m]), \
-                mock.patch.object(H, "_gemini_gonder", lambda govde_, a: gemini(govde_)), \
+                mock.patch.object(H, "_gemini_gonder", lambda govde_, a, model=None: gemini(govde_, model)), \
                 mock.patch.object(H, "cevir", lambda hs, **k: gercek_cevir(
                     hs, onbellek_yolu=os.path.join(self.d.name, "o.json"), **k)), \
                 mock.patch.object(H, "tam_metin_cevir", lambda ds: gercek_tam(ds, butce_yolu=self.butce, bekle=0)), \
@@ -300,6 +301,136 @@ class TamMetinCevirisi(unittest.TestCase):
         yt_sonra = open(yt_butce, encoding="utf-8").read() if os.path.exists(yt_butce) else None
         self.assertEqual(yt_sonra, yt_once, "YouTube FPS'in Gemini bütçesi (butce.json) değişmez")
         self.assertEqual(json.load(open(self.butce, encoding="utf-8"))["istek"], 1)
+
+
+class CeviriOnarimVeYenidenDeneme(unittest.TestCase):
+    """2026-12-12: flash-lite her dili düz metin listesi döndürdü (12 dil elendi); 503'te model zinciri;
+    yapısı tutmayan dilin sonraki günlerde yeniden denenmesi."""
+    GUN1 = datetime.datetime(2026, 12, 12, 20, tzinfo=datetime.timezone.utc)
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.addCleanup(self.d.cleanup)
+        self.butce = os.path.join(self.d.name, "butce.json")
+
+    def gun(self, n):
+        return self.GUN1 + datetime.timedelta(days=n)
+
+    def cevir(self, detaylar, gemini, gun=0, anahtar="sir-anahtar"):
+        return H.tam_metin_cevir(detaylar, anahtar=anahtar, gonder=gemini, butce_yolu=self.butce,
+                                 simdi=self.gun(gun), bekle=0)
+
+    def test_duz_metin_listesi_onarilir(self):
+        # Gerçek yanıtın kısaltması (Path of Exile 2, gemini-3.5-flash-lite): her dil ["metin", ...]
+        kaynak = [{"t": "p", "x": "Unleash your inner primal with the Mystery Box today, there is plenty to discover."},
+                  {"t": "img", "u": "https://i/a.jpg"}, {"t": "h", "x": "Details"}]
+        gelen = ["Mystery Box ile içindeki vahşi doğayı serbest bırak, keşfedilecek çok şey var.",
+                 "https://i/a.jpg", {"x": "Ayrıntılar"}]
+        self.assertEqual(H.uyusmazlik_nedeni(kaynak, gelen), "blok biçimi")       # onarmadan: eski davranış
+        onarilan = H.bloklari_onar(kaynak, gelen)
+        self.assertEqual(onarilan, [{"t": "p", "x": gelen[0]}, {"t": "img", "u": "https://i/a.jpg"},
+                                    {"t": "h", "x": "Ayrıntılar"}])
+        self.assertIsNone(H.uyusmazlik_nedeni(kaynak, onarilan))
+        # onarım gerçek hataları gizlemez
+        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, gelen[:2])), "blok sayısı")
+        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, [gelen[0], "https://baska", "x"])),
+                         "blok biçimi")                                    # başka adres onarılmaz
+        self.assertEqual(H.uyusmazlik_nedeni(kaynak, [{"t": "p", "x": gelen[0]}, {"t": "img", "u": "https://baska"},
+                                                      {"t": "h", "x": "x"}]), "adres")
+        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, [kaynak[0]["x"], "https://i/a.jpg", "x"])),
+                         "çevrilmemiş (İngilizceyle aynı)")
+        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, ["  ", "https://i/a.jpg", "x"])), "boş metin")
+        self.assertEqual(H.uyusmazlik_nedeni(kaynak, None), "dil yok")
+
+    def test_uctan_uca_duz_metin_cevabi_cevrilir(self):
+        duz = SahteGemini(bozuk={d: (lambda c: [b.get("x", b.get("u")) for b in c]) for d in H.TAM_METIN_DILLER})
+        det = _detay(300, 300)
+        s = self.cevir({"steam-1": det}, duz)
+        self.assertEqual((s["cevrilen"], s["uyusmaz"]), (1, 0))
+        self.assertEqual(det["diller"]["tr"][1], {"t": "p", "x": "tr:" + "a" * 300})
+        self.assertNotIn("ceviri_eksik", det)
+
+    def test_503te_zincirdeki_model(self):
+        g = SahteGemini(hata=[H.GeminiGecici("HTTP 503")])
+        det = _detay(100)
+        s = self.cevir({"steam-1": det}, g)
+        self.assertEqual(g.modeller, ["gemini-3.5-flash-lite", "gemini-3.7-flash"])
+        self.assertEqual((s["cevrilen"], s["istek"], s["tekrar"]), (1, 2, 1))
+        self.assertEqual(det["ceviri_model"], "gemini-3.7-flash")
+        # zincirin hepsi meşgul: haber ertesi güne, hata türü sayılır
+        g2 = SahteGemini(hata=[H.GeminiGecici("HTTP 503"), H.GeminiGecici("HTTP 503")])
+        s2 = self.cevir({"steam-2": _detay(100, hid="steam-2")}, g2)
+        self.assertEqual((s2["hata"], s2["hata_turu"]), (1, {"HTTP 503": 1}))
+        self.assertEqual(json.load(open(self.butce, encoding="utf-8"))["hata_turu"], {"HTTP 503": 1})
+
+    def test_hata_turu_sir_icermez(self):
+        import socket
+        import urllib.error
+        http = urllib.error.HTTPError("https://x?key=sir-anahtar", 400, "Bad Request", {}, None)
+        self.assertEqual(H.hata_turu(http), "HTTP 400")
+        self.assertEqual(H.hata_turu(urllib.error.HTTPError("u", 404, "nf", {}, None)), "HTTP 404")
+        self.assertEqual(H.hata_turu(socket.timeout("timed out")), "zaman aşımı")
+        self.assertEqual(H.hata_turu(urllib.error.URLError(socket.timeout())), "zaman aşımı")
+        self.assertEqual(H.hata_turu(urllib.error.URLError("dns")), "ağ")
+        self.assertEqual(H.hata_turu(json.JSONDecodeError("x", "doc", 0)), "JSON ayrıştırma")
+        self.assertEqual(H.hata_turu(H.GeminiGecici("HTTP 503")), "HTTP 503")
+        g = SahteGemini(hata=[http])
+        s = self.cevir({"steam-1": _detay(100)}, g)
+        self.assertEqual(s["hata_turu"], {"HTTP 400": 1})
+        self.assertNotIn("sir-anahtar", open(self.butce, encoding="utf-8").read())
+
+    def test_tutmayan_dil_farkli_gunlerde_en_fazla_2_kez_daha(self):
+        bozuk_tr = SahteGemini(bozuk={"tr": lambda c: c[:-1]})
+        det = _detay(100)
+        s = self.cevir({"steam-1": det}, bozuk_tr, gun=0)
+        self.assertEqual((s["uyusmaz"], s["uyusmaz_neden"]), (1, {"blok sayısı": 1}))
+        self.assertEqual(det["ceviri_eksik"], {"tr": 1})
+        es_once = det["diller"]["es"]
+        self.assertTrue(det["diller"]["tr"][1]["ceviri"] is False)
+        self.assertEqual(len(bozuk_tr.istekler), 1)
+        self.cevir({"steam-1": det}, bozuk_tr, gun=0)                      # aynı gün yeniden denenmez
+        self.assertEqual(len(bozuk_tr.istekler), 1)
+        self.cevir({"steam-1": det}, bozuk_tr, gun=1)                      # 1. ek deneme
+        self.cevir({"steam-1": det}, bozuk_tr, gun=2)                      # 2. ek deneme
+        self.assertEqual(det["ceviri_eksik"], {"tr": 3})
+        self.cevir({"steam-1": det}, bozuk_tr, gun=3)                      # artık denenmez
+        self.cevir({"steam-1": det}, bozuk_tr, gun=4)
+        self.assertEqual(len(bozuk_tr.istekler), 3)
+        self.assertEqual(det["diller"]["es"], es_once, "tutan diller korunur")
+        self.assertTrue(det["diller"]["tr"][1]["ceviri"] is False)
+
+    def test_yeniden_denemede_duzelen_dil_yazilir(self):
+        det = _detay(100)
+        self.cevir({"steam-1": det}, SahteGemini(bozuk={"tr": lambda c: c[:-1], "ru": lambda c: c[:-1]}), gun=0)
+        self.assertEqual(det["ceviri_eksik"], {"tr": 1, "ru": 1})
+        s = self.cevir({"steam-1": det}, SahteGemini(bozuk={"ru": lambda c: c[:-1]}), gun=1)
+        self.assertEqual((s["yeniden"], s["cevrilen"], s["uyusmaz"]), (1, 0, 1))
+        self.assertEqual(det["diller"]["tr"][1], {"t": "p", "x": "tr:" + "a" * 100})
+        self.assertEqual(det["ceviri_eksik"], {"ru": 2})
+        self.cevir({"steam-1": det}, SahteGemini(), gun=2)
+        self.assertNotIn("ceviri_eksik", det)
+        self.assertNotIn("ceviri_tarih", det)
+
+    def test_once_hic_cevrilmemisler_sonra_yeniden_denemeler(self):
+        eski = _detay(100, hid="steam-eski", tarih=5)
+        self.cevir({"steam-eski": eski}, SahteGemini(bozuk={"tr": lambda c: c[:-1]}), gun=0)
+        yeni = _detay(100, hid="steam-yeni", tarih=1)
+        g = SahteGemini()
+        with mock.patch.object(H, "TAM_METIN_GUNLUK", 1):
+            s = self.cevir({"steam-eski": eski, "steam-yeni": yeni}, g, gun=1)
+        self.assertEqual((s["cevrilen"], s["yeniden"]), (1, 0))
+        self.assertIn("diller", yeni)
+        self.assertEqual(eski["ceviri_eksik"], {"tr": 1}, "hak bitti: yeniden deneme sonraya kaldı")
+
+    def test_detay_dosyasi_deneme_bilgisini_tasir(self):
+        klasor = os.path.join(self.d.name, "haber")
+        os.makedirs(klasor)
+        det = _detay(100)
+        self.cevir({"steam-1": det}, SahteGemini(bozuk={"tr": lambda c: c[:-1]}), gun=0)
+        json.dump(det, open(os.path.join(klasor, "steam-1.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        h = dict(_haber(), oyunId=10)
+        yeni = H.detay_dosyalari([h], klasor, [{"id": 10}])["steam-1"]
+        self.assertEqual((yeni["ceviri_eksik"], yeni["ceviri_tarih"]), (det["ceviri_eksik"], det["ceviri_tarih"]))
 
 
 class DetayDosyalari(unittest.TestCase):
