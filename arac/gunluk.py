@@ -544,6 +544,8 @@ def main():
                         f"yapısı tutmayan dil: {haber.get('tam_metin_uyusmaz', 0)}{_turler(haber.get('tam_metin_uyusmaz_neden'))}"
                         + (f", önceki günden yeniden denenen haber: {haber['tam_metin_yeniden']}"
                            if haber.get('tam_metin_yeniden') else "")
+                        + (f", süre sınırı: {haber['tam_metin_sure_ertesi']} haber ertesi güne"
+                           if haber.get('tam_metin_sure_ertesi') else "")
                         + (", 429: bugün durdu" if haber.get('tam_metin_kota') else "")
                         + f"; çevirisi olan: {haber.get('tam_metin_dilli', 0)})")
     except Exception as e:  # noqa: BLE001 - haberler hiçbir zaman oyun listesini durdurmamalı

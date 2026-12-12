@@ -422,6 +422,48 @@ class CeviriOnarimVeYenidenDeneme(unittest.TestCase):
         self.assertIn("diller", yeni)
         self.assertEqual(eski["ceviri_eksik"], {"tr": 1}, "hak bitti: yeniden deneme sonraya kaldı")
 
+    def test_sure_siniri_yeni_istek_baslatmaz(self):
+        an = [0]
+        g = SahteGemini()
+        orijinal = g.__call__
+
+        def yavas(govde, model=None):
+            an[0] += 200                                    # her istek 200 sn sürüyor
+            return orijinal(govde, model)
+        dets = {f"steam-{i}": _detay(100, hid=f"steam-{i}", tarih=10 - i) for i in range(5)}
+        s = H.tam_metin_cevir(dets, anahtar="k", gonder=yavas, butce_yolu=self.butce, simdi=self.GUN1, bekle=0,
+                              saat=lambda: an[0])
+        self.assertEqual((s["cevrilen"], s["sure_ertesi"], s["atlanan"]), (3, 2, 2))   # 0,200,400 başladı; 600>480
+        self.assertEqual(len(g.istekler), 3)
+        self.assertNotIn("diller", dets["steam-4"])
+        self.assertEqual(H.TAM_METIN_SURE, 480)
+
+    def test_sure_bitince_zincirde_ikinci_model_denenmez(self):
+        an = [0]
+
+        def mesgul(govde, model=None):
+            an[0] += 500
+            raise H.GeminiGecici("HTTP 503")
+        s = H.tam_metin_cevir({"steam-1": _detay(100)}, anahtar="k", gonder=mesgul, butce_yolu=self.butce,
+                              simdi=self.GUN1, bekle=0, saat=lambda: an[0])
+        self.assertEqual((s["istek"], s["tekrar"], s["sure_ertesi"], s["hata"]), (1, 0, 1, 0))
+
+    def test_tek_istek_zaman_asimi_120(self):
+        alinan = {}
+
+        class Yanit:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b"{}"
+        with mock.patch.object(H.urllib.request, "urlopen", lambda istek, timeout: alinan.update(t=timeout) or Yanit()):
+            H._gemini_gonder({}, "k")
+        self.assertEqual(alinan["t"], 120)
+
     def test_detay_dosyasi_deneme_bilgisini_tasir(self):
         klasor = os.path.join(self.d.name, "haber")
         os.makedirs(klasor)

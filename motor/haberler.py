@@ -90,6 +90,8 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 # 503 (model meşgul) olunca sıradaki model denenir (arac/youtube_fps.py'deki zincir gibi); her deneme günlük
 # TAM_METIN_GUNLUK istek hakkından düşer
 GEMINI_ZINCIR = (GEMINI_MODEL, "gemini-3.7-flash")
+TAM_METIN_SURE = 8 * 60  # adım bu kadar saniyeyi geçince yeni istek başlatılmaz, kalanlar ertesi güne
+GEMINI_ZAMAN_ASIMI = 120  # tek Gemini isteği için saniye
 CEVIRI_EK_DENEME = 2  # yapısı tutmayan dil, farklı günlerde en fazla bu kadar daha denenir; sonra "ceviri": false kalır
 GEMINI_ADRES = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 TAM_METIN_BUTCE = os.path.join(KOK, "data", "haber_ceviri_butce.json")
@@ -640,7 +642,7 @@ def _gemini_gonder(govde, anahtar, model=GEMINI_MODEL):
                                                            "Content-Type": "application/json",
                                                            "User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(istek, timeout=180) as r:
+        with urllib.request.urlopen(istek, timeout=GEMINI_ZAMAN_ASIMI) as r:
             return json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         if e.code == 429:
@@ -731,7 +733,11 @@ def cevrilmemis(kaynak, ceviri):
     return bool(cumle) and sum(a == b for a, b in cumle) * 2 >= len(cumle)
 
 
-def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20, modeller=GEMINI_ZINCIR):
+class SureDoldu(Exception):
+    """Tam metin adımının süre sınırı (TAM_METIN_SURE) doldu: yeni istek başlatılmaz."""
+
+
+def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20, modeller=GEMINI_ZINCIR, sure_var=None):
     """Blokları TEK istekte 6 dile çevirir: {dil: bloklar ya da None (yapı tutmadı)}. 503'te zincirdeki sıradaki
     model denenir (flash-lite -> flash); hepsi meşgulse GeminiGecici. sayac: {"istek": n} her istekte artar; "tekrar"
     503 sonrası deneme; son çağrının "son_model"i (cevap veren model) ve "son_nedenler"i {dil: elenme nedeni}.
@@ -750,6 +756,8 @@ def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20, modeller=G
         except GeminiGecici:
             if i == len(modeller) - 1 or sayac["istek"] >= TAM_METIN_GUNLUK:
                 raise
+            if sure_var is not None and not sure_var():
+                raise SureDoldu("süre sınırı") from None   # 503 sonrası zincirdeki model süre bitince denenmez
             sayac["tekrar"] = sayac.get("tekrar", 0) + 1      # 503 sonrası sıradaki modelle deneme
             if bekle:
                 time.sleep(bekle)
@@ -794,7 +802,8 @@ def _eksik_diller(det):
     return {d: n for d, n in e.items() if d in TAM_METIN_DILLER and isinstance(n, int)} if isinstance(e, dict) else {}
 
 
-def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BUTCE, simdi=None, bekle=20):
+def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BUTCE, simdi=None, bekle=20,
+                    saat=time.monotonic, sure_siniri=TAM_METIN_SURE):
     """Detayların tam metnini Gemini ile çevirir. Önce hiç çevrilmemişler (yeniden eskiye), sonra önceki bir günde
     yapısı tutmayan dili olanlar (her dil en fazla CEVIRI_EK_DENEME kez daha, farklı günlerde; tutan diller korunur).
     Dönüş: {"cevrilen": haber, "atlanan": haber (bugün yapılamayan), "istek", "tekrar" (503 sonrası diğer modelle
@@ -811,7 +820,11 @@ def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BU
         if not isinstance(butce.get(a), dict):
             butce[a] = {}
     once = json.loads(json.dumps(butce))
-    sonuc = {"cevrilen": 0, "atlanan": 0, "yeniden": 0}
+    sonuc = {"cevrilen": 0, "atlanan": 0, "yeniden": 0, "sure_ertesi": 0}
+    basla = saat()
+
+    def sure_var():
+        return saat() - basla < sure_siniri
     durdu = False
     isler = []
     for det in detaylar.values():
@@ -835,9 +848,17 @@ def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BU
             if tekrar is None:
                 sonuc["atlanan"] += 1
             continue
+        if not sure_var():
+            sonuc["sure_ertesi"] += 1                  # süre sınırı: yeni istek yok, haber ertesi güne
+            sonuc["atlanan"] += tekrar is None
+            continue
         son = bolum[-1]
         try:
-            ceviriler = gemini_cevir(det["bloklar"][:son + 1], anahtar, gonder, butce, bekle)
+            ceviriler = gemini_cevir(det["bloklar"][:son + 1], anahtar, gonder, butce, bekle, sure_var=sure_var)
+        except SureDoldu:
+            sonuc["sure_ertesi"] += 1
+            sonuc["atlanan"] += tekrar is None
+            continue
         except GeminiKota as e:
             print(f"  Gemini tam metin: {hata_turu(e)}; kalanlar yarın")
             butce["kota"] = True
@@ -1014,7 +1035,7 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
             "tam_metin_istek": tam["istek"], "tam_metin_tekrar": tam["tekrar"], "tam_metin_hata": tam["hata"],
             "tam_metin_uyusmaz": tam["uyusmaz"], "tam_metin_kota": tam["kota"],
             "tam_metin_hata_turu": tam.get("hata_turu", {}), "tam_metin_uyusmaz_neden": tam.get("uyusmaz_neden", {}),
-            "tam_metin_yeniden": tam.get("yeniden", 0), "tam_metin_dilli": sum(1 for x in detaylar.values() if x.get("diller")),
+            "tam_metin_yeniden": tam.get("yeniden", 0), "tam_metin_sure_ertesi": tam.get("sure_ertesi", 0), "tam_metin_dilli": sum(1 for x in detaylar.values() if x.get("diller")),
             "deepl_kullanim": ist.get("kullanim_orani")}
 
 
