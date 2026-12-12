@@ -60,6 +60,7 @@ import steam_etiket  # noqa: E402
 import steam_dikey  # noqa: E402
 import surum_duyurusu  # noqa: E402
 import steam_veri as S  # noqa: E402
+import igdb_kapak  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
 DATA = os.path.join(KOK, "data")
@@ -440,6 +441,13 @@ def main():
         kapak_satiri = f"- Kapak düzeltme: yapılamadı ({e})"
 
     try:
+        # Yayında kapakUrl'si olmayan oyunlar IGDB'de aranır, bulunanlar data/kapak_duzeltme.json "elle"ye yazılır
+        # (anahtarlar GitHub Secrets'tan; sır hiçbir dosyaya ya da loga yazılmaz)
+        igdb_satiri = igdb_kapak.rapor_satiri(igdb_kapak.gunluk_calistir())
+    except Exception as e:  # noqa: BLE001 - IGDB oyun listesini durdurmamalı; hata metni yerine yalnız türü
+        igdb_satiri = f"- IGDB kapak: yapılamadı ({type(e).__name__})"
+
+    try:
         # Popüler oyunlar önce: bir önceki listenin sırasıyla, ardından bugün eklenen oyunlar
         onceki = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
         idler = [o["id"] for o in onceki] + [g["appid"] for g in oku(GUNLUK, [])]
@@ -548,6 +556,7 @@ def main():
         f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']} + YouTube'dan otomatik: {ISTEK_RAPORU['youtube']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}, "
         f"listede zaten olan: {ISTEK_RAPORU['zaten_var']}",
         kapak_satiri,
+        igdb_satiri,
         kal_satiri,
         lap_satiri,
         yt_olc_satiri,

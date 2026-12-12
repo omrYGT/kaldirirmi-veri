@@ -172,5 +172,67 @@ class IgdbKapak(unittest.TestCase):
         self.assertEqual(set(igdb_kapak.kapaksizlar()), {-5, -8})
 
 
+class IgdbGunluk(unittest.TestCase):
+    SIR = "cok-gizli-sir-123"
+
+    def setUp(self):
+        d = tempfile.mkdtemp()
+        self.yayin, self.duz = os.path.join(d, "oyunlar.json"), os.path.join(d, "duz.json")
+        json.dump([{"id": -5, "ad": "Genshin Impact"}, {"id": -8, "ad": "Honkai: Star Rail"},
+                   {"id": 730, "ad": "Counter-Strike 2", "kapakUrl": "https://k"}], open(self.yayin, "w"))
+        json.dump({"aciklama": "x", "elle": {}, "cozulen": {}}, open(self.duz, "w"))
+        self.istekler = []
+
+    def istek(self, url, veri=None, basliklar=None):
+        self.istekler.append((url, veri, basliklar))
+        if "oauth2/token" in url:
+            return {"access_token": "jeton"}
+        if b"Genshin" in veri:
+            return [{"name": "Genshin Impact", "cover": {"image_id": "co1abc"}}]
+        return []
+
+    def calistir(self, ortam):
+        return igdb_kapak.gunluk_calistir(ortam, self.istek, self.yayin, self.duz)
+
+    def test_yalniz_kapaksizlar_sorulur_elleye_yazilir(self):
+        s = self.calistir({"TWITCH_CLIENT_ID": "id", "TWITCH_CLIENT_SECRET": self.SIR})
+        self.assertEqual((s["aranan"], s["bulunan"], s["yazilan"], s["durum"]), (2, 1, 1, "tamam"))
+        sorgular = b" ".join(v for u, v, _ in self.istekler if "igdb" in u)
+        self.assertNotIn(b"Counter-Strike", sorgular)
+        self.assertEqual(json.load(open(self.duz))["elle"],
+                         {"-5": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1abc.jpg"})
+        self.assertIn("IGDB kapak: 1 bulundu", igdb_kapak.rapor_satiri(s))
+        # sır adreste değil gövdede; dosyalara yazılmaz
+        self.assertFalse(any(self.SIR in u for u, _, _ in self.istekler))
+        for yol in (self.yayin, self.duz):
+            self.assertNotIn(self.SIR, open(yol, encoding="utf-8").read())
+        # ikinci çalıştırma: -5 artık elle'de, yalnız -8 aranır
+        self.istekler.clear()
+        self.assertEqual(self.calistir({"TWITCH_CLIENT_ID": "id", "TWITCH_CLIENT_SECRET": self.SIR})["aranan"], 1)
+
+    def test_anahtar_yoksa_atlanir(self):
+        s = self.calistir({})
+        self.assertEqual(s["durum"], "anahtar_yok")
+        self.assertEqual(self.istekler, [])
+        self.assertIn("anahtar yok", igdb_kapak.rapor_satiri(s))
+
+    def test_giris_hatasinda_sir_mesaja_girmez(self):
+        def bozuk(url, veri=None, basliklar=None):
+            raise ValueError(f"hata {url} {veri}")
+        with self.assertRaises(RuntimeError) as h:
+            igdb_kapak.giris("id", self.SIR, bozuk)
+        self.assertNotIn(self.SIR, str(h.exception))
+        self.assertIsNone(h.exception.__cause__)
+        s = igdb_kapak.gunluk_calistir({"TWITCH_CLIENT_ID": "id", "TWITCH_CLIENT_SECRET": self.SIR},
+                                       bozuk, self.yayin, self.duz)
+        self.assertEqual(s["durum"], "giris_hatasi")
+        self.assertNotIn(self.SIR, igdb_kapak.rapor_satiri(s))
+
+    def test_gunluk_akisinda_anahtarlar_secrets_ten(self):
+        yml = open(os.path.join(KOK, ".github", "workflows", "gunluk.yml"), encoding="utf-8").read()
+        self.assertIn("TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}", yml)
+        self.assertIn("TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}", yml)
+
+
 if __name__ == "__main__":
     unittest.main()

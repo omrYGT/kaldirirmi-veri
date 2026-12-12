@@ -45,6 +45,9 @@ jobs:
           DEEPL_KEY: ${{ secrets.DEEPL_KEY }}
           # Haberlerin tam metin çevirisi (motor/haberler.py, günde en fazla 15 istek; YouTube FPS bütçesinden ayrı)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Kapaksız oyunların IGDB kapağı (igdb_kapak.py); yoksa adım atlanır, raporda "anahtar yok" yazar
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
         run: python arac/gunluk.py
 
       - name: Değişiklik varsa kaydet

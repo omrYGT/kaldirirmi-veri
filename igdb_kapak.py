@@ -73,20 +73,20 @@ def istek(url, veri=None, basliklar=None):
         return json.loads(r.read().decode("utf-8"))
 
 
-def main():
-    print("Twitch geliştirici panelindeki bilgileri gir (dev.twitch.tv/console).")
-    client_id = input("Client ID: ").strip()
-    secret = getpass.getpass("Client Secret (yazarken görünmez, Enter'a bas): ").strip()
-    if not client_id or not secret:
-        sys.exit("Client ID ve Client Secret boş olamaz.")
-
+def giris(client_id, secret, istek=istek):
+    """Twitch uygulama jetonu. Sır adrese değil gövdeye konur; hata metnine sır ya da yanıt yazılmaz."""
+    govde = urllib.parse.urlencode({"client_id": client_id, "client_secret": secret,
+                                    "grant_type": "client_credentials"}).encode("utf-8")
     try:
-        token = istek("https://id.twitch.tv/oauth2/token?" + urllib.parse.urlencode({
-            "client_id": client_id, "client_secret": secret, "grant_type": "client_credentials"}))["access_token"]
-    except Exception as e:
-        sys.exit(f"Giriş yapılamadı, Client ID / Secret'ı kontrol et. ({e})")
-    basliklar = {"Client-ID": client_id, "Authorization": f"Bearer {token}", "Accept": "application/json"}
+        return istek("https://id.twitch.tv/oauth2/token", govde,
+                     {"Content-Type": "application/x-www-form-urlencoded"})["access_token"]
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(f"Twitch girişi başarısız ({type(e).__name__})") from None
 
+
+def kapak_ara(aranacak, client_id, token, istek=istek, yazdir=print):
+    """{no: ad} için IGDB'de kapak arar: {"no": {"ad": IGDB adı, "kapak": adres}}."""
+    basliklar = {"Client-ID": client_id, "Authorization": f"Bearer {token}", "Accept": "application/json"}
     alanlar = "fields name,cover.image_id,version_parent,parent_game,total_rating_count;"
 
     def ara(sorgu):
@@ -94,26 +94,82 @@ def main():
         # Kapağı olmayanları ve güncelleme / DLC kayıtlarını (version_parent, parent_game) ele
         return [b for b in sonuc if b.get("cover") and not b.get("version_parent") and not b.get("parent_game")]
 
+    sonuc = {}
+    for no, ad in aranacak.items():
+        temiz = str(ad).replace('"', "")
+        try:
+            # Önce adı birebir aynı olan ana oyun; bulunamazsa genel arama
+            bulunan = ara(f'{alanlar} where name = "{temiz}"; limit 10;') or ara(f'search "{temiz}"; {alanlar} limit 20;')
+        except Exception as e:  # noqa: BLE001
+            yazdir(f"  ! {ad}: istek başarısız ({type(e).__name__})")
+            continue
+        bulunan.sort(key=lambda b: (b["name"].lower() != temiz.lower(), -(b.get("total_rating_count") or 0)))
+        if not bulunan:
+            yazdir(f"  ! {ad}: kapak bulunamadı")
+            continue
+        secilen = bulunan[0]
+        sonuc[str(no)] = {"ad": secilen["name"],
+                          "kapak": f"https://images.igdb.com/igdb/image/upload/t_cover_big_2x/{secilen['cover']['image_id']}.jpg"}
+        yazdir(f"  ✓ {ad} -> {secilen['name']}")
+    return sonuc
+
+
+def yayinda_kapaksizlar(yol=os.path.join(KOK, "yayin", "oyunlar.json"), duzeltme_yol=KAPAK_DUZELTME):
+    """yayin/oyunlar.json'da kapakUrl'si olmayan oyunlar {no: ad} (kapak_duzeltme.json "elle"de olanlar hariç)."""
+    elle = _oku(duzeltme_yol, {}).get("elle") or {}
+    return {o["id"]: o["ad"] for o in _oku(yol, []) if isinstance(o, dict) and "id" in o
+            and not o.get("kapakUrl") and str(o["id"]) not in elle}
+
+
+def gunluk_calistir(ortam=None, istek=istek, yol=os.path.join(KOK, "yayin", "oyunlar.json"),
+                    duzeltme_yol=KAPAK_DUZELTME):
+    """Günlük iş için: anahtarlar TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET ortam değişkenlerinden (GitHub Secrets).
+    Döndürür: {"aranan", "bulunan", "yazilan", "durum": "tamam" | "anahtar_yok" | "gerek_yok" | "giris_hatasi"}."""
+    ortam = os.environ if ortam is None else ortam
+    aranacak = yayinda_kapaksizlar(yol, duzeltme_yol)
+    sonuc = {"aranan": len(aranacak), "bulunan": 0, "yazilan": 0, "durum": "tamam"}
+    if not aranacak:
+        sonuc["durum"] = "gerek_yok"
+        return sonuc
+    client_id, secret = ortam.get("TWITCH_CLIENT_ID", "").strip(), ortam.get("TWITCH_CLIENT_SECRET", "").strip()
+    if not client_id or not secret:
+        sonuc["durum"] = "anahtar_yok"
+        return sonuc
+    try:
+        token = giris(client_id, secret, istek)
+    except RuntimeError:
+        sonuc["durum"] = "giris_hatasi"
+        return sonuc
+    bulunan = kapak_ara(aranacak, client_id, token, istek, yazdir=lambda *_: None)
+    sonuc["bulunan"] = len(bulunan)
+    sonuc["yazilan"] = duzeltmeye_yaz(bulunan, aranacak, duzeltme_yol)
+    return sonuc
+
+
+def rapor_satiri(s):
+    if s["durum"] == "anahtar_yok":
+        return f"- IGDB kapak: anahtar yok (TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET), {s['aranan']} kapaksız oyun aranamadı"
+    if s["durum"] == "giris_hatasi":
+        return f"- IGDB kapak: Twitch girişi başarısız, {s['aranan']} kapaksız oyun aranamadı"
+    if s["durum"] == "gerek_yok":
+        return "- IGDB kapak: kapaksız oyun yok"
+    return f"- IGDB kapak: {s['bulunan']} bulundu ({s['aranan']} kapaksız oyun arandı, {s['yazilan']} eklendi)"
+
+
+def main():
+    print("Twitch geliştirici panelindeki bilgileri gir (dev.twitch.tv/console).")
+    client_id = input("Client ID: ").strip()
+    secret = getpass.getpass("Client Secret (yazarken görünmez, Enter'a bas): ").strip()
+    if not client_id or not secret:
+        sys.exit("Client ID ve Client Secret boş olamaz.")
+    try:
+        token = giris(client_id, secret)
+    except RuntimeError as e:
+        sys.exit(f"{e}; Client ID / Secret'ı kontrol et.")
     eksikler = kapaksizlar()
     aranacak = OYUNLAR if "--hepsi" in sys.argv else eksikler
     print(f"Aranacak: {', '.join(aranacak.values()) or 'yok (bütün oyunların kapağı var)'}")
-    sonuc = {}
-    for no, ad in aranacak.items():
-        try:
-            # Önce adı birebir aynı olan ana oyun; bulunamazsa genel arama
-            bulunan = ara(f'{alanlar} where name = "{ad}"; limit 10;') or ara(f'search "{ad}"; {alanlar} limit 20;')
-        except Exception as e:
-            print(f"  ! {ad}: istek başarısız ({e})")
-            continue
-        bulunan.sort(key=lambda b: (b["name"].lower() != ad.lower(), -(b.get("total_rating_count") or 0)))
-        secilen = (bulunan or [None])[0]
-        if not secilen:
-            print(f"  ! {ad}: kapak bulunamadı")
-            continue
-        url = f"https://images.igdb.com/igdb/image/upload/t_cover_big_2x/{secilen['cover']['image_id']}.jpg"
-        sonuc[str(no)] = {"ad": secilen["name"], "kapak": url}
-        print(f"  ✓ {ad:28} -> {secilen['name']}")
-
+    sonuc = kapak_ara(aranacak, client_id, token)
     with open("kapaklar.json", "w", encoding="utf-8") as f:
         json.dump(sonuc, f, ensure_ascii=False, indent=1)
     yazilan = duzeltmeye_yaz(sonuc, eksikler)
