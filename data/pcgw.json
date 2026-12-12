@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 1,
+  "sayi": 2,
   "tarih": "2026-12-12"
  },
  "oyunlar": {
@@ -7701,6 +7701,10 @@
   "541570": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "5427600": {
+   "bulundu": false,
+   "tarih": "2026-12-12"
   },
   "544810": {
    "bulundu": false,

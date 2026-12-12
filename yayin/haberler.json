@@ -818,7 +818,7 @@
    "ozet": "DÜZELTİLDİ: Diamond Goliath Maçlarında “Özet > Deneyim” sekmesinde yanlış giriş maliyeti gösterilmesine neden olan bir sorun. Winter’da trende yeniden doğduktan sonra geçici olarak zarar görmez durumdayken oyuncuların düşmanlara saldırabilmesine neden olan bir sorun…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116747",
    "tarih": 1796950530,
-   "kaynak": "Apex Legends™",
+   "kaynak": "Apex Legends",
    "oyunId": 1172470,
    "dil": "tr",
    "orijinal": "en",
@@ -998,7 +998,7 @@
    "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137115390",
    "tarih": 1796922047,
-   "kaynak": "Borderlands® 4",
+   "kaynak": "Borderlands 4",
    "oyunId": 1285190,
    "dil": "tr",
    "orijinal": "en",
@@ -1133,7 +1133,7 @@
    "ozet": "EA SPORTS FC 27 sürüm 1.3.1 yakında yayınlanacak ve aşağıdaki güncellemeleri içerecek. Genel, Ses ve Görsel alanlarında aşağıdaki değişiklikler yapıldı: Bazı yorum sesleri güncellendi. Aşağıdaki sorunlar giderildi: Çeşitli kararlılık sorunları giderildi…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114972",
    "tarih": 1796915940,
-   "kaynak": "EA SPORTS FC™ 27",
+   "kaynak": "EA SPORTS FC 27",
    "oyunId": 4080220,
    "dil": "tr",
    "orijinal": "en",
@@ -1311,7 +1311,7 @@
    "ozet": "Kaptan Morris, Marfark’ta “Yönetilen Demokrasi”nin zorlukla yeniden tesis edildiğini bildirmek üzere buraya geldi; ancak Vernen Wells ve Bekvam III’teki mega şehirlerimiz hâlâ alevler içinde! Otomaton donanmasının kuşatması altındaki vatandaşlar, Helldivers’ı çağırıyor…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114402",
    "tarih": 1796907643,
-   "kaynak": "HELLDIVERS™ 2",
+   "kaynak": "HELLDIVERS 2",
    "oyunId": 553850,
    "dil": "tr",
    "orijinal": "en",
@@ -1847,7 +1847,7 @@
    "ozet": "🛠️DÜZELTİLDİ: C.A.R. SMG Geliştirici Notu: C.A.R., Cipher’da yakın mesafe meta oyununda hakimiyet kuruyordu. Bu değişiklikler, silahın TTK’sını biraz artırıyor, uzun süreli çatışmalarda ve 1’e 2+ senaryolarda verdiği hasarı azaltıyor ve silahı daha az…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111927",
    "tarih": 1796850515,
-   "kaynak": "Apex Legends™",
+   "kaynak": "Apex Legends",
    "oyunId": 1172470,
    "dil": "tr",
    "orijinal": "en",
@@ -1982,7 +1982,7 @@
    "ozet": "The Grounds ile ilgili son Geliştirici Notlarımızdan bu yana birkaç ay geçti ve son zamanlarda FC’de pek çok şey yaşandığı için, bir ara durup durumun ne olduğunu sizlere aktarmak ve ne üzerinde çalıştığımızı…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137110978",
    "tarih": 1796832139,
-   "kaynak": "EA SPORTS FC™ 27",
+   "kaynak": "EA SPORTS FC 27",
    "oyunId": 4080220,
    "dil": "tr",
    "orijinal": "en",
@@ -2421,6 +2421,48 @@
    "detay": false
   },
   {
+   "id": "duyuru-surum-0-10-1",
+   "tur": "duyuru",
+   "baslik": "0.10 yayında: Ekip modu, Steam'den içe aktarma ve fazlası",
+   "ozet": "Ekip moduyla arkadaşlarınla hangi oyunları birlikte oynayabileceğinizi gör. \"Hangi kartla oynarım?\" seçtiğin oyunlar için yeterli ekran kartını bulur. Steam kütüphaneni, istek listeni ve aile kütüphaneni tek linkle içe aktar; Windows'ta Epic oyunların da gelir.",
+   "url": "",
+   "tarih": 1796774400,
+   "kaynak": "Kaldırır Mı?",
+   "dil": "tr",
+   "orijinal": "tr",
+   "diller": {
+    "tr": {
+     "baslik": "0.10 yayında: Ekip modu, Steam'den içe aktarma ve fazlası",
+     "ozet": "Ekip moduyla arkadaşlarınla hangi oyunları birlikte oynayabileceğinizi gör. \"Hangi kartla oynarım?\" seçtiğin oyunlar için yeterli ekran kartını bulur. Steam kütüphaneni, istek listeni ve aile kütüphaneni tek linkle içe aktar; Windows'ta Epic oyunların da gelir."
+    },
+    "en": {
+     "baslik": "Version 0.10 is now live: Team Mode, Steam Import, and more",
+     "ozet": "See which games you can play with your friends in Co-op mode. \"Which GPU should I use?\" helps you find a graphics card that meets the requirements for the games you select. Import your Steam library, wishlist, and family library with a single link; Epic Games titles are also available on Windows."
+    },
+    "es": {
+     "baslik": "Versión 0.10 ya está disponible: modo equipo, importación desde Steam y mucho más",
+     "ozet": "Descubre qué juegos puedes jugar con tus amigos en el modo de equipo. «¿Con qué tarjeta puedo jugar?» te ayuda a encontrar una tarjeta gráfica adecuada para los juegos que elijas. Importa tu biblioteca de Steam, tu lista de deseos y tu biblioteca familiar con un solo enlace; también incluye los juegos de Epic en Windows."
+    },
+    "pt": {
+     "baslik": "Versão 0.10 já está disponível: Modo de equipe, importação do Steam e muito mais",
+     "ozet": "No modo “Equipe”, veja quais jogos você pode jogar junto com seus amigos. A função “Com qual placa de vídeo posso jogar?” identifica se a placa de vídeo do seu computador é compatível com os jogos que você escolher. Importe sua biblioteca do Steam, sua lista de desejos e sua biblioteca familiar com um único link; os jogos da Epic também estão disponíveis no Windows."
+    },
+    "de": {
+     "baslik": "Version 0.10 ist da: Team-Modus, Import aus Steam und mehr",
+     "ozet": "Schau dir im Team-Modus an, welche Spiele du gemeinsam mit deinen Freunden spielen kannst. „Mit welcher Grafikkarte spiele ich?“ findet die passende Grafikkarte für die von dir ausgewählten Spiele. Importiere deine Steam-Bibliothek, deine Wunschliste und deine Familienbibliothek mit einem einzigen Link; unter Windows sind auch Epic-Spiele dabei."
+    },
+    "fr": {
+     "baslik": "Version 0.10 disponible : mode Équipe, importation depuis Steam et bien plus encore",
+     "ozet": "Découvrez quels jeux vous pouvez jouer avec vos amis grâce au mode « Équipe ». La fonction « Avec quelle carte puis-je jouer ? » vous aide à trouver une carte graphique adaptée aux jeux que vous avez sélectionnés. Importez votre bibliothèque Steam, votre liste de souhaits et votre bibliothèque familiale en un seul clic ; les jeux Epic sont également disponibles sous Windows."
+    },
+    "ru": {
+     "baslik": "Версия 0.10: Командный режим, импорт из Steam и многое другое",
+     "ozet": "В режиме «Команда» узнайте, в какие игры вы можете играть вместе с друзьями. Функция «На какой видеокарте я могу играть?» подберет видеокарту с достаточной производительностью для выбранных вами игр. Импортируйте свою библиотеку Steam, список желаний и семейную библиотеку по одной ссылке; в Windows также доступны игры Epic."
+    }
+   },
+   "detay": false
+  },
+  {
    "id": "steam-1851729137108401",
    "tur": "oyun",
    "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
@@ -2471,7 +2513,7 @@
    "ozet": "Winter Wanderland’e hoş geldiniz! Winter Wanderland sırasında Hudson’ın yerine geçin. Karlı tatil günleri şehir merkezine ulaştığında, Hudson’a neşe yaymasında ve topluluğu için iyilikler yapmasında yardım edin; bu süreçte ödüller kazanın. Sıcak giyinip…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593100",
    "tarih": 1796765925,
-   "kaynak": "Overwatch® 2",
+   "kaynak": "Overwatch 2",
    "oyunId": 2357570,
    "dil": "tr",
    "orijinal": "en",
@@ -2516,7 +2558,7 @@
    "ozet": "Karanlıkta Bir Atış | Hudson Kahraman Fragmanı Null Sector istilası geride kalmış olabilir, ancak Omniclere verdiği zarar hâlâ devam ediyor. En yeni Kahraman Fragmanımızda, Hudson’a katılarak kayıp ortağı Rigby’nin olayını irdelemesine eşlik edin…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593097",
    "tarih": 1796765882,
-   "kaynak": "Overwatch® 2",
+   "kaynak": "Overwatch 2",
    "oyunId": 2357570,
    "dil": "tr",
    "orijinal": "en",
@@ -2561,7 +2603,7 @@
    "ozet": "Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o şenlikli treni koruyun. 3 takım biniyor, sadece 1’i iniyor. Oyuna başlamadan önce herhangi bir Efsane karakteri ve 5 ekipman setinden birini seçin. Saldıran 2 takım…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593082",
    "tarih": 1796765367,
-   "kaynak": "Apex Legends™",
+   "kaynak": "Apex Legends",
    "oyunId": 1172470,
    "dil": "tr",
    "orijinal": "en",
@@ -2650,7 +2692,7 @@
    "ozet": "5. sezonda şans yüzlerine gülmüyor. OPERASYON: HIGH ROLLER - BATTLEFIELD 6’da PAX ve NATO, Las Vegas ve Area 51’in kontrolü için savaşıyor. PAX, cepheyi ileriye doğru kaydırarak ele geçirme noktalarıyla sektörleri ele geçirmeli; NATO ise kendi…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591900",
    "tarih": 1796745698,
-   "kaynak": "Battlefield™ 6",
+   "kaynak": "Battlefield 6",
    "oyunId": 2807960,
    "dil": "tr",
    "orijinal": "en",
@@ -2739,7 +2781,7 @@
    "ozet": "Cyberstan Savaşı ve “Valid Pretext” Operasyonu’ndan bu yana, kana susamış Otomatonların bir gün savaş çığırtkanı savaş makineleriyle egemenliğimizi tehdit edeceğini biliyorduk. Bugün, Helldivers, o gün geldi. Eşi benzeri görülmemiş bir…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591192",
    "tarih": 1796735151,
-   "kaynak": "HELLDIVERS™ 2",
+   "kaynak": "HELLDIVERS 2",
    "oyunId": 553850,
    "dil": "tr",
    "orijinal": "en",
@@ -3008,7 +3050,7 @@
    "ozet": "🌍 Genel Bakış Tüm Süper Yıkıcılar, dikkat! Ben Yayın Kaptanı Morris – kaybedecek zaman yok! Süper Dünya Yüksek Komutanlığı’ndan gelen en son emirleriniz, acil durum frekansından Galaktik Harita’nın dört bir yanına yayınlanıyor…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590636",
    "tarih": 1796724025,
-   "kaynak": "HELLDIVERS™ 2",
+   "kaynak": "HELLDIVERS 2",
    "oyunId": 553850,
    "dil": "tr",
    "orijinal": "en",
@@ -3141,7 +3183,7 @@
    "ozet": "Outlands’a kış resmen geldi! Apex Legends™’teki en büyük savaş için ekipmanlarınızı parlatın ve arkadaşlarınızla bir takım oluşturun. Oyuna girin ve Gold World’s Edge Tren Silah Tılsımı’nı kazanarak tatil havanızı gösterin…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588736",
    "tarih": 1796670795,
-   "kaynak": "Apex Legends™",
+   "kaynak": "Apex Legends",
    "oyunId": 1172470,
    "dil": "tr",
    "orijinal": "en",
@@ -3185,7 +3227,7 @@
    "ozet": "Battlefield 6’nın 2.1.3.0 sürüm güncellemesi, 5. Sezon: Frozen Aces’i başlatarak Battlefield 6 ve REDSEC’e ölümcül bir kış getiriyor. Operation: High Roller’a katılın, Freezeout Koleksiyon Etkinliği’nde fırtınaya göğüs gerin, Mk 1 Mod 0 DMR’yi açın…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588007",
    "tarih": 1796659379,
-   "kaynak": "Battlefield™ 6",
+   "kaynak": "Battlefield 6",
    "oyunId": 2807960,
    "dil": "tr",
    "orijinal": "en",
@@ -4470,7 +4512,7 @@
    "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573973",
    "tarih": 1796317217,
-   "kaynak": "Borderlands® 4",
+   "kaynak": "Borderlands 4",
    "oyunId": 1285190,
    "dil": "tr",
    "orijinal": "en",
@@ -4559,7 +4601,7 @@
    "ozet": "Herkesin en sevdiği bayram temalı çatışma, bayram neşesi ve tren soygununda yaşanan yakın mesafeli çatışmalarla dolu bir LTM olarak geri dönüyor. Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o treni koruyun. İzleyin…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573739",
    "tarih": 1796314323,
-   "kaynak": "Apex Legends™",
+   "kaynak": "Apex Legends",
    "oyunId": 1172470,
    "dil": "tr",
    "orijinal": "en",
@@ -4647,7 +4689,7 @@
    "ozet": "Merhaba millet, 5. Sezon’un son aşaması 8 Aralık’ta “Frozen Aces” ile başlıyor. Yılı tamamlamadan önce, Blackwell Fields ve New Sobek City için topluluk tarafından önerilen harita güncellemelerini yayınlıyoruz; bu güncellemeler Vegas Strip ile…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573687",
    "tarih": 1796313636,
-   "kaynak": "Battlefield™ 6",
+   "kaynak": "Battlefield 6",
    "oyunId": 2807960,
    "dil": "tr",
    "orijinal": "en",
@@ -4691,7 +4733,7 @@
    "ozet": "Sezon 1 Reloaded, yeni içerikler, güncellemeler ve daha fazlasıyla tatil kaosunu getiriyor. DMZ PVE SEÇENEĞİ: Yakın zamanda gerçekleştirdiğimiz oyun içi anket sonuçlarına dayanarak, DMZ’ye özel bir PvE seçeneği ekliyoruz. Ankete katılanların %70’e kadarı şuna ilgi gösterdi…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573506",
    "tarih": 1796310893,
-   "kaynak": "Call of Duty®: Warzone™",
+   "kaynak": "Call of Duty: Warzone",
    "oyunId": 1938090,
    "dil": "tr",
    "orijinal": "en",
@@ -5267,7 +5309,7 @@
    "ozet": "CALL OF DUTY: WARZONE ETKİNLİKLERİ Noel Savaşı Bu büyük topluluk etkinliğinde tatili kutlayın; etkinliğin “Planlı Operasyonlar” kapsamında tatil dönemi boyunca yeni oyun özellikleri sunulurken, temalı ödüller de kazanın…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567569924",
    "tarih": 1796238762,
-   "kaynak": "Call of Duty®: Warzone™",
+   "kaynak": "Call of Duty: Warzone",
    "oyunId": 1938090,
    "dil": "tr",
    "orijinal": "en",
@@ -5301,51 +5343,6 @@
     "ru": {
      "baslik": "Call of Duty: Warzone — Сезон 1 «Reloaded»: список изменений",
      "ozet": "CALL OF DUTY: WARZONE — СОБЫТИЯ «Война на Рождество» Отпразднуйте праздники в рамках этого крупного сообщества, в ходе которого в течение всего праздничного периода будут появляться новые игровые возможности в рамках запланированных операций, а также можно будет заработать тематические награды…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567569886",
-   "tur": "oyun",
-   "baslik": "Moon Sweepers 1.0.7 Yaması",
-   "ozet": "Moon Sweepers 1.0.7 Yama Güncellemesi 1.0.7, Steam Deck güncellemesidir: Artık oyundaki her şey (sohbet, kontrol ayarları, satranç, Ay haritası, inşa modu ve tüm menüler) yalnızca Deck’in kendi kumandalarıyla çalışıyor ve küçük ekranlardaki metinler…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567569886",
-   "tarih": 1796238123,
-   "kaynak": "Moon Sweepers",
-   "oyunId": 5335510,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/41e1e802dfc069cc245b91043e451a2f9ffa80e3/header.jpg?t=1795596232",
-   "diller": {
-    "en": {
-     "baslik": "Moon Sweepers 1.0.7 Patch",
-     "ozet": "Moon Sweepers 1.0.7 Patch Update 1.0.7 is the Steam Deck update: everything in the game now works with just the Deck's own controls (chat, changing controls, chess, the Moon map, the build mode and every menu), and text on small…"
-    },
-    "tr": {
-     "baslik": "Moon Sweepers 1.0.7 Yaması",
-     "ozet": "Moon Sweepers 1.0.7 Yama Güncellemesi 1.0.7, Steam Deck güncellemesidir: Artık oyundaki her şey (sohbet, kontrol ayarları, satranç, Ay haritası, inşa modu ve tüm menüler) yalnızca Deck’in kendi kumandalarıyla çalışıyor ve küçük ekranlardaki metinler…"
-    },
-    "es": {
-     "baslik": "Parche para Moon Sweepers 1.0.7",
-     "ozet": "Moon Sweepers 1.0.7: la actualización 1.0.7 es la actualización para Steam Deck: ahora todo en el juego funciona únicamente con los controles propios de la Deck (chat, cambio de controles, ajedrez, el mapa de la Luna, el modo de construcción y todos los menús), y el texto en pantallas pequeñas…"
-    },
-    "pt": {
-     "baslik": "Patch para Moon Sweepers 1.0.7",
-     "ozet": "Atualização 1.0.7 do Moon Sweepers: a atualização 1.0.7 é a versão para o Steam Deck: agora tudo no jogo funciona apenas com os controles do próprio Deck (bate-papo, alteração de controles, xadrez, o mapa da Lua, o modo de construção e todos os menus), e o texto em telas pequenas…"
-    },
-    "de": {
-     "baslik": "Moon Sweepers 1.0.7 Patch",
-     "ozet": "Moon Sweepers 1.0.7 Patch-Update 1.0.7 ist das Steam-Deck-Update: Alles im Spiel funktioniert nun ausschließlich mit den Deck-eigenen Steuerelementen (Chat, Steuerung anpassen, Schach, die Mondkarte, der Bau-Modus und alle Menüs), und der Text auf kleinen…"
-    },
-    "fr": {
-     "baslik": "Patch Moon Sweepers 1.0.7",
-     "ozet": "Moon Sweepers 1.0.7 – Mise à jour 1.0.7 : il s'agit de la mise à jour pour Steam Deck. Désormais, toutes les fonctionnalités du jeu fonctionnent uniquement avec les commandes propres à la console (chat, modification des commandes, échecs, carte de la Lune, mode construction et tous les menus), et le texte s'affiche correctement sur les petits…"
-    },
-    "ru": {
-     "baslik": "Патч «Moon Sweepers» 1.0.7",
-     "ozet": "Обновление 1.0.7 для Moon Sweepers — это обновление для Steam Deck: теперь всё в игре работает исключительно с помощью собственных элементов управления Deck (чат, настройка управления, шахматы, карта Луны, режим строительства и все меню), а текст на маленьком…"
     }
    },
    "ceviri": true

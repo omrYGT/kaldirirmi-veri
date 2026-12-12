@@ -787,7 +787,15 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "X64 architecture with SSE2 instruction set support."
+  },
+  {
+   "oyun": "天平游戏2 Inner Scales 2",
+   "id": 5427600,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "独立显卡"
   }
  ],
- "okunamayan_toplam": 226
+ "okunamayan_toplam": 227
 }

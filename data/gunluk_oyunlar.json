@@ -2354,5 +2354,47 @@
   "pop": 14.624,
   "eklenme": "2026-12-12",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5427600,
+  "ad": "天平游戏2 Inner Scales 2",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie",
+   "RPG",
+   "Simulation"
+  ],
+  "cikis_tarihi": "11 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 282,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427600/42e5500dfb5179d758a2c03ad19651e1cf96511a/header.jpg?t=1797062036",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i3\nMemory: 4 GB RAM\nGraphics: 独立显卡\nDirectX: Version 11\nStorage: 50 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i3",
+     "ram": "4 GB RAM",
+     "ekran_karti": "独立显卡",
+     "directx": "Version 11",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/Windows 11\nProcessor: Intel Core i5 or AMD equivalent or above\nMemory: 4 GB RAM\nDirectX: Version 11\nStorage: 60 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/Windows 11",
+     "islemci": "Intel Core i5 or AMD equivalent or above",
+     "ram": "4 GB RAM",
+     "directx": "Version 11",
+     "depolama": "60 GB available space"
+    }
+   }
+  },
+  "pop": 8.752,
+  "eklenme": "2026-12-12",
+  "kaynak": "gunluk"
  }
 ]
