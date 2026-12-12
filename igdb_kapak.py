@@ -5,9 +5,13 @@ Kullanım:  python igdb_kapak.py
   Secret ekranda görünmez, hiçbir dosyaya yazılmaz; sadece bu çalışma sırasında kullanılır.
 - Sonuçta aynı klasöre kapaklar.json yazar. Bu dosyada sadece herkese açık resim adresleri vardır,
   gizli bilgi yoktur; Claude'a gönderebilirsin.
+- Kapağı hâlâ olmayan oyunların (data/elle_oyunlar.json'da "kapak" yok ve data/kapak_duzeltme.json'ın "elle"
+  bölümünde de yok) bulunan kapakları doğrudan data/kapak_duzeltme.json "elle" bölümüne yazılır.
+  Varsayılan olarak sadece bu kapaksız oyunlar aranır; hepsini aramak için: python igdb_kapak.py --hepsi
 """
 import getpass
 import json
+import os
 import sys
 import urllib.parse
 import urllib.request
@@ -25,6 +29,42 @@ OYUNLAR = {
     -8: "Honkai: Star Rail",
     -9: "Zenless Zone Zero",
 }
+
+
+KOK = os.path.dirname(os.path.abspath(__file__))
+ELLE_OYUNLAR = os.path.join(KOK, "data", "elle_oyunlar.json")
+KAPAK_DUZELTME = os.path.join(KOK, "data", "kapak_duzeltme.json")
+
+
+def _oku(yol, bos):
+    try:
+        with open(yol, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return bos
+
+
+def kapaksizlar(oyunlar=OYUNLAR, elle_yol=ELLE_OYUNLAR, duzeltme_yol=KAPAK_DUZELTME):
+    """OYUNLAR'dan kapağı hâlâ olmayanlar: elle_oyunlar.json'da "kapak" yok ve kapak_duzeltme.json "elle"de yok."""
+    kapakli = {g.get("appid") for g in _oku(elle_yol, []) if isinstance(g, dict) and g.get("kapak")}
+    elle = _oku(duzeltme_yol, {}).get("elle") or {}
+    return {no: ad for no, ad in oyunlar.items() if no not in kapakli and str(no) not in elle}
+
+
+def duzeltmeye_yaz(sonuc, eksikler, yol=KAPAK_DUZELTME):
+    """Kapaksız oyunların bulunan kapaklarını kapak_duzeltme.json "elle" bölümüne yazar. Yazılan sayıyı döndürür."""
+    veri = _oku(yol, {})
+    elle = dict(veri.get("elle") or {})
+    yazilan = 0
+    for no in eksikler:
+        if str(no) in sonuc and str(no) not in elle:
+            elle[str(no)] = sonuc[str(no)]["kapak"]
+            yazilan += 1
+    if yazilan:
+        veri["elle"] = dict(sorted(elle.items(), key=lambda x: int(x[0])))
+        with open(yol, "w", encoding="utf-8") as f:
+            json.dump(veri, f, ensure_ascii=False, indent=1)
+    return yazilan
 
 
 def istek(url, veri=None, basliklar=None):
@@ -54,8 +94,11 @@ def main():
         # Kapağı olmayanları ve güncelleme / DLC kayıtlarını (version_parent, parent_game) ele
         return [b for b in sonuc if b.get("cover") and not b.get("version_parent") and not b.get("parent_game")]
 
+    eksikler = kapaksizlar()
+    aranacak = OYUNLAR if "--hepsi" in sys.argv else eksikler
+    print(f"Aranacak: {', '.join(aranacak.values()) or 'yok (bütün oyunların kapağı var)'}")
     sonuc = {}
-    for no, ad in OYUNLAR.items():
+    for no, ad in aranacak.items():
         try:
             # Önce adı birebir aynı olan ana oyun; bulunamazsa genel arama
             bulunan = ara(f'{alanlar} where name = "{ad}"; limit 10;') or ara(f'search "{ad}"; {alanlar} limit 20;')
@@ -73,7 +116,9 @@ def main():
 
     with open("kapaklar.json", "w", encoding="utf-8") as f:
         json.dump(sonuc, f, ensure_ascii=False, indent=1)
-    print(f"\nBitti! {len(sonuc)} kapak bulundu, kapaklar.json dosyasına yazıldı.")
+    yazilan = duzeltmeye_yaz(sonuc, eksikler)
+    print(f"\nBitti! {len(sonuc)} kapak bulundu, kapaklar.json dosyasına yazıldı; "
+          f"{yazilan} kapaksız oyun data/kapak_duzeltme.json'a eklendi.")
 
 
 if __name__ == "__main__":

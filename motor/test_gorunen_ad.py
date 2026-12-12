@@ -1,0 +1,176 @@
+"""Görünen ad temizliği, dikey kapak ve IGDB kapak yardımcıları: python motor/test_gorunen_ad.py"""
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+BURASI = os.path.dirname(os.path.abspath(__file__))
+KOK = os.path.dirname(BURASI)
+sys.path[:0] = [BURASI, os.path.join(KOK, "arac"), KOK]
+import gorunen_ad  # noqa: E402
+import gunluk  # noqa: E402
+import haberler as H  # noqa: E402
+import igdb_kapak  # noqa: E402
+import olcekleme_eslestir  # noqa: E402
+import pcgw  # noqa: E402
+import steam_dikey as D  # noqa: E402
+import youtube_fps  # noqa: E402
+
+ISARET = re.compile(r"[™®©]")
+
+
+def _ham_adlar():
+    adlar = []
+    for ad in ("oyunlar.json", "ek_steam_oyunlari.json", "gunluk_oyunlar.json", "elle_oyunlar.json"):
+        adlar += [g["ad"] for g in json.load(open(os.path.join(KOK, "data", ad), encoding="utf-8"))]
+    return adlar
+
+
+class Temizle(unittest.TestCase):
+    def test_ornekler(self):
+        T = gorunen_ad.temizle
+        self.assertEqual(T("Battlefield™ 6"), "Battlefield 6")
+        self.assertEqual(T("Call of Duty®: Warzone™"), "Call of Duty: Warzone")
+        self.assertEqual(T("Kingdom Rush  - Tower Defense"), "Kingdom Rush - Tower Defense")
+        self.assertEqual(T("Arcade Tycoon ™ : Simulation Game"), "Arcade Tycoon : Simulation Game")
+        self.assertEqual(T("MotoGP™18"), "MotoGP18")          # eşleştiricilerle aynı: boşluk eklenmez
+        self.assertEqual(T("Soldats Inconnus : Mémoires"), "Soldats Inconnus : Mémoires")
+        self.assertEqual(T(" Counter-Strike 2 "), "Counter-Strike 2")
+        self.assertEqual(T("™"), "™")                          # boş kalırsa ham ad
+        self.assertIsNone(T(None))
+
+    def test_eslestirme_anahtarlari_ham_adla_ayni(self):
+        """Temiz addan çıkan eşleştirme anahtarı ham adınkiyle aynı: Steam / PCGW / YouTube / ölçekleme eşleştirmesi
+        yayındaki ada geçse de sonuç değişmez."""
+        fonksiyonlar = {
+            "olcekleme": olcekleme_eslestir.normal, "pcgw": pcgw._normal_ad,
+            "pcgw_baslik": lambda a: re.sub(r"\s+", " ", pcgw._sayfa_basligi(a)),   # MediaWiki boşlukları teke indirir
+            "youtube": youtube_fps.normal, "youtube_sorgu": youtube_fps.arama_sorgusu, "gunluk": gunluk._sadele}
+        adlar = [a for a in _ham_adlar() if gorunen_ad.temizle(a) != a]
+        self.assertGreater(len(adlar), 100)
+        for ad_, f in fonksiyonlar.items():
+            fark = [a for a in adlar if f(a) != f(gorunen_ad.temizle(a))]
+            self.assertEqual(fark, [], ad_)
+
+
+class Yayin(unittest.TestCase):
+    def test_yayinda_isaret_ve_cift_bosluk_yok_ham_ad_degismedi(self):
+        yayin = json.load(open(os.path.join(KOK, "yayin", "oyunlar.json"), encoding="utf-8"))
+        self.assertFalse([o["ad"] for o in yayin if ISARET.search(o["ad"]) or "  " in o["ad"] or o["ad"] != o["ad"].strip()])
+        self.assertTrue(any(ISARET.search(a) for a in _ham_adlar()), "data/ altındaki ham adlar korunur")
+        bf = next(o for o in yayin if o["id"] == 2807960)
+        self.assertEqual(bf["ad"], "Battlefield 6")
+
+    def test_haber_kaynagi_temizlenir_eski_haberler_dahil(self):
+        d = tempfile.mkdtemp()
+        cikti = os.path.join(d, "yayin")
+        os.makedirs(cikti)
+        import time
+        simdi = int(time.time())
+        eski = {"sema": 1, "tarih": "2026-12-11", "haberler": [
+            {"id": "steam-1", "tur": "oyun", "baslik": "Season", "ozet": "x", "url": "https://s/1", "tarih": simdi - 3600,
+             "kaynak": "Apex Legends™", "oyunId": 1172470, "dil": "en", "orijinal": "en",
+             "diller": {"en": {"baslik": "Season", "ozet": "x"}}}]}
+        json.dump(eski, open(os.path.join(cikti, "haberler.json"), "w", encoding="utf-8"))
+
+        def indir(adres):
+            if "GetNewsForApp" in adres and "appid=2807960" in adres:
+                return {"appnews": {"newsitems": [{"gid": "2", "title": "Update", "date": simdi, "url": "https://s/2",
+                                                   "feedname": "steam_community_announcements", "contents": "Hello"}]}}
+            return {}
+        with mock.patch.dict(os.environ, {"DEEPL_KEY": "", "GEMINI_API_KEY": ""}), \
+                mock.patch.object(H, "cevir", lambda hs, **k: 0), \
+                mock.patch.object(H, "tam_metin_cevir", lambda ds: {k: 0 for k in (
+                    "cevrilen", "atlanan", "istek", "tekrar", "hata", "uyusmaz", "kota")}), \
+                mock.patch.object(H, "elle_duyurular", lambda s: []):
+            H.uret(cikti, oyunlar=[{"id": 2807960, "ad": "Battlefield™ 6", "sira": 0}], indir=indir, bekle=0)
+        kaynaklar = {h["id"]: h["kaynak"] for h in json.load(open(os.path.join(cikti, "haberler.json"),
+                                                                    encoding="utf-8"))["haberler"]}
+        self.assertEqual(kaynaklar.get("steam-1"), "Apex Legends")
+        self.assertFalse([k for k in kaynaklar.values() if ISARET.search(k)])
+
+
+def _oge(appid, dosya, bicim=None, basari=1):
+    return {"id": appid, "success": basari,
+            "assets": {"asset_url_format": bicim or f"steam/apps/{appid}/${{FILENAME}}?t=17", "library_capsule": dosya}}
+
+
+class DikeyKapak(unittest.TestCase):
+    def setUp(self):
+        self.yol = os.path.join(tempfile.mkdtemp(), "steam_dikey.json")
+        self.istekler = []
+
+    def indir(self, url):
+        import urllib.parse
+        ids = [x["appid"] for x in json.loads(urllib.parse.unquote(url.split("input_json=")[1]))["ids"]]
+        self.istekler.append(ids)
+        return {"response": {"store_items": [
+            _oge(a, "library_600x900.jpg" if a % 2 else f"abc{a}/library_capsule.jpg") for a in ids if a != 99]}}
+
+    def test_adres(self):
+        self.assertEqual(D.dikey_adresi(_oge(2807960, "5efb/library_capsule.jpg")),
+                         "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/5efb/library_capsule.jpg?t=17")
+        self.assertIsNone(D.dikey_adresi(_oge(730, "library_600x900.jpg")))   # varsayılanla aynı
+        self.assertIsNone(D.dikey_adresi({"id": 1, "assets": {}}))
+        self.assertIsNone(D.dikey_adresi(_oge(1, "x.jpg", bicim="steam/apps/1/x")))   # ${FILENAME} yok
+        self.assertIn("include_assets", D.istek_adresi([1]).replace("%22", '"'))
+
+    def test_guncelle_paket_sinir_hata_ve_cikti(self):
+        idler = [-5, 2, 3, 99] + list(range(100, 160))
+        s = D.guncelle(idler, "2026-12-12", self.indir, yol=self.yol, bekle=lambda _: None, en_fazla=55)
+        self.assertEqual([len(p) for p in self.istekler], [50, 5])          # 50'lik paket, günlük sınır 55
+        self.assertNotIn(-5, self.istekler[0])
+        self.assertEqual((s["sorulan"], s["hata"]), (55, 1))                 # 99 yanıtta yok
+        self.assertEqual(s["bekleyen"], 63 - 54)
+        a = D.adresler(self.yol)
+        self.assertIn("2", a)
+        self.assertNotIn("3", a)                                             # tek numara: varsayılan dosya
+        self.assertNotIn("99", D.oku(self.yol)["oyunlar"])                   # hata: yarın yeniden
+        self.istekler.clear()
+        D.guncelle(idler, "2026-12-12", self.indir, yol=self.yol, bekle=lambda _: None, en_fazla=55)
+        self.assertEqual(self.istekler, [], "aynı gün hak bitti")
+        D.guncelle(idler, "2026-12-13", self.indir, yol=self.yol, bekle=lambda _: None, en_fazla=55)
+        self.assertEqual(self.istekler[0][0], 99, "önce hiç sorulmamışlar (popülerlik sırasıyla)")
+
+    def test_30_gun(self):
+        D.guncelle([2, 4], "2026-11-01", self.indir, yol=self.yol, bekle=lambda _: None)
+        self.istekler.clear()
+        D.guncelle([2, 4], "2026-11-30", self.indir, yol=self.yol, bekle=lambda _: None)
+        self.assertEqual(self.istekler, [])
+        D.guncelle([2, 4], "2026-12-01", self.indir, yol=self.yol, bekle=lambda _: None)
+        self.assertEqual(self.istekler, [[2, 4]])
+
+    def test_yayinda(self):
+        yayin = {o["id"]: o for o in json.load(open(os.path.join(KOK, "yayin", "oyunlar.json"), encoding="utf-8"))}
+        self.assertIn("/2807960/", yayin[2807960]["dikey"])
+        self.assertTrue(yayin[2807960]["dikey"].split("?")[0].endswith("/library_capsule.jpg"))
+        self.assertNotIn("dikey", yayin[730])                                # varsayılan adres doğru
+        for o in yayin.values():
+            if "dikey" in o:
+                self.assertNotEqual(o["dikey"], D.VARSAYILAN.format(o["id"]))
+
+
+class IgdbKapak(unittest.TestCase):
+    def test_kapaksizlar_ve_duzeltmeye_yazma(self):
+        d = tempfile.mkdtemp()
+        elle, duz = os.path.join(d, "elle.json"), os.path.join(d, "duz.json")
+        json.dump([{"appid": -1, "kapak": "https://a"}, {"appid": -5}, {"appid": -8}], open(elle, "w"))
+        json.dump({"aciklama": "x", "elle": {"-8": "https://hsr"}, "cozulen": {"1": "u"}}, open(duz, "w"))
+        eksik = igdb_kapak.kapaksizlar({-1: "Valorant", -5: "Genshin Impact", -8: "Honkai: Star Rail"}, elle, duz)
+        self.assertEqual(eksik, {-5: "Genshin Impact"})
+        n = igdb_kapak.duzeltmeye_yaz({"-5": {"ad": "Genshin Impact", "kapak": "https://g"},
+                                       "-1": {"ad": "VALORANT", "kapak": "https://v2"}}, eksik, duz)
+        self.assertEqual(n, 1)
+        v = json.load(open(duz, encoding="utf-8"))
+        self.assertEqual(v["elle"], {"-8": "https://hsr", "-5": "https://g"})
+        self.assertEqual(v["cozulen"], {"1": "u"})
+
+    def test_gercek_durum(self):
+        self.assertEqual(set(igdb_kapak.kapaksizlar()), {-5, -8})
+
+
+if __name__ == "__main__":
+    unittest.main()

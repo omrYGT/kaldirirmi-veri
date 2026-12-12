@@ -31,6 +31,9 @@ Ne yapar?
      önce bugün eklenen oyunlar).
  11. yayin/uygulama.json'daki en yeni sürümün duyurusu data/duyurular.json'da yoksa data/surum_notlari.json'daki
      metinle ekler (motor/surum_duyurusu.py; haberlerden önce, böylece aynı çalıştırmada çevrilir).
+ 12. Steam'den her oyunun gerçek dikey kapak (library_capsule, 600x900) adresini sorar; varsayılan adresten farklıysa
+     yayin/oyunlar.json'a "dikey" olarak yazılır (motor/steam_dikey.py, data/steam_dikey.json: günde en fazla 300
+     oyun, 30 günde bir yenilenir, popüler oyunlar önce).
 """
 import datetime
 import difflib
@@ -54,6 +57,7 @@ import parca_uret  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
+import steam_dikey  # noqa: E402
 import surum_duyurusu  # noqa: E402
 import steam_veri as S  # noqa: E402
 import uygulama_verisi  # noqa: E402
@@ -446,6 +450,16 @@ def main():
         steam_satiri = f"- Steam inceleme / mod bilgisi: alınamadı ({e})"
 
     try:
+        # Popüler oyunlar önce: bir önceki listenin sırası, ardından bugün eklenenler
+        onceki = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
+        idler = [o["id"] for o in onceki] + [g["appid"] for g in oku(GUNLUK, [])]
+        dk = steam_dikey.guncelle(idler, bugun, lambda u: S.indir(u, deneme=2))
+        dikey_satiri = (f"- Dikey kapak: {dk['yeni']} oyun soruldu, varsayılandan farklı adresi olan: {dk['farkli']}, "
+                        f"sırada bekleyen: {dk['bekleyen']}" + (f", {dk['hata']} hata" if dk["hata"] else ""))
+    except Exception as e:  # noqa: BLE001 - dikey kapak oyun listesini durdurmamalı
+        dikey_satiri = f"- Dikey kapak: alınamadı ({e})"
+
+    try:
         # Yeni oyunlar önce (bugün eklenenler), ardından bir önceki listenin popülerlik sırası
         onceki = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
         yeniler = sorted(oku(GUNLUK, []), key=lambda g: str(g.get("eklenme") or ""), reverse=True)
@@ -539,6 +553,7 @@ def main():
         yt_olc_satiri,
         steam_satiri,
         etiket_satiri,
+        dikey_satiri,
         pcgw_satiri,
         surum_satiri,
         haber_satiri,

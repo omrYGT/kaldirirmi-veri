@@ -8,10 +8,16 @@ Türkçe ve İngilizce sayfalar üretir:
   /ekran-karti/<ad>/     kart sayfası: kaç oyunu rahat oynatır, popüler oyunlarda FPS
   /en/...                aynıları İngilizce (/en/game/<ad>/, /en/gpu/<ad>/)
   sitemap.xml, robots.txt, ara.json (arama listesi), 404.html
+Adresler ™ ® © işaretsiz üretilir. İşaretli addan üretilmiş eski adreslere (data/site_eski_adresler.json) yeni
+adrese yönlendiren küçük sayfa konur (meta refresh + canonical); site haritasında yalnız yeni adresler olur.
+Site haritasındaki lastmod: sayfanın içeriği (alt bilgideki tarih hariç) değişmediyse önceki tarih korunur. Önceki
+tarihler ve içerik özetleri yayındaki sitenin sayfa_durum.json dosyasından okunur (site her seferinde sıfırdan
+üretildiği ve site işi depoya yazamadığı için); okunamazsa bütün sayfalar bugünün tarihini alır.
 Ayarlar: data/site.json. Kullanım: python site/uret.py [çıktı_klasörü]   (varsayılan: _site)
 Hiçbir dış kaynak (yazı tipi, analiz, reklam) yüklenmez.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -19,10 +25,14 @@ import re
 import shutil
 import sys
 import unicodedata
+import urllib.request
 from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fps_motoru as F  # noqa: E402
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "motor"))
+import gorunen_ad  # noqa: E402
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POPULER_OYUN = 150      # kart sayfalarında listelenen oyun sayısı
@@ -162,7 +172,8 @@ s.innerHTML=b.length?'<ul class="izgara">'+b.map(function(x){return '<li><a href
 
 
 def slug(ad):
-    t = ad.replace("ı", "i").replace("İ", "I").replace("&", " and ")
+    # ™ ® © NFKD'den önce atılır; yoksa "™" -> "tm" olur ("battlefieldtm-6")
+    t = gorunen_ad.temizle(ad).replace("ı", "i").replace("İ", "I").replace("&", " and ")
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
@@ -242,6 +253,67 @@ class Site:
                                  "pc": F.pc_olustur(g, cpu, self.ayar["ram"], g.get("watt"))})
         self.bugun = datetime.date.today().isoformat()
         self.sayfalar = []   # (tr_yol, en_yol) site haritası için
+        self.ozetler = {}    # yol -> içerik özeti (alt bilgideki tarih hariç); lastmod için
+        self.yonlendirme = 0
+
+    # ---------------------------------------------------------- eski adresler ve lastmod
+    def eski_adresler(self):
+        """data/site_eski_adresler.json: {"oyun": {"eski-adres": oyun_id}}"""
+        yol = os.path.join(KOK, "data", "site_eski_adresler.json")
+        try:
+            veri = json.load(open(yol, encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        return {s: i for s, i in (veri.get("oyun") or {}).items() if isinstance(s, str) and isinstance(i, int)}
+
+    def yonlendirme_sayfasi(self, hedef):
+        h = e(self.tam(hedef))
+        return (f'<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>{h}</title>'
+                f'<link rel="canonical" href="{h}">'
+                f'<meta http-equiv="refresh" content="0; url={h}"></head>'
+                f'<body><a href="{h}">{h}</a></body></html>')
+
+    def yonlendirmeleri_yaz(self):
+        """Eski (işaretli addan üretilmiş) oyun adreslerine yeni adrese giden sayfa. Döndürür: yazılan eski adres sayısı."""
+        id_slug = {o["id"]: o["_slug"] for o in self.oyunlar}
+        guncel = set(id_slug.values())
+        sayi = 0
+        for eski, oyun_id in sorted(self.eski_adresler().items()):
+            yeni = id_slug.get(oyun_id)
+            if not yeni or eski == yeni or eski in guncel:
+                continue
+            for dil in DILLER:
+                m = M[dil]
+                self.yaz(self.yol(dil, m["oyun_yol"], eski), self.yonlendirme_sayfasi(self.yol(dil, m["oyun_yol"], yeni)))
+            sayi += 1
+        self.yonlendirme = sayi
+        return sayi
+
+    def ozet(self, icerik):
+        return hashlib.sha1(icerik.replace(self.bugun, "").encode("utf-8")).hexdigest()[:16]
+
+    def onceki_durum(self, okuyucu=None):
+        """Yayındaki sitenin sayfa_durum.json'u: {"yol": {"h": özet, "t": "2026-12-01"}}. Okunamazsa {}."""
+        def oku():
+            req = urllib.request.Request(f"{self.url}/sayfa_durum.json", headers={"User-Agent": "KaldirirMi-Site/1.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8"))
+        try:
+            veri = (okuyucu or oku)()
+        except Exception as hata:  # noqa: BLE001 - ilk yayında ya da site kapalıyken bütün sayfalar bugünü alır
+            print(f"uyarı: önceki sayfa_durum.json okunamadı ({hata}); lastmod bugün")
+            return {}
+        return veri if isinstance(veri, dict) else {}
+
+    def lastmod_hesapla(self, onceki):
+        """{yol: lastmod}; içerik özeti öncekiyle aynıysa önceki tarih, değilse bugün."""
+        sonuc = {}
+        for yol, h in self.ozetler.items():
+            k = onceki.get(yol)
+            ayni = isinstance(k, dict) and k.get("h") == h and isinstance(k.get("t"), str) \
+                and re.fullmatch(r"\d{4}-\d{2}-\d{2}", k["t"]) and k["t"] <= self.bugun
+            sonuc[yol] = k["t"] if ayni else self.bugun
+        return sonuc
 
     # ---------------------------------------------------------- yardımcılar
     def yol(self, dil, *parcalar):
@@ -258,6 +330,7 @@ class Site:
         os.makedirs(os.path.dirname(dosya), exist_ok=True)
         with open(dosya, "w", encoding="utf-8") as f:
             f.write(icerik)
+        self.ozetler[yol] = self.ozet(icerik)
 
     def magaza(self, dil):
         m = M[dil]
@@ -453,7 +526,7 @@ class Site:
         return yol, diger_yol, self.sayfa(dil, yol, diger_yol, m["ana_baslik"], m["ana_aciklama"].format(n=n), govde, ld)
 
     # ---------------------------------------------------------- hepsi
-    def uret(self):
+    def uret(self, onceki_okuyucu=None):
         if os.path.exists(self.cikti):
             shutil.rmtree(self.cikti)
         os.makedirs(self.cikti)
@@ -496,26 +569,34 @@ class Site:
             "en", self.yol("en"), self.yol("tr"), m["bulunamadi"], m["bulunamadi"],
             f'<h1>{m["bulunamadi"]} · {M["tr"]["bulunamadi"]}</h1><p><a href="{self.yol("tr")}">Kaldırır Mı?</a> · '
             f'<a href="{self.yol("en")}">Will It Run?</a></p>'))
-        self.site_haritasi()
+        self.yonlendirmeleri_yaz()
+        self.site_haritasi(self.lastmod_hesapla(self.onceki_durum(onceki_okuyucu)))
         with open(os.path.join(self.cikti, "robots.txt"), "w", encoding="utf-8") as f:
             f.write(f"User-agent: *\nAllow: /\nSitemap: {self.url}/sitemap.xml\n")
         print(f"Site üretildi: {sayfa_sayisi + 2} sayfa ({len(self.oyunlar)} oyun x 2 dil, "
-              f"{len(self.kartlar)} kart x 2 dil) -> {self.cikti}")
+              f"{len(self.kartlar)} kart x 2 dil), eski adres yönlendirmesi: {self.yonlendirme} -> {self.cikti}")
         return sayfa_sayisi + 2
 
-    def site_haritasi(self):
+    def site_haritasi(self, lastmod=None):
+        lastmod = lastmod or {}
         satirlar = ['<?xml version="1.0" encoding="UTF-8"?>',
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                     'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
         for tr_yol, en_yol, oncelik in self.sayfalar:
             for yol in (tr_yol, en_yol):
                 satirlar.append(
-                    f"<url><loc>{e(self.tam(yol))}</loc><lastmod>{self.bugun}</lastmod><priority>{oncelik}</priority>"
+                    f"<url><loc>{e(self.tam(yol))}</loc><lastmod>{lastmod.get(yol, self.bugun)}</lastmod>"
+                    f"<priority>{oncelik}</priority>"
                     f'<xhtml:link rel="alternate" hreflang="tr" href="{e(self.tam(tr_yol))}"/>'
                     f'<xhtml:link rel="alternate" hreflang="en" href="{e(self.tam(en_yol))}"/></url>')
         satirlar.append("</urlset>")
         with open(os.path.join(self.cikti, "sitemap.xml"), "w", encoding="utf-8") as f:
             f.write("\n".join(satirlar))
+        # sonraki üretim için: haritadaki sayfaların içerik özeti ve lastmod'u
+        durum = {yol: {"h": self.ozetler[yol], "t": lastmod.get(yol, self.bugun)}
+                 for tr_yol, en_yol, _ in self.sayfalar for yol in (tr_yol, en_yol) if yol in self.ozetler}
+        with open(os.path.join(self.cikti, "sayfa_durum.json"), "w", encoding="utf-8") as f:
+            json.dump(durum, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
 if __name__ == "__main__":

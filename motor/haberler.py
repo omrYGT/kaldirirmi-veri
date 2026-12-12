@@ -52,6 +52,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gorunen_ad  # noqa: E402
+
 SEMA = 1  # 0.7.0 uygulaması sema 1 dışını reddeder; "diller"/"orijinal" eklemeleri geriye uyumlu, o yüzden 1 kalıyor
 USER_AGENT = "KaldirirMi-veri/1.0 (+https://github.com/omrYGT/kaldirirmi-veri)"
 EN_FAZLA_HABER = 120
@@ -858,6 +861,9 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
             time.sleep(bekle)
 
     haberler = birlestir(eski, yeni, simdi)
+    for h in haberler:   # kaynak (oyun adı) görünen addır: ™ ® © yok (eski günlerden kalan haberler dahil)
+        if isinstance(h.get("kaynak"), str):
+            h["kaynak"] = gorunen_ad.temizle(h["kaynak"])
     klasor = os.path.join(cikti, "haber")
     detaylar = detay_dosyalari(haberler, klasor, oyunlar)
     ist = {}

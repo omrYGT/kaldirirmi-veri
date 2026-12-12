@@ -29,6 +29,8 @@ import kanit  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
+import gorunen_ad  # noqa: E402
+import steam_dikey  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 
 KOK = os.path.join(os.path.dirname(__file__), "..")
@@ -241,6 +243,8 @@ def main(cikti=None):
     steam_bilgi = steam_ek.bilgiler()
     # Steam kullanıcı etiketleri (benzer oyun önerileri; motor/steam_etiket.py, data/steam_etiket.json)
     steam_etiketleri = steam_etiket.etiketler()
+    # Gerçek dikey kapak adresi, yalnız varsayılan library_600x900.jpg adresinden farklıysa (motor/steam_dikey.py)
+    dikey_adresler = steam_dikey.adresler()
 
     out = []
     # Gereksinimlerde tanınmayan ya da formülle tahmin edilen parçalar ve hiç okunamayan gereksinimler (günlük rapor)
@@ -279,7 +283,8 @@ def main(cikti=None):
         if pop is None:
             pop = g.get('pop')
         out.append({
-            'id': g['appid'], 'ad': g['ad'], 'ucretsiz': g['ucretsiz'],
+            # Görünen ad: ™ ® © ve fazla boşluk yok (ham ad data/'da kalır; eşleştirmeler onu kullanır)
+            'id': g['appid'], 'ad': gorunen_ad.temizle(g['ad']), 'ucretsiz': g['ucretsiz'],
             '_pop': pop if pop is not None else -1, '_steamSira': i,
             # "Bağımsız" (Indie) çoğu oyunda var, o yüzden sadece başka türü olmayan oyunlarda yazılır
             'tur': [TR[t] for t in g['turler'] if t in TR and t != 'Indie'][:2]
@@ -315,6 +320,8 @@ def main(cikti=None):
         etk = steam_etiket.secilen(g['etiket']) if g.get('etiket') else steam_etiketleri.get(str(g['appid']))
         if etk:
             out[-1]['etiket'] = etk
+        if dikey_adresler.get(str(g['appid'])):
+            out[-1]['dikey'] = dikey_adresler[str(g['appid'])]
         dep = depolama_bilgisi(g['gereksinim'])
         if dep:   # 0.9.0+: {"gb": 70, "ssd": "gerekli" | "onerilen"} — oyun sayfasında "SSD gerekli" etiketi
             out[-1]['depolama'] = dep
