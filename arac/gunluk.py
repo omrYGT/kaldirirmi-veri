@@ -29,6 +29,8 @@ Ne yapar?
  10. SteamSpy'dan Steam kullanıcı etiketlerini sorar (benzer oyun önerileri; motor/steam_etiket.py,
      data/steam_etiket.json önbelleği: saniyede en fazla 1 istek, günde en fazla 300 oyun, 30 günde bir yenilenir,
      önce bugün eklenen oyunlar).
+ 11. yayin/uygulama.json'daki en yeni sürümün duyurusu data/duyurular.json'da yoksa data/surum_notlari.json'daki
+     metinle ekler (motor/surum_duyurusu.py; haberlerden önce, böylece aynı çalıştırmada çevrilir).
 """
 import datetime
 import difflib
@@ -52,6 +54,7 @@ import parca_uret  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
+import surum_duyurusu  # noqa: E402
 import steam_veri as S  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
@@ -493,6 +496,11 @@ def main():
     taninmayan_yeni = [x["ad"] for x in rapor["parcalar"] if x["durum"] == "taninmadi" and x["yeni"]]
 
     try:
+        surum_satiri = surum_duyurusu.rapor_satiri(surum_duyurusu.surum_duyurusu_ekle(bugun))
+    except Exception as e:  # noqa: BLE001 - sürüm duyurusu haberleri durdurmamalı
+        surum_satiri = f"- Sürüm duyurusu: yapılamadı ({e})"
+
+    try:
         haber = haberler.uret(YAYIN)
         haber_satiri = (f"- Haberler: {haber['toplam']} haber (bugün bulunan oyun duyurusu: {haber['oyun']}; "
                         f"sürücü: {haber['surucu'] or 'ulaşılamadı'}; yeni çevrilen metin: {haber['cevrilen']}; "
@@ -532,6 +540,7 @@ def main():
         steam_satiri,
         etiket_satiri,
         pcgw_satiri,
+        surum_satiri,
         haber_satiri,
     ]
     print("\n".join(ozet))

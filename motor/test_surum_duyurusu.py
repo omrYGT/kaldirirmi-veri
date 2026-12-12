@@ -1,0 +1,132 @@
+"""motor/surum_duyurusu.py testleri: python motor/test_surum_duyurusu.py"""
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import haberler  # noqa: E402
+import surum_duyurusu as S  # noqa: E402
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DUYURU_METNI = """{
+ "aciklama": "x",
+ "duyurular": [
+  {"id": "surum-0-9-0", "tarih": "2026-12-04", "baslik": "0.9.0", "ozet": "", "url": ""},
+  {"id": "windows-store", "tarih": "2026-11-30", "baslik": "Store", "ozet": "", "url": ""}
+ ]
+}
+"""
+
+
+class Ortam(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d)
+        self.uyg = os.path.join(self.d, "uygulama.json")
+        self.duy = os.path.join(self.d, "duyurular.json")
+        self.notlar = os.path.join(self.d, "surum_notlari.json")
+        self.durum = os.path.join(self.d, "surum_duyurusu.json")
+        self.uygulama("0.10.1", "0.10.1")
+        with open(self.duy, "w", encoding="utf-8") as f:
+            f.write(DUYURU_METNI)
+        self.not_yaz({"0.10.1": {"baslik": "0.10 yayında", "ozet": "Ekip modu \"x\""}})
+
+    def uygulama(self, android, windows):
+        with open(self.uyg, "w", encoding="utf-8") as f:
+            json.dump({"sema": 1, "android": {"enAz": "0.8.0", "son": android},
+                       "windows": {"enAz": "0.8.0", "son": windows}}, f)
+
+    def not_yaz(self, notlar):
+        with open(self.notlar, "w", encoding="utf-8") as f:
+            json.dump({"aciklama": "", "notlar": notlar}, f, ensure_ascii=False)
+
+    def calistir(self, bugun="2026-12-12"):
+        return S.surum_duyurusu_ekle(bugun, self.uyg, self.duy, self.notlar, self.durum)
+
+    def duyurular(self):
+        return json.load(open(self.duy, encoding="utf-8"))["duyurular"]
+
+
+class Surum(unittest.TestCase):
+    def test_en_yeni_surum_sayisal(self):
+        self.assertEqual(S.en_yeni_surum({"sema": 1, "android": {"son": "0.9.0"}, "windows": {"son": "0.10.1"}}), "0.10.1")
+        self.assertEqual(S.en_yeni_surum({"android": {"son": "0.10.2"}, "windows": {"son": "0.10.10"}}), "0.10.10")
+        self.assertIsNone(S.en_yeni_surum({"sema": 1, "android": {"son": "x"}}))
+        self.assertEqual(S.duyuru_id("0.10.1"), "surum-0-10-1")
+
+
+class Ekleme(Ortam):
+    def test_yoksa_notlardan_eklenir_ve_bicim_korunur(self):
+        r = self.calistir()
+        self.assertEqual(r, {"surum": "0.10.1", "durum": "eklendi"})
+        d = self.duyurular()
+        self.assertEqual(d[0], {"id": "surum-0-10-1", "tarih": "2026-12-12", "baslik": "0.10 yayında",
+                                "ozet": "Ekip modu \"x\"", "url": ""})
+        self.assertEqual(len(d), 3)
+        satirlar = open(self.duy, encoding="utf-8").read().splitlines()
+        self.assertTrue(satirlar[3].startswith('  {"id": "surum-0-10-1"'))   # tek satır, listenin başı
+        self.assertEqual(satirlar[4], DUYURU_METNI.splitlines()[3])         # eski satırlar aynen
+        # ikinci çalıştırma: zaten var
+        self.assertEqual(self.calistir()["durum"], "var")
+        self.assertEqual(len(self.duyurular()), 3)
+
+    def test_iki_platformdan_buyugu(self):
+        self.uygulama("0.10.1", "0.9.0")
+        self.assertEqual(self.calistir()["surum"], "0.10.1")
+
+    def test_not_yoksa_eklenmez_uyari(self):
+        self.uygulama("0.10.2", "0.10.2")
+        r = self.calistir()
+        self.assertEqual(r, {"surum": "0.10.2", "durum": "not_eksik"})
+        self.assertEqual(len(self.duyurular()), 2)
+        self.assertIn("Sürüm notu eksik: 0.10.2", S.rapor_satiri(r))
+
+    def test_elle_silinen_tekrar_eklenmez(self):
+        self.assertEqual(self.calistir()["durum"], "eklendi")
+        with open(self.duy, "w", encoding="utf-8") as f:
+            f.write(DUYURU_METNI)                                      # elle silindi
+        r = self.calistir()
+        self.assertEqual(r["durum"], "silinmis")
+        self.assertEqual(len(self.duyurular()), 2)
+
+    def test_elle_yazilan_duyuru_gorulmus_sayilir(self):
+        S.duyuru_ekle({"id": "surum-0-10-1", "tarih": "2026-12-09", "baslik": "elle", "ozet": "", "url": ""}, self.duy)
+        self.assertEqual(self.calistir()["durum"], "var")
+        self.assertEqual(json.load(open(self.durum))["gorulen"], ["0.9.0", "0.10.1"])
+        with open(self.duy, "w", encoding="utf-8") as f:
+            f.write(DUYURU_METNI)
+        self.assertEqual(self.calistir()["durum"], "silinmis")
+
+    def test_bos_liste_ve_haberler_okur(self):
+        with open(self.duy, "w", encoding="utf-8") as f:
+            f.write('{\n "duyurular": [\n ]\n}\n')
+        self.assertEqual(self.calistir()["durum"], "eklendi")
+        h = haberler.elle_duyurular(simdi=1765497600 + 86400, yol=self.duy)   # 2026-12-13
+        self.assertEqual([x["id"] for x in h], ["duyuru-surum-0-10-1"])
+        self.assertEqual(h[0]["diller"], {"tr": {"baslik": "0.10 yayında", "ozet": "Ekip modu \"x\""}})
+
+
+class GercekDosyalar(unittest.TestCase):
+    def test_uygulama_json(self):
+        u = json.load(open(os.path.join(KOK, "yayin", "uygulama.json"), encoding="utf-8"))
+        self.assertEqual(set(u), {"sema", "android", "windows"})
+        for p in ("android", "windows"):
+            self.assertEqual(u[p], {"enAz": "0.8.0", "son": "0.10.1"})
+
+    def test_0_10_1_duyurusu_ve_notu(self):
+        d = json.load(open(os.path.join(KOK, "data", "duyurular.json"), encoding="utf-8"))["duyurular"]
+        k = next(x for x in d if x["id"] == "surum-0-10-1")
+        self.assertEqual((k["tarih"], k["url"]), ("2026-12-09", ""))
+        self.assertEqual(k["baslik"], "0.10 yayında: Ekip modu, Steam'den içe aktarma ve fazlası")
+        self.assertTrue(k["ozet"].startswith("Ekip moduyla arkadaşlarınla"))
+        notlar = json.load(open(os.path.join(KOK, "data", "surum_notlari.json"), encoding="utf-8"))["notlar"]
+        self.assertNotIn("0.10.2", notlar)
+        self.assertEqual(notlar["0.10.1"]["baslik"], k["baslik"])
+
+
+if __name__ == "__main__":
+    unittest.main()
