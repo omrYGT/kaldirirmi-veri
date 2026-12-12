@@ -26,6 +26,9 @@ Ne yapar?
      oyun listesi yine de güncellenir.
   9. Steam'den olumlu inceleme oranı, inceleme sayısı ve oyun modlarını (tek / çok oyunculu, co-op) sorar
      (motor/steam_ek.py, data/steam_ek.json önbelleği: günde en fazla 2000 oyun, 30 günde bir yenilenir).
+ 10. SteamSpy'dan Steam kullanıcı etiketlerini sorar (benzer oyun önerileri; motor/steam_etiket.py,
+     data/steam_etiket.json önbelleği: saniyede en fazla 1 istek, günde en fazla 300 oyun, 30 günde bir yenilenir,
+     önce bugün eklenen oyunlar).
 """
 import datetime
 import difflib
@@ -48,6 +51,7 @@ import olcekleme_eslestir  # noqa: E402
 import parca_uret  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
+import steam_etiket  # noqa: E402
 import steam_veri as S  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
@@ -439,6 +443,17 @@ def main():
         steam_satiri = f"- Steam inceleme / mod bilgisi: alınamadı ({e})"
 
     try:
+        # Yeni oyunlar önce (bugün eklenenler), ardından bir önceki listenin popülerlik sırası
+        onceki = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
+        yeniler = sorted(oku(GUNLUK, []), key=lambda g: str(g.get("eklenme") or ""), reverse=True)
+        idler = [g["appid"] for g in yeniler] + [o["id"] for o in onceki]
+        et = steam_etiket.guncelle(idler, bugun)
+        etiket_satiri = (f"- Steam etiketleri: {et['yeni']} oyun güncellendi, kalan {et['bekleyen']}"
+                         + (f" ({et['hata']} hata, yarın yeniden)" if et["hata"] else ""))
+    except Exception as e:  # noqa: BLE001 - etiketler oyun listesini durdurmamalı
+        etiket_satiri = f"- Steam etiketleri: alınamadı ({e})"
+
+    try:
         onceki_oyunlar = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
         bilinen_idler = {o["id"] for o in onceki_oyunlar}
         for g in oku(GUNLUK, []):
@@ -515,6 +530,7 @@ def main():
         lap_satiri,
         yt_olc_satiri,
         steam_satiri,
+        etiket_satiri,
         pcgw_satiri,
         haber_satiri,
     ]

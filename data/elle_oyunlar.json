@@ -19,7 +19,17 @@
     "ham": "Recommended:\nProcessor: Intel Core i3-4150 / AMD Ryzen 3 1200\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GT 730 / AMD Radeon R7 240 (1 GB VRAM)"
    }
   },
-  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod8u8.jpg"
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod8u8.jpg",
+  "etiket": [
+   "FPS",
+   "Shooter",
+   "Tactical",
+   "Competitive",
+   "Hero Shooter",
+   "Team-Based",
+   "PvP",
+   "e-sports"
+  ]
  },
  {
   "appid": -2,
@@ -42,7 +52,17 @@
     "ham": "Recommended:\nProcessor: Intel Core i5-8250U / AMD Ryzen 3 1200\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 560 / AMD Radeon HD 6950 / Intel UHD Graphics 630 (2 GB VRAM)"
    }
   },
-  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc99o.jpg"
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc99o.jpg",
+  "etiket": [
+   "MOBA",
+   "Strategy",
+   "Competitive",
+   "Team-Based",
+   "PvP",
+   "e-sports",
+   "Fantasy",
+   "Top-Down"
+  ]
  },
  {
   "appid": -3,
@@ -64,7 +84,17 @@
     "ham": "Recommended:\nProcessor: Intel Core i5-7300U / AMD Ryzen 3 3300U\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 960 / AMD Radeon R9 280 (2 GB VRAM)"
    }
   },
-  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coda0c.jpg"
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coda0c.jpg",
+  "etiket": [
+   "Battle Royale",
+   "Shooter",
+   "Third-Person Shooter",
+   "Building",
+   "PvP",
+   "Survival",
+   "Competitive",
+   "Funny"
+  ]
  },
  {
   "appid": -4,
@@ -97,7 +127,17 @@
    "de": "Diese Seite gilt für aktuelle Versionen (1.18 – 26.x). Für 1.8.9, 1.12 – 1.17 und Spielen mit Shadern gibt es eigene Seiten. Minecraft hat keine Voreinstellungen wie Niedrig/Mittel/Hoch. Die Einstellungen hier entsprechen ungefähr: Niedrig = 8 Chunks Sichtweite + Schnelle Grafik (Fast), Mittel = 12 Chunks + Schnell, Hoch = 12 Chunks + Schön (Fancy), Ultra = 16 Chunks oder mehr + Schön.",
    "fr": "Cette page concerne les versions actuelles (1.18 – 26.x). Il existe des pages séparées pour 1.8.9, 1.12 – 1.17 et le jeu avec shaders. Minecraft n'a pas de préréglages Bas/Moyen/Élevé. Les réglages indiqués ici correspondent à peu près à : Bas = 8 chunks de distance d'affichage + graphismes Rapides (Fast), Moyen = 12 chunks + Rapides, Élevé = 12 chunks + Détaillés (Fancy), Ultra = 16 chunks ou plus + Détaillés.",
    "ru": "Эта страница — для актуальных версий (1.18 – 26.x). Для 1.8.9, 1.12 – 1.17 и игры с шейдерами есть отдельные страницы. В Minecraft нет готовых пресетов «Низкие/Средние/Высокие». Настройки здесь примерно соответствуют: Низкие = прорисовка 8 чанков + быстрая графика (Fast), Средние = 12 чанков + быстрая, Высокие = 12 чанков + детальная (Fancy), Ультра = 16 чанков и больше + детальная."
-  }
+  },
+  "etiket": [
+   "Sandbox",
+   "Survival",
+   "Open World",
+   "Crafting",
+   "Building",
+   "Exploration",
+   "Procedural Generation",
+   "Co-op"
+  ]
  },
  {
   "appid": -11,
@@ -137,7 +177,17 @@
    "de": "Die leichteste Version, die auf PvP-Servern wie Hypixel am häufigsten genutzt wird. Die offiziellen Systemanforderungen gelten für die aktuelle Version. Die Schätzungen auf dieser Seite sind grob an den Versionsunterschied angepasst und werden mit jeder FPS-Meldung genauer. Minecraft hat keine Voreinstellungen wie Niedrig/Mittel/Hoch. Die Einstellungen hier entsprechen ungefähr: Niedrig = 8 Chunks Sichtweite + Schnelle Grafik (Fast), Mittel = 12 Chunks + Schnell, Hoch = 12 Chunks + Schön (Fancy), Ultra = 16 Chunks oder mehr + Schön.",
    "fr": "La version la plus légère, la plus utilisée sur les serveurs PvP comme Hypixel. La configuration requise officielle concerne la version actuelle. Les estimations de cette page sont ajustées approximativement à la différence de version et s'amélioreront avec les rapports de FPS. Minecraft n'a pas de préréglages Bas/Moyen/Élevé. Les réglages indiqués ici correspondent à peu près à : Bas = 8 chunks de distance d'affichage + graphismes Rapides (Fast), Moyen = 12 chunks + Rapides, Élevé = 12 chunks + Détaillés (Fancy), Ultra = 16 chunks ou plus + Détaillés.",
    "ru": "Самая лёгкая версия, чаще всего используемая на PvP-серверах вроде Hypixel. Официальные системные требования указаны для текущей версии. Оценки на этой странице примерно скорректированы с учётом разницы версий и будут уточняться по мере поступления отчётов о FPS. В Minecraft нет готовых пресетов «Низкие/Средние/Высокие». Настройки здесь примерно соответствуют: Низкие = прорисовка 8 чанков + быстрая графика (Fast), Средние = 12 чанков + быстрая, Высокие = 12 чанков + детальная (Fancy), Ультра = 16 чанков и больше + детальная."
-  }
+  },
+  "etiket": [
+   "PvP",
+   "Sandbox",
+   "Competitive",
+   "Survival",
+   "Crafting",
+   "Building",
+   "Open World",
+   "First-Person"
+  ]
  },
  {
   "appid": -12,
@@ -178,7 +228,17 @@
    "de": "Versionen, die von Modpacks viel genutzt werden, etwa 1.12.2 und 1.16.5. Diese Seite gilt für Spielen ohne oder mit wenigen Mods; große Modpacks können die FPS stark senken. Die offiziellen Systemanforderungen gelten für die aktuelle Version. Die Schätzungen auf dieser Seite sind grob an den Versionsunterschied angepasst und werden mit jeder FPS-Meldung genauer. Minecraft hat keine Voreinstellungen wie Niedrig/Mittel/Hoch. Die Einstellungen hier entsprechen ungefähr: Niedrig = 8 Chunks Sichtweite + Schnelle Grafik (Fast), Mittel = 12 Chunks + Schnell, Hoch = 12 Chunks + Schön (Fancy), Ultra = 16 Chunks oder mehr + Schön.",
    "fr": "Versions très utilisées par les modpacks, comme 1.12.2 et 1.16.5. Cette page concerne le jeu sans mods ou avec peu de mods ; les gros modpacks peuvent faire beaucoup baisser les FPS. La configuration requise officielle concerne la version actuelle. Les estimations de cette page sont ajustées approximativement à la différence de version et s'amélioreront avec les rapports de FPS. Minecraft n'a pas de préréglages Bas/Moyen/Élevé. Les réglages indiqués ici correspondent à peu près à : Bas = 8 chunks de distance d'affichage + graphismes Rapides (Fast), Moyen = 12 chunks + Rapides, Élevé = 12 chunks + Détaillés (Fancy), Ultra = 16 chunks ou plus + Détaillés.",
    "ru": "Версии, которые часто используют сборки модов, например 1.12.2 и 1.16.5. Эта страница — для игры без модов или с лёгкими модами; большие сборки могут сильно снизить FPS. Официальные системные требования указаны для текущей версии. Оценки на этой странице примерно скорректированы с учётом разницы версий и будут уточняться по мере поступления отчётов о FPS. В Minecraft нет готовых пресетов «Низкие/Средние/Высокие». Настройки здесь примерно соответствуют: Низкие = прорисовка 8 чанков + быстрая графика (Fast), Средние = 12 чанков + быстрая, Высокие = 12 чанков + детальная (Fancy), Ультра = 16 чанков и больше + детальная."
-  }
+  },
+  "etiket": [
+   "Sandbox",
+   "Survival",
+   "Crafting",
+   "Building",
+   "Open World",
+   "Exploration",
+   "Automation",
+   "Co-op"
+  ]
  },
  {
   "appid": -13,
@@ -217,7 +277,17 @@
    "de": "Aktuelle Version mit einem beliebten Shaderpack wie Complementary oder BSL (mittlere Einstellungen). Shader belasten die Grafikkarte stark; bei schweren Shaderpacks sinken die FPS noch weiter. Die offiziellen Systemanforderungen gelten für die aktuelle Version. Die Schätzungen auf dieser Seite sind grob an den Versionsunterschied angepasst und werden mit jeder FPS-Meldung genauer. Minecraft hat keine Voreinstellungen wie Niedrig/Mittel/Hoch. Die Einstellungen hier entsprechen ungefähr: Niedrig = 8 Chunks Sichtweite + Schnelle Grafik (Fast), Mittel = 12 Chunks + Schnell, Hoch = 12 Chunks + Schön (Fancy), Ultra = 16 Chunks oder mehr + Schön.",
    "fr": "Version actuelle avec un pack de shaders populaire comme Complementary ou BSL (en réglages moyens). Les shaders sollicitent fortement la carte graphique ; avec des packs lourds, les FPS baissent encore plus. La configuration requise officielle concerne la version actuelle. Les estimations de cette page sont ajustées approximativement à la différence de version et s'amélioreront avec les rapports de FPS. Minecraft n'a pas de préréglages Bas/Moyen/Élevé. Les réglages indiqués ici correspondent à peu près à : Bas = 8 chunks de distance d'affichage + graphismes Rapides (Fast), Moyen = 12 chunks + Rapides, Élevé = 12 chunks + Détaillés (Fancy), Ultra = 16 chunks ou plus + Détaillés.",
    "ru": "Актуальная версия с популярным набором шейдеров, например Complementary или BSL (на средних настройках). Шейдеры сильно нагружают видеокарту; с тяжёлыми наборами FPS падает ещё больше. Официальные системные требования указаны для текущей версии. Оценки на этой странице примерно скорректированы с учётом разницы версий и будут уточняться по мере поступления отчётов о FPS. В Minecraft нет готовых пресетов «Низкие/Средние/Высокие». Настройки здесь примерно соответствуют: Низкие = прорисовка 8 чанков + быстрая графика (Fast), Средние = 12 чанков + быстрая, Высокие = 12 чанков + детальная (Fancy), Ультра = 16 чанков и больше + детальная."
-  }
+  },
+  "etiket": [
+   "Sandbox",
+   "Survival",
+   "Open World",
+   "Exploration",
+   "Building",
+   "Crafting",
+   "Atmospheric",
+   "Co-op"
+  ]
  },
  {
   "appid": -10,
@@ -251,7 +321,17 @@
    "de": "Auch Bedrock hat keine Voreinstellungen wie Niedrig/Mittel/Hoch. Die Einstellungen hier entsprechen ungefähr: Niedrig = 8 Chunks Sichtweite + schöne Grafik (Fancy) aus, Mittel = 12 Chunks + schöne Grafik aus, Hoch = 12 Chunks + schöne Grafik an, Ultra = 16 Chunks oder mehr + schöne Grafik an.",
    "fr": "Bedrock n'a pas non plus de préréglages Bas/Moyen/Élevé. Les réglages indiqués ici correspondent à peu près à : Bas = 8 chunks de distance d'affichage + graphismes détaillés (Fancy) désactivés, Moyen = 12 chunks + détaillés désactivés, Élevé = 12 chunks + détaillés activés, Ultra = 16 chunks ou plus + détaillés activés.",
    "ru": "В Bedrock тоже нет пресетов «Низкие/Средние/Высокие». Настройки здесь примерно соответствуют: Низкие = прорисовка 8 чанков + детальная графика (Fancy) выкл., Средние = 12 чанков + детальная выкл., Высокие = 12 чанков + детальная вкл., Ультра = 16 чанков и больше + детальная вкл."
-  }
+  },
+  "etiket": [
+   "Sandbox",
+   "Survival",
+   "Open World",
+   "Crafting",
+   "Building",
+   "Exploration",
+   "Procedural Generation",
+   "Co-op"
+  ]
  },
  {
   "appid": -5,
@@ -273,7 +353,17 @@
    "onerilen": {
     "ham": "Recommended:\nProcessor: Intel Core i7-7700 / AMD Ryzen 5 5600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB"
    }
-  }
+  },
+  "etiket": [
+   "Open World",
+   "Action RPG",
+   "Anime",
+   "Gacha",
+   "Exploration",
+   "Fantasy",
+   "Character Action Game",
+   "Co-op"
+  ]
  },
  {
   "appid": -6,
@@ -294,7 +384,17 @@
     "ham": ""
    }
   },
-  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cociyw.jpg"
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cociyw.jpg",
+  "etiket": [
+   "Sandbox",
+   "Building",
+   "Online Co-Op",
+   "Platformer",
+   "Simulation",
+   "Cute",
+   "PvP",
+   "Character Customization"
+  ]
  },
  {
   "appid": -7,
@@ -317,7 +417,17 @@
     "ham": "Recommended:\nProcessor: Intel Core Ultra 7 265K / AMD Ryzen 7 9700X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 4060 / AMD Radeon RX 7600 (8 GB VRAM)"
    }
   },
-  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l7z.jpg"
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l7z.jpg",
+  "etiket": [
+   "MMORPG",
+   "RPG",
+   "Fantasy",
+   "Open World",
+   "Online Co-Op",
+   "PvP",
+   "PvE",
+   "Exploration"
+  ]
  },
  {
   "appid": -8,
@@ -340,7 +450,17 @@
    "onerilen": {
     "ham": "Recommended:\nProcessor: Intel Core i7-7700\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB"
    }
-  }
+  },
+  "etiket": [
+   "Turn-Based Combat",
+   "RPG",
+   "Anime",
+   "Gacha",
+   "Sci-fi",
+   "Story Rich",
+   "Strategy",
+   "Fantasy"
+  ]
  },
  {
   "appid": -9,
@@ -363,7 +483,17 @@
     "ham": "Recommended:\nProcessor: Intel Core i7-10700\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1660"
    }
   },
-  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocnek.jpg"
+  "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocnek.jpg",
+  "etiket": [
+   "Action RPG",
+   "Hack and Slash",
+   "Anime",
+   "Gacha",
+   "Character Action Game",
+   "Urban",
+   "Sci-fi",
+   "Fast-Paced"
+  ]
  },
  {
   "appid": 252950,

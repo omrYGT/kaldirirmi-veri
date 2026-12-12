@@ -28,6 +28,7 @@ import kapak_duzelt  # noqa: E402
 import kanit  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
+import steam_etiket  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 
 KOK = os.path.join(os.path.dirname(__file__), "..")
@@ -238,6 +239,8 @@ def main(cikti=None):
     kanit_listesi = kanit.kanitlar(yt_olcumler)
     low_oyun, low_genel = kanit.low_oranlari(yt_olcumler)
     steam_bilgi = steam_ek.bilgiler()
+    # Steam kullanıcı etiketleri (benzer oyun önerileri; motor/steam_etiket.py, data/steam_etiket.json)
+    steam_etiketleri = steam_etiket.etiketler()
 
     out = []
     # Gereksinimlerde tanınmayan ya da formülle tahmin edilen parçalar ve hiç okunamayan gereksinimler (günlük rapor)
@@ -308,6 +311,10 @@ def main(cikti=None):
             out[-1]['kanit'] = kanit_listesi[g['appid']]
         if g['appid'] > 0 and str(g['appid']) in steam_bilgi:   # 0.10.0+: Steam olumlu oranı ve oyun modları
             out[-1]['steam'] = steam_bilgi[str(g['appid'])]
+        # Etiketler: elle yazılan (Steam dışı oyunlar, data/elle_oyunlar.json "etiket") her zaman kazanır
+        etk = steam_etiket.secilen(g['etiket']) if g.get('etiket') else steam_etiketleri.get(str(g['appid']))
+        if etk:
+            out[-1]['etiket'] = etk
         dep = depolama_bilgisi(g['gereksinim'])
         if dep:   # 0.9.0+: {"gb": 70, "ssd": "gerekli" | "onerilen"} — oyun sayfasında "SSD gerekli" etiketi
             out[-1]['depolama'] = dep
