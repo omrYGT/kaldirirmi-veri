@@ -14,7 +14,10 @@ Site haritasındaki lastmod: sayfanın içeriği (alt bilgideki tarih hariç) de
 tarihler ve içerik özetleri yayındaki sitenin sayfa_durum.json dosyasından okunur (site her seferinde sıfırdan
 üretildiği ve site işi depoya yazamadığı için); okunamazsa bütün sayfalar bugünün tarihini alır.
 Ayarlar: data/site.json. Kullanım: python site/uret.py [çıktı_klasörü]   (varsayılan: _site)
-Hiçbir dış kaynak (yazı tipi, analiz, reklam) yüklenmez.
+Hiçbir dış kaynak (yazı tipi, analiz, reklam) yüklenmez: Onest yazı tipi (OFL) site/statik/'ten siteyle birlikte sunulur.
+Görünüm (2026-12): site/statik/ içindeki esnek-logo.js (her sayfa), canli-ornek.js ve pc-kur.js (ana sayfa) ve
+pc-kur-cizim.svg (ana sayfadaki "parça parça kur" çizimi) site/tasarim/referans.html'deki tasarımdan alındı.
+Ana sayfadaki bütün sayılar veriden ve fps_motoru'ndan hesaplanır; elle yazılmış sayı yoktur.
 """
 import datetime
 import hashlib
@@ -37,6 +40,21 @@ import gorunen_ad  # noqa: E402
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POPULER_OYUN = 150      # kart sayfalarında listelenen oyun sayısı
 ANA_SAYFA_OYUN = 36
+STATIK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statik")
+STATIK_DOSYALAR = ("esnek-logo.js", "canli-ornek.js", "pc-kur.js", "ekran-yukselt.webp", "ekran-cs2.webp",
+                   "onest-latin.woff2", "onest-latin-ext.woff2", "OFL-Onest.txt")
+# Ana sayfa: hero'daki "Canlı örnek" kartı. Oyunlar Steam numarasıyla (adlar veride farklı yazılabilir:
+# "ELDEN RING", "PUBG: BATTLEGROUNDS"); listede olmayan atlanır. Kartlar parcalar.json adıyla.
+CANLI_OYUNLAR = (730, 1091500, 1245620, 1086940, 578080, 1172470)   # CS2, Cyberpunk 2077, Elden Ring, BG3, PUBG, Apex
+CANLI_KARTLAR = ("GTX 1650", "RTX 3050 Laptop 4GB", "RTX 3060 12GB", "RTX 4060", "RX 6600")
+CANLI_BAS = (1091500, "RTX 3050 Laptop 4GB")                         # açılışta seçili: Cyberpunk 2077 + RTX 3050 Laptop
+POPULER_BAG = (3240220, 1091500, 730, -1)                            # hero'daki bağlantılar: GTA V, Cyberpunk, CS2, VALORANT
+KUR_OYUN, KUR_KART, KUR_AYAR = 1091500, "RTX 3060 12GB", "yuksek"    # "parça parça kur": Cyberpunk 2077, RTX 3060 12GB
+TABLO_KART = "RTX 3060 12GB"                                         # popüler oyunlar tablosu
+ANA_TABLO_OYUN = 10
+# Oyun türleri yayin/oyunlar.json'da Türkçe (motor/uygulama_verisi.py TR sözlüğü); İngilizce sayfa için geri çevrilir
+TUR_EN = {"Aksiyon": "Action", "Macera": "Adventure", "Bağımsız": "Indie", "Simülasyon": "Simulation", "RPG": "RPG",
+          "Strateji": "Strategy", "MMO": "MMO", "Gündelik": "Casual", "Yarış": "Racing", "Spor": "Sports", "Oyun": "Game"}
 
 # ------------------------------------------------------------------ metinler
 M = {
@@ -77,6 +95,37 @@ M = {
         "sonuc_yok": "Oyun bulunamadı", "bulunamadi": "Sayfa bulunamadı", "ana_sayfa": "Ana sayfa",
         "nasil": "Nasıl çalışır?", "nasil_metin": "Kaldırır Mı?, oyunların sistem gereksinimlerini ekran kartı ve işlemci puanlarıyla karşılaştırır. Gerçek kullanıcı ölçümleri ve benchmark videolarıyla her gün kendini düzeltir. Kendi bilgisayarın için uygulamayı indir.",
         "sss_soru": "{kart} ile {ad} kaç FPS verir?", "sss_cevap": "{kart} ile {ad} 1080p'de Düşük ayarda ~{d}, Yüksek ayarda ~{y}, Ultra ayarda ~{u} FPS verir (tahmini).",
+        # yeni görünüm (header, footer, ana sayfa)
+        "nav_oyunlar": "Oyunlar", "nav_kartlar": "Ekran kartları", "nav_nasil": "Nasıl hesaplanır",
+        "nav_indir": "Uygulamayı indir", "dil_kisa": "EN",
+        "ust_etiket": "Ücretsiz PC oyun performans tahmini", "ara_etiket": "Oyun ara", "populer": "Popüler:",
+        "canli": "Canlı örnek", "canli_bas": "1080p · {ram} GB RAM", "cizgi": "Çizgi: 60 FPS",
+        "canli_not": "Değerler sitenin FPS motorundan; uygulamayla aynı hesap. İşlemci:",
+        "canli_metin": {"ile": "{kart} ile {oyun}: {hukum}", "ultra": "Ultra ayarda rahat oynar",
+                        "yuksek": "Yüksek ayarda rahat oynar", "orta": "Orta ayarda oynanır",
+                        "dusuk": "Düşük ayarda oynanır", "kaldirmaz": "Kaldırmaz"},
+        "serit": ("oyun", "ekran kartı", "işlemci", "oyunda gerçek ölçüm"),
+        "kur_ust": "Nasıl çalışır", "kur_h2": "Bilgisayarını parça parça kur, FPS'i biz söyleyelim.",
+        "kur_adim": ("İşlemci", "Bellek", "Ekran kartı", "Güç kaynağı"),
+        "kur_cizim": "Parça parça toplanan oyun bilgisayarı",
+        "kur_metin": {"bekle": "Parçalar takılınca hesaplanır", "hesap": "Hesaplanıyor…",
+                      "sonuc_y": "Kaldırır · Yüksek ayarda rahat oynar", "sonuc_a": "Kaldırır · Yüksek ayarda oynanır",
+                      "sonuc_k": "Yüksek ayarda zorlanır",
+                      "adim": ["Kasa ve anakart", "İşlemci takılıyor", "Bellek takılıyor", "Ekran kartı takılıyor",
+                               "Güç kaynağı bağlanıyor", "Açıldı"]},
+        "tur": "Tür", "tum_oyunlar": "Tüm {n} oyunda ara →",
+        "renk_notu": ("55+ rahat", "30–54 oynanır", "30 altı"),
+        "nasil_h2": "Tahminler nereden geliyor?",
+        "nasil_ogeler": (("Gereksinimler ve puanlar", "Her oyunun resmî sistem gereksinimleri, {g} ekran kartı ve {c} işlemcinin performans puanlarıyla karşılaştırılır."),
+                         ("Gerçek ölçümler", "{o} oyunda oyuncuların ve benchmark videolarının gerçek FPS ölçümleri tahmini düzeltir."),
+                         ("Her gün güncel", "Yeni oyunlar ve yeni ölçümler her gün otomatik olarak eklenir.")),
+        "indir_h2": "Kendi bilgisayarın için tam sonuç.",
+        "indir_p": "Site örnek sistemlerle hesaplar. Uygulama senin donanımınla hesaplar; hesap gerektirmez.",
+        "indir_artilar": ("Windows'ta donanımını tek tıkla algılar", "Laptop'larda kartın watt değerini hesaba katar",
+                          "DLSS, FSR ve 1440p tahminleri", "Yükseltince kaç FPS kazanacağını gösterir"),
+        "ekran_genis": "Kaldırır Mı? Windows uygulamasında Yükselt ekranı: yeni ekran kartıyla oyunlarda kazanılacak FPS",
+        "ekran_tel": "Kaldırır Mı? telefonda Counter-Strike 2 sayfası: ayarlara göre tahmini FPS",
+        "alt_ucretsiz": "Ücretsiz, reklamsız", "alt_ipucu": "Yeşil noktayı çekip bırakmayı dene.",
     },
     "en": {
         "ad": "Will It Run?", "html_dil": "en", "oyun_yol": "game", "kart_yol": "gpu", "kok": "en/",
@@ -115,49 +164,204 @@ M = {
         "sonuc_yok": "No game found", "bulunamadi": "Page not found", "ana_sayfa": "Home",
         "nasil": "How does it work?", "nasil_metin": "Will It Run? compares each game's system requirements with graphics card and processor scores, and corrects itself daily using real player measurements and benchmark videos. Get the app for your own PC.",
         "sss_soru": "How many FPS does {ad} get with {kart}?", "sss_cevap": "With {kart}, {ad} gets ~{d} FPS on Low, ~{y} FPS on High and ~{u} FPS on Ultra at 1080p (estimated).",
+        # new look (header, footer, home page)
+        "nav_oyunlar": "Games", "nav_kartlar": "Graphics cards", "nav_nasil": "How it works",
+        "nav_indir": "Get the app", "dil_kisa": "TR",
+        "ust_etiket": "Free PC game performance estimates", "ara_etiket": "Search games", "populer": "Popular:",
+        "canli": "Live example", "canli_bas": "1080p · {ram} GB RAM", "cizgi": "Line: 60 FPS",
+        "canli_not": "Values come from the site's FPS engine, the same calculation as the app. Processor:",
+        "canli_metin": {"ile": "{oyun} on {kart}: {hukum}", "ultra": "smooth on Ultra",
+                        "yuksek": "smooth on High", "orta": "playable on Medium",
+                        "dusuk": "playable on Low", "kaldirmaz": "won't run"},
+        "serit": ("games", "graphics cards", "processors", "games with real measurements"),
+        "kur_ust": "How it works", "kur_h2": "Build your PC piece by piece, we'll tell you the FPS.",
+        "kur_adim": ("Processor", "Memory", "Graphics card", "Power supply"),
+        "kur_cizim": "A gaming PC being assembled piece by piece",
+        "kur_metin": {"bekle": "Calculated once the parts are in", "hesap": "Calculating…",
+                      "sonuc_y": "It runs · smooth on High", "sonuc_a": "It runs · playable on High",
+                      "sonuc_k": "Struggles on High",
+                      "adim": ["Case and motherboard", "Installing the processor", "Installing the memory",
+                               "Installing the graphics card", "Connecting the power supply", "Powered on"]},
+        "tur": "Genre", "tum_oyunlar": "Search all {n} games →",
+        "renk_notu": ("55+ smooth", "30–54 playable", "under 30"),
+        "nasil_h2": "Where do the estimates come from?",
+        "nasil_ogeler": (("Requirements and scores", "Each game's official system requirements are compared with performance scores for {g} graphics cards and {c} processors."),
+                         ("Real measurements", "In {o} games, real FPS measurements from players and benchmark videos correct the estimate."),
+                         ("Updated every day", "New games and new measurements are added automatically every day.")),
+        "indir_h2": "The exact result for your own PC.",
+        "indir_p": "The site calculates with sample systems. The app calculates with your own hardware, no account needed.",
+        "indir_artilar": ("Detects your hardware in one click on Windows", "Takes your laptop GPU's power limit into account",
+                          "DLSS, FSR and 1440p estimates", "Shows how many FPS an upgrade would gain you"),
+        "ekran_genis": "Will It Run? Windows app, Upgrade screen: FPS you would gain in games with a new graphics card",
+        "ekran_tel": "Will It Run? on a phone, Counter-Strike 2 page: estimated FPS for each setting",
+        "alt_ucretsiz": "Free, no ads", "alt_ipucu": "Try pulling the green dot and letting go.",
     },
 }
 DILLER = ("tr", "en")
 
 CSS = """
-:root{color-scheme:dark;--bg:#09090A;--yuzey:#18181B;--secili:#27272A;--metin:#F4F4F5;--soluk:#A1A1AA;--silik:#71717A;
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(onest-latin-ext.woff2) format('woff2');
+unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(onest-latin.woff2) format('woff2');
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:dark;--bg:#0A0A0A;--yuzey:#111113;--yuzey2:#0F0F11;--cizgi:#1A1A1C;--cizgi2:#222225;--secili:#2A2A2E;
+--beyaz:#FFFFFF;--metin:#EDEDED;--soluk:#A1A1AA;--silik:#71717A;--sonuk:#52525B;--bos:#3F3F46;
 --yesil:#4ADE80;--amber:#FBBF24;--kirmizi:#F87171}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--metin);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--metin)}a:hover{color:var(--yesil)}
-.sar{max-width:960px;margin:0 auto;padding:0 18px}
-header{border-bottom:1px solid var(--secili)}header .sar{display:flex;align-items:center;gap:12px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
-.logo img{border-radius:8px;box-shadow:0 0 0 1px var(--secili)}
-header nav{margin-left:auto;font-size:14px}header nav a{color:var(--soluk);text-decoration:none}
-h1{font-size:30px;line-height:1.2;margin:28px 0 8px;letter-spacing:-.02em}h2{font-size:20px;margin:32px 0 12px}
-p{color:var(--soluk)}b{color:var(--metin)}
+body{margin:0;background:var(--bg);color:var(--metin);font:16px/1.55 'Onest',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--metin)}a:hover{color:var(--beyaz)}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bag{text-decoration:none;color:var(--soluk);transition:color .15s}.bag:hover{color:var(--beyaz)}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:10px;padding:13px 20px;transition:opacity .15s}.btn:hover{opacity:.88}
+.btn-beyaz,.btn-beyaz:hover{background:var(--beyaz);color:var(--bg)}
+/* ortak üst ve alt bölüm */
+.ust{position:relative;border-bottom:1px solid var(--cizgi)}
+.ust-ic{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.marka{display:flex;align-items:center;gap:10px;color:var(--beyaz);text-decoration:none;font-weight:600;font-size:17px}.marka:hover{color:var(--beyaz)}
+.ust-nav{display:flex;align-items:center;gap:28px;font-size:14px;flex-wrap:wrap}
+.ust-nav .btn{padding:8px 14px;border-radius:8px}
+.logo-esnek{overflow:visible;position:relative;z-index:5}.logo-esnek [data-k="tut"]{cursor:grab;touch-action:none}.logo-esnek [data-k="tut"]:active{cursor:grabbing}
+.alt{border-top:1px solid var(--cizgi)}
+.alt-ic{max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px 48px;font-size:13px;color:var(--silik)}
+.alt-marka{display:flex;align-items:center;gap:14px}
+.alt-ipucu{color:var(--sonuk);font-size:12px}
+.alt-metin{margin:0;flex:1 1 420px;max-width:640px;color:var(--silik);font-size:13px;line-height:1.6}.alt-metin a{color:var(--soluk)}
+@media(max-width:640px){.ust-ic{padding:14px 20px}.ust-nav{gap:8px 18px;font-size:13px}.nav-nasil{display:none}}
+/* oyun, kart ve 404 sayfaları (içerik yapısı eskisiyle aynı; yeni renk ve yazı tipi) */
+.sar{max-width:960px;margin:0 auto;padding:0 24px 64px}
+h1{font-size:32px;line-height:1.15;margin:32px 0 10px;letter-spacing:-.03em;font-weight:600;color:var(--beyaz)}
+h2{font-size:22px;margin:36px 0 12px;font-weight:600;letter-spacing:-.02em;color:var(--beyaz)}
+h3{font-weight:600;color:var(--beyaz)}
+p{color:var(--soluk)}b{color:var(--beyaz);font-weight:600}
 .rozet{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;background:var(--yuzey);border:1px solid var(--secili)}
 .rozet.y{color:var(--yesil)}.rozet.a{color:var(--amber)}.rozet.g{color:var(--soluk)}
 .cipler{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tablo{width:100%;border-collapse:collapse;font-size:15px;background:var(--yuzey);border-radius:12px;overflow:hidden}
-.tablo th,.tablo td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--secili);white-space:nowrap}
+.tablo{width:100%;border-collapse:collapse;font-size:15px;background:var(--yuzey2)}
+.tablo th,.tablo td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--cizgi);white-space:nowrap}
 .tablo th:first-child,.tablo td:first-child{text-align:left;white-space:normal}
-.tablo th{color:var(--silik);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-.tablo tr:last-child td{border-bottom:0}.kaydir{overflow-x:auto;border-radius:12px}
+.tablo th{color:var(--silik);font-weight:500;font-size:13px}
+.tablo td{font-variant-numeric:tabular-nums}
+.tablo tr:last-child td{border-bottom:0}.tablo tbody tr:hover{background:#141416}
+.kaydir{overflow-x:auto;border:1px solid #1F1F22;border-radius:14px}
 .f.y{color:var(--yesil)}.f.a{color:var(--amber)}.f.k{color:var(--kirmizi)}
-.kutu{background:var(--yuzey);border:1px solid var(--secili);border-radius:16px;padding:18px 20px;margin:20px 0}
+.kutu{background:var(--yuzey2);border:1px solid var(--cizgi2);border-radius:16px;padding:20px 22px;margin:24px 0}
 .kutu h2{margin-top:0}
-.ikili{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.ikili{grid-template-columns:1fr}h1{font-size:24px}}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.ikili{grid-template-columns:1fr}h1{font-size:26px}}
+.ikili h3{margin:0 0 4px;font-size:16px}
 .ikili dl{margin:0}.ikili dt{color:var(--silik);font-size:13px;margin-top:8px}.ikili dd{margin:2px 0 0}
 .dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.dugme{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--metin);color:var(--bg);text-decoration:none;font-weight:700}
-.dugme.ikincil{background:var(--secili);color:var(--metin)}
-.dugme.pasif{background:transparent;border:1px dashed var(--secili);color:var(--soluk);font-weight:600;cursor:default}.dugme:hover{color:var(--bg);opacity:.9}.dugme.ikincil:hover{color:var(--metin)}
+.dugme{display:inline-block;padding:13px 20px;border-radius:10px;background:var(--beyaz);color:var(--bg);text-decoration:none;font-weight:600;transition:opacity .15s}
+.dugme:hover{color:var(--bg);opacity:.88}
+.dugme.ikincil{background:transparent;border:1px solid var(--secili);color:var(--metin)}.dugme.ikincil:hover{color:var(--beyaz)}
+.dugme.pasif{background:transparent;border:1px solid var(--secili);color:var(--soluk);font-weight:400;cursor:default}.dugme.pasif:hover{opacity:1}
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:0;list-style:none}
-.izgara a{display:block;padding:10px 12px;background:var(--yuzey);border-radius:10px;text-decoration:none;font-size:15px}
-.izgara a:hover{background:var(--secili)}
-.ara{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--secili);background:var(--yuzey);color:var(--metin);font-size:17px;outline:none}
-.ara:focus{border-color:var(--soluk)}#sonuclar{margin-top:8px}
-.ozet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ozet div{background:var(--yuzey);border-radius:12px;padding:14px}
-.ozet strong{display:block;font-size:28px}.ozet span{color:var(--soluk);font-size:14px}
-footer{border-top:1px solid var(--secili);margin-top:48px;padding:24px 0;color:var(--silik);font-size:14px}footer a{color:var(--soluk)}
+.izgara a{display:block;padding:10px 12px;background:var(--yuzey);border:1px solid var(--cizgi2);border-radius:10px;text-decoration:none;font-size:15px;transition:border-color .15s,color .15s}
+.izgara a:hover{border-color:var(--secili);color:var(--beyaz)}
+.ozet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ozet div{background:var(--yuzey2);border:1px solid var(--cizgi2);border-radius:14px;padding:16px}
+.ozet strong{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em}.ozet span{color:var(--soluk);font-size:14px}
 .kucuk{font-size:13px;color:var(--silik)}sup{font-size:9px;color:var(--silik);margin-left:2px}
+/* ana sayfa */
+.ana h2,.ana h3,.ana p{margin:0}
+.gir{animation:gir .7s cubic-bezier(.2,.8,.2,1) both}.g1{animation-delay:.05s}.g2{animation-delay:.1s}.g3{animation-delay:.15s}.g4{animation-delay:.2s}
+@keyframes gir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{max-width:1200px;margin:0 auto;padding:88px 24px 72px;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.hero-sol{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.ust-baslik{font-size:14px;color:var(--soluk);letter-spacing:.01em}
+.hero-h1{margin:0;font-size:clamp(40px,5vw,62px);line-height:1.04;letter-spacing:-.035em;font-weight:600;color:var(--beyaz)}
+.hero-p{font-size:18px;line-height:1.6;color:var(--soluk);max-width:520px}
+.hero-ara{display:flex;flex-direction:column;gap:12px;max-width:520px}
+.ara-kutu{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border:1px solid var(--secili);border-radius:10px;background:var(--yuzey);transition:border-color .15s}
+.ara-kutu:focus-within{border-color:var(--soluk)}
+.ara-girdi{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--beyaz);font:inherit;font-size:16px}
+.ara-girdi::-webkit-search-cancel-button{filter:invert(.6)}
+.kisayol{font:inherit;font-size:12px;color:var(--silik);border:1px solid var(--secili);border-radius:5px;padding:2px 6px}
+#sonuclar:empty{display:none}#sonuclar .izgara{margin:0}#sonuclar p{margin:0;font-size:14px}
+.populer-bag{font-size:13px;color:var(--silik)}
+.hero-sag{flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.canli{border:1px solid var(--cizgi2);border-radius:16px;background:var(--yuzey2);overflow:hidden}
+.canli-bas{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #1C1C1F;font-size:12px;color:var(--silik)}
+.canli-sekmeler{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid #1C1C1F;overflow-x:auto}
+.sekme{flex:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--silik);padding:14px 0 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}.sekme:hover{color:var(--beyaz)}
+.canli-kartlar{padding:18px 20px 6px;display:flex;flex-wrap:wrap;gap:6px}
+.seg{background:transparent;color:var(--soluk);border:1px solid var(--secili);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;transition:background-color .2s,color .2s}.seg:hover{color:var(--beyaz)}
+.canli-satirlar{padding:14px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.canli-satir{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:14px}
+.ayar-ad{font-size:14px;color:var(--soluk)}
+.cubuk{position:relative;height:10px;border-radius:5px;background:#1A1A1D}
+.dolgu{height:100%;border-radius:5px;width:0;background-color:var(--bos);transition:width .7s cubic-bezier(.2,.8,.2,1),background-color .4s}
+.cizgi60{position:absolute;left:25%;top:-5px;bottom:-5px;width:1px;background:var(--bos)}
+.canli-satir .sayi{text-align:right;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--beyaz)}
+.canli-alt{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid #1C1C1F;font-size:14px}
+.hukum-nokta{flex:none;width:8px;height:8px;border-radius:50%;background:var(--bos)}
+.cizgi-not{margin-left:auto;color:var(--silik);font-size:12px;white-space:nowrap}
+.canli-not{font-size:12px;color:var(--silik)}
+.serit{border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
+.serit-ic{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.serit-oge{padding:32px 24px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--cizgi)}.serit-oge:first-child{border-left:0}
+.serit-oge strong{font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.03em;color:var(--beyaz);font-variant-numeric:tabular-nums}
+.serit-oge span{color:var(--soluk);font-size:14px}
+@media(max-width:860px){.serit-ic{grid-template-columns:1fr 1fr}.serit-oge:nth-child(3){border-left:0}.serit-oge:nth-child(n+3){border-top:1px solid var(--cizgi)}}
+@media(max-width:480px){.serit-oge{padding:22px 20px}.serit-oge strong{font-size:30px}}
+.kur{position:relative}
+.kur-ic{display:flex;align-items:center}
+.pc-kutu{max-width:1200px;width:100%;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.pc-metin{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.bolum-ust{font-size:14px;color:var(--soluk)}
+.bolum-h2{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--beyaz)}
+.pc-adim{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.pc-adim li{display:flex;align-items:center;gap:14px;color:var(--sonuk);transition:color .3s}
+.isaret-n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--secili);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;transition:background-color .3s,border-color .3s,color .3s}
+.adim-yazi{display:flex;flex-direction:column;gap:2px}.adim-ad{font-size:16px;font-weight:600}.model{font-size:13px;color:var(--silik)}
+.kur-sonuc{margin-top:6px;border:1px solid var(--cizgi2);border-radius:14px;padding:18px 20px;background:#0E0E10;display:flex;flex-direction:column;gap:10px;max-width:420px}
+.kur-sistem{font-size:13px;color:var(--silik)}
+.kur-deger{display:flex;align-items:baseline;gap:8px}.kur-deger span{font-size:15px;color:var(--silik)}
+.kur-fps{font-size:48px;line-height:1;font-weight:600;letter-spacing:-.04em;color:var(--bos);font-variant-numeric:tabular-nums}
+.kur-cubuk{height:5px;border-radius:3px;background:#1A1A1D;overflow:hidden}
+.kur-bar{height:100%;width:0;background:var(--yesil);border-radius:3px;transition:width .2s}
+.kur-hukum{font-size:14px;color:var(--silik)}
+.pc-cizim{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pc-svg{display:block;width:100%;height:auto;max-height:100%;overflow:visible}
+.kur-altyazi{font-size:12px;color:var(--sonuk);letter-spacing:.04em}
+@media(max-width:760px){.pc-kutu{padding:24px 20px;gap:20px}.pc-adim{display:none}.pc-cizim svg{max-height:38vh}.pc-metin{gap:14px}.pc-metin .bolum-h2{font-size:26px}}
+.bolum{max-width:1200px;margin:0 auto;padding:96px 24px 24px;display:flex;flex-direction:column;gap:28px}
+.bolum-bas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.bolum-bas>div{display:flex;flex-direction:column;gap:8px}
+.bolum-alt{color:var(--soluk);font-size:15px}
+.tum{font-size:14px}
+.tablo-sar{overflow-x:auto;border:1px solid #1F1F22;border-radius:14px}
+.pop-tablo{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+.pop-tablo th{padding:14px 8px;font-weight:500;color:var(--silik);font-size:13px;text-align:left}
+.pop-tablo td{padding:16px 8px}
+.pop-tablo th:first-child,.pop-tablo td:first-child{padding-left:20px;width:40px}
+.pop-tablo th:last-child,.pop-tablo td:last-child{padding-right:20px}
+.pop-tablo .s{text-align:right;font-variant-numeric:tabular-nums}
+.pop-tablo tbody tr{border-top:1px solid var(--cizgi);transition:background-color .15s}.pop-tablo tbody tr:hover{background:#141416}
+.pop-tablo .no{color:var(--silik);font-variant-numeric:tabular-nums}
+.pop-tablo .ad a{color:var(--beyaz);font-weight:500;text-decoration:none}.pop-tablo .ad a:hover{color:var(--yesil)}
+.pop-tablo .tur{color:var(--soluk)}
+.renk-notu{font-size:13px;color:var(--silik);display:flex;flex-wrap:wrap;gap:4px 18px}
+.renk-notu i{font-style:normal;margin-right:6px}
+.bolum .izgara{margin:0}
+.nasil{padding-bottom:96px;gap:40px}
+.nasil .bolum-h2{max-width:640px}
+.nasil-izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.nasil-oge{border-top:1px solid var(--secili);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.nasil-no{font-size:13px;color:var(--silik);font-variant-numeric:tabular-nums}
+.nasil-oge h3{font-size:19px}
+.nasil-oge p{color:var(--soluk);line-height:1.65}
+.indir{border-top:1px solid var(--cizgi)}
+.indir-ic{max-width:1200px;margin:0 auto;padding:96px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.indir-sol{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.indir-sol .bolum-h2{font-size:38px}
+.indir-p{color:var(--soluk);font-size:17px;line-height:1.6}
+.artilar{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;color:var(--metin);font-size:15px}
+.artilar li{display:flex;gap:10px;align-items:center}.artilar svg{flex:none}
+.indir .dugmeler{margin-top:6px}
+.indir-sag{flex:1 1 520px;min-width:0;position:relative;padding-bottom:48px}
+.ekran-genis{display:block;width:88%;height:auto;border:1px solid #26262A;border-radius:12px}
+.ekran-tel{position:absolute;right:0;bottom:0;width:30%;height:auto;border:6px solid #1A1A1D;border-radius:26px;background:var(--bg)}
+@media(max-width:640px){.hero{padding:48px 20px 56px;gap:40px}.bolum{padding:72px 20px 20px}.indir-ic{padding:72px 20px;gap:40px}.bolum-h2,.indir-sol .bolum-h2{font-size:28px}.nasil{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
 ARA_JS = """
@@ -167,7 +371,8 @@ function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u03
 function yukle(cb){if(veri)return cb();fetch(k.dataset.kaynak).then(function(r){return r.json()}).then(function(j){veri=j.map(function(x){x.n=norm(x.a+' '+(x.t||''));return x});cb()})}
 k.addEventListener('input',function(){var q=norm(k.value);if(q.length<2){s.innerHTML='';return}
 yukle(function(){var b=veri.filter(function(x){return x.n.indexOf(q)>=0}).slice(0,12);
-s.innerHTML=b.length?'<ul class="izgara">'+b.map(function(x){return '<li><a href="'+k.dataset.yol+encodeURIComponent(x.s)+'/">'+esc(x.a)+'</a></li>'}).join('')+'</ul>':'<p>'+esc(k.dataset.yok)+'</p>'})});})();
+s.innerHTML=b.length?'<ul class="izgara">'+b.map(function(x){return '<li><a href="'+k.dataset.yol+encodeURIComponent(x.s)+'/">'+esc(x.a)+'</a></li>'}).join('')+'</ul>':'<p>'+esc(k.dataset.yok)+'</p>'})});
+document.addEventListener('keydown',function(ev){var a=document.activeElement;if(ev.key!=='/'||ev.ctrlKey||ev.metaKey||ev.altKey||(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable)))return;ev.preventDefault();k.focus()});})();
 """
 
 
@@ -180,6 +385,28 @@ def slug(ad):
 
 def e(s):
     return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def sayi(n, dil):
+    """1605 -> "1.605" (tr) / "1,605" (en)"""
+    return f"{n:,}".replace(",", "." if dil == "tr" else ",")
+
+
+def logo_svg(gen, yuk, selam):
+    """Esnek K logosu (site/statik/esnek-logo.js: svg.logo-esnek; yeşil nokta çekilip bırakılır)."""
+    return (f'<svg class="logo-esnek" data-selam="{1 if selam else 0}" width="{gen}" height="{yuk}" '
+            'viewBox="440 440 200 230" aria-hidden="true"><g data-k="harf" stroke="#FFFFFF" stroke-width="36" '
+            'stroke-linecap="round" fill="none"><path d="M467.9,466.8L467.9,653.2"/><path d="M567.4,466.8L477.1,563.5"/>'
+            '<path d="M511.9,545.2L591.0,653.2"/></g><path data-k="ip" d="" fill="none" stroke="#4ADE80" '
+            'stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle data-k="halka" cx="614.9" '
+            'cy="491.1" r="22" fill="none" stroke="#4ADE80" stroke-width="6" opacity="0"/><ellipse data-k="nokta" '
+            'cx="614.9" cy="491.1" rx="22" ry="22" fill="#4ADE80"/><circle data-k="tut" cx="614.9" cy="491.1" r="110" '
+            'fill="transparent"/></svg>')
+
+
+def json_betik(veri):
+    """<script> içine güvenle konacak JSON ("</script>" kapanamaz)."""
+    return json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def renk(fps):
@@ -234,27 +461,36 @@ class Site:
                 s = f"{s}-{o['id']}"
             gorulen.add(s)
             o["_slug"] = s
-        self.kartlar = []
-        for ad in self.ayar["kartlar"]:
-            g = self.gpu.get(ad)
-            if not g:
-                print(f"uyarı: site.json'daki kart parça listesinde yok: {ad}")
-                continue
-            if ad in self.ayar.get("islemci_dahili", {}):
-                cpu_ad = self.ayar["islemci_dahili"][ad]
-            elif g.get("laptop"):
-                cpu_ad = self.ayar["islemci_laptop"]
-            elif self.ayar.get("islemci_ust") and g["puan"] >= self.ayar.get("ust_kart_puani", 10 ** 9):
-                cpu_ad = self.ayar["islemci_ust"]
-            else:
-                cpu_ad = self.ayar["islemci_masaustu"]
-            cpu = self.cpu[cpu_ad]
-            self.kartlar.append({"ad": ad, "slug": slug(ad), "cpu": cpu_ad,
-                                 "pc": F.pc_olustur(g, cpu, self.ayar["ram"], g.get("watt"))})
+        self.gpu_sayisi, self.cpu_sayisi = len(p["gpu"]), len(p["cpu"])
+        self.kartlar = [k for k in (self.kart_kaydi(ad) for ad in self.ayar["kartlar"]) if k]
         self.bugun = datetime.date.today().isoformat()
         self.sayfalar = []   # (tr_yol, en_yol) site haritası için
         self.ozetler = {}    # yol -> içerik özeti (alt bilgideki tarih hariç); lastmod için
         self.yonlendirme = 0
+
+    def kart_kaydi(self, ad):
+        """Kartın sitedeki hesap sistemi: data/site.json'daki referans işlemci (dahili / laptop / üst / masaüstü)
+        ve RAM; laptop kartı kendi watt değeriyle. Parça listesinde yoksa None."""
+        g = self.gpu.get(ad)
+        if not g:
+            print(f"uyarı: kart parça listesinde yok: {ad}")
+            return None
+        if ad in self.ayar.get("islemci_dahili", {}):
+            cpu_ad = self.ayar["islemci_dahili"][ad]
+        elif g.get("laptop"):
+            cpu_ad = self.ayar["islemci_laptop"]
+        elif self.ayar.get("islemci_ust") and g["puan"] >= self.ayar.get("ust_kart_puani", 10 ** 9):
+            cpu_ad = self.ayar["islemci_ust"]
+        else:
+            cpu_ad = self.ayar["islemci_masaustu"]
+        return {"ad": ad, "slug": slug(ad), "cpu": cpu_ad,
+                "pc": F.pc_olustur(g, self.cpu[cpu_ad], self.ayar["ram"], g.get("watt"))}
+
+    def kart_bul(self, ad):
+        return next((k for k in self.kartlar if k["ad"] == ad), None) or self.kart_kaydi(ad)
+
+    def oyun_bul(self, oyun_id):
+        return next((o for o in self.oyunlar if o["id"] == oyun_id), None)
 
     # ---------------------------------------------------------- eski adresler ve lastmod
     def eski_adresler(self):
@@ -332,6 +568,18 @@ class Site:
             f.write(icerik)
         self.ozetler[yol] = self.ozet(icerik)
 
+    def magaza_dugmeleri(self, dil):
+        """data/site.json'a göre mağaza düğmeleri: ms_store, play_yakinda (tıklanamaz) ya da play."""
+        m = M[dil]
+        d = []
+        if self.ayar.get("ms_store"):
+            d.append(f'<a class="dugme" href="{e(self.ayar["ms_store"])}" rel="nofollow">{m["ms"]}</a>')
+        if self.ayar.get("play_yakinda"):
+            d.append(f'<span class="dugme pasif">{m["play_yakinda"]}</span>')
+        elif self.ayar.get("play"):
+            d.append(f'<a class="dugme ikincil" href="{e(self.ayar["play"])}" rel="nofollow">{m["play"]}</a>')
+        return d
+
     def magaza(self, dil):
         m = M[dil]
         d = []
@@ -346,12 +594,14 @@ class Site:
         return (f'<div class="kutu"><h2>{m["cta_baslik"]}</h2><p>{m["cta_metin"]}</p>'
                 f'<div class="dugmeler">{"".join(d)}</div></div>')
 
-    def sayfa(self, dil, yol, diger_yol, baslik, aciklama, govde, json_ld=None):
+    def sayfa(self, dil, yol, diger_yol, baslik, aciklama, govde, json_ld=None, ana=False):
         m = M[dil]
         diger = "en" if dil == "tr" else "tr"
         tr_yol, en_yol = (yol, diger_yol) if dil == "tr" else (diger_yol, yol)
         ld_json = json.dumps(json_ld, ensure_ascii=False).replace("<", "\\u003c") if json_ld else ""
         ld = f'<script type="application/ld+json">{ld_json}</script>' if json_ld else ""
+        ek_betik = "".join(f'<script src="{self.taban}/{b}" defer></script>'
+                           for b in (("canli-ornek.js", "pc-kur.js") if ana else ()))
         return f"""<!DOCTYPE html>
 <html lang="{m['html_dil']}">
 <head>
@@ -367,24 +617,46 @@ class Site:
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{self.tam(yol)}">
-<meta name="theme-color" content="#09090A">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="{self.taban}/ikon.svg" type="image/svg+xml">
 <link rel="icon" href="{self.taban}/ikon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="{self.taban}/ikon-180.png">
 <meta property="og:image" content="{self.url}/ikon-512.png">
+<link rel="preload" href="{self.taban}/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{self.taban}/stil.css">
 {ld}
+<script src="{self.taban}/esnek-logo.js" defer></script>
+{ek_betik}
 </head>
 <body>
-<header><div class="sar"><a class="logo" href="{self.yol(dil)}"><img src="{self.taban}/ikon.svg" width="32" height="32" alt="">{m['ad']}</a>
-<nav><a href="{diger_yol}" hreflang="{diger}">{m['diger_dil']}</a></nav></div></header>
-<main class="sar">
+{self.ust_bolum(dil, diger_yol)}
+<main class="{'ana' if ana else 'sar'}">
 {govde}
 </main>
-<footer><div class="sar">{m['alt']}<br>{m['pcgw']}<br>{m['guncelleme']}: {self.bugun} · <a href="{e(self.ayar['gizlilik'])}" rel="nofollow">{m['gizlilik']}</a></div></footer>
+{self.alt_bolum(dil)}
 </body>
 </html>"""
+
+    def ust_bolum(self, dil, diger_yol):
+        m = M[dil]
+        diger = "en" if dil == "tr" else "tr"
+        ev = self.yol(dil)
+        return f"""<header class="ust"><div class="ust-ic">
+<a class="marka" href="{ev}">{logo_svg(24, 26, selam=True)}{m['ad']}</a>
+<nav class="ust-nav" aria-label="{e(m['ad'])}"><a class="bag" href="{ev}#oyunlar">{m['nav_oyunlar']}</a>
+<a class="bag" href="{ev}#kartlar">{m['nav_kartlar']}</a>
+<a class="bag nav-nasil" href="{ev}#nasil">{m['nav_nasil']}</a>
+<a class="bag" href="{diger_yol}" hreflang="{diger}" lang="{diger}" aria-label="{e(m['diger_dil'])}">{m['dil_kisa']}</a>
+<a class="btn btn-beyaz nav-indir" href="{ev}#indir">{m['nav_indir']}</a></nav>
+</div></header>"""
+
+    def alt_bolum(self, dil):
+        m = M[dil]
+        return f"""<footer class="alt"><div class="alt-ic">
+<div class="alt-marka">{logo_svg(40, 46, selam=False)}<span>© {self.bugun[:4]} {m['ad']} · {m['alt_ucretsiz']}<br><span class="alt-ipucu">{m['alt_ipucu']}</span></span></div>
+<p class="alt-metin">{m['alt']}<br>{m['pcgw']}<br>{m['guncelleme']}: {self.bugun} · <a href="{e(self.ayar['gizlilik'])}" rel="nofollow">{m['gizlilik']}</a></p>
+</div></footer>"""
 
     # ---------------------------------------------------------- oyun sayfası
     def oyun_sayfasi(self, o, dil, benzerler):
@@ -503,27 +775,179 @@ class Site:
             m["kart_aciklama"].format(kart=k["ad"], n=n, rahat=say["rahat"]), govde)
 
     # ---------------------------------------------------------- ana sayfa
+    def ana_sayfa_verisi(self):
+        """Ana sayfadaki bütün sayılar (dilden bağımsız): veriden ve fps_motoru'ndan. Testler de bunu kullanır."""
+        olculen = sum(1 for o in self.oyunlar if (o.get("guven") or {}).get("olcum", 0) > 0)
+        # Canlı örnek: her oyun x kart için 4 ayarın FPS'i (F.tahmin, sitenin kart sayfalarıyla aynı sistem)
+        oyunlar = [o for o in (self.oyun_bul(i) for i in CANLI_OYUNLAR) if o]
+        kartlar = [k for k in (self.kart_bul(ad) for ad in CANLI_KARTLAR) if k]
+        canli = {
+            "kartlar": [{"ad": k["ad"], "cpu": k["cpu"]} for k in kartlar],
+            "oyunlar": [{"ad": o["ad"], "fps": [[F.tahmin(o, k["pc"], a)[0] for a in F.AYAR_SIRA] for k in kartlar]}
+                        for o in oyunlar],
+            "bas": {"oyun": next((i for i, o in enumerate(oyunlar) if o["id"] == CANLI_BAS[0]), 0),
+                    "kart": next((i for i, k in enumerate(kartlar) if k["ad"] == CANLI_BAS[1]), 0)},
+        }
+        # "Parça parça kur": Cyberpunk 2077, RTX 3060 12GB + sitenin masaüstü referans işlemcisi, site RAM'i, Yüksek, 1080p
+        kur_oyun = self.oyun_bul(KUR_OYUN)
+        kur_cpu = self.ayar["islemci_masaustu"]
+        kur_pc = F.pc_olustur(self.gpu[KUR_KART], self.cpu[kur_cpu], self.ayar["ram"])
+        kur_fps = F.tahmin(kur_oyun, kur_pc, KUR_AYAR)[0] if kur_oyun else 0
+        tablo_kart = self.kart_bul(TABLO_KART)
+        tablo = [(o, [F.tahmin(o, tablo_kart["pc"], a)[0] for a in F.AYAR_SIRA]) for o in self.oyunlar[:ANA_TABLO_OYUN]]
+        return {"oyun": len(self.oyunlar), "gpu": self.gpu_sayisi, "cpu": self.cpu_sayisi, "olculen": olculen,
+                "canli": canli, "kur": {"oyun": kur_oyun, "gpu": KUR_KART, "cpu": kur_cpu, "ram": self.ayar["ram"],
+                                        "fps": kur_fps},
+                "tablo_kart": tablo_kart, "tablo": tablo,
+                "populer": [o for o in (self.oyun_bul(i) for i in POPULER_BAG) if o]}
+
     def ana_sayfa(self, dil):
         m = M[dil]
         diger = "en" if dil == "tr" else "tr"
         yol, diger_yol = self.yol(dil), self.yol(diger)
-        n = len(self.oyunlar)
+        v = self.ana_sayfa_verisi()
+        n = sayi(v["oyun"], dil)
+
+        def oyun_yolu(o):
+            return self.yol(dil, m["oyun_yol"], o["_slug"])
+
+        # ---- hero: arama + popüler bağlantılar
+        populer = " · ".join(f'<a class="bag" href="{oyun_yolu(o)}">{e(o["ad"])}</a>' for o in v["populer"])
+        ara = f"""<div class="hero-ara gir g3">
+<label class="ara-kutu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<span class="gizli">{m['ara_etiket']}</span>
+<input id="ara" class="ara-girdi" type="search" autocomplete="off" placeholder="{e(m['ara'])}" data-kaynak="{self.taban}/ara.json" data-yol="{self.yol(dil, m['oyun_yol'])}" data-yok="{e(m['sonuc_yok'])}">
+<kbd class="kisayol" aria-hidden="true">/</kbd></label>
+<div id="sonuclar" aria-live="polite"></div>
+<p class="populer-bag">{m['populer']} {populer}</p>
+</div>"""
+        # ---- hero: canlı örnek
+        c = v["canli"]
+        sekmeler = "".join(f'<button type="button" class="sekme" data-oyun="{i}" role="tab">{e(o["ad"])}</button>'
+                           for i, o in enumerate(c["oyunlar"]))
+        kart_dugme = "".join(f'<button type="button" class="seg" data-kart="{i}">{e(k["ad"])}</button>'
+                             for i, k in enumerate(c["kartlar"]))
+        satirlar = "".join(f"""<div class="canli-satir" data-satir="{i}"><span class="ayar-ad">{m[a]}</span>
+<div class="cubuk"><div class="dolgu"></div><span class="cizgi60" aria-hidden="true"></span></div>
+<strong class="sayi">0</strong></div>""" for i, a in enumerate(F.AYAR_SIRA))
+        canli_json = dict(c, metin=m["canli_metin"])
+        canli = f"""<div class="hero-sag gir g4">
+<div id="canli" class="canli">
+<div class="canli-bas"><span>{m['canli']}</span><span>{m['canli_bas'].format(ram=self.ayar['ram'])}</span></div>
+<div class="canli-sekmeler" role="tablist">{sekmeler}</div>
+<div class="canli-kartlar">{kart_dugme}</div>
+<div class="canli-satirlar">{satirlar}</div>
+<div class="canli-alt"><span class="hukum-nokta" data-hukum-nokta></span><span data-hukum></span><span class="cizgi-not">{m['cizgi']}</span></div>
+</div>
+<p class="canli-not">{m['canli_not']} <span data-cpu></span>.</p>
+<script type="application/json" id="canli-veri">{json_betik(canli_json)}</script>
+</div>"""
+        # ---- sayı şeridi
+        serit = "".join(f'<div class="serit-oge"><strong>{sayi(s, dil)}</strong><span>{etiket}</span></div>'
+                        for s, etiket in zip((v["oyun"], v["gpu"], v["cpu"], v["olculen"]), m["serit"]))
+        # ---- parça parça kur (site/statik/pc-kur.js)
+        kur = v["kur"]
+        r = renk(kur["fps"])
+        km = m["kur_metin"]
+        kur_metin = {"bekle": km["bekle"], "hesap": km["hesap"], "sonuc": km["sonuc_" + r],
+                     "renk": {"y": "#4ADE80", "a": "#FBBF24", "k": "#F87171"}[r], "adim": km["adim"]}
+        cpu_kisa = re.sub(r"^(AMD|Intel)\s+", "", kur["cpu"])
+        modeller = (cpu_kisa, f"{kur['ram']} GB", kur["gpu"], "")
+        adimlar = "".join(f'<li data-k="adim{i}"><span class="isaret-n">{i + 1}</span><span class="adim-yazi">'
+                          f'<span class="adim-ad">{ad}</span>' + (f'<span class="model">{e(md)}</span>' if md else "")
+                          + '</span></li>' for i, (ad, md) in enumerate(zip(m["kur_adim"], modeller)))
+        cizim = open(os.path.join(STATIK, "pc-kur-cizim.svg"), encoding="utf-8").read().strip()
+        cizim = cizim.replace("{{etiket}}", e(m["kur_cizim"]))
+        kur_ad = e(kur["oyun"]["ad"]) if kur["oyun"] else ""
+        kur_bolum = f"""<section id="kur" class="kur" data-fps="{kur['fps']}" data-metin="{e(json.dumps(kur_metin, ensure_ascii=False))}">
+<div class="kur-ic" data-k="ic">
+<div class="pc-kutu">
+<div class="pc-metin">
+<p class="bolum-ust">{m['kur_ust']}</p>
+<h2 class="bolum-h2">{m['kur_h2']}</h2>
+<ol class="pc-adim">{adimlar}</ol>
+<div class="kur-sonuc">
+<span class="kur-sistem">{kur_ad} · {m[KUR_AYAR]} · 1080p</span>
+<div class="kur-deger"><strong class="kur-fps" data-k="sonuc">—</strong><span>FPS</span></div>
+<div class="kur-cubuk"><div class="kur-bar" data-k="bar"></div></div>
+<span class="kur-hukum" data-k="hukum">{km['bekle']}</span>
+</div>
+</div>
+<div class="pc-cizim">
+{cizim}
+<span class="kur-altyazi" data-k="altyazi">{km['adim'][0]}</span>
+</div>
+</div>
+</div>
+</section>"""
+        # ---- popüler oyunlar tablosu (RTX 3060 12GB)
+        tk = v["tablo_kart"]
+
+        def tur_yazi(o):
+            turler = o.get("tur") or []
+            return ", ".join(TUR_EN.get(t, t) for t in turler) if dil == "en" else ", ".join(turler)
+        tablo = "".join(
+            f'<tr><td class="no">{i + 1}</td><td class="ad"><a href="{oyun_yolu(o)}">{e(o["ad"])}</a></td>'
+            f'<td class="tur">{e(tur_yazi(o))}</td>'
+            + "".join(f'<td class="s f {renk(f)}">{fps_yazi(f, o)}</td>' for f in fps) + "</tr>"
+            for i, (o, fps) in enumerate(v["tablo"]))
+        rn = m["renk_notu"]
+        oyunlar_bolum = f"""<section id="oyunlar" class="bolum">
+<div class="bolum-bas"><div><h2 class="bolum-h2">{m['populer_oyunlar']}</h2>
+<p class="bolum-alt">{e(tk['ad'])} · {e(tk['cpu'])} · 1080p</p></div>
+<a class="bag tum" href="#ara">{m['tum_oyunlar'].format(n=n)}</a></div>
+<div class="tablo-sar"><table class="pop-tablo"><thead><tr><th>#</th><th>{m['oyun']}</th><th>{m['tur']}</th>
+<th class="s">{m['dusuk']}</th><th class="s">{m['orta']}</th><th class="s">{m['yuksek']}</th><th class="s">{m['ultra']}</th></tr></thead>
+<tbody>{tablo}</tbody></table></div>
+<p class="renk-notu"><span><i class="f y">●</i>{rn[0]}</span><span><i class="f a">●</i>{rn[1]}</span><span><i class="f k">●</i>{rn[2]}</span></p>
+</section>"""
+        # ---- ekran kartları (kart sayfalarına iç bağlantı)
+        kartlar_bolum = (f'<section id="kartlar" class="bolum"><h2 class="bolum-h2">{m["kartlar"]}</h2>'
+                         + self.kart_izgarasi(dil).split("</h2>", 1)[1] + "</section>")
+        # ---- tahminler nereden geliyor
+        nasil = "".join(f'<div class="nasil-oge"><span class="nasil-no">{i + 1:02d}</span><h3>{b}</h3>'
+                        f'<p>{t.format(g=sayi(v["gpu"], dil), c=sayi(v["cpu"], dil), o=sayi(v["olculen"], dil))}</p></div>'
+                        for i, (b, t) in enumerate(m["nasil_ogeler"]))
+        # ---- uygulama
+        tik = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" '
+               'aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>')
+        artilar = "".join(f"<li>{tik}{a}</li>" for a in m["indir_artilar"])
+        dugmeler = self.magaza_dugmeleri(dil)
+        indir = f"""<section id="indir" class="indir"><div class="indir-ic">
+<div class="indir-sol">
+<h2 class="bolum-h2">{m['indir_h2']}</h2>
+<p class="indir-p">{m['indir_p']}</p>
+<ul class="artilar">{artilar}</ul>
+{f'<div class="dugmeler">{"".join(dugmeler)}</div>' if dugmeler else ''}
+</div>
+<div class="indir-sag">
+<img class="ekran-genis" src="{self.taban}/ekran-yukselt.webp" width="1550" height="860" loading="lazy" decoding="async" alt="{e(m['ekran_genis'])}">
+<img class="ekran-tel" src="{self.taban}/ekran-cs2.webp" width="1080" height="2243" loading="lazy" decoding="async" alt="{e(m['ekran_tel'])}">
+</div>
+</div></section>"""
         govde = f"""
-<h1>{m['slogan']}</h1>
-<p>{m['ana_aciklama'].format(n=f'{n:,}'.replace(',', '.' if dil == 'tr' else ','))}</p>
-<input id="ara" class="ara" type="search" autocomplete="off" placeholder="{e(m['ara'])}"
- data-kaynak="{self.taban}/ara.json" data-yol="{self.yol(dil, m['oyun_yol'])}" data-yok="{e(m['sonuc_yok'])}">
-<div id="sonuclar"></div>
-{self.magaza(dil)}
-{self.oyun_izgarasi(dil, self.oyunlar[:ANA_SAYFA_OYUN], m['populer_oyunlar'])}
-{self.kart_izgarasi(dil)}
-<h2>{m['nasil']}</h2><p>{m['nasil_metin']}</p>
+<section class="hero">
+<div class="hero-sol">
+<p class="ust-baslik gir">{m['ust_etiket']}</p>
+<h1 class="hero-h1 gir g1">{m['slogan']}</h1>
+<p class="hero-p gir g2">{m['ana_aciklama'].format(n=n)}</p>
+{ara}
+</div>
+{canli}
+</section>
+<section class="serit" aria-label="{e(m['ad'])}"><div class="serit-ic">{serit}</div></section>
+{kur_bolum}
+{oyunlar_bolum}
+{kartlar_bolum}
+<section id="nasil" class="bolum nasil"><h2 class="bolum-h2">{m['nasil_h2']}</h2><div class="nasil-izgara">{nasil}</div></section>
+{indir}
 <script>{ARA_JS}</script>
 """
         ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": m["ad"],
               "operatingSystem": "Android, Windows", "applicationCategory": "UtilitiesApplication",
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
-        return yol, diger_yol, self.sayfa(dil, yol, diger_yol, m["ana_baslik"], m["ana_aciklama"].format(n=n), govde, ld)
+        return yol, diger_yol, self.sayfa(dil, yol, diger_yol, m["ana_baslik"], m["ana_aciklama"].format(n=v["oyun"]), govde, ld,
+                                          ana=True)
 
     # ---------------------------------------------------------- hepsi
     def uret(self, onceki_okuyucu=None):
@@ -537,6 +961,8 @@ class Site:
         burasi = os.path.dirname(os.path.abspath(__file__))
         for ad in ("ikon.svg", "ikon-32.png", "ikon-180.png", "ikon-512.png"):
             shutil.copy(os.path.join(burasi, ad), os.path.join(self.cikti, ad))
+        for ad in STATIK_DOSYALAR:   # yeni görünümün betikleri, ekran görüntüleri ve Onest yazı tipi
+            shutil.copy(os.path.join(STATIK, ad), os.path.join(self.cikti, ad))
         # arama listesi (ad + takma adlar)
         with open(os.path.join(self.cikti, "ara.json"), "w", encoding="utf-8") as f:
             json.dump([{"a": o["ad"], "s": o["_slug"], **({"t": " ".join(o["takma"])} if o.get("takma") else {})}

@@ -95,5 +95,187 @@ class Uretim(unittest.TestCase):
         self.assertEqual(s.onceki_durum(lambda: ["liste"]), {})
 
 
+class AnaSayfa(unittest.TestCase):
+    """Yeni ana sayfa: bölümler, motorla birebir aynı sayılar, EN metinleri, ortak görünüm."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tempfile.mkdtemp()
+        cls.site = uret.Site(os.path.join(cls.d, "x"))
+        cls.sayfa = {dil: cls.site.ana_sayfa(dil)[2] for dil in uret.DILLER}
+        cls.oyunlar = {o["id"]: o for o in json.load(open(os.path.join(KOK, "yayin", "oyunlar.json"), encoding="utf-8"))}
+        p = json.load(open(os.path.join(KOK, "yayin", "parcalar.json"), encoding="utf-8"))
+        cls.gpu, cls.cpu = {g["ad"]: g for g in p["gpu"]}, {c["ad"]: c for c in p["cpu"]}
+        cls.p = p
+        cls.ayar = json.load(open(os.path.join(KOK, "data", "site.json"), encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.d)
+
+    def canli_veri(self, dil):
+        return json.loads(re.search(r'<script type="application/json" id="canli-veri">(.*?)</script>',
+                                    self.sayfa[dil], re.S).group(1))
+
+    def test_bolumler_sirasiyla(self):
+        for dil, h in self.sayfa.items():
+            sira = [h.index(x) for x in ('class="hero"', 'id="canli"', 'class="serit"', 'id="kur"', 'id="oyunlar"',
+                                         'id="kartlar"', 'id="nasil"', 'id="indir"', 'class="alt"')]
+            self.assertEqual(sira, sorted(sira), dil)
+            self.assertIn('id="canli-veri"', h)
+
+    def test_canli_veri_motorla_birebir_ayni(self):
+        F = uret.F
+        for dil in uret.DILLER:
+            v = self.canli_veri(dil)
+            self.assertEqual([k["ad"] for k in v["kartlar"]],
+                             ["GTX 1650", "RTX 3050 Laptop 4GB", "RTX 3060 12GB", "RTX 4060", "RX 6600"])
+            self.assertEqual([o["ad"] for o in v["oyunlar"]][:2], ["Counter-Strike 2", "Cyberpunk 2077"])
+            self.assertEqual(len(v["oyunlar"]), 6)
+            for k in v["kartlar"]:   # işlemciler data/site.json'daki referans işlemciler
+                g = self.gpu[k["ad"]]
+                self.assertEqual(k["cpu"], self.ayar["islemci_laptop"] if g.get("laptop") else self.ayar["islemci_masaustu"])
+            for o, ov in zip([self.oyunlar[i] for i in uret.CANLI_OYUNLAR], v["oyunlar"]):
+                for k, fps in zip(v["kartlar"], ov["fps"]):
+                    g = self.gpu[k["ad"]]
+                    pc = F.pc_olustur(g, self.cpu[k["cpu"]], self.ayar["ram"], g.get("watt"))
+                    self.assertEqual(fps, [F.tahmin(o, pc, a)[0] for a in F.AYAR_SIRA], (o["ad"], k["ad"]))
+            self.assertEqual(v["oyunlar"][v["bas"]["oyun"]]["ad"], "Cyberpunk 2077")
+            self.assertEqual(v["kartlar"][v["bas"]["kart"]]["ad"], "RTX 3050 Laptop 4GB")
+            self.assertEqual(set(v["metin"]), {"ile", "ultra", "yuksek", "orta", "dusuk", "kaldirmaz"})
+
+    def test_kur_ve_serit_veriden(self):
+        F = uret.F
+        cp = self.oyunlar[1091500]
+        pc = F.pc_olustur(self.gpu["RTX 3060 12GB"], self.cpu["AMD Ryzen 5 7600"], 16)
+        beklenen = F.tahmin(cp, pc, "yuksek")[0]
+        self.assertEqual((self.ayar["islemci_masaustu"], self.ayar["ram"]), ("AMD Ryzen 5 7600", 16))
+        olculen = sum(1 for o in self.oyunlar.values() if (o.get("guven") or {}).get("olcum", 0) > 0)
+        for dil, h in self.sayfa.items():
+            kur = re.search(r'<section id="kur"[^>]*>', h).group(0)
+            self.assertIn(f'data-fps="{beklenen}"', kur)
+            metin = json.loads(__import__("html").unescape(re.search(r'data-metin="([^"]*)"', kur).group(1)))
+            self.assertEqual(len(metin["adim"]), 6)
+            self.assertEqual(metin["bekle"], uret.M[dil]["kur_metin"]["bekle"])
+            self.assertIn('<span class="model">Ryzen 5 7600</span>', h)
+            self.assertIn('<span class="model">RTX 3060 12GB</span>', h)
+            serit = re.findall(r'<div class="serit-oge"><strong>([^<]+)</strong>', h)
+            self.assertEqual(serit, [uret.sayi(n, dil) for n in (len(self.oyunlar), len(self.p["gpu"]), len(self.p["cpu"]), olculen)])
+        self.assertEqual(uret.sayi(1605, "tr"), "1.605")
+        self.assertEqual(uret.sayi(1605, "en"), "1,605")
+
+    def test_populer_tablo_3060_ve_renkler(self):
+        F = uret.F
+        h = self.sayfa["tr"]
+        k = self.site.kart_bul("RTX 3060 12GB")
+        ilk = self.site.oyunlar[0]
+        satir = re.search(r'<tbody><tr>(.*?)</tr>', h).group(1)
+        self.assertIn(f'href="{self.site.yol("tr", "oyun", ilk["_slug"])}"', satir)
+        fps = [F.tahmin(ilk, k["pc"], a)[0] for a in F.AYAR_SIRA]
+        hucre = re.findall(r'<td class="s f ([yak])">([^<]+)</td>', satir)
+        self.assertEqual([r for r, _ in hucre], [uret.renk(f) for f in fps])
+        self.assertEqual([x for _, x in hucre], [uret.fps_yazi(f, ilk) for f in fps])
+        self.assertEqual(uret.renk(55), "y")
+        self.assertEqual(uret.renk(54), "a")
+        self.assertEqual(uret.renk(29), "k")
+
+    def test_en_ana_sayfada_turkce_kalmamis(self):
+        h = self.sayfa["en"]
+        gorunur = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", " ", h, flags=re.S)
+        gorunur = re.sub(r"<[^>]+>", " ", gorunur)
+        oyun_adlari = " ".join(o["ad"] for o in self.oyunlar.values())
+        self.assertFalse([c for c in set(re.findall(r"[ğışĞŞİı]", gorunur)) if c not in oyun_adlari])
+        for anahtar in ("ust_etiket", "canli", "cizgi", "kur_h2", "nasil_h2", "indir_h2", "indir_p", "alt_ipucu",
+                        "nav_oyunlar", "nav_indir", "tum_oyunlar", "populer"):
+            tr = uret.M["tr"][anahtar].split("{")[0].strip()
+            self.assertNotIn(tr, h, anahtar)
+        self.assertIn("Build your PC piece by piece, we&#x27;ll tell you the FPS.".replace("&#x27;", "'"), h)
+        self.assertIn("Live example", h)
+        self.assertIn("Where do the estimates come from?", h)
+        self.assertEqual(set(uret.M["tr"]), set(uret.M["en"]), "iki dilde aynı anahtarlar")
+        self.assertIn("1,605", h) if len(self.oyunlar) == 1605 else None
+
+    def test_magaza_dugmeleri_ve_ekranlar(self):
+        h = self.sayfa["tr"]
+        indir = h[h.index('id="indir"'):]
+        if self.ayar.get("ms_store"):
+            self.assertIn(self.ayar["ms_store"], indir)
+        if self.ayar.get("play_yakinda"):
+            self.assertIn('<span class="dugme pasif">', indir)
+        self.assertRegex(indir, r'<img class="ekran-genis" src="[^"]*/ekran-yukselt\.webp"[^>]* alt="[^"]{20,}"')
+        self.assertRegex(indir, r'<img class="ekran-tel" src="[^"]*/ekran-cs2\.webp"[^>]* alt="[^"]{20,}"')
+
+    def test_arama_kisayolu_ve_populer_baglar(self):
+        h = self.sayfa["tr"]
+        self.assertIn('id="ara"', h)
+        self.assertIn("ev.key!=='/'", h)
+        for i in uret.POPULER_BAG:
+            o = self.site.oyun_bul(i)
+            if o:
+                self.assertIn(f'<a class="bag" href="{self.site.yol("tr", "oyun", o["_slug"])}">', h)
+
+
+class CiktiDosyalari(unittest.TestCase):
+    """Bütün sayfa türleri (küçük site): ortak üst/alt bölüm, betikler, statik dosyalar, "{{" kalıntısı."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tempfile.mkdtemp()
+        cls.cikti = os.path.join(cls.d, "s")
+        cls.site = kucuk_site(cls.cikti)
+        cls.site.uret(onceki_okuyucu=lambda: {})
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.d)
+
+    def htmller(self):
+        for kok, _, dosyalar in os.walk(self.cikti):
+            for f in dosyalar:
+                if f.endswith(".html"):
+                    yol = os.path.join(kok, f)
+                    yield yol, open(yol, encoding="utf-8").read()
+
+    def test_cift_suslu_parantez_kalmamis(self):
+        sayi = 0
+        for yol, h in self.htmller():
+            self.assertNotIn("{{", h, yol)
+            sayi += 1
+        self.assertGreater(sayi, 50)
+
+    def test_ortak_gorunum_ve_betikler(self):
+        ana = os.path.join(self.cikti, "index.html")
+        for yol, h in self.htmller():
+            if 'http-equiv="refresh"' in h:          # eski adres yönlendirmesi: dokunulmaz
+                self.assertNotIn("logo-esnek", h)
+                continue
+            self.assertIn('<header class="ust">', h, yol)
+            self.assertIn('<svg class="logo-esnek" data-selam="1"', h, yol)
+            self.assertIn('<footer class="alt">', h, yol)
+            self.assertIn("esnek-logo.js\" defer", h, yol)
+            ana_mi = yol in (ana, os.path.join(self.cikti, "en", "index.html"))
+            self.assertEqual("canli-ornek.js" in h, ana_mi, yol)
+            self.assertEqual("pc-kur.js" in h, ana_mi, yol)
+            self.assertNotIn("fonts.googleapis", h, yol)
+        for ad in uret.STATIK_DOSYALAR:
+            self.assertTrue(os.path.exists(os.path.join(self.cikti, ad)), ad)
+        css = open(os.path.join(self.cikti, "stil.css"), encoding="utf-8").read()
+        self.assertIn("font-display:swap", css)
+        self.assertIn("url(onest-latin-ext.woff2)", css)
+        self.assertIn("U+0131", css)            # ı (latin)
+        self.assertIn("U+0100-02BA", css)       # ş ğ İ (latin-ext)
+
+    def test_oyun_ve_kart_sayfasi_icerigi_korundu(self):
+        oyun = open(os.path.join(self.cikti, "oyun", "battlefield-6", "index.html"), encoding="utf-8").read()
+        self.assertIn('<table class="tablo">', oyun)
+        self.assertIn('class="rozet', oyun)
+        self.assertIn('application/ld+json', oyun)
+        self.assertEqual(oyun.count("<tr>"), len(self.site.kartlar) + 1)
+        kart = next(iter(self.site.kartlar))
+        k = open(os.path.join(self.cikti, "ekran-karti", kart["slug"], "index.html"), encoding="utf-8").read()
+        self.assertIn('<div class="ozet">', k)
+        self.assertIn('<table class="tablo">', k)
+
+
 if __name__ == "__main__":
     unittest.main()
