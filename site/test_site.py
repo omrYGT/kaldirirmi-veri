@@ -202,8 +202,8 @@ class AnaSayfa(unittest.TestCase):
             self.assertIn(self.ayar["ms_store"], indir)
         if self.ayar.get("play_yakinda"):
             self.assertIn('<span class="dugme pasif">', indir)
-        self.assertRegex(indir, r'<img class="ekran-genis" src="[^"]*/ekran-yukselt\.webp"[^>]* alt="[^"]{20,}"')
-        self.assertRegex(indir, r'<img class="ekran-tel" src="[^"]*/ekran-cs2\.webp"[^>]* alt="[^"]{20,}"')
+        self.assertRegex(indir, r'<img class="ekran-genis" src="[^"]*/ekran-yukselt\.webp\?v=[0-9a-f]{8}"[^>]* alt="[^"]{20,}"')
+        self.assertRegex(indir, r'<img class="ekran-tel" src="[^"]*/ekran-cs2\.webp\?v=[0-9a-f]{8}"[^>]* alt="[^"]{20,}"')
 
     def test_arama_kisayolu_ve_populer_baglar(self):
         h = self.sayfa["tr"]
@@ -252,7 +252,7 @@ class CiktiDosyalari(unittest.TestCase):
             self.assertIn('<header class="ust">', h, yol)
             self.assertIn('<svg class="logo-esnek" data-selam="1"', h, yol)
             self.assertIn('<footer class="alt">', h, yol)
-            self.assertIn("esnek-logo.js\" defer", h, yol)
+            self.assertRegex(h, r'esnek-logo\.js\?v=[0-9a-f]{8}" defer', yol)
             ana_mi = yol in (ana, os.path.join(self.cikti, "en", "index.html"))
             self.assertEqual("canli-ornek.js" in h, ana_mi, yol)
             self.assertEqual("pc-kur.js" in h, ana_mi, yol)
@@ -261,9 +261,39 @@ class CiktiDosyalari(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(self.cikti, ad)), ad)
         css = open(os.path.join(self.cikti, "stil.css"), encoding="utf-8").read()
         self.assertIn("font-display:swap", css)
-        self.assertIn("url(onest-latin-ext.woff2)", css)
+        self.assertRegex(css, r"url\(onest-latin-ext\.woff2\?v=[0-9a-f]{8}\)")
         self.assertIn("U+0131", css)            # ı (latin)
         self.assertIn("U+0100-02BA", css)       # ş ğ İ (latin-ext)
+
+    def test_statik_baglantilar_icerik_surumlu(self):
+        import hashlib
+        h = open(os.path.join(self.cikti, "index.html"), encoding="utf-8").read()
+
+        def gercek(ad):
+            return hashlib.sha256(open(os.path.join(self.cikti, ad), "rb").read()).hexdigest()[:8]
+        for ad in ("stil.css", "esnek-logo.js", "canli-ornek.js", "pc-kur.js", "ekran-yukselt.webp", "ekran-cs2.webp"):
+            v = re.search(re.escape(f"/{ad}?v=") + r"([0-9a-f]{8})\"", h)
+            self.assertTrue(v, ad)
+            self.assertEqual(v.group(1), gercek(ad), ad)
+            self.assertNotRegex(h, re.escape(f"/{ad}") + r'"', ad)       # sürümsüz bağlantı kalmadı
+        css = open(os.path.join(self.cikti, "stil.css"), encoding="utf-8").read()
+        for ad in ("onest-latin.woff2", "onest-latin-ext.woff2"):
+            self.assertIn(f"url({ad}?v={gercek(ad)})", css)
+        self.assertIn(f'href="{self.site.taban}/onest-latin.woff2?v={gercek("onest-latin.woff2")}" as="font"', h)
+        oyun = open(os.path.join(self.cikti, "oyun", "battlefield-6", "index.html"), encoding="utf-8").read()
+        self.assertIn(f"/stil.css?v={gercek('stil.css')}", oyun)
+
+    def test_ayni_veriyle_iki_uretim_birebir_ayni(self):
+        ikinci = os.path.join(self.d, "s2")
+        kucuk_site(ikinci).uret(onceki_okuyucu=lambda: {})
+        farkli = []
+        for kok, _, dosyalar in os.walk(self.cikti):
+            for f in dosyalar:
+                a = os.path.join(kok, f)
+                b = os.path.join(ikinci, os.path.relpath(a, self.cikti))
+                if open(a, "rb").read() != open(b, "rb").read():
+                    farkli.append(os.path.relpath(a, self.cikti))
+        self.assertEqual(farkli, [])
 
     def test_oyun_ve_kart_sayfasi_icerigi_korundu(self):
         oyun = open(os.path.join(self.cikti, "oyun", "battlefield-6", "index.html"), encoding="utf-8").read()

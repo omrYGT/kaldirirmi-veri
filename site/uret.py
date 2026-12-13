@@ -392,6 +392,29 @@ def sayi(n, dil):
     return f"{n:,}".replace(",", "." if dil == "tr" else ",")
 
 
+def icerik_ozeti(veri):
+    """Önbellek kırıcı sürüm: içeriğin SHA-256'sının ilk 8 karakteri (içerik değişmezse aynı kalır)."""
+    return hashlib.sha256(veri if isinstance(veri, bytes) else veri.encode("utf-8")).hexdigest()[:8]
+
+
+def css_metni():
+    """stil.css'in son hâli: yazı tipi adresleri içerik sürümüyle (url(onest-latin.woff2?v=...))."""
+    css = CSS.strip()
+    for ad in ("onest-latin.woff2", "onest-latin-ext.woff2"):
+        css = css.replace(f"url({ad})", f"url({ad}?v={statik_surum(ad)})")
+    return css
+
+
+_SURUMLER = {}
+
+
+def statik_surum(ad):
+    """site/statik/'teki dosyanın içerik sürümü; stil.css için üretilen CSS'in."""
+    if ad not in _SURUMLER:
+        _SURUMLER[ad] = icerik_ozeti(css_metni() if ad == "stil.css" else open(os.path.join(STATIK, ad), "rb").read())
+    return _SURUMLER[ad]
+
+
 def logo_svg(gen, yuk, selam):
     """Esnek K logosu (site/statik/esnek-logo.js: svg.logo-esnek; yeşil nokta çekilip bırakılır)."""
     return (f'<svg class="logo-esnek" data-selam="{1 if selam else 0}" width="{gen}" height="{yuk}" '
@@ -557,6 +580,10 @@ class Site:
         ic = M[dil]["kok"] + "/".join(parcalar)
         return f"{self.taban}/{ic}" + ("/" if parcalar else "")
 
+    def statik(self, ad):
+        """Statik dosyanın sürümlü adresi: /kaldirirmi-veri/stil.css?v=1a2b3c4d (eski önbellek yeni sayfayı bozmasın)."""
+        return f"{self.taban}/{ad}?v={statik_surum(ad)}"
+
     def tam(self, yol):
         return urlparse(self.url)._replace(path=yol).geturl()
 
@@ -600,7 +627,7 @@ class Site:
         tr_yol, en_yol = (yol, diger_yol) if dil == "tr" else (diger_yol, yol)
         ld_json = json.dumps(json_ld, ensure_ascii=False).replace("<", "\\u003c") if json_ld else ""
         ld = f'<script type="application/ld+json">{ld_json}</script>' if json_ld else ""
-        ek_betik = "".join(f'<script src="{self.taban}/{b}" defer></script>'
+        ek_betik = "".join(f'<script src="{self.statik(b)}" defer></script>'
                            for b in (("canli-ornek.js", "pc-kur.js") if ana else ()))
         return f"""<!DOCTYPE html>
 <html lang="{m['html_dil']}">
@@ -623,10 +650,10 @@ class Site:
 <link rel="icon" href="{self.taban}/ikon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="{self.taban}/ikon-180.png">
 <meta property="og:image" content="{self.url}/ikon-512.png">
-<link rel="preload" href="{self.taban}/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{self.taban}/stil.css">
+<link rel="preload" href="{self.statik('onest-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{self.statik('stil.css')}">
 {ld}
-<script src="{self.taban}/esnek-logo.js" defer></script>
+<script src="{self.statik('esnek-logo.js')}" defer></script>
 {ek_betik}
 </head>
 <body>
@@ -921,8 +948,8 @@ class Site:
 {f'<div class="dugmeler">{"".join(dugmeler)}</div>' if dugmeler else ''}
 </div>
 <div class="indir-sag">
-<img class="ekran-genis" src="{self.taban}/ekran-yukselt.webp" width="1550" height="860" loading="lazy" decoding="async" alt="{e(m['ekran_genis'])}">
-<img class="ekran-tel" src="{self.taban}/ekran-cs2.webp" width="1080" height="2243" loading="lazy" decoding="async" alt="{e(m['ekran_tel'])}">
+<img class="ekran-genis" src="{self.statik('ekran-yukselt.webp')}" width="1550" height="860" loading="lazy" decoding="async" alt="{e(m['ekran_genis'])}">
+<img class="ekran-tel" src="{self.statik('ekran-cs2.webp')}" width="1080" height="2243" loading="lazy" decoding="async" alt="{e(m['ekran_tel'])}">
 </div>
 </div></section>"""
         govde = f"""
@@ -954,8 +981,8 @@ class Site:
         if os.path.exists(self.cikti):
             shutil.rmtree(self.cikti)
         os.makedirs(self.cikti)
-        with open(os.path.join(self.cikti, "stil.css"), "w", encoding="utf-8") as f:
-            f.write(CSS.strip())
+        with open(os.path.join(self.cikti, "stil.css"), "w", encoding="utf-8", newline="") as f:   # bayt bayt: ?v= özetiyle aynı
+            f.write(css_metni())
         with open(os.path.join(self.cikti, ".nojekyll"), "w") as f:
             f.write("")
         burasi = os.path.dirname(os.path.abspath(__file__))
