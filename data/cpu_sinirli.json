@@ -28,6 +28,20 @@
   "yakinlik": 1.05
  },
  {
+  "ayar": "yuksek",
+  "bas": 64,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 1600",
+  "fps": 202.0,
+  "gpu": "GTX 1060 6GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 252950,
+  "ram": 16.0,
+  "video": "723l3DPk5ig",
+  "yakinlik": 1.01
+ },
+ {
   "ayar": "ultra",
   "bas": 1112,
   "cihaz": 3,
