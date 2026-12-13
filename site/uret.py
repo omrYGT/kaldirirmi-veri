@@ -42,6 +42,7 @@ POPULER_OYUN = 150      # kart sayfalarında listelenen oyun sayısı
 ANA_SAYFA_OYUN = 36
 STATIK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "statik")
 STATIK_DOSYALAR = ("esnek-logo.js", "canli-ornek.js", "pc-kur.js", "ekran-yukselt.webp", "ekran-cs2.webp",
+                   "paylasim-tr.jpg", "paylasim-en.jpg",
                    "onest-latin.woff2", "onest-latin-ext.woff2", "OFL-Onest.txt")
 # Ana sayfa: hero'daki "Canlı örnek" kartı. Oyunlar Steam numarasıyla (adlar veride farklı yazılabilir:
 # "ELDEN RING", "PUBG: BATTLEGROUNDS"); listede olmayan atlanır. Kartlar parcalar.json adıyla.
@@ -125,6 +126,7 @@ M = {
                           "DLSS, FSR ve 1440p tahminleri", "Yükseltince kaç FPS kazanacağını gösterir"),
         "ekran_genis": "Kaldırır Mı? Windows uygulamasında Yükselt ekranı: yeni ekran kartıyla oyunlarda kazanılacak FPS",
         "ekran_tel": "Kaldırır Mı? telefonda Counter-Strike 2 sayfası: ayarlara göre tahmini FPS",
+        "paylasim": "paylasim-tr.jpg", "paylasim_alt": "Kaldırır Mı? — Oyunu almadan önce FPS'ini öğren",
         "alt_ucretsiz": "Ücretsiz, reklamsız", "alt_ipucu": "Yeşil noktayı çekip bırakmayı dene.",
     },
     "en": {
@@ -194,6 +196,7 @@ M = {
                           "DLSS, FSR and 1440p estimates", "Shows how many FPS an upgrade would gain you"),
         "ekran_genis": "Will It Run? Windows app, Upgrade screen: FPS you would gain in games with a new graphics card",
         "ekran_tel": "Will It Run? on a phone, Counter-Strike 2 page: estimated FPS for each setting",
+        "paylasim": "paylasim-en.jpg", "paylasim_alt": "Will It Run? — Know your FPS before you buy",
         "alt_ucretsiz": "Free, no ads", "alt_ipucu": "Try pulling the green dot and letting go.",
     },
 }
@@ -649,7 +652,12 @@ class Site:
 <link rel="icon" href="{self.taban}/ikon.svg" type="image/svg+xml">
 <link rel="icon" href="{self.taban}/ikon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="{self.taban}/ikon-180.png">
-<meta property="og:image" content="{self.url}/ikon-512.png">
+<meta property="og:image" content="{self.url}/{m['paylasim']}?v={statik_surum(m['paylasim'])}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(m['paylasim_alt'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{self.url}/{m['paylasim']}?v={statik_surum(m['paylasim'])}">
 <link rel="preload" href="{self.statik('onest-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{self.statik('stil.css')}">
 {ld}

@@ -205,6 +205,23 @@ class AnaSayfa(unittest.TestCase):
         self.assertRegex(indir, r'<img class="ekran-genis" src="[^"]*/ekran-yukselt\.webp\?v=[0-9a-f]{8}"[^>]* alt="[^"]{20,}"')
         self.assertRegex(indir, r'<img class="ekran-tel" src="[^"]*/ekran-cs2\.webp\?v=[0-9a-f]{8}"[^>]* alt="[^"]{20,}"')
 
+    def test_paylasim_gorseli(self):
+        import hashlib
+        for dil, h in self.sayfa.items():
+            ad = f"paylasim-{dil}.jpg"
+            v = hashlib.sha256(open(os.path.join(uret.STATIK, ad), "rb").read()).hexdigest()[:8]
+            adres = f"{self.site.url}/{ad}?v={v}"
+            self.assertIn(f'<meta property="og:image" content="{adres}">', h)
+            self.assertIn(f'<meta name="twitter:image" content="{adres}">', h)
+            self.assertTrue(adres.startswith("https://"))
+            self.assertIn('<meta property="og:image:width" content="1200">', h)
+            self.assertIn('<meta property="og:image:height" content="630">', h)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image">', h)
+            self.assertIn(f'<meta property="og:image:alt" content="{uret.e(uret.M[dil]["paylasim_alt"])}">', h)
+            self.assertNotIn("ikon-512.png", h)
+        self.assertIn("Know your FPS before you buy", self.sayfa["en"])
+        self.assertNotIn("paylasim-tr.jpg", self.sayfa["en"])
+
     def test_arama_kisayolu_ve_populer_baglar(self):
         h = self.sayfa["tr"]
         self.assertIn('id="ara"', h)
