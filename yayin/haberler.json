@@ -1,7 +1,232 @@
 {
  "sema": 1,
- "tarih": "2026-12-12",
+ "tarih": "2026-12-13",
  "haberler": [
+  {
+   "id": "steam-1851729137124912",
+   "tur": "oyun",
+   "baslik": "Path of Exile 2 1.0’ın Tam Sürümü Çıktı!",
+   "ozet": "Path of Exile 2 artık tam sürüm olarak piyasaya çıktı! Kampanyanın destansı finali, iki yeni oynanabilir sınıf, dört yeni Ascendancy Sınıfı, iddialı bir yeni lig ve oyunun her alanında yapılan sayısız iyileştirmeyle, daha önce hiç böyle bir şey olmamıştı…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137124912",
+   "tarih": 1797132418,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797012584",
+   "diller": {
+    "en": {
+     "baslik": "Path of Exile 2 1.0 Full Release is Here!",
+     "ozet": "Path of Exile 2 is now fully released! With the epic conclusion to the campaign, two new playable classes, four new Ascendancy Classes, an ambitious new league and a wealth of improvements across the game, there's never been a…"
+    },
+    "tr": {
+     "baslik": "Path of Exile 2 1.0’ın Tam Sürümü Çıktı!",
+     "ozet": "Path of Exile 2 artık tam sürüm olarak piyasaya çıktı! Kampanyanın destansı finali, iki yeni oynanabilir sınıf, dört yeni Ascendancy Sınıfı, iddialı bir yeni lig ve oyunun her alanında yapılan sayısız iyileştirmeyle, daha önce hiç böyle bir şey olmamıştı…"
+    },
+    "es": {
+     "baslik": "¡Ya está aquí la versión completa 1.0 de Path of Exile 2!",
+     "ozet": "¡Ya está disponible la versión completa de Path of Exile 2! Con el épico final de la campaña, dos nuevas clases jugables, cuatro nuevas clases de Ascendencia, una nueva y ambiciosa liga y un sinfín de mejoras en todo el juego, nunca ha habido un…"
+    },
+    "pt": {
+     "baslik": "A versão completa 1.0 do Path of Exile 2 já está disponível!",
+     "ozet": "Path of Exile 2 já está totalmente disponível! Com o desfecho épico da campanha, duas novas classes jogáveis, quatro novas classes de Ascendência, uma nova e ambiciosa liga e uma série de melhorias em todo o jogo, nunca houve um…"
+    },
+    "de": {
+     "baslik": "Die Vollversion von „Path of Exile 2“ 1.0 ist da!",
+     "ozet": "„Path of Exile 2“ ist nun vollständig erschienen! Mit dem epischen Abschluss der Kampagne, zwei neuen spielbaren Klassen, vier neuen Ascendancy-Klassen, einer ambitionierten neuen Liga und einer Fülle von Verbesserungen im gesamten Spiel gab es noch nie ein…"
+    },
+    "fr": {
+     "baslik": "La version complète 1.0 de Path of Exile 2 est enfin disponible !",
+     "ozet": "Path of Exile 2 est désormais disponible dans sa version complète ! Avec la conclusion épique de la campagne, deux nouvelles classes jouables, quatre nouvelles classes d’Ascendance, une nouvelle ligue ambitieuse et une multitude d’améliorations à tous les niveaux du jeu, il n’y a jamais eu de…"
+    },
+    "ru": {
+     "baslik": "Вышла полная версия Path of Exile 2 1.0!",
+     "ozet": "Игра «Path of Exile 2» теперь полностью доступна! Благодаря грандиозному финалу кампании, двум новым игровым классам, четырём новым классам Ascendancy, новой амбициозной лиге и множеству улучшений по всей игре, ещё никогда не было…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137124516",
+   "tur": "oyun",
+   "baslik": "Path of Exile 2 Arkadaşını Davet Et",
+   "ozet": "Maceralar en çok bir arkadaşla, hatta daha fazlasıyla paylaşılır! Path of Exile 2’nin Tam Sürümünü kutlamak için, hem sizin hem de arkadaşlarınızın sadece… yaparak özel kozmetik ödüller kazanabileceği yeni bir “Arkadaşını Davet Et” kampanyası başlatıyoruz.",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137124516",
+   "tarih": 1797116444,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797012584",
+   "diller": {
+    "en": {
+     "baslik": "Path of Exile 2 Refer a Friend",
+     "ozet": "Adventures are best shared with a friend, or more! To celebrate the Full Release of Path of Exile 2, we're introducing a new Refer-a-Friend campaign, where both you and your friends can earn exclusive cosmetic rewards simply by…"
+    },
+    "tr": {
+     "baslik": "Path of Exile 2 Arkadaşını Davet Et",
+     "ozet": "Maceralar en çok bir arkadaşla, hatta daha fazlasıyla paylaşılır! Path of Exile 2’nin Tam Sürümünü kutlamak için, hem sizin hem de arkadaşlarınızın sadece… yaparak özel kozmetik ödüller kazanabileceği yeni bir “Arkadaşını Davet Et” kampanyası başlatıyoruz."
+    },
+    "es": {
+     "baslik": "Path of Exile 2: Recomienda a un amigo",
+     "ozet": "¡Las aventuras se disfrutan más con un amigo, o incluso con más! Para celebrar el lanzamiento completo de Path of Exile 2, presentamos una nueva campaña de «Recomienda a un amigo», en la que tanto tú como tus amigos podéis ganar recompensas cosméticas exclusivas simplemente…"
+    },
+    "pt": {
+     "baslik": "Path of Exile 2: Indique um amigo",
+     "ozet": "As aventuras são melhores quando compartilhadas com um amigo — ou mais! Para comemorar o lançamento completo do Path of Exile 2, estamos lançando uma nova campanha “Indique um Amigo”, na qual tanto você quanto seus amigos podem ganhar recompensas cosméticas exclusivas simplesmente…"
+    },
+    "de": {
+     "baslik": "Path of Exile 2 – Freunde werben",
+     "ozet": "Abenteuer erlebt man am besten gemeinsam mit einem Freund – oder sogar mit mehreren! Anlässlich der offiziellen Veröffentlichung von Path of Exile 2 starten wir eine neue „Freunde werben“-Aktion, bei der sowohl ihr als auch eure Freunde exklusive kosmetische Belohnungen erhalten könnt, indem ihr einfach…"
+    },
+    "fr": {
+     "baslik": "Path of Exile 2 : Parrainez un ami",
+     "ozet": "Les aventures sont encore plus belles à vivre entre amis, voire à plusieurs ! Pour fêter la sortie officielle de Path of Exile 2, nous lançons une nouvelle campagne « Parrainez un ami », grâce à laquelle vous et vos amis pourrez gagner des récompenses cosmétiques exclusives simplement en…"
+    },
+    "ru": {
+     "baslik": "Path of Exile 2: Пригласи друга",
+     "ozet": "Приключения лучше всего переживать вместе с другом — а то и с несколькими! В честь полноценного релиза Path of Exile 2 мы запускаем новую акцию «Пригласи друга», в рамках которой и вы, и ваши друзья сможете получить эксклюзивные косметические награды, просто…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137124189",
+   "tur": "oyun",
+   "baslik": "Moon Sweepers | Büyük Güncelleme Tanıtımı | 17 Aralık 2026",
+   "ozet": "Moon Sweepers Büyük Güncelleme Tanıtımı. 17 Aralık 2026",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137124189",
+   "tarih": 1797106693,
+   "kaynak": "Moon Sweepers",
+   "oyunId": 5335510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/41e1e802dfc069cc245b91043e451a2f9ffa80e3/header.jpg?t=1795596232",
+   "diller": {
+    "en": {
+     "baslik": "Moon Sweepers | Major Update Teaser | 17th Dec 2026",
+     "ozet": "Moon Sweepers Major Update Teaser. 17th Dec 2026"
+    },
+    "tr": {
+     "baslik": "Moon Sweepers | Büyük Güncelleme Tanıtımı | 17 Aralık 2026",
+     "ozet": "Moon Sweepers Büyük Güncelleme Tanıtımı. 17 Aralık 2026"
+    },
+    "es": {
+     "baslik": "Moon Sweepers | Avance de la gran actualización | 17 de diciembre de 2026",
+     "ozet": "Avance de la gran actualización de «Moon Sweepers». 17 de diciembre de 2026"
+    },
+    "pt": {
+     "baslik": "Moon Sweepers | Teaser da grande atualização | 17 de dezembro de 2026",
+     "ozet": "Teaser da grande atualização de Moon Sweepers. 17 de dezembro de 2026"
+    },
+    "de": {
+     "baslik": "Moon Sweepers | Teaser zum großen Update | 17. Dezember 2026",
+     "ozet": "Teaser zum großen Update von „Moon Sweepers“. 17. Dezember 2026"
+    },
+    "fr": {
+     "baslik": "Moon Sweepers | Bande-annonce de la mise à jour majeure | 17 décembre 2026",
+     "ozet": "Aperçu de la mise à jour majeure de « Moon Sweepers ». 17 décembre 2026"
+    },
+    "ru": {
+     "baslik": "Moon Sweepers | Анонс крупного обновления | 17 декабря 2026 г.",
+     "ozet": "Тизер крупного обновления «Moon Sweepers». 17 декабря 2026 года"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137123967",
+   "tur": "oyun",
+   "baslik": "PGL Singapur Major Büyük Finalleri",
+   "ozet": "Geriye iki takım kaldı ve PGL Singapur Major’ın Büyük Finalleri belli oldu! FURIA, Çeyrek Final’de Team Spirit’i 2-1, Yarı Final’de ise The One’ı 2-0 yenerek üst üste ikinci kez Major Büyük Finalleri’ne yükseldi. …",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+   "tarih": 1797102140,
+   "kaynak": "Counter-Strike 2",
+   "oyunId": 730,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
+   "diller": {
+    "en": {
+     "baslik": "The PGL Singapore Major Grand Finals",
+     "ozet": "Two teams remain and the Grand Finals of the PGL Singapore Major are set! FURIA have advanced to their second consecutive Major Grand Finals by defeating Team Spirit 2-1 in the Quarterfinals and The One 2-0 in the Semifinals. In…"
+    },
+    "tr": {
+     "baslik": "PGL Singapur Major Büyük Finalleri",
+     "ozet": "Geriye iki takım kaldı ve PGL Singapur Major’ın Büyük Finalleri belli oldu! FURIA, Çeyrek Final’de Team Spirit’i 2-1, Yarı Final’de ise The One’ı 2-0 yenerek üst üste ikinci kez Major Büyük Finalleri’ne yükseldi. …"
+    },
+    "es": {
+     "baslik": "La gran final del PGL Singapore Major",
+     "ozet": "¡Quedan dos equipos y ya están definidas las grandes finales del PGL Singapore Major! FURIA se ha clasificado para su segunda gran final consecutiva de un Major tras derrotar a Team Spirit por 2-1 en cuartos de final y a The One por 2-0 en semifinales. En…"
+    },
+    "pt": {
+     "baslik": "A Grande Final do PGL Singapore Major",
+     "ozet": "Restam duas equipes e a Grande Final do PGL Singapore Major está definida! A FURIA avançou para sua segunda Grande Final consecutiva de um Major ao derrotar a Team Spirit por 2 a 1 nas quartas de final e a The One por 2 a 0 nas semifinais. Em…"
+    },
+    "de": {
+     "baslik": "Das große Finale des PGL Singapore Major",
+     "ozet": "Nur noch zwei Teams sind im Rennen, und die Grand Finals des PGL Singapore Major stehen fest! FURIA hat sich zum zweiten Mal in Folge für das Major-Finale qualifiziert, nachdem sie im Viertelfinale Team Spirit mit 2:1 und im Halbfinale The One mit 2:0 besiegt haben. In…"
+    },
+    "fr": {
+     "baslik": "La grande finale du PGL Singapore Major",
+     "ozet": "Il ne reste plus que deux équipes et la finale du PGL Singapore Major est désormais connue ! FURIA s'est qualifiée pour sa deuxième finale consécutive d'un Major en battant Team Spirit 2-1 en quarts de finale, puis The One 2-0 en demi-finales. Dans…"
+    },
+    "ru": {
+     "baslik": "Гранд-финал турнира PGL Singapore Major",
+     "ozet": "Остались две команды, и состав участников гранд-финала турнира PGL Singapore Major определился! Команда FURIA вышла в свой второй подряд гранд-финал Major, обыграв Team Spirit со счётом 2:1 в четвертьфинале и The One — 2:0 в полуфинале. В…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137123532",
+   "tur": "oyun",
+   "baslik": "PGC 2026 Büyük Final 3. Günü CANLI!!",
+   "ozet": "Merhaba, PUBG Esports hayranları. Yoğun bir Eleme Aşaması ve Hayatta Kalma Aşaması’nın ardından, PGC 2026 Büyük Finalleri’nde yarışacak 16 takım kesinleşti. PGC 2026 Büyük Finalleri’nde yer alacak takımlar: Four Angry Men (4AM), Divine (DN), Geekay Esports…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123532",
+   "tarih": 1797091223,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://wstatic-prod-boc.krafton.com/common/news/20261207/C2Skc0sJ.png",
+   "diller": {
+    "en": {
+     "baslik": "PGC 2026 Grand Finals Day 3 is LIVE!!",
+     "ozet": "Hello, PUBG Esports fans. After an intense Qualifying Stage and Survival Stage, the 16 teams competing in the PGC 2026 Grand Finals have been confirmed. PGC 2026 Grand Finals Teams Four Angry Men (4AM) Divine (DN) Geekay Esports…"
+    },
+    "tr": {
+     "baslik": "PGC 2026 Büyük Final 3. Günü CANLI!!",
+     "ozet": "Merhaba, PUBG Esports hayranları. Yoğun bir Eleme Aşaması ve Hayatta Kalma Aşaması’nın ardından, PGC 2026 Büyük Finalleri’nde yarışacak 16 takım kesinleşti. PGC 2026 Büyük Finalleri’nde yer alacak takımlar: Four Angry Men (4AM), Divine (DN), Geekay Esports…"
+    },
+    "es": {
+     "baslik": "¡¡Ya está en directo el tercer día de la gran final de la PGC 2026!!",
+     "ozet": "Hola, aficionados a los esports de PUBG. Tras una intensa fase de clasificación y una fase de supervivencia, ya se han confirmado los 16 equipos que competirán en la Gran Final del PGC 2026. Equipos de la Gran Final del PGC 2026: Four Angry Men (4AM), Divine (DN), Geekay Esports…"
+    },
+    "pt": {
+     "baslik": "O terceiro dia das Grandes Finais do PGC 2026 está AO VIVO!!",
+     "ozet": "Olá, fãs do PUBG Esports. Após uma intensa Fase de Qualificação e uma Fase de Sobrevivência, foram confirmadas as 16 equipes que disputarão a Grande Final do PGC 2026. Equipes da Grande Final do PGC 2026: Four Angry Men (4AM), Divine (DN), Geekay Esports…"
+    },
+    "de": {
+     "baslik": "Tag 3 des PGC 2026-Finalturniers läuft LIVE!!",
+     "ozet": "Hallo, PUBG-Esports-Fans. Nach einer spannenden Qualifikationsphase und einer Survival-Phase stehen nun die 16 Teams fest, die im großen Finale der PGC 2026 antreten werden. Teams im großen Finale der PGC 2026: Four Angry Men (4AM), Divine (DN), Geekay Esports…"
+    },
+    "fr": {
+     "baslik": "La troisième journée de la grande finale du PGC 2026 est EN DIRECT !!",
+     "ozet": "Bonjour à tous les fans de PUBG Esports. Après une phase de qualification et une phase de survie intenses, les 16 équipes qui disputeront la grande finale du PGC 2026 ont été confirmées. Équipes participant à la grande finale du PGC 2026 : Four Angry Men (4AM), Divine (DN), Geekay Esports…"
+    },
+    "ru": {
+     "baslik": "Третий день гранд-финала PGC 2026 — ПРЯМАЯ ТРАНСЛЯЦИЯ!!",
+     "ozet": "Привет, поклонники PUBG Esports. По итогам напряжённых отборочного и выживательного этапов определились 16 команд, которые примут участие в гранд-финале PGC 2026. Команды гранд-финала PGC 2026: Four Angry Men (4AM), Divine (DN), Geekay Esports…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851729137122345",
    "tur": "oyun",
@@ -5125,227 +5350,6 @@
    },
    "ceviri": true,
    "detay": false
-  },
-  {
-   "id": "steam-1851095567571084",
-   "tur": "oyun",
-   "baslik": "3 Aralık Güncelleme Notları",
-   "ozet": "Merhaba, ben SUPERCAT. Aşağıdaki güncellemeler uygulandı. 📌 Ayrıntılar ■ Dünya Bossu 1) Yeni İçerik: Dünya Bossu - Dünya Bossu içeriği, 3-5. Aşamayı tamamladıktan sonra açılır ve şu yoldan erişilebilir: . - Dünya Bossu, haftalık bir moddur…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567571084",
-   "tarih": 1796264284,
-   "kaynak": "Desktop Wallet Heroes",
-   "oyunId": 5052450,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "12/3 Patch Notes",
-     "ozet": "Hello, this is SUPERCAT. Updates have been applied as below. 📌 Details ■ World Boss 1) New Content: World Boss - World Boss content is unlocked after clearing Stage 3-5 and can be accessed via . - World Boss is a weekly mode in…"
-    },
-    "tr": {
-     "baslik": "3 Aralık Güncelleme Notları",
-     "ozet": "Merhaba, ben SUPERCAT. Aşağıdaki güncellemeler uygulandı. 📌 Ayrıntılar ■ Dünya Bossu 1) Yeni İçerik: Dünya Bossu - Dünya Bossu içeriği, 3-5. Aşamayı tamamladıktan sonra açılır ve şu yoldan erişilebilir: . - Dünya Bossu, haftalık bir moddur…"
-    },
-    "es": {
-     "baslik": "Notas del parche del 3 de diciembre",
-     "ozet": "Hola, aquí SUPERCAT. Se han aplicado las siguientes actualizaciones. 📌 Detalles ■ Jefe mundial 1) Nuevo contenido: Jefe mundial - El contenido del Jefe mundial se desbloquea tras completar la fase 3-5 y se puede acceder a él a través de . - El Jefe mundial es un modo semanal en…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização de 3/12",
-     "ozet": "Olá, aqui é o SUPERCAT. As atualizações aplicadas são as seguintes. 📌 Detalhes ■ Chefe Mundial 1) Novo conteúdo: Chefe Mundial - O conteúdo do Chefe Mundial é desbloqueado após a conclusão da Fase 3-5 e pode ser acessado por meio de . - O Chefe Mundial é um modo semanal em…"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise vom 3.12.",
-     "ozet": "Hallo, hier ist SUPERCAT. Es wurden folgende Updates vorgenommen. 📌 Details ■ Weltboss 1) Neuer Inhalt: Weltboss – Der Weltboss-Inhalt wird nach Abschluss von Level 3-5 freigeschaltet und kann über … aufgerufen werden. – Der Weltboss ist ein wöchentlicher Modus in…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour du 3 décembre",
-     "ozet": "Bonjour, ici SUPERCAT. Les mises à jour suivantes ont été appliquées. 📌 Détails ■ Boss mondial 1) Nouveau contenu : Boss mondial - Le contenu « Boss mondial » est débloqué après avoir terminé le niveau 3-5 et est accessible via . - Le « Boss mondial » est un mode hebdomadaire dans…"
-    },
-    "ru": {
-     "baslik": "Изменения в обновлении от 3 декабря",
-     "ozet": "Здравствуйте, это SUPERCAT. Обновления приведены ниже. 📌 Подробности ■ Мировой босс 1) Новый контент: Мировой босс — контент «Мировой босс» открывается после прохождения уровня 3-5, и доступ к нему можно получить через . — «Мировой босс» — это еженедельный режим в…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567570780",
-   "tur": "oyun",
-   "baslik": "Karanlık Karnaval Geri Dönüyor: Kozmik Kaos Başladı",
-   "ozet": "Hepiniz sabırla beklediniz — en azından çoğunuz; sen değil, evet sen, seni görüyoruz, kıpırdamayı kes — ve artık nihayet o sabırlı bekleyişe son verebilir ve KENDİNİZİ SORGULAMAK gibi çok daha az keyifli bir işe başlayabilirsiniz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570780",
-   "tarih": 1796257501,
-   "kaynak": "Dota 2",
-   "oyunId": 570,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "The Dark Carnival Returns: Cosmic Chaos is Here",
-     "ozet": "You've all waited patiently -- most of you, anyway, not you, yes you, we see you, stop fidgeting -- and now you can finally stop all that patient waiting and begin the considerably less pleasant business of QUESTIONING YOUR OWN…"
-    },
-    "tr": {
-     "baslik": "Karanlık Karnaval Geri Dönüyor: Kozmik Kaos Başladı",
-     "ozet": "Hepiniz sabırla beklediniz — en azından çoğunuz; sen değil, evet sen, seni görüyoruz, kıpırdamayı kes — ve artık nihayet o sabırlı bekleyişe son verebilir ve KENDİNİZİ SORGULAMAK gibi çok daha az keyifli bir işe başlayabilirsiniz…"
-    },
-    "es": {
-     "baslik": "Vuelve «The Dark Carnival»: «Cosmic Chaos» ya está aquí",
-     "ozet": "Todos habéis esperado pacientemente —la mayoría de vosotros, al menos; tú no, sí, tú, te vemos, deja de moverlas de un lado a otro— y ahora por fin podéis dejar de lado toda esa espera paciente y empezar con la tarea, considerablemente menos agradable, de CUESTIONAR VUESTRO PROPIO…"
-    },
-    "pt": {
-     "baslik": "O Dark Carnival está de volta: o Caos Cósmico chegou",
-     "ozet": "Todos vocês esperaram pacientemente — a maioria de vocês, pelo menos; não você, sim, você, estamos de olho em você, pare de se mexer — e agora podem finalmente deixar de lado toda essa espera paciente e começar a tarefa consideravelmente menos agradável de QUESTIONAR SEUS PRÓPRIOS…"
-    },
-    "de": {
-     "baslik": "Der „Dark Carnival“ kehrt zurück: „Cosmic Chaos“ ist da",
-     "ozet": "Ihr habt alle geduldig gewartet – zumindest die meisten von euch, nicht du, ja, du, wir haben dich gesehen, hör auf, herumzuzappeln – und jetzt könnt ihr endlich mit dem geduldigen Warten aufhören und mit der deutlich unangenehmeren Aufgabe beginnen, EURE EIGENEN…"
-    },
-    "fr": {
-     "baslik": "Le retour du Dark Carnival : le chaos cosmique est là",
-     "ozet": "Vous avez tous attendu patiemment — la plupart d’entre vous, en tout cas, pas toi, oui toi, on te voit, arrête de gigoter — et maintenant, vous pouvez enfin mettre fin à toute cette attente patiente et vous lancer dans cette tâche nettement moins agréable qui consiste à REMETTRE EN QUESTION VOTRE PROPRE…"
-    },
-    "ru": {
-     "baslik": "«Тёмный карнавал» возвращается: наступил «Космический хаос»",
-     "ozet": "Вы все терпеливо ждали — по крайней мере, большинство из вас, а не ты, да, именно ты, мы тебя видим, хватит ерзать — и теперь вы, наконец, можете положить конец всему этому терпеливому ожиданию и приступить к гораздо менее приятному делу — ПОДВЕРГНУТЬ СОМНЕНИЮ СВОИ СОБСТВЕННЫЕ…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567570472",
-   "tur": "oyun",
-   "baslik": "PGC 2026: Hayatta Kalma Aşaması 2. Gün CANLI!",
-   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570472",
-   "tarih": 1796248748,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "PGC 2026: Survival Stage Day 2 is LIVE!",
-     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
-    },
-    "tr": {
-     "baslik": "PGC 2026: Hayatta Kalma Aşaması 2. Gün CANLI!",
-     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
-    },
-    "es": {
-     "baslik": "PGC 2026: ¡Ya está en directo el segundo día de la fase de supervivencia!",
-     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
-    },
-    "pt": {
-     "baslik": "PGC 2026: O segundo dia da Fase de Sobrevivência está AO VIVO!",
-     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
-    },
-    "de": {
-     "baslik": "PGC 2026: Tag 2 der Survival-Phase ist LIVE!",
-     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
-    },
-    "fr": {
-     "baslik": "PGC 2026 : la deuxième journée de la phase « Survival » est EN DIRECT !",
-     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
-    },
-    "ru": {
-     "baslik": "PGC 2026: второй день этапа «Survival» — прямо сейчас!",
-     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567570201",
-   "tur": "oyun",
-   "baslik": "Sailwind 1.0 Çıkış Tarihi",
-   "ozet": "Sailwind 1.0 sürümü 6 Aralık 2026 tarihinde piyasaya sürülecek. Bu, oyunun erken erişim aşamasından tam sürüm aşamasına geçeceği anlamına geliyor. Yeni sürümde başta çeşitli hata düzeltmeleri olmak üzere bazı küçük değişiklikler yer alacak ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570201",
-   "tarih": 1796243915,
-   "kaynak": "Sailwind",
-   "oyunId": 1764530,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Sailwind 1.0 Release Date",
-     "ozet": "Sailwind version 1.0 is set to release on December 6th, 2026 . This means the game is transitioning from early access into full release status. The new version will come with some small changes, mainly various bug fixes and…"
-    },
-    "tr": {
-     "baslik": "Sailwind 1.0 Çıkış Tarihi",
-     "ozet": "Sailwind 1.0 sürümü 6 Aralık 2026 tarihinde piyasaya sürülecek. Bu, oyunun erken erişim aşamasından tam sürüm aşamasına geçeceği anlamına geliyor. Yeni sürümde başta çeşitli hata düzeltmeleri olmak üzere bazı küçük değişiklikler yer alacak ve…"
-    },
-    "es": {
-     "baslik": "Fecha de lanzamiento de Sailwind 1.0",
-     "ozet": "La versión 1.0 de Sailwind se lanzará el 6 de diciembre de 2026. Esto significa que el juego pasará de la fase de acceso anticipado a su lanzamiento definitivo. La nueva versión incluirá algunos pequeños cambios, principalmente diversas correcciones de errores y…"
-    },
-    "pt": {
-     "baslik": "Data de lançamento do Sailwind 1.0",
-     "ozet": "A versão 1.0 do Sailwind está prevista para ser lançada em 6 de dezembro de 2026. Isso significa que o jogo está passando da fase de acesso antecipado para o lançamento oficial. A nova versão trará algumas pequenas alterações, principalmente várias correções de bugs e…"
-    },
-    "de": {
-     "baslik": "Veröffentlichungsdatum von Sailwind 1.0",
-     "ozet": "Die Veröffentlichung von Sailwind Version 1.0 ist für den 6. Dezember 2026 geplant. Das bedeutet, dass das Spiel vom Early-Access-Status in den Status der Vollversion übergeht. Die neue Version wird einige kleinere Änderungen enthalten, hauptsächlich verschiedene Fehlerbehebungen und…"
-    },
-    "fr": {
-     "baslik": "Date de sortie de Sailwind 1.0",
-     "ozet": "La version 1.0 de Sailwind devrait sortir le 6 décembre 2026. Cela signifie que le jeu passe de la phase d'accès anticipé à celle de sortie officielle. La nouvelle version apportera quelques modifications mineures, principalement diverses corrections de bugs et…"
-    },
-    "ru": {
-     "baslik": "Дата выпуска Sailwind 1.0",
-     "ozet": "Выход версии 1.0 игры Sailwind запланирован на 6 декабря 2026 года. Это означает, что игра переходит из стадии раннего доступа в стадию полноценного релиза. Новая версия будет содержать несколько небольших изменений, в основном исправления различных ошибок и…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567569924",
-   "tur": "oyun",
-   "baslik": "Call of Duty: Warzone 1. Sezon Reloaded Güncelleme Notları",
-   "ozet": "CALL OF DUTY: WARZONE ETKİNLİKLERİ Noel Savaşı Bu büyük topluluk etkinliğinde tatili kutlayın; etkinliğin “Planlı Operasyonlar” kapsamında tatil dönemi boyunca yeni oyun özellikleri sunulurken, temalı ödüller de kazanın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567569924",
-   "tarih": 1796238762,
-   "kaynak": "Call of Duty: Warzone",
-   "oyunId": 1938090,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/42501705/a8ea544c0744a79b76b7cecd33cb46d37fd68e40.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Call of Duty: Warzone Season 1 Reloaded Patch Notes",
-     "ozet": "CALL OF DUTY: WARZONE EVENTS War on Christmas Celebrate the holidays in this major community event, dropping new gameplay features throughout the holidays as part of the event’s Scheduled Operations, while earning themed rewards…"
-    },
-    "tr": {
-     "baslik": "Call of Duty: Warzone 1. Sezon Reloaded Güncelleme Notları",
-     "ozet": "CALL OF DUTY: WARZONE ETKİNLİKLERİ Noel Savaşı Bu büyük topluluk etkinliğinde tatili kutlayın; etkinliğin “Planlı Operasyonlar” kapsamında tatil dönemi boyunca yeni oyun özellikleri sunulurken, temalı ödüller de kazanın…"
-    },
-    "es": {
-     "baslik": "Notas del parche de la temporada 1 «Reloaded» de Call of Duty: Warzone",
-     "ozet": "EVENTOS DE CALL OF DUTY: WARZONE — Guerra en Navidad: Celebra las fiestas con este gran evento comunitario, en el que se irán incorporando nuevas funciones de juego a lo largo de las fiestas como parte de las «Operaciones programadas» del evento, al tiempo que consigues recompensas temáticas…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização da 1ª Temporada Reloaded de Call of Duty: Warzone",
-     "ozet": "EVENTOS DE CALL OF DUTY: WARZONE – Guerra no Natal Comemore as festas de fim de ano neste grande evento comunitário, que trará novos recursos de jogabilidade ao longo das festas como parte das Operações Programadas do evento, enquanto você ganha recompensas temáticas…"
-    },
-    "de": {
-     "baslik": "Call of Duty: Warzone – Saison 1 „Reloaded“ – Patch-Hinweise",
-     "ozet": "CALL OF DUTY: WARZONE – EVENTS „War on Christmas“ Feiere die Feiertage bei diesem großen Community-Event, bei dem im Rahmen der geplanten Operationen des Events während der gesamten Feiertage neue Gameplay-Features veröffentlicht werden und du thematische Belohnungen verdienen kannst…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de Call of Duty : Warzone – Saison 1 Reloaded",
-     "ozet": "CALL OF DUTY : WARZONE – ÉVÉNEMENTS « War on Christmas » Célébrez les fêtes de fin d’année lors de cet événement communautaire majeur, qui proposera de nouvelles fonctionnalités de jeu tout au long des fêtes dans le cadre des « Opérations programmées » de l’événement, tout en vous permettant de remporter des récompenses sur le thème des fêtes…"
-    },
-    "ru": {
-     "baslik": "Call of Duty: Warzone — Сезон 1 «Reloaded»: список изменений",
-     "ozet": "CALL OF DUTY: WARZONE — СОБЫТИЯ «Война на Рождество» Отпразднуйте праздники в рамках этого крупного сообщества, в ходе которого в течение всего праздничного периода будут появляться новые игровые возможности в рамках запланированных операций, а также можно будет заработать тематические награды…"
-    }
-   },
-   "ceviri": true
   }
  ]
 }

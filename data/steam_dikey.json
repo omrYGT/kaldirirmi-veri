@@ -1,12 +1,24 @@
 {
  "gun": {
   "sayi": 300,
-  "tarih": "2026-12-12"
+  "tarih": "2026-12-13"
  },
  "oyunlar": {
   "10": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "10090": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "10180": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1029690": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1030300": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/5a63944159e3d0bf21246b87faaaf87bed08ce36/library_capsule.jpg?t=1797001238",
@@ -16,9 +28,29 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1044720": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1044720/6a6ccdcebc0c2cc29257d4bdbd0df930ef2401c5/library_capsule.jpg?t=1796230803",
+   "tarih": "2026-12-13"
+  },
   "105600": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1057090": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1062090": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/e1e203d598f5a7d5fb77c9d3994e7d6cd5998d00/library_capsule.jpg?t=1788438437",
+   "tarih": "2026-12-13"
+  },
+  "1066780": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "107100": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "107410": {
    "dikey": null,
@@ -36,6 +68,14 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "108710": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1089980": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1091500": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/6399de67cce3cecadce7900e03f6e09ff910a235/library_capsule.jpg?t=1794474878",
    "tarih": "2026-12-12"
@@ -44,13 +84,45 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "109600": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/109600/b505bfa9e3f305e6e42d55892a7cd4bc8b8c48d2/library_capsule.jpg?t=1796254322",
+   "tarih": "2026-12-13"
+  },
   "1097150": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "110800": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1113000": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1118200": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1128810": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1129580": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "113200": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "113400": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/113400/f4e168da8dc05fe8e29a75aebf49dd5d2c6d2383/library_capsule.jpg?t=1792018661",
+   "tarih": "2026-12-13"
+  },
+  "1139900": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1142710": {
    "dikey": null,
@@ -67,6 +139,22 @@
   "1145360": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1147560": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1149460": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149460/4a4138e161c66ee2c19c4637bfcb04e6276db9e0/library_capsule.jpg?t=1796853765",
+   "tarih": "2026-12-13"
+  },
+  "1150690": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1151340": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/fecf1e0cf6d231fb433c6e7908a2138f82e2be6f/library_capsule.jpg?t=1796144842",
+   "tarih": "2026-12-13"
   },
   "1158310": {
    "dikey": null,
@@ -92,6 +180,14 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1184370": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1190000": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1196590": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -104,9 +200,17 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/0f641453e3418029205a49c1960e5ae5cb1ce382/library_capsule.jpg?t=1796120795",
    "tarih": "2026-12-12"
   },
+  "1206560": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1217060": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1217060/d3e7859e1231d6a4118b1838d7581abdc99ee530/library_capsule.jpg?t=1796718463",
    "tarih": "2026-12-12"
+  },
+  "12200": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "12210": {
    "dikey": null,
@@ -123,6 +227,10 @@
   "1222680": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1222700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1229490": {
    "dikey": null,
@@ -144,17 +252,65 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1238860": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1240440": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1240440/5c09b42d3b89901b78c322bb366bb34a1123f468/library_capsule.jpg?t=1774464322",
    "tarih": "2026-12-12"
+  },
+  "1244460": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1245620": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1248130": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1250": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1250410": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1256670": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1259420": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1260320": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1262350": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1274570": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1274570/9042301622369e9b82f54d49b8cc0d058fbc8006/library_capsule.jpg?t=1765533474",
+   "tarih": "2026-12-13"
+  },
+  "1282100": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1284190": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1284190/2d00fd6853d1ad7e1ebc0def698191d0f8ad7483/library_600x900.jpg?t=1796740334",
+   "tarih": "2026-12-13"
+  },
+  "1284210": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1284210/2f668681f454e467084672ccaf295212ccd09c8c/library_600x900.jpg?t=1791907845",
+   "tarih": "2026-12-13"
   },
   "1285190": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1285190/e68c1eeacfc21e61e5a03ae81a20694856665af4/library_600x900.jpg?t=1795638417",
@@ -164,9 +320,17 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1288310": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1289310": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1290000": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1304930": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1304930/40859d624b001c4dacf0ea76551e1ee599cf5a43/library_capsule.jpg?t=1796927319",
@@ -180,6 +344,10 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1328670": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1332010": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/9c1bae81b2603c25ccf2a8f4944b3b58227005d7/library_capsule.jpg?t=1785424330",
    "tarih": "2026-12-12"
@@ -188,37 +356,113 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/d2742a981e94a03a96d0d7f858f3bd95aa335ddd/library_capsule.jpg?t=1796672718",
    "tarih": "2026-12-12"
   },
+  "1363080": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1364780": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/68211efdd07a0e530070fe5a620cc8cab54cb17b/library_600x900.jpg?t=1796962430",
+   "tarih": "2026-12-13"
+  },
   "1366540": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1369630": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1371980": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1371980/724aaa4dc89ecf5902276d3ae24f4f11d600f9f0/library_capsule.jpg?t=1792498726",
+   "tarih": "2026-12-13"
+  },
+  "1384160": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1384160/62dee2877ec4c14948137c642bc591223900d79b/library_capsule.jpg?t=1796974484",
+   "tarih": "2026-12-13"
+  },
+  "1404210": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1407200": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1407200/498921875488d16b585726853ceee1dbe1cfa18b/library_capsule.jpg?t=1796832693",
    "tarih": "2026-12-12"
   },
+  "1419170": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1419170/cc1970291a3e2a4cae57912ed5b087cf5a9ca732/library_600x900.jpg?t=1796828788",
+   "tarih": "2026-12-13"
+  },
   "1426210": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1446780": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1449110": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449110/71710d0ac331340ac2b639d1221224c5c6944acb/library_600x900.jpg?t=1794935549",
    "tarih": "2026-12-12"
   },
+  "1449690": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1451940": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1454400": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1462040": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1465360": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1466860": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1468810": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1478500": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/5ce4747b1a7c3f3431fefd16976ce4316ac3615e/library_capsule.jpg?t=1785911674",
+   "tarih": "2026-12-13"
+  },
+  "1483870": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1517290": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1517290/e68a8598b5c60d8188968f2da0da941f4834d5b2/library_600x900.jpg?t=1777324359",
    "tarih": "2026-12-12"
   },
+  "1533390": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1551360": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1557740": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1562430": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1562700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1593500": {
    "dikey": null,
@@ -232,17 +476,37 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1604030/ca28e9f8487563163dfd25eb1f6d5e26bde87c18/library_capsule.jpg?t=1793181016",
    "tarih": "2026-12-12"
   },
+  "1621690": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621690/8166800c6b6950289d8d1657586ff143305a9bda/library_capsule.jpg?t=1796725517",
+   "tarih": "2026-12-13"
+  },
   "1623730": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/2c4ce5991d467cac62a041965f825fde0698c5da/library_capsule.jpg?t=1796970183",
    "tarih": "2026-12-12"
+  },
+  "1627720": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1643320": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1643320/72e5645cc5e5a3fb5b3b6e2c293b0f7e537c22f9/library_capsule.jpg?t=1793009305",
    "tarih": "2026-12-12"
   },
+  "1657630": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1659040": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659040/893b14fe999e64777ad2660cf88c52f1f403053f/library_capsule.jpg?t=1796219082",
+   "tarih": "2026-12-13"
+  },
   "1665460": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1665460/b9a7f2c0dc8e2cc1e3a7ea099833388f3125d4c9/library_capsule.jpg?t=1796263208",
    "tarih": "2026-12-12"
+  },
+  "1669980": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1677740": {
    "dikey": null,
@@ -252,17 +516,41 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1693980": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1716740": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1721470": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1721470/1d1b5696c34969a75adcbc85b96530c222b47617/library_capsule.jpg?t=1791907814",
    "tarih": "2026-12-12"
+  },
+  "17390": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "17410": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1771300": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1774580": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1782210": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1790600": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1794680": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/96947acc36ca29e24084ffb5858062d478c2ce6b/library_capsule.jpg?t=1794307910",
@@ -272,17 +560,57 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/e33d26c3175e3f590a0153fdcf0f4863f6c84288/library_600x900.jpg?t=1796894673",
    "tarih": "2026-12-12"
   },
+  "1809540": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1817070": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "1817190": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1824220": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1832640": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1845910": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1850570": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1868140": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "1874880": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1888160": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "1888930": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "1903340": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/8b21381a43ac5a535a838f723815f8fe14ceaf7c/library_600x900.jpg?t=1794930905",
    "tarih": "2026-12-12"
+  },
+  "1922560": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "1938090": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/cdd2e375176da1f904a11940576790732d6ccbc0/library_capsule.jpg?t=1797010951",
@@ -304,13 +632,57 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "19680": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2000950": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "2001120": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/f9b802097eff97ac7edcc92f864d4b9a91516b67/library_600x900.jpg?t=1763484567",
    "tarih": "2026-12-12"
   },
+  "200210": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "200260": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "200510": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "200710": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "201810": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2021910": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "203140": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "203160": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/6cf7bf60b8dbbbcf693f0456819bbdcfe6187c8c/library_capsule.jpg?t=1792674634",
    "tarih": "2026-12-12"
+  },
+  "203770": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "204100": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "204360": {
    "dikey": null,
@@ -320,9 +692,25 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "205100": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2051620": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2051620/c0c9f11df867f117a8ece826100f7a1ac87cb6f3/library_capsule.jpg?t=1793693220",
+   "tarih": "2026-12-13"
+  },
+  "2054970": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "206420": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "206440": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "2073620": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2073620/fbb037e7e1756848d5f304379df60cc432dc19f6/library_capsule.jpg?t=1791983571",
@@ -332,13 +720,69 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2073850/bde08dae07fcb40376bd6c8bf8c17887e91f0072/library_capsule.jpg?t=1796896659",
    "tarih": "2026-12-12"
   },
+  "207610": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "208650": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "20900": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "209000": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "20920": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "211500": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "211820": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "2124490": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "212680": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212680/1742d40ddc6518a14cd1aed35957f157c4f9c3f8/library_600x900.jpg?t=1748969356",
+   "tarih": "2026-12-13"
+  },
+  "213670": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2141730": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2142790": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2142790/382c0b0cca3c106195c81eb9e04097175b7e8af7/library_600x900.jpg?t=1785944891",
+   "tarih": "2026-12-13"
+  },
+  "214490": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "214950": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2161700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "21690": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "218230": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218230/a3be8afa9a48bd9f757d342879105a9631c23571/library_capsule.jpg?t=1765498236",
@@ -352,9 +796,17 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/e7aba53917eb9c188f83f1df103bc96f657a4b53/library_capsule.jpg?t=1796304878",
    "tarih": "2026-12-12"
   },
+  "2186680": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "219150": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "219640": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "219740": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219740/acc82e10cbc30c9a9862036d43ce02346a1d1dbf/library_capsule.jpg?t=1790876891",
@@ -376,25 +828,57 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "221040": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "221100": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "2212330": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "221380": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "2215430": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "221910": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "222880": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "2231450": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "22330": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "223470": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "22370": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "223710": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/223710/portrait.png?t=1643567513",
    "tarih": "2026-12-12"
+  },
+  "223750": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "22380": {
    "dikey": null,
@@ -412,9 +896,17 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "225840": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "227300": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "2300320": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/15ffc99f19c01e22e872863e0f1608b6a8f71578/library_capsule.jpg?t=1793106374",
+   "tarih": "2026-12-13"
   },
   "230410": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/230410/6b78d938c935aad3d5b0fc32df0b113d2d454fa6/library_capsule.jpg?t=1796961151",
@@ -428,6 +920,18 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "2321470": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2321470/a2ce72a3dbecf702c584b0eac8037f4580e839b6/library_600x900.jpg?t=1794920587",
+   "tarih": "2026-12-13"
+  },
+  "2322010": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2322560": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "233450": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -435,6 +939,18 @@
   "233860": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/589fd26c9c30421a7472a1b9934098c9affd439b/library_capsule.jpg?t=1779293333",
    "tarih": "2026-12-12"
+  },
+  "234140": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2344520": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2344520/94a971a57dbfc1a8d9ddcb3ec39cfd93e2418d23/library_capsule.jpg?t=1796148026",
+   "tarih": "2026-12-13"
+  },
+  "235460": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "2357570": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/be120b0cdc7ac98003c0848f443d3abef76337bd/library_capsule.jpg?t=1796928729",
@@ -452,6 +968,10 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/262929c03990b786390232599f3af566ae36eac7/library_600x900.jpg?t=1790873960",
    "tarih": "2026-12-12"
   },
+  "2378900": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2378900/9a57e0e863676b4660cd2047ef0440939292c18d/library_600x900.jpg?t=1795425295",
+   "tarih": "2026-12-13"
+  },
   "2379780": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -468,29 +988,73 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/238960/a68e104787836a503364268763f2c5b40174a78a/library_capsule.jpg?t=1794430224",
    "tarih": "2026-12-12"
   },
+  "239030": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "239140": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239140/b962a5213054357b157b0fe45bf9db41b5739886/library_600x900.jpg?t=1793627304",
    "tarih": "2026-12-12"
+  },
+  "239820": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2399830": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/166deeb025b36ce418449883606ee12edf1c0b07/library_capsule.jpg?t=1793226168",
+   "tarih": "2026-12-13"
   },
   "240": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "2406770": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/06a9a892984dab02424e2cd2c3a49fea6466c9be/library_capsule.jpg?t=1794951323",
+   "tarih": "2026-12-13"
+  },
   "240720": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "2420510": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/4fe4a46c533931695265008aa6158f947bb7ddde/library_600x900.jpg?t=1740642230",
+   "tarih": "2026-12-13"
   },
   "242760": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "242860": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "242920": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "243470": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/243470/portrait.png?t=1739177057",
+   "tarih": "2026-12-13"
+  },
   "244210": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "244450": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244450/92fbbd61730804fbff1700ae3dcaf948085155eb/library_capsule.jpg?t=1773656231",
+   "tarih": "2026-12-13"
+  },
   "244850": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244850/0794dc515871b077254f3e2f214ceb5e6312d64c/library_capsule.jpg?t=1794852618",
    "tarih": "2026-12-12"
+  },
+  "246620": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/246620/3864dd151d2105e6c411e6fc971a4bf3241442f5/library_capsule.jpg?t=1795435601",
+   "tarih": "2026-12-13"
+  },
+  "2479810": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2479810/fa08182d10bd995344caf3bc827d882a328296e8/library_capsule.jpg?t=1796995445",
+   "tarih": "2026-12-13"
   },
   "2483190": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/711e39803402def82a90e1f31578c64744f952f3/library_capsule.jpg?t=1796963323",
@@ -520,17 +1084,37 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/161e2a08ff71138d985e006df616970f670f2732/library_capsule.jpg?t=1791210513",
    "tarih": "2026-12-12"
   },
+  "253230": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "254700": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "2551020": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "255710": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "2567870": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2567870/e11d085911d98518e797f480407006be8d890f33/library_capsule.jpg?t=1793107565",
+   "tarih": "2026-12-13"
+  },
+  "2593370": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "261550": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "261640": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "262060": {
    "dikey": null,
@@ -540,9 +1124,29 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2622380/d1ee7bc631966b1a99e232a9f84af736bb298395/library_600x900.jpg?t=1791488960",
    "tarih": "2026-12-12"
   },
+  "2623190": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2623190/b52322f78cbdc7e6c267d873056abba7916f7ff3/library_600x900.jpg?t=1786648304",
+   "tarih": "2026-12-13"
+  },
   "264710": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "265630": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "265930": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "266840": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2670630": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2670630/f8f601388c633ebc39e19e7741aa3237138dac45/library_600x900.jpg?t=1787758631",
+   "tarih": "2026-12-13"
   },
   "268500": {
    "dikey": null,
@@ -551,6 +1155,10 @@
   "268910": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "269210": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/269210/93b2a590e1e7c23b33ca912ee03881cb7c3e2275/library_capsule.jpg?t=1787306700",
+   "tarih": "2026-12-13"
   },
   "2694490": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/c7c5fdc822e3dcb4cc39faf79d90d2d7d9a8834e/library_capsule.jpg?t=1797031047",
@@ -563,6 +1171,14 @@
   "2709570": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "274170": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "274190": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "275850": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/2012c0098b08cdff7665a6a808e218b1ab1c6399/library_capsule.jpg?t=1795617043",
@@ -584,6 +1200,10 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "282140": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "2835570": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -592,13 +1212,37 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/5b9d29c96707cb4b3de0e75428255f7d7c319b7a/library_capsule.jpg?t=1792417797",
    "tarih": "2026-12-12"
   },
+  "285900": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "286160": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "286690": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286690/7c276efe09b88ba437ab80331c5ca3095e6f936d/library_capsule.jpg?t=1792681167",
    "tarih": "2026-12-12"
   },
+  "287390": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287390/59c1eb8e893936189fa10e55f1dcb10d8171559d/library_capsule.jpg?t=1792681177",
+   "tarih": "2026-12-13"
+  },
+  "287700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "2881650": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "289070": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "289650": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "291550": {
    "dikey": null,
@@ -616,13 +1260,33 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/644bff2fcf3a104d1e022b53a7f9c8c58af91c8a/library_capsule.jpg?t=1782756789",
    "tarih": "2026-12-12"
   },
+  "298110": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/969e351930dfd526bfb5f52ce0e06ff7244c9f71/library_capsule.jpg?t=1793367666",
+   "tarih": "2026-12-13"
+  },
+  "3008130": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3008130/66ecd6b5e71e85cd3e339ba9233979a23c5f0ec0/library_capsule.jpg?t=1794831213",
+   "tarih": "2026-12-13"
+  },
+  "302510": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/302510/75916078093806aaebec481c6a3cca6a771cb51b/library_capsule.jpg?t=1783415457",
+   "tarih": "2026-12-13"
+  },
   "304050": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304050/cb9cc7bc4619e2e7357dbe0f99cc3398d7d101b3/library_capsule.jpg?t=1788509356",
    "tarih": "2026-12-12"
   },
+  "304240": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "304390": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304390/93723b4e6f256d52d617b04789ffd4eee77e7e2b/library_capsule.jpg?t=1796922314",
    "tarih": "2026-12-12"
+  },
+  "304430": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "304930": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304930/dd10c2c5dde22c3044c3cf1dcc17df8739e83dff/library_capsule.jpg?t=1783436894",
@@ -640,6 +1304,22 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306130/592f625d827c06ca6e0a9af408c8f92c666236d8/library_capsule.jpg?t=1792607369",
    "tarih": "2026-12-12"
   },
+  "3070070": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3070070/0241d5b41a17ede02c1bc07ef324c6cee5f5b283/library_capsule.jpg?t=1793152078",
+   "tarih": "2026-12-13"
+  },
+  "307690": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "307780": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "3097560": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "311210": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -648,6 +1328,18 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311690/0f83ce1bfba1f0bd837b8d575dde76ba44855ea0/library_capsule.jpg?t=1779733990",
    "tarih": "2026-12-12"
   },
+  "312520": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "312660": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "3146520": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "3159330": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/bdab6ed673aea5877d76e8c99c696ced92cf0d12/library_capsule.jpg?t=1792778493",
    "tarih": "2026-12-12"
@@ -655,6 +1347,10 @@
   "3164500": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/83b75c1bc8ea91b7503d8816832188635ba75a72/library_600x900.jpg?t=1785744977",
    "tarih": "2026-12-12"
+  },
+  "319510": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/319510/portrait.png?t=1666889251",
+   "tarih": "2026-12-13"
   },
   "319630": {
    "dikey": null,
@@ -680,21 +1376,65 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/46b4813ef1cd20664299c9e5de847f3579b44f2e/library_600x900.jpg?t=1796910897",
    "tarih": "2026-12-12"
   },
+  "32470": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32470/82795235c7d4481a68914f0660abb833540c2144/library_600x900.jpg?t=1741729002",
+   "tarih": "2026-12-13"
+  },
+  "331470": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "3321460": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/85f762166594b84330761c11d3106182634c882c/library_capsule.jpg?t=1795743151",
    "tarih": "2026-12-12"
+  },
+  "33230": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "333930": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "335240": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "335300": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "3357650": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/2c65f388cb3ac6631c8a38ff1a59903263fc70e9/library_capsule.jpg?t=1791454600",
+   "tarih": "2026-12-13"
   },
   "3405690": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405690/3e62e7456809a5cf182104711ed7465762d3b5fb/library_capsule.jpg?t=1789751159",
    "tarih": "2026-12-12"
   },
+  "346010": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "346110": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "346900": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346900/61b76335d4835f4782864dcc6cb04b00899377ed/library_capsule.jpg?t=1796906774",
+   "tarih": "2026-12-13"
+  },
+  "349040": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "3513350": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/075494dcac9d43280880c549c9c0c783020ae7e1/library_capsule.jpg?t=1794439536",
    "tarih": "2026-12-12"
+  },
+  "35140": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "3527290": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/480bd879ac737921bfa2529a6fea15961267ad21/library_600x900.jpg?t=1792684718",
@@ -708,9 +1448,17 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "359320": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "359550": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/5878a9291aaf2334e08424c6db8e9635d9fa05b4/library_capsule.jpg?t=1796926598",
    "tarih": "2026-12-12"
+  },
+  "360430": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "3606480": {
    "dikey": null,
@@ -728,9 +1476,29 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/363970/2934730b28a41fa39df100736f58521117d71cb9/library_600x900.jpg?t=1793915311",
    "tarih": "2026-12-12"
   },
+  "364360": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "365590": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/365590/7229e4df100573b0ca26580411f99b5b7fa841a2/library_capsule.jpg?t=1794256564",
+   "tarih": "2026-12-13"
+  },
+  "367500": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "367520": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/1eebc7e077ee345f126df35cd99c124273c4e4e3/library_capsule.jpg?t=1776125684",
    "tarih": "2026-12-12"
+  },
+  "368500": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "371660": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "374320": {
    "dikey": null,
@@ -744,6 +1512,10 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ed3b2cae7d15f598f41006f5f1e605ec5517b5e4/library_capsule.jpg?t=1779840172",
    "tarih": "2026-12-12"
   },
+  "3768760": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/1159a696d257cbeb3f4479be3466cfba2ae938a0/library_600x900.jpg?t=1796919836",
+   "tarih": "2026-12-13"
+  },
   "377160": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -755,6 +1527,10 @@
   "379720": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "380600": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/380600/a77fb5ae04509336bc7e1885a5f0ecf131c8508c/library_capsule.jpg?t=1795295743",
+   "tarih": "2026-12-13"
   },
   "381210": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/90963ea60f082cdd919c1091196caf1e8e1877f5/library_capsule.jpg?t=1796752952",
@@ -772,6 +1548,14 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386360/79115b45914d6a9dad3a21d7150aed56f3318b59/library_600x900.jpg?t=1764627618",
    "tarih": "2026-12-12"
   },
+  "386940": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "387290": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "387990": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/387990/bd0ac4b33c60831d13599514f222992e5c1ade9d/library_capsule.jpg?t=1784914037",
    "tarih": "2026-12-12"
@@ -780,6 +1564,10 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "389730": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "391220": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -787,6 +1575,10 @@
   "391540": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "39210": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "3932890": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/d3ff274de21621dfe881c18dcaae94ff2c5be2d7/library_capsule.jpg?t=1796657021",
@@ -816,9 +1608,21 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "403640": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "40800": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "4080220": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/81210d536b70c14e4cf9725f3f03d82bf64e5e25/library_capsule.jpg?t=1796407205",
    "tarih": "2026-12-12"
+  },
+  "409710": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/409710/eb32ad8b86c7cca4a9c95a5038695b126ef96b01/library_capsule.jpg?t=1797025656",
+   "tarih": "2026-12-13"
   },
   "4115450": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/471e77854910665c03eb9a53ad06f2ac12903acd/library_capsule.jpg?t=1793261976",
@@ -828,21 +1632,65 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "412220": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "413150": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "413410": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "414340": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "414700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "41700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "418370": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "418460": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "420530": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "424370": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/424370/771b15727558f97a21347db2069162f78599132e/library_600x900.jpg?t=1773238074",
+   "tarih": "2026-12-13"
+  },
+  "424840": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/424840/61f07d0288ff0d62cfb718dcab0a0eb33d9241c0/library_capsule.jpg?t=1773135169",
+   "tarih": "2026-12-13"
+  },
   "4262460": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/69a7d94807fcdea67f649ecfa3da0aab369bd767/library_capsule.jpg?t=1795595062",
    "tarih": "2026-12-12"
   },
+  "427410": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427410/f61d6b5cb1fa77ee0ee552b3c56a75ba0ce220ae/library_capsule.jpg?t=1796668335",
+   "tarih": "2026-12-13"
+  },
   "427520": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "431240": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "433340": {
    "dikey": null,
@@ -852,9 +1700,17 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "4348910": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/5cb0a6457762778c2c3bcaaa06768bb77cc791a8/library_capsule.jpg?t=1796994197",
+   "tarih": "2026-12-13"
+  },
   "435150": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435150/17d2c60b4165c5d84b375752ea44ca77141f5d9a/library_capsule.jpg?t=1765811123",
    "tarih": "2026-12-12"
+  },
+  "438040": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "438100": {
    "dikey": null,
@@ -863,6 +1719,10 @@
   "440": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "440900": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/7b2e5b564d767892759df72555a943332ef69071/library_capsule.jpg?t=1794495825",
+   "tarih": "2026-12-13"
   },
   "444090": {
    "dikey": null,
@@ -876,6 +1736,14 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "4500": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "454650": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "457140": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -884,13 +1752,49 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "460950": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "466560": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/466560/a0579cd59209024fbc1b9679dbc766fbf121a213/library_capsule.jpg?t=1791289604",
+   "tarih": "2026-12-13"
+  },
+  "4700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "470220": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/470220/8315ac8b7e91e0501b473cff7cf88b1b67906489/library_capsule.jpg?t=1791965305",
+   "tarih": "2026-12-13"
+  },
   "477160": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/477160/0790e8037c257bb29d9f333959756e2968469137/library_capsule.jpg?t=1796319927",
    "tarih": "2026-12-12"
   },
+  "47780": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "47890": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "48000": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "480490": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "48700": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "488790": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "489520": {
    "dikey": null,
@@ -900,17 +1804,53 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "493340": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "493520": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "49520": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "495420": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "50": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "500": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "50130": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "501300": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "502500": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "504230": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "504370": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "505460": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/505460/66ac7f5dacadbe271a9e08e283acf7b3c0dad5b3/library_capsule.jpg?t=1793798545",
+   "tarih": "2026-12-13"
   },
   "508440": {
    "dikey": null,
@@ -936,6 +1876,10 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/8968499686cff74b539c70ca1b44d671562d63dc/library_capsule.jpg?t=1791192059",
    "tarih": "2026-12-12"
   },
+  "527230": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "532210": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -943,6 +1887,10 @@
   "534380": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/534380/5b75126ece6e937bda12bf5f802647c30d7a2801/library_600x900.jpg?t=1796909649",
    "tarih": "2026-12-12"
+  },
+  "544810": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/544810/6693495f498188273421fc7163c4cbc14c474cc8/library_capsule.jpg?t=1796738628",
+   "tarih": "2026-12-13"
   },
   "546560": {
    "dikey": null,
@@ -964,6 +1912,14 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "552100": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "55230": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "552500": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552500/6c9ac3f9fc8d881981c57c35dacb9fb8ca7c26a7/library_capsule.jpg?t=1796740737",
    "tarih": "2026-12-12"
@@ -980,6 +1936,18 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/8e19ddf4d639bfdd03f258279a74fd53d4d90adb/library_capsule.jpg?t=1796723888",
    "tarih": "2026-12-12"
   },
+  "554620": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "555570": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "568220": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "570": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/3840dc9a0398f9e8224be14d7c320bb53e22d169/library_capsule.jpg?t=1796860592",
    "tarih": "2026-12-12"
@@ -987,6 +1955,10 @@
   "570940": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "573090": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "578080": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/36a1a274b3a7870e475ea1e110e58db8a0803c41/library_600x900.jpg?t=1796284799",
@@ -1004,6 +1976,14 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "582500": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "582660": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/a8e0069b5535a9edf3f8b4aa175d78a4ca1e96c6/library_capsule.jpg?t=1786645008",
+   "tarih": "2026-12-13"
+  },
   "588430": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588430/c5b77e14d43e61e57de2b3c4ac669a2a5b104ea7/library_capsule.jpg?t=1795553532",
    "tarih": "2026-12-12"
@@ -1020,21 +2000,69 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "597170": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "599140": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599140/e50f471d36cf17e69d62d02cf31cca4dcaf14e99/library_capsule.jpg?t=1796125337",
+   "tarih": "2026-12-13"
+  },
   "601150": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "601510": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601510/bba6e033a649fb1eb6853f323bd70c03ecc357de/library_capsule.jpg?t=1790760896",
+   "tarih": "2026-12-13"
+  },
+  "602960": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602960/f2e10da2260deabb7e9fdfb8422104707b9e56ae/library_capsule.jpg?t=1796221614",
+   "tarih": "2026-12-13"
+  },
+  "603850": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/603850/ebbfb51c21a94e795f4c946d42d38f2ecd4ed027/library_capsule.jpg?t=1777565330",
+   "tarih": "2026-12-13"
+  },
+  "6060": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "612880": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "613100": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/613100/e28856fc6bbdf3d8a4d612e8d3cb7a4c400c4220/library_600x900.jpg?t=1796328472",
    "tarih": "2026-12-12"
   },
+  "617290": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "620": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "620980": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620980/32cd3b46c3e819e59c06ba531eecd1c907f79e51/library_capsule.jpg?t=1796824005",
+   "tarih": "2026-12-13"
+  },
+  "621060": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "629730": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/629730/0a86c6e976d50bef29c467257ccc64390388a098/library_capsule.jpg?t=1796385007",
+   "tarih": "2026-12-13"
+  },
   "629760": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "630": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "632360": {
    "dikey": null,
@@ -1044,6 +2072,10 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "633230": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "635260": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/635260/cc7b938a66632bb35eef30bd1e1c097a16c96810/library_600x900.jpg?t=1787303355",
    "tarih": "2026-12-12"
@@ -1052,13 +2084,45 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "637650": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "641990": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "644930": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "645630": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "646570": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "646910": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "648350": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "648800": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "655500": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "668580": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "671860": {
    "dikey": null,
@@ -1068,17 +2132,41 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "675010": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "677620": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "678950": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "678960": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "680420": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "683320": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "686060": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686060/ea77c084fe08e1654380778ef73f613185e7a6ca/library_600x900.jpg?t=1788661023",
+   "tarih": "2026-12-13"
+  },
   "686810": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/4f69ae652d90d488bc09fcb0f12893a0e2bc2be1/library_capsule.jpg?t=1790181050",
    "tarih": "2026-12-12"
+  },
+  "690790": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "698780": {
    "dikey": null,
@@ -1092,9 +2180,17 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/700330/4e90d99087935bd4b60de06e67f6c7bfe016d414/library_capsule.jpg?t=1794595733",
    "tarih": "2026-12-12"
   },
+  "701160": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/9afd17844fc6b904ba198f45a6fd8db127f50c28/library_600x900.jpg?t=1796200664",
+   "tarih": "2026-12-13"
+  },
   "703080": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "704850": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "714210": {
    "dikey": null,
@@ -1112,9 +2208,29 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "738060": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/738060/portrait.png?t=1512422259",
+   "tarih": "2026-12-13"
+  },
   "739630": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/5bf30e86d2999864ddccbec94177a0d1a03a643c/library_capsule.jpg?t=1796737201",
    "tarih": "2026-12-12"
+  },
+  "740130": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/740130/960b6585abd4d02af0ca81733e0859b25e918f4b/library_capsule.jpg?t=1783413316",
+   "tarih": "2026-12-13"
+  },
+  "747660": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "750920": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "752590": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "753640": {
    "dikey": null,
@@ -1128,13 +2244,41 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "7670": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "767560": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/767560/da1b7eded05ce320e0ea38f63ee01159db3a7fe2/library_capsule.jpg?t=1796990741",
+   "tarih": "2026-12-13"
+  },
   "774171": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "774361": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "779340": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "782330": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "787480": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "787860": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "80": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "812140": {
    "dikey": null,
@@ -1148,13 +2292,57 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "815370": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "8190": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
   "823130": {
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "838350": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/838350/6cddec99eb90899a30d9cbabc080ae99eaf16f52/library_capsule.jpg?t=1790652744",
+   "tarih": "2026-12-13"
+  },
+  "843380": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/843380/3ecc420aabf7d7a6f3625a98d8743399b57a44b2/library_capsule.jpg?t=1796752112",
+   "tarih": "2026-12-13"
+  },
+  "844870": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844870/8a3fd4a910fff862c5cdfccebdae64ea104cfd85/library_600x900.jpg?t=1736998800",
+   "tarih": "2026-12-13"
+  },
   "848450": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "8500": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8500/e48a53c6c6859d09814e89c20bb467d87953feb2/library_capsule.jpg?t=1794836994",
+   "tarih": "2026-12-13"
+  },
+  "851850": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "870780": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "881020": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "881100": {
+   "dikey": null,
+   "tarih": "2026-12-13"
+  },
+  "883710": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "8870": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8870/c73390f2b81743697dbcba2ba88a91baf65aadc5/library_capsule.jpg?t=1797027321",
@@ -1168,6 +2356,10 @@
    "dikey": null,
    "tarih": "2026-12-12"
   },
+  "899770": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/899770/0c54016cffa331e93ce9af6ac2364d6ee45f881e/library_capsule.jpg?t=1792426633",
+   "tarih": "2026-12-13"
+  },
   "916440": {
    "dikey": null,
    "tarih": "2026-12-12"
@@ -1175,6 +2367,10 @@
   "933110": {
    "dikey": null,
    "tarih": "2026-12-12"
+  },
+  "934700": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "945360": {
    "dikey": null,
@@ -1199,6 +2395,10 @@
   "977400": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977400/89f4a06540f01f4f4b262d9cedb45b39306c1034/library_capsule.jpg?t=1794435777",
    "tarih": "2026-12-12"
+  },
+  "977950": {
+   "dikey": null,
+   "tarih": "2026-12-13"
   },
   "990080": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/dca9bb926befe37ff9754e3336cd9fe4c969c1e9/library_capsule.jpg?t=1790708992",
