@@ -3,6 +3,51 @@
  "tarih": "2026-12-13",
  "haberler": [
   {
+   "id": "steam-1851729137125385",
+   "tur": "oyun",
+   "baslik": "2027 PUBG Espor: Yeni Müsabakalar, Yeni Hikâyeler",
+   "ozet": "Merhaba, PUBG Esports hayranları! 2026, PUBG Esports’un FPP’den TPP’ye geçişinin ilk yılıydı. Yeni rekabet ortamında oyuncular çok çeşitli stratejiler ve oyun tarzları sergiledi ve PUBG Esports, bu alanda büyük bir potansiyel gördü…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137125385",
+   "tarih": 1797149294,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/27971017/de94d8f67e4ead6ed6465ccc34d26efadca819de.png",
+   "diller": {
+    "en": {
+     "baslik": "2027 PUBG Esports: New Competition, New Stories",
+     "ozet": "Hello, PUBG Esports fans! 2026 was the first year of PUBG Esports' switch from FPP to TPP. In the new competitive environment, players showed off a wide range of strategies and plays, and PUBG Esports saw the potential for the…"
+    },
+    "tr": {
+     "baslik": "2027 PUBG Espor: Yeni Müsabakalar, Yeni Hikâyeler",
+     "ozet": "Merhaba, PUBG Esports hayranları! 2026, PUBG Esports’un FPP’den TPP’ye geçişinin ilk yılıydı. Yeni rekabet ortamında oyuncular çok çeşitli stratejiler ve oyun tarzları sergiledi ve PUBG Esports, bu alanda büyük bir potansiyel gördü…"
+    },
+    "es": {
+     "baslik": "PUBG Esports 2027: nuevas competiciones, nuevas historias",
+     "ozet": "¡Hola, aficionados a PUBG Esports! El año 2026 fue el primero en el que PUBG Esports pasó de la perspectiva en primera persona (FPP) a la perspectiva en tercera persona (TPP). En este nuevo entorno competitivo, los jugadores hicieron gala de una amplia variedad de estrategias y jugadas, y PUBG Esports vio el potencial de…"
+    },
+    "pt": {
+     "baslik": "2027 PUBG Esports: Nova Competição, Novas Histórias",
+     "ozet": "Olá, fãs do PUBG Esports! 2026 foi o primeiro ano em que o PUBG Esports passou da perspectiva em primeira pessoa (FPP) para a perspectiva em terceira pessoa (TPP). Nesse novo ambiente competitivo, os jogadores exibiram uma ampla variedade de estratégias e jogadas, e o PUBG Esports percebeu o potencial para o…"
+    },
+    "de": {
+     "baslik": "2027 PUBG Esports: Neue Wettbewerbe, neue Geschichten",
+     "ozet": "Hallo, PUBG-Esports-Fans! 2026 war das erste Jahr, in dem PUBG Esports von FPP auf TPP umgestellt wurde. In diesem neuen Wettbewerbsumfeld zeigten die Spieler eine Vielzahl unterschiedlicher Strategien und Spielzüge, und PUBG Esports erkannte das Potenzial für die…"
+    },
+    "fr": {
+     "baslik": "PUBG Esports 2027 : nouvelle compétition, nouvelles histoires",
+     "ozet": "Bonjour à tous les fans de PUBG Esports ! L'année 2026 a marqué le passage de PUBG Esports de la vue à la première personne (FPP) à la vue à la troisième personne (TPP). Dans ce nouvel environnement compétitif, les joueurs ont fait preuve d'une grande diversité de stratégies et de techniques de jeu, et PUBG Esports a entrevu le potentiel de…"
+    },
+    "ru": {
+     "baslik": "2027 год: PUBG Esports — новые соревнования, новые истории",
+     "ozet": "Привет, поклонники PUBG Esports! 2026 год стал первым годом перехода PUBG Esports с FPP на TPP. В новых условиях соревнований игроки продемонстрировали широкий спектр стратегий и игровых приемов, и PUBG Esports увидел потенциал для…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137124912",
    "tur": "oyun",
    "baslik": "Path of Exile 2 1.0’ın Tam Sürümü Çıktı!",
@@ -5306,50 +5351,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1851095567572007",
-   "tur": "oyun",
-   "baslik": "Marvel Rivals Sürüm 20261203 Güncelleme Notları",
-   "ozet": "Selamlar, Rakipler! 3 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - İnsan…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572007",
-   "tarih": 1796286178,
-   "kaynak": "Marvel Rivals",
-   "oyunId": 2767030,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Marvel Rivals Version 20261203 Patch Notes",
-     "ozet": "Greetings, Rivals! We're thrilled to announce the upcoming patch drops on December 3rd, 2026, at 09 : 00 : 00 (UTC) ! No server downtime; just patch and play! Here's what's coming your way: All-New Content New In Store - Human…"
-    },
-    "tr": {
-     "baslik": "Marvel Rivals Sürüm 20261203 Güncelleme Notları",
-     "ozet": "Selamlar, Rakipler! 3 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - İnsan…"
-    },
-    "es": {
-     "baslik": "Notas del parche de Marvel Rivals, versión 20261203",
-     "ozet": "¡Hola, rivales! ¡Estamos encantados de anunciar que la próxima actualización se lanzará el 3 de diciembre de 2026 a las 09:00:00 (UTC)! No habrá interrupción del servicio; ¡solo tendrás que actualizar y jugar! Esto es lo que te espera: Contenido totalmente nuevo. Novedades en la tienda: Humano…"
-    },
-    "pt": {
-     "baslik": "Notas de atualização do Marvel Rivals, versão 20261203",
-     "ozet": "Olá, rivais! Estamos muito animados em anunciar que a próxima atualização será lançada no dia 3 de dezembro de 2026, às 09:00:00 (UTC)! Sem interrupção no servidor; basta atualizar e jogar! Veja o que está por vir: Conteúdo totalmente novo Novidades na loja - Humano…"
-    },
-    "de": {
-     "baslik": "Marvel Rivals Version 20261203 – Patch-Hinweise",
-     "ozet": "Hallo, Rivalen! Wir freuen uns riesig, euch mitteilen zu können, dass der nächste Patch am 3. Dezember 2026 um 09:00:00 Uhr (UTC) erscheint! Keine Serverausfälle – einfach patchen und loslegen! Das erwartet euch: Brandneue Inhalte Neu im Shop – Mensch…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261203",
-     "ozet": "Bonjour à tous, rivaux ! Nous sommes ravis de vous annoncer la sortie prochaine de la mise à jour, le 3 décembre 2026 à 09 h 00 min 00 s (UTC) ! Pas d'indisponibilité des serveurs : installez la mise à jour et jouez ! Voici ce qui vous attend : Du contenu inédit Nouveautés dans la boutique - Humain…"
-    },
-    "ru": {
-     "baslik": "Marvel Rivals, версия 20261203: список изменений",
-     "ozet": "Привет, соперники! Мы рады объявить о выходе нового обновления 3 декабря 2026 года в 09:00:00 (UTC)! Серверы не будут отключаться — просто установите обновление и играйте! Вот что вас ждёт: Совершенно новый контент Новинки в магазине — Человек…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
   }
  ]
 }
