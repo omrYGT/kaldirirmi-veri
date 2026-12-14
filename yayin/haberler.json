@@ -3,6 +3,141 @@
  "tarih": "2026-12-14",
  "haberler": [
   {
+   "id": "steam-1851729137129583",
+   "tur": "oyun",
+   "baslik": "Spectre 35 Güncellemesinde Uçak ve Helikopter Kamerası ile Arayüz İyileştirmeleri!",
+   "ozet": "Uçak ve helikopter kameraları arasında döngüsel geçiş artık kişiselleştirilebiliyor ve bu kameraların kullanıcı arayüzlerinde bir dizi iyileştirme yapıldı. Değişikliklere daha yakından bakalım! Kamera Geçişi Eskiden, … arasında döngüsel geçiş…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137129583",
+   "tarih": 1797260478,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/65e743dc4622398737488b22fd34a8c125f55dc3.png",
+   "diller": {
+    "en": {
+     "baslik": "Aircraft & Helicopter Camera & Interface Improvements in the Spectre 35 Update!",
+     "ozet": "Cyclic switching between aircraft and helicopter cameras can now be customized, and their interfaces have received a number of refinements. Let’s take a closer look at the changes! Camera Switching Previously, cycling through the…"
+    },
+    "tr": {
+     "baslik": "Spectre 35 Güncellemesinde Uçak ve Helikopter Kamerası ile Arayüz İyileştirmeleri!",
+     "ozet": "Uçak ve helikopter kameraları arasında döngüsel geçiş artık kişiselleştirilebiliyor ve bu kameraların kullanıcı arayüzlerinde bir dizi iyileştirme yapıldı. Değişikliklere daha yakından bakalım! Kamera Geçişi Eskiden, … arasında döngüsel geçiş…"
+    },
+    "es": {
+     "baslik": "¡Mejoras en las cámaras y la interfaz de aviones y helicópteros en la actualización Spectre 35!",
+     "ozet": "Ahora es posible personalizar el cambio cíclico entre las cámaras de avión y de helicóptero, y se han introducido varias mejoras en sus interfaces. ¡Echemos un vistazo más de cerca a los cambios! Cambio de cámara: Anteriormente, al alternar entre las…"
+    },
+    "pt": {
+     "baslik": "Melhorias nas câmeras e interfaces de aeronaves e helicópteros na atualização do Spectre 35!",
+     "ozet": "A alternância cíclica entre as câmeras da aeronave e do helicóptero agora pode ser personalizada, e suas interfaces passaram por uma série de aprimoramentos. Vamos dar uma olhada mais de perto nas mudanças! Alternância entre câmeras Anteriormente, a alternância entre as…"
+    },
+    "de": {
+     "baslik": "Verbesserungen bei Kameras und Schnittstellen für Flugzeuge und Hubschrauber im Spectre 35-Update!",
+     "ozet": "Das zyklische Umschalten zwischen Flugzeug- und Hubschrauberkameras lässt sich nun individuell anpassen, und ihre Benutzeroberflächen wurden in mehreren Punkten optimiert. Schauen wir uns die Änderungen einmal genauer an! Kameraumschaltung Bisher erfolgte das zyklische Umschalten zwischen den…"
+    },
+    "fr": {
+     "baslik": "Améliorations apportées aux caméras et aux interfaces des avions et des hélicoptères dans la mise à jour Spectre 35 !",
+     "ozet": "La commutation cyclique entre les caméras d'avion et d'hélicoptère peut désormais être personnalisée, et leurs interfaces ont bénéficié de plusieurs améliorations. Examinons ces changements de plus près ! Commutation entre les caméras Auparavant, pour passer d'une caméra à l'autre…"
+    },
+    "ru": {
+     "baslik": "Улучшения камеры и интерфейса для самолетов и вертолетов в обновлении Spectre 35!",
+     "ozet": "Теперь можно настраивать циклическое переключение между камерами самолета и вертолета, а их интерфейсы были усовершенствованы. Давайте подробнее рассмотрим эти изменения! Переключение камер Раньше циклическое переключение между…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137129300",
+   "tur": "oyun",
+   "baslik": "J-35: Mavi Köpekbalığı",
+   "ozet": "J-35, Çin’in beşinci nesil avcı uçağı ve Spectre 35 güncellemesinin öne çıkan uçaklarından biridir! J-35: IX. Seviye’de Çin için bir avcı uçağı Bir bakışta: Gizlilik teknolojisi Gelişmiş MAWS Yeni PL-10 füzeleri Sağlam bir silah cephaneliği…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137129300",
+   "tarih": 1797256550,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/4105a2c2791bf0bd91ed64dfb43df57bd49dc7be.gif",
+   "diller": {
+    "en": {
+     "baslik": "J-35: Blue Shark",
+     "ozet": "The J-35 is China’s fifth-generation fighter jet and one of the featured aircraft of the Spectre 35 update! J-35: A Jet Fighter for China at Rank IX At a glance: Stealth technology Advanced MAWS New PL-10 missiles A solid arsenal…"
+    },
+    "tr": {
+     "baslik": "J-35: Mavi Köpekbalığı",
+     "ozet": "J-35, Çin’in beşinci nesil avcı uçağı ve Spectre 35 güncellemesinin öne çıkan uçaklarından biridir! J-35: IX. Seviye’de Çin için bir avcı uçağı Bir bakışta: Gizlilik teknolojisi Gelişmiş MAWS Yeni PL-10 füzeleri Sağlam bir silah cephaneliği…"
+    },
+    "es": {
+     "baslik": "J-35: Tiburón azul",
+     "ozet": "¡El J-35 es el caza de quinta generación de China y una de las aeronaves destacadas de la actualización Spectre 35! J-35: un caza para China de rango IX. De un vistazo: tecnología de sigilo, MAWS avanzado, nuevos misiles PL-10, un sólido arsenal…"
+    },
+    "pt": {
+     "baslik": "J-35: Tubarão-azul",
+     "ozet": "O J-35 é o caça a jato de quinta geração da China e uma das aeronaves em destaque na atualização Spectre 35! J-35: Um caça a jato para a China no Nível IX Resumo: Tecnologia furtiva MAWS avançado Novos mísseis PL-10 Um arsenal robusto…"
+    },
+    "de": {
+     "baslik": "J-35: Blauhai",
+     "ozet": "Die J-35 ist Chinas Kampfflugzeug der fünften Generation und eines der Highlight-Flugzeuge des „Spectre 35“-Updates! J-35: Ein Kampfflugzeug für China auf Rang IX Auf einen Blick: Stealth-Technologie Fortschrittliches MAWS Neue PL-10-Raketen Ein solides Waffenarsenal…"
+    },
+    "fr": {
+     "baslik": "J-35 : Requin bleu",
+     "ozet": "Le J-35 est l'avion de chasse de cinquième génération de la Chine et l'un des appareils phares de la mise à jour Spectre 35 ! J-35 : un avion de chasse chinois de rang IX. En bref : technologie furtive, système MAWS avancé, nouveaux missiles PL-10, un arsenal solide…"
+    },
+    "ru": {
+     "baslik": "J-35: «Голубая акула»",
+     "ozet": "J-35 — это китайский истребитель пятого поколения и один из главных самолётов обновления «Spectre 35»! J-35: китайский истребитель IX уровня. Краткий обзор: технология стелс, усовершенствованная система MAWS, новые ракеты PL-10, солидный арсенал…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137128633",
+   "tur": "oyun",
+   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137128633",
+   "tarih": 1797242388,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/4aed9836e19718511505b266919a79451a4132e4.jpg",
+   "diller": {
+    "en": {
+     "baslik": "G.T.I. Security | Notice of penalties for violations",
+     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
+    },
+    "tr": {
+     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
+    },
+    "es": {
+     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
+     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
+    },
+    "pt": {
+     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
+     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
+    },
+    "de": {
+     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
+     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
+    },
+    "fr": {
+     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
+     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
+    },
+    "ru": {
+     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
+     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137128435",
    "tur": "oyun",
    "baslik": "1.1.33404 Sürümündeki Güncelleme Yayında",
@@ -5219,139 +5354,6 @@
    },
    "ceviri": true,
    "detay": false
-  },
-  {
-   "id": "steam-1851095567572569",
-   "tur": "oyun",
-   "baslik": "[10 Aralık Güncelleme Önizlemesi] Noel Etkinliği Aşamaları Geliyor!",
-   "ozet": "Herkese merhaba! 10 Aralık (Perşembe) günü DPS’ye yeni bir özellik geliyor: Etkinlik Aşamaları! Noel de yaklaştığı için, şenlikli bir temayla başlıyoruz! İşte sizi nelerin beklediğine dair küçük bir ön izleme…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572569",
-   "tarih": 1796297097,
-   "kaynak": "DPS: Desktop Pension Squad",
-   "oyunId": 5135440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "[Dec 10 Update Preview] Christmas Event Stages Are Coming!",
-     "ozet": "Hey everyone! We've got something new coming to DPS on December 10 (Thursday): Event Stages! And since Christmas is just around the corner, we're kicking things off with a festive theme! Here's a little preview of what to expect…"
-    },
-    "tr": {
-     "baslik": "[10 Aralık Güncelleme Önizlemesi] Noel Etkinliği Aşamaları Geliyor!",
-     "ozet": "Herkese merhaba! 10 Aralık (Perşembe) günü DPS’ye yeni bir özellik geliyor: Etkinlik Aşamaları! Noel de yaklaştığı için, şenlikli bir temayla başlıyoruz! İşte sizi nelerin beklediğine dair küçük bir ön izleme…"
-    },
-    "es": {
-     "baslik": "[Avance de la actualización del 10 de diciembre] ¡Ya llegan las fases del evento de Navidad!",
-     "ozet": "¡Hola a todos! El 10 de diciembre (jueves) llega una novedad a DPS: ¡las fases de evento! Y como la Navidad está a la vuelta de la esquina, ¡empezamos con una temática festiva! Aquí tenéis un pequeño adelanto de lo que podéis esperar…"
-    },
-    "pt": {
-     "baslik": "[Prévia da atualização de 10 de dezembro] As fases do evento de Natal estão chegando!",
-     "ozet": "Olá, pessoal! Temos uma novidade chegando ao DPS no dia 10 de dezembro (quinta-feira): as Fases de Evento! E como o Natal está chegando, vamos começar com um tema festivo! Aqui vai uma prévia do que vocês podem esperar…"
-    },
-    "de": {
-     "baslik": "[Vorschau auf das Update vom 10. Dezember] Die Weihnachts-Event-Stufen kommen!",
-     "ozet": "Hallo zusammen! Am 10. Dezember (Donnerstag) gibt es bei DPS etwas Neues: Event-Level! Und da Weihnachten schon vor der Tür steht, starten wir gleich mit einem festlichen Thema! Hier ist schon mal ein kleiner Vorgeschmack darauf, was euch erwartet…"
-    },
-    "fr": {
-     "baslik": "[Aperçu de la mise à jour du 10 décembre] Les niveaux de l'événement de Noël arrivent bientôt !",
-     "ozet": "Salut à tous ! Une nouveauté arrive sur DPS le 10 décembre (jeudi) : les niveaux événementiels ! Et comme Noël approche à grands pas, on commence avec un thème festif ! Voici un petit aperçu de ce qui vous attend…"
-    },
-    "ru": {
-     "baslik": "[Предварительный обзор обновления от 10 декабря] Скоро появятся уровни рождественского события!",
-     "ozet": "Привет всем! 10 декабря (четверг) в DPS появится новинка: событийные уровни! А поскольку Рождество уже не за горами, мы начнём с праздничной тематики! Вот небольшой анонс того, что вас ждёт…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567572532",
-   "tur": "oyun",
-   "baslik": "Ön sipariş: Mirage 2000-9EAD",
-   "ozet": "Bugün, Fransız Mirage 2000-9EAD için ön siparişler başladı! Ön Sipariş - Mirage 2000-9EAD Paketi Steam üzerinden Gaijin Store'a ulaşmak için oyun içi hangara gidin > Mağaza > Çevrimiçi Mağaza. Bu paket şunları içerir: [*] Mirage 2000-9EAD…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572532",
-   "tarih": 1796296260,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Pre-order: Mirage 2000-9EAD",
-     "ozet": "Today, pre-orders for the French Mirage 2000-9EAD have started! Pre-order - Mirage 2000-9EAD Pack To get to the Gaijin Store through Steam, go to the in-game hangar > Shop > Online Store. This pack includes: [*] Mirage 2000-9EAD…"
-    },
-    "tr": {
-     "baslik": "Ön sipariş: Mirage 2000-9EAD",
-     "ozet": "Bugün, Fransız Mirage 2000-9EAD için ön siparişler başladı! Ön Sipariş - Mirage 2000-9EAD Paketi Steam üzerinden Gaijin Store'a ulaşmak için oyun içi hangara gidin > Mağaza > Çevrimiçi Mağaza. Bu paket şunları içerir: [*] Mirage 2000-9EAD…"
-    },
-    "es": {
-     "baslik": "Reserva: Mirage 2000-9EAD",
-     "ozet": "¡Hoy han comenzado las reservas del Mirage 2000-9EAD francés! Reserva: paquete Mirage 2000-9EAD. Para acceder a la tienda de Gaijin a través de Steam, ve al hangar del juego > Tienda > Tienda online. Este paquete incluye: [*] Mirage 2000-9EAD…"
-    },
-    "pt": {
-     "baslik": "Pré-venda: Mirage 2000-9EAD",
-     "ozet": "Hoje começaram as pré-vendas do Mirage 2000-9EAD francês! Pré-venda – Pacote Mirage 2000-9EAD Para acessar a Loja Gaijin pelo Steam, vá até o hangar no jogo > Loja > Loja Online. Este pacote inclui: [*] Mirage 2000-9EAD…"
-    },
-    "de": {
-     "baslik": "Vorbestellung: Mirage 2000-9EAD",
-     "ozet": "Ab heute können Vorbestellungen für die französische Mirage 2000-9EAD aufgegeben werden! Vorbestellung – Mirage 2000-9EAD-Paket Um über Steam zum Gaijin Store zu gelangen, geht im Spiel in den Hangar > Shop > Online-Store. Dieses Paket enthält: [*] Mirage 2000-9EAD…"
-    },
-    "fr": {
-     "baslik": "Précommande : Mirage 2000-9EAD",
-     "ozet": "Les précommandes du Mirage 2000-9EAD français ont commencé aujourd'hui ! Précommande - Pack Mirage 2000-9EAD Pour accéder à la boutique Gaijin via Steam, rendez-vous dans le hangar du jeu > Boutique > Boutique en ligne. Ce pack comprend : [*] Mirage 2000-9EAD…"
-    },
-    "ru": {
-     "baslik": "Предзаказ: Mirage 2000-9EAD",
-     "ozet": "Сегодня начался прием предзаказов на французский истребитель Mirage 2000-9EAD! Предзаказ — набор «Mirage 2000-9EAD». Чтобы перейти в магазин Gaijin Store через Steam, откройте ангар в игре > Магазин > Интернет-магазин. В этот набор входит: [*] Mirage 2000-9EAD…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567572347",
-   "tur": "oyun",
-   "baslik": "Hotfix #7 için Değişiklik Günlüğü: v1.0.2.3",
-   "ozet": "Hotfix 1.0.2.3 Sürüm Değişiklik Günlüğü: 1317040 Değişiklik Günlüğü 16 oyuncunun bir arada oynadığı durumlarda meydana gelebilen bir çökme sorunu giderildi. Oyun kumandası kullanılırken tabelaya yazı yazıldığında ortaya çıkan bir çökme sorunu giderildi. “\\\\” kullanıldığında ortaya çıkan bir sorun giderildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572347",
-   "tarih": 1796292681,
-   "kaynak": "Enshrouded",
-   "oyunId": 1203620,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/731368301f231d622bd0b1e34afd2afcd86a1dcf/header.jpg?t=1792078032",
-   "diller": {
-    "en": {
-     "baslik": "Changelog for Hotfix #7: v1.0.2.3",
-     "ozet": "Changelog for Hotfix 1.0.2.3 Version is: 1317040 Changelog Fixed a crash that could occur when 16 players played together. Fixed a crash when typing into the signpost prop while using a controller. Fixed an issue when using “\\\\”…"
-    },
-    "tr": {
-     "baslik": "Hotfix #7 için Değişiklik Günlüğü: v1.0.2.3",
-     "ozet": "Hotfix 1.0.2.3 Sürüm Değişiklik Günlüğü: 1317040 Değişiklik Günlüğü 16 oyuncunun bir arada oynadığı durumlarda meydana gelebilen bir çökme sorunu giderildi. Oyun kumandası kullanılırken tabelaya yazı yazıldığında ortaya çıkan bir çökme sorunu giderildi. “\\\\” kullanıldığında ortaya çıkan bir sorun giderildi…"
-    },
-    "es": {
-     "baslik": "Registro de cambios de la corrección n.º 7: v1.0.2.3",
-     "ozet": "Registro de cambios de la corrección 1.0.2.3. Versión: 1317040. Registro de cambios: Se ha corregido un fallo que podía producirse cuando jugaban juntos 16 jugadores. Se ha corregido un fallo que se producía al escribir en el letrero mientras se utilizaba un mando. Se ha corregido un problema al utilizar «\\\\»…"
-    },
-    "pt": {
-     "baslik": "Registro de alterações da correção #7: v1.0.2.3",
-     "ozet": "Registro de alterações da correção 1.0.2.3. Versão: 1317040 Registro de alterações: Corrigida uma falha que podia ocorrer quando 16 jogadores jogavam juntos. Corrigida uma falha ao digitar no objeto “placa de sinalização” ao usar um controle. Corrigido um problema ao usar “\\\\”…"
-    },
-    "de": {
-     "baslik": "Änderungsprotokoll für Hotfix Nr. 7: v1.0.2.3",
-     "ozet": "Änderungsprotokoll für Hotfix 1.0.2.3 Version: 1317040 Änderungsprotokoll Ein Absturz wurde behoben, der auftreten konnte, wenn 16 Spieler gemeinsam spielten. Ein Absturz wurde behoben, der beim Eingeben von Text in das Wegweiser-Objekt bei Verwendung eines Controllers auftreten konnte. Ein Problem bei der Verwendung von „\\\\“ wurde behoben…"
-    },
-    "fr": {
-     "baslik": "Journal des modifications du correctif n° 7 : v1.0.2.3",
-     "ozet": "Journal des modifications du correctif 1.0.2.3. Numéro de version : 1317040 Journal des modifications : correction d'un plantage pouvant survenir lorsque 16 joueurs jouaient ensemble. Correction d'un plantage survenant lors de la saisie de texte dans l'objet « panneau indicateur » à l'aide d'une manette. Correction d'un problème lié à l'utilisation de « \\\\ »…"
-    },
-    "ru": {
-     "baslik": "Список изменений для исправления № 7: версия 1.0.2.3",
-     "ozet": "Список изменений для исправления 1.0.2.3. Версия: 1317040. Список изменений: устранена ошибка, приводившая к сбою игры при совместной игре 16 игроков. Устранена ошибка, приводившая к сбою при вводе текста в реквизит «указатель» с использованием контроллера. Устранена проблема, возникавшая при использовании символа «\\\\»…"
-    }
-   },
-   "ceviri": true
   }
  ]
 }
