@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 20,
+  "sayi": 21,
   "tarih": "2026-12-14"
  },
  "oyunlar": {
@@ -5725,6 +5725,10 @@
    "motor": "Frozenbyte Engine",
    "sayfa": "Trine 2",
    "tarih": "2026-12-07"
+  },
+  "3585490": {
+   "bulundu": false,
+   "tarih": "2026-12-14"
   },
   "3590": {
    "bulundu": false,

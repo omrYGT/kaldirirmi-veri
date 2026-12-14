@@ -3,6 +3,321 @@
  "tarih": "2026-12-14",
  "haberler": [
   {
+   "id": "steam-1851729137130743",
+   "tur": "oyun",
+   "baslik": "Queen's Domain 1.01.08 sürümü yaması",
+   "ozet": "Bazı düşmanların (özellikle Yosunlu Golem) ortaya çıkmamasına neden olan bir hata düzeltildi. Artık “Öteden Gelen Çağrı” görevindeki ilerleme, “Meydan Okumalar” menüsündeki ilgili girişten takip edilebilir. Tılsımları devre dışı bırakma seçeneği eklendi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130743",
+   "tarih": 1797277238,
+   "kaynak": "Queen's Domain",
+   "oyunId": 1799840,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/1a209734951f53b019ec9fa03f835def14f2a968/header.jpg?t=1796296483",
+   "diller": {
+    "en": {
+     "baslik": "Queen's Domain version 1.01.08 patch",
+     "ozet": "Fixed a bug that caused some enemies to fail to spawn (particularly the Mossy Golem) The skulls quest progress may now be tracked in the The Call From Beyond entry in the Challenges menu. Added an option to disable charms on the…"
+    },
+    "tr": {
+     "baslik": "Queen's Domain 1.01.08 sürümü yaması",
+     "ozet": "Bazı düşmanların (özellikle Yosunlu Golem) ortaya çıkmamasına neden olan bir hata düzeltildi. Artık “Öteden Gelen Çağrı” görevindeki ilerleme, “Meydan Okumalar” menüsündeki ilgili girişten takip edilebilir. Tılsımları devre dışı bırakma seçeneği eklendi…"
+    },
+    "es": {
+     "baslik": "Parche para Queen's Domain, versión 1.01.08",
+     "ozet": "Se ha corregido un error que impedía que aparecieran algunos enemigos (en concreto, el Golem musgoso). Ahora se puede seguir el progreso de la misión de las calaveras en la entrada «La llamada del más allá» del menú «Desafíos». Se ha añadido una opción para desactivar los amuletos en el…"
+    },
+    "pt": {
+     "baslik": "Patch para o Queen's Domain, versão 1.01.08",
+     "ozet": "Corrigimos um bug que fazia com que alguns inimigos não aparecessem (principalmente o Golem Musgoso). Agora, é possível acompanhar o progresso da missão das caveiras na entrada “The Call From Beyond” no menu “Desafios”. Adicionamos uma opção para desativar os amuletos no…"
+    },
+    "de": {
+     "baslik": "Patch für „Queen's Domain“, Version 1.01.08",
+     "ozet": "Ein Fehler wurde behoben, der dazu führte, dass einige Gegner nicht generiert wurden (insbesondere der Moosgolem). Der Fortschritt der „Schädel“-Quest kann nun unter dem Eintrag „Der Ruf aus dem Jenseits“ im Menü „Herausforderungen“ verfolgt werden. Es wurde eine Option hinzugefügt, um Amulette auf dem … zu deaktivieren."
+    },
+    "fr": {
+     "baslik": "Patch pour Queen's Domain, version 1.01.08",
+     "ozet": "Correction d'un bug qui empêchait certains ennemis d'apparaître (notamment le Golem moussu). La progression de la quête des crânes peut désormais être suivie dans l'entrée « L'appel de l'au-delà » du menu « Défis ». Ajout d'une option permettant de désactiver les charmes sur le…"
+    },
+    "ru": {
+     "baslik": "Патч для игры «Queen's Domain», версия 1.01.08",
+     "ozet": "Исправлена ошибка, из-за которой некоторые враги не появлялись (в частности, «Покрытый мхом голем»). Теперь ход выполнения квеста «Черепа» можно отслеживать в разделе «Зов из потустороннего мира» в меню «Испытания». Добавлена возможность отключить амулеты на…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137130705",
+   "tur": "oyun",
+   "baslik": "Apex Legends: Son Güncelleme 14 Aralık 2026",
+   "ozet": "ARAŞTIRMA: Bazı oyuncuların ağ bağlantısını etkileyen ve halen devam eden bir sorunu araştırıyoruz. Şu anda bu sorunların kapsamı ve etkisinin asgari düzeyde olduğu düşünülmektedir.",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130705",
+   "tarih": 1797276245,
+   "kaynak": "Apex Legends",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/38098458/2cdee3b2e632100d4e8a17cecf63e759316d9d94.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Apex Legends: Latest Update 12/14/2026",
+     "ozet": "INVESTIGATING: We are investigating an active issue impacting network connectivity for some players. Currently, the reach and impact of these issues is believed to be minimal."
+    },
+    "tr": {
+     "baslik": "Apex Legends: Son Güncelleme 14 Aralık 2026",
+     "ozet": "ARAŞTIRMA: Bazı oyuncuların ağ bağlantısını etkileyen ve halen devam eden bir sorunu araştırıyoruz. Şu anda bu sorunların kapsamı ve etkisinin asgari düzeyde olduğu düşünülmektedir."
+    },
+    "es": {
+     "baslik": "Apex Legends: Última actualización, 14 de diciembre de 2026",
+     "ozet": "INVESTIGACIÓN: Estamos investigando un problema actual que afecta a la conectividad de red de algunos jugadores. Por el momento, se considera que el alcance y el impacto de estos problemas son mínimos."
+    },
+    "pt": {
+     "baslik": "Apex Legends: Última atualização em 14/12/2026",
+     "ozet": "INVESTIGAÇÃO: Estamos investigando um problema em andamento que está afetando a conectividade de rede de alguns jogadores. No momento, acredita-se que o alcance e o impacto desses problemas sejam mínimos."
+    },
+    "de": {
+     "baslik": "Apex Legends: Aktuelles Update vom 14.12.2026",
+     "ozet": "UNTERSUCHUNG: Wir untersuchen derzeit ein aktuelles Problem, das die Netzwerkverbindung einiger Spieler beeinträchtigt. Derzeit gehen wir davon aus, dass der Umfang und die Auswirkungen dieser Probleme minimal sind."
+    },
+    "fr": {
+     "baslik": "Apex Legends : dernière mise à jour du 14/12/2026",
+     "ozet": "EN COURS D'EXAMEN : Nous enquêtons actuellement sur un problème en cours qui affecte la connectivité réseau de certains joueurs. À l'heure actuelle, l'ampleur et l'impact de ces problèmes semblent être minimes."
+    },
+    "ru": {
+     "baslik": "Apex Legends: Последнее обновление от 14.12.2026",
+     "ozet": "РАССЛЕДУЕМ: В настоящее время мы проводим расследование по поводу возникшей проблемы, влияющей на подключение к сети у некоторых игроков. По имеющимся на данный момент данным, масштаб и последствия этой проблемы являются минимальными."
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137130681",
+   "tur": "oyun",
+   "baslik": "Tau Paketleri Artık Satışta",
+   "ozet": "Fornax’ın yağmurla ıslanmış sokakları ile Perita’nın savaşın izlerini taşıyan çorak arazileri arasında, Tau’da seni bekleyen pek çok tehdit var, Tenno. Bu yeni sisteme karşı koymak için ihtiyacın olan tüm ekipmana sahip olduğundan emin ol…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130681",
+   "tarih": 1797275871,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4437469/a21c4788eb4ee2fd9bfbacaff3f4c7af497ec014.png",
+   "diller": {
+    "en": {
+     "baslik": "Tau Bundles Available Now",
+     "ozet": "Between the rain-slick streets of Fornax and the battle-scarred wastelands of Perita, there's no shortage of threats waiting for you in Tau, Tenno. Make sure you have all the equipment you need to take on this new system with a…"
+    },
+    "tr": {
+     "baslik": "Tau Paketleri Artık Satışta",
+     "ozet": "Fornax’ın yağmurla ıslanmış sokakları ile Perita’nın savaşın izlerini taşıyan çorak arazileri arasında, Tau’da seni bekleyen pek çok tehdit var, Tenno. Bu yeni sisteme karşı koymak için ihtiyacın olan tüm ekipmana sahip olduğundan emin ol…"
+    },
+    "es": {
+     "baslik": "Los paquetes Tau ya están disponibles",
+     "ozet": "Entre las calles resbaladizas por la lluvia de Fornax y los páramos devastados por la guerra de Perita, no te faltarán amenazas que te esperan en Tau, Tenno. Asegúrate de tener todo el equipamiento necesario para enfrentarte a este nuevo sistema con un…"
+    },
+    "pt": {
+     "baslik": "Pacotes Tau já estão disponíveis",
+     "ozet": "Entre as ruas escorregadias pela chuva de Fornax e as terras devastadas pelas batalhas de Perita, não faltam ameaças à sua espera em Tau, Tenno. Certifique-se de ter todo o equipamento necessário para enfrentar esse novo sistema com um…"
+    },
+    "de": {
+     "baslik": "Tau-Pakete sind ab sofort erhältlich",
+     "ozet": "Zwischen den regennassen Straßen von Fornax und den von Kämpfen gezeichneten Ödlanden von Perita gibt es in Tau jede Menge Gefahren, die auf dich warten, Tenno. Stelle sicher, dass du über die gesamte Ausrüstung verfügst, die du brauchst, um dieses neue System mit einem …"
+    },
+    "fr": {
+     "baslik": "Les packs Tau sont désormais disponibles",
+     "ozet": "Entre les rues glissantes de Fornax et les terres désolées et ravagées par les combats de Perita, les menaces ne manquent pas dans le système Tau, Tenno. Assure-toi d’avoir tout l’équipement nécessaire pour affronter ce nouveau système avec un…"
+    },
+    "ru": {
+     "baslik": "Наборы Tau уже в продаже",
+     "ozet": "От залитых дождём улиц Форнакса до изрытых следами сражений пустошей Периты — в системе Тау тебя, Тенно, ждёт масса опасностей. Убедись, что у тебя есть всё необходимое снаряжение, чтобы справиться с этой новой системой с помощью…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137130531",
+   "tur": "oyun",
+   "baslik": "Tesis Duyurusu 1.0.4: Kış Etkinliği ve Bakım Çalışmaları",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.4 Sayın Envanter Sorumlusu, Tesis Yönetimi tatil dönemini binada kapsamlı bir bakım çalışması yapmak için değerlendirdi. Ayrıca, bundan böyle giriş odasında ek bir kapı açılacaktır…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130531",
+   "tarih": 1797273118,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Facility Notice 1.0.4: Winter Event and Maintenance",
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.4 Dear Inventory Associate, Facility Management has used the holidays to overhaul the building. Also, from now on an additional door will open in the start room…"
+    },
+    "tr": {
+     "baslik": "Tesis Duyurusu 1.0.4: Kış Etkinliği ve Bakım Çalışmaları",
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.4 Sayın Envanter Sorumlusu, Tesis Yönetimi tatil dönemini binada kapsamlı bir bakım çalışması yapmak için değerlendirdi. Ayrıca, bundan böyle giriş odasında ek bir kapı açılacaktır…"
+    },
+    "es": {
+     "baslik": "Aviso sobre las instalaciones 1.0.4: Evento de invierno y mantenimiento",
+     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.4 Estimado responsable de inventario: El departamento de Gestión de Instalaciones ha aprovechado las vacaciones para realizar una reforma integral del edificio. Además, a partir de ahora se abrirá una puerta adicional en la sala de inicio…"
+    },
+    "pt": {
+     "baslik": "Aviso da Instituição 1.0.4: Evento de Inverno e Manutenção",
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.4 Prezado(a) funcionário(a) do estoque, A Gestão de Instalações aproveitou os feriados para fazer uma reforma geral no prédio. Além disso, a partir de agora, uma porta adicional será aberta na sala de entrada…"
+    },
+    "de": {
+     "baslik": "Ankündigung der Einrichtung 1.0.4: Winterveranstaltung und Wartungsarbeiten",
+     "ozet": "Von: Facility Management Betreff: Instandhaltungsarbeiten, Version 1.0.4 Sehr geehrte(r) Mitarbeiter(in) der Bestandsverwaltung, das Facility Management hat die Feiertage genutzt, um das Gebäude einer Generalüberholung zu unterziehen. Außerdem wird sich ab sofort eine zusätzliche Tür im Startraum öffnen…"
+    },
+    "fr": {
+     "baslik": "Avis concernant les installations 1.0.4 : Événement hivernal et travaux de maintenance",
+     "ozet": "De : Service de gestion des installations Objet : Travaux d'entretien, version 1.0.4 Cher collaborateur chargé de l'inventaire, Le service de gestion des installations a profité des vacances pour rénover le bâtiment. Par ailleurs, désormais, une porte supplémentaire s'ouvrira dans la salle d'accueil…"
+    },
+    "ru": {
+     "baslik": "Уведомление об обслуживании объекта 1.0.4: Зимнее мероприятие и техническое обслуживание",
+     "ozet": "От: Отдел эксплуатации зданий Тема: Ремонтные работы, версия 1.0.4 Уважаемый сотрудник отдела инвентаризации! Отдел эксплуатации зданий воспользовался праздничными днями для проведения капитального ремонта здания. Кроме того, с этого момента в комнате для начала работы будет открыта дополнительная дверь…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137130530",
+   "tur": "oyun",
+   "baslik": "Oyun Odalarında Noel: Alışveriş Merkezi açıldı!",
+   "ozet": "Oyun Odalarında Noel: Alışveriş merkezi açıldı! Sizin için bir sürpriz hazırladık: ilk küçük etkinliğimiz! Bugünden itibaren başlangıç odasında yeni bir kapı var ve arkasında Noel için süslenmiş bir alışveriş merkezi sizi bekliyor. Şey…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130530",
+   "tarih": 1797273089,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46291574/52ce0831af8da4c82170b5be8f6ec1b90d88d1e3.png",
+   "diller": {
+    "en": {
+     "baslik": "Christmas in Playrooms: The Mall is open!",
+     "ozet": "Christmas in Playrooms: The Mall is open! We've cooked something up for you: our first little event! Starting today, there's a new door in the start room, and behind it waits a shopping mall all dressed up for Christmas. Of…"
+    },
+    "tr": {
+     "baslik": "Oyun Odalarında Noel: Alışveriş Merkezi açıldı!",
+     "ozet": "Oyun Odalarında Noel: Alışveriş merkezi açıldı! Sizin için bir sürpriz hazırladık: ilk küçük etkinliğimiz! Bugünden itibaren başlangıç odasında yeni bir kapı var ve arkasında Noel için süslenmiş bir alışveriş merkezi sizi bekliyor. Şey…"
+    },
+    "es": {
+     "baslik": "Navidad en las salas de juegos: ¡El centro comercial ya está abierto!",
+     "ozet": "Navidad en las salas de juegos: ¡El centro comercial ya está abierto! Hemos preparado algo especial para vosotros: ¡nuestro primer pequeño evento! A partir de hoy, hay una nueva puerta en la sala de inicio, y detrás de ella os espera un centro comercial decorado para Navidad. De…"
+    },
+    "pt": {
+     "baslik": "Natal nas salas de recreação: O shopping está aberto!",
+     "ozet": "Natal nas Salas de Jogos: O shopping está aberto! Preparamos uma surpresa para vocês: nosso primeiro pequeno evento! A partir de hoje, há uma nova porta na sala inicial, e atrás dela espera um shopping todo decorado para o Natal. De…"
+    },
+    "de": {
+     "baslik": "Weihnachten in den Spielzimmern: Das Einkaufszentrum ist geöffnet!",
+     "ozet": "Weihnachten in den Spielzimmern: Das Einkaufszentrum ist geöffnet! Wir haben uns etwas für euch ausgedacht: unser erstes kleines Event! Ab heute gibt es im Startraum eine neue Tür, hinter der ein weihnachtlich geschmücktes Einkaufszentrum auf euch wartet. Von…"
+    },
+    "fr": {
+     "baslik": "Noël dans les salles de jeux : le centre commercial est ouvert !",
+     "ozet": "Noël dans les salles de jeux : le centre commercial est ouvert ! Nous vous avons concocté une petite surprise : notre tout premier petit événement ! À partir d'aujourd'hui, une nouvelle porte est apparue dans la salle d'accueil, et derrière elle vous attend un centre commercial tout décoré pour Noël. De…"
+    },
+    "ru": {
+     "baslik": "Рождество в игровых комнатах: торговый центр открыт!",
+     "ozet": "Рождество в игровых комнатах: торговый центр открыт! Мы приготовили для вас сюрприз: наше первое небольшое мероприятие! С сегодняшнего дня в стартовой комнате появилась новая дверь, а за ней вас ждет торговый центр, украшенный к Рождеству. Из…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137130380",
+   "tur": "oyun",
+   "baslik": "Apex Legends: Son Güncelleme - 14 Aralık 2026",
+   "ozet": "Nemesis ve C.A.R.’a yönelik son zayıflatma değişiklikleri hakkında pek çok tartışma gördük ve ekiplerimizin bu değişikliklerin neden gerekli olduğuna karar verdiklerine dair daha fazla bilgi vermek istedik. Gördüğünüz gibi, Nemesis ve C.A.R.’ın popülaritesi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130380",
+   "tarih": 1797271102,
+   "kaynak": "Apex Legends",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/38098458/e6c03cae089a8ac65fba27960e6d2b3cb9a0b561.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Apex Legends: Latest Update - 12/14/2026",
+     "ozet": "We saw a lot of discourse around the recent nerfs to the Nemesis and C.A.R. and wanted to provide more insight into why our teams decided these changes were necessary. As you can see, the popularity of the Nemesis and C.A.R…"
+    },
+    "tr": {
+     "baslik": "Apex Legends: Son Güncelleme - 14 Aralık 2026",
+     "ozet": "Nemesis ve C.A.R.’a yönelik son zayıflatma değişiklikleri hakkında pek çok tartışma gördük ve ekiplerimizin bu değişikliklerin neden gerekli olduğuna karar verdiklerine dair daha fazla bilgi vermek istedik. Gördüğünüz gibi, Nemesis ve C.A.R.’ın popülaritesi…"
+    },
+    "es": {
+     "baslik": "Apex Legends: Última actualización - 14/12/2026",
+     "ozet": "Hemos visto muchos comentarios sobre los recientes nerfs al Nemesis y al C.A.R. y queríamos explicar con más detalle por qué nuestros equipos decidieron que estos cambios eran necesarios. Como podéis ver, la popularidad del Nemesis y del C.A.R…"
+    },
+    "pt": {
+     "baslik": "Apex Legends: Última atualização – 14/12/2026",
+     "ozet": "Vimos muitas discussões sobre os recentes enfraquecimentos da Nemesis e da C.A.R. e gostaríamos de explicar melhor por que nossas equipes decidiram que essas mudanças eram necessárias. Como vocês podem ver, a popularidade da Nemesis e da C.A.R…"
+    },
+    "de": {
+     "baslik": "Apex Legends: Neuestes Update – 14.12.2026",
+     "ozet": "Wir haben zahlreiche Diskussionen über die jüngsten Schwächungen von „Nemesis“ und „C.A.R.“ verfolgt und möchten euch nun näher erläutern, warum unsere Teams diese Änderungen für notwendig erachtet haben. Wie ihr sehen könnt, ist die Beliebtheit von „Nemesis“ und „C.A.R.“…"
+    },
+    "fr": {
+     "baslik": "Apex Legends : dernière mise à jour - 14/12/2026",
+     "ozet": "Nous avons constaté de nombreuses discussions concernant les récents affaiblissements apportés au Nemesis et au C.A.R., et nous souhaitions vous expliquer plus en détail pourquoi nos équipes ont jugé ces changements nécessaires. Comme vous pouvez le constater, la popularité du Nemesis et du C.A.R…"
+    },
+    "ru": {
+     "baslik": "Apex Legends: Последнее обновление — 14.12.2026",
+     "ozet": "Мы заметили, что вокруг недавних ослаблений Nemesis и C.A.R. развернулась оживлённая дискуссия, и хотели бы подробнее объяснить, почему наши команды сочли эти изменения необходимыми. Как вы можете видеть, популярность Nemesis и C.A.R…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137129838",
+   "tur": "oyun",
+   "baslik": "2026 Winterland Etkinliği Jetonları",
+   "ozet": "Christmas Winterland, bu Aralık ayında da sevdiğimiz tüm o sihir, kahkaha ve bayram coşkusuyla donanmış olarak kapılarını bir kez daha açıyor. Sıkı çalışma ve özveriyle başlayan bu serüven, her sezon sevgiyle beslenerek birer geleneğe dönüştü…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137129838",
+   "tarih": 1797264049,
+   "kaynak": "Euro Truck Simulator 2",
+   "oyunId": 227300,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4036972/7ccee022bc0be6e329a87d0d898d84439f6b1c1f.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Tokens of Winterland Event 2026",
+     "ozet": "Christmas Winterland opens its gates once more this December, dressed in all the magic, laughter and festive cheer we’ve come to love. What began as hard work and dedication grew with love, season after season, into traditions…"
+    },
+    "tr": {
+     "baslik": "2026 Winterland Etkinliği Jetonları",
+     "ozet": "Christmas Winterland, bu Aralık ayında da sevdiğimiz tüm o sihir, kahkaha ve bayram coşkusuyla donanmış olarak kapılarını bir kez daha açıyor. Sıkı çalışma ve özveriyle başlayan bu serüven, her sezon sevgiyle beslenerek birer geleneğe dönüştü…"
+    },
+    "es": {
+     "baslik": "Evento «Tokens of Winterland» 2026",
+     "ozet": "Christmas Winterland vuelve a abrir sus puertas este diciembre, envuelta en toda la magia, las risas y el ambiente festivo que tanto nos gustan. Lo que comenzó como un esfuerzo y una dedicación constantes se fue convirtiendo, con el paso de las temporadas, en tradiciones gracias al amor…"
+    },
+    "pt": {
+     "baslik": "Evento “Tokens of Winterland” 2026",
+     "ozet": "O Christmas Winterland abre suas portas mais uma vez neste mês de dezembro, repleto de toda a magia, alegria e clima festivo que tanto amamos. O que começou como trabalho árduo e dedicação foi se transformando, com amor, temporada após temporada, em tradições…"
+    },
+    "de": {
+     "baslik": "Veranstaltung „Tokens of Winterland“ 2026",
+     "ozet": "Das „Christmas Winterland“ öffnet diesen Dezember wieder seine Pforten – voller Magie, Lachen und festlicher Stimmung, die wir so sehr lieben. Was mit harter Arbeit und Engagement begann, wuchs Saison für Saison mit viel Liebe zu Traditionen heran…"
+    },
+    "fr": {
+     "baslik": "Événement « Tokens of Winterland » 2026",
+     "ozet": "Christmas Winterland ouvre à nouveau ses portes ce mois de décembre, dans toute la magie, la joie et l'ambiance festive que nous apprécions tant. Ce qui n'était au départ que le fruit d'un travail acharné et d'un dévouement sans faille s'est transformé, saison après saison, en traditions, grâce à l'amour…"
+    },
+    "ru": {
+     "baslik": "Мероприятие «Токены Зимней страны» 2026 года",
+     "ozet": "В декабре этого года «Christmas Winterland» вновь открывает свои двери, наполненный той самой магией, смехом и праздничным настроением, которые мы так полюбили. То, что началось с упорного труда и самоотдачи, сезон за сезоном, благодаря любви, превратилось в традиции…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137129583",
    "tur": "oyun",
    "baslik": "Spectre 35 Güncellemesinde Uçak ve Helikopter Kamerası ile Arayüz İyileştirmeleri!",
@@ -5040,316 +5355,6 @@
     "ru": {
      "baslik": "Выиграйте игровой ПК с индивидуальной темой «Космические пехотинцы»!",
      "ozet": "В честь мирового релиза игры «Warhammer 40,000: Dawn of War IV» мы даем вам шанс выиграть потрясающий игровой ПК, собранный на заказ и вдохновлённый легендарным орденом «Кровавых Воронов»! Он напоминает четырёхногий бункер «Хаммерфолл»…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567573973",
-   "tur": "oyun",
-   "baslik": "Borderlands 4 Haftalık Etkinlikler: 3-10 Aralık",
-   "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573973",
-   "tarih": 1796317217,
-   "kaynak": "Borderlands 4",
-   "oyunId": 1285190,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45157740/331d33e1bc12e912ad93e78dd4d2b6d9faced39a.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Borderlands 4 Weekly Activities: December 3-10",
-     "ozet": "A new set of Weekly Activities (Weekly Big Encore Boss, Weekly Wildcard Mission, and the relocation of Maurice’s Black Market Vending Machine) is now live via a server-side update! As long as you're playing Borderlands 4 with an…"
-    },
-    "tr": {
-     "baslik": "Borderlands 4 Haftalık Etkinlikler: 3-10 Aralık",
-     "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…"
-    },
-    "es": {
-     "baslik": "Actividades semanales de Borderlands 4: del 3 al 10 de diciembre",
-     "ozet": "¡Ya está disponible un nuevo conjunto de actividades semanales (el jefe semanal «Big Encore», la misión semanal «Wildcard» y el cambio de ubicación de la máquina expendedora del mercado negro de Maurice) gracias a una actualización del servidor! Siempre que juegues a Borderlands 4 con un…"
-    },
-    "pt": {
-     "baslik": "Atividades semanais de Borderlands 4: 3 a 10 de dezembro",
-     "ozet": "Um novo conjunto de Atividades Semanais (Chefe Extra Semanal, Missão Curinga Semanal e a mudança de local da Máquina de Venda do Mercado Negro do Maurice) já está disponível por meio de uma atualização do servidor! Desde que você esteja jogando Borderlands 4 com um…"
-    },
-    "de": {
-     "baslik": "Wöchentliche Aktivitäten in Borderlands 4: 3. bis 10. Dezember",
-     "ozet": "Eine neue Reihe wöchentlicher Aktivitäten (wöchentlicher „Big Encore“-Boss, wöchentliche „Wildcard“-Mission und die Verlegung von Maurices Schwarzmarkt-Automaten) ist nun über ein serverseitiges Update verfügbar! Solange ihr „Borderlands 4“ mit einem…"
-    },
-    "fr": {
-     "baslik": "Activités hebdomadaires de Borderlands 4 : du 3 au 10 décembre",
-     "ozet": "Une nouvelle série d’activités hebdomadaires (le grand boss hebdomadaire, la mission joker hebdomadaire et le déplacement du distributeur automatique du marché noir de Maurice) est désormais disponible grâce à une mise à jour côté serveur ! Tant que vous jouez à Borderlands 4 avec un…"
-    },
-    "ru": {
-     "baslik": "Еженедельные задания в Borderlands 4: 3–10 декабря",
-     "ozet": "Благодаря обновлению на стороне сервера доступен новый набор еженедельных заданий (еженедельный босс «Big Encore», еженедельное задание «Wildcard» и перемещение автомата «Черный рынок» Мориса)! Если вы играете в Borderlands 4 с…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567573797",
-   "tur": "oyun",
-   "baslik": "WTCS Trophy VII’de 40 yeni kamuflaj artık mevcut!",
-   "ozet": "WT.Live! yazarlarının hazırladığı 40 kamuflajın yer aldığı WTCS Trophy VII’yi sizlere sunuyoruz! Bu yeni trofe, kurgusal veya yarı tarihsel tarzlarda tasarlanmış, hem kara hem de hava araçları için 40 farklı kamuflaj içeriyor. İçinde…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573797",
-   "tarih": 1796314932,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "40 New Camouflages Now Available in the WTCS Trophy VII!",
-     "ozet": "Introducing the WTCS Trophy VII, featuring 40 camouflages by authors from WT.Live! This new trophy contains 40 camouflages for a range of vehicles, both for ground and air vehicles in fictional or semi-historical styles. Within…"
-    },
-    "tr": {
-     "baslik": "WTCS Trophy VII’de 40 yeni kamuflaj artık mevcut!",
-     "ozet": "WT.Live! yazarlarının hazırladığı 40 kamuflajın yer aldığı WTCS Trophy VII’yi sizlere sunuyoruz! Bu yeni trofe, kurgusal veya yarı tarihsel tarzlarda tasarlanmış, hem kara hem de hava araçları için 40 farklı kamuflaj içeriyor. İçinde…"
-    },
-    "es": {
-     "baslik": "¡Ya están disponibles 40 nuevos camuflajes en el WTCS Trophy VII!",
-     "ozet": "Te presentamos el WTCS Trophy VII, con 40 camuflajes creados por autores de WT.Live! Este nuevo trofeo contiene 40 camuflajes para una amplia gama de vehículos, tanto terrestres como aéreos, en estilos ficticios o semihistóricos. En su interior…"
-    },
-    "pt": {
-     "baslik": "40 novas camuflagens já estão disponíveis no WTCS Trophy VII!",
-     "ozet": "Apresentamos o WTCS Trophy VII, com 40 camuflagens criadas por autores do WT.Live! Este novo troféu contém 40 camuflagens para diversos veículos, tanto terrestres quanto aéreos, em estilos ficcionais ou semihistóricos. Nele…"
-    },
-    "de": {
-     "baslik": "40 neue Tarnmuster sind jetzt in der WTCS Trophy VII verfügbar!",
-     "ozet": "Wir stellen die WTCS Trophy VII vor, mit 40 Tarnmustern von Autoren von WT.Live! Diese neue Trophäe enthält 40 Tarnmuster für eine Vielzahl von Fahrzeugen, sowohl für Boden- als auch für Luftfahrzeuge, in fiktiven oder halbhistorischen Stilen. Darin enthalten sind…"
-    },
-    "fr": {
-     "baslik": "40 nouveaux camouflages désormais disponibles dans le WTCS Trophy VII !",
-     "ozet": "Découvrez le WTCS Trophy VII, qui propose 40 camouflages créés par des auteurs de WT.Live ! Ce nouveau trophée contient 40 camouflages destinés à toute une gamme de véhicules, tant terrestres qu’aériens, dans des styles fictifs ou semi-historiques. À l’intérieur…"
-    },
-    "ru": {
-     "baslik": "В WTCS Trophy VII теперь доступно 40 новых камуфляжей!",
-     "ozet": "Представляем трофей WTCS Trophy VII, включающий 40 камуфляжей от авторов WT.Live! Этот новый трофей содержит 40 камуфляжей для различных типов техники — как наземной, так и воздушной — в вымышленных или полуисторических стилях. Внутри…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567573739",
-   "tur": "oyun",
-   "baslik": "Apex Legends™ Kış Ekspresi Etkinliği Tanıtım Videosu",
-   "ozet": "Herkesin en sevdiği bayram temalı çatışma, bayram neşesi ve tren soygununda yaşanan yakın mesafeli çatışmalarla dolu bir LTM olarak geri dönüyor. Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o treni koruyun. İzleyin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573739",
-   "tarih": 1796314323,
-   "kaynak": "Apex Legends",
-   "oyunId": 1172470,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Apex Legends™ Winter Express Event Trailer",
-     "ozet": "Everyone’s favorite festive firefight returns as an LTM, filled with holiday cheer and close-quarters train heist combat. Fight to take the train from the defending squad, or hold that train like your life depends on it. Watch…"
-    },
-    "tr": {
-     "baslik": "Apex Legends™ Kış Ekspresi Etkinliği Tanıtım Videosu",
-     "ozet": "Herkesin en sevdiği bayram temalı çatışma, bayram neşesi ve tren soygununda yaşanan yakın mesafeli çatışmalarla dolu bir LTM olarak geri dönüyor. Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o treni koruyun. İzleyin…"
-    },
-    "es": {
-     "baslik": "Tráiler del evento «Winter Express» de Apex Legends™",
-     "ozet": "Vuelve el tiroteo festivo favorito de todos en forma de modo de juego limitado (LTM), lleno de alegría navideña y combates cuerpo a cuerpo en un asalto a un tren. Lucha para arrebatarle el tren al equipo defensor o defiéndelo como si tu vida dependiera de ello. Mira…"
-    },
-    "pt": {
-     "baslik": "Trailer do evento “Winter Express” do Apex Legends™",
-     "ozet": "O tiroteio festivo favorito de todo mundo está de volta como um LTM, repleto de alegria natalina e combate corpo a corpo em um assalto a trem. Lute para tomar o trem das mãos do esquadrão defensor ou defenda-o como se sua vida dependesse disso. Assista…"
-    },
-    "de": {
-     "baslik": "Trailer zum „Winter Express“-Event von Apex Legends™",
-     "ozet": "Das beliebte festliche Feuergefecht kehrt als LTM zurück – voller Weihnachtsstimmung und Nahkämpfen bei einem Zugüberfall. Kämpft darum, den Zug vom verteidigenden Team zu erobern, oder verteidigt ihn, als ginge es um euer Leben. Seht selbst…"
-    },
-    "fr": {
-     "baslik": "Bande-annonce de l'événement « Winter Express » d'Apex Legends™",
-     "ozet": "La fusillade festive préférée de tous fait son retour sous la forme d'un mode temporaire (LTM), dans une ambiance de fêtes et avec des combats au corps à corps pour le contrôle d'un train. Battez-vous pour arracher le train à l'équipe adverse, ou défendez-le comme si votre vie en dépendait. Regardez…"
-    },
-    "ru": {
-     "baslik": "Трейлер события «Winter Express» в игре Apex Legends™",
-     "ozet": "Всеми любимая праздничная перестрелка возвращается в формате LTM, наполненная праздничным настроением и рукопашными боями во время ограбления поезда. Сражайтесь, чтобы отбить поезд у обороняющейся команды, или удерживайте его, как будто от этого зависит ваша жизнь. Смотрите…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567573698",
-   "tur": "oyun",
-   "baslik": "Warhammer 40.000: Dawn of War IV – Şimdi Satışta!",
-   "ozet": "Nihayet, savaşa geri dönüyoruz! Efsanevi RTS oyunu yeniden doğuyor. Warhammer 40,000: Dawn of War IV, Steam’de artık satışta! Beş yılı aşkın bir süredir tüm kalbimizi Dawn of War IV’e adadıktan sonra, oyunu nihayet sizlere sunmak biraz gerçeküstü bir his…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573698",
-   "tarih": 1796313765,
-   "kaynak": "Warhammer 40,000: Dawn of War IV",
-   "oyunId": 2272360,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Warhammer 40,000: Dawn of War IV – Out Now!",
-     "ozet": "At last, back to war! The legendary RTS is reborn. Warhammer 40,000: Dawn of War IV is available now on Steam! After more than five years of pouring our hearts into Dawn of War IV, it’s a little surreal to finally put it in your…"
-    },
-    "tr": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Şimdi Satışta!",
-     "ozet": "Nihayet, savaşa geri dönüyoruz! Efsanevi RTS oyunu yeniden doğuyor. Warhammer 40,000: Dawn of War IV, Steam’de artık satışta! Beş yılı aşkın bir süredir tüm kalbimizi Dawn of War IV’e adadıktan sonra, oyunu nihayet sizlere sunmak biraz gerçeküstü bir his…"
-    },
-    "es": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – ¡Ya a la venta!",
-     "ozet": "¡Por fin, de vuelta a la guerra! El legendario juego de estrategia en tiempo real renace. ¡Warhammer 40.000: Dawn of War IV ya está disponible en Steam! Después de más de cinco años dedicándonos en cuerpo y alma a Dawn of War IV, resulta un poco surrealista poder ponéroslo por fin en vuestras…"
-    },
-    "pt": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Já está à venda!",
-     "ozet": "Finalmente, de volta à guerra! O lendário RTS renasce. Warhammer 40.000: Dawn of War IV já está disponível no Steam! Depois de mais de cinco anos dedicando-nos de corpo e alma ao Dawn of War IV, é um pouco surreal finalmente colocá-lo nas suas…"
-    },
-    "de": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Jetzt erhältlich!",
-     "ozet": "Endlich geht es wieder in den Krieg! Das legendäre Echtzeit-Strategiespiel erlebt eine Wiedergeburt. „Warhammer 40.000: Dawn of War IV“ ist ab sofort auf Steam erhältlich! Nachdem wir mehr als fünf Jahre lang unser Herzblut in „Dawn of War IV“ gesteckt haben, ist es ein wenig surreal, es euch endlich in die Hände zu geben…"
-    },
-    "fr": {
-     "baslik": "Warhammer 40 000 : Dawn of War IV – Disponible dès maintenant !",
-     "ozet": "Enfin, retour à la guerre ! Le légendaire jeu de stratégie en temps réel renaît. Warhammer 40 000 : Dawn of War IV est désormais disponible sur Steam ! Après plus de cinq ans passés à nous consacrer corps et âme à Dawn of War IV, c'est un peu surréaliste de pouvoir enfin vous le proposer…"
-    },
-    "ru": {
-     "baslik": "Warhammer 40,000: Dawn of War IV — уже в продаже!",
-     "ozet": "Наконец-то — обратно на поле боя! Легендарная стратегия в реальном времени возродилась. Warhammer 40,000: Dawn of War IV уже доступна в Steam! После более чем пяти лет, которые мы вложили душу в разработку Dawn of War IV, немного нереально наконец-то передать её в ваши…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567573687",
-   "tur": "oyun",
-   "baslik": "Battlefield 6 - Topluluk Güncellemesi - Kar, Strip'e Çarptı",
-   "ozet": "Merhaba millet, 5. Sezon’un son aşaması 8 Aralık’ta “Frozen Aces” ile başlıyor. Yılı tamamlamadan önce, Blackwell Fields ve New Sobek City için topluluk tarafından önerilen harita güncellemelerini yayınlıyoruz; bu güncellemeler Vegas Strip ile…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573687",
-   "tarih": 1796313636,
-   "kaynak": "Battlefield 6",
-   "oyunId": 2807960,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Battlefield 6 - Community Update - Snow Hits the Strip",
-     "ozet": "Hey everyone, Our final phase for Season 5 goes live on December 8 with Frozen Aces. Before we wrap up the year, we are rolling out the community-driven map updates for Blackwell Fields and New Sobek City, linking Vegas Strip and…"
-    },
-    "tr": {
-     "baslik": "Battlefield 6 - Topluluk Güncellemesi - Kar, Strip'e Çarptı",
-     "ozet": "Merhaba millet, 5. Sezon’un son aşaması 8 Aralık’ta “Frozen Aces” ile başlıyor. Yılı tamamlamadan önce, Blackwell Fields ve New Sobek City için topluluk tarafından önerilen harita güncellemelerini yayınlıyoruz; bu güncellemeler Vegas Strip ile…"
-    },
-    "es": {
-     "baslik": "Battlefield 6 - Actualización de la comunidad - La nieve llega a The Strip",
-     "ozet": "Hola a todos: Nuestra última fase de la temporada 5 se estrena el 8 de diciembre con «Frozen Aces». Antes de cerrar el año, vamos a lanzar las actualizaciones de los mapas de «Blackwell Fields» y «New Sobek City», propuestas por la comunidad, que conectan el Strip de Las Vegas y…"
-    },
-    "pt": {
-     "baslik": "Battlefield 6 - Atualização da Comunidade - A neve chega à Strip",
-     "ozet": "Olá a todos, nossa fase final da 5ª Temporada começa no dia 8 de dezembro com “Frozen Aces”. Antes de encerrarmos o ano, estamos lançando as atualizações dos mapas sugeridas pela comunidade para Blackwell Fields e New Sobek City, conectando a Vegas Strip e…"
-    },
-    "de": {
-     "baslik": "Battlefield 6 – Community-Update – Schnee auf dem Strip",
-     "ozet": "Hallo zusammen, unsere letzte Phase der 5. Saison startet am 8. Dezember mit „Frozen Aces“. Bevor wir das Jahr ausklingen lassen, veröffentlichen wir die von der Community vorgeschlagenen Karten-Updates für „Blackwell Fields“ und „New Sobek City“, die den Vegas Strip und …"
-    },
-    "fr": {
-     "baslik": "Battlefield 6 - Actualités de la communauté - La neige s'abat sur le Strip",
-     "ozet": "Salut à tous, la dernière phase de la saison 5 démarre le 8 décembre avec « Frozen Aces ». Avant de clôturer l’année, nous déployons les mises à jour des cartes proposées par la communauté pour Blackwell Fields et New Sobek City, reliant ainsi le Vegas Strip et…"
-    },
-    "ru": {
-     "baslik": "Battlefield 6 — Новости сообщества — Снег на Стрипе",
-     "ozet": "Привет всем! 8 декабря стартует заключительный этап 5-го сезона с обновлением «Frozen Aces». Прежде чем подвести итоги года, мы выпускаем обновления карт «Blackwell Fields» и «New Sobek City», разработанные при участии сообщества, которые соединяют «Vegas Strip» и…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567573506",
-   "tur": "oyun",
-   "baslik": "Call of Duty: Modern Warfare 4 1. Sezon Reloaded Yama Notları",
-   "ozet": "Sezon 1 Reloaded, yeni içerikler, güncellemeler ve daha fazlasıyla tatil kaosunu getiriyor. DMZ PVE SEÇENEĞİ: Yakın zamanda gerçekleştirdiğimiz oyun içi anket sonuçlarına dayanarak, DMZ’ye özel bir PvE seçeneği ekliyoruz. Ankete katılanların %70’e kadarı şuna ilgi gösterdi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573506",
-   "tarih": 1796310893,
-   "kaynak": "Call of Duty: Warzone",
-   "oyunId": 1938090,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/42501705/72557d51fa56d6f869fc7d9512314ca4ffaf1a8f.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Call of Duty: Modern Warfare 4 Season 1 Reloaded Patch Notes",
-     "ozet": "Season 1 Reloaded is bringing holiday chaos with new content, updates, and more. DMZ PVE OPTION Based on our recent in-game survey, we’re adding a dedicated PvE option to DMZ. Up to 70% of those surveyed were interested in having…"
-    },
-    "tr": {
-     "baslik": "Call of Duty: Modern Warfare 4 1. Sezon Reloaded Yama Notları",
-     "ozet": "Sezon 1 Reloaded, yeni içerikler, güncellemeler ve daha fazlasıyla tatil kaosunu getiriyor. DMZ PVE SEÇENEĞİ: Yakın zamanda gerçekleştirdiğimiz oyun içi anket sonuçlarına dayanarak, DMZ’ye özel bir PvE seçeneği ekliyoruz. Ankete katılanların %70’e kadarı şuna ilgi gösterdi…"
-    },
-    "es": {
-     "baslik": "Notas del parche «Reloaded» de la temporada 1 de Call of Duty: Modern Warfare 4",
-     "ozet": "La temporada 1 Reloaded trae consigo el caos navideño con nuevo contenido, actualizaciones y mucho más. OPCIÓN PVE EN DMZ: según nuestra reciente encuesta en el juego, vamos a añadir una opción específica de PvE a DMZ. Hasta un 70 % de los encuestados se mostraron interesados en tener…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização “Reloaded” da 1ª temporada de Call of Duty: Modern Warfare 4",
-     "ozet": "A 1ª Temporada Reloaded traz o caos das festas de fim de ano com novos conteúdos, atualizações e muito mais. OPÇÃO DE PvE NA DMZ Com base em nossa recente pesquisa no jogo, estamos adicionando uma opção dedicada de PvE à DMZ. Até 70% dos entrevistados demonstraram interesse em ter…"
-    },
-    "de": {
-     "baslik": "Call of Duty: Modern Warfare 4 – Saison 1 „Reloaded“ – Patch-Hinweise",
-     "ozet": "„Season 1 Reloaded“ sorgt mit neuen Inhalten, Updates und vielem mehr für weihnachtliches Chaos. DMZ-PvE-OPTION: Basierend auf unserer kürzlich durchgeführten Umfrage im Spiel fügen wir der DMZ eine eigene PvE-Option hinzu. Bis zu 70 % der Befragten zeigten Interesse an…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de « Call of Duty : Modern Warfare 4 – Saison 1 Reloaded »",
-     "ozet": "La saison 1 Reloaded s'apprête à semer le chaos pendant les fêtes avec du nouveau contenu, des mises à jour et bien plus encore. OPTION PVE DANS LA DMZ Suite à notre récente enquête en jeu, nous ajoutons une option PvE dédiée à la DMZ. Jusqu’à 70 % des personnes interrogées se sont dites intéressées par…"
-    },
-    "ru": {
-     "baslik": "Call of Duty: Modern Warfare 4 — Сезон 1: Reloaded. Список изменений",
-     "ozet": "«Season 1 Reloaded» принесет праздничный хаос с новым контентом, обновлениями и многим другим. РЕЖИМ PvE В DMZ. По результатам недавнего опроса в игре мы добавляем в DMZ специальный режим PvE. До 70 % опрошенных выразили заинтересованность в…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567573178",
-   "tur": "oyun",
-   "baslik": "Savaş Öncesi Tank Mühimmat Yüklemelerinde Yapılan İyileştirmeler!",
-   "ozet": "Bugün, savaş öncesi mühimmat seçim sürecindeki iyileştirmeleri ele alacağız; bu kapsamda, kullanılacak en uygun mermiler, önerilen mermi sayıları ve X-ray özelliğini kullanarak bunları aracınızın mühimmat raflarına nasıl dağıtacağınız konusunda ipuçları da vereceğiz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573178",
-   "tarih": 1796306697,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Improvements to Tank Ammunition Loadouts Before Battle!",
-     "ozet": "Today, we’re covering improvements to the pre-battle ammunition selection process, including tips on the best shells to use, recommended shell counts, and how to distribute them across your vehicle’s ammo racks using the X-ray…"
-    },
-    "tr": {
-     "baslik": "Savaş Öncesi Tank Mühimmat Yüklemelerinde Yapılan İyileştirmeler!",
-     "ozet": "Bugün, savaş öncesi mühimmat seçim sürecindeki iyileştirmeleri ele alacağız; bu kapsamda, kullanılacak en uygun mermiler, önerilen mermi sayıları ve X-ray özelliğini kullanarak bunları aracınızın mühimmat raflarına nasıl dağıtacağınız konusunda ipuçları da vereceğiz…"
-    },
-    "es": {
-     "baslik": "¡Mejoras en la carga de munición de los tanques antes de la batalla!",
-     "ozet": "Hoy vamos a hablar de las mejoras introducidas en el proceso de selección de munición antes de la batalla, incluyendo consejos sobre los mejores proyectiles que puedes usar, el número recomendado de proyectiles y cómo distribuirlos entre los compartimentos de munición de tu vehículo utilizando la función de rayos X…"
-    },
-    "pt": {
-     "baslik": "Melhorias na carga de munição dos tanques antes da batalha!",
-     "ozet": "Hoje, vamos abordar as melhorias no processo de seleção de munição antes da batalha, incluindo dicas sobre os melhores projéteis a serem usados, quantidades recomendadas de projéteis e como distribuí-los pelos compartimentos de munição do seu veículo usando o raio-X…"
-    },
-    "de": {
-     "baslik": "Verbesserungen bei der Munitionsbeladung der Panzer vor dem Gefecht!",
-     "ozet": "Heute befassen wir uns mit Verbesserungen beim Auswahlprozess der Munition vor dem Gefecht, einschließlich Tipps zu den besten Granaten, empfohlenen Granatenzahlen und dazu, wie man diese mithilfe der Röntgenansicht auf die Munitionsregale des Fahrzeugs verteilt…"
-    },
-    "fr": {
-     "baslik": "Améliorations apportées au chargement des munitions des chars avant le combat !",
-     "ozet": "Aujourd’hui, nous allons aborder les améliorations apportées au processus de sélection des munitions avant le combat, notamment des conseils sur les obus les plus adaptés, le nombre d’obus recommandé et la manière de les répartir dans les râteliers de votre véhicule à l’aide de la fonction « rayons X »…"
-    },
-    "ru": {
-     "baslik": "Улучшения в комплектации боеприпасов для танков перед боем!",
-     "ozet": "Сегодня мы расскажем об усовершенствованиях в процессе выбора боеприпасов перед боем, включая советы по выбору оптимальных снарядов, рекомендуемое количество снарядов и о том, как распределить их по боевым ящикам вашей машины с помощью рентгена…"
     }
    },
    "ceviri": true,

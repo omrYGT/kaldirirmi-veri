@@ -3165,5 +3165,39 @@
   "pop": 11.549,
   "eklenme": "2026-12-14",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3585490,
+  "ad": "Standard Procedures",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "14 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3585490/ee05f7ecf526cd8810f84cb2b8d0953ad66c2875/header.jpg?t=1797271228",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS:  Windows 10\nProcessor: Intel Core i5-1135G7 @ 2.40GHZ\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 970\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-1135G7 @ 2.40GHZ",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 970",
+     "directx": "Version 11",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-14",
+  "kaynak": "gunluk"
  }
 ]
