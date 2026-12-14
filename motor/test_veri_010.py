@@ -15,6 +15,7 @@ import parca_no  # noqa: E402
 import parca_uret  # noqa: E402
 import parcalar  # noqa: E402
 import steam_ek  # noqa: E402
+import topluluk_kalibrasyon  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
 ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
@@ -93,6 +94,15 @@ class Kanit(unittest.TestCase):
     def test_oyunlar_ayri(self):
         d = kanit.kanitlar([olcum(oyun_id=1), olcum(oyun_id=2)])
         self.assertEqual(set(d), {1, 2})
+
+    def test_kalibrasyonda_kullanilmayan_kanit_isaretlenir(self):
+        """14.12.2026: "dis" = tahmine katılmama nedeni; k / kc'ye katılan ya da kararı bilinmeyen ölçümde yok."""
+        liste = [olcum(video=v, bas=i, gpu=f"Kart {i}") for i, v in enumerate("abcdef")]
+        kararlar = {"a@0": "k", "b@1": "kc", "c@2": "cpu", "d@3": "kanal", "e@4": "tuhaf"}
+        d = {x["v"]: x.get("dis") for x in kanit.kanitlar(liste, kararlar)[100]}
+        self.assertEqual(d, {"a": None, "b": None, "c": "cpu", "d": "kanal", "e": "diger", "f": None})
+        self.assertNotIn("dis", json.dumps(kanit.kanitlar(liste)))          # kararsız: eski biçim
+        self.assertEqual([kanit.dis_kodu(x) for x in (None, "k", "kc", "coz", "x")], [None, None, None, "coz", "diger"])
 
 
 class AralikVeLow(unittest.TestCase):
@@ -431,7 +441,8 @@ class YayinDosyalari(unittest.TestCase):
         for o in self.oyunlar:
             for k in o.get("kanit", []):
                 self.assertTrue({"v", "t", "kanal", "gpu", "fps"} <= set(k) <= {"v", "t", "kanal", "gpu", "cpu", "coz",
-                                                                                 "ayar", "fps", "low1"})
+                                                                                 "ayar", "fps", "low1", "dis"})
+                self.assertIn(k.get("dis", "cpu"), kanit.DIS_KODLARI)
             self.assertLessEqual(len(o.get("kanit", [])), 12)
 
     def test_var_olan_alanlar_degismez(self):
@@ -443,6 +454,66 @@ class YayinDosyalari(unittest.TestCase):
         for o in self.oyunlar:
             if o["id"] in eski:
                 self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])
+
+    def test_youtube_olcumu_tahmine_katilan_oyun_kalibre(self):
+        """Hat regresyonu (Overwatch 2, 14.12.2026): kanıtı tahmine katılmış (dis yok) her oyun kc'yi bilen sürümde
+        kalibre (k ya da "kalibrasyon" nesnesi) ve güven bilgisi ölçümleri sayıyor; k ya da kc kararı verilmiş her
+        ölçümün oyunu kalibre. Böylece "Benzer sistemde gerçek test" satırı ile "Tahmini · sistem
+        gereksinimlerinden" rozeti aynı anda görünmez."""
+        def etkin(o):
+            kal = o.get("kalibrasyon")
+            return (kal["k"], kal["guven"]) if kal else (o.get("k"), o.get("guven"))
+        by_id = {o["id"]: o for o in self.oyunlar}
+        for o in self.oyunlar:
+            k, guven = etkin(o)
+            katilan = [x for x in o.get("kanit", []) if "dis" not in x]
+            if katilan:
+                self.assertIsNotNone(k, o["ad"])
+                self.assertGreaterEqual((guven or {}).get("youtube", 0), len(katilan), o["ad"])
+        kararlar = topluluk_kalibrasyon.kararlari_oku()
+        self.assertTrue(kararlar)
+        for x in kanit.olcumleri_oku():
+            if kararlar.get(f"{x.get('video')}@{x.get('bas') or 0}") in ("k", "kc") and x["oyun_id"] in by_id:
+                self.assertIsNotNone(etkin(by_id[x["oyun_id"]])[0], x)
+        ow2 = by_id.get(2357570)
+        if ow2 is not None:
+            k, guven = etkin(ow2)
+            self.assertGreater(k, 1.1)
+            self.assertGreater(ow2["kalibrasyon"]["kc"], 2.5)
+            self.assertGreaterEqual(guven["youtube"], 2)
+            self.assertTrue(ow2["kanit"])
+            self.assertFalse([x for x in ow2["kanit"] if "dis" in x])
+
+    def test_kalibrasyon_nesnesi_eski_surumleri_degistirmez(self):
+        """İşlemci tavanı düzeltmesi (kc) yalnız isteğe bağlı "kalibrasyon" nesnesinde durur; kc'yi okumayan sürümlerin
+        (0.10.2, 0.10.3) okuduğu üst alanlar (k, guven, aralik, haritalar) 14.12.2026 öncesi kuralın anlamını korur:
+        rozetin dayandığı ölçüm sayısı (guven.olcum) varsa tahmini düzelten k da var."""
+        katsayilar = topluluk_kalibrasyon.katsayilar()       # kc'li oyunda eski kuralın k'sı
+        tavanli = topluluk_kalibrasyon.tavanli_kalibrasyonlar()
+        kalibrasyonlu = {str(o["id"]) for o in self.oyunlar if "kalibrasyon" in o}
+        self.assertEqual(kalibrasyonlu, set(tavanli) & {str(o["id"]) for o in self.oyunlar})
+        for o in self.oyunlar:
+            self.assertNotIn("kc", o, o["ad"])
+            if (o.get("guven") or {}).get("olcum", 0) >= 1:
+                self.assertIn("k", o, o["ad"])
+            kal = o.get("kalibrasyon")
+            if kal is None:
+                continue
+            t = tavanli[str(o["id"])]
+            self.assertEqual((kal["k"], kal["kc"]), (t["k"], t["kc"]), o["ad"])
+            self.assertTrue(kal["k"] > 0 and 1 < kal["kc"] <= 10, o["ad"])
+            g = kal["guven"]
+            self.assertEqual((g["kullanici"], g["youtube"]), (t["kullanici"], t["youtube"]), o["ad"])
+            self.assertEqual(g["olcum"], g["kullanici"] + g["youtube"] + (1 if g["elle"] else 0), o["ad"])
+            self.assertTrue(0 < kal["aralik"] < 1, o["ad"])
+            if str(o["id"]) in katsayilar:
+                self.assertEqual(o.get("k"), katsayilar[str(o["id"])], o["ad"])
+            for h in kal.get("haritalar", {}):
+                self.assertIn(h, {x["id"] for x in o.get("haritalar", [])}, o["ad"])
+        ow2 = next((o for o in self.oyunlar if o["id"] == 2357570), None)
+        if ow2 is not None:      # iki ölçüm de eski tavanı aşıyor: eski sürümde ölçümsüz ("Tahmini"), eskisi gibi
+            self.assertNotIn("k", ow2)
+            self.assertNotIn("guven", ow2)
 
     def test_fps_kilidi_alani(self):
         by_id = {o["id"]: o for o in self.oyunlar}

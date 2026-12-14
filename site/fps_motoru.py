@@ -2,6 +2,12 @@
 Uygulamadaki FPS motorunun (lib/motor/fps_motoru.dart, v0.3) birebir Python kopyası.
 Web sitesindeki sayılar uygulamayla aynı çıksın diye sabitler ve adımlar Dart koduyla aynıdır.
 Dart tarafında bir sabit değişirse burası da değişmeli (site/test_fps_motoru.py bunu kontrol eder).
+
+Kalibrasyon (yayin/oyunlar.json, isteğe bağlı): "k" ekran kartı tarafını çarpar. Gerçek ölçüm motorun işlemci
+tavanını aştığında (motor/topluluk_kalibrasyon.py "kc") oyunda ayrıca "kalibrasyon": {"k", "kc", "guven", "aralik",
+["haritalar"]} nesnesi olur; geçerliyse k, kc (işlemci tavanı çarpanı), güven, aralık ve harita katsayıları
+ondan alınır (uygulama: Oyun.fromJson). Üst düzey k / guven bu oyunlarda kc'yi okumayan eski sürümler içindir.
+k ya da kc varsa tahmin "kalibre" sayılır ve minimum gereksinim tabanı uygulanmaz (FpsMotoru.kaynak).
 """
 import math
 
@@ -47,6 +53,45 @@ def karsilar(pc, r):
     return True
 
 
+def _sayi(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _kal(o):
+    """Geçerli "kalibrasyon" nesnesi ya da None. Dart Oyun.fromJson ile aynı kural: sözlük, k > 0 sayı ve
+    1 <= kc <= 10 sayı; biri bozuksa nesnenin tamamı yok sayılır (üst düzey alanlar kullanılır)."""
+    kal = o.get("kalibrasyon")
+    if not isinstance(kal, dict):
+        return None
+    k, kc = kal.get("k"), kal.get("kc")
+    if not (_sayi(k) and k > 0 and _sayi(kc) and 1 <= kc <= 10):
+        return None
+    return kal
+
+
+def _k_degeri(o):
+    kal = _kal(o)
+    return float(kal["k"]) if kal else o.get("k")
+
+
+def _kc_degeri(o):
+    kal = _kal(o)
+    return float(kal["kc"]) if kal else None
+
+
+def guven(o):
+    """Rozetin okuduğu güven sözlüğü (uygulama: Oyun.dogrulama): geçerli kalibrasyon nesnesindeki, yoksa üst düzey."""
+    kal = _kal(o)
+    if kal and isinstance(kal.get("guven"), dict):
+        return kal["guven"]
+    return o.get("guven")
+
+
+def kaynak(o):
+    """'kalibre' (gerçek ölçümden k ya da kc var) | 'gereksinim' (yalnızca sistem gereksinimlerinden)."""
+    return "kalibre" if _k_degeri(o) is not None or _kc_degeri(o) is not None else "gereksinim"
+
+
 def _ham(o, pc, ayar, coz):
     g, c, r = pc["gpu"], pc["cpu"], pc["ram"]
     mn = _gereksinim(o.get("min"))
@@ -65,13 +110,16 @@ def _ham(o, pc, ayar, coz):
         gpu_fps = _K_MIN * (g / min_gpu) ** _US
     else:
         gpu_fps = _K_MIN * (g / _BILGISIZ_GPU) ** _US
-    gpu_fps *= (o.get("k") if o.get("k") is not None else 1.0) * ek_gpu * _coz_carpani(coz)
+    k = _k_degeri(o)
+    gpu_fps *= (k if k is not None else 1.0) * ek_gpu * _coz_carpani(coz)
 
     cpu_tavan = None
     if rec and rec["cpu"] is not None and rec["cpu"] > 0:
         cpu_tavan = 100 * c / rec["cpu"]
     elif mn["cpu"] is not None and mn["cpu"] > 0:
         cpu_tavan = 60 * c / mn["cpu"]
+    if cpu_tavan is not None:   # oyunun işlemci tavanı katsayısı (gerçek ölçüm tavanı aştıysa)
+        cpu_tavan *= _kc_degeri(o) or 1.0
 
     fps = gpu_fps * AYAR[ayar]   # ölçekleme kapalı
     sinir = "gpu"
@@ -115,7 +163,7 @@ def etkin_hedef(o, hedef=60):
 def tahmin(o, pc, ayar="yuksek", coz=1080):
     """Uygulamadaki FpsMotoru.tahmin ile aynı (ölçekleme kapalı, kullanıcı düzeltmesi yok). -> (fps, sınırlayan)"""
     taban = 1.0
-    if o.get("k") is None and karsilar(pc, _gereksinim(o.get("min"))):
+    if kaynak(o) == "gereksinim" and karsilar(pc, _gereksinim(o.get("min"))):
         dusuk = _ham(o, pc, "dusuk", 1080)[0]
         if 0 < dusuk < 30:
             taban = 30 / dusuk

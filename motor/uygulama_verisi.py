@@ -196,6 +196,22 @@ def haric_oyunlar(yol=None):
         return set()
 
 
+def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
+    """İşlemci tavanı düzeltilen oyunun kc'yi bilen sürümler için kalibrasyonu (yayindaki "kalibrasyon" alanı):
+    {"k", "kc", "guven": {"olcum", "kullanici", "youtube", "elle"}, "aralik", ["haritalar": {"harita_id": c}]}.
+    Bu sürümler (uygulama Oyun.fromJson, site/fps_motoru) nesne geçerliyse k, guven, aralik ve harita katsayılarını
+    buradan alır; eski sürümler alanı tanımaz ve üst düzey (kc'siz kuralla hesaplanmış) değerleri kullanır.
+    t: topluluk_kalibrasyon.tavanli_kalibrasyonlar() kaydı; elle: oyunun elle ölçülmüş katsayısı var mı."""
+    olcum = t.get('kullanici', 0) + t.get('youtube', 0) + (1 if elle else 0)
+    n = {'k': t['k'], 'kc': t['kc'],
+         'guven': {'olcum': olcum, 'kullanici': t.get('kullanici', 0), 'youtube': t.get('youtube', 0), 'elle': elle},
+         'aralik': kanit.aralik(olcum)}
+    if harita_listesi:
+        top = t.get('haritalar') or {}
+        n['haritalar'] = {h['id']: top.get(h['id'], h.get('c', 1.0)) for h in harita_listesi}
+    return n
+
+
 def main(cikti=None):
     d = json.load(open(os.path.join(KOK, 'data', 'oyunlar.json'), encoding='utf-8'))
     # Ek kaynaklar: SteamSpy listesinde görünmeyen Steam oyunları ve Steam dışı oyunlar (elle girilmiş,
@@ -217,7 +233,11 @@ def main(cikti=None):
     katsayi = json.load(open(kat_yol)) if os.path.exists(kat_yol) else {}
     # Kullanıcı FPS bildirimlerinden gelen katsayılar (motor/topluluk_kalibrasyon.py) elle ölçülmüşlerin yerine geçer
     elle_olculen = set(katsayi)            # laptopta elle ölçülmüş oyunlar (topluluk eklenmeden önce)
+    # k, guven, aralik ve harita katsayıları kc'yi okumayan sürümlerin (0.10.3 ve öncesi) anlamıyla: işlemci tavanı
+    # düzeltilen (kc'li) oyunda kc'siz kuralın sonucu. Bu oyunların yeni değerleri (kc dahil) yalnız kc'yi bilen
+    # sürümlerin okuduğu "kalibrasyon" nesnesine yazılır (kalibrasyon_nesnesi).
     katsayi.update(topluluk_kalibrasyon.katsayilar())
+    tavanli = topluluk_kalibrasyon.tavanli_kalibrasyonlar()
     guven = topluluk_kalibrasyon.guven_bilgisi()
     # Harita bazlı FPS (ör. CS2): data/haritalar.json + kullanıcı bildirimlerinden düzeltilen katsayılar
     har_yol = os.path.join(KOK, 'data', 'haritalar.json')
@@ -238,7 +258,8 @@ def main(cikti=None):
     olc_destek = json.load(open(olc_yol, encoding='utf-8')) if os.path.exists(olc_yol) else {}
     # 0.10.0+: YouTube ölçümlerinden kanıt listesi ve %1 low oranı, Steam inceleme oranı ve oyun modları
     yt_olcumler = kanit.olcumleri_oku()
-    kanit_listesi = kanit.kanitlar(yt_olcumler)
+    # Kalibrasyonda kullanılmayan kanıtlar "dis" (neden) ile işaretlenir (data/kalibrasyon_kararlari.json)
+    kanit_listesi = kanit.kanitlar(yt_olcumler, topluluk_kalibrasyon.kararlari_oku())
     low_oyun, low_genel = kanit.low_oranlari(yt_olcumler)
     steam_bilgi = steam_ek.bilgiler()
     # Steam kullanıcı etiketleri (benzer oyun önerileri; motor/steam_etiket.py, data/steam_etiket.json)
@@ -335,6 +356,9 @@ def main(cikti=None):
             top = harita_topluluk.get(str(g['appid']), {})
             out[-1]['haritalar'] = [{'id': h['id'], 'ad': h['ad'], 'c': top.get(h['id'], h.get('c', 1.0))}
                                     for h in hl]
+        if str(g['appid']) in tavanli:   # 14.12.2026+: isteğe bağlı, eski sürümler okumaz (SEMA değişmez)
+            out[-1]['kalibrasyon'] = kalibrasyon_nesnesi(tavanli[str(g['appid'])], str(g['appid']) in elle_olculen,
+                                                         hl if isinstance(hl, list) else None)
         if olc_destek.get(str(g['appid'])):
             out[-1]['olc'] = olc_destek[str(g['appid'])]
         cikis = g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))

@@ -43,10 +43,12 @@ class MotorAyni(Ortak):
                             for coz in (1080, 1440):
                                 if F._ham(o, pc, ayar, coz) != G.ham(o, pc, ayar, coz):
                                     farklar.append(("ham", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz))
-                                for k in (None, 0.8):
-                                    ok = {**o, "k": k}
+                                for k, kc in ((None, None), (0.8, None), (1.0, 1.5)):   # kc: işlemci tavanı
+                                    ok = G.kayit(o, k, kc)
+                                    if F._ham(ok, pc, ayar, coz) != G.ham(ok, pc, ayar, coz):
+                                        farklar.append(("ham", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz, k, kc))
                                     if F.tahmin(ok, pc, ayar, coz) != G.tahmin(ok, pc, ayar, coz):
-                                        farklar.append(("tahmin", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz, k))
+                                        farklar.append(("tahmin", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz, k, kc))
         if farklar:
             self.fail(f"{len(farklar)} fark, ilk 10: {farklar[:10]}")
 
@@ -79,7 +81,27 @@ class KalibrasyonAyni(Ortak):
                     "eskiAdlar": self.veri.eski}
         uretim = TK.katsayilari_hesapla(gruplar, self.oyunlar, parcalar, self.veri.elle)
         self.assertTrue(uretim)
-        self.assertEqual(G.katsayilar(self.veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
+        ks, kcs = G.katsayilar_ve_tavanlar(self.veri, kaynak)
+        self.assertEqual(ks, {int(a): v["k"] for a, v in uretim.items()})
+        self.assertEqual(kcs, {int(a): v["kc"] for a, v in uretim.items() if "kc" in v})
+        self.assertEqual(G.katsayilar(self.veri, kaynak), ks)
+
+    def test_yayindaki_kalibrasyon_kullanilmaz(self):
+        """Yayındaki "kalibrasyon" (k, kc) bu ölçümlerle hesaplandı: Veri onu atar (sızıntı yok); yeniden hesaplanır."""
+        self.assertFalse([o for o in self.oyunlar if "kc" in o or "kalibrasyon" in o])
+        v = G.Veri(self.veri.olcumler, [{**o, "kalibrasyon": {"k": 1.2, "kc": 3.0}} for o in self.oyunlar],
+                   {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values())}, self.veri.elle)
+        self.assertFalse([o for o in v.oyun.values() if "kalibrasyon" in o])
+
+    def test_olcum_tavani_uretimle_ayni(self):
+        for gpu, cpu in [(g, c) for g in self.gpular if not g.get("laptop") for c in self.cpular]:
+            for o in self.oyunlar[:400]:
+                a = G.olcum_tavani(o, F.pc_olustur(gpu, cpu, 16.0), "ultra", 1080)
+                b = TK.olcum_tavani(o, TK.pc_olustur(gpu, cpu, 16, None), "ultra")
+                if b is None:
+                    self.assertIsNone(a, o["ad"])
+                else:
+                    self.assertAlmostEqual(a, b, places=9, msg=o["ad"])
 
     def test_kanal_dogrulamasi_uretimle_ayni(self):
         """İkinci bir kanal, referans ölçümlerinin kopyasıyla (x1.05: doğrulanır, x1.30: kontrol) ve elle

@@ -3,8 +3,11 @@ motor/topluluk_kalibrasyon.py:
 - Supabase'e ulaşılamazsa son bilinen kullanıcı gruplarıyla (data/kalibrasyon_ozeti_son.json) hesaplanır; YouTube
   ölçümleri yine yansır. Son bilinen grup yoksa ve yayındaki bir katsayı kullanıcı bildirimine dayanıyorsa
   topluluk_katsayilari.json'un üzerine yazılmaz (sadece YouTube ile hesaplamak o katsayıları silerdi).
-- İşlemci sınırlı gruplar (ÖLÇÜLEN FPS tavana takılı ya da %10'dan yakın) k'ya girmez, "cpu_sinirli" olarak
+- İşlemci sınırlı gruplar (ÖLÇÜLEN FPS tavanın %90'ından yakın) k'ya girmez, "cpu_sinirli" olarak
   saklanır. Katsayısız ekran kartı tahmini tavana yakın ama ölçüm uzaksa grup k'ya girer (Blood of Dawnwalker).
+- 14.12.2026: tavanı AŞAN ölçüm oyunun işlemci tavanı katsayısını (kc) belirler; kart tahmini ölçümün altındaysa
+  k'ya da girer (Overwatch 2). %90 kuralı kc ile düzeltilmiş tavana göre uygulanır. Her YouTube ölçümünün kararı
+  ("k", "kc", "cpu", "coz", "kanal", "diger") data/kalibrasyon_kararlari.json'a yazılır.
 Kullanım:  python motor/test_topluluk_kalibrasyon.py
 """
 import json
@@ -19,6 +22,7 @@ import topluluk_kalibrasyon as TK  # noqa: E402
 
 YAYIN = os.path.join(TK.KOK, "yayin")
 DAWNWALKER = 3751260
+OVERWATCH2 = 2357570
 
 
 def _yayin_oku(ad):
@@ -34,10 +38,11 @@ class SupabaseYoksa(unittest.TestCase):
         self.cikti = os.path.join(d, "topluluk_katsayilari.json")
         self.cpu_cikti = os.path.join(d, "cpu_sinirli.json")
         self.son = os.path.join(d, "kalibrasyon_ozeti_son.json")
+        self.kararlar = os.path.join(d, "kalibrasyon_kararlari.json")
 
     def calistir(self, getir):
         return TK.calistir(getir, YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
-                           bugun="2026-12-06")
+                           bugun="2026-12-06", kararlar_cikti=self.kararlar)
 
     def oku(self, yol):
         with open(yol, encoding="utf-8") as f:
@@ -80,7 +85,7 @@ class SupabaseYoksa(unittest.TestCase):
         self.calistir(lambda: [])
         once = open(self.son, "rb").read()
         TK.calistir(lambda: [], YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
-                    bugun="2026-12-09")
+                    bugun="2026-12-09", kararlar_cikti=self.kararlar)
         self.assertEqual(open(self.son, "rb").read(), once)
 
     def test_ulasilirsa_hesaplanir(self):
@@ -96,7 +101,8 @@ def _kart(hedef_fps, rg=50.0):
 
 
 class CpuSinirli(unittest.TestCase):
-    """Ölçülen FPS işlemci tavanına takılan ya da %10'dan fazla yaklaşan gruplar k'ya girmez, ayrıca saklanır."""
+    """Ölçülen FPS işlemci tavanının %90'ına ulaşan (tavanı aşmayan) gruplar k'ya girmez, ayrıca saklanır.
+    Tavanı aşan ölçüm motorun tavanının bu oyunda düşük olduğunu gösterir: kc'yi belirler."""
     OYUN = {"id": 1, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}}   # 100 puanlı işlemcide tavan 100 FPS
 
     def hesapla(self, gpu_fps, olcum=80.0, kaynak=None, oyun=None, cihaz=None, **ek):
@@ -137,16 +143,148 @@ class CpuSinirli(unittest.TestCase):
         oran = TK.EN_AZ_CIHAZ / (TK.ON_AGIRLIK_YOK + TK.EN_AZ_CIHAZ)
         self.assertAlmostEqual(sonuc["1"]["k"], (60 / 150) ** oran, places=3)
 
-    def test_olcum_tavana_yakin_ya_da_ustunde_k_ya_girmez(self):
+    def test_olcum_tavana_yakin_k_ya_girmez(self):
+        """Kullanıcı grubu tavanın %90'ından yakınsa ya da tavanı aşıyorsa (kc'yi yalnız YouTube belirler) k'ya
+        girmez; YouTube ölçümü tavanın %90'ı ile tavan arasındaysa da."""
+        for olcum in (90, 95, 100):
+            _, cpu = self.hesapla(85, olcum=olcum, kaynak="youtube")
+            self.assertEqual(len(cpu), 1, olcum)
         for gpu_fps in (85, 150):
-            for olcum in (90, 95, 110):                   # %90 sınırı dahil, tavanın üstü de
+            for olcum in (90, 95, 100, 110):              # %90 sınırı dahil, tavanın kendisi ve üstü de
                 sonuc, cpu = self.hesapla(gpu_fps, olcum=olcum)
                 self.assertEqual(sonuc, {}, (gpu_fps, olcum))
                 self.assertEqual(len(cpu), 1)
                 self.assertEqual(cpu[0]["kaynak"], "kullanici")
                 self.assertAlmostEqual(cpu[0]["yakinlik"], olcum / 100, places=3)
+                self.assertNotIn("kc", cpu[0])
                 self.assertEqual((cpu[0]["gpu"], cpu[0]["cpu"], cpu[0]["fps"], cpu[0]["cihaz"]),
                                  ("G", "C", float(olcum), TK.EN_AZ_CIHAZ))
+
+    def test_tavani_asan_olcum_kart_tahmininin_ustundeyse_k_ve_kc(self):
+        """YouTube: ölçülen 110 > tavan 100, kart tahmini 85: tavan yanlış (kc = 1.1) ve oran 110/85 k'ya girer."""
+        sonuc, cpu = self.hesapla(85, olcum=110, kaynak="youtube")
+        self.assertEqual(cpu, [])
+        oran = TK.YT_AGIRLIK / (TK.ON_AGIRLIK_YOK + TK.YT_AGIRLIK)
+        self.assertAlmostEqual(sonuc["1"]["k"], (110 / 85) ** oran, places=3)
+        self.assertEqual(sonuc["1"]["kc"], 1.1)
+        self.assertEqual(sonuc["1"]["youtube"], 1)
+
+    def test_tavani_asan_olcum_kart_tahmininin_altindaysa_yalniz_kc(self):
+        """YouTube: ölçülen 110 > tavan 100, kart tahmini 150: ölçümü (düzeltilmiş) işlemci tavanı belirlemiş
+        olabilir, k'ya girmez; ama tavanı en az 110'a çıkarır. Oyun yine de kalibre sayılır (kc)."""
+        sonuc, cpu = self.hesapla(150, olcum=110, kaynak="youtube")
+        self.assertEqual(sonuc["1"], {"k": 1.0, "kc": 1.1, "cihaz": TK.YT_AGIRLIK, "grup": 0,
+                                      "kullanici": 0, "youtube": 1})
+        self.assertEqual(len(cpu), 1)
+        self.assertEqual((cpu[0]["kc"], cpu[0]["fps"], cpu[0]["kaynak"]), (1.1, 110.0, "youtube"))
+        self.assertAlmostEqual(cpu[0]["yakinlik"], 1.1, places=3)
+
+    def test_kullanici_grubu_tavani_degistiremez(self):
+        """Anonim kullanıcı grubu (5 cihaz) tavanı aşsa da kc çıkmaz: işlemci sınırlı sayılır (Sybil koruması)."""
+        for gpu_fps in (85, 150):
+            sonuc, cpu = self.hesapla(gpu_fps, olcum=300 if gpu_fps == 150 else 110)
+            self.assertEqual(sonuc, {}, gpu_fps)
+            self.assertEqual(len(cpu), 1)
+            self.assertNotIn("kc", cpu[0])
+
+    def test_tavani_asan_ama_orani_uc_olcum_kullanilmaz(self):
+        """Kart tahmini 20, ölçülen 110 (5,5 kat): okuma ya da eşleştirme hatası olabilir; kc de k da çıkmaz."""
+        sonuc, cpu = self.hesapla(20, olcum=110, kaynak="youtube")
+        self.assertEqual((sonuc, cpu), ({}, []))
+
+    def test_kc_ust_siniri(self):
+        sonuc, _ = self.hesapla(800, olcum=700, kaynak="youtube")      # 7 kat: kc 5'te kesilir
+        self.assertEqual(sonuc["1"]["kc"], TK.KC_SINIR[1])
+
+    @staticmethod
+    def coklu_girdi(olcumler):
+        """olcumler: [(kart tahmini, ölçülen FPS)] (YouTube, her biri ayrı video). -> (gruplar, parçalar)"""
+        parcalar = {"gpu": [{"ad": f"G{i}", "puan": _kart(g)} for i, (g, _) in enumerate(olcumler)],
+                    "cpu": [{"ad": "C", "puan": 100.0}]}
+        gruplar = [{"oyun_id": 1, "gpu": f"G{i}", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": f,
+                    "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube", "video": f"v{i}", "bas": 10}
+                   for i, (_, f) in enumerate(olcumler)]
+        return gruplar, parcalar
+
+    def coklu(self, olcumler):
+        """olcumler: [(kart tahmini, ölçülen FPS)] (YouTube, her biri ayrı video). -> (sonuç, cpu, kararlar)"""
+        gruplar, parcalar = self.coklu_girdi(olcumler)
+        cpu, kararlar = [], {}
+        sonuc = TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {}, None, cpu, kararlar=kararlar)
+        return sonuc, cpu, kararlar
+
+    def test_yuzde_90_kurali_duzeltilmis_tavana_gore(self):
+        """Tavanı 105'e çıkaran ölçüm varken 92 FPS (düzeltilmiş tavanın %88'i) k'ya girer; yokken işlemci sınırlı."""
+        _, cpu, kararlar = self.coklu([(95, 92)])
+        self.assertEqual((len(cpu), kararlar), (1, {"v0@10": "cpu"}))
+        sonuc, cpu, kararlar = self.coklu([(150, 105), (95, 92), (120, 95)])
+        self.assertEqual(kararlar, {"v0@10": "kc", "v1@10": "k", "v2@10": "cpu"})   # 95 >= 0,9 x 105
+        self.assertEqual(sonuc["1"]["kc"], 1.05)
+        self.assertEqual(sonuc["1"]["youtube"], 2)                    # k'ya giren + tavanı düzelten
+        self.assertEqual(sonuc["1"]["grup"], 1)
+        self.assertEqual([c.get("kc") for c in cpu], [1.05, 1.05])
+
+    def test_duzeltilmis_tavandan_uzak_olcum_tavani_assa_da_k_ya_girer(self):
+        """İnceleme bulgusu (14.12.2026): gerçek k 0,75, motorun tavanı 3 kat düşük. 300 FPS tavanı 3 katına çıkarır;
+        150 ve 120 ham tavanı aşsa da düzeltilmiş tavanın %50 ve %40'ı: kart sınırlı, k'ya girer. Yalnızca tavanı
+        aşanların oranı 1'in üstündeyse k'ya girmesi k'yı yukarı kaydırırdı."""
+        sonuc, cpu, kararlar = self.coklu([(400, 300), (200, 150), (160, 120)])
+        self.assertEqual(kararlar, {"v0@10": "kc", "v1@10": "k", "v2@10": "k"})
+        self.assertEqual(sonuc["1"]["kc"], 3.0)
+        self.assertAlmostEqual(sonuc["1"]["k"], 0.75 ** (6 / 9), places=3)
+        self.assertEqual((sonuc["1"]["youtube"], sonuc["1"]["grup"]), (3, 2))
+        self.assertEqual(len(cpu), 1)
+        # Tavanı belirleyen ölçüm kart tahmininden yüksekse oran alt sınır olarak k'ya girer (Overwatch 2 Düşük)
+        _, _, kararlar = self.coklu([(200, 300), (200, 150)])
+        self.assertEqual(kararlar, {"v0@10": "k", "v1@10": "k"})
+
+    def test_eski_kural_tavana_yakin_ya_da_asan_olcumu_almaz(self):
+        """tavan_duzeltmesi=False: 14.12.2026 öncesi kural (kc'yi okumayan sürümler için): kc yok; tavanın %90'ına
+        ulaşan ya da onu aşan ölçüm k'ya girmez."""
+        gruplar, parcalar = self.coklu_girdi([(85, 60), (150, 110), (85, 110)])
+        eski = TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {}, tavan_duzeltmesi=False)
+        self.assertNotIn("kc", eski["1"])
+        self.assertEqual((eski["1"]["youtube"], eski["1"]["grup"]), (1, 1))
+        self.assertAlmostEqual(eski["1"]["k"], (60 / 85) ** 0.5, places=3)
+        gruplar, parcalar = self.coklu_girdi([(150, 110), (85, 110)])
+        self.assertEqual(TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {}, tavan_duzeltmesi=False), {})
+
+    def test_eski_kayitlari_ekle(self):
+        """kc'li oyuna "eski" = aynı grupların kc'siz kuralla sonucu; hiç ölçüm girmiyorsa None. kc'siz oyuna eklenmez."""
+        for olcumler, eski_var in (([(85, 60), (150, 110), (85, 110)], True), ([(150, 110), (85, 110)], False)):
+            gruplar, parcalar = self.coklu_girdi(olcumler)
+            sonuc = TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {})
+            self.assertIn("kc", sonuc["1"])
+            TK.eski_kayitlari_ekle(sonuc, gruplar, [self.OYUN], parcalar, {})
+            beklenen = TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {}, tavan_duzeltmesi=False).get("1")
+            self.assertEqual(sonuc["1"]["eski"], beklenen)
+            self.assertEqual(sonuc["1"]["eski"] is not None, eski_var)
+        gruplar, parcalar = self.coklu_girdi([(85, 60)])
+        sonuc = TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {})
+        self.assertNotIn("eski", TK.eski_kayitlari_ekle(sonuc, gruplar, [self.OYUN], parcalar, {})["1"])
+
+    def test_okuyucular_kc_li_oyunda_eski_anlami_verir(self):
+        kayitlar = {"1": {"k": 1.3, "kc": 2.0, "cihaz": 6, "grup": 1, "kullanici": 0, "youtube": 2, "eski": None},
+                    "2": {"k": 1.1, "kc": 1.5, "cihaz": 9, "grup": 3, "kullanici": 0, "youtube": 3,
+                          "haritalar": {"m": {"c": 1.2, "cihaz": 5}},
+                          "eski": {"k": 1.05, "cihaz": 3, "grup": 1, "kullanici": 0, "youtube": 1,
+                                   "haritalar": {"m": {"c": 1.1, "cihaz": 5}}}},
+                    "3": {"k": 0.9, "cihaz": 3, "grup": 1, "kullanici": 0, "youtube": 1}}
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, "k.json")
+            with open(yol, "w", encoding="utf-8") as f:
+                json.dump(kayitlar, f)
+            self.assertEqual(TK.katsayilar(yol), {"2": 1.05, "3": 0.9})
+            self.assertEqual(TK.guven_bilgisi(yol), {"2": {"kullanici": 0, "youtube": 1},
+                                                     "3": {"kullanici": 0, "youtube": 1}})
+            self.assertEqual(TK.harita_katsayilari(yol), {"2": {"m": 1.1}})
+            self.assertEqual(TK.tavanli_kalibrasyonlar(yol), {
+                "1": {"k": 1.3, "kc": 2.0, "kullanici": 0, "youtube": 2, "haritalar": {}},
+                "2": {"k": 1.1, "kc": 1.5, "kullanici": 0, "youtube": 3, "haritalar": {"m": 1.2}}})
+
+    def test_kararlar(self):
+        _, _, kararlar = self.coklu([(85, 60), (150, 110), (85, 110), (20, 110), (95, 92)])
+        self.assertEqual(kararlar, {"v0@10": "k", "v1@10": "kc", "v2@10": "k", "v3@10": "diger", "v4@10": "k"})
 
     def test_ram_yetmiyorsa_k_ya_girmez(self):
         oyun = {**self.OYUN, "min": {"ram": 32}}
@@ -171,13 +309,55 @@ class CpuSinirli(unittest.TestCase):
         self.assertEqual(sonuc[str(DAWNWALKER)]["youtube"], 2)
         self.assertLess(sonuc[str(DAWNWALKER)]["k"], 0.8)
 
+    def test_overwatch2_tavani_asan_olcumler_k_ve_kc(self):
+        """14.12.2026 vakası, gerçek oyun ve parça verisiyle: RTX 3050 8GB + Ryzen 7 5700G, 1080p Ultra 151 /
+        Düşük 377 FPS. Motorun işlemci tavanı ~145; iki ölçüm de tavanı aşıyor. Eski kural ikisini de atıyordu
+        (oyun k'siz kalıyor, uygulama "Tahmini · sistem gereksinimlerinden" diyordu)."""
+        oyunlar, parcalar = _yayin_oku("oyunlar.json"), _yayin_oku("parcalar.json")
+        if not any(o["id"] == OVERWATCH2 for o in oyunlar):
+            self.skipTest("oyun listede yok")
+        gruplar = [{"oyun_id": OVERWATCH2, "gpu": "RTX 3050 8GB", "cpu": "AMD Ryzen 7 5700G", "ram": 16,
+                    "ayar": ayar, "fps": fps, "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube",
+                    "video": "HHvKIoDgYwA", "bas": bas}
+                   for ayar, fps, bas in (("ultra", 151.0, 40), ("dusuk", 377.0, 657))]
+        cpu, kararlar = [], {}
+        sonuc = TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, {}, None, cpu, kararlar=kararlar)
+        kayit = sonuc[str(OVERWATCH2)]
+        self.assertEqual((kayit["youtube"], kayit["grup"]), (2, 2))
+        self.assertEqual(cpu, [])
+        self.assertEqual(kararlar, {"HHvKIoDgYwA@40": "k", "HHvKIoDgYwA@657": "k"})
+        self.assertGreater(kayit["k"], 1.1)
+        self.assertGreater(kayit["kc"], 2.5)                        # 377 / ~145
+        # kc'yi okumayan sürümler için kc'siz kural: iki ölçüm de tavanı aşıyor, hiçbiri k'ya girmez (eskisi gibi)
+        self.assertEqual(TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, {}, tavan_duzeltmesi=False), {})
+
     def test_calistir_dosyaya_yazar(self):
         with tempfile.TemporaryDirectory() as d:
             cikti, cpu_cikti = os.path.join(d, "k.json"), os.path.join(d, "cpu.json")
+            kararlar = os.path.join(d, "kararlar.json")
             sonuc = TK.calistir(lambda: [], YAYIN, cikti=cikti, cpu_cikti=cpu_cikti,
-                                son_ozet=os.path.join(d, "son.json"))
+                                son_ozet=os.path.join(d, "son.json"), kararlar_cikti=kararlar,
+                                kilit_cikti=os.path.join(d, "kilit.json"))
             self.assertIn("cpu_sinirli", sonuc)
             self.assertEqual(len(json.load(open(cpu_cikti, encoding="utf-8"))), sonuc["cpu_sinirli"])
+            k = json.load(open(cikti, encoding="utf-8"))
+            self.assertEqual(sonuc["tavan"], sum("kc" in v for v in k.values()))
+            tavanli = TK.tavanli_kalibrasyonlar(cikti)
+            self.assertEqual(set(tavanli), {a for a, v in k.items() if "kc" in v})
+            self.assertTrue(all("eski" in v for v in k.values() if "kc" in v))
+            # kc'yi okumayan sürümlerin k'sı: kc'li oyunda "eski" (yoksa oyun hiç yok), diğerlerinde kaydın kendisi
+            beklenen = {a: (v["eski"]["k"] if "kc" in v else v["k"]) for a, v in k.items()
+                        if "kc" not in v or v["eski"]}
+            self.assertEqual(TK.katsayilar(cikti), beklenen)
+            self.assertEqual(set(TK.guven_bilgisi(cikti)), set(beklenen))
+            karar = TK.kararlari_oku(kararlar)
+            self.assertTrue(karar)
+            self.assertLessEqual(set(karar.values()), {"k", "kc", "cpu", "coz", "kanal", "diger"})
+            # k'ya ya da kc'ye katılan her ölçümün oyununun katsayısı var
+            olcumler = json.load(open(TK.YT_OLCUMLER, encoding="utf-8"))
+            for o in olcumler:
+                if karar.get(f"{o.get('video')}@{o.get('bas') or 0}") in ("k", "kc"):
+                    self.assertIn(str(o["oyun_id"]), k, o)
 
     def test_cpu_turu_olcumler_youtube_gruplarina_girmez(self):
         with tempfile.TemporaryDirectory() as d:
@@ -195,9 +375,29 @@ class CpuSinirli(unittest.TestCase):
                      "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali", "fg": False, "rt": False,
                      "fps": 90.0, "durum": "otomatik"},
                 ], f)
-            gruplar = TK.youtube_gruplari(olcum, ayar)
+            kararlar = {}
+            gruplar = TK.youtube_gruplari(olcum, ayar, kararlar)
             self.assertEqual(len(gruplar), 1)
             self.assertEqual(gruplar[0]["video"], "v2")
+            self.assertEqual(kararlar, {"v1@30": "diger"})
+
+    def test_youtube_gruplari_elenenlerin_kararini_yazar(self):
+        temel = {"oyun_id": 100, "kanal": TK.REFERANS_KANAL, "gpu": "RTX 4060", "cpu": "AMD Ryzen 7 9800X3D",
+                 "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali", "fg": False, "rt": False, "fps": 90.0,
+                 "durum": "otomatik"}
+        with tempfile.TemporaryDirectory() as d:
+            ayar, olcum = os.path.join(d, "ayar.json"), os.path.join(d, "olcumler.json")
+            with open(ayar, "w", encoding="utf-8") as f:
+                json.dump({"kalibrasyona_kat": True}, f)
+            with open(olcum, "w", encoding="utf-8") as f:
+                json.dump([{**temel, "video": "a", "bas": 1},
+                           {**temel, "video": "b", "bas": 2, "cozunurluk": 1440},
+                           {**temel, "video": "c", "bas": 3, "kanal": "UCbilinmeyen"},
+                           {**temel, "video": "d", "bas": 4, "olcekleme": "kalite"}], f)
+            kararlar = {}
+            gruplar = TK.youtube_gruplari(olcum, ayar, kararlar)
+        self.assertEqual([g["video"] for g in gruplar], ["a"])
+        self.assertEqual(kararlar, {"b@2": "coz", "c@3": "kanal", "d@4": "diger"})
 
 
 class KanalDogrulama(unittest.TestCase):
@@ -414,7 +614,8 @@ class KilitSinirli(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             yollar = {a: os.path.join(d, a + ".json") for a in ("k", "cpu", "kilit", "son")}
             sonuc = TK.calistir(lambda: [], YAYIN, cikti=yollar["k"], cpu_cikti=yollar["cpu"],
-                                son_ozet=yollar["son"], kilit_cikti=yollar["kilit"])
+                                son_ozet=yollar["son"], kilit_cikti=yollar["kilit"],
+                                kararlar_cikti=os.path.join(d, "kararlar.json"))
             self.assertEqual(len(json.load(open(yollar["kilit"], encoding="utf-8"))), sonuc["kilit_sinirli"])
 
 

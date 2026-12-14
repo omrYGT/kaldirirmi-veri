@@ -18,6 +18,17 @@ Nasıl çalışır:
      Karar katsayısız ekran kartı tahminiyle değil ölçülen FPS'le verilir (06.12.2026'dan önce tahminle
      veriliyordu; k'si 1'den küçük oyunların düşük ayar ölçümleri yanlışlıkla dışarıda kalıyordu). Tavandan
      uzak ölçümün oranı, tavan uygulanmamış ekran kartı tahminine göre alınır (gpu_tahmini).
+     İşlemci tavanı katsayısı "kc" (14.12.2026): motorun tavanı (100 x işlemci / önerilen işlemci) oyundan bağımsız,
+     ölçümle sınanmamış bir sabittir. Ölçülen FPS bu tavanı AŞIYORSA tavan o oyunda gerçekten düşüktür (işlemci en
+     az ölçülen FPS'i verdi): oyunun tavanı kc = en büyük (ölçülen / tavan) ile yükseltilir (sınır KC_SINIR) ve
+     uygulama motoru tavanı kc ile çarpar. %90 kuralı düzeltilmiş tavana (tavan x kc) göre uygulanır: ondan uzak
+     ölçüm (ham tavanı aşsa da) kart sınırlıdır, k'ya girer. Ona yakın (onu belirleyen dahil) ve ham tavanı aşan
+     ölçüm, katsayısız ekran kartı tahmininden de yüksekse k'ya girer (kart en az bu kadar FPS verdi: oran k için
+     alt sınırdır); düşükse ölçümü işlemci de belirlemiş olabilir, sadece tavanı düzeltir ("kc" kararı).
+     kc yalnızca doğrulanmış kanalların YouTube ölçümlerinden çıkar; anonim kullanıcı grupları tavanı değiştiremez
+     (günlük sıçrama sınırı yalnız k'da), tavanı aşan bildirimleri eskisi gibi işlemci sınırlı sayılır.
+     Önceden tavanı aşan ölçüm de "işlemci sınırlı" sayılıp atılıyordu (Overwatch 2: RTX 3050 + Ryzen 7 5700G,
+     Ultra 151 ve Düşük 377 FPS, motorun tavanı 145): oyun hiç kalibre edilmiyor, tahmin 145'te kalıyordu.
      Supabase'e ulaşılamazsa son başarılı çalıştırmanın kullanıcı grupları (data/kalibrasyon_ozeti_son.json)
      kullanılır; YouTube ölçümleri her durumda eklenir.
   3. Oyunun katsayısı, elle ölçülmüş katsayı (data/oyun_katsayilari.json) ön bilgi kabul edilerek
@@ -28,8 +39,21 @@ Nasıl çalışır:
      oranından harita katsayısı "c" bulunur (ön bilgi: haritalar.json'daki tahmin, 3 cihaz ağırlığında).
      Sınırlar: 0.6 – 1.6.
 Çıktılar: data/topluluk_katsayilari.json
-  {"appid": {"k": 1.23, "cihaz": 7, "grup": 2, "haritalar": {"mirage": {"c": 1.05, "cihaz": 4}}}}
+  {"appid": {"k": 1.23, "kc": 2.61, "cihaz": 7, "grup": 2, "haritalar": {"mirage": {"c": 1.05, "cihaz": 4}},
+             "eski": {"k": 1.1, "cihaz": 3, "grup": 1, ...} | null}}
+  ("kc" sadece 1'den büyükse; yalnız kc'si olan oyunda k = ön bilgi: elle ölçülmüş katsayı ya da 1.0)
+  Geriye uyumluluk: kc'yi okumayan uygulama sürümleri (0.10.3 ve öncesi) tavanı düzeltemez; k'yı ve ölçüm
+  sayısını onlara kc'li hesapla verirsek "kalibre edildi" deyip tahmini düzeltmezler (Overwatch 2: rozet kalibre,
+  tahmin her ayarda 145). Bu yüzden kc'li oyunda "eski", aynı ölçümlerin kc'siz (14.12.2026 öncesi) kuralla
+  hesabıdır (tavana %90 yakın ya da onu aşan ölçüm girmez; hiç ölçüm girmiyorsa null). katsayilar(),
+  guven_bilgisi() ve harita_katsayilari() kc'li oyunda "eski"yi verir: yayindaki k / guven / aralik / haritalar
+  eski anlamını korur. Yeni değerler (kc dahil) tavanli_kalibrasyonlar() ile yayindaki isteğe bağlı
+  "kalibrasyon" nesnesine gider; onu yalnız kc'yi bilen sürümler okur (motor/uygulama_verisi.py).
 uygulama_verisi.py bu dosyadaki katsayıyı elle ölçülmüş olanın yerine kullanır.
+  data/kalibrasyon_kararlari.json: {"video@bas": karar} YouTube ölçümü başına: "k" (k'ya girdi), "kc" (sadece işlemci
+  tavanını düzeltti), "cpu" (işlemci tavanına dayanmış olabilir), "coz" (1080p dışı), "kanal" (kanal doğrulanmadı),
+  "diger" (diğer kurallar). motor/kanit.py, kalibrasyona girmeyen kanıtları uygulamada "tahmine katılmadı" diye
+  işaretlemek için okur.
   data/cpu_sinirli.json: [{"kaynak", "oyun_id", "gpu", "cpu", "ayar", "fps", "cihaz", "yakinlik", ...}]
   data/kilit_sinirli.json: aynı biçim + "kilit"; yakinlik = ölçülen FPS / oyunun FPS kilidi (>= 0.95). Ölçülen FPS'i
   oyunun kilidi belirlediği için k'ya girmez (kilit önce bakılır; kilitteki ölçüm işlemci sınırlı sayılmaz).
@@ -61,6 +85,7 @@ ELLE = os.path.join(KOK, "data", "oyun_katsayilari.json")
 HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 YT_AYAR = os.path.join(KOK, "data", "youtube", "ayar.json")
+KARARLAR = os.path.join(KOK, "data", "kalibrasyon_kararlari.json")
 YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
 EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
 MAKS_GRUP_AGIRLIK = 10       # tek bir anonim kullanıcı grubunun alabileceği en yüksek ağırlık
@@ -74,6 +99,7 @@ ON_AGIRLIK_YOK = 3           # ölçüm yoksa ön bilgi 1.0 = 3 cihazlık bilgi
 HARITA_SINIR = (0.6, 1.6)
 CPU_YAKIN = 0.9              # ölçülen FPS işlemci tavanının bu oranını geçerse grup "cpu_sinirli"
 KILIT_YAKIN = 0.95           # ölçülen FPS oyunun FPS kilidinin (fpsKilidi) bu oranına ulaşırsa grup "kilit_sinirli"
+KC_SINIR = (1.0, 5.0)        # işlemci tavanı katsayısı (kc) sınırları; uygulama 1-10 arasını kabul eder
 ON_AGIRLIK_HARITA = 3        # haritalar.json'daki tahmini harita katsayısı = 3 cihazlık bilgi
 
 # --- FPS motoru (fps_motoru.dart ile aynı; 1080p, ölçekleme kapalı) -----------------------------
@@ -204,12 +230,34 @@ def _sinir_kaydi(s, o, g, c, ram, ayar, fps, n, yakin, **ek):
     return kayit
 
 
+def olcum_tavani(o, p, ayar):
+    """Ölçülen FPS'in karşılaştırılacağı işlemci tavanı: motorun kc'siz tavanı x ek.tum (olcum_yakinligi'nin
+    paydası). Oyunun işlemci gereksinimi yoksa None."""
+    _, tavan = _gpu_ve_tavan(o, p, ayar)
+    return tavan * (o.get("ek") or {}).get("tum", 1.0) if tavan else None
+
+
+def _karar_anahtari(s):
+    """YouTube ölçümünün kimliği ("video@bas"); videosu olmayan grup (kullanıcı) için None."""
+    return f"{s['video']}@{s.get('bas') or 0}" if s.get("video") else None
+
+
+def _karar(kararlar, s, karar):
+    a = _karar_anahtari(s)
+    if kararlar is not None and a:
+        kararlar[a] = karar
+
+
 def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_sinirli=None, onceki=None,
-                        kilit_sinirli=None):
-    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", "cihaz", "grup", ["haritalar"]}}
+                        kilit_sinirli=None, kararlar=None, tavan_duzeltmesi=True):
+    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", ["kc"], "cihaz", "grup", ["haritalar"]}}
     cpu_sinirli: liste verilirse işlemci sınırlı (k'ya girmeyen) gruplar buna eklenir.
     kilit_sinirli: liste verilirse oyunun FPS kilidine dayanmış (k'ya girmeyen) gruplar buna eklenir.
-    onceki: bir önceki topluluk_katsayilari.json sözlüğü verilirse kullanıcı kaynaklı ani sıçramalar sınırlanır."""
+    onceki: bir önceki topluluk_katsayilari.json sözlüğü verilirse kullanıcı kaynaklı ani sıçramalar sınırlanır.
+    kararlar: sözlük verilirse her YouTube grubunun kararı ("k", "kc", "cpu", "diger") "video@bas" anahtarıyla yazılır.
+    İki geçiş: 1) oyun başına işlemci tavanı katsayısı kc = en büyük (ölçülen / motorun tavanı), sadece tavanı aşan
+    ve oranı makul (ORAN_SINIRI) ölçümlerden; 2) k, tavanı kc ile düzeltilmiş motora göre (modül açıklaması).
+    tavan_duzeltmesi=False: kc'siz (14.12.2026 öncesi) kural; kc'yi okumayan uygulama sürümleri için "eski" kayıt."""
     haritalar = haritalar or {}
     gpu = {g["ad"]: g for g in parcalar.get("gpu", [])}
     cpu = {c["ad"]: c for c in parcalar.get("cpu", [])}
@@ -220,6 +268,18 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     harita = {}   # appid -> harita -> [(log ham oran, ağırlık)]
     harita_cihaz = {}  # appid -> harita -> gerçek cihaz sayısı
     kaynak_sayisi = {}  # appid -> {"kullanici": cihaz, "youtube": ölçüm}  (uygulamadaki güven rozeti için)
+
+    def say_ekle(o, n, yt_mi):
+        cihaz_toplam[o["id"]] = cihaz_toplam.get(o["id"], 0) + n
+        say = kaynak_sayisi.setdefault(o["id"], {"kullanici": 0, "youtube": 0})
+        if yt_mi:
+            say["youtube"] += 1                  # bir YouTube ölçümü (ağırlığı YT_AGIRLIK)
+        else:
+            say["kullanici"] += n                # farklı cihaz sayısı
+
+    # 1. geçiş: grupları ayıkla, oyun başına işlemci tavanı katsayısını (kc) bul
+    adaylar = []
+    kc_ham = {}   # appid -> en büyük ölçülen / tavan (sadece tavanı aşan, oranı makul ölçümler)
     for s in gruplar:
         try:
             o = oyun.get(int(s["oyun_id"]))
@@ -228,47 +288,77 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
             ayar, fps, n = s["ayar"], float(s["fps"]), int(s["cihaz_sayisi"])
             ram = float(s.get("ram") or 16)
         except (KeyError, TypeError, ValueError):
+            _karar(kararlar, s, "diger")
             continue
         yt_mi = s.get("kaynak") == "youtube"
         en_az = YT_AGIRLIK if yt_mi else EN_AZ_CIHAZ
         if not o or not g or not c or ayar not in AYAR or fps <= 0 or n < en_az:
+            _karar(kararlar, s, "diger")
             continue
-        agirlik = n if yt_mi else min(n, MAKS_GRUP_AGIRLIK)
         kilit_yakin = kilit_yakinligi(o, fps)
         if kilit_yakin is not None and kilit_yakin >= KILIT_YAKIN:
             if kilit_sinirli is not None:
                 kilit_sinirli.append(_sinir_kaydi(s, o, g, c, ram, ayar, fps, n, kilit_yakin, kilit=fps_kilidi(o)))
+            _karar(kararlar, s, "diger")
             continue
         pc = pc_olustur(g, c, ram, s.get("gpu_watt"))
-        yakin = olcum_yakinligi(o, pc, ayar, fps)
-        if yakin is not None and yakin >= CPU_YAKIN:
-            if cpu_sinirli is not None:
-                cpu_sinirli.append(_sinir_kaydi(s, o, g, c, ram, ayar, fps, n, yakin))
-            continue
+        tavan = olcum_tavani(o, pc, ayar)
         tahmin, sin = gpu_tahmini(o, pc, ayar)
+        alt_oran, ust_oran = ORAN_SINIRI if yt_mi else ORAN_SINIRI_KULLANICI
+        makul = sin == "GPU" and tahmin > 0 and alt_oran <= fps / tahmin <= ust_oran
+        if tavan and fps > tavan and makul and yt_mi:   # kc yalnızca doğrulanmış kanalların ölçümlerinden
+            kc_ham[o["id"]] = max(kc_ham.get(o["id"], 1.0), fps / tavan)
+        adaylar.append((s, o, g, c, ram, ayar, fps, n, yt_mi, tavan, tahmin, sin, makul))
+    kc = {a: min(KC_SINIR[1], max(KC_SINIR[0], v)) for a, v in kc_ham.items() if v > KC_SINIR[0]}
+    if not tavan_duzeltmesi:
+        kc = {}
+
+    # 2. geçiş: k, tavanı kc ile düzeltilmiş motora göre
+    for s, o, g, c, ram, ayar, fps, n, yt_mi, tavan, tahmin, sin, makul in adaylar:
+        agirlik = n if yt_mi else min(n, MAKS_GRUP_AGIRLIK)
+        kc_o = kc.get(o["id"], 1.0)
+        if tavan and fps >= CPU_YAKIN * tavan * kc_o:
+            # Ölçüm (kc ile düzeltilmiş) işlemci tavanına yakın ya da onu belirleyen ölçüm: işlemci de sınırlamış
+            # olabilir. Düzeltilmiş tavandan uzak ölçüm (ham tavanı aşsa da) kart sınırlıdır, aşağıda k'ya girer.
+            # Anonim kullanıcı grupları tavanı değiştiremez (günlük sıçrama sınırı yalnız k'da): ham tavanı aşan
+            # bildirimleri de eskisi gibi işlemci sınırlı sayılır.
+            tavani_asti = tavan_duzeltmesi and yt_mi and fps > tavan
+            if tavani_asti and not makul:     # uç oran: okuma ya da eşleştirme hatası olabilir
+                _karar(kararlar, s, "diger")
+                continue
+            if not (tavani_asti and fps >= tahmin):
+                # Kart tahmini ölçümün üstünde: ölçümü işlemci belirlemiş olabilir, k'ya girmez. Tavanı aşan YouTube
+                # ölçümü yine de oyunun tavanını düzeltti ("kc"); aşmayan "cpu". (Kart tahmini ölçümün altındaysa
+                # kart en az bu kadar FPS verdi: oran k için alt sınırdır, k'ya girer; Overwatch 2 Düşük 377.)
+                if cpu_sinirli is not None:
+                    cpu_sinirli.append(_sinir_kaydi(s, o, g, c, ram, ayar, fps, n, fps / tavan,
+                                                    **({"kc": round(kc_o, 3)} if kc_o > 1 else {})))
+                if tavani_asti:
+                    say_ekle(o, n, yt_mi)
+                _karar(kararlar, s, "kc" if tavani_asti else "cpu")
+                continue
         if sin != "GPU" or tahmin <= 0:      # RAM yetmiyor: ölçülen FPS'i bellek belirliyor
+            _karar(kararlar, s, "diger")
+            continue
+        if not makul:                         # uç oran
+            _karar(kararlar, s, "diger")
             continue
         oran = fps / tahmin
-        alt_oran, ust_oran = ORAN_SINIRI if yt_mi else ORAN_SINIRI_KULLANICI
-        if not alt_oran <= oran <= ust_oran:
-            continue
         h = (s.get("harita") or "").strip()
         tablo = haritalar.get(str(o["id"]), {})
         if h:
             if h not in tablo:      # bilinmeyen / havuzdan çıkmış harita: kullanılmaz
+                _karar(kararlar, s, "diger")
                 continue
             harita.setdefault(o["id"], {}).setdefault(h, []).append((math.log(oran), agirlik))
             harita_cihaz.setdefault(o["id"], {})[h] = harita_cihaz.get(o["id"], {}).get(h, 0) + n
             oran /= tablo[h]        # oyun katsayısı için harita etkisini çıkar
         toplam.setdefault(o["id"], []).append((math.log(oran), agirlik))
-        cihaz_toplam[o["id"]] = cihaz_toplam.get(o["id"], 0) + n
-        say = kaynak_sayisi.setdefault(o["id"], {"kullanici": 0, "youtube": 0})
-        if yt_mi:
-            say["youtube"] += 1                  # bir YouTube ölçümü (ağırlığı YT_AGIRLIK)
-        else:
-            say["kullanici"] += n                # farklı cihaz sayısı
+        say_ekle(o, n, yt_mi)
+        _karar(kararlar, s, "k")
     sonuc = {}
-    for appid, liste in toplam.items():
+    for appid in sorted(set(toplam) | set(kc)):
+        liste = toplam.get(appid, [])
         k0 = elle.get(str(appid))
         k = _agirlikli(k0 or 1.0, ON_AGIRLIK_ELLE if k0 else ON_AGIRLIK_YOK, liste)
         say = kaynak_sayisi.get(appid, {})
@@ -284,6 +374,8 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
         k = min(SINIR[1], max(SINIR[0], k))
         kayit = {"k": round(k, 3), "cihaz": cihaz_toplam.get(appid, sum(n for _, n in liste)), "grup": len(liste),
                  **say}
+        if appid in kc:
+            kayit["kc"] = round(kc[appid], 3)
         tablo = haritalar.get(str(appid), {})
         hs = {}
         for h, hl in harita.get(appid, {}).items():
@@ -438,28 +530,37 @@ def dogrulanmis_kanallar(olcumler, kanallar=None):
     return {a for a, v in kanal_dogrulamasi(olcumler, kanallar).items() if v["durum"] == "dogrulandi"}
 
 
-def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
+def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None):
     """data/youtube/olcumler.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
     Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
-    kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler."""
+    kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler.
+    kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "diger"; anahtar "video@bas")."""
     try:
         ayar = json.load(open(ayar_yol, encoding="utf-8"))
-        if not ayar.get("kalibrasyona_kat"):
-            return []
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
     except (OSError, ValueError, AttributeError):
         return []
-    dogru = dogrulanmis_kanallar(olcumler, ayar.get("kanallar"))
+    if not isinstance(ayar, dict) or not isinstance(olcumler, list):
+        return []
+    kat = ayar.get("kalibrasyona_kat")
+    dogru = dogrulanmis_kanallar(olcumler, ayar.get("kanallar")) if kat else set()
     gruplar = []
     for k in olcumler:
-        if (k.get("kanal") in dogru and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+        if not isinstance(k, dict):
+            continue
+        if (kat and k.get("kanal") in dogru and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in AYAR):
             gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],
                             "ram": k.get("ram") or 16, "ayar": k["ayar"], "harita": "", "fps": k["fps"],
                             "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube",
                             "video": k.get("video"), "bas": k.get("bas")})
-    return gruplar
+        else:
+            # Uygulamada kanıt olarak görünebilecek ama kalibrasyona hiç girmeyen ölçüm: nedeni (kanıtta gösterilir)
+            neden = ("kanal" if kat and k.get("kanal") not in dogru else
+                     "coz" if k.get("cozunurluk") != 1080 else "diger")
+            _karar(kararlar, k, neden)
+    return gruplar if kat else []
 
 
 GRUP_ALANLARI = ("oyun_id", "gpu", "gpu_watt", "cpu", "ram", "ayar", "harita", "fps", "cihaz_sayisi")
@@ -485,7 +586,7 @@ def son_gruplar(son_ozet=SON_OZET, cikti=CIKTI):
 
 
 def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_ozet=SON_OZET, bugun=None,
-             kilit_cikti=KILIT_SINIRLI):
+             kilit_cikti=KILIT_SINIRLI, kararlar_cikti=KARARLAR):
     """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür.
     Kullanıcı bildirimlerine ek olarak YouTube benchmark ölçümleri de kullanılır (anahtar açıksa).
     Supabase cevap verirse gruplar son_ozet'e yazılır (sadece toplu alanlar; değişmediyse dosyaya dokunulmaz).
@@ -509,7 +610,8 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
             _yaz_degistiyse(son_ozet, {"_aciklama": "Supabase kalibrasyon_ozeti'nin son cevabı (en az 3 cihazlık toplu "
                                        "gruplar). Supabase'e ulaşılamayan günlerde kullanılır.",
                                        "degisti": gun, "gruplar": sade})
-    yt = youtube_gruplari()
+    kararlar = {}
+    yt = youtube_gruplari(kararlar=kararlar)
     gruplar = gruplar + yt
     with open(os.path.join(yayin_klasoru, "oyunlar.json"), encoding="utf-8") as f:
         oyunlar = json.load(f)
@@ -522,15 +624,41 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
         onceki_katsayilar = {}
     cpu_sinirli, kilit_sinirli = [], []
     sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), cpu_sinirli,
-                                onceki=onceki_katsayilar, kilit_sinirli=kilit_sinirli)
+                                onceki=onceki_katsayilar, kilit_sinirli=kilit_sinirli, kararlar=kararlar)
+    eski_kayitlari_ekle(sonuc, gruplar, oyunlar, parcalar, elle, onceki_katsayilar)
     _yaz_degistiyse(cikti, sonuc)
+    _yaz_degistiyse(kararlar_cikti, kararlar)
     for liste, yol in ((cpu_sinirli, cpu_cikti), (kilit_sinirli, kilit_cikti)):
         liste.sort(key=lambda x: (x["oyun_id"], x["kaynak"], x["gpu"], x["cpu"], x["ayar"], x.get("video", ""),
                                   x.get("bas") or 0, x["harita"]))
         _yaz_degistiyse(yol, liste)
     return {"durum": durum, "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
             "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values()), "cpu_sinirli": len(cpu_sinirli),
-            "kilit_sinirli": len(kilit_sinirli)}
+            "kilit_sinirli": len(kilit_sinirli), "tavan": sum(1 for v in sonuc.values() if "kc" in v)}
+
+
+def _eski_anlam(v):
+    """Kaydın kc'yi okumayan sürümler için anlamı: kc'li oyunda "eski" (yoksa None), değilse kaydın kendisi."""
+    if not isinstance(v, dict):
+        return None
+    return v.get("eski") if "kc" in v else v
+
+
+def eski_kayitlari_ekle(sonuc, gruplar, oyunlar, parcalar, elle, onceki=None):
+    """kc'li her oyuna "eski": aynı grupların kc'siz kuralla sonucu (hiç ölçüm girmiyorsa None). Kullanıcı sıçrama
+    sınırı (onceki) kc'li oyunda önceki "eski"ye göre uygulanır. Yan etki listeleri (cpu_sinirli, kararlar) yazılmaz:
+    onlar yeni (kc'li) hesabın kararlarıdır."""
+    tavanli = [a for a, v in sonuc.items() if "kc" in v]
+    if not tavanli:
+        return sonuc
+    onceki_eski = None
+    if onceki is not None:
+        onceki_eski = {a: e for a, v in onceki.items() if (e := _eski_anlam(v))}
+    eski = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), onceki=onceki_eski,
+                               tavan_duzeltmesi=False)
+    for a in tavanli:
+        sonuc[a]["eski"] = eski.get(a)
+    return sonuc
 
 
 def _yaz_degistiyse(yol, veri):
@@ -543,13 +671,43 @@ def _yaz_degistiyse(yol, veri):
             json.dump(veri, f, indent=1, sort_keys=True, ensure_ascii=False)
 
 
-def katsayilar(yol=CIKTI):
-    """uygulama_verisi.py için: {"appid": k}"""
+def _oku_cikti(yol):
     if not os.path.exists(yol):
         return {}
     try:
-        return {a: v["k"] for a, v in json.load(open(yol, encoding="utf-8")).items()}
-    except (OSError, ValueError, KeyError, TypeError):
+        d = json.load(open(yol, encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def katsayilar(yol=CIKTI):
+    """uygulama_verisi.py için: {"appid": k}, kc'yi okumayan sürümlerin anlamıyla (kc'li oyunda "eski")."""
+    try:
+        return {a: e["k"] for a, v in _oku_cikti(yol).items() if (e := _eski_anlam(v))}
+    except (KeyError, TypeError):
+        return {}
+
+
+def tavanli_kalibrasyonlar(yol=CIKTI):
+    """uygulama_verisi.py için, yalnız işlemci tavanı düzeltilen (kc > 1) oyunlar: kc'yi bilen sürümlerin kullanacağı
+    {"appid": {"k", "kc", "kullanici", "youtube", "haritalar": {"harita_id": c}}}"""
+    sonuc = {}
+    for a, v in _oku_cikti(yol).items():
+        if not (isinstance(v, dict) and isinstance(v.get("kc"), (int, float)) and v["kc"] > 1
+                and isinstance(v.get("k"), (int, float))):
+            continue
+        sonuc[a] = {"k": v["k"], "kc": v["kc"], "kullanici": v.get("kullanici", 0), "youtube": v.get("youtube", 0),
+                    "haritalar": {h: x["c"] for h, x in (v.get("haritalar") or {}).items()}}
+    return sonuc
+
+
+def kararlari_oku(yol=KARARLAR):
+    """kanit.py için: {"video@bas": karar} (calistir yazar). Dosya yoksa ya da bozuksa boş sözlük."""
+    try:
+        d = json.load(open(yol, encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
         return {}
 
 
@@ -558,8 +716,8 @@ def harita_katsayilari(yol=CIKTI):
     if not os.path.exists(yol):
         return {}
     try:
-        return {a: {h: x["c"] for h, x in v.get("haritalar", {}).items()}
-                for a, v in json.load(open(yol, encoding="utf-8")).items() if v.get("haritalar")}
+        return {a: {h: x["c"] for h, x in e.get("haritalar", {}).items()}
+                for a, v in _oku_cikti(yol).items() if (e := _eski_anlam(v)) and e.get("haritalar")}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return {}
 
@@ -569,7 +727,7 @@ def guven_bilgisi(yol=CIKTI):
     if not os.path.exists(yol):
         return {}
     try:
-        return {a: {"kullanici": v.get("kullanici", 0), "youtube": v.get("youtube", 0)}
-                for a, v in json.load(open(yol, encoding="utf-8")).items()}
+        return {a: {"kullanici": e.get("kullanici", 0), "youtube": e.get("youtube", 0)}
+                for a, v in _oku_cikti(yol).items() if (e := _eski_anlam(v))}
     except (OSError, ValueError, AttributeError):
         return {}

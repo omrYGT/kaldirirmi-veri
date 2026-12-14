@@ -443,7 +443,7 @@ def olcumsuz_cok_yuksek(o, fps):
     kilit = o.get("fpsKilidi")
     if isinstance(kilit, (int, float)) and kilit > 0 and fps >= kilit:
         return False
-    if o.get("k") is not None:
+    if F.kaynak(o) == "kalibre":   # gerçek ölçümden k ya da kc (uygulama: FpsMotoru.kaynak)
         return False
     if fps >= 200:
         return True
@@ -712,7 +712,7 @@ class Site:
         ad = o["ad"]
         n = len(self.kartlar)
         # güven rozeti
-        gv = (o.get("guven") or {}).get("olcum", 0)
+        gv = (F.guven(o) or {}).get("olcum", 0)
         rozet = (f'<span class="rozet y">{m["guven_dogru"].format(n=gv)}</span>' if gv >= 5 else
                  f'<span class="rozet a">{m["guven_kismen"].format(n=gv)}</span>' if gv >= 1 else
                  f'<span class="rozet g">{m["guven_tahmin"]}</span>')
@@ -812,7 +812,7 @@ class Site:
     # ---------------------------------------------------------- ana sayfa
     def ana_sayfa_verisi(self):
         """Ana sayfadaki bütün sayılar (dilden bağımsız): veriden ve fps_motoru'ndan. Testler de bunu kullanır."""
-        olculen = sum(1 for o in self.oyunlar if (o.get("guven") or {}).get("olcum", 0) > 0)
+        olculen = sum(1 for o in self.oyunlar if (F.guven(o) or {}).get("olcum", 0) > 0)
         # Canlı örnek: her oyun x kart için 4 ayarın FPS'i (F.tahmin, sitenin kart sayfalarıyla aynı sistem)
         oyunlar = [o for o in (self.oyun_bul(i) for i in CANLI_OYUNLAR) if o]
         kartlar = [k for k in (self.kart_bul(ad) for ad in CANLI_KARTLAR) if k]

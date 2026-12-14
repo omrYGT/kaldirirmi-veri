@@ -1680,7 +1680,9 @@ def calistir(adet=3):
     oyunlar_listesi = _oku(os.path.join(KOK, "yayin", "oyunlar.json"), [])
     esl = Eslestirici(oyunlar_listesi, _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
     oyun_sira = {o["id"]: o.get("sira", 10 ** 9) for o in oyunlar_listesi if "id" in o}
-    kalibreli = {o["id"] for o in oyunlar_listesi if "id" in o and o.get("k") is not None}
+    # kc'li oyunun yeni kalibrasyonu "kalibrasyon" nesnesinde (üst düzey k kc'yi okumayan sürümler için; yok olabilir)
+    kalibreli = {o["id"] for o in oyunlar_listesi
+                 if "id" in o and (o.get("k") is not None or isinstance(o.get("kalibrasyon"), dict))}
     olcumler, islenen, hatalar = _oku(OLCUMLER, []), set(_oku(ISLENEN, [])), _oku(HATALAR, {})
     kalici = {v for v, h in hatalar.items() if h.get("sayi", 0) >= EN_FAZLA_HATA}
     olculen = {(k["video"], k["bas"]) for k in olcumler if k.get("tur") != "cpu"}

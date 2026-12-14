@@ -504,6 +504,7 @@ def main():
         kal_satiri = (f"- Topluluk kalibrasyonu: {kal['oyun']} oyunun katsayısı kullanıcı bildirimlerinden "
                       f"({kal['grup']} grup, {kal.get('youtube', 0)} YouTube ölçümü, {kal.get('harita', 0)} harita; "
                      f"işlemci sınırlı, k'ya girmeyen: {kal.get('cpu_sinirli', 0)}; "
+                      f"işlemci tavanı ölçümle düzeltilen (kc): {kal.get('tavan', 0)} oyun; "
                       f"FPS kilidine dayanmış, k'ya girmeyen: {kal.get('kilit_sinirli', 0)})"
                       + (f" — {kal['durum']}" if kal["durum"] != "tamam" else "")
                       if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")

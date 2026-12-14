@@ -4,7 +4,12 @@ Kaldırır mı? – YouTube ölçümlerinden oyun başına "kanıt" listesi, FPS
 Girdi: data/youtube/olcumler.json (arac/youtube_fps.py üretir)
 Kullanan: motor/uygulama_verisi.py, yayin/oyunlar.json'a isteğe bağlı alanlar ekler:
   "kanit":   [{"v": video, "t": bölüm başı (sn), "kanal": "zWORMz Gaming", "gpu", "cpu", "coz", "ayar",
-               "fps", "low1"}]   en yeniden eskiye, oyun başına en fazla 12
+               "fps", "low1", ["dis"]}]   en yeniden eskiye, oyun başına en fazla 12
+             "dis" (14.12.2026+): ölçüm tahmini düzeltmede (k / kc) kullanılmadıysa nedeni: "cpu" (işlemci tavanına
+             dayanmış olabilir), "coz" (1080p dışı; k 1080p ölçümlerle hesaplanır), "kanal" (kanal doğrulanmadı),
+             "diger". Karar data/kalibrasyon_kararlari.json'dan (topluluk_kalibrasyon.calistir yazar); kararı
+             bilinmeyen ölçümde alan yazılmaz. Uygulama bu kanıtın altına "Tahmine katılmadı: <neden>" yazar; böylece
+             "Tahmini" rozeti ile "Benzer sistemde gerçek test" satırı birbiriyle çelişmez.
   "aralik":  tahminin ± oranı (0.08 / 0.12 / 0.20, güven.olcum'a göre)
   "lowOran": %1 low / ortalama FPS (0.4–0.95)
 Eski uygulamalar bu alanları okumaz; SEMA değişmez.
@@ -49,9 +54,21 @@ def _yerli(k):
             and not k.get("dlss5"))
 
 
-def kanitlar(olcumler):
+DIS_KODLARI = ("cpu", "coz", "kanal", "diger")
+
+
+def dis_kodu(karar):
+    """Kalibrasyon kararı -> kanıttaki "dis" kodu. Kullanıldıysa ("k", "kc") ya da bilinmiyorsa None."""
+    if not karar or karar in ("k", "kc"):
+        return None
+    return karar if karar in DIS_KODLARI else "diger"
+
+
+def kanitlar(olcumler, kararlar=None):
     """{appid: [kanıt, ...]}. Aynı kart + çözünürlük + ayar için sadece en yeni ölçüm; en yeniden eskiye, en fazla 12.
-    Video başlığı saklanmaz."""
+    Video başlığı saklanmaz. kararlar: {"video@bas": karar} (topluluk_kalibrasyon.kararlari_oku); verilirse
+    kalibrasyonda kullanılmayan kanıta "dis" yazılır."""
+    kararlar = kararlar or {}
     secilen = {}   # (appid, gpu, coz, ayar) -> ölçüm
     for k in olcumler:
         if not (_onayli(k) and _yerli(k) and k.get("gpu") and k.get("video")):
@@ -79,6 +96,9 @@ def kanitlar(olcumler):
             kayit["fps"] = round(k["fps"])
             if _sayi(k.get("low1")):
                 kayit["low1"] = round(k["low1"])
+            dis = dis_kodu(kararlar.get(f"{k['video']}@{k.get('bas') or 0}"))
+            if dis:
+                kayit["dis"] = dis
             kayitlar.append(kayit)
         sonuc[appid] = kayitlar
     return sonuc
