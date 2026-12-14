@@ -1,7 +1,52 @@
 {
  "sema": 1,
- "tarih": "2026-12-13",
+ "tarih": "2026-12-14",
  "haberler": [
+  {
+   "id": "steam-1851729137127864",
+   "tur": "oyun",
+   "baslik": "958.000 Eşzamanlı Oyuncu!",
+   "ozet": "Ne inanılmaz bir lansman haftasonuydu! Bu sabah, 14 Aralık saat 06.00’da, burada Yeni Zelanda’da uyandığımızda, tüm platformlarda 958.000 oyuncunun aynı anda Path of Exile 2 oynadığını gördük. Bu neredeyse bir milyon…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137127864",
+   "tarih": 1797218088,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/44770983/e33386dbea01c51e08c682d50a09d737bcbdead4.jpg",
+   "diller": {
+    "en": {
+     "baslik": "958,000 Concurrent Players!",
+     "ozet": "What an incredible launch weekend it has been! At 6am 14 December this morning here in New Zealand, we woke up to find that 958,000 players were playing Path of Exile 2 simultaneously across all platforms. That's nearly a million…"
+    },
+    "tr": {
+     "baslik": "958.000 Eşzamanlı Oyuncu!",
+     "ozet": "Ne inanılmaz bir lansman haftasonuydu! Bu sabah, 14 Aralık saat 06.00’da, burada Yeni Zelanda’da uyandığımızda, tüm platformlarda 958.000 oyuncunun aynı anda Path of Exile 2 oynadığını gördük. Bu neredeyse bir milyon…"
+    },
+    "es": {
+     "baslik": "¡958 000 jugadores simultáneos!",
+     "ozet": "¡Menudo fin de semana de lanzamiento tan increíble hemos tenido! A las 6 de la mañana del 14 de diciembre, aquí en Nueva Zelanda, nos despertamos y descubrimos que 958 000 jugadores estaban jugando a Path of Exile 2 al mismo tiempo en todas las plataformas. Eso son casi un millón…"
+    },
+    "pt": {
+     "baslik": "958.000 jogadores simultâneos!",
+     "ozet": "Que fim de semana de lançamento incrível foi esse! Às 6h da manhã de 14 de dezembro, aqui na Nova Zelândia, acordamos e descobrimos que 958.000 jogadores estavam jogando Path of Exile 2 simultaneamente em todas as plataformas. São quase um milhão…"
+    },
+    "de": {
+     "baslik": "958.000 Spieler gleichzeitig!",
+     "ozet": "Was für ein unglaubliches Startwochenende! Heute Morgen, am 14. Dezember, um 6 Uhr morgens hier in Neuseeland, stellten wir beim Aufwachen fest, dass 958.000 Spieler gleichzeitig auf allen Plattformen „Path of Exile 2“ spielten. Das sind fast eine Million…"
+    },
+    "fr": {
+     "baslik": "958 000 joueurs simultanés !",
+     "ozet": "Quel incroyable week-end de lancement ! Ce matin, le 14 décembre, à 6 heures du matin ici en Nouvelle-Zélande, nous nous sommes réveillés pour découvrir que 958 000 joueurs jouaient simultanément à Path of Exile 2 sur toutes les plateformes. Ça fait près d'un million…"
+    },
+    "ru": {
+     "baslik": "958 000 игроков одновременно!",
+     "ozet": "Какие же невероятные выходные, посвящённые запуску игры! Сегодня, 14 декабря, в 6 утра по новозеландскому времени мы проснулись и обнаружили, что 958 000 игроков одновременно играли в Path of Exile 2 на всех платформах. Это почти миллион…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851729137125385",
    "tur": "oyun",
@@ -5303,51 +5348,6 @@
     "ru": {
      "baslik": "Обновление 12.6.0",
      "ozet": "UNDEFEATED The Arena объявила чемпионов этого года — NTMR! Пока мы отдыхаем и восстанавливаем силы после TGM26, готовя это обновление, мы уже настраиваемся на предстоящую неделю! В этом году вам не достанется угля. МАГАЗИН | НАБОР GLADIUS OPERANDI…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567572088",
-   "tur": "oyun",
-   "baslik": "[YENİDEN İZLE] “Operation Vital Signal” görevinde Doc’un yeni İyileştirme Aletini inceleyin",
-   "ozet": "Rainbow Six Siege'in en son Twitch yayınının tekrar yayınını kaçırmayın! Bu yayında Doc'un yeni İyileştirme Gadget'ını ve en son sezon olan Operation Vital Signal'ı ele alıyoruz; ayrıca bir geliştirici konuğumuz da bize katılıyor!",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572088",
-   "tarih": 1796287978,
-   "kaynak": "Tom Clancy's Rainbow Six Siege",
-   "oyunId": 359550,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/1c7b1ea3405a69c54429e2aa3dc31f3cbbeaa456/header_alt_assets_28.jpg?t=1792001976",
-   "diller": {
-    "en": {
-     "baslik": "[REPLAY] Check out Doc's new Healing Gadget in Operation Vital Signal",
-     "ozet": "Join us for a rebroadcast of the latest Rainbow Six Siege Twitch stream, where we go over Doc's new Healing Gadget, the latest season Operation Vital Signal, and we're joined by a developer guest!"
-    },
-    "tr": {
-     "baslik": "[YENİDEN İZLE] “Operation Vital Signal” görevinde Doc’un yeni İyileştirme Aletini inceleyin",
-     "ozet": "Rainbow Six Siege'in en son Twitch yayınının tekrar yayınını kaçırmayın! Bu yayında Doc'un yeni İyileştirme Gadget'ını ve en son sezon olan Operation Vital Signal'ı ele alıyoruz; ayrıca bir geliştirici konuğumuz da bize katılıyor!"
-    },
-    "es": {
-     "baslik": "[REPETICIÓN] Echa un vistazo al nuevo artilugio curativo de Doc en «Operación Señal Vital»",
-     "ozet": "¡Acompáñanos en la retransmisión de la última sesión en directo de Rainbow Six Siege en Twitch, donde analizaremos el nuevo dispositivo curativo de Doc, la última temporada, «Operación Señal Vital», y contaremos con la presencia de un desarrollador como invitado!"
-    },
-    "pt": {
-     "baslik": "[REPLAY] Confira o novo dispositivo de cura do Doc na Operação Sinal Vital",
-     "ozet": "Junte-se a nós para uma reprise da última transmissão do Rainbow Six Siege no Twitch, onde falaremos sobre o novo Gadget de Cura do Doc, a mais recente temporada, “Operação Sinal Vital”, e teremos a participação de um desenvolvedor convidado!"
-    },
-    "de": {
-     "baslik": "[WIEDERHOLUNG] Schau dir Docs neues Heilungsgerät in „Operation Vital Signal“ an",
-     "ozet": "Seid dabei bei der Wiederholung des neuesten „Rainbow Six Siege“-Twitch-Streams, in dem wir Docs neues Heilungs-Gadget und die aktuelle Saison „Operation Vital Signal“ besprechen – und einen Entwickler als Gast begrüßen dürfen!"
-    },
-    "fr": {
-     "baslik": "[REDIFFUSION] Découvrez le nouveau gadget de soins de Doc dans « Opération Signal vital »",
-     "ozet": "Rejoignez-nous pour une rediffusion du dernier stream Rainbow Six Siege sur Twitch, au cours duquel nous passerons en revue le nouveau gadget de soins de Doc, la dernière saison « Opération Signal vital », et où nous recevrons un développeur en invité !"
-    },
-    "ru": {
-     "baslik": "[ПОВТОР] Посмотрите на новый лечебный гаджет Дока в операции «Жизненный сигнал»",
-     "ozet": "Присоединяйтесь к нам, чтобы посмотреть повтор последнего стрима по Rainbow Six Siege на Twitch, в котором мы расскажем о новом лечебном гаджете Дока, новом сезоне «Операция „Жизненный сигнал“», а также к нам присоединится гость из команды разработчиков!"
     }
    },
    "ceviri": true

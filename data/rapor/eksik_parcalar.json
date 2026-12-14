@@ -2,6 +2,36 @@
  "aciklama": "Günlük işin ürettiği rapor. \"parcalar\": gereksinimlerde geçip listemizde olmayan (taninmadi) ya da formülle puanlanan (tahmin) parçalar; \"yeni\": günlük işin eklediği bir oyunda geçiyor. \"okunamayan\": günlük işin eklediği oyunlarda ekran kartı / işlemci satırı okunamayanlar.",
  "parcalar": [
   {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "GT 425M",
+   "sayi": 1,
+   "oyunlar": [
+    "Age of Empires: Definitive Edition"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "GT 540",
+   "sayi": 1,
+   "oyunlar": [
+    "60 Seconds! Reatomized"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "GTX 770M",
+   "sayi": 1,
+   "oyunlar": [
+    "Chernobylite Complete Edition"
+   ],
+   "yeni": true
+  },
+  {
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
@@ -62,6 +92,16 @@
    "sayi": 1,
    "oyunlar": [
     "Football Manager 27"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I5-2430M",
+   "sayi": 1,
+   "oyunlar": [
+    "60 Seconds! Reatomized"
    ],
    "yeni": true
   },
@@ -795,7 +835,39 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "独立显卡"
+  },
+  {
+   "oyun": "Unrailed!",
+   "id": 1016920,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "OS: Processor: Graphics: Sound Card:"
+  },
+  {
+   "oyun": "Unrailed!",
+   "id": 1016920,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "OS: Processor: Graphics: Sound Card:"
+  },
+  {
+   "oyun": "60 Seconds! Reatomized",
+   "id": 1012880,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Nvidia GT540"
+  },
+  {
+   "oyun": "A Short Hike",
+   "id": 1055540,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel Graphics 4400 or better"
   }
  ],
- "okunamayan_toplam": 227
+ "okunamayan_toplam": 231
 }

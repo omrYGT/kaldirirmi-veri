@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 0,
-  "tarih": "2026-12-13"
+  "sayi": 17,
+  "tarih": "2026-12-14"
  },
  "oyunlar": {
   "-1": {
@@ -107,15 +107,52 @@
    "sayfa": "Call of Duty: World at War",
    "tarih": "2026-12-07"
   },
+  "1012880": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Capped at 60 FPS",
+   "motor": "Unity",
+   "sayfa": "60 Seconds! Reatomized",
+   "tarih": "2026-12-14"
+  },
   "10150": {
    "bulundu": true,
    "motor": "Titanium",
    "sayfa": "Prototype",
    "tarih": "2026-12-07"
   },
+  "1016800": {
+   "bulundu": false,
+   "tarih": "2026-12-14"
+  },
+  "1016920": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Game is capped at 60 FPS",
+   "motor": "FNA",
+   "sayfa": "Unrailed!",
+   "tarih": "2026-12-14"
+  },
+  "1017180": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Long Drive",
+   "tarih": "2026-12-14"
+  },
+  "1017900": {
+   "bulundu": true,
+   "motor": "Genie",
+   "sayfa": "Age of Empires: Definitive Edition",
+   "tarih": "2026-12-14"
+  },
   "10180": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1022450": {
+   "bulundu": true,
+   "sayfa": "War Selection",
+   "tarih": "2026-12-14"
   },
   "1029690": {
    "bulundu": true,
@@ -126,11 +163,23 @@
    "sayfa": "Sniper Elite 5",
    "tarih": "2026-12-07"
   },
+  "1029780": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Going Medieval",
+   "tarih": "2026-12-14"
+  },
   "1030300": {
    "bulundu": true,
    "motor": "Unity",
    "sayfa": "Hollow Knight: Silksong",
    "tarih": "2026-12-07"
+  },
+  "1030830": {
+   "bulundu": true,
+   "motor": "Illusion Engine",
+   "sayfa": "Mafia II: Definitive Edition",
+   "tarih": "2026-12-14"
   },
   "1030840": {
    "bulundu": true,
@@ -138,11 +187,28 @@
    "sayfa": "Mafia: Definitive Edition",
    "tarih": "2026-12-07"
   },
+  "1040200": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Crime Scene Cleaner",
+   "tarih": "2026-12-14"
+  },
+  "1043810": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Tactical Breach Wizards",
+   "tarih": "2026-12-14"
+  },
   "1044720": {
    "bulundu": true,
    "motor": "Unity",
    "sayfa": "Farthest Frontier",
    "tarih": "2026-12-07"
+  },
+  "1046030": {
+   "bulundu": true,
+   "sayfa": "Islanders",
+   "tarih": "2026-12-14"
   },
   "1046930": {
    "bulundu": true,
@@ -154,6 +220,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "1049410": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Superliminal",
+   "tarih": "2026-12-14"
+  },
   "1049590": {
    "bulundu": false,
    "tarih": "2026-12-08"
@@ -161,6 +233,12 @@
   "10500": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1055540": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "A Short Hike",
+   "tarih": "2026-12-14"
   },
   "105600": {
    "bulundu": true,
@@ -189,11 +267,35 @@
    "sayfa": "Ori and the Will of the Wisps",
    "tarih": "2026-12-07"
   },
+  "1059990": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Trombone Champ",
+   "tarih": "2026-12-14"
+  },
+  "1061090": {
+   "bulundu": true,
+   "motor": "MonoGame",
+   "sayfa": "Jump King",
+   "tarih": "2026-12-14"
+  },
+  "1061910": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Metal: Hellsinger",
+   "tarih": "2026-12-14"
+  },
   "1062090": {
    "bulundu": true,
    "motor": "Unity",
    "sayfa": "Timberborn",
    "tarih": "2026-12-07"
+  },
+  "1062520": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dinkum",
+   "tarih": "2026-12-14"
   },
   "1066780": {
    "bulundu": true,
