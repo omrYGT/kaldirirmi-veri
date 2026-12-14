@@ -3,6 +3,96 @@
  "tarih": "2026-12-14",
  "haberler": [
   {
+   "id": "steam-1851729137128435",
+   "tur": "oyun",
+   "baslik": "1.1.33404 Sürümündeki Güncelleme Yayında",
+   "ozet": "Güncelleme Notları: Bazı bosslara bağlanırken Seafarer’ın bıçaklama hareketiyle ilgili sorunlar giderildi. Gamorga kapı makinelerinin, etkinleştirildikten hemen sonra kaydedip oyundan çıkıldığında çalışmayı durdurması sorunu giderildi. Groll’un dışkısına isabet edildiğinde ortaya çıkan bir sorun giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137128435",
+   "tarih": 1797237930,
+   "kaynak": "Hollow Knight: Silksong",
+   "oyunId": 1030300,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/7983574d464e6559ac7e24275727f73a8bcca1f3/header.jpg?t=1776125736",
+   "diller": {
+    "en": {
+     "baslik": "Patch Version 1.1.33404 Now Live",
+     "ozet": "Patch Notes Fixed issues with Seafarer stab when connecting to certain bosses. Fixed Gamorga door machines ceasing to function if saving and quitting immediately after activation. Fixed an issue when getting hit by Groll poop…"
+    },
+    "tr": {
+     "baslik": "1.1.33404 Sürümündeki Güncelleme Yayında",
+     "ozet": "Güncelleme Notları: Bazı bosslara bağlanırken Seafarer’ın bıçaklama hareketiyle ilgili sorunlar giderildi. Gamorga kapı makinelerinin, etkinleştirildikten hemen sonra kaydedip oyundan çıkıldığında çalışmayı durdurması sorunu giderildi. Groll’un dışkısına isabet edildiğinde ortaya çıkan bir sorun giderildi…"
+    },
+    "es": {
+     "baslik": "Ya está disponible la versión 1.1.33404 del parche",
+     "ozet": "Notas del parche: Se han solucionado los problemas relacionados con el ataque «Seafarer» al enfrentarse a ciertos jefes. Se ha solucionado el problema por el que las máquinas de las puertas de Gamorga dejaban de funcionar si se guardaba la partida y se salía inmediatamente después de su activación. Se ha solucionado un problema que se producía al recibir un impacto de excremento de Groll…"
+    },
+    "pt": {
+     "baslik": "A versão 1.1.33404 da atualização já está disponível",
+     "ozet": "Notas da atualização: Corrigimos problemas com o golpe do Seafarer ao se conectar a certos chefes. Corrigimos o problema em que as máquinas das portas de Gamorga paravam de funcionar se o jogador salvasse e saísse do jogo imediatamente após a ativação. Corrigimos um problema que ocorria ao ser atingido pelo cocô de Groll…"
+    },
+    "de": {
+     "baslik": "Patch-Version 1.1.33404 ist jetzt verfügbar",
+     "ozet": "Patch-Hinweise: Probleme mit dem „Seafarer“-Stab beim Kampf gegen bestimmte Bosse wurden behoben. Es wurde behoben, dass die Gamorga-Türmaschinen nicht mehr funktionierten, wenn man unmittelbar nach ihrer Aktivierung speicherte und das Spiel beendete. Ein Problem wurde behoben, bei dem man von Groll-Kot getroffen wurde…"
+    },
+    "fr": {
+     "baslik": "La mise à jour 1.1.33404 est désormais disponible",
+     "ozet": "Notes de mise à jour : correction de problèmes liés à la capacité « Seafarer Stab » lors de la connexion à certains boss. Correction d'un bug empêchant le fonctionnement des machines à portes de Gamorga si l'on sauvegardait puis quittait le jeu immédiatement après leur activation. Correction d'un problème survenant lorsque l'on était touché par des excréments de Groll…"
+    },
+    "ru": {
+     "baslik": "Выпущена версия патча 1.1.33404",
+     "ozet": "Список изменений: Исправлены проблемы с ножом «Моряк» при вступлении в бой с некоторыми боссами. Исправлена ошибка, из-за которой механизмы дверей Гаморги переставали работать, если сохранять игру и выходить из неё сразу после их активации. Исправлена проблема, возникавшая при попадании «какашки» гролла…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137128271",
+   "tur": "oyun",
+   "baslik": "Neşelenin ve (XP’nizi) katlayın",
+   "ozet": "Tatil kutlamaları hâlâ devam ediyor! 14. günde EA SPORTS FC™ 27’ye yeniden dönüyoruz. Henüz denemediyseniz, 10 saate kadar süren deneme sürümüne katılın ve EA Play Tatil Paketi’ni kapın. Ardından, The Grounds’a hazırlanın; burada…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137128271",
+   "tarih": 1797232876,
+   "kaynak": "EA SPORTS FC 27",
+   "oyunId": 4080220,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1793610006",
+   "diller": {
+    "en": {
+     "baslik": "Be merry and multiply (your XP)",
+     "ozet": "The holiday celebrations are still rolling! We're back for seconds in EA SPORTS FC™ 27 on Day 14. Jump into an up to 10-hour trial and snag the EA Play Holiday Pack if you haven't already. Then, get ready for The Grounds, where…"
+    },
+    "tr": {
+     "baslik": "Neşelenin ve (XP’nizi) katlayın",
+     "ozet": "Tatil kutlamaları hâlâ devam ediyor! 14. günde EA SPORTS FC™ 27’ye yeniden dönüyoruz. Henüz denemediyseniz, 10 saate kadar süren deneme sürümüne katılın ve EA Play Tatil Paketi’ni kapın. Ardından, The Grounds’a hazırlanın; burada…"
+    },
+    "es": {
+     "baslik": "Diviértete y multiplica (tu XP)",
+     "ozet": "¡Las celebraciones navideñas siguen en pleno apogeo! Volvemos a la carga con EA SPORTS FC™ 27 en el día 14. Aprovecha la versión de prueba de hasta 10 horas y hazte con el EA Play Holiday Pack si aún no lo has hecho. Después, prepárate para «The Grounds», donde…"
+    },
+    "pt": {
+     "baslik": "Divirtam-se e multipliquem (seu XP)",
+     "ozet": "As comemorações de fim de ano continuam a todo vapor! Estamos de volta para mais uma rodada no EA SPORTS FC™ 27, no 14º dia. Aproveite a versão de teste de até 10 horas e garanta o Pacote de Fim de Ano do EA Play, caso ainda não tenha feito isso. Depois, prepare-se para o The Grounds, onde…"
+    },
+    "de": {
+     "baslik": "Seid fröhlich und vermehrt (eure XP)",
+     "ozet": "Die Feiertagsfeierlichkeiten gehen weiter! Am 14. Tag sind wir wieder mit einer zweiten Runde von EA SPORTS FC™ 27 dabei. Stürzt euch in eine bis zu 10-stündige Testversion und holt euch das EA Play-Weihnachtspaket, falls ihr das noch nicht getan habt. Macht euch dann bereit für „The Grounds“, wo…"
+    },
+    "fr": {
+     "baslik": "Amusez-vous bien et multipliez (vos XP)",
+     "ozet": "Les festivités de fin d'année battent toujours leur plein ! Nous sommes de retour pour une deuxième session dans EA SPORTS FC™ 27, à l'occasion du 14e jour. Profitez d'une période d'essai pouvant aller jusqu'à 10 heures et procurez-vous le pack EA Play Holiday si ce n'est pas déjà fait. Ensuite, préparez-vous pour « The Grounds », où…"
+    },
+    "ru": {
+     "baslik": "Веселитесь и умножайте (свой XP)",
+     "ozet": "Праздничные мероприятия продолжаются! Мы возвращаемся в EA SPORTS FC™ 27 на 14-й день. Воспользуйтесь пробной версией на срок до 10 часов и получите праздничный набор EA Play, если ещё не сделали этого. А затем приготовьтесь к «The Grounds», где…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137127864",
    "tur": "oyun",
    "baslik": "958.000 Eşzamanlı Oyuncu!",
@@ -5259,95 +5349,6 @@
     "ru": {
      "baslik": "Список изменений для исправления № 7: версия 1.0.2.3",
      "ozet": "Список изменений для исправления 1.0.2.3. Версия: 1317040. Список изменений: устранена ошибка, приводившая к сбою игры при совместной игре 16 игроков. Устранена ошибка, приводившая к сбою при вводе текста в реквизит «указатель» с использованием контроллера. Устранена проблема, возникавшая при использовании символа «\\\\»…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567572341",
-   "tur": "oyun",
-   "baslik": "💀 [Yama Notları] v1.0.9 Güncelleme Notları - Minos İstatistik Sorunu ve Geri Alma",
-   "ozet": "Merhaba arkadaşlar, v1.0.8 sürümünde ortaya çıkan bir sorun nedeniyle özür dileriz. Güncelleme sırasında, henüz tamamlanmamış bir karakter seviye atlama revizyonunun bir kısmı yanlışlıkla oyunun canlı sürümüne dahil edildi. Bunun bazı sorunlara yol açmış olabileceğinin farkındayız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572341",
-   "tarih": 1796292640,
-   "kaynak": "DPS: Desktop Pension Squad",
-   "oyunId": 5135440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "💀 [Patch Notes] v1.0.9 Update Notes - Minos Stat Issue & Rollback",
-     "ozet": "Hey everyone, We want to apologize for an issue introduced in v1.0.8. During the update, part of an unfinished character leveling rework was accidentally included in the live version of the game. We know this may have caused some…"
-    },
-    "tr": {
-     "baslik": "💀 [Yama Notları] v1.0.9 Güncelleme Notları - Minos İstatistik Sorunu ve Geri Alma",
-     "ozet": "Merhaba arkadaşlar, v1.0.8 sürümünde ortaya çıkan bir sorun nedeniyle özür dileriz. Güncelleme sırasında, henüz tamamlanmamış bir karakter seviye atlama revizyonunun bir kısmı yanlışlıkla oyunun canlı sürümüne dahil edildi. Bunun bazı sorunlara yol açmış olabileceğinin farkındayız…"
-    },
-    "es": {
-     "baslik": "💀 [Notas del parche] Notas de la actualización v1.0.9: problema con las estadísticas de Minos y reversión",
-     "ozet": "Hola a todos: Queremos pedir disculpas por un problema que se produjo en la versión 1.0.8. Durante la actualización, se incluyó por error en la versión activa del juego parte de una revisión del sistema de subida de nivel de los personajes que aún no estaba terminada. Sabemos que esto puede haber causado algunos…"
-    },
-    "pt": {
-     "baslik": "💀 [Notas da atualização] Notas da atualização v1.0.9 – Problema nas estatísticas do Minos e reversão",
-     "ozet": "Olá a todos, gostaríamos de pedir desculpas por um problema que surgiu na versão 1.0.8. Durante a atualização, parte de uma reformulação do sistema de nivelamento de personagens, que ainda não estava concluída, foi acidentalmente incluída na versão ativa do jogo. Sabemos que isso pode ter causado alguns…"
-    },
-    "de": {
-     "baslik": "💀 [Patch-Hinweise] Update-Hinweise zu Version 1.0.9 – Problem mit den Werten von Minos & Rollback",
-     "ozet": "Hallo zusammen, wir möchten uns für ein Problem entschuldigen, das mit Version 1.0.8 aufgetreten ist. Bei der Aktualisierung wurde versehentlich ein Teil einer noch nicht fertiggestellten Überarbeitung des Charakter-Levelsystems in die Live-Version des Spiels übernommen. Wir wissen, dass dies möglicherweise zu einigen…"
-    },
-    "fr": {
-     "baslik": "💀 [Notes de mise à jour] Notes de mise à jour v1.0.9 – Problème lié aux statistiques de Minos et retour en arrière",
-     "ozet": "Bonjour à tous, nous tenons à nous excuser pour un problème apparu dans la version 1.0.8. Lors de la mise à jour, une partie d'une refonte inachevée du système de progression des personnages a été intégrée par erreur dans la version actuelle du jeu. Nous sommes conscients que cela a pu causer quelques…"
-    },
-    "ru": {
-     "baslik": "💀 [Информация об обновлении] Заметки к обновлению v1.0.9 — проблема со статистикой Миноса и откат",
-     "ozet": "Привет всем! Мы хотим извиниться за проблему, возникшую в версии 1.0.8. В ходе обновления часть незавершённой переработки системы прокачки персонажей случайно попала в рабочую версию игры. Мы понимаем, что это могло вызвать некоторые…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567572273",
-   "tur": "oyun",
-   "baslik": "12.6.0 Güncellemesi",
-   "ozet": "YENİLMEZ The Arena, bu yılın şampiyonu NTMR’yi taçlandırdı! TGM26’dan sonra bu güncellemeyle biraz nefes alıp enerji toplarken, şimdiden önümüzdeki haftaya hazırlanıyoruz! Bu yıl size kömür yok. MAĞAZA | GLADIUS OPERANDI SETİ…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567572273",
-   "tarih": 1796291959,
-   "kaynak": "THE FINALS",
-   "oyunId": 2073850,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/6eaeb0a8eed3c4426689d71644859ca834f89d92.png",
-   "diller": {
-    "en": {
-     "baslik": "Update 12.6.0",
-     "ozet": "UNDEFEATED The Arena crowned this year’s Champions, NTMR! While we sit and recoup some energy from TGM26 with this update, we’re already gearing up for the upcoming week! No coal for you this year. STORE | GLADIUS OPERANDI SET…"
-    },
-    "tr": {
-     "baslik": "12.6.0 Güncellemesi",
-     "ozet": "YENİLMEZ The Arena, bu yılın şampiyonu NTMR’yi taçlandırdı! TGM26’dan sonra bu güncellemeyle biraz nefes alıp enerji toplarken, şimdiden önümüzdeki haftaya hazırlanıyoruz! Bu yıl size kömür yok. MAĞAZA | GLADIUS OPERANDI SETİ…"
-    },
-    "es": {
-     "baslik": "Actualización 12.6.0",
-     "ozet": "¡INVICTOS! ¡The Arena ha coronado a los campeones de este año, NTMR! Mientras nos tomamos un respiro para recuperar fuerzas tras el TGM26 con esta actualización, ¡ya nos estamos preparando para la próxima semana! Este año no habrá carbón para vosotros. TIENDA | CONJUNTO GLADIUS OPERANDI…"
-    },
-    "pt": {
-     "baslik": "Atualização 12.6.0",
-     "ozet": "INVICTO! A Arena coroou os campeões deste ano: o NTMR! Enquanto descansamos e recuperamos um pouco de energia após o TGM26 com esta atualização, já estamos nos preparando para a próxima semana! Este ano, nada de carvão para vocês. LOJA | CONJUNTO GLADIUS OPERANDI…"
-    },
-    "de": {
-     "baslik": "Update 12.6.0",
-     "ozet": "UNDEFEATED Die Arena hat die diesjährigen Champions, NTMR, gekürt! Während wir uns mit diesem Update erst einmal von TGM26 erholen, bereiten wir uns bereits auf die kommende Woche vor! Dieses Jahr gibt’s keine Kohle für euch. SHOP | GLADIUS OPERANDI SET…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 12.6.0",
-     "ozet": "UNDEFEATED L’Arena a couronné les champions de cette année : NTMR ! Alors que nous prenons le temps de reprendre des forces après le TGM26 avec cette mise à jour, nous nous préparons déjà pour la semaine à venir ! Pas de charbon pour vous cette année. BOUTIQUE | ENSEMBLE GLADIUS OPERANDI…"
-    },
-    "ru": {
-     "baslik": "Обновление 12.6.0",
-     "ozet": "UNDEFEATED The Arena объявила чемпионов этого года — NTMR! Пока мы отдыхаем и восстанавливаем силы после TGM26, готовя это обновление, мы уже настраиваемся на предстоящую неделю! В этом году вам не достанется угля. МАГАЗИН | НАБОР GLADIUS OPERANDI…"
     }
    },
    "ceviri": true

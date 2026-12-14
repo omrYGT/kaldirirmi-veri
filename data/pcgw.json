@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 17,
+  "sayi": 20,
   "tarih": "2026-12-14"
  },
  "oyunlar": {
@@ -2928,6 +2928,10 @@
    "sayfa": "Soulstone Survivors",
    "tarih": "2026-12-07"
   },
+  "2069250": {
+   "bulundu": false,
+   "tarih": "2026-12-14"
+  },
   "2071280": {
    "bulundu": true,
    "motor": "OEngine",
@@ -4809,6 +4813,22 @@
    "sayfa": "Salt and Sanctuary",
    "tarih": "2026-12-07"
   },
+  "2840770": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Snowdrop",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Avatar: Frontiers of Pandora",
+   "tarih": "2026-12-14"
+  },
   "284160": {
    "bulundu": true,
    "motor": "Torque 3D",
@@ -5391,6 +5411,17 @@
    "motor": "Unity",
    "sayfa": "ShellShock Live",
    "tarih": "2026-12-07"
+  },
+  "3274580": {
+   "bulundu": true,
+   "motor": "Empire Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Anno 117: Pax Romana",
+   "tarih": "2026-12-14"
   },
   "3280350": {
    "bulundu": true,

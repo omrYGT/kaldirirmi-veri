@@ -56,6 +56,34 @@
   "yakinlik": 1.014
  },
  {
+  "ayar": "dusuk",
+  "bas": 657,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 5700G",
+  "fps": 377.0,
+  "gpu": "RTX 3050 8GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2357570,
+  "ram": 16.0,
+  "video": "HHvKIoDgYwA",
+  "yakinlik": 2.607
+ },
+ {
+  "ayar": "ultra",
+  "bas": 40,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 5700G",
+  "fps": 151.0,
+  "gpu": "RTX 3050 8GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2357570,
+  "ram": 16.0,
+  "video": "HHvKIoDgYwA",
+  "yakinlik": 1.044
+ },
+ {
   "ayar": "ultra",
   "bas": 1382,
   "cihaz": 3,
