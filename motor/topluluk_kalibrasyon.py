@@ -391,6 +391,10 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
 
 
 REFERANS_KANAL = "UCYcVUqtQ0Bjl_h9qyWu969Q"   # zWORMz Gaming: okumaları videolarla elle doğrulanmış referans
+# Kanalın onayı yalnız bu modellerin okumaları için geçerli (diğer modellerin okumaları kalibrasyona girmez).
+# Benchmark Blitzz (2026-12-15): Lite bu kanalın ekranında 1% LOW'u FPS diye okuyor; gemini-4-hydrogen 5 elle
+# kontrolün hepsinde ±%2 içinde. youtube_fps.py kanalı yalnız bu modellerle (sırayla) okutur.
+KANAL_IZINLI_MODELLER = {"UCAB89lnjc4d84tWcJ3T01gw": ("gemini-4-hydrogen", "gemini-3.8-flash")}
 KANAL_FARK = 0.15            # çakışan ölçümlerde referansa medyan uzaklık bunun altındaysa kanal "dogrulandi"
 KANAL_EN_AZ_CAKISMA = 3      # karar için en az bu kadar oyun + kart + ayar çakışması
 LAPTOP_EN_AZ_CIHAZ = 2       # laptop kanalının topluluk çakışması: o oyun + kart + ayarda en az bu kadar cihaz
@@ -548,7 +552,9 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None):
     for k in olcumler:
         if not isinstance(k, dict):
             continue
-        if (kat and k.get("kanal") in dogru and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+        model_uygun = (k.get("kanal") not in KANAL_IZINLI_MODELLER
+                       or k.get("model") in KANAL_IZINLI_MODELLER[k.get("kanal")])
+        if (kat and k.get("kanal") in dogru and model_uygun and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in AYAR):
             gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],

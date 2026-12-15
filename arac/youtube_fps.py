@@ -123,11 +123,13 @@ KANAL_ISTEM = {
         "'0.1% LOW' line as fps; those go to \"low1\" (1% LOW) or are ignored (0.1% LOW). "),
 }
 # Okuması durdurulan kanallar: hiçbir okuma yolunda (popüler kota, kanal doğrulaması, kapsam sırası) Gemini'ye
-# gönderilmez. Benchmark Blitzz: 2026-12-15 elle kontrolde 5 okumanın hepsi ~%35 düşük (1% LOW okunmuş); kanala özel
-# talimat sınandı, Ömer onaylayana kadar durur.
-OKUMASI_DURDURULAN = {
-    "UCAB89lnjc4d84tWcJ3T01gw": "elle kontrolde okumalar ~%35 düşük çıktı (1% LOW okunuyordu); düzeltme onay bekliyor",
-}
+# gönderilmez ({kanal: neden}). Benchmark Blitzz 2026-12-15'te durduruldu, aynı gün Hydrogen'e geçince açıldı.
+OKUMASI_DURDURULAN = {}
+# Yalnız belirli modellerle okunan kanallar (sırayla; ilki ana, sonraki yedek) ve günlük istek payları. Bu kanallarda
+# okuyucu model (Lite) hiç okumaz; onayları da yalnız bu modellerin okumaları için geçerli (topluluk_kalibrasyon).
+# Benchmark Blitzz: Hydrogen'in günlük 20 isteğinin en fazla 10'u bu kanala, kalanı örneklem kontrolüne.
+KANAL_MODELLER = TK.KANAL_IZINLI_MODELLER
+KANAL_GUNLUK_ISTEK = {"UCAB89lnjc4d84tWcJ3T01gw": 10}
 FHD_NOTU = re.compile(r"\b1920\s*[x×]\s*1080\b", re.I)   # "benchmarked at 1920×1080": etiketsiz bölümler 1080p
 # Kanal türü: listede yoksa "gpu"; CPU karşılaştırma kanalları için "cpu"
 KANAL_TUR = {
@@ -1355,8 +1357,10 @@ def az_temsil_mi(p):
 
 
 def kabul_edilen(k, onayli):
-    """Kalibrasyona girecek türden ölçüm: onaylı kanal, otomatik/onaylı, 1080p, GPU ölçümü."""
+    """Kalibrasyona girecek türden ölçüm: onaylı kanal (kanala model kısıtı varsa izinli modelin okuması),
+    otomatik/onaylı, 1080p, GPU ölçümü."""
     return (k.get("kanal") in onayli and k.get("tur") != "cpu" and k.get("durum") in ("otomatik", "onayli")
+            and (k.get("kanal") not in KANAL_MODELLER or k.get("model") in KANAL_MODELLER[k.get("kanal")])
             and k.get("cozunurluk") == 1080 and k.get("oyun_id") is not None and k.get("gpu") and k.get("ayar"))
 
 
@@ -1956,7 +1960,7 @@ def calistir(adet=3):
     if butce.get("tarih") != kota:
         butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0,
                  "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0, "yeni_nesil": 0,
-                 "gpu_dagilim": {}, "model_istek": {}, "ornek_istek": 0, "kanal_dogrulama": 0}
+                 "gpu_dagilim": {}, "model_istek": {}, "ornek_istek": 0, "kanal_dogrulama": 0, "kanal_istek": {}}
     else:
         for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama", "yeni_nesil", "ornek_istek",
                   "kanal_dogrulama"):
@@ -1964,6 +1968,7 @@ def calistir(adet=3):
         butce.setdefault("populer_oyunlar", [])
         butce.setdefault("gpu_dagilim", {})
         butce.setdefault("model_istek", {})
+        butce.setdefault("kanal_istek", {})
     # Okuyucu (Flash-Lite) + örneklem kontrol modelleri; her modelin günlük sınırı ayrı (MODEL_GUNLUK)
     yt = YouTube(yt_anahtar)
     gem = Gemini(gem_anahtar, istek_hakki=GUNLUK_ISTEK - butce["istek"], zincir=[OKUYUCU_MODEL],
@@ -2029,7 +2034,19 @@ def calistir(adet=3):
         vid = p["vid"]
         if kanal_id in OKUMASI_DURDURULAN:      # hata düzelene kadar bu kanala istek harcanmaz
             return None
-        if kanal_tur != "cpu" and kanal_id in lite_kapali and getattr(gem, "kontrolcular", None):
+        if kanal_id in KANAL_MODELLER and kanal_tur != "cpu":
+            # yalnız izinli modellerle (Lite asla), günlük payı içinde; pay bitince video yarın sürer
+            if kanal_id in kontrol_dolu:
+                return None
+            pay = KANAL_GUNLUK_ISTEK.get(kanal_id)
+            if pay is not None:
+                kalan_pay = pay - butce["kanal_istek"].get(kanal_id, 0)
+                if kalan_pay <= 0:
+                    return None
+                if len(p["gruplar"]) > kalan_pay:
+                    p = {**p, "gruplar": p["gruplar"][:kalan_pay], "kismi": True}
+            p = {**p, "modeller": list(KANAL_MODELLER[kanal_id])}
+        elif kanal_tur != "cpu" and kanal_id in lite_kapali and getattr(gem, "kontrolcular", None):
             # Lite koruması: bu kanal kontrol modelleriyle (3.8 Flash + Hydrogen bütçesi) okunur
             if kanal_id in kontrol_dolu:
                 return None
@@ -2085,6 +2102,8 @@ def calistir(adet=3):
         harcanan_sn = gem.gonderilen - once
         butce["saniye"] += harcanan_sn
         butce["istek"] += gem.istek - once_istek
+        if kanal_id in KANAL_MODELLER:
+            butce["kanal_istek"][kanal_id] = butce["kanal_istek"].get(kanal_id, 0) + gem.istek - once_istek
         if populer:
             butce["populer"] += gem.istek - once_istek
             for oid in sorted(p_oyunlar):
@@ -2458,6 +2477,9 @@ def calistir(adet=3):
     rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)
     rapor += [f"- Okuması durdurulan kanal: {KANALLAR.get(a, a)} — {n}" for a, n in OKUMASI_DURDURULAN.items()
               if a in KANALLAR]
+    rapor += [f"- {KANALLAR.get(a, a)}: yalnız {' / '.join(m)} okur (Lite okumaz); bugün "
+              f"{butce['kanal_istek'].get(a, 0)}/{KANAL_GUNLUK_ISTEK.get(a, '∞')} istek"
+              for a, m in KANAL_MODELLER.items() if a in KANALLAR]
     rapor += [laptop_dogrulama_satiri(d.get("ad", a), d) for a, d in kanallar.items() if d.get("laptop")]
     for a, kd in kanallar.items():
         if kd.get("laptop") and kd.get("durum") == "kontrol":

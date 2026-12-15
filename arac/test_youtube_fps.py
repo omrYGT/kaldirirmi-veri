@@ -964,7 +964,35 @@ class Akis(unittest.TestCase):
         self.assertEqual(gem.istekler, [])
         self.assertNotIn(Y.KANALLAR.get(self.BB, self.BB), [k for k, _ in yt.arama_istekleri])
         self.assertIn("Okuması durdurulan kanal: Benchmark Blitzz — elle kontrol başarısız", self.rapor)
-        self.assertIn("UCAB89lnjc4d84tWcJ3T01gw", GERCEK_DURDURULAN, "gerçek ayar: kanal durdurulmuş")
+        self.assertNotIn("UCAB89lnjc4d84tWcJ3T01gw", GERCEK_DURDURULAN, "gerçek ayar: Hydrogen'le açıldı")
+
+    def test_bb_gercek_ayar_hydrogen_10_istek_ve_elle_onay(self):
+        self.assertEqual(Y.KANAL_MODELLER[self.BB], ("gemini-4-hydrogen", "gemini-3.8-flash"))
+        self.assertEqual(Y.KANAL_GUNLUK_ISTEK[self.BB], 10)
+        self.assertNotIn(Y.OKUYUCU_MODEL, Y.KANAL_MODELLER[self.BB])
+        ayar = Y._oku(os.path.join(Y.KOK, "data", "youtube", "ayar.json"), {})
+        self.assertEqual(ayar["kanallar"][self.BB].get("elle"), "dogrulandi")
+
+    def bb_onayli(self):
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
+            self.BB: {"ad": "Benchmark Blitzz", "durum": "dogrulandi", "elle": "dogrulandi", "laptop": True}}})
+
+    def test_bb_yalniz_izinli_modellerle_okunur_gunluk_pay(self):
+        self.bb_onayli()
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.BB: [["bb"]]}
+        SahteYT.videolar = {"bb": blitzz_video("bb")}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "kanal_istek": {self.BB: 9}})
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.BB: "Benchmark Blitzz"}):
+            _, gem = self.calistir(adet=5)
+            self.assertEqual(gem.kontrol_istekleri, ["bb"], "izinli modellerle (Lite değil)")
+            self.assertEqual(len(gem.istekler), 1, "payda 1 istek kaldı: iki gruptan biri")
+            self.assertEqual({k["model"] for k in self.oku("olcumler", [])}, {"gemini-4-hydrogen"})
+            self.assertNotIn("bb", self.oku("islenen", []), "kalan grup yarın okunur")
+            self.assertEqual(self.oku("butce", {})["kanal_istek"][self.BB], 10)
+            self.assertIn("Benchmark Blitzz: yalnız gemini-4-hydrogen / gemini-3.8-flash okur (Lite okumaz); bugün 10/10",
+                          self.rapor)
+            _, gem = self.calistir(adet=5)       # aynı gün: pay dolu
+            self.assertEqual(gem.istekler, [])
 
     def test_kanala_ozel_talimat_isteme_eklenir(self):
         SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.BB: [["bb"]]}
@@ -1278,6 +1306,34 @@ class LiteKorumasi(unittest.TestCase):
         k = {"fps": 100.0, "kesit": [1, 2]}
         Y.ornek_uygula(k, {"fps": 99.0}, "m", "2026-12-15")
         self.assertEqual(k["ornek_tarih"], "2026-12-15")
+
+
+class KanalModelKisiti(unittest.TestCase):
+    BB, ZW = "UCAB89lnjc4d84tWcJ3T01gw", "UCYcVUqtQ0Bjl_h9qyWu969Q"
+
+    def kayit(self, model, video="v", kanal=None):
+        return {"video": video, "kanal": kanal or self.BB, "bas": 30, "oyun_id": 1091500, "gpu": "RTX 3050 Laptop 4GB",
+                "cpu": "Intel Core i5-11400H", "ram": 16, "cozunurluk": 1080, "ayar": "orta", "olcekleme": "kapali",
+                "fg": False, "rt": False, "dlss5": False, "fps": 60.0, "durum": "otomatik", "model": model}
+
+    def test_lite_okumasi_onayli_kanalda_kabul_edilmez(self):
+        onayli = {self.BB, self.ZW}
+        self.assertFalse(Y.kabul_edilen(self.kayit(Y.OKUYUCU_MODEL), onayli))
+        self.assertTrue(Y.kabul_edilen(self.kayit("gemini-4-hydrogen"), onayli))
+        self.assertTrue(Y.kabul_edilen(self.kayit("gemini-3.8-flash"), onayli))
+        self.assertTrue(Y.kabul_edilen(self.kayit(Y.OKUYUCU_MODEL, kanal=self.ZW), onayli), "kısıt yalnız o kanalda")
+
+    def test_kalibrasyona_yalniz_hydrogen_flash_okumalari_girer(self):
+        import topluluk_kalibrasyon as TK
+        d = tempfile.mkdtemp()
+        olcum, ayar = os.path.join(d, "o.json"), os.path.join(d, "a.json")
+        Y._yaz(olcum, [self.kayit(Y.OKUYUCU_MODEL, "lite"), self.kayit("gemini-4-hydrogen", "hyd"),
+                       self.kayit("gemini-3.8-flash", "fl")])
+        Y._yaz(ayar, {"kalibrasyona_kat": True, "kanallar": {self.BB: {"elle": "dogrulandi", "laptop": True}}})
+        kararlar = {}
+        gruplar = TK.youtube_gruplari(olcum, ayar, kararlar)
+        self.assertEqual(sorted(g["video"] for g in gruplar), ["fl", "hyd"])
+        self.assertEqual(kararlar.get("lite@30"), "diger")
 
 
 class GunlukKapsam(unittest.TestCase):
