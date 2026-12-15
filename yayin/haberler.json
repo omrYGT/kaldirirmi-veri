@@ -3,6 +3,546 @@
  "tarih": "2026-12-15",
  "haberler": [
   {
+   "id": "steam-1851729137134794",
+   "tur": "oyun",
+   "baslik": "16.12.2026 Tarihinde Planlanan Teknik Çalışmalar",
+   "ozet": "Merhaba arkadaşlar, 16 Aralık günü saat 08:00 GMT’den itibaren, Spectre 35 büyük güncellemesinin yayınlanması nedeniyle War Thunder oyun sunucuları erişilemez hale gelebilir! Bu güncellemede hangi içeriklerin geleceğini öğrenmek için geliştirici blogumuzu mutlaka takip edin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134794",
+   "tarih": 1797359036,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/3713377aa411b99ca159ca324acc4103a0e1cf01.png",
+   "diller": {
+    "en": {
+     "baslik": "Planned Technical Works on 16.12.2026",
+     "ozet": "Hey everyone, on December 16th from 08:00 GMT, the War Thunder game servers may be unavailable due to the release of the Spectre 35 major update! Be sure to catch up on what content is coming in this update by looking at our dev…"
+    },
+    "tr": {
+     "baslik": "16.12.2026 Tarihinde Planlanan Teknik Çalışmalar",
+     "ozet": "Merhaba arkadaşlar, 16 Aralık günü saat 08:00 GMT’den itibaren, Spectre 35 büyük güncellemesinin yayınlanması nedeniyle War Thunder oyun sunucuları erişilemez hale gelebilir! Bu güncellemede hangi içeriklerin geleceğini öğrenmek için geliştirici blogumuzu mutlaka takip edin…"
+    },
+    "es": {
+     "baslik": "Trabajos técnicos programados para el 16 de diciembre de 2026",
+     "ozet": "Hola a todos: el 16 de diciembre, a partir de las 08:00 GMT, es posible que los servidores del juego War Thunder no estén disponibles debido al lanzamiento de la gran actualización «Spectre 35». No os perdáis las novedades que trae esta actualización echando un vistazo a nuestro blog de desarrolladores…"
+    },
+    "pt": {
+     "baslik": "Obras técnicas programadas para 16 de dezembro de 2026",
+     "ozet": "Olá a todos! No dia 16 de dezembro, a partir das 08h00 GMT, os servidores do jogo War Thunder poderão ficar indisponíveis devido ao lançamento da grande atualização Spectre 35! Não deixem de conferir quais conteúdos estão por vir nesta atualização acessando o blog dos desenvolvedores…"
+    },
+    "de": {
+     "baslik": "Geplante technische Arbeiten am 16.12.2026",
+     "ozet": "Hallo zusammen, am 16. Dezember ab 08:00 Uhr GMT sind die War Thunder-Spielserver aufgrund der Veröffentlichung des großen Updates „Spectre 35“ möglicherweise nicht erreichbar! Informiert euch unbedingt über die neuen Inhalte dieses Updates in unserem Entwickler-Blog…"
+    },
+    "fr": {
+     "baslik": "Travaux techniques prévus le 16 décembre 2026",
+     "ozet": "Salut à tous, le 16 décembre à partir de 08h00 GMT, les serveurs du jeu War Thunder pourraient être indisponibles en raison de la sortie de la mise à jour majeure « Spectre 35 » ! N’oubliez pas de découvrir le contenu de cette mise à jour en consultant notre blog des développeurs…"
+    },
+    "ru": {
+     "baslik": "Запланированные технические работы 16 декабря 2026 года",
+     "ozet": "Привет всем! 16 декабря с 08:00 по Гринвичу игровые серверы War Thunder могут быть недоступны в связи с выпуском крупного обновления «Spectre 35»! Обязательно ознакомьтесь с информацией о том, какой контент появится в этом обновлении, заглянув в наш блог разработчиков…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137134699",
+   "tur": "oyun",
+   "baslik": "Legacy Boyama Şablonları Paketi DLC'sinin Çıkışı",
+   "ozet": "Euro Truck Simulator 2 için “Legacy Paint Jobs Pack” DLC’sini az önce yayınladığımızı duyurmaktan büyük mutluluk duyuyoruz! İçinde neler olduğuna bir göz atalım. Bu boyama tasarımları, efsanevi ve ikonik tasarımlardan esinlenerek…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134699",
+   "tarih": 1797358207,
+   "kaynak": "Euro Truck Simulator 2",
+   "oyunId": 227300,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4419325/d9a47a885a3194f8f44caed8c395081de4f3a8b7.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Legacy Paint Jobs Pack DLC Release",
+     "ozet": "We are very happy to announce that we have just released the Legacy Paint Jobs Pack DLC for Euro Truck Simulator 2! Let's take a look at what's in store. These paint jobs are inspired by legendary and iconic designs from the…"
+    },
+    "tr": {
+     "baslik": "Legacy Boyama Şablonları Paketi DLC'sinin Çıkışı",
+     "ozet": "Euro Truck Simulator 2 için “Legacy Paint Jobs Pack” DLC’sini az önce yayınladığımızı duyurmaktan büyük mutluluk duyuyoruz! İçinde neler olduğuna bir göz atalım. Bu boyama tasarımları, efsanevi ve ikonik tasarımlardan esinlenerek…"
+    },
+    "es": {
+     "baslik": "Lanzamiento del DLC «Legacy Paint Jobs Pack»",
+     "ozet": "¡Nos alegra mucho anunciar que acabamos de lanzar el DLC «Legacy Paint Jobs Pack» para Euro Truck Simulator 2! Echemos un vistazo a lo que nos espera. Estas pinturas se inspiran en diseños legendarios e icónicos de…"
+    },
+    "pt": {
+     "baslik": "Lançamento do DLC “Legacy Paint Jobs Pack”",
+     "ozet": "Estamos muito felizes em anunciar que acabamos de lançar o DLC “Legacy Paint Jobs Pack” para o Euro Truck Simulator 2! Vamos dar uma olhada no que ele traz. Essas pinturas são inspiradas em designs lendários e icônicos do…"
+    },
+    "de": {
+     "baslik": "Veröffentlichung des DLCs „Legacy Paint Jobs Pack“",
+     "ozet": "Wir freuen uns sehr, euch mitteilen zu können, dass wir soeben den DLC „Legacy Paint Jobs Pack“ für Euro Truck Simulator 2 veröffentlicht haben! Schauen wir uns doch einmal an, was euch erwartet. Diese Lackierungen sind von legendären und kultigen Designs aus der…"
+    },
+    "fr": {
+     "baslik": "Sortie du DLC « Legacy Paint Jobs Pack »",
+     "ozet": "Nous sommes très heureux de vous annoncer que nous venons de sortir le DLC « Legacy Paint Jobs Pack » pour Euro Truck Simulator 2 ! Voyons voir ce qu’il contient. Ces livrées s’inspirent de designs légendaires et emblématiques issus de…"
+    },
+    "ru": {
+     "baslik": "Выход дополнения «Набор классических раскрасок»",
+     "ozet": "Мы с большим удовольствием сообщаем, что только что выпустили дополнение «Legacy Paint Jobs Pack» для игры Euro Truck Simulator 2! Давайте посмотрим, что оно из себя представляет. Эти варианты окраски созданы по мотивам легендарных и культовых дизайнов из…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137134661",
+   "tur": "oyun",
+   "baslik": "BEATBLOCK - ALBÜMÜN TAMAMI ŞİMDİ ÇIKTI!",
+   "ozet": "HABERİN TAM METNİ BURADA. YENİ ŞARKILAR Alaska Sargent’ın “VESSEL COMPLEX (ft. Micah Callari)” şarkısı Bounces atomuna eklendi. TÜM SEVGİMLE BEN SADECE BİR KAPIM / ÖYLEYSE BENİ PARÇA PARÇA AYIR! Filtrelerle boğulmuş…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134661",
+   "tarih": 1797357711,
+   "kaynak": "Beatblock",
+   "oyunId": 3045200,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45069954/3a823a2da849007e922aa624eb2cccebfd4e9bac.png",
+   "diller": {
+    "en": {
+     "baslik": "BEATBLOCK - FULL RELEASE OUT NOW!",
+     "ozet": "THE FULL RELEASE IS HERE. NEW SONGS Alaska Sargent's \" VESSEL COMPLEX (ft. Micah Callari) \" has been added to the Bounces atom. WITH ALL THE AFFECTION I'M MERELY A VESSEL / SO PICK ME APART LITTLE BY LITTLE! Filter-drowned…"
+    },
+    "tr": {
+     "baslik": "BEATBLOCK - ALBÜMÜN TAMAMI ŞİMDİ ÇIKTI!",
+     "ozet": "HABERİN TAM METNİ BURADA. YENİ ŞARKILAR Alaska Sargent’ın “VESSEL COMPLEX (ft. Micah Callari)” şarkısı Bounces atomuna eklendi. TÜM SEVGİMLE BEN SADECE BİR KAPIM / ÖYLEYSE BENİ PARÇA PARÇA AYIR! Filtrelerle boğulmuş…"
+    },
+    "es": {
+     "baslik": "BEATBLOCK: ¡YA ESTÁ DISPONIBLE EL ÁLBUM COMPLETO!",
+     "ozet": "AQUÍ TIENES EL COMUNICADO COMPLETO. NUEVAS CANCIONES: «VESSEL COMPLEX (con Micah Callari)», de Alaska Sargent, se ha añadido al atom de Bounces. CON TODO EL CARIÑO, NO SOY MÁS QUE UN RECIPIENTE / ¡ASÍ QUE DESMONTAME POCO A POCO! Ahogado por los filtros…"
+    },
+    "pt": {
+     "baslik": "BEATBLOCK – LANÇAMENTO COMPLETO JÁ DISPONÍVEL!",
+     "ozet": "O COMUNICADO COMPLETO ESTÁ AQUI. NOVAS MÚSICAS A faixa “VESSEL COMPLEX (ft. Micah Callari)” de Alaska Sargent foi adicionada ao atom do Bounces. COM TODO O CARINHO, SOU APENAS UM RECIPIENTE / ENTÃO ME DESMEMBRE POUCO A POUCO! Afogada em filtros…"
+    },
+    "de": {
+     "baslik": "BEATBLOCK – DAS KOMPLETTE ALBUM IST JETZT ERHÄLTLICH!",
+     "ozet": "DIE VOLLSTÄNDIGE PRESSEMITTEILUNG FINDET IHR HIER. NEUE SONGS Alaska Sargents „VESSEL COMPLEX (ft. Micah Callari)“ wurde zum Bounces-Atom hinzugefügt. MIT ALLER ZUNEIGUNG BIN ICH NUR EIN GEFÄSS / Also zerlege mich Stück für Stück! Von Filtern überlagert…"
+    },
+    "fr": {
+     "baslik": "BEATBLOCK - L'ALBUM COMPLET EST MAINTENANT DISPONIBLE !",
+     "ozet": "LE COMMUNIQUÉ COMPLET EST DISPONIBLE ICI. NOUVELLES CHANSONS Le titre « VESSEL COMPLEX (ft. Micah Callari) » d’Alaska Sargent a été ajouté à l’atome Bounces. AVEC TOUTE MON AFFECTION, JE NE SUIS QU’UN RÉCIPIENT / ALORS DÉMANTELLE-MOI PETIT À PETIT ! Noyé sous les filtres…"
+    },
+    "ru": {
+     "baslik": "BEATBLOCK — ПОЛНЫЙ АЛЬБОМ УЖЕ В ПРОДАЖЕ!",
+     "ozet": "ПОЛНЫЙ ТЕКСТ РЕЛИЗА МОЖНО НАЙТИ ЗДЕСЬ. НОВЫЕ ПЕСНИ Песня Аляски Сарджент «VESSEL COMPLEX (при участии Мики Каллари)» добавлена в атом Bounces. СО ВСЕЙ ЛЮБОВЬЮ Я ПРОСТО СОСУД / ТАК ЧТО РАЗБИВАЙ МЕНЯ НА ЧАСТИ ПО МАЛЕНЬКИМ! Заглушенная фильтрами…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137134552",
+   "tur": "oyun",
+   "baslik": "Warframe: Tau Resmi Film Müziği",
+   "ozet": "Şimdiye kadarki en kapsamlı güncellememizi keşfetmeye hazırsınız; uzak Tau Sistemi’nin ikiz güneşleri arasında yer alan yeni bir Yıldız Haritası seti açılıyor — ilk durak, halka şeklindeki Fornax şehri. Bu sert, noir temalı Sentient dünyası ilham kaynağı oldu…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134552",
+   "tarih": 1797356238,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/230410/1a3e7c2a05ce4e5cad5ac4c7e858cf5b0934704e/header.jpg?t=1794847104",
+   "diller": {
+    "en": {
+     "baslik": "Warframe: Tau Official Soundtrack",
+     "ozet": "Our most expansive update ever is now yours to explore, opening up a new Star Chart set among the twin suns of the distant Tau System — beginning with the ring city of Fornax. This gritty, noir-themed Sentient world inspired…"
+    },
+    "tr": {
+     "baslik": "Warframe: Tau Resmi Film Müziği",
+     "ozet": "Şimdiye kadarki en kapsamlı güncellememizi keşfetmeye hazırsınız; uzak Tau Sistemi’nin ikiz güneşleri arasında yer alan yeni bir Yıldız Haritası seti açılıyor — ilk durak, halka şeklindeki Fornax şehri. Bu sert, noir temalı Sentient dünyası ilham kaynağı oldu…"
+    },
+    "es": {
+     "baslik": "Warframe: Banda sonora oficial de Tau",
+     "ozet": "Ya puedes explorar nuestra actualización más ambiciosa hasta la fecha, que te abre las puertas a un nuevo mapa estelar situado entre los soles gemelos del lejano sistema Tau, comenzando por la ciudad-anillo de Fornax. Este mundo sensible, de temática noir y ambiente crudo, se inspira en…"
+    },
+    "pt": {
+     "baslik": "Warframe: Trilha Sonora Oficial de Tau",
+     "ozet": "Nossa maior atualização de todos os tempos já está disponível para você explorar, revelando um novo Mapa Estelar situado entre os sóis gêmeos do distante Sistema Tau — começando pela cidade-anel de Fornax. Este mundo sentiente, com um estilo sombrio e tema noir, inspirou…"
+    },
+    "de": {
+     "baslik": "Warframe: Offizieller Soundtrack zu „Tau“",
+     "ozet": "Unser bisher umfangreichstes Update wartet nun darauf, von euch erkundet zu werden. Es eröffnet eine neue Sternenkarte, die zwischen den Zwillingssonnen des fernen Tau-Systems angesiedelt ist – beginnend mit der Ringstadt Fornax. Diese düstere, im Noir-Stil gehaltene Welt der Sentients wurde inspiriert von…"
+    },
+    "fr": {
+     "baslik": "Warframe : Bande originale officielle de Tau",
+     "ozet": "Notre plus grande mise à jour à ce jour s'offre désormais à vous : découvrez une nouvelle carte stellaire située entre les soleils jumeaux du lointain système Tau, à commencer par la ville-anneau de Fornax. Ce monde sentient, à l'ambiance sombre et au style noir, s'inspire…"
+    },
+    "ru": {
+     "baslik": "Warframe: Официальный саундтрек «Tau»",
+     "ozet": "Теперь вы можете исследовать наше самое масштабное обновление за всю историю игры, которое открывает новую звезную карту, расположенную среди двойных солнц далекой системы Тау — начиная с кольцевого города Форнакс. Этот суровый, выполненный в стиле нуар мир с разумными обитателями вдохновил…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137134359",
+   "tur": "oyun",
+   "baslik": "Rocket League S25 Güncelleme Notları v2.80",
+   "ozet": "Sürüm: Rocket League 2.80 Planlanan Çıkış Tarihi: Sezon Başlangıcı - 14 Aralık 2026, saat 09:00 PT / 17:00 UTC BU SEZONUN YENİLİKLERİ Havada Hedefler: Oyunun içinde kalarak bir dizi halkadan uçarak geçmenizi gerektiren yeni bir Serbest Oyun modu…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134359",
+   "tarih": 1797353796,
+   "kaynak": "Rocket League",
+   "oyunId": 252950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/3abd9ab079c8896a4762dbe34a853d89b7f704df/header_alt_assets_17.jpg?t=1791210513",
+   "diller": {
+    "en": {
+     "baslik": "Rocket League S25 Patch Notes v2.80",
+     "ozet": "Version: Rocket League 2.80 Scheduled Release: Season Start - December 14, 2026 @ 9am PT / 5pm UTC NEW THIS SEASON Aerial Targets: A new Free Play mode that challenges you to fly through a sequence of rings while staying in the…"
+    },
+    "tr": {
+     "baslik": "Rocket League S25 Güncelleme Notları v2.80",
+     "ozet": "Sürüm: Rocket League 2.80 Planlanan Çıkış Tarihi: Sezon Başlangıcı - 14 Aralık 2026, saat 09:00 PT / 17:00 UTC BU SEZONUN YENİLİKLERİ Havada Hedefler: Oyunun içinde kalarak bir dizi halkadan uçarak geçmenizi gerektiren yeni bir Serbest Oyun modu…"
+    },
+    "es": {
+     "baslik": "Notas del parche de la temporada 25 de Rocket League, versión 2.80",
+     "ozet": "Versión: Rocket League 2.80. Fecha prevista de lanzamiento: inicio de la temporada — 14 de diciembre de 2026 a las 9:00 h PT / 17:00 h UTC. NOVEDADES DE ESTA TEMPORADA: «Aerial Targets»: un nuevo modo de juego libre en el que tendrás que atravesar una secuencia de aros mientras te mantienes dentro de…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização da 25ª temporada do Rocket League, versão 2.80",
+     "ozet": "Versão: Rocket League 2.80 Lançamento previsto: Início da temporada – 14 de dezembro de 2026 às 9h (horário do Pacífico) / 17h (UTC) NOVIDADES DESTA TEMPORADA Alvos aéreos: Um novo modo de Jogo Livre que desafia você a voar por uma sequência de anéis enquanto permanece na…"
+    },
+    "de": {
+     "baslik": "Rocket League S25 – Patch-Hinweise v2.80",
+     "ozet": "Version: Rocket League 2.80 Geplanter Veröffentlichungstermin: Saisonstart – 14. Dezember 2026 um 9:00 Uhr PT / 17:00 Uhr UTC NEU IN DIESER SAISON „Aerial Targets“: Ein neuer Free-Play-Modus, in dem ihr durch eine Abfolge von Ringen fliegen müsst, während ihr im…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de Rocket League S25 v2.80",
+     "ozet": "Version : Rocket League 2.80 Date de sortie prévue : début de la saison – 14 décembre 2026 à 9 h (heure du Pacifique) / 17 h (UTC) NOUVEAUTÉ DE LA SAISON « Cibles aériennes » : un nouveau mode « Jeu libre » qui vous met au défi de traverser une série d'anneaux tout en restant dans…"
+    },
+    "ru": {
+     "baslik": "Информация об обновлении Rocket League, 25-й сезон, версия 2.80",
+     "ozet": "Версия: Rocket League 2.80 Планируемая дата выпуска: начало сезона — 14 декабря 2026 г. в 9:00 по тихоокеанскому времени / 17:00 по UTC НОВИНКИ ЭТОГО СЕЗОНА «Воздушные мишени»: новый режим «Свободная игра», в котором вам предстоит пролететь через серию колец, оставаясь в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137134348",
+   "tur": "oyun",
+   "baslik": "Rocket League 25. Sezonu Efsaneleri Kutluyor",
+   "ozet": "25. Sezon, Rocket League’i oluşturan efsaneleri kutluyor: oyuncuları, unutulmaz anları ve topluluğu. 25. Sezon Rocket Pass çıktı. 18 Mart’a kadar geçerli. Yeni Onur Listesi: Rocket League’in en büyük isimleri artık bir…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134348",
+   "tarih": 1797353603,
+   "kaynak": "Rocket League",
+   "oyunId": 252950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://cms-assets.unrealengine.com/cmkr1i7c9047e07n0es5291ez/cmxi551eqasx307o9g8l7ym0b",
+   "diller": {
+    "en": {
+     "baslik": "Rocket League Season 25 Celebrates the Legends",
+     "ozet": "Season 25 celebrates the Legends: the players, the plays, and the community that built Rocket League. The Season 25 Rocket Pass has arrived. It’s available until March 18. New Hall of Fame Rocket League's greatest now have a…"
+    },
+    "tr": {
+     "baslik": "Rocket League 25. Sezonu Efsaneleri Kutluyor",
+     "ozet": "25. Sezon, Rocket League’i oluşturan efsaneleri kutluyor: oyuncuları, unutulmaz anları ve topluluğu. 25. Sezon Rocket Pass çıktı. 18 Mart’a kadar geçerli. Yeni Onur Listesi: Rocket League’in en büyük isimleri artık bir…"
+    },
+    "es": {
+     "baslik": "La temporada 25 de Rocket League rinde homenaje a las leyendas",
+     "ozet": "La temporada 25 rinde homenaje a las leyendas: los jugadores, las jugadas y la comunidad que ha hecho posible Rocket League. Ya está aquí el Rocket Pass de la temporada 25. Estará disponible hasta el 18 de marzo. Los nuevos miembros del Salón de la Fama de Rocket League, los mejores de la historia del juego, ahora tienen un…"
+    },
+    "pt": {
+     "baslik": "A 25ª temporada do Rocket League celebra as lendas",
+     "ozet": "A 25ª temporada celebra as Lendas: os jogadores, as jogadas e a comunidade que construiu o Rocket League. O Rocket Pass da 25ª temporada já chegou. Ele estará disponível até 18 de março. O novo Hall da Fama dos maiores nomes do Rocket League agora tem um…"
+    },
+    "de": {
+     "baslik": "Rocket League, Saison 25: Eine Hommage an die Legenden",
+     "ozet": "In Saison 25 werden die Legenden gefeiert: die Spieler, die Spielzüge und die Community, die Rocket League aufgebaut hat. Der Rocket Pass für Saison 25 ist da. Er ist bis zum 18. März erhältlich. Neue Hall of Fame: Die Größten von Rocket League haben nun eine…"
+    },
+    "fr": {
+     "baslik": "La saison 25 de Rocket League rend hommage aux légendes",
+     "ozet": "La saison 25 rend hommage aux légendes : les joueurs, les actions de jeu et la communauté qui ont fait de Rocket League ce qu’il est aujourd’hui. Le Rocket Pass de la saison 25 est désormais disponible. Il le restera jusqu’au 18 mars. Nouveau Panthéon : les plus grands noms de Rocket League ont désormais leur…"
+    },
+    "ru": {
+     "baslik": "25-й сезон Rocket League посвящён легендам",
+     "ozet": "25-й сезон посвящён легендам: игрокам, ярким моментам и сообществу, которое создало Rocket League. Rocket Pass 25-го сезона уже доступен. Он будет доступен до 18 марта. Новые члены Зала славы — величайшие игроки Rocket League теперь имеют…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137134235",
+   "tur": "oyun",
+   "baslik": "Fair Play: Aralık 2026",
+   "ozet": "Bildirimleriniz ve hile önleme sistemlerimiz, hilecilere karşı mücadelemizde bize yardımcı olmaya devam ediyor. Her zamanki gibi, son Fair Play etkinliğinden bu yana uygulanan yasaklarla ilgili bilgileri paylaşıyoruz. War Thunder’ı hilecilerden arındırmaya yardımcı olmak istiyorsanız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134235",
+   "tarih": 1797352288,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/dbfee5603f9da529f0681f3dee3558ea220f997d.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Fair Play: December 2026",
+     "ozet": "Your reports and our anti-cheat systems continue to help us in the fight against cheaters. As is tradition, we’re sharing information about the bans issued since last Fair Play . If you want to help rid War Thunder of cheaters…"
+    },
+    "tr": {
+     "baslik": "Fair Play: Aralık 2026",
+     "ozet": "Bildirimleriniz ve hile önleme sistemlerimiz, hilecilere karşı mücadelemizde bize yardımcı olmaya devam ediyor. Her zamanki gibi, son Fair Play etkinliğinden bu yana uygulanan yasaklarla ilgili bilgileri paylaşıyoruz. War Thunder’ı hilecilerden arındırmaya yardımcı olmak istiyorsanız…"
+    },
+    "es": {
+     "baslik": "Fair Play: diciembre de 2026",
+     "ozet": "Vuestras denuncias y nuestros sistemas antitrampas siguen ayudándonos en la lucha contra los tramposos. Como es habitual, compartimos información sobre las sanciones impuestas desde la última edición de Fair Play. Si quieres ayudar a librar a War Thunder de los tramposos…"
+    },
+    "pt": {
+     "baslik": "Fair Play: dezembro de 2026",
+     "ozet": "Suas denúncias e nossos sistemas antitrapaça continuam nos ajudando na luta contra os trapaceiros. Como já é tradição, estamos compartilhando informações sobre os banimentos aplicados desde a última edição do Fair Play. Se você quiser ajudar a livrar o War Thunder dos trapaceiros…"
+    },
+    "de": {
+     "baslik": "Fair Play: Dezember 2026",
+     "ozet": "Eure Meldungen und unsere Anti-Cheat-Systeme helfen uns weiterhin im Kampf gegen Cheater. Wie schon seit jeher informieren wir euch über die Sperren, die seit dem letzten Fair-Play-Bericht verhängt wurden. Wenn ihr dabei helfen wollt, War Thunder von Cheatern zu befreien …"
+    },
+    "fr": {
+     "baslik": "Fair Play : décembre 2026",
+     "ozet": "Vos signalements et nos systèmes anti-triche continuent de nous aider à lutter contre les tricheurs. Comme à l'accoutumée, nous vous communiquons les informations relatives aux suspensions prononcées depuis le dernier Fair Play. Si vous souhaitez contribuer à débarrasser War Thunder des tricheurs…"
+    },
+    "ru": {
+     "baslik": "«Честная игра»: декабрь 2026 года",
+     "ozet": "Ваши сообщения и наши системы защиты от читерства по-прежнему помогают нам в борьбе с читерами. По традиции мы публикуем информацию о банах, наложенных с момента выхода последнего выпуска «Fair Play». Если вы хотите помочь избавить War Thunder от читеров…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137134217",
+   "tur": "oyun",
+   "baslik": "Battlefield Topluluk Anketi – Frozen Aces",
+   "ozet": "Geri bildirimleriniz Battlefield’ın şekillenmesine katkıda bulunuyor. Bir başka Topluluk Anketi’nin zamanı geldi; bu seferki anket, en son güncelleme olan Frozen Aces ile ilgili deneyimlerinize odaklanıyor. Anketi doldurmak yaklaşık 5 dakika sürer ve katılımcılar ilk gelen ilk alır esasına göre kabul edilmektedir…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134217",
+   "tarih": 1797351883,
+   "kaynak": "Battlefield 6",
+   "oyunId": 2807960,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/c12d12ce3c7d217398d3fcad77427bfc9d57c570/header.jpg?t=1794834044",
+   "diller": {
+    "en": {
+     "baslik": "Battlefield Community Survey – Frozen Aces",
+     "ozet": "Your feedback helps shape Battlefield. It's time for another Community Survey, this time focused on your experience with the latest beat, Frozen Aces. It takes around 5 minutes to complete, with spots available on a first-come…"
+    },
+    "tr": {
+     "baslik": "Battlefield Topluluk Anketi – Frozen Aces",
+     "ozet": "Geri bildirimleriniz Battlefield’ın şekillenmesine katkıda bulunuyor. Bir başka Topluluk Anketi’nin zamanı geldi; bu seferki anket, en son güncelleme olan Frozen Aces ile ilgili deneyimlerinize odaklanıyor. Anketi doldurmak yaklaşık 5 dakika sürer ve katılımcılar ilk gelen ilk alır esasına göre kabul edilmektedir…"
+    },
+    "es": {
+     "baslik": "Encuesta a la comunidad de Battlefield – Frozen Aces",
+     "ozet": "Vuestros comentarios ayudan a dar forma a Battlefield. Es hora de realizar otra encuesta a la comunidad, centrada en esta ocasión en vuestra experiencia con la última actualización, «Frozen Aces». Tardaréis unos 5 minutos en completarla, y las plazas están disponibles por orden de llegada…"
+    },
+    "pt": {
+     "baslik": "Pesquisa com a comunidade do Battlefield – Frozen Aces",
+     "ozet": "Seus comentários ajudam a moldar o Battlefield. É hora de mais uma Pesquisa da Comunidade, desta vez focada na sua experiência com a última atualização, Frozen Aces. Leva cerca de 5 minutos para ser preenchida, com vagas disponíveis por ordem de chegada…"
+    },
+    "de": {
+     "baslik": "Battlefield-Community-Umfrage – Frozen Aces",
+     "ozet": "Euer Feedback trägt dazu bei, Battlefield weiterzuentwickeln. Es ist wieder Zeit für eine Community-Umfrage, die sich diesmal auf eure Erfahrungen mit dem neuesten Update „Frozen Aces“ konzentriert. Das Ausfüllen dauert etwa 5 Minuten, und die Plätze werden in der Reihenfolge der Anmeldungen vergeben…"
+    },
+    "fr": {
+     "baslik": "Enquête auprès de la communauté Battlefield – Frozen Aces",
+     "ozet": "Vos commentaires contribuent à façonner Battlefield. C'est l'heure d'un nouveau sondage communautaire, consacré cette fois-ci à votre expérience avec la dernière mise à jour, « Frozen Aces ». Il faut environ 5 minutes pour y répondre, et les places sont attribuées selon le principe du « premier arrivé, premier servi »…"
+    },
+    "ru": {
+     "baslik": "Опрос сообщества Battlefield – «Замерзшие асы»",
+     "ozet": "Ваши отзывы помогают совершенствовать Battlefield. Пришло время для очередного опроса сообщества, который на этот раз посвящён вашему опыту игры в последнем обновлении — «Frozen Aces». Заполнение анкеты займет около 5 минут, а места распределяются в порядке очереди…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137133967",
+   "tur": "oyun",
+   "baslik": "Mutlu Cehennem Bayramı! 1.1.0",
+   "ozet": "Mutlu Noeller, Sulferers! Noel, SULFUR’a geldi! Sezon etkinliklerini, Noel temalı odaları, yeni silahları ve bazı şenlikli sürprizleri keşfedin. Noel ağacınızın altında, bir tanesinin resmedildiği bir parça kömür olup olmadığına mutlaka bakın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133967",
+   "tarih": 1797349085,
+   "kaynak": "SULFUR",
+   "oyunId": 2124120,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/43531514/72925c71debdf03347033945d05880764f6ef64b.png",
+   "diller": {
+    "en": {
+     "baslik": "Happy Helliday! 1.1.0",
+     "ozet": "Merry Christmas, Sulferers! Christmas has come to SULFUR! Discover seasonal events, Christmas-themed rooms, new weapons and some festive treats. Make sure to check under your Christmas tree for a lump of coal, illustrated by one…"
+    },
+    "tr": {
+     "baslik": "Mutlu Cehennem Bayramı! 1.1.0",
+     "ozet": "Mutlu Noeller, Sulferers! Noel, SULFUR’a geldi! Sezon etkinliklerini, Noel temalı odaları, yeni silahları ve bazı şenlikli sürprizleri keşfedin. Noel ağacınızın altında, bir tanesinin resmedildiği bir parça kömür olup olmadığına mutlaka bakın…"
+    },
+    "es": {
+     "baslik": "¡Feliz Helliday! 1.1.0",
+     "ozet": "¡Feliz Navidad, Sulferers! ¡La Navidad ha llegado a SULFUR! Descubre eventos de temporada, salas con temática navideña, nuevas armas y algunas sorpresas festivas. No te olvides de mirar debajo del árbol de Navidad por si hay un trozo de carbón, ilustrado por uno…"
+    },
+    "pt": {
+     "baslik": "Feliz Helliday! 1.1.0",
+     "ozet": "Feliz Natal, Sulferers! O Natal chegou ao SULFUR! Descubra eventos sazonais, salas com tema natalino, novas armas e algumas surpresas festivas. Não se esqueça de dar uma olhada embaixo da sua árvore de Natal para ver se tem um pedaço de carvão, ilustrado por um…"
+    },
+    "de": {
+     "baslik": "Frohe Höllenfeiertage! 1.1.0",
+     "ozet": "Frohe Weihnachten, Sulferer! Weihnachten ist in SULFUR angekommen! Entdeckt weihnachtliche Events, Räume im Weihnachtsstil, neue Waffen und einige festliche Leckereien. Schaut unbedingt unter eurem Weihnachtsbaum nach, ob dort vielleicht ein Stück Kohle liegt, illustriert von einem…"
+    },
+    "fr": {
+     "baslik": "Joyeuses « Hellidays » ! 1.1.0",
+     "ozet": "Joyeux Noël, chers Sulferers ! Noël est arrivé à SULFUR ! Découvrez des événements de saison, des salles sur le thème de Noël, de nouvelles armes et quelques surprises festives. N’oubliez pas de jeter un œil sous votre sapin pour voir s’il n’y a pas un morceau de charbon, illustré par un…"
+    },
+    "ru": {
+     "baslik": "Счастливого Хэллидея! 1.1.0",
+     "ozet": "С Рождеством, жители SULFUR! Рождество пришло в SULFUR! Откройте для себя праздничные мероприятия, комнаты в рождественском стиле, новое оружие и несколько праздничных сюрпризов. Не забудьте заглянуть под свою рождественскую ёлку — там вас может ждать кусок угля, изображённый в виде…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137133800",
+   "tur": "oyun",
+   "baslik": "\"Freeze For All\" Geri Döndü",
+   "ozet": "FREEZE FOR ALL RETURNS “Freeze For All” geri döndü ve oyuncuları donmuş Arktik Atölyesi’nde geçen, 8 oyunculu yoğun bir “herkes herkese karşı” mücadelenin içine çekiyor. Her rakibe karşı hayatta kalmak için savaşın, üstünlük sağlamak için Donmuş Ruhlar toplayın ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133800",
+   "tarih": 1797346856,
+   "kaynak": "Tom Clancy's Rainbow Six Siege",
+   "oyunId": 359550,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/8328525/837542435d8bca3bc9bd92cc3f25517ece69b872.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Freeze For All Is Back",
+     "ozet": "FREEZE FOR ALL RETURNS Freeze For All is back, bringing players into an intense 8-player free-for-all set in the frozen Arctic Workshop. Fight for survival against every opponent, collect Frozen Souls to gain the upper hand, and…"
+    },
+    "tr": {
+     "baslik": "\"Freeze For All\" Geri Döndü",
+     "ozet": "FREEZE FOR ALL RETURNS “Freeze For All” geri döndü ve oyuncuları donmuş Arktik Atölyesi’nde geçen, 8 oyunculu yoğun bir “herkes herkese karşı” mücadelenin içine çekiyor. Her rakibe karşı hayatta kalmak için savaşın, üstünlük sağlamak için Donmuş Ruhlar toplayın ve…"
+    },
+    "es": {
+     "baslik": "Vuelve «Freeze For All»",
+     "ozet": "FREEZE FOR ALL RETURNS Vuelve «Freeze For All», que sumerge a los jugadores en una intensa batalla de todos contra todos para 8 jugadores ambientada en el helado «Arctic Workshop». Lucha por la supervivencia contra todos tus oponentes, recoge «Almas heladas» para ganar ventaja y…"
+    },
+    "pt": {
+     "baslik": "O “Freeze For All” está de volta",
+     "ozet": "FREEZE FOR ALL RETORNA O “Freeze For All” está de volta, levando os jogadores a uma intensa batalha todos contra todos com 8 participantes, ambientada na gelada Oficina do Ártico. Lute pela sobrevivência contra todos os adversários, colete Almas Congeladas para ganhar vantagem e…"
+    },
+    "de": {
+     "baslik": "„Freeze For All“ ist zurück",
+     "ozet": "FREEZE FOR ALL RETURNS „Freeze For All“ ist zurück und versetzt die Spieler in einen intensiven 8-Spieler-Kampf aller gegen alle, der in der eisigen Arktis-Werkstatt stattfindet. Kämpft ums Überleben gegen jeden Gegner, sammelt „Frozen Souls“, um die Oberhand zu gewinnen, und…"
+    },
+    "fr": {
+     "baslik": "« Freeze For All » est de retour",
+     "ozet": "FREEZE FOR ALL RETURNS « Freeze For All » est de retour et plonge les joueurs dans un intense combat à 8 joueurs en mode « chacun pour soi » qui se déroule dans l’Atelier arctique gelé. Battez-vous pour survivre face à tous vos adversaires, récupérez des Âmes gelées pour prendre le dessus, et…"
+    },
+    "ru": {
+     "baslik": "«Freeze For All» возвращается",
+     "ozet": "FREEZE FOR ALL RETURNS — «Freeze For All» возвращается, предлагая игрокам принять участие в напряжённом сражении «все против всех» с участием 8 игроков, которое разворачивается в замерзшей Арктической мастерской. Сражайтесь за выживание против всех соперников, собирайте «Замерзшие души», чтобы получить преимущество, и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137133652",
+   "tur": "oyun",
+   "baslik": "FM27 Güncellemesi 27.2.1 Değişiklik Listesi",
+   "ozet": "FM27 Güncelleme 27.2.1 Değişiklik Listesi Merhaba arkadaşlar, umarım her şey yolundadır. FM27 için küçük bir güncelleme şu anda yayılmaya başlandı. Her zamanki gibi, 27.2.1 güncellemesinin tüm sistemlere yayılması için biraz zaman tanıyın ve platformdan çıkış yapıp tekrar giriş yapmayı deneyin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133652",
+   "tarih": 1797344085,
+   "kaynak": "Football Manager 27",
+   "oyunId": 4530370,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46407636/d56df351f1211c66739bf755ff5e3a4d062ee763.jpg",
+   "diller": {
+    "en": {
+     "baslik": "FM27 Update 27.2.1 Changelist",
+     "ozet": "FM27 Update 27.2.1 Changelist Hey everyone, hope you're doing well, A minor update for FM27 is now rolling out. As always, please allow time for Update 27.2.1 to propagate and consider logging out and back into your platform…"
+    },
+    "tr": {
+     "baslik": "FM27 Güncellemesi 27.2.1 Değişiklik Listesi",
+     "ozet": "FM27 Güncelleme 27.2.1 Değişiklik Listesi Merhaba arkadaşlar, umarım her şey yolundadır. FM27 için küçük bir güncelleme şu anda yayılmaya başlandı. Her zamanki gibi, 27.2.1 güncellemesinin tüm sistemlere yayılması için biraz zaman tanıyın ve platformdan çıkış yapıp tekrar giriş yapmayı deneyin…"
+    },
+    "es": {
+     "baslik": "FM27, actualización 27.2.1: Lista de cambios",
+     "ozet": "FM27 Actualización 27.2.1: Lista de cambios Hola a todos, espero que estéis bien. Ya se está implementando una pequeña actualización para FM27. Como siempre, esperad un rato a que la actualización 27.2.1 se aplique por completo y considerad la posibilidad de cerrar sesión y volver a iniciar sesión en vuestra plataforma…"
+    },
+    "pt": {
+     "baslik": "FM27 Atualização 27.2.1 Lista de alterações",
+     "ozet": "FM27 Atualização 27.2.1 Lista de alterações Olá a todos, espero que estejam bem. Uma pequena atualização para o FM27 está sendo lançada neste momento. Como sempre, aguardem um pouco até que a Atualização 27.2.1 seja aplicada e considerem sair e entrar novamente na plataforma…"
+    },
+    "de": {
+     "baslik": "FM27 Update 27.2.1 – Liste der Änderungen",
+     "ozet": "FM27 Update 27.2.1 – Liste der Änderungen Hallo zusammen, ich hoffe, es geht euch gut. Ein kleines Update für FM27 wird gerade ausgerollt. Wie immer bitten wir euch, etwas Geduld zu haben, bis das Update 27.2.1 vollständig ausgerollt ist, und gegebenenfalls euch von der Plattform abzumelden und wieder anzumelden…"
+    },
+    "fr": {
+     "baslik": "FM27 Mise à jour 27.2.1 Liste des modifications",
+     "ozet": "FM27 Mise à jour 27.2.1 Liste des modifications Bonjour à tous, j'espère que vous allez bien. Une mise à jour mineure pour FM27 est en cours de déploiement. Comme toujours, veuillez patienter le temps que la mise à jour 27.2.1 se propage et pensez à vous déconnecter puis à vous reconnecter à votre plateforme…"
+    },
+    "ru": {
+     "baslik": "FM27, обновление 27.2.1: список изменений",
+     "ozet": "FM27, обновление 27.2.1: список изменений. Привет всем, надеюсь, у вас всё хорошо. Сейчас происходит развертывание небольшого обновления для FM27. Как всегда, пожалуйста, подождите некоторое время, пока обновление 27.2.1 полностью распространится, и попробуйте выйти из системы и снова войти в платформу…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137133407",
+   "tur": "oyun",
+   "baslik": "Sevgili vatandaşlar, Emeria’nın Özgürlük Ateşi’ni dalgalandırmak için yardımınıza ihtiyacı var!",
+   "ozet": "Tüm sektörlerin dikkatine! Süper Dünya için üzerinize düşeni yapma zamanı geldi! Cyborg Lejyonu, Emeria’yı hedef aldı ve Helldivers’ın görevi, savunma hattını korumak. Ancak yardımınıza ihtiyacımız var. Süper Dünya’nın tüm vatandaşları ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133407",
+   "tarih": 1797339617,
+   "kaynak": "HELLDIVERS 2",
+   "oyunId": 553850,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/850e2f9e5bb15c5706bb9a1edc832f4f782e8be5/header.jpg?t=1793395133",
+   "diller": {
+    "en": {
+     "baslik": "Citizens, Emeria needs your help to fly the Flame of Freedom!",
+     "ozet": "Attention, all sectors! It’s time to do your part for Super Earth! The Cyborg Legion has set its sights on Emeria and the Helldivers are tasked with holding the line. But we need your help. All citizens of Super Earth and…"
+    },
+    "tr": {
+     "baslik": "Sevgili vatandaşlar, Emeria’nın Özgürlük Ateşi’ni dalgalandırmak için yardımınıza ihtiyacı var!",
+     "ozet": "Tüm sektörlerin dikkatine! Süper Dünya için üzerinize düşeni yapma zamanı geldi! Cyborg Lejyonu, Emeria’yı hedef aldı ve Helldivers’ın görevi, savunma hattını korumak. Ancak yardımınıza ihtiyacımız var. Süper Dünya’nın tüm vatandaşları ve…"
+    },
+    "es": {
+     "baslik": "¡Ciudadanos, Emeria necesita vuestra ayuda para hacer ondear la Llama de la Libertad!",
+     "ozet": "¡Atención, todos los sectores! ¡Es hora de aportar vuestro granito de arena por Super Earth! La Legión Cyborg ha puesto sus miras en Emeria y los Helldivers tienen la misión de mantener la línea de defensa. Pero necesitamos vuestra ayuda. Todos los ciudadanos de Super Earth y…"
+    },
+    "pt": {
+     "baslik": "Cidadãos, Emeria precisa da ajuda de vocês para hastear a Chama da Liberdade!",
+     "ozet": "Atenção, todos os setores! É hora de fazer sua parte pela Super Terra! A Legião dos Ciborgues tem Emeria na mira, e os Helldivers foram encarregados de defender a linha de frente. Mas precisamos da sua ajuda. Todos os cidadãos da Super Terra e…"
+    },
+    "de": {
+     "baslik": "Liebe Bürger, Emeria braucht eure Hilfe, um die „Flamme der Freiheit“ in die Höhe zu tragen!",
+     "ozet": "Achtung, alle Sektoren! Es ist an der Zeit, euren Beitrag für Super Earth zu leisten! Die Cyborg-Legion hat es auf Emeria abgesehen, und die Helldivers haben die Aufgabe, die Stellung zu halten. Aber wir brauchen eure Hilfe. Alle Bürger von Super Earth und…"
+    },
+    "fr": {
+     "baslik": "Chers citoyens, Emeria a besoin de votre aide pour faire flotter la Flamme de la Liberté !",
+     "ozet": "Attention, à tous les secteurs ! Il est temps de faire votre part pour Super Earth ! La Légion des Cyborgs a jeté son dévolu sur Emeria et les Helldivers ont pour mission de tenir la ligne. Mais nous avons besoin de votre aide. Tous les citoyens de Super Earth et…"
+    },
+    "ru": {
+     "baslik": "Граждане, Эмерии нужна ваша помощь, чтобы поднять «Пламя свободы»!",
+     "ozet": "Внимание, все сектора! Пришло время внести свой вклад в дело «Супер-Земли»! Легион киборгов нацелился на Эмерию, и «Хеллдайверы» должны удержать оборону. Но нам нужна ваша помощь. Все жители «Супер-Земли» и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137132783",
    "tur": "oyun",
    "baslik": "Mağaza Güncellemesi 2.10.0",
@@ -4830,535 +5370,6 @@
     "ru": {
      "baslik": "PGC 2026: 4-й день этапа «Выживание» — прямо сейчас!",
      "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567580790",
-   "tur": "oyun",
-   "baslik": "Ekran Görüntüsü Yarışması – Son An!",
-   "ozet": "253. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen haftaki ekran görüntüleriniz harikaydı! Bu hafta, muhteşem patlamaları sergileme fırsatınız var! İstediğiniz her türlü patlamayı görüntüleyebilirsiniz — bir top…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567580790",
-   "tarih": 1796449506,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Screenshot Competition – The Final Flash!",
-     "ozet": "Welcome to the 253rd War Thunder Steam Screenshot Competition! Your screenshots from last week were great! This week is your chance to feature spectacular explosions! You can capture any kind of explosion you would like- a cannon…"
-    },
-    "tr": {
-     "baslik": "Ekran Görüntüsü Yarışması – Son An!",
-     "ozet": "253. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen haftaki ekran görüntüleriniz harikaydı! Bu hafta, muhteşem patlamaları sergileme fırsatınız var! İstediğiniz her türlü patlamayı görüntüleyebilirsiniz — bir top…"
-    },
-    "es": {
-     "baslik": "Concurso de capturas de pantalla – ¡La ronda final!",
-     "ozet": "¡Bienvenidos al 253.º Concurso de capturas de pantalla de War Thunder en Steam! ¡Las capturas de pantalla que nos enviasteis la semana pasada fueron geniales! ¡Esta semana tenéis la oportunidad de mostrar explosiones espectaculares! Podéis capturar cualquier tipo de explosión que queráis: un cañón…"
-    },
-    "pt": {
-     "baslik": "Concurso de Capturas de Tela – O Flash Final!",
-     "ozet": "Bem-vindos ao 253º Concurso de Capturas de Tela do War Thunder no Steam! Suas capturas de tela da semana passada ficaram ótimas! Esta semana é a sua chance de mostrar explosões espetaculares! Você pode capturar qualquer tipo de explosão que quiser — um canhão…"
-    },
-    "de": {
-     "baslik": "Screenshot-Wettbewerb – Der letzte Blitz!",
-     "ozet": "Willkommen zum 253. War Thunder-Steam-Screenshot-Wettbewerb! Eure Screenshots aus der letzten Woche waren großartig! Diese Woche habt ihr die Chance, spektakuläre Explosionen in Szene zu setzen! Ihr könnt jede Art von Explosion festhalten, die ihr möchtet – eine Kanone…"
-    },
-    "fr": {
-     "baslik": "Concours de captures d'écran – Le Flash final !",
-     "ozet": "Bienvenue au 253e concours de captures d'écran War Thunder sur Steam ! Vos captures d'écran de la semaine dernière étaient superbes ! Cette semaine, c'est l'occasion de mettre en avant des explosions spectaculaires ! Vous pouvez immortaliser n'importe quel type d'explosion : un coup de canon…"
-    },
-    "ru": {
-     "baslik": "Конкурс скриншотов — «Финальный вспышка»!",
-     "ozet": "Добро пожаловать на 253-й конкурс скриншотов War Thunder в Steam! Ваши скриншоты прошлой недели были просто великолепны! На этой неделе у вас есть шанс продемонстрировать впечатляющие взрывы! Вы можете запечатлеть любой взрыв, какой только захотите — пушечный…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567579788",
-   "tur": "oyun",
-   "baslik": "11 Aralık: Junker ve yeni ürünler geldi!",
-   "ozet": "Junker ücretsiz içerik güncellemesi 11 Aralık’ta geliyor! Yeni başlangıç senaryosunun zamanı geldi: Junker ve 11 Aralık’ta yayınlanacak bu ücretsiz içerik güncellemesiyle sizlere anlatacağımız birkaç yenilik daha var. Ancak şunu paylaşmaktan büyük heyecan duyuyoruz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567579788",
-   "tarih": 1796416011,
-   "kaynak": "Probably Stolen - Cyberpunk Shopkeeper Sim",
-   "oyunId": 4348910,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46226174/1505cb0bb2f1fdfd40bb13dc89da4324e442f268.png",
-   "diller": {
-    "en": {
-     "baslik": "December 11: The Junker and new stock arrive!",
-     "ozet": "The Junker free content update arrives December 11 ! It's time for the new starting scenario: the Junker and several more additions to tell you about with this free upcoming content update day, Dec 11. But we're excited to let…"
-    },
-    "tr": {
-     "baslik": "11 Aralık: Junker ve yeni ürünler geldi!",
-     "ozet": "Junker ücretsiz içerik güncellemesi 11 Aralık’ta geliyor! Yeni başlangıç senaryosunun zamanı geldi: Junker ve 11 Aralık’ta yayınlanacak bu ücretsiz içerik güncellemesiyle sizlere anlatacağımız birkaç yenilik daha var. Ancak şunu paylaşmaktan büyük heyecan duyuyoruz…"
-    },
-    "es": {
-     "baslik": "11 de diciembre: ¡Llegan el Junker y las nuevas existencias!",
-     "ozet": "¡La actualización gratuita de contenido «Junker» llega el 11 de diciembre! Es hora de disfrutar del nuevo escenario inicial: «Junker», además de varias novedades más que te contaremos con motivo de esta próxima actualización gratuita de contenido, el 11 de diciembre. Pero estamos deseando contarte…"
-    },
-    "pt": {
-     "baslik": "11 de dezembro: O Junker e o novo estoque chegam!",
-     "ozet": "A atualização gratuita de conteúdo “Junker” chega em 11 de dezembro! É hora do novo cenário inicial: o Junker e várias outras novidades que vamos apresentar a vocês nesta atualização gratuita de conteúdo, que será lançada no dia 11 de dezembro. Mas estamos ansiosos para revelar…"
-    },
-    "de": {
-     "baslik": "11. Dezember: Der „Junker“ und neue Ware sind da!",
-     "ozet": "Das kostenlose Inhaltsupdate „Junker“ erscheint am 11. Dezember! Es ist Zeit für das neue Startszenario: „Junker“ und einige weitere Neuerungen, über die wir euch anlässlich dieses kostenlosen Inhaltsupdates am 11. Dezember berichten möchten. Aber wir freuen uns schon darauf, euch…"
-    },
-    "fr": {
-     "baslik": "11 décembre : Le « Junker » et les nouveaux articles sont arrivés !",
-     "ozet": "La mise à jour gratuite « Junker » arrive le 11 décembre ! C'est l'heure du nouveau scénario de départ : le Junker, ainsi que plusieurs autres nouveautés que nous vous présenterons lors de cette mise à jour gratuite prévue le 11 décembre. Mais nous sommes impatients de vous dévoiler…"
-    },
-    "ru": {
-     "baslik": "11 декабря: Поступили «Junker» и новые товары!",
-     "ozet": "Бесплатное обновление «Junker» выйдет 11 декабря! Пришло время для нового стартового сценария — «Junker» — и ещё нескольких нововведений, о которых мы расскажем в день выхода этого бесплатного обновления, 11 декабря. Но мы с нетерпением хотим поделиться…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567579290",
-   "tur": "oyun",
-   "baslik": "Warframe: Tau önümüzdeki hafta geliyor",
-   "ozet": "13 yılın ardından Warframe, cesur ve yepyeni bir döneme girmek üzere — şimdi yeni güncelleme yayınlanmadan önce tüm bu serüveni yaşayın! YENİ BİR SİSTEM SİZİ BEKLİYOR Fornax’taki uçsuz bucaksız Sentient yeraltı dünyasında, 67. Warframe’imizle her şeyi riske atacaksınız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567579290",
-   "tarih": 1796407240,
-   "kaynak": "Warframe",
-   "oyunId": 230410,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Warframe: Tau Arrives Next Week",
-     "ozet": "After 13 years, Warframe is about to enter a bold new era — now experience the entire journey before the new update! A NEW SYSTEM AWAITS In the sprawling Sentient underworld on Fornax , you'll risk it all with our 67th Warframe…"
-    },
-    "tr": {
-     "baslik": "Warframe: Tau önümüzdeki hafta geliyor",
-     "ozet": "13 yılın ardından Warframe, cesur ve yepyeni bir döneme girmek üzere — şimdi yeni güncelleme yayınlanmadan önce tüm bu serüveni yaşayın! YENİ BİR SİSTEM SİZİ BEKLİYOR Fornax’taki uçsuz bucaksız Sentient yeraltı dünyasında, 67. Warframe’imizle her şeyi riske atacaksınız…"
-    },
-    "es": {
-     "baslik": "Warframe: Tau llega la semana que viene",
-     "ozet": "Tras 13 años, Warframe está a punto de entrar en una nueva y audaz era: ¡vive ahora toda la aventura antes de la nueva actualización! TE ESPERA UN NUEVO SISTEMA: en el extenso submundo de los Sentient de Fornax, lo arriesgarás todo con nuestro 67.º Warframe…"
-    },
-    "pt": {
-     "baslik": "Warframe: Tau chega na próxima semana",
-     "ozet": "Após 13 anos, Warframe está prestes a entrar em uma nova e ousada era — agora, viva toda a jornada antes da nova atualização! UM NOVO SISTEMA ESPERA POR VOCÊ No vasto submundo dos Sentient em Fornax, você arriscará tudo com nosso 67º Warframe…"
-    },
-    "de": {
-     "baslik": "Warframe: Tau kommt nächste Woche",
-     "ozet": "Nach 13 Jahren steht Warframe kurz vor dem Eintritt in eine kühne neue Ära – erlebe jetzt die gesamte Reise noch vor dem neuen Update! EIN NEUES SYSTEM ERWARTET DICH In der weitläufigen Unterwelt der Sentient auf Fornax setzt du mit unserem 67. Warframe alles auf eine Karte…"
-    },
-    "fr": {
-     "baslik": "Warframe : Tau arrive la semaine prochaine",
-     "ozet": "Après 13 ans, Warframe s'apprête à entrer dans une nouvelle ère pleine de rebondissements — profitez dès maintenant de l'intégralité de l'aventure avant la sortie de la nouvelle mise à jour ! UN NOUVEAU SYSTÈME VOUS ATTEND Dans le vaste monde souterrain des Sentients sur Fornax, vous risquerez tout avec notre 67e Warframe…"
-    },
-    "ru": {
-     "baslik": "Warframe: Тау появится на следующей неделе",
-     "ozet": "Спустя 13 лет Warframe вступает в новую, полную приключений эру — успейте пройти весь путь до выхода нового обновления! ВАС ЖДЁТ НОВАЯ СИСТЕМА В обширном подземном мире Сентиент на Форнаксе вы рискнёте всем ради нашего 67-го Warframe…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567578884",
-   "tur": "oyun",
-   "baslik": "Warhammer 40.000: Dawn of War IV – Hızlı Düzeltme Güncellemesi 1.0.5",
-   "ozet": "Warhammer 40,000: Dawn of War IV’ü oynayan ve zaman ayırıp görüşlerini bizimle paylaşan herkese teşekkür ederiz. Daha fazla düzeltme ve iyileştirme çalışmalarına devam ediyoruz; en son yamamızın ayrıntıları aşağıda yer almaktadır…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578884",
-   "tarih": 1796402015,
-   "kaynak": "Warhammer 40,000: Dawn of War IV",
-   "oyunId": 2272360,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Warhammer 40,000: Dawn of War IV – Hotfix Update 1.0.5",
-     "ozet": "Thank you to everyone who has been playing Warhammer 40,000: Dawn of War IV and taking the time to share their feedback with us. We're continuing to work on further fixes and improvements, with our latest patch detailed below…"
-    },
-    "tr": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Hızlı Düzeltme Güncellemesi 1.0.5",
-     "ozet": "Warhammer 40,000: Dawn of War IV’ü oynayan ve zaman ayırıp görüşlerini bizimle paylaşan herkese teşekkür ederiz. Daha fazla düzeltme ve iyileştirme çalışmalarına devam ediyoruz; en son yamamızın ayrıntıları aşağıda yer almaktadır…"
-    },
-    "es": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Actualización de correcciones 1.0.5",
-     "ozet": "Gracias a todos los que habéis estado jugando a Warhammer 40.000: Dawn of War IV y os habéis tomado la molestia de compartir vuestros comentarios con nosotros. Seguimos trabajando en nuevas correcciones y mejoras; a continuación os detallamos nuestro último parche…"
-    },
-    "pt": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Atualização de correção 1.0.5",
-     "ozet": "Agradecemos a todos que têm jogado Warhammer 40.000: Dawn of War IV e dedicado seu tempo para compartilhar seus comentários conosco. Continuamos trabalhando em novas correções e melhorias, e nossa atualização mais recente está detalhada abaixo…"
-    },
-    "de": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Hotfix-Update 1.0.5",
-     "ozet": "Vielen Dank an alle, die „Warhammer 40.000: Dawn of War IV“ gespielt und sich die Zeit genommen haben, uns ihr Feedback mitzuteilen. Wir arbeiten weiterhin an weiteren Fehlerbehebungen und Verbesserungen. Die Details zu unserem neuesten Patch findet ihr weiter unten…"
-    },
-    "fr": {
-     "baslik": "Warhammer 40 000 : Dawn of War IV – Mise à jour corrective 1.0.5",
-     "ozet": "Merci à tous ceux qui ont joué à Warhammer 40 000 : Dawn of War IV et qui ont pris le temps de nous faire part de leurs commentaires. Nous continuons à travailler sur de nouvelles corrections et améliorations ; vous trouverez ci-dessous les détails de notre dernier correctif…"
-    },
-    "ru": {
-     "baslik": "Warhammer 40,000: Dawn of War IV — Исправление 1.0.5",
-     "ozet": "Благодарим всех, кто играет в Warhammer 40,000: Dawn of War IV и находит время, чтобы поделиться с нами своими отзывами. Мы продолжаем работать над дальнейшими исправлениями и улучшениями; подробная информация о нашем последнем обновлении приведена ниже…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567578763",
-   "tur": "oyun",
-   "baslik": "Volvo Trucks İzlanda DLC Reklamının Çekim Arkası",
-   "ozet": "Bugün, “SCS On The Road”un en yeni bölümünde sizi kamera arkasına götürüyoruz! Bu bölümde, sizi İzlanda’ya yaptığımız araştırma gezisine geri götürüyoruz; orada Volvo Trucks’taki dostlarımızla da işbirliği yaparak bir video çektik…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578763",
-   "tarih": 1796400017,
-   "kaynak": "Euro Truck Simulator 2",
-   "oyunId": 227300,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4419325/0c63d0037e236b976b86c84798ae79860a571bc0.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Volvo Trucks Iceland DLC Commercial Behind The Scenes",
-     "ozet": "Today, we're taking you behind the scenes in our latest episode of SCS On The Road! In this episode, we're taking you back to our research trip to Iceland, where we also teamed up with our friends at Volvo Trucks to film a…"
-    },
-    "tr": {
-     "baslik": "Volvo Trucks İzlanda DLC Reklamının Çekim Arkası",
-     "ozet": "Bugün, “SCS On The Road”un en yeni bölümünde sizi kamera arkasına götürüyoruz! Bu bölümde, sizi İzlanda’ya yaptığımız araştırma gezisine geri götürüyoruz; orada Volvo Trucks’taki dostlarımızla da işbirliği yaparak bir video çektik…"
-    },
-    "es": {
-     "baslik": "Detrás de las cámaras del anuncio del DLC de Volvo Trucks Islandia",
-     "ozet": "¡Hoy os llevamos entre bastidores en nuestro último episodio de «SCS On The Road»! En este episodio, os transportamos a nuestro viaje de investigación a Islandia, donde también colaboramos con nuestros amigos de Volvo Trucks para grabar un…"
-    },
-    "pt": {
-     "baslik": "Por trás das câmeras do comercial do DLC da Volvo Trucks Islândia",
-     "ozet": "Hoje, vamos levá-los aos bastidores do nosso mais recente episódio do SCS On The Road! Neste episódio, vamos levá-los de volta à nossa viagem de pesquisa à Islândia, onde também nos unimos aos nossos amigos da Volvo Trucks para filmar um…"
-    },
-    "de": {
-     "baslik": "Volvo Trucks Island – DLC-Werbespot: Hinter den Kulissen",
-     "ozet": "Heute gewähren wir euch in unserer neuesten Folge von „SCS On The Road“ einen Blick hinter die Kulissen! In dieser Folge nehmen wir euch mit auf unsere Recherchereise nach Island, wo wir uns außerdem mit unseren Freunden von Volvo Trucks zusammengetan haben, um ein …"
-    },
-    "fr": {
-     "baslik": "Les coulisses du spot publicitaire du DLC « Volvo Trucks Iceland »",
-     "ozet": "Aujourd’hui, nous vous emmenons dans les coulisses de notre dernier épisode de « SCS On The Road » ! Dans cet épisode, nous vous faisons revivre notre voyage de recherche en Islande, où nous nous sommes également associés à nos amis de Volvo Trucks pour tourner un…"
-    },
-    "ru": {
-     "baslik": "За кулисами съемок рекламного ролика DLC «Volvo Trucks Iceland»",
-     "ozet": "Сегодня мы приглашаем вас за кулисы в новом выпуске нашего шоу «SCS On The Road»! В этом выпуске мы вернёмся к нашей исследовательской поездке в Исландию, где мы также объединились с нашими друзьями из Volvo Trucks, чтобы снять…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567578528",
-   "tur": "oyun",
-   "baslik": "Güncelleme",
-   "ozet": "Şu anda, hile yapanlarla mücadeleye odaklanmış durumdayız. Ne yazık ki bu nedenle, planlanan güncellemenin geliştirilmesi daha uzun sürecek ve güncelleme yayınlanana kadar ağırlıklı olarak küçük güncellemeler yayınlayacağız. İşte bugün yayınladığımız güncellemelerden biri. [*]…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578528",
-   "tarih": 1796396599,
-   "kaynak": "ROB RUN",
-   "oyunId": 4262460,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Update",
-     "ozet": "Right now, we're focused on combating cheaters. Unfortunately, because of this, development of the planned update will take longer, and until it's released, we'll mainly be rolling out minor updates. Here's one of them today. [*]…"
-    },
-    "tr": {
-     "baslik": "Güncelleme",
-     "ozet": "Şu anda, hile yapanlarla mücadeleye odaklanmış durumdayız. Ne yazık ki bu nedenle, planlanan güncellemenin geliştirilmesi daha uzun sürecek ve güncelleme yayınlanana kadar ağırlıklı olarak küçük güncellemeler yayınlayacağız. İşte bugün yayınladığımız güncellemelerden biri. [*]…"
-    },
-    "es": {
-     "baslik": "Actualización",
-     "ozet": "En estos momentos, nos estamos centrando en luchar contra los tramposos. Por desgracia, debido a esto, el desarrollo de la actualización prevista llevará más tiempo y, hasta que se publique, iremos lanzando principalmente actualizaciones menores. Aquí tenéis una de ellas hoy. [*]…"
-    },
-    "pt": {
-     "baslik": "Atualização",
-     "ozet": "No momento, estamos focados no combate aos trapaceiros. Infelizmente, por causa disso, o desenvolvimento da atualização planejada vai demorar mais, e até que ela seja lançada, vamos lançar principalmente atualizações menores. Aqui está uma delas hoje. [*]…"
-    },
-    "de": {
-     "baslik": "Aktualisierung",
-     "ozet": "Derzeit konzentrieren wir uns darauf, Betrüger zu bekämpfen. Leider wird sich die Entwicklung des geplanten Updates dadurch verzögern, und bis zu dessen Veröffentlichung werden wir hauptsächlich kleinere Updates veröffentlichen. Hier ist heute eines davon. [*]…"
-    },
-    "fr": {
-     "baslik": "Mise à jour",
-     "ozet": "Pour l'instant, nous nous concentrons sur la lutte contre les tricheurs. Malheureusement, cela va retarder le développement de la mise à jour prévue, et d'ici à ce qu'elle soit disponible, nous nous contenterons principalement de publier des mises à jour mineures. En voici une aujourd'hui. [*]…"
-    },
-    "ru": {
-     "baslik": "Обновление",
-     "ozet": "Сейчас мы сосредоточены на борьбе с читерами. К сожалению, из-за этого разработка запланированного обновления займет больше времени, и до его выпуска мы будем в основном выпускать небольшие обновления. Вот одно из них — сегодня. [*]…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567578295",
-   "tur": "oyun",
-   "baslik": "F-35A: Beşinci Nesil",
-   "ozet": "War Thunder’daki ilk beşinci nesil avcı uçağıyla tanışın: dünyanın en iyi savaş uçaklarından biri olan F-35A Lightning II! F-35A: Amerika Birleşik Devletleri, Almanya, Büyük Britanya, Japonya, İtalya, Fransa ve İsveç için üretilmiş bir jet avcı uçağı…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578295",
-   "tarih": 1796393714,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "F-35A: Fifth Generation",
-     "ozet": "Meet the first fifth-generation fighter in War Thunder, the F-35A Lightning II, one of the best combat aircraft in the world! F-35A : A Jet Fighter for the United States, Germany, Great Britain, Japan, Italy, France, and Sweden…"
-    },
-    "tr": {
-     "baslik": "F-35A: Beşinci Nesil",
-     "ozet": "War Thunder’daki ilk beşinci nesil avcı uçağıyla tanışın: dünyanın en iyi savaş uçaklarından biri olan F-35A Lightning II! F-35A: Amerika Birleşik Devletleri, Almanya, Büyük Britanya, Japonya, İtalya, Fransa ve İsveç için üretilmiş bir jet avcı uçağı…"
-    },
-    "es": {
-     "baslik": "F-35A: Quinta generación",
-     "ozet": "¡Te presentamos el primer caza de quinta generación de War Thunder, el F-35A Lightning II, uno de los mejores aviones de combate del mundo! F-35A: un caza a reacción para Estados Unidos, Alemania, Gran Bretaña, Japón, Italia, Francia y Suecia…"
-    },
-    "pt": {
-     "baslik": "F-35A: Quinta Geração",
-     "ozet": "Conheça o primeiro caça de quinta geração do War Thunder, o F-35A Lightning II, uma das melhores aeronaves de combate do mundo! F-35A: um caça a jato para os Estados Unidos, Alemanha, Grã-Bretanha, Japão, Itália, França e Suécia…"
-    },
-    "de": {
-     "baslik": "F-35A: Fünfte Generation",
-     "ozet": "Lernen Sie das erste Kampfflugzeug der fünften Generation in War Thunder kennen: die F-35A Lightning II, eines der besten Kampfflugzeuge der Welt! F-35A: Ein Kampfflugzeug für die Vereinigten Staaten, Deutschland, Großbritannien, Japan, Italien, Frankreich und Schweden…"
-    },
-    "fr": {
-     "baslik": "F-35A : cinquième génération",
-     "ozet": "Découvrez le premier chasseur de cinquième génération de War Thunder, le F-35A Lightning II, l'un des meilleurs avions de combat au monde ! F-35A : un chasseur à réaction utilisé par les États-Unis, l'Allemagne, la Grande-Bretagne, le Japon, l'Italie, la France et la Suède…"
-    },
-    "ru": {
-     "baslik": "F-35A: пятое поколение",
-     "ozet": "Представляем первый истребитель пятого поколения в War Thunder — F-35A Lightning II, один из лучших боевых самолётов в мире! F-35A: истребитель, на вооружении у США, Германии, Великобритании, Японии, Италии, Франции и Швеции…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567577524",
-   "tur": "oyun",
-   "baslik": "Moskova Savaşı’ndaki Sovyet Karşı Taarruzunun Üzerinden 85 Yıl Geçti!",
-   "ozet": "5 Aralık 1941, İkinci Dünya Savaşı tarihinde bir dönüm noktası oldu: Moskova yakınlarındaki Alman kuvvetlerinin ilerleyişi durduruldu ve SSCB bir karşı saldırı başlattı. Kızıl Ordu, ilk stratejik yenilgiyi tattırdı…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567577524",
-   "tarih": 1796382515,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "85 Years Since the Soviet Counteroffensive in the Battle of Moscow!",
-     "ozet": "December 5th 1941 marked a turning point in the history of the Second World War: the advance of German forces near Moscow was halted, and the USSR launched a counteroffensive. The Red Army inflicted the first strategic defeat…"
-    },
-    "tr": {
-     "baslik": "Moskova Savaşı’ndaki Sovyet Karşı Taarruzunun Üzerinden 85 Yıl Geçti!",
-     "ozet": "5 Aralık 1941, İkinci Dünya Savaşı tarihinde bir dönüm noktası oldu: Moskova yakınlarındaki Alman kuvvetlerinin ilerleyişi durduruldu ve SSCB bir karşı saldırı başlattı. Kızıl Ordu, ilk stratejik yenilgiyi tattırdı…"
-    },
-    "es": {
-     "baslik": "¡Se cumplen 85 años de la contraofensiva soviética en la batalla de Moscú!",
-     "ozet": "El 5 de diciembre de 1941 marcó un punto de inflexión en la historia de la Segunda Guerra Mundial: se detuvo el avance de las fuerzas alemanas cerca de Moscú y la URSS lanzó una contraofensiva. El Ejército Rojo infligió la primera derrota estratégica…"
-    },
-    "pt": {
-     "baslik": "85 anos da contraofensiva soviética na Batalha de Moscou!",
-     "ozet": "O dia 5 de dezembro de 1941 marcou um ponto de inflexão na história da Segunda Guerra Mundial: o avanço das forças alemãs nas proximidades de Moscou foi interrompido, e a URSS lançou uma contra-ofensiva. O Exército Vermelho infligiu a primeira derrota estratégica…"
-    },
-    "de": {
-     "baslik": "85 Jahre seit der sowjetischen Gegenoffensive in der Schlacht um Moskau!",
-     "ozet": "Der 5. Dezember 1941 markierte einen Wendepunkt in der Geschichte des Zweiten Weltkriegs: Der Vormarsch der deutschen Truppen in der Nähe von Moskau wurde gestoppt, und die UdSSR startete eine Gegenoffensive. Die Rote Armee fügte den Deutschen die erste strategische Niederlage zu…"
-    },
-    "fr": {
-     "baslik": "Cela fait 85 ans que la contre-offensive soviétique a eu lieu lors de la bataille de Moscou !",
-     "ozet": "Le 5 décembre 1941 a marqué un tournant dans l'histoire de la Seconde Guerre mondiale : l'avancée des forces allemandes près de Moscou a été stoppée et l'URSS a lancé une contre-offensive. L'Armée rouge a infligé la première défaite stratégique…"
-    },
-    "ru": {
-     "baslik": "85 лет со дня советского контрнаступления в битве за Москву!",
-     "ozet": "5 декабря 1941 года стало поворотным моментом в истории Второй мировой войны: наступление немецких войск под Москвой было остановлено, и СССР перешёл в контратаку. Красная Армия нанесла первое стратегическое поражение…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567577012",
-   "tur": "oyun",
-   "baslik": "Dünya Boss Sıralaması Ödül Takviminde Değişiklik",
-   "ozet": "Merhaba, biz SUPERCAT. Adil rekabeti teşvik etmek ve sıralama hesaplamalarının ve ödül dağıtımının doğru bir şekilde yapılmasını sağlamak amacıyla, Dünya Boss Sıralaması Ödülleri takvimi güncellenecektir. Dünya Boss sezonunun sıfırlanma takvimi ise değişmeyecektir…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567577012",
-   "tarih": 1796374605,
-   "kaynak": "Desktop Wallet Heroes",
-   "oyunId": 5052450,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "World Boss Ranking Rewards Schedule Change",
-     "ozet": "Hello, this is SUPERCAT. To promote fair competition and ensure accurate ranking calculations and reward distribution, the World Boss Ranking Rewards schedule will be adjusted. The World Boss season reset schedule will remain…"
-    },
-    "tr": {
-     "baslik": "Dünya Boss Sıralaması Ödül Takviminde Değişiklik",
-     "ozet": "Merhaba, biz SUPERCAT. Adil rekabeti teşvik etmek ve sıralama hesaplamalarının ve ödül dağıtımının doğru bir şekilde yapılmasını sağlamak amacıyla, Dünya Boss Sıralaması Ödülleri takvimi güncellenecektir. Dünya Boss sezonunun sıfırlanma takvimi ise değişmeyecektir…"
-    },
-    "es": {
-     "baslik": "Cambio en el calendario de recompensas de la clasificación de jefes mundiales",
-     "ozet": "Hola, aquí SUPERCAT. Con el fin de fomentar la competencia leal y garantizar la precisión en el cálculo de la clasificación y la distribución de recompensas, se modificará el calendario de recompensas de la clasificación de jefes mundiales. El calendario de reinicio de la temporada de jefes mundiales se mantendrá…"
-    },
-    "pt": {
-     "baslik": "Alteração na programação das recompensas do Ranking de Chefes Mundiais",
-     "ozet": "Olá, aqui é a SUPERCAT. Para promover uma competição justa e garantir cálculos precisos no ranking e na distribuição de recompensas, o cronograma das Recompensas do Ranking do Chefe Mundial será ajustado. O cronograma de reinício da temporada do Chefe Mundial permanecerá…"
-    },
-    "de": {
-     "baslik": "Änderung des Zeitplans für die Belohnungen im Weltboss-Ranking",
-     "ozet": "Hallo, hier ist SUPERCAT. Um einen fairen Wettbewerb zu fördern und eine korrekte Berechnung der Rangliste sowie die Verteilung der Belohnungen zu gewährleisten, wird der Zeitplan für die Belohnungen der Weltboss-Rangliste angepasst. Der Zeitplan für den Saison-Reset des Weltbosses bleibt unverändert…"
-    },
-    "fr": {
-     "baslik": "Modification du calendrier des récompenses du classement des boss mondiaux",
-     "ozet": "Bonjour, ici SUPERCAT. Afin de favoriser une concurrence équitable et de garantir la précision des calculs de classement ainsi que la répartition des récompenses, le calendrier des récompenses du classement des boss mondiaux sera modifié. Le calendrier de réinitialisation de la saison des boss mondiaux restera…"
-    },
-    "ru": {
-     "baslik": "Изменение графика выдачи наград в рейтинге мировых боссов",
-     "ozet": "Здравствуйте, это SUPERCAT. В целях содействия честной конкуренции и обеспечения точности расчётов рейтингов и распределения наград график выдачи наград по рейтингу мировых боссов будет скорректирован. График сброса сезона мировых боссов останется прежним…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567575831",
-   "tur": "oyun",
-   "baslik": "Palworld: Side by Side, 15 Aralık’ta Çıkıyor!",
-   "ozet": "Pal Tamers! Palworld’ün yakında çıkacak olan v1.1 güncellemesi “Side by Side”, 15 Aralık’ta geliyor! Bu güncellemeyle gelecek yeni özellikler arasında, nihayet kule patronlarını müttefik olarak ekibinize katabileceksiniz! Yeni bir güncelleme yayınladık…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575831",
-   "tarih": 1796346027,
-   "kaynak": "Palworld",
-   "oyunId": 1623730,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/6912f19c43a95ff5fe514eedd35e68bf12335459/header.jpg?t=1795546914",
-   "diller": {
-    "en": {
-     "baslik": "Palworld: Side by Side Arrives December 15!",
-     "ozet": "Pal Tamers! Palworld's upcoming v1.1 update, Side by Side, is coming on December 15! Among the new additions coming with this update, you'll finally be able to recruit the tower bosses as allies! We've released a new update…"
-    },
-    "tr": {
-     "baslik": "Palworld: Side by Side, 15 Aralık’ta Çıkıyor!",
-     "ozet": "Pal Tamers! Palworld’ün yakında çıkacak olan v1.1 güncellemesi “Side by Side”, 15 Aralık’ta geliyor! Bu güncellemeyle gelecek yeni özellikler arasında, nihayet kule patronlarını müttefik olarak ekibinize katabileceksiniz! Yeni bir güncelleme yayınladık…"
-    },
-    "es": {
-     "baslik": "¡Palworld: Side by Side llega el 15 de diciembre!",
-     "ozet": "¡Domadores de Pal! ¡La próxima actualización v1.1 de Palworld, «Side by Side», llegará el 15 de diciembre! Entre las novedades que trae esta actualización, ¡por fin podréis reclutar a los jefes de las torres como aliados! Hemos publicado una nueva actualización…"
-    },
-    "pt": {
-     "baslik": "Palworld: Side by Side chega em 15 de dezembro!",
-     "ozet": "Domadores de Pal! A próxima atualização v1.1 do Palworld, “Side by Side”, chega em 15 de dezembro! Entre as novidades que vêm com essa atualização, vocês finalmente poderão recrutar os chefes das torres como aliados! Lançamos uma nova atualização…"
-    },
-    "de": {
-     "baslik": "Palworld: Side by Side erscheint am 15. Dezember!",
-     "ozet": "Pal-Bändiger! Das kommende Update v1.1 von Palworld, „Side by Side“, erscheint am 15. Dezember! Zu den Neuerungen dieses Updates gehört, dass ihr endlich die Turmbosse als Verbündete rekrutieren könnt! Wir haben ein neues Update veröffentlicht…"
-    },
-    "fr": {
-     "baslik": "Palworld : Side by Side sortira le 15 décembre !",
-     "ozet": "Chers dompteurs de Pal ! La prochaine mise à jour v1.1 de Palworld, intitulée « Side by Side », sortira le 15 décembre ! Parmi les nouveautés de cette mise à jour, vous pourrez enfin recruter les boss des tours comme alliés ! Nous avons publié une nouvelle mise à jour…"
-    },
-    "ru": {
-     "baslik": "Palworld: Side by Side выходит 15 декабря!",
-     "ozet": "Укротители Пал! 15 декабря выйдет новое обновление Palworld версии 1.1 под названием «Side by Side»! Среди нововведений этого обновления — возможность наконец-то нанять боссов башен в качестве союзников! Мы выпустили новое обновление…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "duyuru-surum-0-9-0",
-   "tur": "duyuru",
-   "baslik": "Kaldırır Mı? 0.9.0 yayında",
-   "ozet": "Bilgisayarını tek tıkla algıla (Windows), PC karneni paylaş, iki sistemi karşılaştır. Ayrıca CS2'de haritaya göre FPS, DLSS 5 desteği, darboğaz uyarısı ve tahminlerin kaç gerçek ölçüme dayandığını gösteren güven rozeti.",
-   "url": "",
-   "tarih": 1796342400,
-   "kaynak": "Kaldırır Mı?",
-   "dil": "tr",
-   "orijinal": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "Kaldırır Mı? 0.9.0 yayında",
-     "ozet": "Bilgisayarını tek tıkla algıla (Windows), PC karneni paylaş, iki sistemi karşılaştır. Ayrıca CS2'de haritaya göre FPS, DLSS 5 desteği, darboğaz uyarısı ve tahminlerin kaç gerçek ölçüme dayandığını gösteren güven rozeti."
-    },
-    "en": {
-     "baslik": "Will It Run? 0.9.0 is out",
-     "ozet": "Detect your PC in one tap (Windows), share your PC report card and compare two systems. Plus per-map FPS in CS2, DLSS 5 support, bottleneck warnings and a trust badge showing how many real measurements back each estimate."
-    },
-    "es": {
-     "baslik": "¿Lo Mueve? 0.9.0 ya está aquí",
-     "ozet": "Detecta tu PC con un toque (Windows), comparte el boletín de tu PC y compara dos equipos. Además: FPS por mapa en CS2, DLSS 5, avisos de cuello de botella e insignia de confianza con las mediciones reales de cada estimación."
-    },
-    "pt": {
-     "baslik": "Será que Roda? 0.9.0 chegou",
-     "ozet": "Detecte seu PC com um toque (Windows), compartilhe o boletim do seu PC e compare dois sistemas. E mais: FPS por mapa no CS2, DLSS 5, aviso de gargalo e selo de confiança com as medições reais de cada estimativa."
-    },
-    "de": {
-     "baslik": "Läuft das? 0.9.0 ist da",
-     "ozet": "PC mit einem Tipp erkennen (Windows), PC-Zeugnis teilen und zwei Systeme vergleichen. Außerdem: FPS pro Karte in CS2, DLSS 5, Engpass-Warnungen und ein Vertrauensabzeichen, das zeigt, wie viele echte Messungen hinter jeder Schätzung stehen."
-    },
-    "fr": {
-     "baslik": "Ça Tourne ? 0.9.0 est disponible",
-     "ozet": "Détectez votre PC en un geste (Windows), partagez le bulletin de votre PC et comparez deux configurations. Et aussi : FPS par carte dans CS2, DLSS 5, alerte de goulot d'étranglement et badge de confiance indiquant le nombre de mesures réelles."
-    },
-    "ru": {
-     "baslik": "Потянет? 0.9.0 уже вышла",
-     "ozet": "Определяйте ПК в одно касание (Windows), делитесь табелем ПК и сравнивайте две системы. А ещё: FPS по картам в CS2, DLSS 5, предупреждение об узком месте и значок доверия с числом реальных замеров за каждой оценкой."
-    }
-   },
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567575149",
-   "tur": "oyun",
-   "baslik": "\"Spectre 35\" Güncelleme Fragmanı!",
-   "ozet": "War Thunder: Spectre 35 için bir sonraki büyük güncelleme fragmanını sizlere sunuyoruz!",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575149",
-   "tarih": 1796333280,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "\"Spectre 35\" Update Trailer!",
-     "ozet": "Introducing the next major update trailer for War Thunder: Spectre 35!"
-    },
-    "tr": {
-     "baslik": "\"Spectre 35\" Güncelleme Fragmanı!",
-     "ozet": "War Thunder: Spectre 35 için bir sonraki büyük güncelleme fragmanını sizlere sunuyoruz!"
-    },
-    "es": {
-     "baslik": "¡Tráiler de la actualización de «Spectre 35»!",
-     "ozet": "¡Te presentamos el tráiler de la próxima gran actualización de War Thunder: Spectre 35!"
-    },
-    "pt": {
-     "baslik": "Trailer de atualização de “Spectre 35”!",
-     "ozet": "Apresentamos o trailer da próxima grande atualização do War Thunder: Spectre 35!"
-    },
-    "de": {
-     "baslik": "„Spectre 35“ – Neuer Trailer!",
-     "ozet": "Wir präsentieren den Trailer zum nächsten großen Update für War Thunder: Spectre 35!"
-    },
-    "fr": {
-     "baslik": "Bande-annonce de la mise à jour de « Spectre 35 » !",
-     "ozet": "Découvrez la bande-annonce de la prochaine mise à jour majeure de War Thunder : Spectre 35 !"
-    },
-    "ru": {
-     "baslik": "Трейлер обновления «Spectre 35»!",
-     "ozet": "Представляем трейлер следующего крупного обновления для War Thunder: Spectre 35!"
     }
    },
    "ceviri": true,
