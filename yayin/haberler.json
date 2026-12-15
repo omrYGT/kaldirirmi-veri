@@ -3,6 +3,51 @@
  "tarih": "2026-12-15",
  "haberler": [
   {
+   "id": "steam-1851729137132783",
+   "tur": "oyun",
+   "baslik": "Mağaza Güncellemesi 2.10.0",
+   "ozet": "Raiders! 2.10.0 güncellemesi, Remnant Şablon Seti, birkaç düzeltme ve değişiklik ile birlikte çeşitli eşleştirme iyileştirmelerini içeren bu güncelleme şu anda yayına giriyor. AB konsol oyuncuları için yeni bir eşleştirme seçeneği kullanıma sunuldu: Yalnızca Konsol Çapraz Oynama. Biz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137132783",
+   "tarih": 1797329008,
+   "kaynak": "ARC Raiders",
+   "oyunId": 1808500,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/41624047/c1bfdafa2651ded4a0fcab7b4f9e335528d4f9e2.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Store Update 2.10.0",
+     "ozet": "Raiders! Update 2.10.0 is going live right now with the Remnant Stencil Set, a few fixes & changes and several matchmaking improvements. A new matchmaking option is available for EU console players: Console-Only Crossplay. We…"
+    },
+    "tr": {
+     "baslik": "Mağaza Güncellemesi 2.10.0",
+     "ozet": "Raiders! 2.10.0 güncellemesi, Remnant Şablon Seti, birkaç düzeltme ve değişiklik ile birlikte çeşitli eşleştirme iyileştirmelerini içeren bu güncelleme şu anda yayına giriyor. AB konsol oyuncuları için yeni bir eşleştirme seçeneği kullanıma sunuldu: Yalnızca Konsol Çapraz Oynama. Biz…"
+    },
+    "es": {
+     "baslik": "Actualización de la tienda 2.10.0",
+     "ozet": "¡Raiders! La actualización 2.10.0 se está lanzando en estos momentos con el conjunto de plantillas «Remnant», algunas correcciones y cambios, y varias mejoras en el emparejamiento. Hay una nueva opción de emparejamiento disponible para los jugadores de consola de la UE: «Crossplay solo para consolas». Nosotros…"
+    },
+    "pt": {
+     "baslik": "Atualização da Loja 2.10.0",
+     "ozet": "Raiders! A atualização 2.10.0 está sendo lançada neste momento com o Conjunto de Estênceis Remnant, algumas correções e alterações, além de várias melhorias no sistema de emparelhamento. Uma nova opção de emparelhamento está disponível para jogadores de console da UE: Crossplay exclusivo para consoles. Nós…"
+    },
+    "de": {
+     "baslik": "Store-Update 2.10.0",
+     "ozet": "Raiders! Das Update 2.10.0 geht gerade live und enthält das „Remnant“-Stencil-Set, einige Fehlerbehebungen und Änderungen sowie verschiedene Verbesserungen beim Matchmaking. Für EU-Konsolenspieler steht eine neue Matchmaking-Option zur Verfügung: „Console-Only Crossplay“. Wir…"
+    },
+    "fr": {
+     "baslik": "Mise à jour de la boutique 2.10.0",
+     "ozet": "Raiders ! La mise à jour 2.10.0 est disponible dès maintenant. Elle inclut le pack de pochoirs « Remnant », quelques corrections et modifications, ainsi que plusieurs améliorations du système de matchmaking. Une nouvelle option de matchmaking est désormais disponible pour les joueurs européens sur console : le crossplay réservé aux consoles. Nous…"
+    },
+    "ru": {
+     "baslik": "Обновление магазина 2.10.0",
+     "ozet": "«Raiders!» Обновление 2.10.0 выходит прямо сейчас и включает набор трафаретов «Remnant», несколько исправлений и изменений, а также ряд улучшений системы подбора игроков. Для игроков на консолях из Европы доступна новая опция подбора игроков: кроссплатформенная игра только для консолей. Мы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137131989",
    "tur": "oyun",
    "baslik": "Black Myth: Wukong Kış İndirimi — %30 İndirim",
@@ -5314,50 +5359,6 @@
     "ru": {
      "baslik": "Трейлер обновления «Spectre 35»!",
      "ozet": "Представляем трейлер следующего крупного обновления для War Thunder: Spectre 35!"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567575024",
-   "tur": "oyun",
-   "baslik": "PGC 2026: Hayatta Kalma Aşaması 3. Gün CANLI!",
-   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575024",
-   "tarih": 1796331527,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "PGC 2026: Survival Stage Day 3 is LIVE!",
-     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
-    },
-    "tr": {
-     "baslik": "PGC 2026: Hayatta Kalma Aşaması 3. Gün CANLI!",
-     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
-    },
-    "es": {
-     "baslik": "PGC 2026: ¡Ya está en directo el tercer día de la fase de supervivencia!",
-     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
-    },
-    "pt": {
-     "baslik": "PGC 2026: O terceiro dia da Fase de Sobrevivência está AO VIVO!",
-     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
-    },
-    "de": {
-     "baslik": "PGC 2026: Tag 3 der Survival-Phase ist LIVE!",
-     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
-    },
-    "fr": {
-     "baslik": "PGC 2026 : la troisième journée de la phase « Survival » est EN DIRECT !",
-     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
-    },
-    "ru": {
-     "baslik": "PGC 2026: 3-й день этапа «Survival» — прямо сейчас!",
-     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
     }
    },
    "ceviri": true,
