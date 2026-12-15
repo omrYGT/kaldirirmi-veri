@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 21,
-  "tarih": "2026-12-14"
+  "sayi": 2,
+  "tarih": "2026-12-15"
  },
  "oyunlar": {
   "-1": {
@@ -1716,6 +1716,12 @@
    "motor": "Telltale Tool",
    "sayfa": "The Walking Dead: The Telltale Definitive Series",
    "tarih": "2026-12-07"
+  },
+  "1449850": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Yu-Gi-Oh! Master Duel",
+   "tarih": "2026-12-15"
   },
   "1451190": {
    "bulundu": true,
@@ -7218,6 +7224,10 @@
   "4891550": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4893850": {
+   "bulundu": false,
+   "tarih": "2026-12-15"
   },
   "489520": {
    "bulundu": true,

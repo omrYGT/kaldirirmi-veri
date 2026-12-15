@@ -1,7 +1,142 @@
 {
  "sema": 1,
- "tarih": "2026-12-14",
+ "tarih": "2026-12-15",
  "haberler": [
+  {
+   "id": "steam-1851729137131989",
+   "tur": "oyun",
+   "baslik": "Black Myth: Wukong Kış İndirimi — %30 İndirim",
+   "ozet": "Kaderin Seçilmişleri, Black Myth: Wukong’un tüm dijital sürümlerinde (Standart Sürüm, Deluxe Sürüm ve Deluxe Sürüm Yükseltmesi) yakında %30’luk bir indirim başlayacak. Steam indirim dönemi: 18 Aralık, 02:00 – 5 Ocak, 02:00 (Pekin Saati)…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137131989",
+   "tarih": 1797314428,
+   "kaynak": "Black Myth: Wukong",
+   "oyunId": 2358720,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605",
+   "diller": {
+    "en": {
+     "baslik": "Black Myth: Wukong Winter Sale — 30% Off",
+     "ozet": "Destined Ones, A 30% discount is coming soon to all digital editions of Black Myth: Wukong (Standard Edition, Deluxe Edition, and Deluxe Edition Upgrade). Steam sale period: December 18, 02:00 – January 5, 02:00 (Beijing Time)…"
+    },
+    "tr": {
+     "baslik": "Black Myth: Wukong Kış İndirimi — %30 İndirim",
+     "ozet": "Kaderin Seçilmişleri, Black Myth: Wukong’un tüm dijital sürümlerinde (Standart Sürüm, Deluxe Sürüm ve Deluxe Sürüm Yükseltmesi) yakında %30’luk bir indirim başlayacak. Steam indirim dönemi: 18 Aralık, 02:00 – 5 Ocak, 02:00 (Pekin Saati)…"
+    },
+    "es": {
+     "baslik": "Rebajas de invierno de Black Myth: Wukong — 30 % de descuento",
+     "ozet": "Estimados «Destined Ones»: Próximamente habrá un descuento del 30 % en todas las ediciones digitales de Black Myth: Wukong (Edición Estándar, Edición Deluxe y Actualización a la Edición Deluxe). Periodo de rebajas en Steam: del 18 de diciembre a las 02:00 al 5 de enero a las 02:00 (hora de Pekín)…"
+    },
+    "pt": {
+     "baslik": "Promoção de Inverno do Black Myth: Wukong — 30% de desconto",
+     "ozet": "Pessoal do Destino, em breve haverá um desconto de 30% em todas as edições digitais de Black Myth: Wukong (Edição Padrão, Edição Deluxe e Atualização para a Edição Deluxe). Período da promoção no Steam: 18 de dezembro, às 02h00 – 5 de janeiro, às 02h00 (horário de Pequim)…"
+    },
+    "de": {
+     "baslik": "Black Myth: Wukong Winter-Sale – 30 % Rabatt",
+     "ozet": "Liebe „Destined Ones“, schon bald gibt es 30 % Rabatt auf alle digitalen Ausgaben von „Black Myth: Wukong“ (Standard Edition, Deluxe Edition und Deluxe Edition Upgrade). Steam-Aktionszeitraum: 18. Dezember, 02:00 Uhr – 5. Januar, 02:00 Uhr (Peking-Zeit)…"
+    },
+    "fr": {
+     "baslik": "Soldes d'hiver Black Myth: Wukong — 30 % de réduction",
+     "ozet": "Chers « Destinés », une réduction de 30 % sera bientôt disponible sur toutes les éditions numériques de Black Myth: Wukong (édition standard, édition Deluxe et mise à niveau vers l'édition Deluxe). Période de promotion sur Steam : du 18 décembre à 02 h 00 au 5 janvier à 02 h 00 (heure de Pékin)…"
+    },
+    "ru": {
+     "baslik": "Зимняя распродажа «Black Myth: Wukong» — скидка 30 %",
+     "ozet": "«Избранные», в ближайшее время на все цифровые версии игры Black Myth: Wukong (Standard Edition, Deluxe Edition и Deluxe Edition Upgrade) будет действовать скидка 30 %. Период распродажи в Steam: с 18 декабря, 02:00, по 5 января, 02:00 (по пекинскому времени)…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137131696",
+   "tur": "oyun",
+   "baslik": "Palworld: Side by Side Şimdi Satışta",
+   "ozet": "Pal Evcilleştiricileri! Bugün, Palworld’ün tam sürümünün yayınlanmasından bu yana ilk büyük güncellememiz olan Palworld v1.1: SIDE BY SIDE’ı yayınlamaktan büyük heyecan duyuyoruz! Bu güncellemede seviye sınırını yükseltmiyoruz. Bunun yerine, sizlerin istediği şeyleri eklemeye odaklandık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137131696",
+   "tarih": 1797303864,
+   "kaynak": "Palworld",
+   "oyunId": 1623730,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/40671762/7d3735de88dd9d1285e6e9dcb0d10b8432606036.png",
+   "diller": {
+    "en": {
+     "baslik": "Palworld: Side by Side Is Out Now",
+     "ozet": "Pal Tamers! Today, we are excited to release Palworld v1.1: SIDE BY SIDE, our first major update since the full release of Palworld! We are not raising the level cap in this update. Instead, we’ve focused on adding things you’ve…"
+    },
+    "tr": {
+     "baslik": "Palworld: Side by Side Şimdi Satışta",
+     "ozet": "Pal Evcilleştiricileri! Bugün, Palworld’ün tam sürümünün yayınlanmasından bu yana ilk büyük güncellememiz olan Palworld v1.1: SIDE BY SIDE’ı yayınlamaktan büyük heyecan duyuyoruz! Bu güncellemede seviye sınırını yükseltmiyoruz. Bunun yerine, sizlerin istediği şeyleri eklemeye odaklandık…"
+    },
+    "es": {
+     "baslik": "Ya está disponible «Palworld: Side by Side»",
+     "ozet": "¡Domadores de Pal! Hoy nos complace lanzar Palworld v1.1: SIDE BY SIDE, ¡nuestra primera gran actualización desde el lanzamiento completo de Palworld! En esta actualización no vamos a aumentar el nivel máximo. En su lugar, nos hemos centrado en añadir cosas que vosotros…"
+    },
+    "pt": {
+     "baslik": "Palworld: Side by Side já está disponível",
+     "ozet": "Domadores de Pals! Hoje, estamos muito animados em lançar o Palworld v1.1: SIDE BY SIDE, nossa primeira grande atualização desde o lançamento completo do Palworld! Não vamos aumentar o limite de nível nesta atualização. Em vez disso, nos concentramos em adicionar coisas que vocês…"
+    },
+    "de": {
+     "baslik": "„Palworld: Side by Side“ ist jetzt erhältlich",
+     "ozet": "Liebe Pal-Bändiger! Wir freuen uns sehr, heute „Palworld v1.1: SIDE BY SIDE“ zu veröffentlichen – unser erstes großes Update seit der offiziellen Veröffentlichung von Palworld! In diesem Update erhöhen wir die Stufenobergrenze nicht. Stattdessen haben wir uns darauf konzentriert, Dinge hinzuzufügen, die ihr…"
+    },
+    "fr": {
+     "baslik": "Palworld : Side by Side est désormais disponible",
+     "ozet": "Chers dresseurs de Pals ! Aujourd’hui, nous sommes ravis de vous présenter Palworld v1.1 : SIDE BY SIDE, notre première mise à jour majeure depuis la sortie officielle de Palworld ! Nous n’augmentons pas le niveau maximum dans cette mise à jour. Nous nous sommes plutôt concentrés sur l’ajout d’éléments que vous avez…"
+    },
+    "ru": {
+     "baslik": "Игра «Palworld: Side by Side» уже в продаже",
+     "ozet": "Друзья-укротители! Сегодня мы рады представить Palworld v1.1: SIDE BY SIDE — наше первое крупное обновление с момента полного релиза Palworld! В этом обновлении мы не повышаем максимальный уровень. Вместо этого мы сосредоточились на добавлении того, что вы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137131672",
+   "tur": "oyun",
+   "baslik": "Tesis Duyurusu 1.0.5: Yardım ve Temizlik Çalışmaları",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.5 Sayın Envanter Sorumlusu, Tesis Yönetimi binayı temizlemiştir. Lütfen dikkat ediniz. Kış Etkinliği: Sıfırlama işlemlerinde bellek kullanımı sorunu giderildi. Küre havalandırma delikleri optimize edildi ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137131672",
+   "tarih": 1797303128,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Facility Notice 1.0.5: Relief and Clean-Up",
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.5 Dear Inventory Associate, Facility Management has cleaned up the building. Please take note. Winter Event Fixed memory use on resets. Optimized ball vents and…"
+    },
+    "tr": {
+     "baslik": "Tesis Duyurusu 1.0.5: Yardım ve Temizlik Çalışmaları",
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.5 Sayın Envanter Sorumlusu, Tesis Yönetimi binayı temizlemiştir. Lütfen dikkat ediniz. Kış Etkinliği: Sıfırlama işlemlerinde bellek kullanımı sorunu giderildi. Küre havalandırma delikleri optimize edildi ve…"
+    },
+    "es": {
+     "baslik": "Aviso de la instalación 1.0.5: Ayuda y limpieza",
+     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.5 Estimado responsable de inventario: El departamento de Gestión de Instalaciones ha limpiado el edificio. Por favor, toma nota. Evento de invierno: Se ha corregido el uso de memoria en los reinicios. Se han optimizado las rejillas de ventilación y…"
+    },
+    "pt": {
+     "baslik": "Aviso da Instituição 1.0.5: Assistência e Limpeza",
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.5 Prezado(a) Colaborador(a) de Estoque, A Gestão de Instalações realizou uma limpeza no prédio. Por favor, tome nota. Evento de Inverno: Corrigido o uso de memória nas reinicializações. Otimizadas as saídas de ar esféricas e…"
+    },
+    "de": {
+     "baslik": "Ankündigung der Einrichtung 1.0.5: Hilfsmaßnahmen und Aufräumarbeiten",
+     "ozet": "Von: Facility Management Betreff: Wartungsarbeiten, Version 1.0.5 Sehr geehrte Mitarbeiterin, sehr geehrter Mitarbeiter der Bestandsverwaltung, das Facility Management hat das Gebäude aufgeräumt. Bitte beachten Sie dies. Winter-Event: Speicherverbrauch bei Neustarts korrigiert. Kugelventile optimiert und…"
+    },
+    "fr": {
+     "baslik": "Avis concernant les installations 1.0.5 : Secours et nettoyage",
+     "ozet": "De : Service de gestion des installations Objet : Travaux de maintenance, version 1.0.5 Cher collaborateur chargé de l'inventaire, Le service de gestion des installations a procédé au nettoyage du bâtiment. Veuillez en prendre note. Événement hivernal : correction de l'utilisation de la mémoire lors des réinitialisations. Optimisation des évents sphériques et…"
+    },
+    "ru": {
+     "baslik": "Уведомление об объекте 1.0.5: Оказание помощи и ликвидация последствий",
+     "ozet": "От: Отдел эксплуатации зданий Тема: Работы по техническому обслуживанию, версия 1.0.5 Уважаемый сотрудник отдела инвентаризации! Отдел эксплуатации зданий провел уборку в здании. Просим принять это к сведению. Зимнее обновление: исправлено использование памяти при сбросе настроек. Оптимизированы шаровые вентиляционные клапаны и…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851729137130743",
    "tur": "oyun",
@@ -141,7 +276,7 @@
    "id": "steam-1851729137130531",
    "tur": "oyun",
    "baslik": "Tesis Duyurusu 1.0.4: Kış Etkinliği ve Bakım Çalışmaları",
-   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.4 Sayın Envanter Sorumlusu, Tesis Yönetimi tatil dönemini binada kapsamlı bir bakım çalışması yapmak için değerlendirdi. Ayrıca, bundan böyle giriş odasında ek bir kapı açılacaktır…",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.4 Sayın Envanter Sorumlusu, başlangıç odasına ek bir kapı eklenmiştir. Bu kapı, Ocak ayı sonuna kadar açık kalacaktır. Tesis Yönetimi ayrıca…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130531",
    "tarih": 1797273118,
    "kaynak": "Playrooms",
@@ -153,31 +288,31 @@
    "diller": {
     "en": {
      "baslik": "Facility Notice 1.0.4: Winter Event and Maintenance",
-     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.4 Dear Inventory Associate, Facility Management has used the holidays to overhaul the building. Also, from now on an additional door will open in the start room…"
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.4 Dear Inventory Associate, an additional door is now located in the start room. It will stay open until the end of January. Facility Management has also used the…"
     },
     "tr": {
      "baslik": "Tesis Duyurusu 1.0.4: Kış Etkinliği ve Bakım Çalışmaları",
-     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.4 Sayın Envanter Sorumlusu, Tesis Yönetimi tatil dönemini binada kapsamlı bir bakım çalışması yapmak için değerlendirdi. Ayrıca, bundan böyle giriş odasında ek bir kapı açılacaktır…"
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.4 Sayın Envanter Sorumlusu, başlangıç odasına ek bir kapı eklenmiştir. Bu kapı, Ocak ayı sonuna kadar açık kalacaktır. Tesis Yönetimi ayrıca…"
     },
     "es": {
      "baslik": "Aviso sobre las instalaciones 1.0.4: Evento de invierno y mantenimiento",
-     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.4 Estimado responsable de inventario: El departamento de Gestión de Instalaciones ha aprovechado las vacaciones para realizar una reforma integral del edificio. Además, a partir de ahora se abrirá una puerta adicional en la sala de inicio…"
+     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.4 Estimado responsable de inventario: ahora hay una puerta adicional en la sala de inicio. Permanecerá abierta hasta finales de enero. Gestión de Instalaciones también ha utilizado el…"
     },
     "pt": {
      "baslik": "Aviso da Instituição 1.0.4: Evento de Inverno e Manutenção",
-     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.4 Prezado(a) funcionário(a) do estoque, A Gestão de Instalações aproveitou os feriados para fazer uma reforma geral no prédio. Além disso, a partir de agora, uma porta adicional será aberta na sala de entrada…"
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.4 Prezado(a) Colaborador(a) do Almoxarifado, agora há uma porta adicional na sala de entrada. Ela permanecerá aberta até o final de janeiro. A Gestão de Instalações também utilizou o…"
     },
     "de": {
      "baslik": "Ankündigung der Einrichtung 1.0.4: Winterveranstaltung und Wartungsarbeiten",
-     "ozet": "Von: Facility Management Betreff: Instandhaltungsarbeiten, Version 1.0.4 Sehr geehrte(r) Mitarbeiter(in) der Bestandsverwaltung, das Facility Management hat die Feiertage genutzt, um das Gebäude einer Generalüberholung zu unterziehen. Außerdem wird sich ab sofort eine zusätzliche Tür im Startraum öffnen…"
+     "ozet": "Von: Facility Management Betreff: Instandhaltungsarbeiten, Version 1.0.4 Sehr geehrte Mitarbeiterin, sehr geehrter Mitarbeiter der Bestandsverwaltung, im Eingangsraum befindet sich nun eine zusätzliche Tür. Diese bleibt bis Ende Januar geöffnet. Das Facility Management hat außerdem die…"
     },
     "fr": {
      "baslik": "Avis concernant les installations 1.0.4 : Événement hivernal et travaux de maintenance",
-     "ozet": "De : Service de gestion des installations Objet : Travaux d'entretien, version 1.0.4 Cher collaborateur chargé de l'inventaire, Le service de gestion des installations a profité des vacances pour rénover le bâtiment. Par ailleurs, désormais, une porte supplémentaire s'ouvrira dans la salle d'accueil…"
+     "ozet": "De : Service de gestion des installations Objet : Travaux d'entretien, version 1.0.4 Cher collaborateur chargé de l'inventaire, une porte supplémentaire a été installée dans la salle d'accueil. Elle restera ouverte jusqu'à la fin du mois de janvier. Le service de gestion des installations a également utilisé le…"
     },
     "ru": {
      "baslik": "Уведомление об обслуживании объекта 1.0.4: Зимнее мероприятие и техническое обслуживание",
-     "ozet": "От: Отдел эксплуатации зданий Тема: Ремонтные работы, версия 1.0.4 Уважаемый сотрудник отдела инвентаризации! Отдел эксплуатации зданий воспользовался праздничными днями для проведения капитального ремонта здания. Кроме того, с этого момента в комнате для начала работы будет открыта дополнительная дверь…"
+     "ozet": "От: Отдел эксплуатации зданий Тема: Работы по техническому обслуживанию, версия 1.0.4 Уважаемый сотрудник отдела инвентаризации! В помещении для начала работы теперь установлена дополнительная дверь. Она будет оставаться открытой до конца января. Отдел эксплуатации зданий также использовал…"
     }
    },
    "ceviri": true
@@ -1498,6 +1633,8 @@
    "oyunId": 5019180,
    "dil": "tr",
    "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46265574/2cdd2ea0c014cbde8573223be65f5585740ff9d7.png",
    "diller": {
     "en": {
      "baslik": "[STEAM] Steam Client Launch Issue Resolved",
@@ -1528,8 +1665,7 @@
      "ozet": "Привет, Наследники. Это GM Dominiel. Проблема, из-за которой появлялось сообщение об ошибке и не позволяла игре нормально запускаться в Steam, устранена. Теперь вы можете играть в игру в обычном режиме. Пожалуйста, перезапустите клиент Steam и войдите…"
     }
    },
-   "ceviri": true,
-   "detay": false
+   "ceviri": true
   },
   {
    "id": "steam-1851729137117309",
@@ -2081,6 +2217,8 @@
    "oyunId": 5019180,
    "dil": "tr",
    "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46265574/c12c5a826c073182fc8b14e638fb475a34ba7320.jpg",
    "diller": {
     "en": {
      "baslik": "12/10 (Thu) Known Issues Following the Update",
@@ -2111,8 +2249,7 @@
      "ozet": "Здравствуйте, Наследники. Это GM Dominiel. После обновления 10 декабря (четверг) были выявлены следующие проблемы. 1. Игроки, которые, по-видимому, сопоставляются с игроками с других серверов в «Мировой арене» → Эти соперники — участники «Мировой арены»…"
     }
    },
-   "ceviri": true,
-   "detay": false
+   "ceviri": true
   },
   {
    "id": "steam-1851729137114405",
@@ -5221,140 +5358,6 @@
     "ru": {
      "baslik": "PGC 2026: 3-й день этапа «Survival» — прямо сейчас!",
      "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567574876",
-   "tur": "oyun",
-   "baslik": "Aralık 2026 Güncellemesi",
-   "ozet": "Herkese merhaba, Yeni bir küçük yama yayınlandı. Bu yama, çoğunlukla önceki güncellemeyle ortaya çıkan gerilemelere yönelik düzeltmelerin yanı sıra bazı diğer küçük düzeltmeleri de içeriyor. Ayrıca, 64 bit Windows oyun istemcisini…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574876",
-   "tarih": 1796328743,
-   "kaynak": "Garry's Mod",
-   "oyunId": 4000,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1776868682",
-   "diller": {
-    "en": {
-     "baslik": "December 2026 Patch",
-     "ozet": "Hello everyone, A new small patch has been released. This patch contains mostly fixes for regressions introduced by the previous update, as well as some other minor fixes. It also makes the 64bit Windows game client as the…"
-    },
-    "tr": {
-     "baslik": "Aralık 2026 Güncellemesi",
-     "ozet": "Herkese merhaba, Yeni bir küçük yama yayınlandı. Bu yama, çoğunlukla önceki güncellemeyle ortaya çıkan gerilemelere yönelik düzeltmelerin yanı sıra bazı diğer küçük düzeltmeleri de içeriyor. Ayrıca, 64 bit Windows oyun istemcisini…"
-    },
-    "es": {
-     "baslik": "Parche de diciembre de 2026",
-     "ozet": "Hola a todos: Se ha publicado un nuevo parche pequeño. Este parche contiene principalmente correcciones de los errores introducidos por la actualización anterior, así como algunas otras correcciones menores. Además, hace que el cliente del juego para Windows de 64 bits sea el…"
-    },
-    "pt": {
-     "baslik": "Atualização de dezembro de 2026",
-     "ozet": "Olá a todos, foi lançada uma nova atualização pequena. Essa atualização contém principalmente correções para regressões introduzidas pela atualização anterior, além de algumas outras correções menores. Ela também torna o cliente do jogo para Windows de 64 bits como o…"
-    },
-    "de": {
-     "baslik": "Patch vom Dezember 2026",
-     "ozet": "Hallo zusammen, es wurde ein neuer kleiner Patch veröffentlicht. Dieser Patch enthält hauptsächlich Korrekturen für durch das vorherige Update verursachte Regressionen sowie einige weitere kleinere Korrekturen. Außerdem sorgt er dafür, dass der 64-Bit-Windows-Spielclient als…"
-    },
-    "fr": {
-     "baslik": "Mise à jour de décembre 2026",
-     "ozet": "Bonjour à tous, Un nouveau petit correctif a été publié. Ce correctif contient principalement des corrections de régressions introduites par la mise à jour précédente, ainsi que quelques autres corrections mineures. Il permet également au client de jeu Windows 64 bits de…"
-    },
-    "ru": {
-     "baslik": "Обновление за декабрь 2026 года",
-     "ozet": "Всем привет! Вышел новый небольшой патч. В этом патче в основном исправлены регрессии, возникшие после предыдущего обновления, а также внесены некоторые другие мелкие исправления. Кроме того, он делает 64-разрядный игровой клиент для Windows…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567574560",
-   "tur": "oyun",
-   "baslik": "CİLTİN DERİNLİKLERİ",
-   "ozet": "RUST’UN ON ÜÇ YILI On üç yıl önce, PC’deki Rust sadece derme çatma bir denemeydi — bir taş, bir meşale ve saf inatçılığın, sizi potansiyel olarak çok…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574560",
-   "tarih": 1796323237,
-   "kaynak": "Rust",
-   "oyunId": 252490,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://files.facepunch.com/ashley.cook/2026/November/rust_13thbirthday_hero_02.jpg",
-   "diller": {
-    "en": {
-     "baslik": "SKIN DEEP",
-     "ozet": "THIRTEEN YEARS OF RUST Thirteen years ago, Rust on PC was just a scrappy experiment - a bare-bones survival sandbox (with zombies!) where a rock, a torch, and sheer stubbornness were all you had between you and a potentially very…"
-    },
-    "tr": {
-     "baslik": "CİLTİN DERİNLİKLERİ",
-     "ozet": "RUST’UN ON ÜÇ YILI On üç yıl önce, PC’deki Rust sadece derme çatma bir denemeydi — bir taş, bir meşale ve saf inatçılığın, sizi potansiyel olarak çok…"
-    },
-    "es": {
-     "baslik": "A LA PIEL",
-     "ozet": "TRECE AÑOS DE RUST Hace trece años, Rust para PC no era más que un experimento improvisado: un juego de supervivencia tipo «sandbox» muy básico (¡con zombis!) en el que una piedra, una antorcha y pura terquedad eran lo único que tenías entre tú y un futuro potencialmente muy…"
-    },
-    "pt": {
-     "baslik": "NA SUPERFÍCIE DA PELE",
-     "ozet": "TREZE ANOS DE RUST Treze anos atrás, o Rust para PC era apenas um experimento improvisado — um jogo sandbox de sobrevivência bem básico (com zumbis!) em que uma pedra, uma tocha e pura teimosia eram tudo o que você tinha entre você e um futuro potencialmente muito…"
-    },
-    "de": {
-     "baslik": "SKIN DEEP",
-     "ozet": "DREIZEHN JAHRE RUST Vor dreizehn Jahren war „Rust“ auf dem PC noch ein bescheidenes Experiment – eine minimalistische Survival-Sandbox (mit Zombies!), in der ein Stein, eine Fackel und pure Hartnäckigkeit alles waren, was man hatte, um sich gegen eine potenziell sehr …"
-    },
-    "fr": {
-     "baslik": "AU PLUS PROFOND DE LA PEAU",
-     "ozet": "TREIZE ANS DE RUST Il y a treize ans, Rust sur PC n'était qu'une expérience rudimentaire : un jeu de survie en mode « sandbox » (avec des zombies !) où une pierre, une torche et une obstination à toute épreuve étaient tout ce qui vous séparait d'un destin potentiellement très…"
-    },
-    "ru": {
-     "baslik": "«СКИН ДИП»",
-     "ozet": "ТРИНАДЦАТЬ ЛЕТ «RUST» Тринадцать лет назад игра «Rust» на ПК была всего лишь скромным экспериментом — минималистичной песочницей в жанре выживания (с зомби!), где камень, факел и чистая упорство — вот и всё, что у вас было между вами и потенциально очень…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567574063",
-   "tur": "oyun",
-   "baslik": "Özel Tasarımlı Space Marines Oyun Bilgisayarı Kazanın!",
-   "ozet": "Warhammer 40.000: Dawn of War IV’ün dünya çapındaki lansmanını kutlamak amacıyla, efsanevi Blood Ravens’tan ilham alınarak tasarlanmış muhteşem bir özel yapım oyun bilgisayarı kazanma şansı sunuyoruz! Dört ayaklı Hammerfall Bunker’ı anımsatan…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574063",
-   "tarih": 1796318451,
-   "kaynak": "Warhammer 40,000: Dawn of War IV",
-   "oyunId": 2272360,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Win a Custom Space Marines Gaming PC!",
-     "ozet": "To celebrate the global launch of Warhammer 40,000: Dawn of War IV we're giving you the chance to win an incredible custom-built gaming PC inspired by the iconic Blood Ravens! Evoking the quad-legged Hammerfall Bunker…"
-    },
-    "tr": {
-     "baslik": "Özel Tasarımlı Space Marines Oyun Bilgisayarı Kazanın!",
-     "ozet": "Warhammer 40.000: Dawn of War IV’ün dünya çapındaki lansmanını kutlamak amacıyla, efsanevi Blood Ravens’tan ilham alınarak tasarlanmış muhteşem bir özel yapım oyun bilgisayarı kazanma şansı sunuyoruz! Dört ayaklı Hammerfall Bunker’ı anımsatan…"
-    },
-    "es": {
-     "baslik": "¡Gana un ordenador para juegos personalizado de los Space Marines!",
-     "ozet": "Para celebrar el lanzamiento mundial de Warhammer 40.000: Dawn of War IV, ¡te ofrecemos la oportunidad de ganar un increíble ordenador para videojuegos montado a medida e inspirado en los emblemáticos Blood Ravens! Con un diseño que recuerda al búnker Hammerfall de cuatro patas…"
-    },
-    "pt": {
-     "baslik": "Ganhe um PC para jogos personalizado dos Space Marines!",
-     "ozet": "Para comemorar o lançamento mundial de Warhammer 40.000: Dawn of War IV, estamos oferecendo a você a chance de ganhar um incrível PC para jogos montado sob medida, inspirado nos icônicos Blood Ravens! Remetendo ao bunker Hammerfall de quatro pernas…"
-    },
-    "de": {
-     "baslik": "Gewinne einen maßgeschneiderten Space-Marines-Gaming-PC!",
-     "ozet": "Anlässlich der weltweiten Veröffentlichung von „Warhammer 40.000: Dawn of War IV“ bieten wir euch die Chance, einen unglaublichen, maßgeschneiderten Gaming-PC zu gewinnen, der von den legendären Blood Ravens inspiriert ist! Er erinnert an den vierbeinigen Hammerfall-Bunker…"
-    },
-    "fr": {
-     "baslik": "Gagnez un PC gaming personnalisé aux couleurs des Space Marines !",
-     "ozet": "Pour fêter la sortie mondiale de Warhammer 40 000 : Dawn of War IV, nous vous offrons la chance de remporter un incroyable PC de jeu sur mesure, inspiré des emblématiques Blood Ravens ! Il rappelle le bunker Hammerfall à quatre pieds…"
-    },
-    "ru": {
-     "baslik": "Выиграйте игровой ПК с индивидуальной темой «Космические пехотинцы»!",
-     "ozet": "В честь мирового релиза игры «Warhammer 40,000: Dawn of War IV» мы даем вам шанс выиграть потрясающий игровой ПК, собранный на заказ и вдохновлённый легендарным орденом «Кровавых Воронов»! Он напоминает четырёхногий бункер «Хаммерфолл»…"
     }
    },
    "ceviri": true,

@@ -1,1 +1,1 @@
-{"tarih": "2026-12-14", "istek": 15, "tekrar": 6, "hata": 5, "uyusmaz": 0, "hata_turu": {"zaman aşımı": 4, "HTTP 503": 1}, "uyusmaz_neden": {}, "kota": true}
+{"tarih": "2026-12-15", "istek": 15, "tekrar": 1, "hata": 0, "uyusmaz": 13, "hata_turu": {}, "uyusmaz_neden": {"çevrilmemiş (İngilizceyle aynı)": 1, "blok türü": 6, "yanıt JSON değil": 6}}
