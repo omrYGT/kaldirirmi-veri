@@ -50,7 +50,10 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    (video kimliğinin özetiyle, kararlı) örneklem kontrolüne girer: aynı kesitler KONTROL_MODELLERI (3.8 Flash, sonra
    4 Hydrogen; her biri günde 20) ile yeniden okunur, fark %15'i aşarsa kayıt "kontrol" olur. Modellerin günlük
    sınırları MODEL_GUNLUK'te; istekler arası ISTEK_ARASI (15 sn) bütün modellerin dakikalık sınırının altında kalır.
-   Her kayıtta "model" okuyan modeldir; örneklemde "ornek", "ornek_model", "ornek_fps", "ornek_fark".
+   Her kayıtta "model" okuyan modeldir; örneklemde "ornek", "ornek_model", "ornek_fps", "ornek_fark", "ornek_tarih".
+   Koruma: bir kanalda son LITE_KORUMA_GUN gündeki örneklem kontrollerinin (en az LITE_KORUMA_EN_AZ kontrol)
+   %LITE_KORUMA_ORAN'ından fazlası %15'ten farklıysa o kanalda Lite ana okuyucu olmaz: kanalın videoları kontrol
+   modelleriyle (3.8 Flash + Hydrogen bütçesi) okunur; Günlük raporda uyarı çıkar (lite_orneklem_ozeti).
 8. Okuma sırası (kapsam): onaylı kanalların bütün bekleyen videoları tek listede sıralanır: önce hiç kabul edilen
    ölçümü olmayan oyunlar (popülerlik sırasıyla), sonra ölçümü az olanlar (AZ_OLCUM'dan az), sonra yaygın ama az
    temsil edilen kartlar (AZ_TEMSIL, laptop kartları). Sıra her okumadan sonra yeniden hesaplanır. Onaylı kanalda
@@ -161,6 +164,9 @@ GUNLUK_ISTEK = MODEL_GUNLUK[OKUYUCU_MODEL]   # bütün pencereler toplamı: okuy
 ORNEK_ORANI = 4                    # her 4 videodan biri örneklem kontrolüne (video kimliğinin özetiyle, kararlı)
 ORNEK_FARK = 0.15                  # örneklem kontrolünde fark bundan büyükse kayıt "kontrol"
 ORNEK_PENCERE_ISTEK = 10           # bir pencerede en fazla bu kadar örneklem kontrol isteği (4 pencere: günde 40)
+LITE_KORUMA_GUN = 7                # Lite koruması: son bu kadar gündeki örneklem kontrolleri
+LITE_KORUMA_ORAN = 0.20            # kanalda kontrollerin bundan fazlası >%15 farklıysa Lite o kanalı okumaz
+LITE_KORUMA_EN_AZ = 5              # karar için kanalda en az bu kadar kontrol (tek kötü kontrol kanalı kapatmasın)
 AZ_OLCUM = 4                       # kabul edilen ölçümü bundan az olan oyun "az ölçümlü" (2. öncelik)
 AZ_TEMSIL = ("RX 6600", "GTX 1660 Super", "RTX 2060 6GB", "RTX 2060 12GB", "RTX 2060 Super", "RTX 3070")
 KANAL_DOGRULAMA_GUNLUK = 4         # "kontrol"deki kanalların okunmasına günde en fazla bu kadar istek
@@ -864,7 +870,7 @@ class Gemini:
         time.sleep(ISTEK_ARASI)
         return cevap_coz(r)
 
-    def bul_ve_oku(self, video_id):
+    def bul_ve_oku(self, video_id, modeller=None):
         istem = (
             "This is a PC game benchmark video. Find every segment where the game is tested with a specific "
             "resolution and graphics preset (the video usually shows the settings menu or a text label before each "
@@ -878,7 +884,7 @@ class Gemini:
             'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": 30, "son": 200, '
             '"etiket": "1080p Ultra DLSS Quality FG", "okumalar": [{"t": 75, "fps": 61, "low1": 48}]}]}'
         )
-        c = self._sor(video_id, istem)
+        c = self._sor(video_id, istem, modeller=modeller) if modeller else self._sor(video_id, istem)
         self.gonderilen += self.sure
         return c
 
@@ -1223,12 +1229,13 @@ def ornek_isaretle(k, gem, kesit_):
     return k
 
 
-def ornek_uygula(k, d, model):
+def ornek_uygula(k, d, model, bugun=None):
     """Okuyucu modelin kaydı k ile kontrol modelinin okuması d'yi karşılaştırır. Dönüş: "tuttu" | "tutmadi"."""
     fark = abs(k["fps"] - d["fps"]) / d["fps"] if d.get("fps") else 1.0
     k.pop("kesit", None)
     k.pop("ornek_deneme", None)
-    k.update(ornek_model=model, ornek_fps=d["fps"], ornek_fark=round(fark, 3))
+    k.update(ornek_model=model, ornek_fps=d["fps"], ornek_fark=round(fark, 3),
+             ornek_tarih=bugun or datetime.date.today().isoformat())
     if fark > ORNEK_FARK:
         k.update(ornek="tutmadi", durum="kontrol")
         not_ekle(k, f"örneklem kontrolünde {model} {d['fps']:g} okudu (fark %{round(fark * 100)})")
@@ -1237,7 +1244,41 @@ def ornek_uygula(k, d, model):
     return "tuttu"
 
 
-def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK):
+def lite_orneklem_ozeti(olcumler, bugun=None, gun=LITE_KORUMA_GUN):
+    """Kanal bazında son `gun` gündeki örneklem kontrolleri: {kanal: {"kontrol": n, "farkli": m, "kapali": bool}}.
+    kapali: en az LITE_KORUMA_EN_AZ kontrolün %LITE_KORUMA_ORAN'ından fazlası >%15 farklı (Lite bu kanalı okumaz)."""
+    bugun = bugun or datetime.date.today().isoformat()
+    sinir = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=gun - 1)).isoformat()
+    sonuc = {}
+    for k in olcumler:
+        if k.get("ornek") not in ("tuttu", "tutmadi") or (k.get("ornek_tarih") or "") < sinir:
+            continue
+        s = sonuc.setdefault(k.get("kanal"), {"kontrol": 0, "farkli": 0})
+        s["kontrol"] += 1
+        s["farkli"] += k["ornek"] == "tutmadi"
+    for s in sonuc.values():
+        s["kapali"] = s["kontrol"] >= LITE_KORUMA_EN_AZ and s["farkli"] > LITE_KORUMA_ORAN * s["kontrol"]
+    return sonuc
+
+
+def lite_orneklem_satirlari(olcumler, bugun=None, adlar=None):
+    """Günlük rapor satırları: özet ve Lite'ın okumadığı kanallar için uyarı."""
+    adlar = adlar or KANALLAR
+    oz = lite_orneklem_ozeti(olcumler, bugun)
+    n, m = sum(s["kontrol"] for s in oz.values()), sum(s["farkli"] for s in oz.values())
+    satirlar = [f"- Lite örneklem kontrolü: son {LITE_KORUMA_GUN} gün {n} kontrol, {m} fark >%{round(ORNEK_FARK * 100)}"
+                + (" (kanal bazında: " + ", ".join(f"{adlar.get(a, a)} {s['farkli']}/{s['kontrol']}"
+                                                  for a, s in sorted(oz.items(), key=lambda x: str(x[0]))) + ")"
+                   if oz else "")]
+    for a, s in sorted(oz.items(), key=lambda x: str(x[0])):
+        if s["kapali"]:
+            satirlar.append(f"- ⚠️ Lite {adlar.get(a, a)} kanalında ana okuyucu değil: son {LITE_KORUMA_GUN} günde "
+                            f"{s['farkli']}/{s['kontrol']} kontrol >%{round(ORNEK_FARK * 100)} farklı "
+                            f"(sınır %{round(LITE_KORUMA_ORAN * 100)}); okuma {' + '.join(KONTROL_MODELLERI)} bütçesinde")
+    return satirlar
+
+
+def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None):
     """Örneklem kontrolü bekleyen kayıtları (en yeniler önce) kontrol modelleriyle yeniden okur; en fazla en_fazla
     istek. sayac: {"tuttu", "tutmadi", "okunamadi", "istek"}. Sınır dolarsa sayac["limit"]."""
     if not getattr(gem, "kontrolcular", None):
@@ -1276,7 +1317,7 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK):
                     continue
                 d = okunan.get(ks)
                 if d:
-                    sonuc = ornek_uygula(k, d, gem.son_model or gem.kontrolcular[0])
+                    sonuc = ornek_uygula(k, d, gem.son_model or gem.kontrolcular[0], bugun)
                     sayac[sonuc] = sayac.get(sonuc, 0) + 1
                 else:
                     k["ornek_deneme"] = k.get("ornek_deneme", 0) + 1
@@ -1483,14 +1524,14 @@ def video_oku(gem, p, kanal_id, bugun):
         try:
             if grup is None:
                 gem.sure = p["sure"]
-                cevap = gem.bul_ve_oku(p["vid"])
+                cevap = gem.bul_ve_oku(p["vid"], modeller=p.get("modeller"))
                 bolumler = [b if (b and gonderilir(b)) else None
                             for b in Gemini.bolumler_cevaptan(cevap, p["sure"])]
                 if not cevap.get("bolumler"):
                     s["hata"] = "Gemini videoda bölüm bulamadı"
                     break
             else:
-                cevap = gem.oku(p["vid"], grup)
+                cevap = gem.oku(p["vid"], grup, **({"modeller": p["modeller"]} if p.get("modeller") else {}))
                 bolumler = grup
                 if not numaralar_tamam(cevap, len(grup)):
                     s.update(kayitlar=[], adlar={}, satirlar=[],
@@ -1935,6 +1976,8 @@ def calistir(adet=3):
              + f" · bugünkü istek hakkı: {gem.istek_hakki}/{GUNLUK_ISTEK}", ""]
     atlanan = []
     yeni = []
+    lite_kapali = {a for a, s in lite_orneklem_ozeti(olcumler, bugun).items() if s["kapali"]}
+    kontrol_dolu = set()     # Lite'ın okumadığı kanallar için kontrol modellerinin bütçesi bu pencerede bitti
     durum = {"okunan": 0, "dur": False}   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
     denenen = set()   # bu çalıştırmada planı çıkarılan videolar (öncelikli geçişte bakılanlar tekrar bakılmaz)
 
@@ -1964,6 +2007,11 @@ def calistir(adet=3):
     def oku(p, link, kanal_id, kanal_tur):
         """Bir videoyu okur, raporlar. Dönüş: None (devam), "kanal" (bu kanal bitti), "dur" (çalıştırma bitti)."""
         vid = p["vid"]
+        if kanal_tur != "cpu" and kanal_id in lite_kapali and getattr(gem, "kontrolcular", None):
+            # Lite koruması: bu kanal kontrol modelleriyle (3.8 Flash + Hydrogen bütçesi) okunur
+            if kanal_id in kontrol_dolu:
+                return None
+            p = {**p, "modeller": list(gem.kontrolcular)}
         if durum["okunan"] >= adet:
             return "dur"
         if butce["istek"] >= GUNLUK_ISTEK:
@@ -2041,6 +2089,13 @@ def calistir(adet=3):
             rapor.append(f"| {etiket} | {k['fps']} | {k['low1'] or '—'} | {k['okuma']} | "
                          f"{k['durum']}{' (' + k['not'] + ')' if k.get('not') else ''} |")
         rapor.extend(s["satirlar"])
+        if s["limit"] and p.get("modeller"):
+            # kontrol modellerinin bütçesi bitti: yalnız Lite'ın okumadığı kanal durur, diğer kanallar Lite'la sürer
+            kontrol_dolu.add(kanal_id)
+            rapor.extend([f"| — | 3.8 Flash + Hydrogen bütçesi doldu; bu kanalın kalan videoları yarın | | | |"])
+            if not s["kayitlar"]:
+                durum["okunan"] -= 1
+            return None
         if s["limit"]:
             rapor.extend(["| — | Gemini sınırı doldu; kalan bölümler ve videolar sonraki çalıştırmada | | | |",
                           "", f"**Sebep:** `{s['limit']}`"])
@@ -2174,7 +2229,7 @@ def calistir(adet=3):
     ornek = {"tuttu": 0, "tutmadi": 0, "okunamadi": 0, "istek": 0}
     if not durum["dur"]:
         once = gem.gonderilen
-        ornek_kontrol(gem, olcumler, ornek, ORNEK_PENCERE_ISTEK)
+        ornek_kontrol(gem, olcumler, ornek, ORNEK_PENCERE_ISTEK, bugun)
         butce["saniye"] += gem.gonderilen - once
         butce["istek"] += ornek["istek"]
         butce["ornek_istek"] += ornek["istek"]
@@ -2378,6 +2433,7 @@ def calistir(adet=3):
                   + (f" · sınır: `{ornek['limit']}`" if ornek.get("limit") else ""),
               "", "Modellere giden istek (bugün): " + (", ".join(
                   f"{m}: {butce['model_istek'].get(m, 0)}/{n}" for m, n in MODEL_GUNLUK.items()))]
+    rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)
     rapor += [laptop_dogrulama_satiri(d.get("ad", a), d) for a, d in kanallar.items() if d.get("laptop")]
     for a, kd in kanallar.items():
         if kd.get("laptop") and kd.get("durum") == "kontrol":

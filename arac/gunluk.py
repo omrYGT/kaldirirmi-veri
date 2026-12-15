@@ -59,6 +59,9 @@ import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
 import steam_dikey  # noqa: E402
 import surum_duyurusu  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import youtube_fps  # noqa: E402  (Lite örneklem kontrolü özeti)
 import steam_veri as S  # noqa: E402
 import igdb_kapak  # noqa: E402
 import uygulama_verisi  # noqa: E402
@@ -428,7 +431,7 @@ def oyun_listesini_yaz(kalibrasyon_sonra=False):
     return rapor
 
 
-def kapsam_satirlari(yayin_yolu=None, butce_yolu=None, n=200):
+def kapsam_satirlari(yayin_yolu=None, butce_yolu=None, n=200, olcum_yolu=None, bugun=None):
     """Ölçüm kapsamı: popüler ilk n oyunun kaçında kalibrasyona giren gerçek ölçüm (kullanıcı bildirimi ya da
     YouTube) var, ve YouTube FPS işinin bekleyen okunacak video sayısı (data/youtube/butce.json "bekleyen")."""
     oyunlar = sorted(oku(yayin_yolu or os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 10 ** 9))
@@ -436,9 +439,11 @@ def kapsam_satirlari(yayin_yolu=None, butce_yolu=None, n=200):
     olculen = sum(1 for o in ilk if ((o.get("guven") or {}).get("olcum") or 0) > 0)
     butce = oku(butce_yolu or os.path.join(DATA, "youtube", "butce.json"), {})
     bekleyen = butce.get("bekleyen")
+    olcumler = oku(olcum_yolu or os.path.join(DATA, "youtube", "olcumler.json"), [])
     return [f"- Popüler ilk {len(ilk)} oyunun {olculen}'inde kalibrasyona giren ölçüm var",
             f"- Bekleyen okunacak video: {bekleyen if bekleyen is not None else '?'}"
-            + (f" (YouTube FPS, {butce.get('tarih')})" if butce.get("tarih") else "")]
+            + (f" (YouTube FPS, {butce.get('tarih')})" if butce.get("tarih") else "")
+            ] + youtube_fps.lite_orneklem_satirlari(olcumler, bugun)
 
 
 def _turler(sayilar):

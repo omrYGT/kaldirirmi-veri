@@ -890,6 +890,36 @@ class Akis(unittest.TestCase):
         k = [x for x in self.oku("olcumler", []) if x["kanal"] == self.TI]
         self.assertEqual([(x["gpu"], x["ayar"]) for x in k], [("RTX 3060 12GB", "yuksek")])
 
+    def lite_kapat(self, kanal):
+        """kanalda son 7 günde 3/5 kontrol >%15 farklı"""
+        return [{**self.kabul_olcum(9999, "GTX 1050 Ti", "dusuk", kanal=kanal, video_id=f"k{i}"),
+                 "ornek": "tutmadi" if i < 3 else "tuttu", "ornek_tarih": Y.kota_gunu()} for i in range(5)]
+
+    def test_lite_korumasi_kanal_kontrol_modelleriyle_okunur(self):
+        SahteGemini.kontrolcular_ayar = ["kontrol-1", "kontrol-2"]
+        Y._yaz(self.yollar["olcumler"], self.lite_kapat("UCYcVUqtQ0Bjl_h9qyWu969Q"))
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        _, gem = self.calistir(adet=1)
+        self.assertEqual(gem.kontrol_istekleri, ["v"], "okuma kontrol modelleriyle")
+        self.assertEqual({k["model"] for k in self.oku("olcumler", []) if k["video"] == "v"}, {"kontrol-1"})
+        self.assertTrue(all("ornek" not in k for k in self.oku("olcumler", []) if k["video"] == "v"),
+                        "kontrol modelinin okuması örnekleme girmez")
+        self.assertIn("⚠️ Lite zWORMz Gaming kanalında ana okuyucu değil", self.rapor)
+
+    def test_lite_korumasi_butce_dolunca_yalniz_o_kanal_durur(self):
+        SahteGemini.kontrolcular_ayar = ["kontrol-1", "kontrol-2"]
+        Y._yaz(self.yollar["olcumler"], self.lite_kapat(self.TI)
+               + [self.kabul_olcum(1091500, "RTX 3060 12GB", "yuksek")])
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [["z1"]], self.TI: [["t1"]]}
+        SahteYT.videolar = {"z1": self.kartli("z1", "GTX 1650"), "t1": video("t1")}
+        SahteGemini.cevaplar = [Y.LimitDoldu("kontrol bütçesi doldu")]
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.TI: "Tech Imperium"}):
+            _, gem = self.calistir(adet=5)
+        self.assertEqual([v for v, _ in gem.istekler], ["t1", "z1"], "TI bütçeye takıldı, zWORMz Lite ile sürdü")
+        self.assertIn("z1", self.oku("islenen", []))
+        self.assertNotIn("t1", self.oku("islenen", []))
+        self.assertIn("3.8 Flash + Hydrogen bütçesi doldu", self.rapor)
+
     def test_kanal_dogrulamasi_iki_taraf_bekleyen_ortak_okunur(self):
         """zWORMz'da ölçülmemiş ama iki kanalda da bekleyen oyun + kart + ayar: önce kontrol kanalı, sonra zWORMz
         tarafı (yalnız ortak bölümler) okunur; böylece çakışma oluşur."""
@@ -1188,6 +1218,36 @@ class OkuyucuVeOrneklem(unittest.TestCase):
         self.assertTrue(liste[0].startswith("1. https://youtu.be/v6?t=111 — Oyun · RTX 3050 Laptop 4GB · orta · 1080p: **56 FPS**"))
 
 
+class LiteKorumasi(unittest.TestCase):
+    ZW, TI = "UCYcVUqtQ0Bjl_h9qyWu969Q", "UCTRVJFBQxb-aCNzBQ--g4pg"
+
+    def kontrol(self, kanal, tuttu, tarih="2026-12-15"):
+        return {"kanal": kanal, "ornek": "tuttu" if tuttu else "tutmadi", "ornek_tarih": tarih}
+
+    def test_esik_pencere_ve_en_az(self):
+        o = ([self.kontrol(self.ZW, i > 0) for i in range(5)]                    # 1/5 = %20: sınırda, kapanmaz
+             + [self.kontrol(self.TI, i > 1) for i in range(5)]                  # 2/5 = %40: kapanır
+             + [self.kontrol("UCaz", False) for _ in range(4)]                   # 4/4 ama 5'ten az kontrol
+             + [self.kontrol(self.ZW, False, "2026-12-08")] * 3                  # 8 gün önce: sayılmaz
+             + [{"kanal": self.ZW, "ornek": "bekliyor"}])
+        oz = Y.lite_orneklem_ozeti(o, "2026-12-15")
+        self.assertEqual(oz[self.ZW], {"kontrol": 5, "farkli": 1, "kapali": False})
+        self.assertEqual(oz[self.TI], {"kontrol": 5, "farkli": 2, "kapali": True})
+        self.assertFalse(oz["UCaz"]["kapali"])
+        self.assertEqual(Y.lite_orneklem_ozeti([self.kontrol(self.ZW, False, "2026-12-09")] * 5, "2026-12-15")[self.ZW]
+                         ["kontrol"], 5, "7 günlük pencerenin ilk günü dahil")
+        satirlar = Y.lite_orneklem_satirlari(o, "2026-12-15", {self.ZW: "zWORMz", self.TI: "Tech Imperium"})
+        self.assertIn("son 7 gün 14 kontrol, 7 fark >%15", satirlar[0])
+        self.assertEqual(len(satirlar), 2)
+        self.assertIn("⚠️ Lite Tech Imperium kanalında ana okuyucu değil: son 7 günde 2/5", satirlar[1])
+        self.assertIn("gemini-3.8-flash + gemini-4-hydrogen", satirlar[1])
+
+    def test_ornek_uygula_tarih_yazar(self):
+        k = {"fps": 100.0, "kesit": [1, 2]}
+        Y.ornek_uygula(k, {"fps": 99.0}, "m", "2026-12-15")
+        self.assertEqual(k["ornek_tarih"], "2026-12-15")
+
+
 class GunlukKapsam(unittest.TestCase):
     def test_kapsam_satirlari(self):
         import gunluk as G
@@ -1195,9 +1255,13 @@ class GunlukKapsam(unittest.TestCase):
         oyunlar, butce = os.path.join(d, "oyunlar.json"), os.path.join(d, "butce.json")
         Y._yaz(oyunlar, [{"id": i, "sira": i, "guven": {"olcum": 2} if i % 3 == 0 else {}} for i in range(300)])
         Y._yaz(butce, {"tarih": "2026-12-15", "bekleyen": 1234})
-        self.assertEqual(G.kapsam_satirlari(oyunlar, butce),
+        olcum = os.path.join(d, "olcumler.json")
+        Y._yaz(olcum, [{"kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q", "ornek": "tuttu" if i else "tutmadi",
+                        "ornek_tarih": "2026-12-15"} for i in range(4)])
+        self.assertEqual(G.kapsam_satirlari(oyunlar, butce, olcum_yolu=olcum, bugun="2026-12-15"),
                          ["- Popüler ilk 200 oyunun 67'inde kalibrasyona giren ölçüm var",
-                          "- Bekleyen okunacak video: 1234 (YouTube FPS, 2026-12-15)"])
+                          "- Bekleyen okunacak video: 1234 (YouTube FPS, 2026-12-15)",
+                          "- Lite örneklem kontrolü: son 7 gün 4 kontrol, 1 fark >%15 (kanal bazında: zWORMz Gaming 1/4)"])
 
 
 class IsAkislari(unittest.TestCase):
