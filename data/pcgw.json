@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 2,
+  "sayi": 5,
   "tarih": "2026-12-15"
  },
  "oyunlar": {
@@ -2088,6 +2088,22 @@
    "sayfa": "WARNO",
    "tarih": "2026-12-07"
   },
+  "1620730": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Hell is Us",
+   "tarih": "2026-12-15"
+  },
   "1621690": {
    "bulundu": true,
    "motor": "Unity",
@@ -3540,6 +3556,10 @@
   "2273430": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "2277560": {
+   "bulundu": false,
+   "tarih": "2026-12-15"
   },
   "2280": {
    "bulundu": false,
@@ -5656,6 +5676,20 @@
    "motor": "CryEngine 3",
    "sayfa": "Sniper: Ghost Warrior 2",
    "tarih": "2026-12-07"
+  },
+  "3489700": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Stellar Blade",
+   "tarih": "2026-12-15"
   },
   "349040": {
    "bulundu": false,

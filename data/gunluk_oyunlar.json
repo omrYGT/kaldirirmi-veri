@@ -3281,5 +3281,127 @@
   "pop": 0.0,
   "eklenme": "2026-12-15",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1620730,
+  "ad": "Hell is Us",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "4 Sep, 2025",
+  "yakinda": false,
+  "inceleme": 4987,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1620730/7d40fd2849a6b259ee4de2b77dd643e9306104aa/header.jpg?t=1791467530",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-bit\nProcessor: Intel Core i7-7700K or AMD Ryzen 3 3300X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1070, 8GB or AMD Radeon RX 5600 XT, 6GB or Intel Arc A750, 8GB\nDirectX: Version 12\nStorage: 30 GB available space\nSound Card: Windows Compatible Audio Device\nAdditional Notes: HDD Supported, SSD Recommended. The above specifications were tested with performance upscaling enabled.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i7-7700K or AMD Ryzen 3 3300X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1070, 8GB or AMD Radeon RX 5600 XT, 6GB or Intel Arc A750, 8GB",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-bit\nProcessor: Intel Core i7-11700K or AMD Ryzen 5 7600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2080 Ti, 11GB or AMD Radeon RX 6750 XT, 12GB or Intel Arc B580, 12GB\nDirectX: Version 12\nStorage: 30 GB available space\nSound Card: Windows Compatible Audio Device\nAdditional Notes: SSD Required. The above specifications were tested with balanced upscaling enabled.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i7-11700K or AMD Ryzen 5 7600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2080 Ti, 11GB or AMD Radeon RX 6750 XT, 12GB or Intel Arc B580, 12GB",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   }
+  },
+  "pop": 12.492,
+  "eklenme": "2026-12-15",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3489700,
+  "ad": "Stellar Blade™",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "11 Jun, 2025",
+  "yakinda": false,
+  "inceleme": 63604,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/header.jpg?t=1776466244",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel® Core™ i5-7600k Processor / AMD Ryzen™ 5 1600X Processor\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB or AMD Radeon RX 580 8GB\nDirectX: Version 12\nStorage: 75 GB available space\nAdditional Notes: 1080P. Graphics Quality Preset “Low”. 60FPS Target. HDD Supported, SSD Recommended.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel® Core™ i5-7600k Processor / AMD Ryzen™ 5 1600X Processor",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 6GB or AMD Radeon RX 580 8GB",
+     "directx": "Version 12",
+     "depolama": "75 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel® Core™ i5-8400 Processor / AMD Ryzen™ 5 3600X Processor\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 SUPER  or AMD Radeon RX 5700 XT\nDirectX: Version 12\nStorage: 75 GB available space\nAdditional Notes: 1440p. Graphics Quality Preset “Medium”.  60FPS Target. SSD Required.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel® Core™ i5-8400 Processor / AMD Ryzen™ 5 3600X Processor",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2060 SUPER  or AMD Radeon RX 5700 XT",
+     "directx": "Version 12",
+     "depolama": "75 GB available space"
+    }
+   }
+  },
+  "pop": 15.808,
+  "eklenme": "2026-12-15",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2277560,
+  "ad": "WUCHANG: Fallen Feathers",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "23 Jul, 2025",
+  "yakinda": false,
+  "inceleme": 45669,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2277560/7dbbe47ac51463eb1627581f5c048b94ef856d5c/header.jpg?t=1793288514",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows10 64bit\nProcessor: Intel Core i5-8400/AMD Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB/AMD Radeon RX 580 8GB\nDirectX: Version 12\nStorage: 60 GB available space\nAdditional Notes: HDD Supported, SSD Recommended. The above specifications were tested with DLSS/FSR enabled.",
+    "alanlar": {
+     "isletim_sistemi": "Windows10 64bit",
+     "islemci": "Intel Core i5-8400/AMD Ryzen 5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 6GB/AMD Radeon RX 580 8GB",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows10/11 64bit\nProcessor: Intel Core i7-9700/AMD Ryzen 5 5500\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2070/AMD Radeon RX 5700 XT/INTEL Arc A750\nDirectX: Version 12\nStorage: 60 GB available space\nAdditional Notes: SSD Required. The above specifications were tested with DLSS/FSR enabled.",
+    "alanlar": {
+     "isletim_sistemi": "Windows10/11 64bit",
+     "islemci": "Intel Core i7-9700/AMD Ryzen 5 5500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2070/AMD Radeon RX 5700 XT/INTEL Arc A750",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   }
+  },
+  "pop": 15.377,
+  "eklenme": "2026-12-15",
+  "kaynak": "gunluk"
  }
 ]
