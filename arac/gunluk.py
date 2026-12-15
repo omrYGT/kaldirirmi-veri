@@ -428,6 +428,19 @@ def oyun_listesini_yaz(kalibrasyon_sonra=False):
     return rapor
 
 
+def kapsam_satirlari(yayin_yolu=None, butce_yolu=None, n=200):
+    """Ölçüm kapsamı: popüler ilk n oyunun kaçında kalibrasyona giren gerçek ölçüm (kullanıcı bildirimi ya da
+    YouTube) var, ve YouTube FPS işinin bekleyen okunacak video sayısı (data/youtube/butce.json "bekleyen")."""
+    oyunlar = sorted(oku(yayin_yolu or os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 10 ** 9))
+    ilk = oyunlar[:n]
+    olculen = sum(1 for o in ilk if ((o.get("guven") or {}).get("olcum") or 0) > 0)
+    butce = oku(butce_yolu or os.path.join(DATA, "youtube", "butce.json"), {})
+    bekleyen = butce.get("bekleyen")
+    return [f"- Popüler ilk {len(ilk)} oyunun {olculen}'inde kalibrasyona giren ölçüm var",
+            f"- Bekleyen okunacak video: {bekleyen if bekleyen is not None else '?'}"
+            + (f" (YouTube FPS, {butce.get('tarih')})" if butce.get("tarih") else "")]
+
+
 def _turler(sayilar):
     """{"HTTP 503": 4, "zaman aşımı": 1} -> " (HTTP 503: 4, zaman aşımı: 1)"; boşsa ""."""
     if not isinstance(sayilar, dict) or not sayilar:
@@ -572,6 +585,7 @@ def main():
         igdb_satiri,
         kal_satiri,
         lap_satiri,
+        *kapsam_satirlari(),
         yt_olc_satiri,
         steam_satiri,
         etiket_satiri,

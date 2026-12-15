@@ -29,7 +29,7 @@ on:
     inputs:
       adet:
         description: "Kaç video işlensin"
-        default: "20"
+        default: "40"
         required: true
 
 permissions:
@@ -65,7 +65,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ADET: ${{ github.event.inputs.adet }}
         run: |
-          adet="${ADET:-20}"
+          # Flash-Lite okuyucu (günde 500 istek; günlük 7 saat video sınırı ~170 istek): pencere başına 40 video
+          adet="${ADET:-40}"
           if ! [[ "$adet" =~ ^[0-9]+$ ]]; then
             echo "::error::Geçersiz adet değeri: $adet"
             exit 1

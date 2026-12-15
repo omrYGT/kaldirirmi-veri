@@ -107,16 +107,21 @@ class SahteGemini(Y.Gemini):
     cevaplar = []   # sırayla: fonksiyon(kesitler) -> cevap, ya da fırlatılacak istisna
     modeller = []   # sırayla: cevabı veren model (boşsa ana model)
 
-    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK):
+    kontrolcular_ayar = []   # testte örneklem kontrol modelleri (gerçekte Y.KONTROL_MODELLERI)
+
+    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK, zincir=None, kontrolcular=(), model_hakki=None):
         self.anahtar, self.model, self.yedek, self.hafif = anahtar, "sahte", "sahte-yedek", "sahte-hafif"
+        self.kontrolcular = list(SahteGemini.kontrolcular_ayar)
+        self.model_hakki, self.model_istek = {}, {}
         self.gunluk_dolu, self.gonderilen, self.sure = set(), 0, 0
         self.istek = self.basarili = 0
         self.istek_hakki, self.son_model = istek_hakki, None
         self.istekler, self.istemler = [], []
         SahteGemini.son = self
 
-    def _sor(self, video_id, istem, bas=None, son=None, kesitler=None, yalniz_ana=False):
+    def _sor(self, video_id, istem, bas=None, son=None, kesitler=None, yalniz_ana=False, modeller=None):
         self.yalniz_ana = getattr(self, "yalniz_ana", []) + [yalniz_ana]
+        self.kontrol_istekleri = getattr(self, "kontrol_istekleri", []) + ([video_id] if modeller else [])
         if self.istek >= self.istek_hakki:
             raise Y.LimitDoldu(f"günlük toplam {Y.GUNLUK_ISTEK} istek sınırı doldu")
         self.istekler.append((video_id, kesitler))
@@ -126,7 +131,7 @@ class SahteGemini(Y.Gemini):
         if isinstance(c, Exception):
             raise c
         self.basarili += 1
-        self.son_model = self.modeller.pop(0) if self.modeller else self.model
+        self.son_model = self.modeller.pop(0) if self.modeller else (modeller[0] if modeller else self.model)
         return c(kesitler)
 
 
@@ -156,6 +161,7 @@ class Akis(unittest.TestCase):
         os.environ.pop("GITHUB_OUTPUT", None)
         SahteGemini.cevaplar = []
         SahteGemini.modeller = []
+        SahteGemini.kontrolcular_ayar = []
         SahteYT.aramalar, SahteYT.kanal_sayfalari = {}, {}
 
     def tearDown(self):
@@ -170,13 +176,15 @@ class Akis(unittest.TestCase):
     def oku(self, ad, bos):
         return Y._oku(self.yollar[ad], bos)
 
-    def test_sayfalama_yeterli_video_bulununca_durur(self):
+    def test_butun_arsiv_listelenir_islenmislere_ayrinti_istenmez(self):
+        """Kapsam sırası için onaylı kanalın bütün arşivi (en fazla 40 sayfa) listelenir; işlenmiş videoların
+        ayrıntısı istenmez; adet kadar video okunur."""
         SahteYT.sayfalar = [["a1", "a2"], ["b1", "b2"], ["c1"]]
         SahteYT.videolar = {v: video(v) for p in SahteYT.sayfalar for v in p}
         Y._yaz(self.yollar["islenen"], ["a1", "a2"])
         yt, gem = self.calistir(adet=1)
-        self.assertEqual(yt.sayfa_istekleri, [0, 1], "yeterli video bulununca sonraki sayfa istenmemeli")
-        self.assertEqual(yt.detay_istekleri, [["b1", "b2"]], "işlenmiş videoların ayrıntısı istenmemeli")
+        self.assertEqual(yt.sayfa_istekleri, [0, 1, 2], "bütün sayfalar listelenir")
+        self.assertEqual(yt.detay_istekleri, [["b1", "b2"], ["c1"]], "işlenmiş videoların ayrıntısı istenmemeli")
         self.assertEqual(len(gem.istekler), 1)
         self.assertIn("b1", self.oku("islenen", []))
 
@@ -251,10 +259,12 @@ class Akis(unittest.TestCase):
         self.assertNotIn("v", self.oku("hatalar", {}), "sınır dolması videonun hatası sayılmaz")
         _, gem = self.calistir()
         olculen = {k["bas"] for k in olcumler}
+        # aynı oyun + kart + ayar ikinci kez okunmaz (2. sahne); yalnız kabul edilen ("kontrol" olmayan) ölçümler sayılır
+        olculen_ayar = {k["ayar"] for k in olcumler if k["durum"] in ("otomatik", "onayli")}
         uygun = [b for b in Y.bolumleri_ayir(SahteYT.videolar["v"]["snippet"]["description"], 9999)
                  if Y.kalibrasyona_yarar(b)]
-        beklenen = [Y.kesit(b) for b in uygun if b["bas"] not in olculen]
-        self.assertEqual(gem.istekler[0][1], beklenen, "sadece ölçülmemiş bölümler okunmalı")
+        beklenen = [Y.kesit(b) for b in uygun if b["bas"] not in olculen and b["ayar"] not in olculen_ayar]
+        self.assertEqual(gem.istekler[0][1] if gem.istekler else [], beklenen, "sadece ölçülmemiş bölümler okunmalı")
         self.assertIn("v", self.oku("islenen", []))
 
     def test_kenar_yumusatmada_taa_secilir(self):
@@ -395,7 +405,8 @@ class Akis(unittest.TestCase):
 
     def test_gunluk_toplam_20_istek_pencereler_arasinda_paylasilir(self):
         """Önceki pencereler 19 istek harcadıysa bu pencere 1 istek atar; 20'ye ulaşınca gün kapanır."""
-        SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
+        SahteYT.sayfalar = [["v", "w"]]
+        SahteYT.videolar = {"v": video("v"), "w": video("w", baslik=BASLIK.replace("RTX 3060", "GTX 1650"))}
         Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0,
                                       "istek": Y.GUNLUK_ISTEK - 1})
         _, gem = self.calistir(adet=5)
@@ -617,8 +628,8 @@ class Akis(unittest.TestCase):
         """Günün son penceresi: 17 istek harcanmış, popüler 2 -> kalan 3 isteğin hepsi önce popüler kotaya."""
         self.populer_kur(kanal_sayfasi={"n": BASLIK.replace("Cyberpunk 2077", "Hogwarts Legacy")})
         Y._yaz(self.yollar["hatalar"], {"n": {"sayi": 0, "gecici": "2026-12-09"}})
-        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 17, "populer": 2, "populer_oyunlar": [],
-                                      "arama": 0})
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": Y.GUNLUK_ISTEK - 3, "populer": 2,
+                                      "populer_oyunlar": [], "arama": 0})
         _, gem = self.calistir(adet=20)
         self.assertEqual([v[0] for v, _ in gem.istekler], ["p", "p", "p"], "geçici video bile popülerden sonra")
         self.assertEqual(self.oku("butce", {})["populer"], 5)
@@ -804,6 +815,120 @@ class Akis(unittest.TestCase):
             self.calistir(adet=1)
         self.assertEqual(self.oku("islenen", []), ["vc"], "önce kalibrasyonsuz ve sırası en önde olan Cok Populer seçilmeli")
 
+    # ---- kapsam sırası (A), örneklem kontrolü (B), kanal doğrulaması (C)
+    TI = "UCTRVJFBQxb-aCNzBQ--g4pg"
+
+    def kabul_olcum(self, oyun_id, gpu, ayar, kanal="UCYcVUqtQ0Bjl_h9qyWu969Q", video_id="eski", bas=0):
+        return {"video": video_id, "kanal": kanal, "bas": bas, "oyun_id": oyun_id, "gpu": gpu, "cpu": "AMD Ryzen 5 7600",
+                "ram": 16, "cozunurluk": 1080, "ayar": ayar, "olcekleme": "kapali", "olcekleyici": None,
+                "fg": False, "rt": False, "dlss5": False, "kenar": "varsayilan", "fps": 80.0, "low1": None,
+                "okuma": 5, "yayilim": 0.1, "durum": "otomatik", "tarih": "2026-12-01", "model": "eski"}
+
+    def test_kapsam_once_olcumsuz_populer_oyun_bir_okumadan_sonra_digeri(self):
+        """Aynı oyunun iki videosu ve başka ölçümsüz oyun: oyun okununca diğer videosu geriye düşer."""
+        SahteYT.sayfalar = [["c1", "c2", "h1"]]
+        SahteYT.videolar = {"c1": self.kartli("c1", "RTX 3060"), "c2": self.kartli("c2", "GTX 1650"),
+                            "h1": self.kartli("h1", "RTX 4060", "Hogwarts Legacy")}
+        _, gem = self.calistir(adet=2)
+        self.assertEqual([v for v, _ in gem.istekler], ["c1", "h1"])
+        self.assertIn("bekleyen okunacak video: 1", self.rapor)
+        self.assertEqual(self.oku("butce", {})["bekleyen"], 1)
+
+    def test_kapsam_ayni_oyun_kart_ayar_ikinci_kez_okunmaz(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "RTX 3060 12GB", a, bas=i)
+                                         for i, a in enumerate(("dusuk", "orta", "yuksek", "ultra"))])
+        _, gem = self.calistir(adet=3)
+        self.assertEqual(gem.istekler, [], "bütün oyun + kart + ayar ölçülmüş: istek harcanmaz")
+        self.assertIn("v", self.oku("islenen", []))
+        self.assertIn("daha önce ölçülmüş", self.rapor)
+
+    def test_kapsam_yalniz_olculmemis_ayar_okunur(self):
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "RTX 3060 12GB", "yuksek")])
+        _, gem = self.calistir(adet=1)
+        self.assertEqual(len(gem.istekler[0][1]), 3, "Yüksek bölümü gönderilmez")
+
+    def ornek_video_id(self, secilsin=True):
+        return next(f"o{i}" for i in range(200) if Y.ornek_secilir(f"o{i}") == secilsin)
+
+    def test_orneklem_kontrolu_isaretler_sonra_kontrol_modelleriyle_okur(self):
+        SahteGemini.kontrolcular_ayar = ["kontrol-1", "kontrol-2"]
+        vid, digeri = self.ornek_video_id(), self.ornek_video_id(False)
+        SahteYT.sayfalar = [[vid, digeri]]
+        SahteYT.videolar = {vid: video(vid), digeri: video(digeri, baslik=BASLIK.replace("RTX 3060", "GTX 1650"))}
+        self.calistir(adet=2)
+        olcumler = self.oku("olcumler", [])
+        secilen = [k for k in olcumler if k["video"] == vid]
+        self.assertTrue(secilen and all(k["ornek"] == "bekliyor" and k["kesit"] for k in secilen))
+        self.assertTrue(all("ornek" not in k for k in olcumler if k["video"] == digeri), "örneklem dışı video")
+        self.assertTrue(all(k["durum"] == "otomatik" for k in secilen), "kontrol beklerken k'ya girer")
+        # sonraki pencere: kontrol modelleri ilk iki bölümü %15'ten fazla farklı okur
+        SahteGemini.cevaplar = [fpsli_cevap(60, 110, 100, 90)]
+        _, gem = self.calistir(adet=0)
+        self.assertEqual(gem.kontrol_istekleri, [vid])
+        k = {x["bas"]: x for x in self.oku("olcumler", []) if x["video"] == vid}
+        ilk = k[min(k)]
+        self.assertEqual((ilk["ornek"], ilk["durum"], ilk["ornek_model"], ilk["ornek_fps"]),
+                         ("tutmadi", "kontrol", "kontrol-1", 60.0))
+        self.assertIn("örneklem kontrolünde", ilk["not"])
+        ikinci = k[sorted(k)[1]]
+        self.assertEqual((ikinci["ornek"], ikinci["durum"]), ("tuttu", "otomatik"))
+        self.assertNotIn("kesit", ikinci)
+        self.assertIn("tutan 3, tutmayan 1", self.rapor)
+
+    def test_kanal_dogrulamasi_yalniz_cakisan_bolum_okunur_video_islenmis_sayilmaz(self):
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "RTX 3060 12GB", "yuksek")])
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.TI: [["t1", "t2"]]}
+        SahteYT.videolar = {"t1": video("t1"), "t2": self.kartli("t2", "RTX 2080 Ti")}
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.TI: "Tech Imperium"}):
+            _, gem = self.calistir(adet=5)
+        self.assertEqual([v for v, _ in gem.istekler], ["t1"], "çakışma adayı olmayan t2 okunmaz")
+        self.assertEqual(len(gem.istekler[0][1]), 1, "yalnız zWORMz'la çakışan Yüksek bölümü")
+        self.assertNotIn("t1", self.oku("islenen", []), "kalan bölümler sonra okunabilir")
+        self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], 1)
+        k = [x for x in self.oku("olcumler", []) if x["kanal"] == self.TI]
+        self.assertEqual([(x["gpu"], x["ayar"]) for x in k], [("RTX 3060 12GB", "yuksek")])
+
+    def test_kanal_dogrulamasi_iki_taraf_bekleyen_ortak_okunur(self):
+        """zWORMz'da ölçülmemiş ama iki kanalda da bekleyen oyun + kart + ayar: önce kontrol kanalı, sonra zWORMz
+        tarafı (yalnız ortak bölümler) okunur; böylece çakışma oluşur."""
+        zw = video_bolumlu("z1", [(30, "1080p Low"), (150, "1080p High"), (270, "1080p Ultra")], 400,
+                           baslik="GTX 1660 Super | Cyberpunk 2077")
+        ti = video_bolumlu("t1", [(30, "1080p High"), (150, "1080p Medium")], 300,
+                           baslik="GTX 1660 Super | Cyberpunk 2077")
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [["z1"]], self.TI: [["t1"]]}
+        SahteYT.videolar = {"z1": zw, "t1": ti}
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.TI: "Tech Imperium"}):
+            _, gem = self.calistir(adet=2)
+        self.assertEqual([(v, len(k)) for v, k in gem.istekler], [("t1", 1), ("z1", 1)])
+        k = {(x["kanal"], x["ayar"]) for x in self.oku("olcumler", [])}
+        self.assertEqual(k, {(self.TI, "yuksek"), ("UCYcVUqtQ0Bjl_h9qyWu969Q", "yuksek")})
+        self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], 2)
+
+    def test_kanal_dogrulamasi_gunluk_payi(self):
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "RTX 3060 12GB", "yuksek")])
+        ids = [f"t{i}" for i in range(8)]
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.TI: [ids]}
+        SahteYT.videolar = {v: video(v) for v in ids}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "kanal_dogrulama": Y.KANAL_DOGRULAMA_GUNLUK - 2})
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.TI: "Tech Imperium"}):
+            _, gem = self.calistir(adet=10)
+        self.assertEqual(len(gem.istekler), 2)
+        self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], Y.KANAL_DOGRULAMA_GUNLUK)
+
+    def test_laptop_kanali_okunur_elle_kontrol_listesi_rapora_yazilir(self):
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
+            self.BB: {"ad": "Benchmark Blitzz", "durum": "kontrol", "laptop": True}}})
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.BB: [["bb"]]}
+        SahteYT.videolar = {"bb": blitzz_video("bb")}
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.BB: "Benchmark Blitzz"}):
+            _, gem = self.calistir(adet=3)
+        self.assertTrue(gem.istekler)
+        self.assertIn("Benchmark Blitzz: elle kontrol listesi", self.rapor)
+        self.assertIn("https://youtu.be/bb?t=", self.rapor)
+        self.assertIn('"elle": "dogrulandi"', self.rapor)
+
     # ---- laptop kanalı (Benchmark Blitzz): bölüm bölüm kart, TGP, iki kartlı videoda RTX 50 payı
     BB = "UCAB89lnjc4d84tWcJ3T01gw"
 
@@ -865,11 +990,14 @@ class Akis(unittest.TestCase):
     def test_gunluk_3_siniri_butce_harcamadan_atlar_ertesi_gun_aday(self):
         ids = ["n1", "n2", "n3", "n4", "n5"]
         SahteYT.sayfalar = [ids + ["eski"]]
-        SahteYT.videolar = {v: self.kartli(v, "RTX 5070") for v in ids}
+        # farklı RTX 50 kartları (aynı oyun + kart + ayar ikinci kez okunmaz)
+        SahteYT.videolar = {v: self.kartli(v, k) for v, k in zip(ids, ("RTX 5070", "RTX 5080", "RTX 5060",
+                                                                         "RTX 5090", "RTX 5070 Ti"))}
         SahteYT.videolar["eski"] = self.kartli("eski", "RTX 2060", "Hogwarts Legacy")
         Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 6, "yeni_nesil": 1})
         _, gem = self.calistir(adet=10)
-        self.assertEqual([v for v, _ in gem.istekler], ["eski", "n1", "n2"], "1 + 2 = 3; kalan RTX 50 atlanır")
+        # kapsam sırası: ölçümsüz Cyberpunk (n1), sonra ölçümsüz Hogwarts (eski), sonra az ölçümlü Cyberpunk
+        self.assertEqual([v for v, _ in gem.istekler], ["n1", "eski", "n2"], "1 + 2 = 3; kalan RTX 50 atlanır")
         b = self.oku("butce", {})
         self.assertEqual((b["yeni_nesil"], b["istek"]), (3, 9), "atlanan videolar istek harcamaz")
         self.assertEqual(set(self.oku("islenen", [])), {"eski", "n1", "n2"}, "atlananlar işlenmiş sayılmaz")
@@ -971,6 +1099,107 @@ def gemini_yaniti(n):
     return {"candidates": [{"content": {"parts": [{"text": metin}]}, "finishReason": "STOP"}]}
 
 
+class OkuyucuVeOrneklem(unittest.TestCase):
+    """Okuyucu model (Flash-Lite) + örneklem kontrolü, model sınırları, kapsam sırası (gerçek Gemini._sor, sahte HTTP)."""
+
+    def gemini(self, yanitlar, **kw):
+        self.giden = []
+
+        def sahte_istek(url, veri=None, baslik=None, zaman=600):
+            self.assertIn("models/", url, "model listesi sorulmamalı (zincir verildi)")
+            self.giden.append(url.split("models/")[1].split(":")[0])
+            y = yanitlar.pop(0)
+            if isinstance(y, Exception):
+                raise y
+            return y(len(veri["contents"][0]["parts"]) - 1) if callable(y) else y
+        for p in (mock.patch.object(Y, "_istek", sahte_istek), mock.patch.object(Y.time, "sleep", lambda s: None)):
+            p.start()
+            self.addCleanup(p.stop)
+        return Y.Gemini("sahte", zincir=[Y.OKUYUCU_MODEL], kontrolcular=Y.KONTROL_MODELLERI, **kw)
+
+    def test_uretim_ayarlari(self):
+        self.assertEqual(Y.OKUYUCU_MODEL, "gemini-3.5-flash-lite")
+        self.assertEqual(Y.KONTROL_MODELLERI, ("gemini-3.8-flash", "gemini-4-hydrogen"))
+        self.assertEqual(Y.MODEL_GUNLUK, {"gemini-3.5-flash-lite": 500, "gemini-3.8-flash": 20, "gemini-4-hydrogen": 20})
+        self.assertEqual(Y.GUNLUK_ISTEK, 500)
+        # istekler arası bekleme her modelin dakikalık sınırının altında kalır
+        self.assertLessEqual(60 / Y.ISTEK_ARASI, min(Y.MODEL_DAKIKA.values()))
+        self.assertEqual(Y.ORNEK_FARK, 0.15)
+
+    def test_okuyucu_yalniz_lite_503te_ayni_modelle_tekrar(self):
+        gem = self.gemini([http_hata(503), gemini_yaniti])
+        gem.oku("v", [{"bas": 30, "son": 120}])
+        self.assertEqual(self.giden, [Y.OKUYUCU_MODEL, Y.OKUYUCU_MODEL])
+        self.assertEqual(gem.son_model, Y.OKUYUCU_MODEL)
+        self.assertEqual(gem.model_istek, {Y.OKUYUCU_MODEL: 2})
+
+    def test_kontrol_modelleri_sirayla_ve_gunluk_sinirlari(self):
+        gem = self.gemini([gemini_yaniti, gemini_yaniti],
+                          model_hakki={"gemini-3.8-flash": 1, "gemini-4-hydrogen": 1, Y.OKUYUCU_MODEL: 500})
+        gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)
+        gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)
+        self.assertEqual(self.giden, ["gemini-3.8-flash", "gemini-4-hydrogen"], "3.8 Flash dolunca Hydrogen")
+        with self.assertRaises(Y.LimitDoldu) as h:
+            gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)
+        self.assertIn("günlük sınırı", str(h.exception))
+        self.assertEqual(gem.model_kalan(Y.OKUYUCU_MODEL), 500, "kontrol istekleri okuyucu hakkından düşmez")
+
+    def test_kontrol_modeli_503te_digerine_gecer(self):
+        gem = self.gemini([http_hata(503), gemini_yaniti])
+        gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)
+        self.assertEqual(self.giden, ["gemini-3.8-flash", "gemini-4-hydrogen"])
+
+    def test_ornek_secimi_kararli_ve_dortte_bir(self):
+        ids = [f"v{i}" for i in range(2000)]
+        secilen = [v for v in ids if Y.ornek_secilir(v)]
+        self.assertEqual(secilen, [v for v in ids if Y.ornek_secilir(v)])
+        self.assertAlmostEqual(len(secilen) / len(ids), 1 / Y.ORNEK_ORANI, delta=0.03)
+
+    def test_ornek_uygula_yuzde_15(self):
+        k = {"fps": 100.0, "durum": "otomatik", "kesit": [35, 155], "ornek": "bekliyor"}
+        self.assertEqual(Y.ornek_uygula(dict(k), {"fps": 87.0}, "m"), "tuttu")      # %14,9
+        k2 = dict(k)
+        self.assertEqual(Y.ornek_uygula(k2, {"fps": 86.0}, "m"), "tutmadi")         # %16,3
+        self.assertEqual((k2["durum"], k2["ornek_model"], k2["ornek_fps"]), ("kontrol", "m", 86.0))
+        self.assertNotIn("kesit", k2)
+
+    def test_kapsam_anahtari_katmanlari(self):
+        def p(oid, kart):
+            return {"oyun_id": oid, "gpu": kart, "kartlar": [kart]}
+        sira = {1: 0, 2: 50, 3: 10, 4: 5}
+        sayi = {3: 2, 4: 9}
+        adaylar = [p(4, "RTX 4060"), p(4, "RX 6600"), p(3, "RTX 4060"), p(2, "RTX 4060"), p(1, "RTX 5090")]
+        sirali = sorted(adaylar, key=lambda x: Y.kapsam_anahtari(x, sayi, sira))
+        self.assertEqual([(x["oyun_id"], x["gpu"]) for x in sirali],
+                         [(1, "RTX 5090"), (2, "RTX 4060"), (3, "RTX 4060"), (4, "RX 6600"), (4, "RTX 4060")])
+        # başka kaynaktan kalibre (YouTube ölçümü yok): ölçümsüzlerden sonra
+        self.assertGreater(Y.kapsam_anahtari(p(1, "RTX 4060"), {}, sira, kalibreli={1}),
+                           Y.kapsam_anahtari(p(2, "RTX 4060"), {}, sira))
+        self.assertTrue(Y.az_temsil_mi(p(9, "RTX 3050 Laptop 4GB")))
+        self.assertTrue(Y.az_temsil_mi(p(9, "GTX 1660 Super")))
+        self.assertFalse(Y.az_temsil_mi(p(9, "RTX 4060")))
+
+    def test_elle_kontrol_listesi(self):
+        olcumler = [{"video": f"v{i}", "kanal": "K", "bas": 100 + i, "oyun_id": 1, "gpu": "RTX 3050 Laptop 4GB",
+                     "ayar": "orta", "cozunurluk": 1080, "fps": 50.0 + i, "tarih": f"2026-12-{10 + i}",
+                     "model": Y.OKUYUCU_MODEL} for i in range(7)]
+        liste = Y.elle_kontrol_listesi(olcumler, "K", {1: "Oyun"})
+        self.assertEqual(len(liste), Y.ELLE_KONTROL_SAYISI)
+        self.assertTrue(liste[0].startswith("1. https://youtu.be/v6?t=111 — Oyun · RTX 3050 Laptop 4GB · orta · 1080p: **56 FPS**"))
+
+
+class GunlukKapsam(unittest.TestCase):
+    def test_kapsam_satirlari(self):
+        import gunluk as G
+        d = tempfile.mkdtemp()
+        oyunlar, butce = os.path.join(d, "oyunlar.json"), os.path.join(d, "butce.json")
+        Y._yaz(oyunlar, [{"id": i, "sira": i, "guven": {"olcum": 2} if i % 3 == 0 else {}} for i in range(300)])
+        Y._yaz(butce, {"tarih": "2026-12-15", "bekleyen": 1234})
+        self.assertEqual(G.kapsam_satirlari(oyunlar, butce),
+                         ["- Popüler ilk 200 oyunun 67'inde kalibrasyona giren ölçüm var",
+                          "- Bekleyen okunacak video: 1234 (YouTube FPS, 2026-12-15)"])
+
+
 class IsAkislari(unittest.TestCase):
     """YouTube FPS -> Günlük güncelleme tetiği: saat, döngü koruması ve adım çıktıları (metin olarak)."""
 
@@ -1047,6 +1276,11 @@ class KotaGunu(unittest.TestCase):
 
 
 class ModelliGemini(Y.Gemini):
+    """Zincir mekanizmasının (ana -> yedek -> hafif) testleri için: calistir'in verdiği okuyucu zinciri ve kontrol
+    modelleri yok sayılır (üretimdeki tek modelli okuyucu ayrıca test edilir: OkuyucuVeOrneklem)."""
+    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK, **_):
+        super().__init__(anahtar, model, istek_hakki)
+
     def _modeller(self):
         return ["ana", "yedek"], ["hafif"]
 
