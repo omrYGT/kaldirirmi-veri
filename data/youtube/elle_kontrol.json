@@ -1,0 +1,19 @@
+{
+ "aciklama": "Ömer'in videolara bakarak yaptığı elle kontroller (YouTube FPS raporunda yazar). gorulen: videoda görülen ortalama FPS; okunan: kayıttaki değer; sonuc: gecti (±%15) / kaldi.",
+ "kontroller": [
+  {"tarih": "2026-12-15", "kanal": "UCAB89lnjc4d84tWcJ3T01gw", "model": "gemini-3.5-flash-lite", "sonuc": "kaldi",
+   "not": "5 okumanın hepsi ~%35 düşük: Lite ekrandaki 1% LOW satırını okuyordu. Kanal yalnız Hydrogen'e geçti; Hydrogen aynı 5 bölümde ±%2.",
+   "bolumler": [
+    {"video": "xIwUwzjbpHc", "saniye": 112, "okunan": 90, "gorulen": 142},
+    {"video": "oqUfhRPdJGY", "saniye": 301, "okunan": 33, "gorulen": 44},
+    {"video": "eGyVD605xVA", "saniye": 172, "okunan": 65, "gorulen": 97},
+    {"video": "7HAAGv0F5gk", "saniye": 113, "okunan": 81, "gorulen": 158},
+    {"video": "hCQ_DSRVc7o", "saniye": 100, "okunan": 41, "gorulen": 64}]},
+  {"tarih": "2026-12-15", "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q", "model": "gemini-3.8-flash / gemini-3.5-flash-lite / gemini-3.7-flash", "sonuc": "gecti",
+   "not": "Fortnite 130–160 arası dalgalanıyor, okunan değer 1% low değil.",
+   "bolumler": [
+    {"video": "7z7JRQ6HEIY", "saniye": 1049, "okunan": 143, "gorulen": 143},
+    {"video": "5T9a-D0mrsg", "saniye": 454, "okunan": 47, "gorulen": 47},
+    {"video": "_z2oH5n43Gw", "saniye": 33, "okunan": 783, "gorulen": 840}]}
+ ]
+}

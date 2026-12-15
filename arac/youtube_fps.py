@@ -1278,6 +1278,25 @@ def lite_orneklem_ozeti(olcumler, bugun=None, gun=LITE_KORUMA_GUN):
     return sonuc
 
 
+ELLE_KONTROL = os.path.join(KLASOR, "elle_kontrol.json")
+
+
+def elle_kontrol_satirlari(yol=None, adlar=None):
+    """data/youtube/elle_kontrol.json'daki elle kontroller (en yeni önce): tarih, kanal, sonuç, okunan / görülen."""
+    adlar = adlar or KANALLAR
+    kontroller = (_oku(yol or ELLE_KONTROL, {}) or {}).get("kontroller") or []
+    satirlar = []
+    for k in sorted(kontroller, key=lambda k: k.get("tarih") or "", reverse=True):
+        b = k.get("bolumler") or []
+        farklar = [round((x["okunan"] - x["gorulen"]) / x["gorulen"] * 100) for x in b if x.get("gorulen")]
+        satirlar.append(f"- {k.get('tarih')} · {adlar.get(k.get('kanal'), k.get('kanal'))} ({k.get('model')}): "
+                        f"{'geçti' if k.get('sonuc') == 'gecti' else 'kaldı'} — " + ", ".join(
+                            f"{x['okunan']:g}/{x['gorulen']:g}" for x in b)
+                        + (f" (fark %{min(farklar)}..%{max(farklar)})" if farklar else "")
+                        + (f"; {k['not']}" if k.get("not") else ""))
+    return satirlar
+
+
 def lite_orneklem_satirlari(olcumler, bugun=None, adlar=None):
     """Günlük rapor satırları: özet ve Lite'ın okumadığı kanallar için uyarı."""
     adlar = adlar or KANALLAR
@@ -2475,6 +2494,9 @@ def calistir(adet=3):
               "", "Modellere giden istek (bugün): " + (", ".join(
                   f"{m}: {butce['model_istek'].get(m, 0)}/{n}" for m, n in MODEL_GUNLUK.items()))]
     rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)
+    elle = elle_kontrol_satirlari()
+    if elle:
+        rapor += ["", "Elle kontroller (okunan / videoda görülen FPS):"] + elle
     rapor += [f"- Okuması durdurulan kanal: {KANALLAR.get(a, a)} — {n}" for a, n in OKUMASI_DURDURULAN.items()
               if a in KANALLAR]
     rapor += [f"- {KANALLAR.get(a, a)}: yalnız {' / '.join(m)} okur (Lite okumaz); bugün "

@@ -1336,6 +1336,16 @@ class KanalModelKisiti(unittest.TestCase):
         self.assertEqual(kararlar.get("lite@30"), "diger")
 
 
+class ElleKontrol(unittest.TestCase):
+    def test_gercek_dosya_ve_satirlar(self):
+        s = Y.elle_kontrol_satirlari()
+        zw = next(x for x in s if "zWORMz" in x)
+        self.assertTrue(zw.startswith("- 2026-12-15 · zWORMz Gaming"))
+        self.assertIn("geçti — 143/143, 47/47, 783/840 (fark %-7..%0)", zw)
+        bb = next(x for x in s if "Benchmark Blitzz" in x)
+        self.assertIn("kaldı — 90/142", bb)
+
+
 class GunlukKapsam(unittest.TestCase):
     def test_kapsam_satirlari(self):
         import gunluk as G
