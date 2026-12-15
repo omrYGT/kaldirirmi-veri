@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import youtube_fps as Y  # noqa: E402
 
 KANAL = next(iter(Y.KANALLAR))
+GERCEK_DURDURULAN = dict(Y.OKUMASI_DURDURULAN)   # testlerde yamalanmadan önceki gerçek ayar
 BASLIK = "RTX 3060 | Cyberpunk 2077 - 1080p Low, Medium, High, Ultra"   # gerçek listede: RTX 3060 12GB, 1091500
 AYARLAR = ["Low", "Medium", "High", "Ultra"]
 
@@ -151,6 +152,7 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "ISTENEN", self.yollar["istenen"]),
                   mock.patch.object(Y, "POPULER", self.yollar["populer"]),
                   mock.patch.object(Y, "POPULER_EN_AZ", 0),
+                  mock.patch.object(Y, "OKUMASI_DURDURULAN", {}),   # laptop kanalı testleri okuma mekaniğini sınar
                   mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming"}),
                   mock.patch.object(Y, "KANAL_TUR", {}),
                   mock.patch.object(Y, "YouTube", SahteYT), mock.patch.object(Y, "Gemini", SahteGemini),
@@ -947,6 +949,35 @@ class Akis(unittest.TestCase):
         self.assertEqual(len(gem.istekler), 2)
         self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], Y.KANAL_DOGRULAMA_GUNLUK)
 
+    def test_okumasi_durdurulan_kanala_hic_istek_gitmez(self):
+        """Benchmark Blitzz (2026-12-15): elle kontrol başarısız; popüler kota, kanal doğrulaması ve kapsam sırası
+        bu kanala istek harcamaz, raporda yazar."""
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
+            self.BB: {"ad": "Benchmark Blitzz", "durum": "kontrol", "laptop": True}}})
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.BB: [["bb"]]}
+        SahteYT.videolar = {"bb": blitzz_video("bb")}
+        SahteYT.aramalar = {"Cyberpunk 2077": ["bb"]}
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.BB: "Benchmark Blitzz"}), \
+                mock.patch.object(Y, "OKUMASI_DURDURULAN", {self.BB: "elle kontrol başarısız"}), \
+                mock.patch.object(Y, "POPULER_EN_AZ", 5):
+            yt, gem = self.calistir(adet=5)
+        self.assertEqual(gem.istekler, [])
+        self.assertNotIn(Y.KANALLAR.get(self.BB, self.BB), [k for k, _ in yt.arama_istekleri])
+        self.assertIn("Okuması durdurulan kanal: Benchmark Blitzz — elle kontrol başarısız", self.rapor)
+        self.assertIn("UCAB89lnjc4d84tWcJ3T01gw", GERCEK_DURDURULAN, "gerçek ayar: kanal durdurulmuş")
+
+    def test_kanala_ozel_talimat_isteme_eklenir(self):
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.BB: [["bb"]]}
+        SahteYT.videolar = {"bb": blitzz_video("bb")}
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
+            self.BB: {"ad": "Benchmark Blitzz", "durum": "kontrol", "laptop": True}}})
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.BB: "Benchmark Blitzz"}):
+            _, gem = self.calistir(adet=1)
+        self.assertTrue(gem.istemler)
+        self.assertIn("Read ONLY the value labelled 'FPS'", gem.istemler[0])
+        self.assertIn("NEVER report the '1% LOW'", gem.istemler[0])
+        self.assertNotIn("Read ONLY the value labelled 'FPS'", Y.Gemini.oku.__defaults__[-1] or "")
+
     def test_laptop_kanali_okunur_elle_kontrol_listesi_rapora_yazilir(self):
         Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
             self.BB: {"ad": "Benchmark Blitzz", "durum": "kontrol", "laptop": True}}})
@@ -1216,6 +1247,7 @@ class OkuyucuVeOrneklem(unittest.TestCase):
         liste = Y.elle_kontrol_listesi(olcumler, "K", {1: "Oyun"})
         self.assertEqual(len(liste), Y.ELLE_KONTROL_SAYISI)
         self.assertTrue(liste[0].startswith("1. https://youtu.be/v6?t=111 — Oyun · RTX 3050 Laptop 4GB · orta · 1080p: **56 FPS**"))
+        self.assertIn("bölüm bitene kadar, en çok 2 dk", liste[0])
 
 
 class LiteKorumasi(unittest.TestCase):
