@@ -1,10 +1,10 @@
 {
  "-3": {
-  "cihaz": 6,
-  "grup": 2,
-  "k": 0.439,
+  "cihaz": 12,
+  "grup": 4,
+  "k": 0.53,
   "kullanici": 0,
-  "youtube": 2
+  "youtube": 4
  },
  "1091500": {
   "cihaz": 6,
@@ -130,6 +130,13 @@
   "k": 1.138,
   "kullanici": 0,
   "youtube": 12
+ },
+ "251570": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.752,
+  "kullanici": 0,
+  "youtube": 1
  },
  "252950": {
   "cihaz": 3,
@@ -259,6 +266,13 @@
   "k": 0.861,
   "kullanici": 0,
   "youtube": 5
+ },
+ "377160": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.857,
+  "kullanici": 0,
+  "youtube": 1
  },
  "4115450": {
   "cihaz": 3,
