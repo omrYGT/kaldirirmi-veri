@@ -2149,5 +2149,136 @@ class LaptopKanali(unittest.TestCase):
         self.assertIn("ekran kartı bulunamadı", p["neden"])
 
 
+class IntelCoreNormal(unittest.TestCase):
+    """"Core" yazılmadan verilen Intel modelleri eşleşir; Ryzen ve "Core" içeren adların sonucu değişmez."""
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.esl = Y.Eslestirici(json.load(open(os.path.join(kok, "yayin", "oyunlar.json"), encoding="utf-8")),
+                                json.load(open(os.path.join(kok, "yayin", "parcalar.json"), encoding="utf-8")))
+
+    def test_yalin_intel_adlari(self):
+        beklenen = {
+            "i5-11400H": "Intel Core i5-11400H",
+            "i5 11400H": "Intel Core i5-11400H",
+            "Intel i5-11400H (6C/12T, Turbo 4.5GHz)": "Intel Core i5-11400H",
+            "i5 11400H (6 cores 12 threads @4.5GHz Turbo Boost)": "Intel Core i5-11400H",
+            "Intel i7-12700H": "Intel Core i7-12700H",
+            "i9 13900HX": "Intel Core i9-13900HX",
+            "I9-13900HX": "Intel Core i9-13900HX",
+        }
+        for metin, ad in beklenen.items():
+            with self.subTest(metin=metin):
+                self.assertEqual(self.esl.cpu_bul(metin), ad)
+
+    def test_ryzen_ve_core_icerenler_degismez(self):
+        for metin in ["Intel Core i7-12700K", "Core i5-11400H", "Intel Core i9-13900HX", "Core i5 11400H",
+                      "Intel core i3 6100U 2.3GHz", "AMD Ryzen 7 9800X3D", "Ryzen 9 5950X (PBO2 Curve Optimizer)",
+                      "Ryzen 5 7535HS", "Intel Core Ultra 7 155H", ""]:
+            with self.subTest(metin=metin):
+                self.assertEqual(Y.intel_core_ekle(metin), metin, "metin değişmemeli")
+                self.assertEqual(self.esl.cpu_bul(metin), self.esl._parca(self.esl.cpu, metin))
+
+    def test_baska_sayilar_dokunulmaz(self):
+        for metin in ["16GB 3200Mhz DDR4", "RTX 3050 4GB (75W TGP)", "pi5-11400", "i5-114", "x i5-11400H-y"]:
+            with self.subTest(metin=metin):
+                self.assertEqual(Y.intel_core_ekle(metin), metin)
+
+
+class CpuTamamla(unittest.TestCase):
+    """İşlemcisi boş ölçümler açıklama yeniden işlenerek doldurulur; tanınmayan ham metin saklanır."""
+    BB = "UCAB89lnjc4d84tWcJ3T01gw"
+
+    class SahteYT:
+        def __init__(self, aciklamalar):
+            self.aciklamalar, self.birim, self.istenen = aciklamalar, 0, []
+
+        def detaylar(self, ids):
+            self.birim += 1
+            self.istenen += list(ids)
+            return [{"id": i, "snippet": {"description": self.aciklamalar[i]}} for i in ids if i in self.aciklamalar]
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.esl = Y.Eslestirici([], json.load(open(os.path.join(kok, "yayin", "parcalar.json"), encoding="utf-8")))
+
+    def olcum(self, video, bas=10, **ek):
+        return {"video": video, "kanal": self.BB, "bas": bas, "oyun_id": 1, "gpu": "RTX 3050 Laptop 4GB",
+                "cpu": None, **ek}
+
+    def test_aciklamadan_doldurma_ve_ham_metin(self):
+        zw = next(iter(Y.KANAL_ISLEMCI))
+        olcumler = [self.olcum("bb"), self.olcum("bb", 20),
+                    self.olcum("bilinmez"),
+                    self.olcum("bos", kanal=zw),
+                    self.olcum("kayitli", cpu_ham="i7 12700H"),
+                    self.olcum("silinmis"),
+                    self.olcum("dolu", cpu="AMD Ryzen 5 7600"),
+                    {**self.olcum("cpuvid"), "tur": "cpu"}]
+        olcumler[3]["kanal"] = zw
+        yt = self.SahteYT({"bb": "💻 Laptop Specs:\n🔹 CPU: Intel i5-11400H (6C/12T, Turbo 4.5GHz)\n🔹 RAM: 16GB",
+                           "bilinmez": "CPU: Intel Pentium Gold 9999X", "bos": "1080p test"})
+        s = Y.cpu_tamamla(olcumler, self.esl, yt)
+        self.assertEqual([k["cpu"] for k in olcumler[:2]], ["Intel Core i5-11400H"] * 2)
+        self.assertNotIn("cpu_ham", olcumler[0])
+        self.assertIsNone(olcumler[2]["cpu"])
+        self.assertEqual(olcumler[2]["cpu_ham"], "Intel Pentium Gold 9999X")
+        self.assertEqual(olcumler[3]["cpu"], self.esl.cpu_bul(Y.KANAL_ISLEMCI[zw]), "açıklamada yoksa kanal işlemcisi")
+        self.assertEqual(olcumler[4]["cpu"], "Intel Core i7-12700H", "kayıtlı ham metin yeniden eşleşir")
+        self.assertNotIn("cpu_ham", olcumler[5], "açıklaması alınamayan video sonraki çalıştırmaya kalır")
+        self.assertEqual(olcumler[6]["cpu"], "AMD Ryzen 5 7600")
+        self.assertNotIn("cpu_ham", olcumler[7], "CPU videosu (tur=cpu) dokunulmaz")
+        self.assertEqual(sorted(yt.istenen), ["bb", "bilinmez", "bos", "silinmis"], "ham metni kayıtlı olan istenmez")
+        self.assertEqual((len(s["doldurulan"]), len(s["taninmayan"]), s["kota"]), (4, 1, 1))
+        satir = Y.cpu_tamamla_satiri(s)
+        self.assertIn("4 ölçüm dolduruldu", satir)
+        self.assertIn('bilinmez ("Intel Pentium Gold 9999X")', satir)
+        # İkinci çalıştırma: tanınmayanın açıklaması yeniden istenmez
+        yt2 = self.SahteYT({})
+        Y.cpu_tamamla(olcumler, self.esl, yt2)
+        self.assertEqual(yt2.istenen, ["silinmis"])
+
+    def test_anahtarsiz_yalniz_kayitli_ham_metin(self):
+        olcumler = [self.olcum("a"), self.olcum("b", cpu_ham="Intel i9-13900HX")]
+        s = Y.cpu_tamamla(olcumler, self.esl, None)
+        self.assertIsNone(olcumler[0]["cpu"])
+        self.assertEqual(olcumler[1]["cpu"], "Intel Core i9-13900HX")
+        self.assertEqual(s["kota"], 0)
+
+    def test_taninmayan_islemci_kalibrasyonda_uyari_olur(self):
+        import topluluk_kalibrasyon as TK
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import gunluk
+        temel = {"kanal": self.BB, "oyun_id": 1091500, "gpu": "RTX 3050 Laptop 4GB", "ram": 16, "cozunurluk": 1080,
+                 "ayar": "orta", "olcekleme": "kapali", "fg": False, "rt": False, "dlss5": False, "fps": 41.0,
+                 "durum": "otomatik", "model": "gemini-3.8-flash"}
+        d = tempfile.mkdtemp()
+        olcum, ayar = os.path.join(d, "o.json"), os.path.join(d, "a.json")
+        Y._yaz(olcum, [{**temel, "video": "tamam", "bas": 1, "cpu": "Intel Core i5-11400H"},
+                       {**temel, "video": "taninmadi", "bas": 2, "cpu": None, "cpu_ham": "Intel Pentium 9999X"},
+                       {**temel, "video": "eski", "bas": 3, "cpu": None},
+                       {**temel, "video": "kilit", "bas": 4, "cpu": None, "sinirli": True},
+                       {**temel, "video": "bekliyor", "bas": 5, "cpu": None, "durum": "kontrol"}])
+        Y._yaz(ayar, {"kalibrasyona_kat": True, "kanallar": {self.BB: {"elle": "dogrulandi", "laptop": True}}})
+        kararlar, uyari = {}, []
+        gruplar = TK.youtube_gruplari(olcum, ayar, kararlar, uyari)
+        self.assertEqual([g["video"] for g in gruplar], ["tamam"])
+        self.assertEqual([(u["video"], u["cpu_ham"]) for u in uyari],
+                         [("taninmadi", "Intel Pentium 9999X"), ("eski", None)],
+                         "yalnız işlemci yüzünden elenenler; FPS kilidi ve elle kontrol bekleyen uyarı değil")
+        self.assertEqual(kararlar["taninmadi@2"], "diger")
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            satir = gunluk.cpu_uyari_satiri(uyari)
+        self.assertIn("işlemcisi tanınmadığı için k'ya girmeyen 2 YouTube ölçümü", satir)
+        self.assertIn('taninmadi@2 ("Intel Pentium 9999X")', satir)
+        self.assertIn("eski@3 (ham metin kayıtlı değil)", satir)
+        self.assertEqual(cikti.getvalue().count("::warning"), 2)
+        self.assertIn("https://youtu.be/taninmadi?t=2", cikti.getvalue())
+        self.assertEqual(gunluk.cpu_uyari_satiri([]), "")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

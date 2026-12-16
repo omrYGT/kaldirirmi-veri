@@ -534,11 +534,13 @@ def dogrulanmis_kanallar(olcumler, kanallar=None):
     return {a for a, v in kanal_dogrulamasi(olcumler, kanallar).items() if v["durum"] == "dogrulandi"}
 
 
-def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None):
+def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu_taninmayan=None):
     """data/youtube/olcumler.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
     Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
     kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler.
-    kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "diger"; anahtar "video@bas")."""
+    kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "diger"; anahtar "video@bas").
+    cpu_taninmayan: liste verilirse yalnız işlemcisi boş (tanınmamış) olduğu için elenen ölçümler eklenir
+    ({"video", "bas", "oyun_id", "cpu_ham"}); günlük çıktıda uyarı olarak listelenir."""
     try:
         ayar = json.load(open(ayar_yol, encoding="utf-8"))
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
@@ -554,9 +556,10 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None):
             continue
         model_uygun = (k.get("kanal") not in KANAL_IZINLI_MODELLER
                        or k.get("model") in KANAL_IZINLI_MODELLER[k.get("kanal")])
-        if (kat and k.get("kanal") in dogru and model_uygun and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+        cpu_disinda_uygun = (kat and k.get("kanal") in dogru and model_uygun and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
-                and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in AYAR):
+                and k.get("oyun_id") and k.get("gpu") and k.get("ayar") in AYAR)
+        if cpu_disinda_uygun and k.get("cpu"):
             gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],
                             "ram": k.get("ram") or 16, "ayar": k["ayar"], "harita": "", "fps": k["fps"],
                             "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube",
@@ -566,6 +569,9 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None):
             neden = ("kanal" if kat and k.get("kanal") not in dogru else
                      "coz" if k.get("cozunurluk") != 1080 else "diger")
             _karar(kararlar, k, neden)
+            if cpu_disinda_uygun and cpu_taninmayan is not None:
+                cpu_taninmayan.append({"video": k.get("video"), "bas": k.get("bas"), "oyun_id": k.get("oyun_id"),
+                                       "cpu_ham": k.get("cpu_ham")})
     return gruplar if kat else []
 
 
@@ -616,8 +622,8 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
             _yaz_degistiyse(son_ozet, {"_aciklama": "Supabase kalibrasyon_ozeti'nin son cevabı (en az 3 cihazlık toplu "
                                        "gruplar). Supabase'e ulaşılamayan günlerde kullanılır.",
                                        "degisti": gun, "gruplar": sade})
-    kararlar = {}
-    yt = youtube_gruplari(kararlar=kararlar)
+    kararlar, cpu_taninmayan = {}, []
+    yt = youtube_gruplari(kararlar=kararlar, cpu_taninmayan=cpu_taninmayan)
     gruplar = gruplar + yt
     with open(os.path.join(yayin_klasoru, "oyunlar.json"), encoding="utf-8") as f:
         oyunlar = json.load(f)
@@ -640,7 +646,8 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
         _yaz_degistiyse(yol, liste)
     return {"durum": durum, "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
             "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values()), "cpu_sinirli": len(cpu_sinirli),
-            "kilit_sinirli": len(kilit_sinirli), "tavan": sum(1 for v in sonuc.values() if "kc" in v)}
+            "kilit_sinirli": len(kilit_sinirli), "tavan": sum(1 for v in sonuc.values() if "kc" in v),
+            "cpu_taninmayan": cpu_taninmayan}
 
 
 def _eski_anlam(v):

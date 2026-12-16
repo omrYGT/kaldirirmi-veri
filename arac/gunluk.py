@@ -414,6 +414,21 @@ def oyunlari_ekle(aday, bugun, bitis=None):
     return eklenen
 
 
+def cpu_uyari_satiri(liste):
+    """Yalnız işlemcisi tanınmadığı için k'ya girmeyen YouTube ölçümleri: özet satırı (boşsa "") ve her biri için
+    GitHub Actions uyarısı (::warning::, çalıştırma sayfasında görünür)."""
+    if not liste:
+        return ""
+    parca = []
+    for x in liste:
+        ham = x.get("cpu_ham")
+        ham = (f'"{ham}"' if ham else "açıklamada işlemci yok") if ham is not None else "ham metin kayıtlı değil"
+        parca.append(f"{x.get('video')}@{x.get('bas')} ({ham})")
+        print(f"::warning title=İşlemci tanınmadı::YouTube ölçümü k'ya girmedi: https://youtu.be/{x.get('video')}"
+              f"?t={x.get('bas')} oyun {x.get('oyun_id')}, okunan işlemci: {ham}")
+    return f"\n- UYARI: işlemcisi tanınmadığı için k'ya girmeyen {len(liste)} YouTube ölçümü: " + ", ".join(parca)
+
+
 def oyun_listesini_yaz(kalibrasyon_sonra=False):
     """yayin/parcalar.json, yayin/oyunlar.json ve yayin/surum.json'u üretir (liste değişmediyse sürüm değişmez).
     Yeni oyunların DLSS / FSR desteği eşleştirilir. kalibrasyon_sonra=False: ilk tur (günlük işte ardından topluluk
@@ -526,6 +541,7 @@ def main():
                       f"FPS kilidine dayanmış, k'ya girmeyen: {kal.get('kilit_sinirli', 0)})"
                       + (f" — {kal['durum']}" if kal["durum"] != "tamam" else "")
                       if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
+        kal_satiri += cpu_uyari_satiri(kal.get("cpu_taninmayan") or [])
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     try:

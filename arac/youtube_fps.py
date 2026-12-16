@@ -451,6 +451,16 @@ def sistem_bilgisi(aciklama):
 
 
 # ------------------------------------------------------------------ eşleştirme (oyun, ekran kartı, işlemci)
+# "Core" yazılmadan verilen Intel modeli: "i5-11400H", "i5 11400H", "Intel i7-12700H", "i9 13900HX".
+# Önünde zaten "Core" olan ad ve Ryzen gibi diğer adlar değişmez.
+_INTEL_COREZ = re.compile(r"(?<![\w-])(?<!core )(?<!core-)(i[3579])[ -](\d{4,5}[a-z]{0,3})(?![\w-])", re.I)
+
+
+def intel_core_ekle(metin):
+    """Yalın Intel modelini parça listesindeki biçime çevirir: "Intel i5-11400H" -> "Intel Core i5-11400H"."""
+    return _INTEL_COREZ.sub(lambda m: f"Core {m.group(1).lower()}-{m.group(2)}", metin or "")
+
+
 def _parca_normal(s):
     s = normal(s)
     s = re.sub(r"\b(nvidia|geforce|amd|radeon|intel|arc|graphics|gpu|desktop)\b", " ", s)
@@ -675,7 +685,7 @@ class Eslestirici:
         return max(adaylar)[2] if adaylar else None
 
     def cpu_bul(self, metin):
-        return self._parca(self.cpu, metin or "")
+        return self._parca(self.cpu, intel_core_ekle(metin or ""))
 
     def cpular_basliktan(self, baslik):
         """Başlıktaki tüm işlemcileri geçiş sırasına göre döndürür (uzun eşleşme kısayı örter)."""
@@ -1606,6 +1616,7 @@ def video_oku(gem, p, kanal_id, bugun):
                 "ayar": b["ayar"], "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"],
                 "rt": b["rt"], "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
                 **({"tgp": b.get("tgp") or p.get("tgp")} if b.get("tgp") or p.get("tgp") else {}),
+                **({"cpu_ham": p["cpu_ham"]} if not p["cpu"] and p.get("cpu_ham") else {}),
                 **d, "tarih": bugun, "model": gem.son_model or gem.model}, gem, kesit(b)))
             ornek_isaretle(s["kayitlar"][-1], gem, kesit(b))
     if cok_gpu:
@@ -2018,6 +2029,13 @@ def calistir(adet=3):
              f"Okuyucu model: `{gem.model}` · örneklem kontrolü: "
              + (", ".join(f"`{m}`" for m in getattr(gem, "kontrolcular", None) or []) or "—")
              + f" · bugünkü istek hakkı: {gem.istek_hakki}/{GUNLUK_ISTEK}", ""]
+    try:
+        # İşlemcisi boş eski ölçümler düzeltilmiş eşleştirmeyle yeniden işlenir (kalibrasyona girebilsinler)
+        cpu_satiri = cpu_tamamla_satiri(cpu_tamamla(olcumler, esl, yt))
+    except Exception as e:  # noqa: BLE001 - yeniden eşleştirme okumayı durdurmamalı
+        cpu_satiri = f"- İşlemcisi boş ölçümler yeniden eşleştirilemedi ({e})"
+    if cpu_satiri:
+        rapor += [cpu_satiri, ""]
     atlanan = []
     yeni = []
     lite_kapali = {a for a, s in lite_orneklem_ozeti(olcumler, bugun).items() if s["kapali"]}
@@ -2517,6 +2535,65 @@ def calistir(adet=3):
     ozet_yaz("\n".join(rapor))
 
 
+def cpu_tamamla(olcumler, esl, yt=None):
+    """İşlemcisi boş ölçümleri düzeltilmiş eşleştirmeyle yeniden işler (yerinde değiştirir).
+    Ham işlemci metni kayıtlıysa (cpu_ham) yalnız o yeniden eşleştirilir; kayıtlı değilse videonun açıklaması
+    bir kez YouTube'dan alınır (50 video 1 kota birimi) ve sistem_bilgisi ile okunur. Tanınırsa "cpu" yazılır ve
+    cpu_ham silinir; tanınmazsa ham metin cpu_ham'da kalır ("" = açıklamada işlemci satırı yok) ve video bir daha
+    istenmez. Açıklaması alınamayan video (yt yok, silinmiş) sonraki çalıştırmaya kalır.
+    Dönüş: {"doldurulan": [ölçüm], "taninmayan": [ölçüm], "kota": birim}."""
+    eksik = [k for k in olcumler if isinstance(k, dict) and k.get("tur") != "cpu" and not k.get("cpu") and k.get("video")]
+    getir = sorted({k["video"] for k in eksik if "cpu_ham" not in k})
+    ham, birim = {}, (yt.birim if yt else 0)
+    if yt and getir:
+        for i in range(0, len(getir), 50):
+            for v in yt.detaylar(getir[i:i + 50]):
+                ham[v["id"]] = sistem_bilgisi(v["snippet"].get("description"))[0] or ""
+    doldurulan, taninmayan = [], []
+    for k in eksik:
+        h = k["cpu_ham"] if "cpu_ham" in k else ham.get(k["video"])
+        if h is None:
+            continue
+        if h:
+            cpu = esl.cpu_bul(h)
+        else:
+            cpu = esl.cpu_bul(KANAL_ISLEMCI[k["kanal"]]) if k.get("kanal") in KANAL_ISLEMCI else None
+        if cpu:
+            k["cpu"] = cpu
+            k.pop("cpu_ham", None)
+            doldurulan.append(k)
+        else:
+            k["cpu_ham"] = h
+            taninmayan.append(k)
+    return {"doldurulan": doldurulan, "taninmayan": taninmayan, "kota": (yt.birim if yt else 0) - birim}
+
+
+def cpu_tamamla_satiri(s):
+    """cpu_tamamla sonucunun rapor satırı (boşsa None)."""
+    if not s["doldurulan"] and not s["taninmayan"]:
+        return None
+    vid = sorted({k["video"] for k in s["doldurulan"]})
+    tan = sorted({(k["video"], k.get("cpu_ham") or "") for k in s["taninmayan"]})
+    return (f"- İşlemcisi boş ölçümler yeniden eşleştirildi: {len(s['doldurulan'])} ölçüm dolduruldu"
+            + (f" ({', '.join(vid)})" if vid else "")
+            + (f"; tanınmayan {len(s['taninmayan'])} ölçüm: " + ", ".join(f"{v} (\"{h or 'açıklamada işlemci yok'}\")"
+                                                            for v, h in tan) if tan else "")
+            + f" · YouTube kota: {s['kota']} birim")
+
+
+def cpu_geri_doldur():
+    """Komut satırı: data/youtube/olcumler.json'daki işlemcisi boş ölçümleri cpu_tamamla ile doldurur."""
+    yt_anahtar = os.environ.get("YT_API_KEY")
+    if not yt_anahtar:
+        sys.exit("YT_API_KEY gerekli.")
+    esl = Eslestirici(_oku(os.path.join(KOK, "yayin", "oyunlar.json"), []),
+                      _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
+    olcumler = _oku(OLCUMLER, [])
+    s = cpu_tamamla(olcumler, esl, YouTube(yt_anahtar))
+    _yaz(OLCUMLER, olcumler)
+    print(cpu_tamamla_satiri(s) or "İşlemcisi boş ölçüm yok.")
+
+
 def olcekleme_geri_doldur():
     """Daha önce işlenmiş (ayrıntısı artık istenmeyen) videoların açıklamalarını bir kez okuyup ölçekleme
     desteğini data/youtube/olcekleme.json'a ekler. YouTube kotası: 50 video başına 1 birim. Oyun: videonun
@@ -2547,5 +2624,7 @@ def olcekleme_geri_doldur():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--olcekleme"]:
         olcekleme_geri_doldur()
+    elif sys.argv[1:] == ["--cpu-tamamla"]:
+        cpu_geri_doldur()
     else:
         calistir(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
