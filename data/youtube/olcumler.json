@@ -448,11 +448,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-16",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   70,
-   190
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 120.0,
+  "ornek_fark": 0.017,
+  "ornek_tarih": "2026-12-16"
  },
  {
   "video": "5T9a-D0mrsg",
