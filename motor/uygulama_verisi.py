@@ -212,6 +212,17 @@ def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
     return n
 
 
+def eski_surum_kanitlari(tam, k_var, youtube):
+    """kc'yi, "kalibrasyon" nesnesini ve "dis" notunu bilmeyen sürümler (0.10.3 ve öncesi) için üst düzey "kanit":
+    o sürümler her testi "Benzer sistemde gerçek test" diye notsuz gösterir ve rozeti guven'den okur. Üst düzeyde k
+    yoksa boş (o sürümde tahmin ölçümsüz: "ölçüm yok" yanında test görünmesin); varsa yalnız tahmine katılan (dis'siz)
+    testler, en fazla guven.youtube kadar ("YouTube testleri: n" ile listelenen test sayısı çelişmesin).
+    Tam liste kc'yi bilen sürümler için "kalibrasyon.kanit"e yazılır (main)."""
+    if not k_var:
+        return []
+    return [x for x in tam if 'dis' not in x][:youtube]
+
+
 def main(cikti=None):
     d = json.load(open(os.path.join(KOK, 'data', 'oyunlar.json'), encoding='utf-8'))
     # Ek kaynaklar: SteamSpy listesinde görünmeyen Steam oyunları ve Steam dışı oyunlar (elle girilmiş,
@@ -333,8 +344,12 @@ def main(cikti=None):
         # 0.10.0+: FPS aralığı (tahmin ± oran) ve %1 low / ortalama FPS oranı; her oyunda
         out[-1]['aralik'] = kanit.aralik(olcum)
         out[-1]['lowOran'] = low_oyun.get(g['appid'], low_genel)
-        if kanit_listesi.get(g['appid']):   # 0.10.0+: YouTube'da ölçülmüş FPS'ler (en fazla 12)
-            out[-1]['kanit'] = kanit_listesi[g['appid']]
+        # 0.10.0+: YouTube'da ölçülmüş FPS'ler (en fazla 12). Üst düzeyde eski sürümler için süzülmüş liste;
+        # farklıysa tam liste (katılmayanlar "dis" notuyla) aşağıda "kalibrasyon.kanit"e girer.
+        tam_kanit = kanit_listesi.get(g['appid']) or []
+        eski_kanit = eski_surum_kanitlari(tam_kanit, 'k' in out[-1], (out[-1].get('guven') or {}).get('youtube', 0))
+        if eski_kanit:
+            out[-1]['kanit'] = eski_kanit
         if g['appid'] > 0 and str(g['appid']) in steam_bilgi:   # 0.10.0+: Steam olumlu oranı ve oyun modları
             out[-1]['steam'] = steam_bilgi[str(g['appid'])]
         # Etiketler: elle yazılan (Steam dışı oyunlar, data/elle_oyunlar.json "etiket") her zaman kazanır
@@ -359,6 +374,8 @@ def main(cikti=None):
         if str(g['appid']) in tavanli:   # 14.12.2026+: isteğe bağlı, eski sürümler okumaz (SEMA değişmez)
             out[-1]['kalibrasyon'] = kalibrasyon_nesnesi(tavanli[str(g['appid'])], str(g['appid']) in elle_olculen,
                                                          hl if isinstance(hl, list) else None)
+        if tam_kanit != eski_kanit:   # 16.12.2026+: tam test listesi; k / kc'siz nesnede de okunur (yalnız "kanit")
+            out[-1].setdefault('kalibrasyon', {})['kanit'] = tam_kanit
         if olc_destek.get(str(g['appid'])):
             out[-1]['olc'] = olc_destek[str(g['appid'])]
         cikis = g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))

@@ -7,7 +7,11 @@ FPS motorunun üç kopyası aynı sonucu veriyor mu?
      kayıtlarla ikisi aynı FPS'i, aynı tahmin kaynağını ("kalibre" / "gereksinim") ve aynı güven bilgisini veriyor mu;
      Overwatch 2 ölçüme yakın mı -> KalibreKayit
   4. Mağazadaki / incelemedeki eski sürümlerin (0.10.2, 0.10.3; kc'yi ve "kalibrasyon" nesnesini bilmez) motoru
-     yeni yayında: tahmini "kalibrasyon"suz kayıtla Python motoruyla aynı, rozeti tahminle çelişmiyor -> EskiSurumUyumu
+     yeni yayında: tahmini "kalibrasyon"suz kayıtla Python motoruyla aynı, rozeti tahminle çelişmiyor, gösterdiği
+     YouTube testleri rozetle ve tahminle çelişmiyor -> EskiSurumUyumu
+  5. Tahmin kaynağı (rozet, güven seviyesi, ölçüm sayıları, aralık): uygulamanın kaynakDurumu (lib/motor/
+     kaynak_durumu.dart) ile site/fps_motoru.kaynak_durumu her oyunda ve bozuk veri örneklerinde aynı; sitenin rozet
+     metni uygulamanın rozet metniyle (app_tr.arb / app_en.arb) aynı -> KaynakDurumuAyni
 
 Uygulamanın motor dosyaları (fps_motoru.dart, modeller.dart) DEĞİŞTİRİLMEDEN geçici bir klasöre kopyalanır ve
 saf `dart` ile çalıştırılır. Motor, Flutter'a bağlı ../dil.dart'tan sadece görünen metinler (l10n) alır; hesapta
@@ -101,10 +105,36 @@ void main(List<String> a) {
 """
 
 # Eski sürümlerin motoru için (FpsMotoru.kaynak yok): o sürümlerde tahmin, o.k varsa ölçümden (taban yok) sayılır;
-# rozet guven.olcum'dan (dogrulamaSeviyesi). -> [..., kaynak ("kalibre" = o.k var), guven.olcum, rozet seviyesi]
+# rozet guven.olcum'dan (dogrulamaSeviyesi). -> [..., kaynak ("kalibre" = o.k var), guven.olcum, rozet seviyesi,
+# gösterilen YouTube testi sayısı, guven.youtube ("YouTube testleri: n")]
 DART_ESKI = DART_ANA.replace(
     "FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1]);",
-    "o.k != null ? 'kalibre' : 'gereksinim', o.dogrulama?.olcum ?? -1, dogrulamaSeviyesi(o.dogrulama).name]);")
+    "o.k != null ? 'kalibre' : 'gereksinim', o.dogrulama?.olcum ?? -1, dogrulamaSeviyesi(o.dogrulama).name,\n"
+    "          o.kanitlar.length, o.dogrulama?.youtube ?? 0]);")
+
+# Tahmin kaynağı: her oyun için uygulamanın kaynakDurumu (kullanıcı katmanı yok; site de bilmez)
+DART_KAYNAK = r"""
+import 'dart:convert';
+import 'dart:io';
+
+import 'motor/kaynak_durumu.dart';
+import 'motor/modeller.dart';
+
+void main(List<String> a) {
+  final oyunlar = (jsonDecode(File(a[0]).readAsStringSync()) as List)
+      .map((j) => Oyun.fromJson(j as Map<String, dynamic>))
+      .toList();
+  final sonuc = <List<Object>>[];
+  for (final o in oyunlar) {
+    final d = kaynakDurumu(o);
+    sonuc.add([o.id, d.tur.name, d.ytBulunan, d.ytKatilan, d.kullanici, d.gelistirici,
+        d.katilmayanKodlar.toList()..sort(), d.islemciAyarli, d.toplam, d.seviye.name, d.aralikPayi]);
+  }
+  File(a[1]).writeAsStringSync(jsonEncode(sonuc));
+}
+"""
+KAYNAK_ALANLARI = ("tur", "ytBulunan", "ytKatilan", "kullanici", "gelistirici", "katilmayanKodlar", "islemciAyarli",
+                   "toplam", "seviye", "aralik")
 assert DART_ESKI != DART_ANA
 
 # Mağazadaki (0.10.2) ve incelemedeki (0.10.3) sürümlerin uygulama deposundaki commit'leri
@@ -171,6 +201,26 @@ def dart_calistir(dart, oyunlar_yol, durum_listesi, motor=None, ana=DART_ANA):
             raise AssertionError(f"Dart motoru çalışmadı (kod {r.returncode}). Motor yeni bir dosyaya bağlanmış "
                                  f"olabilir; testteki kopyalanan dosya listesine ekle.\n{r.stdout}\n{r.stderr}")
         return _oku(cikti)
+
+
+def dart_kaynak_calistir(dart, oyunlar_yol):
+    """Uygulamanın kaynakDurumu'nu (fps_motoru.dart, modeller.dart, kaynak_durumu.dart; değiştirilmeden) her oyun için
+    çalıştırır. -> {oyun id: {KAYNAK_ALANLARI}}"""
+    with tempfile.TemporaryDirectory(prefix="kaynak_esitlik_") as gecici:
+        lib = os.path.join(gecici, "lib")
+        os.makedirs(os.path.join(lib, "motor"))
+        for ad in ("fps_motoru.dart", "modeller.dart", "kaynak_durumu.dart"):
+            shutil.copyfile(os.path.join(MOTOR, ad), os.path.join(lib, "motor", ad))
+        with open(os.path.join(lib, "dil.dart"), "w", encoding="utf-8") as f:
+            f.write(DART_DIL)
+        with open(os.path.join(lib, "ana.dart"), "w", encoding="utf-8") as f:
+            f.write(DART_KAYNAK)
+        cikti = os.path.join(gecici, "kaynak.json")
+        r = subprocess.run([dart, "run", os.path.join(lib, "ana.dart"), oyunlar_yol, cikti],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+        if r.returncode != 0:
+            raise AssertionError(f"Dart kaynakDurumu çalışmadı (kod {r.returncode}).\n{r.stdout}\n{r.stderr}")
+        return {x[0]: dict(zip(KAYNAK_ALANLARI, x[1:])) for x in _oku(cikti)}
 
 
 def _olcum(g):
@@ -363,13 +413,38 @@ class EskiSurumUyumu(unittest.TestCase):
                     self.fail(f"{surum}: {len(farklar)} fark (ilk 25):\n" + "\n".join(farklar[:25]))
                 celiski = sorted({(s[1], s[8]) for s in sonuc if s[8] != "tahmini" and s[6] != "kalibre"})
                 self.assertEqual(celiski, [], f"{surum}: rozet ölçüm sayıyor ama tahmin ölçümsüz")
+                # Gösterilen YouTube testleri: tahmin ölçümsüzse hiç yok ("ölçüm yok" yanında test görünmez) ve
+                # "YouTube testleri: n" sayısından fazla değil (o sürümler testin katılmama notunu bilmez)
+                testli_olcumsuz = sorted({s[1] for s in sonuc if s[9] > 0 and s[6] != "kalibre"})
+                self.assertEqual(testli_olcumsuz, [], f"{surum}: ölçümsüz tahminin yanında YouTube testi")
+                fazla_test = sorted({(s[1], s[9], s[10]) for s in sonuc if s[9] > s[10]})
+                self.assertEqual(fazla_test, [], f"{surum}: gösterilen test > YouTube testleri sayısı")
                 ow2 = [s for s in sonuc if s[0] == 0 and s[1] == self.OW2]
                 if ow2:
-                    _, _, cozler, fps, sinir, _, kaynak, olcum, rozet = ow2[0]
+                    _, _, cozler, fps, sinir, _, kaynak, olcum, rozet, kanit_sayisi, _ = ow2[0]
                     self.assertEqual((kaynak, olcum, rozet), ("gereksinim", -1, "tahmini"))
+                    self.assertEqual(kanit_sayisi, 0)   # eskiden "Tahmini" yanında 2 test görünüyordu
                     i1080 = cozler.index(1080) * len(F.AYAR_SIRA)
                     self.assertEqual(fps[i1080:i1080 + 4], [145, 145, 145, 123])    # Düşük .. Ultra
                 print(f"{surum}: kalibrasyon nesneli {len(kalibrasyonlu)} oyun eski anlamla okundu", file=sys.stderr)
+
+    def test_ust_duzey_kanit_eski_kurala_gore(self):
+        """Üst düzey "kanit" eski sürüm kuralıyla süzülür (motor/uygulama_verisi.eski_surum_kanitlari): üst düzeyde k
+        yoksa boş; varsa yalnız "dis"siz testler, en fazla guven.youtube kadar. Tam liste "kalibrasyon.kanit"te ve yeni
+        sürüm onu okur (fps_motoru.kanitlar)."""
+        for o in self.yayin:
+            ust = o.get("kanit") or []
+            if "k" not in o:
+                self.assertEqual(ust, [], o["ad"])
+            self.assertFalse([x for x in ust if "dis" in x], o["ad"])
+            self.assertLessEqual(len(ust), (o.get("guven") or {}).get("youtube", 0), o["ad"])
+            tam = F.kanitlar(o)
+            kal = o.get("kalibrasyon") or {}
+            if "kanit" in kal:
+                self.assertNotEqual(kal["kanit"], ust, o["ad"])   # yalnız farklıysa yazılır
+                self.assertEqual([x["v"] for x in tam], [x["v"] for x in kal["kanit"]], o["ad"])
+            for x in ust:                                         # eski sürümün testi tam listede de var
+                self.assertIn((x["v"], x.get("t")), {(y["v"], y.get("t")) for y in tam}, o["ad"])
 
     def test_yeni_surum_ow2_kalibre(self):
         o = next((o for o in self.yayin if o["id"] == self.OW2), None)
@@ -379,6 +454,132 @@ class EskiSurumUyumu(unittest.TestCase):
         self.assertEqual(F.kaynak(o), "kalibre")
         self.assertLess(abs(F.tahmin(o, pc, "ultra")[0] - 151) / 151, 0.10)
         self.assertGreaterEqual(F.guven(o)["youtube"], 2)
+
+
+def _icu(metin, n):
+    """ARB'deki basit ICU çoğulu: "{n, plural, =1{...} one{...} other{...}}" ya da düz metin; {n} yerine sayı."""
+    import re
+    m = re.fullmatch(r"\{n, plural, (.*)\}", metin)
+    if m:
+        secenek = dict(re.findall(r"(=1|one|other)\{((?:[^{}]|\{n\})*)\}", m.group(1)))
+        tekil = secenek.get("=1", secenek.get("one"))
+        metin = tekil if n == 1 and tekil is not None else secenek["other"]
+    return metin.replace("{n}", str(n))
+
+
+class KaynakDurumuAyni(unittest.TestCase):
+    """Tahmin kaynağı uygulama ile sitede aynı: Dart kaynakDurumu = Python kaynak_durumu (her oyun + bozuk veri
+    örnekleri); sitenin rozeti uygulamanın rozet metniyle (TR, EN) aynı. Tasarım: k ya da kc yoksa guven sayıları yok
+    sayılır; test listesi varsa katılan test sayısı listeden gelir; seviye ve aralık toplam ölçümden."""
+    maxDiff = None
+    TEST = {"v": "abcDEF12345", "t": 60, "kanal": "K", "gpu": "RTX 3060 12GB", "cpu": "Intel Core i5-12400F",
+            "coz": 1080, "ayar": "yuksek", "fps": 70}
+    KAL = KalibreKayit.KAL
+
+    @classmethod
+    def ornekler(cls):
+        t = cls.TEST
+        def test(i, **ek):
+            return {**t, "v": f"vid{i:08d}", **ek}
+        return [
+            ({}, "gereksinim"),
+            ({"k": 1.1}, "sayisiz"),
+            ({"k": 1.1, "guven": {"olcum": 1, "youtube": 1}, "kanit": [test(1)]}, "youtube, tekil"),
+            ({"guven": {"olcum": 3, "youtube": 3}, "kanit": [test(1), test(2), test(3)]}, "X1 guven var k yok"),
+            ({"k": 1.1, "guven": {"olcum": 2, "youtube": 2}, "kanit": [test(1, dis="cpu"), test(2, dis="coz")]},
+             "X2 testlerin hepsi katılmadı"),
+            ({"k": 1.1, "guven": {"olcum": 6, "youtube": 2}, "kanit": [test(1), test(2)]}, "X3 olcum parçalarla uyuşmuyor"),
+            ({"aralik": 0.08, "guven": {"olcum": 5, "youtube": 5}}, "X4 dar aralık ölçümsüz"),
+            ({"k": 1.1, "guven": {"olcum": 1, "youtube": 1}, "kanit": [test(1), test(2), test(3)]}, "liste > guven"),
+            ({"k": 1.1, "guven": {"olcum": 4, "youtube": 2, "kullanici": 1, "elle": True}}, "karışık"),
+            ({"k": 1.1, "guven": {"kullanici": 3}}, "kullanıcı"),
+            ({"k": 1.1, "guven": {"elle": True}}, "geliştirici"),
+            ({"k": 1.1, "guven": {"youtube": 2.5, "kullanici": -1, "elle": 1}}, "yarım sayı, negatif, elle 1"),
+            ({"k": 1.1, "guven": "x", "kanit": "x"}, "bozuk guven ve kanit"),
+            ({"k": 1.1, "kanit": [test(1), {"v": "x"}, test(2, fps=0), 5, test(3, dis=""), test(4, gpu="")]},
+             "bozuk testler atlanır, boş dis katılmış"),
+            ({"kanit": [test(1)], "kalibrasyon": {"kanit": [test(1), test(2, dis="kanal")]}}, "yalnız kalibrasyon.kanit"),
+            ({"k": 1.1, "guven": {"youtube": 1}, "kanit": [test(1)],
+              "kalibrasyon": {**cls.KAL, "kanit": [test(1), test(2), test(3, dis="cpu")]}}, "kc + tam liste"),
+            ({"k": 1.1, "kanit": [test(1)], "kalibrasyon": {"kanit": "x"}}, "kalibrasyon.kanit liste değil"),
+            ({"kalibrasyon": {"k": 1.2, "kc": 0.5, "kanit": [test(1)]}}, "geçersiz kc, liste yine okunur"),
+            ({"kalibrasyon": cls.KAL}, "kc, testsiz"),
+            ({"k": 1.1, "guven": {"youtube": 7}}, "yüksek"),
+        ]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.yayin = _oku(os.path.join(KOK, "yayin", "oyunlar.json"))
+        temel = next(o for o in cls.yayin if (o.get("oner") or {}).get("cpu"))
+        sade = {a: v for a, v in temel.items() if a not in ("k", "guven", "kanit", "kalibrasyon", "aralik")}
+        cls.sentetik = [{**sade, **ek, "id": -900000 - i, "ad": ad} for i, (ek, ad) in enumerate(cls.ornekler())]
+
+    def test_dart_ile_ayni(self):
+        dart = dart_hazir()
+        if not os.path.isfile(os.path.join(MOTOR, "kaynak_durumu.dart")):
+            self.skipTest("uygulamada kaynak_durumu.dart yok")
+        farklar = []
+        for ad, oyunlar in (("yayin", self.yayin), ("sentetik", self.sentetik)):
+            with tempfile.TemporaryDirectory(prefix="kaynak_") as d:
+                yol = os.path.join(d, "oyunlar.json")
+                with open(yol, "w", encoding="utf-8") as f:
+                    json.dump(oyunlar, f)
+                dart_sonuc = dart_kaynak_calistir(dart, yol)
+            self.assertEqual(len(dart_sonuc), len(oyunlar))
+            for o in oyunlar:
+                p = {a: F.kaynak_durumu(o)[a] for a in KAYNAK_ALANLARI}
+                if p != dart_sonuc[o["id"]]:
+                    farklar.append(f"{ad} {o['ad']} ({o['id']}): Dart {dart_sonuc[o['id']]}, Python {p}")
+            print(f"\nkaynak durumu ({ad}): {len(oyunlar)} oyun, {len(farklar)} fark", file=sys.stderr)
+        if farklar:
+            self.fail(f"{len(farklar)} fark (ilk 25):\n" + "\n".join(farklar[:25]))
+
+    def test_sentetik_beklenen(self):
+        """Tasarım kuralları (Dart'sız da çalışır)"""
+        kd = {o["ad"]: F.kaynak_durumu(o) for o in self.sentetik}
+        self.assertEqual(kd["X1 guven var k yok"]["tur"], "gereksinim")
+        self.assertEqual((kd["X1 guven var k yok"]["toplam"], kd["X1 guven var k yok"]["katilmayanKodlar"]), (0, ["diger"]))
+        self.assertEqual((kd["X2 testlerin hepsi katılmadı"]["tur"], kd["X2 testlerin hepsi katılmadı"]["ytKatilan"]),
+                         ("sayisiz", 0))
+        self.assertEqual(kd["X3 olcum parçalarla uyuşmuyor"]["toplam"], 2)
+        self.assertEqual(kd["X3 olcum parçalarla uyuşmuyor"]["aralik"], F.AZ_OLCUM_ARALIGI)
+        self.assertEqual(kd["X4 dar aralık ölçümsüz"]["aralik"], F.VARSAYILAN_ARALIK)
+        self.assertEqual((kd["liste > guven"]["ytKatilan"], kd["liste > guven"]["seviye"]), (3, "orta"))
+        self.assertEqual((kd["karışık"]["tur"], kd["karışık"]["toplam"]), ("karisik", 4))
+        self.assertEqual(kd["yarım sayı, negatif, elle 1"]["ytKatilan"], 3)      # Dart round(2.5) = 3
+        self.assertEqual(kd["yarım sayı, negatif, elle 1"]["gelistirici"], 0)    # elle yalnız true
+        self.assertEqual(kd["bozuk testler atlanır, boş dis katılmış"]["ytKatilan"], 2)
+        self.assertEqual(kd["yalnız kalibrasyon.kanit"]["ytBulunan"], 2)
+        self.assertEqual(kd["kc + tam liste"]["ytKatilan"], 2)
+        self.assertTrue(kd["kc + tam liste"]["islemciAyarli"])
+        self.assertEqual(kd["kalibrasyon.kanit liste değil"]["ytKatilan"], 1)
+        self.assertEqual((kd["yüksek"]["seviye"], kd["yüksek"]["aralik"]), ("yuksek", F.COK_OLCUM_ARALIGI))
+        for o in self.yayin:   # ölçümlü oyunda verideki aralık (yeni sürümün okuduğu) aynı kuraldan (motor/kanit.py)
+            kd = F.kaynak_durumu(o)
+            etkin = (F._kal(o) or o).get("aralik")
+            if kd["tur"] != "gereksinim" and etkin is not None:
+                self.assertEqual(kd["aralik"], etkin, o["ad"])
+
+    def test_site_rozeti_uygulamayla_ayni(self):
+        import uret
+        anahtar = {"gereksinim": "rozetTahmini", "sayisiz": "rozetSayisiz", "youtube": "rozetYoutubeN",
+                   "gelistirici": "rozetGelistirici", "kullanici": "rozetOyuncuN", "karisik": "rozetOlcumN"}
+        sayi = {"youtube": "ytKatilan", "kullanici": "kullanici", "karisik": "toplam"}
+        for dil in uret.DILLER:
+            yol = os.path.join(UYGULAMA, "lib", "l10n", f"app_{dil}.arb")
+            if not os.path.isfile(yol):
+                self.skipTest(f"uygulamanın dil dosyası yok: {yol}")
+            arb = _oku(yol)
+            for o in self.yayin + self.sentetik:
+                kd = F.kaynak_durumu(o)
+                n = kd[sayi[kd["tur"]]] if kd["tur"] in sayi else 0
+                self.assertEqual(uret.rozet_metni(kd, uret.M[dil]), _icu(arb[anahtar[kd["tur"]]], n),
+                                 f"{dil} {o['ad']}")
+            for tur, kalip in uret.M[dil]["rozet"].items():   # tekil / çoğul: 1 ve 2 ölçüm
+                if isinstance(kalip, tuple):
+                    for n in (1, 2):
+                        kd = {"tur": tur, "ytKatilan": n, "kullanici": n, "toplam": n}
+                        self.assertEqual(uret.rozet_metni(kd, uret.M[dil]), _icu(arb[anahtar[tur]], n), (dil, tur, n))
 
 
 class KalibrasyonIleAyni(unittest.TestCase):

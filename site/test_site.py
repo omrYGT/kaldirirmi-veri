@@ -150,7 +150,8 @@ class AnaSayfa(unittest.TestCase):
         pc = F.pc_olustur(self.gpu["RTX 3060 12GB"], self.cpu["AMD Ryzen 5 7600"], 16)
         beklenen = F.tahmin(cp, pc, "yuksek")[0]
         self.assertEqual((self.ayar["islemci_masaustu"], self.ayar["ram"]), ("AMD Ryzen 5 7600", 16))
-        olculen = sum(1 for o in self.oyunlar.values() if (F.guven(o) or {}).get("olcum", 0) > 0)  # yeni sürümün görünümü ("kalibrasyon" nesnesi dahil)
+        # ölçümle ayarlanan oyun: rozeti gri olmayan (uygulamadaki KaynakDurumu.kalibre; "kalibrasyon" nesnesi dahil)
+        olculen = sum(1 for o in self.oyunlar.values() if F.kaynak_durumu(o)["tur"] != "gereksinim")
         for dil, h in self.sayfa.items():
             kur = re.search(r'<section id="kur"[^>]*>', h).group(0)
             self.assertIn(f'data-fps="{beklenen}"', kur)

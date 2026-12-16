@@ -76,9 +76,14 @@ M = {
         "islemci": "İşlemci", "ekran_karti": "Ekran kartı", "ram": "RAM", "depolama": "Depolama",
         "ssd_gerekli": "SSD gerekli", "ssd_onerilen": "SSD önerilir", "vram": "Ekran belleği (VRAM)",
         "fps_kilidi": "Oyun kilidi: {fps} FPS",
-        "guven_dogru": "Doğrulanmış · {n} gerçek ölçüm", "guven_kismen": "Kısmen doğrulanmış · {n} gerçek ölçüm",
-        "guven_tahmin": "Tahmini · sistem gereksinimlerinden",
-        "guven_aciklama": "Tahminler sistem gereksinimlerinden hesaplanır; gerçek ölçümü olan oyunlarda kullanıcıların FPS bildirimleri, benchmark videoları ve geliştirici ölçümleriyle her gün düzeltilir.",
+        # Güven rozeti: uygulamanın rozet metinleriyle aynı (lib/l10n/app_tr.arb rozet*; test_fps_motoru.py denetler).
+        # (tekil, çoğul): {n} ölçüm sayısı
+        "rozet": {"gereksinim": "Tahmini · sistem gereksinimlerinden", "sayisiz": "Gerçek ölçümle ayarlandı",
+                  "youtube": ("{n} YouTube testiyle ayarlandı", "{n} YouTube testiyle ayarlandı"),
+                  "gelistirici": "Geliştirici ölçümüyle ayarlandı",
+                  "kullanici": ("{n} oyuncu bildirimiyle ayarlandı", "{n} oyuncu bildirimiyle ayarlandı"),
+                  "karisik": ("{n} ölçümle ayarlandı", "{n} ölçümle ayarlandı")},
+        "guven_aciklama": "Tahminler oyunun sistem gereksinimlerinden hesaplanır; gerçek ölçümü olan oyunlarda (YouTube'daki benchmark videoları ve geliştirici ölçümleri) oyuna özel ayarlanır ve yeni ölçümler geldikçe güncellenir. Uygulamada kendi FPS'ini bildirirsen tahminler senin bilgisayarına göre ayarlanır.",
         "cta_baslik": "Kendi bilgisayarın için tam sonuç", "cta_metin": "Kendi ekran kartın, işlemcin, RAM'in ve laptop watt değerinle; DLSS/FSR, 1440p ve yükseltme simülasyonu dahil. Ücretsiz, reklamsız, hesap gerektirmez.",
         "play": "Google Play'den indir", "ms": "Microsoft Store'dan indir (Windows)",
         "play_yakinda": "Android · Google Play'de yakında",
@@ -94,7 +99,7 @@ M = {
         "pcgw": "FPS kilidi ve ölçekleme bilgilerinin bir kısmı <a href=\"https://www.pcgamingwiki.com\" rel=\"nofollow\">PCGamingWiki</a>'den alınmıştır (CC BY-NC-SA 3.0).",
         "gizlilik": "Gizlilik", "diger_dil": "English", "guncelleme": "Son güncelleme",
         "sonuc_yok": "Oyun bulunamadı", "bulunamadi": "Sayfa bulunamadı", "ana_sayfa": "Ana sayfa",
-        "nasil": "Nasıl çalışır?", "nasil_metin": "Kaldırır Mı?, oyunların sistem gereksinimlerini ekran kartı ve işlemci puanlarıyla karşılaştırır. Gerçek kullanıcı ölçümleri ve benchmark videolarıyla her gün kendini düzeltir. Kendi bilgisayarın için uygulamayı indir.",
+        "nasil": "Nasıl çalışır?", "nasil_metin": "Kaldırır Mı?, oyunların sistem gereksinimlerini ekran kartı ve işlemci puanlarıyla karşılaştırır. Gerçek ölçümü olan oyunlarda tahmin, benchmark videolarındaki ölçümlerle ayarlanır; veriler her gün güncellenir. Kendi bilgisayarın için uygulamayı indir.",
         "sss_soru": "{kart} ile {ad} kaç FPS verir?", "sss_cevap": "{kart} ile {ad} 1080p'de Düşük ayarda ~{d}, Yüksek ayarda ~{y}, Ultra ayarda ~{u} FPS verir (tahmini).",
         # yeni görünüm (header, footer, ana sayfa)
         "nav_oyunlar": "Oyunlar", "nav_kartlar": "Ekran kartları", "nav_nasil": "Nasıl hesaplanır",
@@ -118,7 +123,7 @@ M = {
         "renk_notu": ("55+ rahat", "30–54 oynanır", "30 altı"),
         "nasil_h2": "Tahminler nereden geliyor?",
         "nasil_ogeler": (("Gereksinimler ve puanlar", "Her oyunun resmî sistem gereksinimleri, {g} ekran kartı ve {c} işlemcinin performans puanlarıyla karşılaştırılır."),
-                         ("Gerçek ölçümler", "{o} oyunda oyuncuların ve benchmark videolarının gerçek FPS ölçümleri tahmini düzeltir."),
+                         ("Gerçek ölçümler", "{o} oyunda tahmin, benchmark videolarından ve geliştirici testlerinden alınan gerçek FPS ölçümleriyle ayarlanır."),
                          ("Her gün güncel", "Yeni oyunlar ve yeni ölçümler her gün otomatik olarak eklenir.")),
         "indir_h2": "Kendi bilgisayarın için tam sonuç.",
         "indir_p": "Site örnek sistemlerle hesaplar. Uygulama senin donanımınla hesaplar; hesap gerektirmez.",
@@ -146,9 +151,12 @@ M = {
         "islemci": "Processor", "ekran_karti": "Graphics", "ram": "Memory", "depolama": "Storage",
         "ssd_gerekli": "SSD required", "ssd_onerilen": "SSD recommended", "vram": "Video memory (VRAM)",
         "fps_kilidi": "Game cap: {fps} FPS",
-        "guven_dogru": "Verified · {n} real measurements", "guven_kismen": "Partly verified · {n} real measurements",
-        "guven_tahmin": "Estimated · from system requirements",
-        "guven_aciklama": "Estimates are calculated from system requirements and, for games with real measurements, corrected daily using players' FPS reports, benchmark videos and developer measurements.",
+        "rozet": {"gereksinim": "Estimated · from system requirements", "sayisiz": "Adjusted with real measurements",
+                  "youtube": ("Adjusted with 1 YouTube test", "Adjusted with {n} YouTube tests"),
+                  "gelistirici": "Adjusted with a developer measurement",
+                  "kullanici": ("Adjusted with 1 player report", "Adjusted with {n} player reports"),
+                  "karisik": ("Adjusted with 1 measurement", "Adjusted with {n} measurements")},
+        "guven_aciklama": "Estimates are calculated from the game's system requirements; for games with real measurements (benchmark videos on YouTube and developer measurements) they are adjusted game by game and updated as new measurements come in. In the app, reporting your own FPS adjusts the estimates to your computer.",
         "cta_baslik": "Exact result for your own PC", "cta_metin": "With your own graphics card, CPU, RAM and laptop power limit; including DLSS/FSR, 1440p and upgrade simulation. Free, no ads, no account.",
         "play": "Get it on Google Play", "ms": "Get it from Microsoft Store (Windows)",
         "play_yakinda": "Android · Coming soon to Google Play",
@@ -164,7 +172,7 @@ M = {
         "pcgw": "Some of the FPS cap and upscaling information comes from <a href=\"https://www.pcgamingwiki.com\" rel=\"nofollow\">PCGamingWiki</a> (CC BY-NC-SA 3.0).",
         "gizlilik": "Privacy", "diger_dil": "Türkçe", "guncelleme": "Last updated",
         "sonuc_yok": "No game found", "bulunamadi": "Page not found", "ana_sayfa": "Home",
-        "nasil": "How does it work?", "nasil_metin": "Will It Run? compares each game's system requirements with graphics card and processor scores, and corrects itself daily using real player measurements and benchmark videos. Get the app for your own PC.",
+        "nasil": "How does it work?", "nasil_metin": "Will It Run? compares each game's system requirements with graphics card and processor scores. For games with real measurements, the estimate is adjusted with measurements from benchmark videos; the data is updated every day. Get the app for your own PC.",
         "sss_soru": "How many FPS does {ad} get with {kart}?", "sss_cevap": "With {kart}, {ad} gets ~{d} FPS on Low, ~{y} FPS on High and ~{u} FPS on Ultra at 1080p (estimated).",
         # new look (header, footer, home page)
         "nav_oyunlar": "Games", "nav_kartlar": "Graphics cards", "nav_nasil": "How it works",
@@ -188,7 +196,7 @@ M = {
         "renk_notu": ("55+ smooth", "30–54 playable", "under 30"),
         "nasil_h2": "Where do the estimates come from?",
         "nasil_ogeler": (("Requirements and scores", "Each game's official system requirements are compared with performance scores for {g} graphics cards and {c} processors."),
-                         ("Real measurements", "In {o} games, real FPS measurements from players and benchmark videos correct the estimate."),
+                         ("Real measurements", "In {o} games, the estimate is adjusted with real FPS measurements from benchmark videos and developer tests."),
                          ("Updated every day", "New games and new measurements are added automatically every day.")),
         "indir_h2": "The exact result for your own PC.",
         "indir_p": "The site calculates with sample systems. The app calculates with your own hardware, no account needed.",
@@ -437,6 +445,18 @@ def json_betik(veri):
 
 def renk(fps):
     return "y" if fps >= 55 else "a" if fps >= 30 else "k"
+
+
+ROZET_SINIFI = {"yuksek": "y", "orta": "a", "dusuk": "g"}   # rozet rengi = güven seviyesi (uygulamayla aynı)
+
+
+def rozet_metni(kd, m):
+    """Güven rozetinin metni: F.kaynak_durumu sonucundan, uygulamanın rozetMetni ile aynı kural. Tek ölçümde tekil."""
+    r = m["rozet"][kd["tur"]]
+    if isinstance(r, str):
+        return r
+    n = kd["toplam"] if kd["tur"] == "karisik" else kd["ytKatilan"] if kd["tur"] == "youtube" else kd["kullanici"]
+    return r[0 if n == 1 else 1].format(n=n)
 
 
 def olcumsuz_cok_yuksek(o, fps):
@@ -712,10 +732,8 @@ class Site:
         ad = o["ad"]
         n = len(self.kartlar)
         # güven rozeti
-        gv = (F.guven(o) or {}).get("olcum", 0)
-        rozet = (f'<span class="rozet y">{m["guven_dogru"].format(n=gv)}</span>' if gv >= 5 else
-                 f'<span class="rozet a">{m["guven_kismen"].format(n=gv)}</span>' if gv >= 1 else
-                 f'<span class="rozet g">{m["guven_tahmin"]}</span>')
+        kd = F.kaynak_durumu(o)
+        rozet = f'<span class="rozet {ROZET_SINIFI[kd["seviye"]]}">{rozet_metni(kd, m)}</span>'
         cipler = [rozet]
         dep = o.get("depolama") or {}
         if dep.get("ssd") == "gerekli":
@@ -812,7 +830,8 @@ class Site:
     # ---------------------------------------------------------- ana sayfa
     def ana_sayfa_verisi(self):
         """Ana sayfadaki bütün sayılar (dilden bağımsız): veriden ve fps_motoru'ndan. Testler de bunu kullanır."""
-        olculen = sum(1 for o in self.oyunlar if (F.guven(o) or {}).get("olcum", 0) > 0)
+        # Ölçümle ayarlanan oyun (rozeti gri olmayan; uygulamadaki KaynakDurumu.kalibre ile aynı)
+        olculen = sum(1 for o in self.oyunlar if F.kaynak_durumu(o)["tur"] != "gereksinim")
         # Canlı örnek: her oyun x kart için 4 ayarın FPS'i (F.tahmin, sitenin kart sayfalarıyla aynı sistem)
         oyunlar = [o for o in (self.oyun_bul(i) for i in CANLI_OYUNLAR) if o]
         kartlar = [k for k in (self.kart_bul(ad) for ad in CANLI_KARTLAR) if k]

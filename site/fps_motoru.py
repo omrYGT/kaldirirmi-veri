@@ -10,6 +10,7 @@ ondan alınır (uygulama: Oyun.fromJson). Üst düzey k / guven bu oyunlarda kc'
 k ya da kc varsa tahmin "kalibre" sayılır ve minimum gereksinim tabanı uygulanmaz (FpsMotoru.kaynak).
 """
 import math
+import re
 
 AYAR = {"dusuk": 1.5, "orta": 1.2, "yuksek": 1.0, "ultra": 0.83}
 AYAR_SIRA = ["dusuk", "orta", "yuksek", "ultra"]
@@ -90,6 +91,76 @@ def guven(o):
 def kaynak(o):
     """'kalibre' (gerçek ölçümden k ya da kc var) | 'gereksinim' (yalnızca sistem gereksinimlerinden)."""
     return "kalibre" if _k_degeri(o) is not None or _kc_degeri(o) is not None else "gereksinim"
+
+
+# ---------------------------------------------------------------- tahmin kaynağı (uygulama: lib/motor/kaynak_durumu.dart)
+YUKSEK_GUVEN_OLCUMU = 5          # toplam ölçüm bu sayıya ulaşınca seviye "yuksek" (rozet yeşil)
+VARSAYILAN_ARALIK, COK_OLCUM_ARALIGI, AZ_OLCUM_ARALIGI = 0.20, 0.08, 0.12
+_VIDEO_KIMLIGI = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
+
+
+def _dart_round(x):
+    """Dart num.round(): yarıyı sıfırdan uzağa (Python round() çifte yuvarlar)"""
+    return int(math.floor(abs(x) + 0.5)) * (1 if x >= 0 else -1)
+
+
+def kanitlar(o):
+    """Oyunun YouTube testleri (uygulama: Kanit.listeCoz). Tam liste isteğe bağlı "kalibrasyon.kanit"te (liste ise,
+    nesnenin geri kalanı geçersiz olsa da); yoksa üst düzey "kanit" (eski sürümler için süzülmüş liste).
+    Bozuk kayıt atlanır. -> [{"dis": kod ya da None, ...}]"""
+    kal = o.get("kalibrasyon")
+    ham = kal["kanit"] if isinstance(kal, dict) and isinstance(kal.get("kanit"), list) else o.get("kanit")
+    if not isinstance(ham, list):
+        return []
+    sonuc = []
+    for e in ham:
+        if not isinstance(e, dict):
+            continue
+        v, gpu, fps = e.get("v"), e.get("gpu"), e.get("fps")
+        if not (isinstance(v, str) and _VIDEO_KIMLIGI.match(v) and isinstance(gpu, str) and gpu
+                and _sayi(fps) and fps > 0):
+            continue
+        dis = e.get("dis")
+        sonuc.append({**e, "dis": dis if isinstance(dis, str) and dis else None})
+    return sonuc
+
+
+def _dogrulama(g):
+    """Uygulama Dogrulama.coz: sözlük değilse None; sayılar pozitif değilse 0."""
+    if not isinstance(g, dict):
+        return None
+    def sayi(x):
+        return _dart_round(x) if _sayi(x) and x > 0 else 0
+    return {"olcum": sayi(g.get("olcum")), "kullanici": sayi(g.get("kullanici")),
+            "youtube": sayi(g.get("youtube")), "elle": g.get("elle") is True}
+
+
+def kaynak_durumu(o):
+    """Tahminin kaynağı, uygulamadaki kaynakDurumu(o) ile aynı (kullanıcı katmanı yok: site kişisel ölçüm bilmez).
+    Rozet, rengi ve sitedeki ölçüm sayıları yalnız buradan gelir. k ve kc yoksa guven sayıları yok sayılır.
+    -> {"tur": gereksinim|sayisiz|youtube|gelistirici|kullanici|karisik, "ytBulunan", "ytKatilan", "kullanici",
+        "gelistirici", "katilmayanKodlar" (sıralı), "islemciAyarli", "toplam", "seviye": yuksek|orta|dusuk, "aralik"}"""
+    kl = kanitlar(o)
+    if kaynak(o) != "kalibre":
+        d = {"tur": "gereksinim", "ytBulunan": len(kl), "ytKatilan": 0, "kullanici": 0, "gelistirici": 0,
+             "katilmayanKodlar": sorted({k["dis"] or "diger" for k in kl}), "islemciAyarli": False}
+    else:
+        g = _dogrulama(guven(o)) or {}
+        yt = sum(1 for k in kl if k["dis"] is None) if kl else g.get("youtube", 0)
+        kullanici = g.get("kullanici", 0)
+        gelistirici = 1 if g.get("elle") else 0
+        kaynaklar = [n for n in (yt, kullanici, gelistirici) if n > 0]
+        tur = ("sayisiz" if not kaynaklar else "karisik" if len(kaynaklar) > 1 else
+               "youtube" if yt else "kullanici" if kullanici else "gelistirici")
+        d = {"tur": tur, "ytBulunan": len(kl) if kl else yt, "ytKatilan": yt, "kullanici": kullanici,
+             "gelistirici": gelistirici, "katilmayanKodlar": sorted({k["dis"] for k in kl if k["dis"]}),
+             "islemciAyarli": _kc_degeri(o) is not None}
+    d["toplam"] = d["ytKatilan"] + d["kullanici"] + d["gelistirici"]
+    kalibre = d["tur"] != "gereksinim"
+    d["seviye"] = ("dusuk" if not kalibre else "yuksek" if d["toplam"] >= YUKSEK_GUVEN_OLCUMU else "orta")
+    d["aralik"] = (VARSAYILAN_ARALIK if not kalibre else
+                   COK_OLCUM_ARALIGI if d["toplam"] >= YUKSEK_GUVEN_OLCUMU else AZ_OLCUM_ARALIGI)
+    return d
 
 
 def _ham(o, pc, ayar, coz):

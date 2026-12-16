@@ -22,6 +22,12 @@ ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
 YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi"}
 
 
+def tam_kanit(o):
+    """Oyunun tam YouTube test listesi: "kalibrasyon.kanit" (varsa), yoksa üst düzey "kanit" (uygulama Oyun.fromJson)"""
+    kal = o.get("kalibrasyon")
+    return kal["kanit"] if isinstance(kal, dict) and isinstance(kal.get("kanit"), list) else o.get("kanit", [])
+
+
 def oku(yol):
     with open(yol, encoding="utf-8") as f:
         return json.load(f)
@@ -439,11 +445,27 @@ class YayinDosyalari(unittest.TestCase):
 
     def test_kanit_bicimi(self):
         for o in self.oyunlar:
-            for k in o.get("kanit", []):
+            for k in o.get("kanit", []) + (o.get("kalibrasyon") or {}).get("kanit", []):
                 self.assertTrue({"v", "t", "kanal", "gpu", "fps"} <= set(k) <= {"v", "t", "kanal", "gpu", "cpu", "coz",
                                                                                  "ayar", "fps", "low1", "dis"})
                 self.assertIn(k.get("dis", "cpu"), kanit.DIS_KODLARI)
-            self.assertLessEqual(len(o.get("kanit", [])), 12)
+            self.assertLessEqual(len(tam_kanit(o)), 12)
+
+    def test_ust_duzey_kanit_eski_surum_kurali(self):
+        """kc'yi, "kalibrasyon"u ve "dis"i bilmeyen sürümler (0.10.3 ve öncesi) üst düzey "kanit"i notsuz gösterir:
+        üst düzeyde k yoksa boş; varsa yalnız tahmine katılan testler, en fazla guven.youtube kadar. Tam liste (farklıysa)
+        "kalibrasyon.kanit"te. (Uygulama ve site bu listeyi okur; eski sürüm görünümü: site/test_fps_motoru.py)"""
+        f = uygulama_verisi.eski_surum_kanitlari
+        tam = [{"v": "a"}, {"v": "b", "dis": "cpu"}, {"v": "c"}, {"v": "d"}]
+        self.assertEqual(f(tam, False, 3), [])
+        self.assertEqual(f(tam, True, 2), [{"v": "a"}, {"v": "c"}])
+        self.assertEqual(f(tam, True, 0), [])
+        self.assertEqual(f([{"v": "b", "dis": "coz"}], True, 1), [])
+        for o in self.oyunlar:
+            ust = o.get("kanit", [])
+            self.assertEqual(ust, f(tam_kanit(o), "k" in o, (o.get("guven") or {}).get("youtube", 0)), o["ad"])
+            if "kanit" in (o.get("kalibrasyon") or {}):
+                self.assertNotEqual(o["kalibrasyon"]["kanit"], ust, o["ad"])
 
     def test_var_olan_alanlar_degismez(self):
         yayin = os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json")
@@ -462,11 +484,11 @@ class YayinDosyalari(unittest.TestCase):
         gereksinimlerinden" rozeti aynı anda görünmez."""
         def etkin(o):
             kal = o.get("kalibrasyon")
-            return (kal["k"], kal["guven"]) if kal else (o.get("k"), o.get("guven"))
+            return (kal["k"], kal["guven"]) if kal and "kc" in kal else (o.get("k"), o.get("guven"))
         by_id = {o["id"]: o for o in self.oyunlar}
         for o in self.oyunlar:
             k, guven = etkin(o)
-            katilan = [x for x in o.get("kanit", []) if "dis" not in x]
+            katilan = [x for x in tam_kanit(o) if "dis" not in x]
             if katilan:
                 self.assertIsNotNone(k, o["ad"])
                 self.assertGreaterEqual((guven or {}).get("youtube", 0), len(katilan), o["ad"])
@@ -481,8 +503,9 @@ class YayinDosyalari(unittest.TestCase):
             self.assertGreater(k, 1.1)
             self.assertGreater(ow2["kalibrasyon"]["kc"], 2.5)
             self.assertGreaterEqual(guven["youtube"], 2)
-            self.assertTrue(ow2["kanit"])
-            self.assertFalse([x for x in ow2["kanit"] if "dis" in x])
+            self.assertTrue(tam_kanit(ow2))
+            self.assertFalse([x for x in tam_kanit(ow2) if "dis" in x])
+            self.assertNotIn("kanit", ow2)   # eski sürümde ölçümsüz: üst düzeyde test yok
 
     def test_kalibrasyon_nesnesi_eski_surumleri_degistirmez(self):
         """İşlemci tavanı düzeltmesi (kc) yalnız isteğe bağlı "kalibrasyon" nesnesinde durur; kc'yi okumayan sürümlerin
@@ -490,14 +513,15 @@ class YayinDosyalari(unittest.TestCase):
         rozetin dayandığı ölçüm sayısı (guven.olcum) varsa tahmini düzelten k da var."""
         katsayilar = topluluk_kalibrasyon.katsayilar()       # kc'li oyunda eski kuralın k'sı
         tavanli = topluluk_kalibrasyon.tavanli_kalibrasyonlar()
-        kalibrasyonlu = {str(o["id"]) for o in self.oyunlar if "kalibrasyon" in o}
+        kalibrasyonlu = {str(o["id"]) for o in self.oyunlar if "kc" in (o.get("kalibrasyon") or {})}
         self.assertEqual(kalibrasyonlu, set(tavanli) & {str(o["id"]) for o in self.oyunlar})
         for o in self.oyunlar:
             self.assertNotIn("kc", o, o["ad"])
             if (o.get("guven") or {}).get("olcum", 0) >= 1:
                 self.assertIn("k", o, o["ad"])
             kal = o.get("kalibrasyon")
-            if kal is None:
+            if kal is None or "kc" not in kal:   # kc'siz nesnede yalnız tam test listesi olur
+                self.assertTrue(kal is None or set(kal) == {"kanit"}, o["ad"])
                 continue
             t = tavanli[str(o["id"])]
             self.assertEqual((kal["k"], kal["kc"]), (t["k"], t["kc"]), o["ad"])
