@@ -77,6 +77,13 @@
   "kullanici": 0,
   "youtube": 1
  },
+ "1817070": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.069,
+  "kullanici": 0,
+  "youtube": 1
+ },
  "1963610": {
   "cihaz": 9,
   "grup": 3,
@@ -299,6 +306,29 @@
   "cihaz": 3,
   "grup": 1,
   "k": 1.267,
+  "kullanici": 0,
+  "youtube": 1
+ },
+ "646910": {
+  "cihaz": 6,
+  "grup": 2,
+  "k": 0.93,
+  "kullanici": 0,
+  "youtube": 2
+ },
+ "671860": {
+  "cihaz": 3,
+  "eski": null,
+  "grup": 1,
+  "k": 1.151,
+  "kc": 1.324,
+  "kullanici": 0,
+  "youtube": 1
+ },
+ "686810": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.099,
   "kullanici": 0,
   "youtube": 1
  },
