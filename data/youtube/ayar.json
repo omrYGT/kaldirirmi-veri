@@ -4,15 +4,15 @@
  "kanallar": {
   "UCAB89lnjc4d84tWcJ3T01gw": {
    "ad": "Benchmark Blitzz",
-   "durum": "kontrol",
+   "elle": "dogrulandi",
+   "durum": "dogrulandi",
    "cakisma": 0,
    "medyan_fark": null,
    "laptop": true,
    "topluluk": {
     "cakisma": 0,
     "medyan_fark": null
-   },
-   "elle": "dogrulandi"
+   }
   },
   "UCTRVJFBQxb-aCNzBQ--g4pg": {
    "ad": "Tech Imperium",

@@ -1,7 +1,142 @@
 {
  "sema": 1,
- "tarih": "2026-12-15",
+ "tarih": "2026-12-16",
  "haberler": [
+  {
+   "id": "steam-1852363463723110",
+   "tur": "oyun",
+   "baslik": "Apex Legends: Son Güncelleme 15 Aralık 2026",
+   "ozet": "✅DÜZELTİLDİ: - Sıralamalı eşleştirmenin geçici olarak kullanılamamasına neden olan bir sorun giderildi. - Yeni Kullanıcı akışındaki oyuncuların maçlara girmesini engelleyen bir sorun giderildi. - Oyuncuların bir… almasına neden olan bir sorun giderildi.",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723110",
+   "tarih": 1797396166,
+   "kaynak": "Apex Legends",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/4219c147f1e094297c726d537518babba7f3ae2d/header.jpg?t=1794958367",
+   "diller": {
+    "en": {
+     "baslik": "Apex Legends: Latest Update 12/15/2026",
+     "ozet": "✅FIXED: - Fixed an issue that caused Ranked matchmaking to be temporarily unavailable. - Fixed an issue that blocked players in the New User flow from entering matches. - Resolved an issue resulting in players receiving an…"
+    },
+    "tr": {
+     "baslik": "Apex Legends: Son Güncelleme 15 Aralık 2026",
+     "ozet": "✅DÜZELTİLDİ: - Sıralamalı eşleştirmenin geçici olarak kullanılamamasına neden olan bir sorun giderildi. - Yeni Kullanıcı akışındaki oyuncuların maçlara girmesini engelleyen bir sorun giderildi. - Oyuncuların bir… almasına neden olan bir sorun giderildi."
+    },
+    "es": {
+     "baslik": "Apex Legends: Última actualización, 15 de diciembre de 2026",
+     "ozet": "✅CORREGIDO: - Se ha corregido un problema que provocaba que el emparejamiento en partidas clasificatorias no estuviera disponible temporalmente. - Se ha corregido un problema que impedía a los jugadores del proceso de registro de nuevos usuarios acceder a las partidas. - Se ha resuelto un problema que provocaba que los jugadores recibieran un…"
+    },
+    "pt": {
+     "baslik": "Apex Legends: Última atualização em 15/12/2026",
+     "ozet": "✅CORRIGIDO: - Corrigimos um problema que fazia com que o matchmaking de partidas ranqueadas ficasse temporariamente indisponível. - Corrigimos um problema que impedia os jogadores no fluxo de novos usuários de entrarem nas partidas. - Resolvemos um problema que fazia com que os jogadores recebessem um…"
+    },
+    "de": {
+     "baslik": "Apex Legends: Neuestes Update vom 15.12.2026",
+     "ozet": "✅BEHOBEN: - Ein Problem wurde behoben, durch das das Matchmaking für Ranglistenspiele vorübergehend nicht verfügbar war. - Ein Problem wurde behoben, das Spieler im Ablauf für neue Nutzer daran hinderte, an Matches teilzunehmen. - Ein Problem wurde behoben, das dazu führte, dass Spieler eine…"
+    },
+    "fr": {
+     "baslik": "Apex Legends : dernière mise à jour du 15 décembre 2026",
+     "ozet": "✅CORRIGÉ : - Correction d'un problème qui rendait temporairement indisponible le matchmaking classé. - Correction d'un problème qui empêchait les joueurs suivant le parcours « Nouvel utilisateur » de rejoindre des parties. - Résolution d'un problème qui entraînait l'affichage d'un…"
+    },
+    "ru": {
+     "baslik": "Apex Legends: Последнее обновление от 15.12.2026",
+     "ozet": "✅ИСПРАВЛЕНО: - Исправлена проблема, из-за которой подбор игроков в рейтинговых матчах временно был недоступен. - Исправлена проблема, из-за которой игроки, проходящие процедуру регистрации, не могли присоединяться к матчам. - Устранена проблема, в результате которой игроки получали…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463722683",
+   "tur": "oyun",
+   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Güvenlik ve kararlılık iyileştirmeleri “Explosive Headshot”ın şu durumlarda çalışması sorunu giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463722683",
+   "tarih": 1797385215,
+   "kaynak": "Team Fortress 2",
+   "oyunId": 440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
+   "diller": {
+    "en": {
+     "baslik": "Team Fortress 2 Update Released",
+     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: Security and stability improvements Fixed Explosive Headshot working on…"
+    },
+    "tr": {
+     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Güvenlik ve kararlılık iyileştirmeleri “Explosive Headshot”ın şu durumlarda çalışması sorunu giderildi…"
+    },
+    "es": {
+     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
+     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: Mejoras de seguridad y estabilidad. Se ha corregido el error por el que el «disparo explosivo a la cabeza» funcionaba en…"
+    },
+    "pt": {
+     "baslik": "Lançamento da atualização do Team Fortress 2",
+     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: Melhorias de segurança e estabilidade. Corrigido o problema que fazia com que o “Tiro na Cabeça Explosivo” funcionasse em…"
+    },
+    "de": {
+     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
+     "ozet": "Es wurde ein Update für Team Fortress 2 veröffentlicht. Das Update wird automatisch installiert, sobald Sie Team Fortress 2 neu starten. Zu den wichtigsten Änderungen gehören: Verbesserungen bei Sicherheit und Stabilität. Der Fehler, durch den „Explosive Headshot“ auf … funktionierte, wurde behoben."
+    },
+    "fr": {
+     "baslik": "Sortie de la mise à jour de Team Fortress 2",
+     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Voici les principales modifications : Améliorations en matière de sécurité et de stabilité. Correction d'un bug qui permettait à l'« Explosive Headshot » de fonctionner sur…"
+    },
+    "ru": {
+     "baslik": "Вышло обновление для Team Fortress 2",
+     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: Улучшения безопасности и стабильности. Исправлена ошибка, из-за которой «Взрывной выстрел в голову» срабатывал на…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137135438",
+   "tur": "oyun",
+   "baslik": "Tesis Duyurusu 1.0.6: Gürültü Kontrolü",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.6 Sayın Envanter Sorumlusu, Tesis Yönetimi gürültü kontrolünü incelemiş ve şarj istasyonlarını onarmıştır. Lütfen dikkate alınız. Kış Etkinliği Önemli ölçüde azaltıldı…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137135438",
+   "tarih": 1797372055,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Facility Notice 1.0.6: Noise Control",
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.6 Dear Inventory Associate, Facility Management has inspected noise control and repaired the charging stations. Please take note. Winter Event Significantly reduced…"
+    },
+    "tr": {
+     "baslik": "Tesis Duyurusu 1.0.6: Gürültü Kontrolü",
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.6 Sayın Envanter Sorumlusu, Tesis Yönetimi gürültü kontrolünü incelemiş ve şarj istasyonlarını onarmıştır. Lütfen dikkate alınız. Kış Etkinliği Önemli ölçüde azaltıldı…"
+    },
+    "es": {
+     "baslik": "Aviso de la instalación 1.0.6: Control del ruido",
+     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.6 Estimado responsable de inventario: El departamento de Gestión de Instalaciones ha revisado el sistema de control de ruido y ha reparado las estaciones de recarga. Por favor, tome nota. El evento de invierno se ha reducido considerablemente…"
+    },
+    "pt": {
+     "baslik": "Aviso da Instituição 1.0.6: Controle de Ruído",
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.6 Prezado(a) Colaborador(a) do Almoxarifado, A Gestão de Instalações inspecionou o sistema de controle de ruído e reparou as estações de recarga. Por favor, tome nota. Evento de inverno significativamente reduzido…"
+    },
+    "de": {
+     "baslik": "Ankündigung der Einrichtung 1.0.6: Lärmschutz",
+     "ozet": "Von: Facility Management Betreff: Wartungsarbeiten, Version 1.0.6 Sehr geehrte Mitarbeiterin, sehr geehrter Mitarbeiter der Bestandsverwaltung, das Facility Management hat die Lärmschutzmaßnahmen überprüft und die Ladestationen repariert. Bitte beachten Sie dies. Winterveranstaltung Deutlich reduziert…"
+    },
+    "fr": {
+     "baslik": "Avis relatif aux installations 1.0.6 : Lutte contre le bruit",
+     "ozet": "De : Service de gestion des installations Objet : Travaux d'entretien, version 1.0.6 Cher collaborateur chargé de l'inventaire, le service de gestion des installations a procédé à une inspection des dispositifs de réduction du bruit et réparé les bornes de recharge. Veuillez en prendre bonne note. Événement hivernal : réduction significative…"
+    },
+    "ru": {
+     "baslik": "Уведомление об объекте 1.0.6: Контроль шума",
+     "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.6 Уважаемый сотрудник отдела инвентаризации! Отдел управления объектами проверил системы шумоподавления и отремонтировал зарядные станции. Просим принять это к сведению. Зимнее мероприятие значительно сокращено…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1851729137134794",
    "tur": "oyun",
@@ -5237,139 +5372,6 @@
     "ru": {
      "baslik": "Примечания к обновлению V1.1.5",
      "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо всем за любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.5 успешно завершено — в него вошли новые элементы контента, оптимизация получения опыта и исправления ошибок. Спасибо за ваши отзывы и…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567583956",
-   "tur": "oyun",
-   "baslik": "PGC 2026: Hayatta Kalma Aşaması 5. Gün CANLI!",
-   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567583956",
-   "tarih": 1796551756,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "PGC 2026: Survival Stage Day 5 is LIVE!",
-     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
-    },
-    "tr": {
-     "baslik": "PGC 2026: Hayatta Kalma Aşaması 5. Gün CANLI!",
-     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
-    },
-    "es": {
-     "baslik": "PGC 2026: ¡Ya está en directo el quinto día de la fase de supervivencia!",
-     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
-    },
-    "pt": {
-     "baslik": "PGC 2026: O 5º dia da Fase de Sobrevivência está AO VIVO!",
-     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
-    },
-    "de": {
-     "baslik": "PGC 2026: Tag 5 der Survival-Phase ist LIVE!",
-     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
-    },
-    "fr": {
-     "baslik": "PGC 2026 : la 5e journée de la phase « Survival » est EN DIRECT !",
-     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
-    },
-    "ru": {
-     "baslik": "PGC 2026: 5-й день этапа «Выживание» — прямо сейчас!",
-     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567583603",
-   "tur": "oyun",
-   "baslik": "Sailwind 1.0 Sürüm ve Yama Notları",
-   "ozet": "Sailwind 1.0 sürümü artık resmi olarak yayında ve bununla birlikte oyun artık erken erişim aşamasında değil. Elbette geliştirme çalışmaları burada bitmiyor; oyun, planlandığı gibi yol haritasına uygun olarak geliştirilmeye devam edecek. Hata düzeltmeleri devam edecek…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567583603",
-   "tarih": 1796536986,
-   "kaynak": "Sailwind",
-   "oyunId": 1764530,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
-   "diller": {
-    "en": {
-     "baslik": "Sailwind 1.0 Release & Patch Notes",
-     "ozet": "Sailwind build 1.0 is now officially live, and with it, the game is no longer in early access. Of course, development does not stop here - the game will continue to improve, following the roadmap as planned. Further bug fixing…"
-    },
-    "tr": {
-     "baslik": "Sailwind 1.0 Sürüm ve Yama Notları",
-     "ozet": "Sailwind 1.0 sürümü artık resmi olarak yayında ve bununla birlikte oyun artık erken erişim aşamasında değil. Elbette geliştirme çalışmaları burada bitmiyor; oyun, planlandığı gibi yol haritasına uygun olarak geliştirilmeye devam edecek. Hata düzeltmeleri devam edecek…"
-    },
-    "es": {
-     "baslik": "Lanzamiento de Sailwind 1.0 y notas de la actualización",
-     "ozet": "La versión 1.0 de Sailwind ya está oficialmente disponible y, con ella, el juego deja de estar en acceso anticipado. Por supuesto, el desarrollo no se detiene aquí: el juego seguirá mejorando, siguiendo la hoja de ruta tal y como estaba previsto. Se seguirán corrigiendo errores…"
-    },
-    "pt": {
-     "baslik": "Lançamento do Sailwind 1.0 e notas de atualização",
-     "ozet": "A versão 1.0 do Sailwind já está oficialmente disponível e, com isso, o jogo não está mais em acesso antecipado. É claro que o desenvolvimento não para por aqui — o jogo continuará a melhorar, seguindo o roteiro conforme planejado. Mais correções de bugs…"
-    },
-    "de": {
-     "baslik": "Sailwind 1.0 – Veröffentlichung und Versionshinweise",
-     "ozet": "Sailwind Build 1.0 ist nun offiziell verfügbar, womit das Spiel nicht mehr im Early Access ist. Natürlich ist die Entwicklung damit noch nicht abgeschlossen – das Spiel wird gemäß der geplanten Roadmap weiter verbessert. Weitere Fehlerbehebungen…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour et de correctifs de Sailwind 1.0",
-     "ozet": "La version 1.0 de Sailwind est désormais officiellement disponible, et le jeu n'est donc plus en accès anticipé. Bien sûr, le développement ne s'arrête pas là : le jeu continuera à s'améliorer, conformément à la feuille de route prévue. D'autres corrections de bugs sont à venir…"
-    },
-    "ru": {
-     "baslik": "Выпуск Sailwind 1.0 и список изменений",
-     "ozet": "Версия Sailwind 1.0 официально вышла, и с этим выпуском игра больше не находится в раннем доступе. Конечно, разработка на этом не заканчивается — игра будет и дальше совершенствоваться в соответствии с запланированной дорожной картой. Дальнейшее устранение ошибок…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567580985",
-   "tur": "oyun",
-   "baslik": "PGC 2026: Hayatta Kalma Aşaması 4. Gün CANLI!",
-   "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567580985",
-   "tarih": 1796457617,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "PGC 2026: Survival Stage Day 4 is LIVE!",
-     "ozet": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS! As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026) , PUBG Fantasy , first introduced at PNC 2026, is back! Build your own…"
-    },
-    "tr": {
-     "baslik": "PGC 2026: Hayatta Kalma Aşaması 4. Gün CANLI!",
-     "ozet": "PUBG: BATTLEGROUNDS’ta PGC 2026’yı daha da özel hale getirin! Dünyanın en iyi takımları, PUBG Global Championship 2026 (PGC 2026) şampiyonluğu için yarışmaya hazırlanırken, PNC 2026'da ilk kez tanıtılan PUBG Fantasy geri döndü! Kendi takımınızı kurun…"
-    },
-    "es": {
-     "baslik": "PGC 2026: ¡Ya está en directo el cuarto día de la fase de supervivencia!",
-     "ozet": "¡Haz que el PGC 2026 sea aún más especial en PUBG: BATTLEGROUNDS! Mientras los mejores equipos del mundo se preparan para competir por el título en el PUBG Global Championship 2026 (PGC 2026), ¡vuelve PUBG Fantasy, que se presentó por primera vez en el PNC 2026! Crea tu propio…"
-    },
-    "pt": {
-     "baslik": "PGC 2026: O 4º dia da Fase de Sobrevivência está AO VIVO!",
-     "ozet": "Torne o PGC 2026 ainda mais especial no PUBG: BATTLEGROUNDS! Enquanto as melhores equipes do mundo se preparam para disputar o título no PUBG Global Championship 2026 (PGC 2026), o PUBG Fantasy, lançado pela primeira vez no PNC 2026, está de volta! Monte seu próprio…"
-    },
-    "de": {
-     "baslik": "PGC 2026: Tag 4 der Survival-Phase läuft LIVE!",
-     "ozet": "Macht die PGC 2026 in PUBG: BATTLEGROUNDS zu einem noch größeren Highlight! Während sich die weltbesten Teams darauf vorbereiten, bei der PUBG Global Championship 2026 (PGC 2026) um den Titel zu kämpfen, kehrt PUBG Fantasy zurück, das erstmals bei der PNC 2026 vorgestellt wurde! Stelle dein eigenes…"
-    },
-    "fr": {
-     "baslik": "PGC 2026 : la 4e journée de la phase « Survival » est EN DIRECT !",
-     "ozet": "Rendez le PGC 2026 encore plus exceptionnel dans PUBG: BATTLEGROUNDS ! Alors que les meilleures équipes du monde s'apprêtent à s'affronter pour le titre lors du PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, lancé pour la première fois lors du PNC 2026, est de retour ! Créez votre propre…"
-    },
-    "ru": {
-     "baslik": "PGC 2026: 4-й день этапа «Выживание» — прямо сейчас!",
-     "ozet": "Сделайте PGC 2026 ещё более незабываемым в PUBG: BATTLEGROUNDS! Пока лучшие команды мира готовятся к борьбе за титул на PUBG Global Championship 2026 (PGC 2026), возвращается PUBG Fantasy, впервые представленная на PNC 2026! Создайте свою собственную…"
     }
    },
    "ceviri": true,

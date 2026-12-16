@@ -3474,5 +3474,46 @@
   "pop": 10.916,
   "eklenme": "2026-12-15",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1491000,
+  "ad": "War Robots: Frontiers",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "4 Mar, 2025",
+  "yakinda": false,
+  "inceleme": 741,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1491000/652a3f62eab64537ac38d483c6fc3cf5d2036ff1/header.jpg?t=1776768151",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-3470 @ 3.20GHz\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 660 3GB VRAM\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-3470 @ 3.20GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 660 3GB VRAM",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-9600K @ 3.70GHz\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2070 8GB VRAM\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 10 GB available space\nAdditional Notes: SSD is recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-9600K @ 3.70GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2070 8GB VRAM",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 10.009,
+  "eklenme": "2026-12-16",
+  "kaynak": "gunluk"
  }
 ]
