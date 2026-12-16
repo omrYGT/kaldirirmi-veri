@@ -3,6 +3,51 @@
  "tarih": "2026-12-16",
  "haberler": [
   {
+   "id": "steam-1852363463725892",
+   "tur": "oyun",
+   "baslik": "Hileyle Mücadele Uygulamalarına İlişkin Güncelleme - 16 Aralık 2026",
+   "ozet": "Tüm platformlarda hileyle mücadele çabalarımızı genişletmeye devam ediyoruz; bu kapsamda, haksız oyun avantajı sağlayan izinsiz oyun kumandası donanım ve yazılımlarına karşı önlem almaya özellikle odaklanıyoruz. Oyun Kumandası Hilesi ile Mücadele…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725892",
+   "tarih": 1797444511,
+   "kaynak": "Apex Legends",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/38098458/e3c6a7f3592c3df272692b74fa1502e4c15a57bf.png",
+   "diller": {
+    "en": {
+     "baslik": "Anti-Cheat Enforcement Update - 12/16/2026",
+     "ozet": "We are continuing to expand our anti-cheat efforts across all platforms, with a particular focus on addressing unauthorized controller hardware and software that provide unfair gameplay advantages. Controller Cheating Enforcement…"
+    },
+    "tr": {
+     "baslik": "Hileyle Mücadele Uygulamalarına İlişkin Güncelleme - 16 Aralık 2026",
+     "ozet": "Tüm platformlarda hileyle mücadele çabalarımızı genişletmeye devam ediyoruz; bu kapsamda, haksız oyun avantajı sağlayan izinsiz oyun kumandası donanım ve yazılımlarına karşı önlem almaya özellikle odaklanıyoruz. Oyun Kumandası Hilesi ile Mücadele…"
+    },
+    "es": {
+     "baslik": "Actualización sobre la aplicación de las medidas contra las trampas - 16/12/2026",
+     "ozet": "Seguimos ampliando nuestras medidas contra las trampas en todas las plataformas, prestando especial atención a la lucha contra el hardware y el software no autorizados para mandos que proporcionan ventajas injustas en el juego. Medidas contra las trampas con mandos…"
+    },
+    "pt": {
+     "baslik": "Atualização sobre a aplicação das medidas anti-trapaça - 16/12/2026",
+     "ozet": "Continuamos a ampliar nossas medidas contra trapaças em todas as plataformas, com foco especial no combate a hardware e software não autorizados para controles que proporcionam vantagens injustas na jogabilidade. Medidas contra trapaças com controles…"
+    },
+    "de": {
+     "baslik": "Aktuelles zur Durchsetzung der Anti-Cheat-Maßnahmen – 16.12.2026",
+     "ozet": "Wir bauen unsere Maßnahmen zur Betrugsbekämpfung auf allen Plattformen weiter aus, wobei wir uns insbesondere auf die Bekämpfung nicht zugelassener Controller-Hardware und -Software konzentrieren, die unfaire Vorteile im Spiel bieten. Maßnahmen gegen Betrug mit Controllern…"
+    },
+    "fr": {
+     "baslik": "Mise à jour concernant la lutte contre la triche - 16/12/2026",
+     "ozet": "Nous continuons à renforcer nos mesures anti-triche sur toutes les plateformes, en mettant particulièrement l'accent sur la lutte contre les périphériques et logiciels de manettes non autorisés qui confèrent des avantages déloyaux en jeu. Mesures de lutte contre la triche via les manettes…"
+    },
+    "ru": {
+     "baslik": "Обновление по мерам борьбы с читингом — 16 декабря 2026 г.",
+     "ozet": "Мы продолжаем расширять меры по борьбе с читингом на всех платформах, уделяя особое внимание борьбе с несанкционированным аппаратным и программным обеспечением для контроллеров, которое даёт несправедливые преимущества в игре. Меры по борьбе с читингом с использованием контроллеров…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463725444",
    "tur": "oyun",
    "baslik": "TennoGen Tau Artık Satışta",
@@ -5336,50 +5381,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1851095567588005",
-   "tur": "oyun",
-   "baslik": "PGC 2026: Büyük Final Katılımcıları Açıklandı!",
-   "ozet": "Merhaba, PUBG Esports hayranları. Yoğun bir Eleme Aşaması ve Hayatta Kalma Aşaması’nın ardından, PGC 2026 Büyük Finalleri’nde yarışacak 16 takım kesinleşti. PGC 2026 Büyük Finali Takımları [*] Four Angry Men (4AM) [/*][*] Divine (DN)…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588005",
-   "tarih": 1796659362,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "PGC 2026: Grand Finals Participants Revealed!",
-     "ozet": "Hello, PUBG Esports fans. After an intense Qualifying Stage and Survival Stage, the 16 teams competing in the PGC 2026 Grand Finals have been confirmed. PGC 2026 Grand Finals Teams [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    },
-    "tr": {
-     "baslik": "PGC 2026: Büyük Final Katılımcıları Açıklandı!",
-     "ozet": "Merhaba, PUBG Esports hayranları. Yoğun bir Eleme Aşaması ve Hayatta Kalma Aşaması’nın ardından, PGC 2026 Büyük Finalleri’nde yarışacak 16 takım kesinleşti. PGC 2026 Büyük Finali Takımları [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    },
-    "es": {
-     "baslik": "PGC 2026: ¡Ya se conocen los participantes de la gran final!",
-     "ozet": "Hola, aficionados a los esports de PUBG. Tras una intensa fase de clasificación y una fase de supervivencia, ya se han confirmado los 16 equipos que competirán en la Gran Final del PGC 2026. Equipos de la Gran Final del PGC 2026 [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    },
-    "pt": {
-     "baslik": "PGC 2026: Revelados os participantes da Grande Final!",
-     "ozet": "Olá, fãs do PUBG Esports. Após uma intensa Fase de Qualificação e Fase de Sobrevivência, as 16 equipes que disputarão a Grande Final do PGC 2026 já foram confirmadas. Equipes da Grande Final do PGC 2026 [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    },
-    "de": {
-     "baslik": "PGC 2026: Die Teilnehmer des großen Finales stehen fest!",
-     "ozet": "Hallo, PUBG-Esports-Fans. Nach einer spannenden Qualifikationsphase und einer Survival-Phase stehen nun die 16 Teams fest, die im großen Finale der PGC 2026 antreten werden. Teams im PGC 2026-Finale [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    },
-    "fr": {
-     "baslik": "PGC 2026 : les participants à la grande finale sont désormais connus !",
-     "ozet": "Bonjour à tous les fans de PUBG Esports. Après une phase de qualification et une phase de survie intenses, les 16 équipes qui disputeront la Grande Finale du PGC 2026 ont été confirmées. Équipes de la Grande Finale du PGC 2026 [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    },
-    "ru": {
-     "baslik": "PGC 2026: объявлены участники гранд-финала!",
-     "ozet": "Привет, поклонники PUBG Esports. По итогам напряжённых отборочного и выживательного этапов определились 16 команд, которые выйдут в гранд-финал PGC 2026. Команды, прошедшие в Гранд-финал PGC 2026 [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
   }
  ]
 }

@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "ayar": "dusuk",
+  "bas": 765,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 138.0,
+  "gpu": "RTX 3070",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.001,
+  "oyun_id": 1240440,
+  "ram": 32.0,
+  "video": "jON2TIKFOB8",
+  "yakinlik": 1.001
+ },
+ {
+  "ayar": "ultra",
+  "bas": 620,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 126.0,
+  "gpu": "RTX 3070",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.001,
+  "oyun_id": 1240440,
+  "ram": 32.0,
+  "video": "jON2TIKFOB8",
+  "yakinlik": 0.914
+ }
+]
