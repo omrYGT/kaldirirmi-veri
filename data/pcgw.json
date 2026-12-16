@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 2,
+  "sayi": 3,
   "tarih": "2026-12-16"
  },
  "oyunlar": {
@@ -5301,6 +5301,20 @@
   "3156330": {
    "bulundu": false,
    "tarih": "2026-12-08"
+  },
+  "3156770": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Witchfire",
+   "tarih": "2026-12-16"
   },
   "3159330": {
    "bulundu": true,

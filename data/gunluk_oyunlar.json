@@ -3553,5 +3553,45 @@
   "pop": 11.116,
   "eklenme": "2026-12-16",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3156770,
+  "ad": "Witchfire",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Early Access"
+  ],
+  "cikis_tarihi": "23 Sep, 2024",
+  "yakinda": false,
+  "inceleme": 18167,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3156770/3e222a764e93b6f5c10d114a8a82d71f221a7cd9/header.jpg?t=1796999425",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10\nProcessor: Intel Core i5-6600K / AMD Ryzen 5 1500X\nMemory: 12 GB RAM\nGraphics: Nvidia GTX 1050 Ti / AMD RX 470 (4GB VRAM or more)\nDirectX: Version 12\nStorage: 55 GB available space\nAdditional Notes: SSD recommended",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10",
+     "islemci": "Intel Core i5-6600K / AMD Ryzen 5 1500X",
+     "ram": "12 GB RAM",
+     "ekran_karti": "Nvidia GTX 1050 Ti / AMD RX 470 (4GB VRAM or more)",
+     "directx": "Version 12",
+     "depolama": "55 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10 / Windows 11\nProcessor: Intel Core i5-9400F / AMD Ryzen 5 3600 or better\nMemory: 16 GB RAM\nGraphics: Nvidia RTX 2060 / AMD RX 5700 or better (6GB VRAM or more)\nDirectX: Version 12\nStorage: 55 GB available space\nAdditional Notes: SSD strongly recommended, requirements optimized for 1080p / 60 FPS / High Quality settings",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10 / Windows 11",
+     "islemci": "Intel Core i5-9400F / AMD Ryzen 5 3600 or better",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia RTX 2060 / AMD RX 5700 or better (6GB VRAM or more)",
+     "directx": "Version 12",
+     "depolama": "55 GB available space"
+    }
+   }
+  },
+  "pop": 14.176,
+  "eklenme": "2026-12-16",
+  "kaynak": "gunluk"
  }
 ]
