@@ -3,6 +3,96 @@
  "tarih": "2026-12-16",
  "haberler": [
   {
+   "id": "steam-1852363463723408",
+   "tur": "oyun",
+   "baslik": "[Bakım Duyurusu] Planlı Bakım – 17 Aralık",
+   "ozet": "Herkese merhaba! DPS’nin sorunsuz bir şekilde çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 17 Aralık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723408",
+   "tarih": 1797405243,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5135440/d3fcdb6ee90fdb554d3c573f849e5c4a93334d10/header_alt_assets_1.jpg?t=1795393417",
+   "diller": {
+    "en": {
+     "baslik": "[Maintenance Notice] Scheduled Maintenance – Dec 17",
+     "ozet": "Hey everyone! We'll be performing server maintenance tomorrow to help keep DPS running smoothly. The game will be unavailable during maintenance, so please check the schedule below. ■ Maintenance Schedule Date & Time: December 17…"
+    },
+    "tr": {
+     "baslik": "[Bakım Duyurusu] Planlı Bakım – 17 Aralık",
+     "ozet": "Herkese merhaba! DPS’nin sorunsuz bir şekilde çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 17 Aralık…"
+    },
+    "es": {
+     "baslik": "[Aviso de mantenimiento] Mantenimiento programado – 17 de diciembre",
+     "ozet": "¡Hola a todos! Mañana realizaremos un mantenimiento del servidor para garantizar el buen funcionamiento de DPS. El juego no estará disponible durante el mantenimiento, así que consultad el horario que aparece a continuación. ■ Horario de mantenimiento Fecha y hora: 17 de diciembre…"
+    },
+    "pt": {
+     "baslik": "[Aviso de manutenção] Manutenção programada – 17 de dezembro",
+     "ozet": "Olá a todos! Amanhã realizaremos uma manutenção no servidor para garantir o bom funcionamento do DPS. O jogo ficará indisponível durante a manutenção; portanto, verifiquem a programação abaixo. ■ Programação da manutenção Data e horário: 17 de dezembro…"
+    },
+    "de": {
+     "baslik": "[Wartungshinweis] Geplante Wartungsarbeiten – 17. Dezember",
+     "ozet": "Hallo zusammen! Morgen führen wir Serverwartungsarbeiten durch, damit DPS reibungslos läuft. Während der Wartungsarbeiten ist das Spiel nicht verfügbar. Bitte beachtet den unten stehenden Zeitplan. ■ Zeitplan für die Wartungsarbeiten Datum und Uhrzeit: 17. Dezember…"
+    },
+    "fr": {
+     "baslik": "[Avis de maintenance] Maintenance programmée – 17 décembre",
+     "ozet": "Salut à tous ! Nous allons effectuer une maintenance des serveurs demain afin d'assurer le bon fonctionnement de DPS. Le jeu ne sera pas accessible pendant la maintenance ; veuillez donc consulter le calendrier ci-dessous. ■ Calendrier de maintenance Date et heure : 17 décembre…"
+    },
+    "ru": {
+     "baslik": "[Уведомление о техническом обслуживании] Плановое техническое обслуживание — 17 декабря",
+     "ozet": "Привет всем! Завтра мы проведем техническое обслуживание серверов, чтобы обеспечить бесперебойную работу DPS. Во время технического обслуживания игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с расписанием ниже. ■ Расписание технического обслуживания Дата и время: 17 декабря…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463723369",
+   "tur": "oyun",
+   "baslik": "PUBG: BATTLEGROUNDS Haftalık Yasaklama Duyurusu (7 Aralık – 13 Aralık)",
+   "ozet": "Duyurunun tamamını buradan okuyun!",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723369",
+   "tarih": 1797404410,
+   "kaynak": "PUBG: BATTLEGROUNDS",
+   "oyunId": 578080,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/27971017/6665b8db8893f3f61b8adffd82c7fa3705dd09be.png",
+   "diller": {
+    "en": {
+     "baslik": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
+     "ozet": "Read the full announcement here!"
+    },
+    "tr": {
+     "baslik": "PUBG: BATTLEGROUNDS Haftalık Yasaklama Duyurusu (7 Aralık – 13 Aralık)",
+     "ozet": "Duyurunun tamamını buradan okuyun!"
+    },
+    "es": {
+     "baslik": "PUBG: BATTLEGROUNDS - Aviso sobre las suspensiones semanales (del 7 al 13 de diciembre)",
+     "ozet": "¡Lee aquí el comunicado completo!"
+    },
+    "pt": {
+     "baslik": "PUBG: BATTLEGROUNDS – Aviso sobre suspensões semanais (07/12 a 13/12)",
+     "ozet": "Leia o comunicado completo aqui!"
+    },
+    "de": {
+     "baslik": "PUBG: BATTLEGROUNDS – Mitteilung zu den wöchentlichen Sperren (07.12. bis 13.12.)",
+     "ozet": "Lesen Sie hier die vollständige Ankündigung!"
+    },
+    "fr": {
+     "baslik": "PUBG: BATTLEGROUNDS – Avis concernant les suspensions hebdomadaires (du 7 au 13 décembre)",
+     "ozet": "Lisez l'annonce complète ici !"
+    },
+    "ru": {
+     "baslik": "PUBG: BATTLEGROUNDS — Уведомление о еженедельных банах (07.12–13.12)",
+     "ozet": "Ознакомьтесь с полным текстом объявления здесь!"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463723110",
    "tur": "oyun",
    "baslik": "Apex Legends: Son Güncelleme 15 Aralık 2026",
@@ -5288,94 +5378,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1851095567584673",
-   "tur": "oyun",
-   "baslik": "V1.1.5 Güncelleme Notları",
-   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567584673",
-   "tarih": 1796571474,
-   "kaynak": "Legend of Defenders",
-   "oyunId": 4740930,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "V1.1.5 Update Notes",
-     "ozet": "Greetings, Castle Lords! Thank you all so much for your love and support of Legend of Defenders! The V1.1.5 update is now complete, bringing new content, experience optimizations, and bug fixes. Thank you for your feedback and…"
-    },
-    "tr": {
-     "baslik": "V1.1.5 Güncelleme Notları",
-     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…"
-    },
-    "es": {
-     "baslik": "Notas de la actualización V1.1.5",
-     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias a todos por vuestro cariño y apoyo a Legend of Defenders! La actualización V1.1.5 ya está lista y trae consigo nuevo contenido, optimizaciones de la experiencia de juego y correcciones de errores. Gracias por vuestros comentarios y…"
-    },
-    "pt": {
-     "baslik": "Notas de atualização da versão 1.1.5",
-     "ozet": "Saudações, Senhores do Castelo! Muito obrigado a todos pelo carinho e apoio ao Legend of Defenders! A atualização V1.1.5 já está concluída, trazendo novos conteúdos, otimizações de experiência e correções de bugs. Agradecemos seus comentários e…"
-    },
-    "de": {
-     "baslik": "Versionshinweise zu V1.1.5",
-     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank an euch alle für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.5 ist nun abgeschlossen und bringt neue Inhalte, Optimierungen beim Erfahrungspunktesystem sowie Fehlerbehebungen mit sich. Vielen Dank für euer Feedback und…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 1.1.5",
-     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci à vous tous pour votre enthousiasme et votre soutien envers Legend of Defenders ! La mise à jour V1.1.5 est désormais disponible. Elle apporte du nouveau contenu, des optimisations de l'expérience de jeu et des corrections de bugs. Merci pour vos commentaires et…"
-    },
-    "ru": {
-     "baslik": "Примечания к обновлению V1.1.5",
-     "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо всем за любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.5 успешно завершено — в него вошли новые элементы контента, оптимизация получения опыта и исправления ошибок. Спасибо за ваши отзывы и…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567584185",
-   "tur": "oyun",
-   "baslik": "V1.1.5 Güncelleme Notları",
-   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567584185",
-   "tarih": 1796558218,
-   "kaynak": "Legend of Defenders",
-   "oyunId": 4740930,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "V1.1.5 Update Notes",
-     "ozet": "Greetings, Castle Lords! Thank you all so much for your love and support of Legend of Defenders! The V1.1.5 update is now complete, bringing new content, experience optimizations, and bug fixes. Thank you for your feedback and…"
-    },
-    "tr": {
-     "baslik": "V1.1.5 Güncelleme Notları",
-     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için hepinize çok teşekkür ederiz! V1.1.5 güncellemesi tamamlandı; bu güncellemeyle birlikte yeni içerikler, deneyim optimizasyonları ve hata düzeltmeleri geliyor. Geri bildirimleriniz için teşekkür ederiz ve…"
-    },
-    "es": {
-     "baslik": "Notas de la actualización V1.1.5",
-     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias a todos por vuestro cariño y apoyo a Legend of Defenders! La actualización V1.1.5 ya está lista y trae consigo nuevo contenido, optimizaciones de la experiencia de juego y correcciones de errores. Gracias por vuestros comentarios y…"
-    },
-    "pt": {
-     "baslik": "Notas de atualização da versão 1.1.5",
-     "ozet": "Saudações, Senhores do Castelo! Muito obrigado a todos pelo carinho e apoio ao Legend of Defenders! A atualização V1.1.5 já está concluída, trazendo novos conteúdos, otimizações de experiência e correções de bugs. Agradecemos seus comentários e…"
-    },
-    "de": {
-     "baslik": "Versionshinweise zu V1.1.5",
-     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank an euch alle für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.5 ist nun abgeschlossen und bringt neue Inhalte, Optimierungen beim Erfahrungspunktesystem sowie Fehlerbehebungen mit sich. Vielen Dank für euer Feedback und…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 1.1.5",
-     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci à vous tous pour votre enthousiasme et votre soutien envers Legend of Defenders ! La mise à jour V1.1.5 est désormais disponible. Elle apporte du nouveau contenu, des optimisations de l'expérience de jeu et des corrections de bugs. Merci pour vos commentaires et…"
-    },
-    "ru": {
-     "baslik": "Примечания к обновлению V1.1.5",
-     "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо всем за любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.5 успешно завершено — в него вошли новые элементы контента, оптимизация получения опыта и исправления ошибок. Спасибо за ваши отзывы и…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
   }
  ]
 }

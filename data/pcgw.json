@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 1,
   "tarih": "2026-12-16"
  },
  "oyunlar": {
@@ -1838,6 +1838,16 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles",
    "tarih": "2026-12-07"
+  },
+  "1491000": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "War Robots: Frontiers",
+   "tarih": "2026-12-16"
   },
   "1496790": {
    "bulundu": true,
