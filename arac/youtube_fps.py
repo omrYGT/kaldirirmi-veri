@@ -442,7 +442,8 @@ def kesit(b):
 
 def sistem_bilgisi(aciklama):
     a = aciklama or ""
-    cpu = re.search(r"(?:cpu|processor)\s*[:\-–]\s*([^\n|]+)", a, re.I)
+    # "CPU-Z - GPU-Z - System Specs" gibi araç adı işlemci satırı değildir (sonraki "CPU: ..." satırı okunur)
+    cpu = re.search(r"\b(?:cpu|processor)\b(?!\s*[-–]\s*z\b)\s*[:\-–]\s*([^\n|]+)", a, re.I)
     if not cpu:
         cpu = re.search(r"\b((?:AMD )?Ryzen \d \d{4,5}\w*|(?:Intel )?Core (?:i\d|Ultra \d)[ -]\d{3,5}\w*)", a, re.I)
     ram = re.search(r"(\d{1,3})\s*GB\s*(?:of\s*)?(?:DDR\d|RAM)", a, re.I) or \
@@ -1616,7 +1617,7 @@ def video_oku(gem, p, kanal_id, bugun):
                 "ayar": b["ayar"], "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"],
                 "rt": b["rt"], "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
                 **({"tgp": b.get("tgp") or p.get("tgp")} if b.get("tgp") or p.get("tgp") else {}),
-                **({"cpu_ham": p["cpu_ham"]} if not p["cpu"] and p.get("cpu_ham") else {}),
+                **({"cpu_ham": p.get("cpu_ham") or "", "cpu_denendi": bugun} if not p["cpu"] else {}),
                 **d, "tarih": bugun, "model": gem.son_model or gem.model}, gem, kesit(b)))
             ornek_isaretle(s["kayitlar"][-1], gem, kesit(b))
     if cok_gpu:
@@ -2535,24 +2536,32 @@ def calistir(adet=3):
     ozet_yaz("\n".join(rapor))
 
 
-def cpu_tamamla(olcumler, esl, yt=None):
+def cpu_tamamla(olcumler, esl, yt=None, bugun=None):
     """İşlemcisi boş ölçümleri düzeltilmiş eşleştirmeyle yeniden işler (yerinde değiştirir).
-    Ham işlemci metni kayıtlıysa (cpu_ham) yalnız o yeniden eşleştirilir; kayıtlı değilse videonun açıklaması
-    bir kez YouTube'dan alınır (50 video 1 kota birimi) ve sistem_bilgisi ile okunur. Tanınırsa "cpu" yazılır ve
-    cpu_ham silinir; tanınmazsa ham metin cpu_ham'da kalır ("" = açıklamada işlemci satırı yok) ve video bir daha
-    istenmez. Açıklaması alınamayan video (yt yok, silinmiş) sonraki çalıştırmaya kalır.
-    Dönüş: {"doldurulan": [ölçüm], "taninmayan": [ölçüm], "kota": birim}."""
+    - "cpu_denendi" (tarih) işareti olmayan ölçümün videosunun açıklaması bir kez YouTube'dan alınır (50 video 1 kota
+      birimi), sistem_bilgisi ile okunur ve ölçüm işaretlenir. İşaretli ölçüm bir daha API'ye gitmez: tanınmasa da,
+      açıklaması alınamasa da (silinmiş/gizli video). Okuyucu işlemcisiz ölçümü zaten işaretli yazar.
+    - Kayıtlı ham metin (cpu_ham; "" = açıklamada işlemci satırı yok) her çalıştırmada API'siz yeniden eşleştirilir:
+      cpu_bul düzelirse eski ölçüm de dolar.
+    - Tanınırsa "cpu" yazılır, cpu_ham ve cpu_denendi silinir.
+    Dönüş: {"doldurulan": [ölçüm], "taninmayan": [bu çalıştırmada ilk kez denenip tanınmayan], "kota": birim}."""
+    bugun = bugun or datetime.date.today().isoformat()
     eksik = [k for k in olcumler if isinstance(k, dict) and k.get("tur") != "cpu" and not k.get("cpu") and k.get("video")]
-    getir = sorted({k["video"] for k in eksik if "cpu_ham" not in k})
+    getir = sorted({k["video"] for k in eksik if "cpu_denendi" not in k}) if yt else []
     ham, birim = {}, (yt.birim if yt else 0)
-    if yt and getir:
-        for i in range(0, len(getir), 50):
-            for v in yt.detaylar(getir[i:i + 50]):
-                ham[v["id"]] = sistem_bilgisi(v["snippet"].get("description"))[0] or ""
+    for i in range(0, len(getir), 50):
+        for v in yt.detaylar(getir[i:i + 50]):
+            ham[v["id"]] = sistem_bilgisi(v["snippet"].get("description"))[0] or ""
     doldurulan, taninmayan = [], []
     for k in eksik:
-        h = k["cpu_ham"] if "cpu_ham" in k else ham.get(k["video"])
+        yeni = k["video"] in getir and "cpu_denendi" not in k
+        h = k.get("cpu_ham")
+        if yeni:
+            h = ham.get(k["video"], h)     # açıklama alınamadıysa varsa eski ham metin kalır
+            k["cpu_denendi"] = bugun
         if h is None:
+            if yeni:
+                taninmayan.append(k)
             continue
         if h:
             cpu = esl.cpu_bul(h)
@@ -2561,10 +2570,12 @@ def cpu_tamamla(olcumler, esl, yt=None):
         if cpu:
             k["cpu"] = cpu
             k.pop("cpu_ham", None)
+            k.pop("cpu_denendi", None)
             doldurulan.append(k)
         else:
             k["cpu_ham"] = h
-            taninmayan.append(k)
+            if yeni:
+                taninmayan.append(k)
     return {"doldurulan": doldurulan, "taninmayan": taninmayan, "kota": (yt.birim if yt else 0) - birim}
 
 
@@ -2573,11 +2584,11 @@ def cpu_tamamla_satiri(s):
     if not s["doldurulan"] and not s["taninmayan"]:
         return None
     vid = sorted({k["video"] for k in s["doldurulan"]})
-    tan = sorted({(k["video"], k.get("cpu_ham") or "") for k in s["taninmayan"]})
+    tan = sorted({(k["video"], TK.cpu_ham_metni(k)) for k in s["taninmayan"]})
     return (f"- İşlemcisi boş ölçümler yeniden eşleştirildi: {len(s['doldurulan'])} ölçüm dolduruldu"
             + (f" ({', '.join(vid)})" if vid else "")
-            + (f"; tanınmayan {len(s['taninmayan'])} ölçüm: " + ", ".join(f"{v} (\"{h or 'açıklamada işlemci yok'}\")"
-                                                            for v, h in tan) if tan else "")
+            + (f"; ilk kez denenip tanınmayan {len(s['taninmayan'])} ölçüm: "
+               + ", ".join(f"{v} ({h})" for v, h in tan) if tan else "")
             + f" · YouTube kota: {s['kota']} birim")
 
 
@@ -2591,7 +2602,7 @@ def cpu_geri_doldur():
     olcumler = _oku(OLCUMLER, [])
     s = cpu_tamamla(olcumler, esl, YouTube(yt_anahtar))
     _yaz(OLCUMLER, olcumler)
-    print(cpu_tamamla_satiri(s) or "İşlemcisi boş ölçüm yok.")
+    print(cpu_tamamla_satiri(s) or f"Değişiklik yok (denenmiş ölçümler API'ye gitmez); YouTube kota: {s['kota']} birim")
 
 
 def olcekleme_geri_doldur():

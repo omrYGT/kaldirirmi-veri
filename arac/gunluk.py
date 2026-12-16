@@ -421,8 +421,7 @@ def cpu_uyari_satiri(liste):
         return ""
     parca = []
     for x in liste:
-        ham = x.get("cpu_ham")
-        ham = (f'"{ham}"' if ham else "açıklamada işlemci yok") if ham is not None else "ham metin kayıtlı değil"
+        ham = topluluk_kalibrasyon.cpu_ham_metni(x)
         parca.append(f"{x.get('video')}@{x.get('bas')} ({ham})")
         print(f"::warning title=İşlemci tanınmadı::YouTube ölçümü k'ya girmedi: https://youtu.be/{x.get('video')}"
               f"?t={x.get('bas')} oyun {x.get('oyun_id')}, okunan işlemci: {ham}")

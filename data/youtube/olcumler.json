@@ -4459,7 +4459,7 @@
   "bas": 12,
   "oyun_id": 1172470,
   "gpu": "RTX 3080 12GB",
-  "cpu": null,
+  "cpu": "AMD Ryzen 9 5950X",
   "ram": null,
   "cozunurluk": 1080,
   "ayar": "yuksek",
@@ -4480,8 +4480,7 @@
   "ornek_model": "gemini-3.8-flash",
   "ornek_fps": 266.0,
   "ornek_fark": 0.0,
-  "ornek_tarih": "2026-12-16",
-  "cpu_ham": "Z - GPU-Z - System Specs"
+  "ornek_tarih": "2026-12-16"
  },
  {
   "video": "T6vKgiXzAAo",
@@ -4489,7 +4488,7 @@
   "bas": 618,
   "oyun_id": 1172470,
   "gpu": "RTX 3080 12GB",
-  "cpu": null,
+  "cpu": "AMD Ryzen 9 5950X",
   "ram": null,
   "cozunurluk": 1080,
   "ayar": "dusuk",
@@ -4510,8 +4509,7 @@
   "ornek_model": "gemini-3.8-flash",
   "ornek_fps": 294.0,
   "ornek_fark": 0.017,
-  "ornek_tarih": "2026-12-16",
-  "cpu_ham": "Z - GPU-Z - System Specs"
+  "ornek_tarih": "2026-12-16"
  },
  {
   "video": "T9LzkzyGpmI",
@@ -6803,7 +6801,8 @@
   "durum": "kontrol",
   "tarih": "2026-12-14",
   "model": "gemini-3.8-flash",
-  "cpu_ham": "Intel core i3 6100U 2.3GHz (mobile skylake)"
+  "cpu_ham": "Intel core i3 6100U 2.3GHz (mobile skylake)",
+  "cpu_denendi": "2026-12-17"
  },
  {
   "video": "qMyBYlP5M1I",

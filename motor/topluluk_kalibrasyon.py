@@ -534,13 +534,23 @@ def dogrulanmis_kanallar(olcumler, kanallar=None):
     return {a for a, v in kanal_dogrulamasi(olcumler, kanallar).items() if v["durum"] == "dogrulandi"}
 
 
+def cpu_ham_metni(k):
+    """Uyarı/rapor için YouTube ölçümünün okunan işlemci metni (cpu_ham, cpu_denendi)."""
+    h = k.get("cpu_ham")
+    if h:
+        return f'"{h}"'
+    if h == "":
+        return "açıklamada işlemci yok"
+    return "açıklama alınamadı" if k.get("cpu_denendi") else "ham metin kayıtlı değil"
+
+
 def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu_taninmayan=None):
     """data/youtube/olcumler.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
     Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
     kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler.
     kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "diger"; anahtar "video@bas").
     cpu_taninmayan: liste verilirse yalnız işlemcisi boş (tanınmamış) olduğu için elenen ölçümler eklenir
-    ({"video", "bas", "oyun_id", "cpu_ham"}); günlük çıktıda uyarı olarak listelenir."""
+    ({"video", "bas", "oyun_id", "cpu_ham", "cpu_denendi"}); günlük çıktıda uyarı olarak listelenir."""
     try:
         ayar = json.load(open(ayar_yol, encoding="utf-8"))
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
@@ -571,7 +581,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
             _karar(kararlar, k, neden)
             if cpu_disinda_uygun and cpu_taninmayan is not None:
                 cpu_taninmayan.append({"video": k.get("video"), "bas": k.get("bas"), "oyun_id": k.get("oyun_id"),
-                                       "cpu_ham": k.get("cpu_ham")})
+                                       "cpu_ham": k.get("cpu_ham"), "cpu_denendi": k.get("cpu_denendi")})
     return gruplar if kat else []
 
 

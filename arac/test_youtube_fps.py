@@ -190,6 +190,33 @@ class Akis(unittest.TestCase):
         self.assertEqual(len(gem.istekler), 1)
         self.assertIn("b1", self.oku("islenen", []))
 
+    def test_islemcisiz_olcum_isaretli_yazilir_eskisi_bir_kez_sorgulanir(self):
+        SahteYT.sayfalar = [["p1"]]
+        SahteYT.videolar = {"p1": video("p1", aciklama_basi="CPU: Intel Pentium Gold 9999X"),
+                            "eski": video("eski", aciklama_basi="CPU: Intel i5-11400H")}
+        Y._yaz(self.yollar["olcumler"], [{"video": "eski", "kanal": KANAL, "bas": 30, "oyun_id": 1091500,
+                                          "gpu": "RTX 3060 12GB", "cpu": None, "ram": 16, "cozunurluk": 1080,
+                                          "ayar": "orta", "olcekleme": "kapali", "olcekleyici": None, "fg": False,
+                                          "rt": False, "dlss5": False, "kenar": "varsayilan", "fps": 60.0,
+                                          "low1": 50.0, "durum": "otomatik", "tarih": "2026-12-01"}])
+        Y._yaz(self.yollar["islenen"], ["eski"])
+        yt, _ = self.calistir(adet=1)
+        olc = self.oku("olcumler", [])
+        eski = next(k for k in olc if k["video"] == "eski")
+        self.assertEqual(eski["cpu"], "Intel Core i5-11400H")
+        self.assertIn("İşlemcisi boş ölçümler yeniden eşleştirildi: 1 ölçüm dolduruldu (eski)", self.rapor)
+        yeni = [k for k in olc if k["video"] == "p1"]
+        self.assertTrue(yeni)
+        for k in yeni:
+            self.assertIsNone(k["cpu"])
+            self.assertEqual(k["cpu_ham"], "Intel Pentium Gold 9999X")
+            self.assertTrue(k["cpu_denendi"])
+        self.assertEqual(sum(1 for d in yt.detay_istekleri if d == ["eski"]), 1)
+        # İkinci çalıştırma: hiçbir işlemcisiz ölçüm için ayrıntı istenmez
+        Y._yaz(self.yollar["islenen"], ["eski", "p1"])
+        yt2, _ = self.calistir(adet=1)
+        self.assertEqual(yt2.detay_istekleri, [])
+
     def test_en_fazla_40_sayfa(self):
         SahteYT.sayfalar = [[f"v{i}"] for i in range(45)]
         SahteYT.videolar = {}
@@ -2213,32 +2240,43 @@ class CpuTamamla(unittest.TestCase):
         olcumler = [self.olcum("bb"), self.olcum("bb", 20),
                     self.olcum("bilinmez"),
                     self.olcum("bos", kanal=zw),
-                    self.olcum("kayitli", cpu_ham="i7 12700H"),
+                    self.olcum("kayitli", cpu_ham="i7 12700H", cpu_denendi="2026-12-01"),
                     self.olcum("silinmis"),
                     self.olcum("dolu", cpu="AMD Ryzen 5 7600"),
                     {**self.olcum("cpuvid"), "tur": "cpu"}]
         olcumler[3]["kanal"] = zw
         yt = self.SahteYT({"bb": "💻 Laptop Specs:\n🔹 CPU: Intel i5-11400H (6C/12T, Turbo 4.5GHz)\n🔹 RAM: 16GB",
                            "bilinmez": "CPU: Intel Pentium Gold 9999X", "bos": "1080p test"})
-        s = Y.cpu_tamamla(olcumler, self.esl, yt)
+        s = Y.cpu_tamamla(olcumler, self.esl, yt, bugun="2026-12-17")
         self.assertEqual([k["cpu"] for k in olcumler[:2]], ["Intel Core i5-11400H"] * 2)
         self.assertNotIn("cpu_ham", olcumler[0])
+        self.assertNotIn("cpu_denendi", olcumler[0], "dolan ölçümde işaret kalmaz")
+        self.assertEqual(olcumler[2]["cpu_denendi"], "2026-12-17")
         self.assertIsNone(olcumler[2]["cpu"])
         self.assertEqual(olcumler[2]["cpu_ham"], "Intel Pentium Gold 9999X")
         self.assertEqual(olcumler[3]["cpu"], self.esl.cpu_bul(Y.KANAL_ISLEMCI[zw]), "açıklamada yoksa kanal işlemcisi")
         self.assertEqual(olcumler[4]["cpu"], "Intel Core i7-12700H", "kayıtlı ham metin yeniden eşleşir")
-        self.assertNotIn("cpu_ham", olcumler[5], "açıklaması alınamayan video sonraki çalıştırmaya kalır")
+        self.assertNotIn("cpu_ham", olcumler[5])
+        self.assertEqual(olcumler[5]["cpu_denendi"], "2026-12-17", "açıklaması alınamayan video da denendi sayılır")
         self.assertEqual(olcumler[6]["cpu"], "AMD Ryzen 5 7600")
         self.assertNotIn("cpu_ham", olcumler[7], "CPU videosu (tur=cpu) dokunulmaz")
-        self.assertEqual(sorted(yt.istenen), ["bb", "bilinmez", "bos", "silinmis"], "ham metni kayıtlı olan istenmez")
-        self.assertEqual((len(s["doldurulan"]), len(s["taninmayan"]), s["kota"]), (4, 1, 1))
+        self.assertEqual(sorted(yt.istenen), ["bb", "bilinmez", "bos", "silinmis"], "denenmiş olan istenmez")
+        self.assertEqual((len(s["doldurulan"]), len(s["taninmayan"]), s["kota"]), (4, 2, 1))
         satir = Y.cpu_tamamla_satiri(s)
         self.assertIn("4 ölçüm dolduruldu", satir)
         self.assertIn('bilinmez ("Intel Pentium Gold 9999X")', satir)
-        # İkinci çalıştırma: tanınmayanın açıklaması yeniden istenmez
-        yt2 = self.SahteYT({})
-        Y.cpu_tamamla(olcumler, self.esl, yt2)
-        self.assertEqual(yt2.istenen, ["silinmis"])
+        self.assertIn("silinmis (açıklama alınamadı)", satir)
+        # Sonraki çalıştırma: denenmiş hiçbir ölçüm API'ye gitmez, tanınmayanlar yeniden raporlanmaz
+        yt2 = self.SahteYT({"bilinmez": "CPU: Intel i5-11400H", "silinmis": "CPU: Intel i5-11400H"})
+        s2 = Y.cpu_tamamla(olcumler, self.esl, yt2, bugun="2026-12-18")
+        self.assertEqual((yt2.istenen, yt2.birim, s2["taninmayan"], s2["doldurulan"]), ([], 0, [], []))
+        self.assertIsNone(Y.cpu_tamamla_satiri(s2))
+        self.assertEqual(olcumler[2]["cpu_denendi"], "2026-12-17", "işaret tarihi değişmez")
+        # Yeni ölçüm eklenince yalnız o sorgulanır
+        olcumler.append(self.olcum("yeni"))
+        yt3 = self.SahteYT({"yeni": "CPU: i7 12700H"})
+        s3 = Y.cpu_tamamla(olcumler, self.esl, yt3)
+        self.assertEqual((yt3.istenen, olcumler[-1]["cpu"]), (["yeni"], "Intel Core i7-12700H"))
 
     def test_anahtarsiz_yalniz_kayitli_ham_metin(self):
         olcumler = [self.olcum("a"), self.olcum("b", cpu_ham="Intel i9-13900HX")]
@@ -2259,6 +2297,7 @@ class CpuTamamla(unittest.TestCase):
         Y._yaz(olcum, [{**temel, "video": "tamam", "bas": 1, "cpu": "Intel Core i5-11400H"},
                        {**temel, "video": "taninmadi", "bas": 2, "cpu": None, "cpu_ham": "Intel Pentium 9999X"},
                        {**temel, "video": "eski", "bas": 3, "cpu": None},
+                       {**temel, "video": "silinmis", "bas": 6, "cpu": None, "cpu_denendi": "2026-12-17"},
                        {**temel, "video": "kilit", "bas": 4, "cpu": None, "sinirli": True},
                        {**temel, "video": "bekliyor", "bas": 5, "cpu": None, "durum": "kontrol"}])
         Y._yaz(ayar, {"kalibrasyona_kat": True, "kanallar": {self.BB: {"elle": "dogrulandi", "laptop": True}}})
@@ -2266,18 +2305,35 @@ class CpuTamamla(unittest.TestCase):
         gruplar = TK.youtube_gruplari(olcum, ayar, kararlar, uyari)
         self.assertEqual([g["video"] for g in gruplar], ["tamam"])
         self.assertEqual([(u["video"], u["cpu_ham"]) for u in uyari],
-                         [("taninmadi", "Intel Pentium 9999X"), ("eski", None)],
+                         [("taninmadi", "Intel Pentium 9999X"), ("eski", None), ("silinmis", None)],
                          "yalnız işlemci yüzünden elenenler; FPS kilidi ve elle kontrol bekleyen uyarı değil")
         self.assertEqual(kararlar["taninmadi@2"], "diger")
         cikti = io.StringIO()
         with contextlib.redirect_stdout(cikti):
             satir = gunluk.cpu_uyari_satiri(uyari)
-        self.assertIn("işlemcisi tanınmadığı için k'ya girmeyen 2 YouTube ölçümü", satir)
+        self.assertIn("işlemcisi tanınmadığı için k'ya girmeyen 3 YouTube ölçümü", satir)
+        self.assertIn("silinmis@6 (açıklama alınamadı)", satir)
         self.assertIn('taninmadi@2 ("Intel Pentium 9999X")', satir)
         self.assertIn("eski@3 (ham metin kayıtlı değil)", satir)
-        self.assertEqual(cikti.getvalue().count("::warning"), 2)
+        self.assertEqual(cikti.getvalue().count("::warning"), 3)
         self.assertIn("https://youtu.be/taninmadi?t=2", cikti.getvalue())
         self.assertEqual(gunluk.cpu_uyari_satiri([]), "")
+
+
+class SistemBilgisi(unittest.TestCase):
+    def test_cpu_z_basligi_islemci_satiri_degil(self):
+        """T6vKgiXzAAo: "0:00 - CPU-Z - GPU-Z - System Specs" bölüm başlığı okunuyordu; asıl satır sonra gelir."""
+        a = ("0:00 - CPU-Z - GPU-Z - System Specs\n1:12 - Cyberpunk 2077\n\nSystem Specs:\n"
+             "CPU: Ryzen 9 5950X (PBO2 Curve Optimizer -15 All Cores)\n"
+             "CPU Cooler: Corsair H150i PRO -  https://amzn.to/x\nRAM: 32GB DDR4 3600")
+        self.assertEqual(Y.sistem_bilgisi(a), ("Ryzen 9 5950X (PBO2 Curve Optimizer -15 All Cores)", 32))
+        for satir, beklenen in [("CPU - Z results", None), ("cpu-z: 1.02", None), ("CPU – Z", None),
+                                ("CPU - Intel i5-11400H", "Intel i5-11400H"), ("Processor: Ryzen 7 5800H", "Ryzen 7 5800H"),
+                                ("🔹 CPU: Intel i5-11400H (6C/12T)", "Intel i5-11400H (6C/12T)"),
+                                ("•CPU : i5 11400H (6 cores)", "i5 11400H (6 cores)"),
+                                ("CPU: Zen 4 Ryzen 7 7800X3D", "Zen 4 Ryzen 7 7800X3D")]:
+            with self.subTest(satir=satir):
+                self.assertEqual(Y.sistem_bilgisi(satir)[0], beklenen)
 
 
 if __name__ == "__main__":
