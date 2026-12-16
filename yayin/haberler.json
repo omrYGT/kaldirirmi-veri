@@ -3,6 +3,186 @@
  "tarih": "2026-12-16",
  "haberler": [
   {
+   "id": "steam-1852363463725444",
+   "tur": "oyun",
+   "baslik": "TennoGen Tau Artık Satışta",
+   "ozet": "Topluluk tarafından hazırlanan yepyeni özelleştirme koleksiyonuyla Tau’ya şık bir yolculuğa çıkın! TennoGen Tau artık tüm platformlarda mevcut ve… için çarpıcı yeni tasarımlarla Topluluğumuzun olağanüstü yeteneğini sergiliyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725444",
+   "tarih": 1797439961,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4437469/87553fd8ba3e16c925ca5db7bdc891a5866897ac.png",
+   "diller": {
+    "en": {
+     "baslik": "TennoGen Tau Available Now",
+     "ozet": "Journey to Tau in style with an all-new collection of Community-made Customizations! TennoGen Tau is now available on all platforms , showcasing the extraordinary talent of our Community through striking new designs for your…"
+    },
+    "tr": {
+     "baslik": "TennoGen Tau Artık Satışta",
+     "ozet": "Topluluk tarafından hazırlanan yepyeni özelleştirme koleksiyonuyla Tau’ya şık bir yolculuğa çıkın! TennoGen Tau artık tüm platformlarda mevcut ve… için çarpıcı yeni tasarımlarla Topluluğumuzun olağanüstü yeteneğini sergiliyor…"
+    },
+    "es": {
+     "baslik": "TennoGen Tau ya está disponible",
+     "ozet": "¡Viaja a Tau con estilo gracias a una colección totalmente nueva de personalizaciones creadas por la comunidad! TennoGen Tau ya está disponible en todas las plataformas, donde se muestra el extraordinario talento de nuestra comunidad a través de nuevos y llamativos diseños para tu…"
+    },
+    "pt": {
+     "baslik": "TennoGen Tau já está disponível",
+     "ozet": "Viaje para Tau com estilo com uma coleção totalmente nova de personalizações criadas pela comunidade! O TennoGen Tau já está disponível em todas as plataformas, mostrando o extraordinário talento da nossa comunidade por meio de novos designs impressionantes para o seu…"
+    },
+    "de": {
+     "baslik": "TennoGen Tau ist ab sofort erhältlich",
+     "ozet": "Begebt euch stilvoll auf eine Reise nach Tau – mit einer brandneuen Kollektion von Anpassungen aus der Community! TennoGen Tau ist ab sofort auf allen Plattformen verfügbar und präsentiert das außergewöhnliche Talent unserer Community durch beeindruckende neue Designs für eure…"
+    },
+    "fr": {
+     "baslik": "TennoGen Tau est désormais disponible",
+     "ozet": "Partez à la découverte de Tau avec style grâce à une toute nouvelle collection de personnalisations créées par la communauté ! TennoGen Tau est désormais disponible sur toutes les plateformes et met en avant l'extraordinaire talent de notre communauté à travers de nouveaux designs saisissants pour votre…"
+    },
+    "ru": {
+     "baslik": "TennoGen Tau уже в продаже",
+     "ozet": "Отправляйтесь в путешествие на Тау со стилем благодаря совершенно новой коллекции кастомизаций, созданных участниками сообщества! TennoGen Tau теперь доступен на всех платформах и демонстрирует необыкновенный талант нашего сообщества через яркие новые дизайны для вашего…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463725192",
+   "tur": "oyun",
+   "baslik": "Battlefield 6 - Hile Önleme İstatistikleri - Ekim",
+   "ozet": "Selam Asker, Ekim ayında 4. sezon sona erdi ve 5. sezon başladı. Bu ay aynı zamanda, Javelin tarafından desteklenen oyunlarda hile önleme sistemini destekleyen arka uç altyapılarını baştan aşağı yenilemek üzere başlatılan yeni bir projenin ilk ayıydı. Önceki…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725192",
+   "tarih": 1797436833,
+   "kaynak": "Battlefield 6",
+   "oyunId": 2807960,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45712411/df6b912a3a068f2d7ada272d171491728c0dc96c.png",
+   "diller": {
+    "en": {
+     "baslik": "Battlefield 6 - Anticheat Metrics - October",
+     "ozet": "Hey Soldier, In October, Season 4 saw its conclusion and the start of Season 5. This was also the first month of a new deployment to overhaul the backends supporting anti-cheat across Javelin-supported titles. In the previous…"
+    },
+    "tr": {
+     "baslik": "Battlefield 6 - Hile Önleme İstatistikleri - Ekim",
+     "ozet": "Selam Asker, Ekim ayında 4. sezon sona erdi ve 5. sezon başladı. Bu ay aynı zamanda, Javelin tarafından desteklenen oyunlarda hile önleme sistemini destekleyen arka uç altyapılarını baştan aşağı yenilemek üzere başlatılan yeni bir projenin ilk ayıydı. Önceki…"
+    },
+    "es": {
+     "baslik": "Battlefield 6 - Estadísticas de lucha contra las trampas - Octubre",
+     "ozet": "Hola, soldado: En octubre concluyó la temporada 4 y comenzó la temporada 5. Este fue también el primer mes de una nueva implementación destinada a renovar los sistemas de fondo que sustentan el sistema anti-trampas en todos los títulos compatibles con Javelin. En el anterior…"
+    },
+    "pt": {
+     "baslik": "Battlefield 6 - Métricas Antitrapaça - Outubro",
+     "ozet": "E aí, Soldado! Em outubro, a 4ª temporada chegou ao fim e a 5ª temporada começou. Esse também foi o primeiro mês de uma nova implantação para reformular os sistemas de back-end que dão suporte ao sistema anti-cheat em todos os jogos compatíveis com o Javelin. Na versão anterior…"
+    },
+    "de": {
+     "baslik": "Battlefield 6 – Anti-Cheat-Statistiken – Oktober",
+     "ozet": "Hey Soldier, im Oktober ging die vierte Staffel zu Ende und die fünfte Staffel begann. Dies war zugleich der erste Monat eines neuen Einsatzes zur Überarbeitung der Backend-Systeme, die die Anti-Cheat-Maßnahmen in allen von Javelin unterstützten Titeln gewährleisten. Im vorherigen…"
+    },
+    "fr": {
+     "baslik": "Battlefield 6 - Statistiques anti-triche - Octobre",
+     "ozet": "Salut, soldat ! En octobre, la saison 4 s’est achevée et la saison 5 a débuté. Ce mois-ci a également marqué le lancement d’un nouveau déploiement visant à remanier les infrastructures techniques qui prennent en charge les systèmes anti-triche dans tous les titres pris en charge par Javelin. Dans le précédent…"
+    },
+    "ru": {
+     "baslik": "Battlefield 6 — Показатели античита — октябрь",
+     "ozet": "Привет, Солдат! В октябре завершился 4-й сезон и начался 5-й. Этот месяц также стал первым месяцем нового этапа работ по модернизации бэкэнд-систем, обеспечивающих защиту от читерства во всех играх, поддерживаемых Javelin. В предыдущем…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463724759",
+   "tur": "oyun",
+   "baslik": "Yeni Yıl Aksiyon Filmi Etkinliğinde Araçlar, Çıkartmalar ve Süslemeler Sizi Bekliyor!",
+   "ozet": "Gece gökyüzünün altında, muhteşem bir patlama çiçeği açıyor. Dublörler havaya uçarken, havada prova ettikleri taklaları sergiliyorlar; bu sırada kameraman, bu sahneyi mükemmel bir açıdan çekiyor. “Kes! ... Bu bir…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463724759",
+   "tarih": 1797429786,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/6b6f0faa0db8bff05551657f7ed1471ef69f5cc1.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Vehicles, Decals and Decorations Await You in the New Year’s Action Movie Event!",
+     "ozet": "Beneath the night sky, a brilliant blossom of an explosion unfolds. Stunt performers go flying, executing rehearsed somersaults in mid-air, while the camera operator captures the stunt from the perfect angle. “Cut! ... That’s a…"
+    },
+    "tr": {
+     "baslik": "Yeni Yıl Aksiyon Filmi Etkinliğinde Araçlar, Çıkartmalar ve Süslemeler Sizi Bekliyor!",
+     "ozet": "Gece gökyüzünün altında, muhteşem bir patlama çiçeği açıyor. Dublörler havaya uçarken, havada prova ettikleri taklaları sergiliyorlar; bu sırada kameraman, bu sahneyi mükemmel bir açıdan çekiyor. “Kes! ... Bu bir…"
+    },
+    "es": {
+     "baslik": "¡Te esperan vehículos, pegatinas y decoraciones en el evento de películas de acción de Año Nuevo!",
+     "ozet": "Bajo el cielo nocturno, se despliega una explosión resplandeciente como una flor. Los especialistas salen volando, realizando volteretas ensayadas en el aire, mientras el operador de cámara capta la escena desde el ángulo perfecto. «¡Corten! ... Eso es un…"
+    },
+    "pt": {
+     "baslik": "Veículos, adesivos e decorações esperam por você no evento de filmes de ação de Ano Novo!",
+     "ozet": "Sob o céu noturno, uma explosão deslumbrante se desdobra. Os dublês voam pelo ar, executando saltos mortais ensaiados, enquanto o cinegrafista captura a cena do ângulo perfeito. “Corta! ... Isso é um…"
+    },
+    "de": {
+     "baslik": "Fahrzeuge, Aufkleber und Dekorationen erwarten dich beim Neujahrs-Actionfilm-Event!",
+     "ozet": "Unter dem Nachthimmel entfaltet sich eine strahlende Explosion. Stuntdarsteller fliegen durch die Luft und führen einstudierte Saltos aus, während der Kameramann die Szene aus dem perfekten Winkel einfängt. „Schnitt! … Das ist ein…"
+    },
+    "fr": {
+     "baslik": "Des véhicules, des autocollants et des décorations vous attendent dans cet événement cinématographique d'action du Nouvel An !",
+     "ozet": "Sous le ciel nocturne, une explosion éclatante se déploie comme une fleur. Les cascadeurs s’envolent, enchaînant des sauts périlleux répétés en plein vol, tandis que le caméraman filme la cascade sous l’angle parfait. « Coupez ! … C’est un…"
+    },
+    "ru": {
+     "baslik": "В новогоднем событии в стиле боевика вас ждут транспортные средства, наклейки и украшения!",
+     "ozet": "Под ночным небом разворачивается яркий взрыв, словно распускающийся цветок. Каскадёры летят в воздухе, выполняя отрепетированные сальто, а оператор снимает трюк с идеального ракурса. «Снято! … Это…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463724733",
+   "tur": "oyun",
+   "baslik": "1.1.1 Sürüm Güncelleme Notları",
+   "ozet": "115 artık RPM değişikliklerini doğru şekilde yansıtıyor. Maksimum dayanıklılığı birkaç yağla yükseltmiş olmanız durumunda dayanıklılığın hatalı bir şekilde azalması sorunu giderildi. Pusu oluşturucularının Skrip ve diğer birimleri kaçırması sorunu giderildi.",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463724733",
+   "tarih": 1797429556,
+   "kaynak": "SULFUR",
+   "oyunId": 2124120,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/9f9f872ff1f88cb41fc9ca0eb7212d50fa2a1e49/header_alt_assets_10.jpg?t=1795304956",
+   "diller": {
+    "en": {
+     "baslik": "Patch Notes 1.1.1",
+     "ozet": "115 now correctly reflects RPM changes. Fixed durability being decreased in an incorrect way if you had upgraded the max durability with several oils. Fixed Ambush spawners abducting Skrip and other units."
+    },
+    "tr": {
+     "baslik": "1.1.1 Sürüm Güncelleme Notları",
+     "ozet": "115 artık RPM değişikliklerini doğru şekilde yansıtıyor. Maksimum dayanıklılığı birkaç yağla yükseltmiş olmanız durumunda dayanıklılığın hatalı bir şekilde azalması sorunu giderildi. Pusu oluşturucularının Skrip ve diğer birimleri kaçırması sorunu giderildi."
+    },
+    "es": {
+     "baslik": "Notas de la actualización 1.1.1",
+     "ozet": "El 115 ahora refleja correctamente los cambios en las RPM. Se ha corregido un error por el que la durabilidad se reducía de forma incorrecta si se había aumentado la durabilidad máxima con varios aceites. Se ha corregido un error por el que los generadores de «Emboscada» secuestraban a Skrip y a otras unidades."
+    },
+    "pt": {
+     "baslik": "Notas da atualização 1.1.1",
+     "ozet": "O 115 agora reflete corretamente as mudanças na RPM. Corrigimos o problema em que a durabilidade era reduzida de forma incorreta caso você tivesse aumentado a durabilidade máxima com vários óleos. Corrigimos o problema em que os geradores de emboscada sequestravam Skrips e outras unidades."
+    },
+    "de": {
+     "baslik": "Patch-Hinweise 1.1.1",
+     "ozet": "115 gibt nun Drehzahländerungen korrekt wieder. Es wurde behoben, dass die Haltbarkeit fälschlicherweise verringert wurde, wenn man die maximale Haltbarkeit mit mehreren Ölen verbessert hatte. Es wurde behoben, dass „Ambush“-Spawner Skrip und andere Einheiten entführten."
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour 1.1.1",
+     "ozet": "La version 115 prend désormais correctement en compte les variations de régime. Correction d'un problème qui entraînait une diminution incorrecte de la durabilité lorsque le niveau maximal de durabilité avait été amélioré à l'aide de plusieurs huiles. Correction d'un problème où les générateurs d'embuscade enlevaient des Skrip et d'autres unités."
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении 1.1.1",
+     "ozet": "В версии 115 теперь правильно отображаются изменения числа оборотов в минуту. Исправлена ошибка, из-за которой прочность снижалась некорректно, если максимальная прочность была повышена с помощью нескольких масел. Исправлена ошибка, из-за которой генераторы «Засады» похищали Скрипов и другие юниты."
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463723805",
    "tur": "oyun",
    "baslik": "“Spectre 35” Büyük Güncellemesiyle Tanışın!",
@@ -5196,184 +5376,6 @@
     "ru": {
      "baslik": "PGC 2026: объявлены участники гранд-финала!",
      "ozet": "Привет, поклонники PUBG Esports. По итогам напряжённых отборочного и выживательного этапов определились 16 команд, которые выйдут в гранд-финал PGC 2026. Команды, прошедшие в Гранд-финал PGC 2026 [*] Four Angry Men (4AM) [/*][*] Divine (DN)…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567587974",
-   "tur": "oyun",
-   "baslik": "Warhammer 40.000: Dawn of War IV - Ödüller Fragmanı",
-   "ozet": "Resmi “Övgü Fragmanı”mızda, eleştirmenlerin Warhammer 40,000: Dawn of War IV hakkında neler söylediğini keşfedin. Savaş alanında bize eşlik eden muhteşem topluluğumuza teşekkür ederiz. Warhammer 40,000: Dawn of War IV’ü şimdi şu platformlarda oynayın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567587974",
-   "tarih": 1796659221,
-   "kaynak": "Warhammer 40,000: Dawn of War IV",
-   "oyunId": 2272360,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1796317720",
-   "diller": {
-    "en": {
-     "baslik": "Warhammer 40,000: Dawn of War IV - Accolades Trailer",
-     "ozet": "Discover what critics are saying about Warhammer 40,000: Dawn of War IV in our official Accolades Trailer. Thank you to our incredible community for joining us on the battlefield. Play Warhammer 40,000: Dawn of War IV now on…"
-    },
-    "tr": {
-     "baslik": "Warhammer 40.000: Dawn of War IV - Ödüller Fragmanı",
-     "ozet": "Resmi “Övgü Fragmanı”mızda, eleştirmenlerin Warhammer 40,000: Dawn of War IV hakkında neler söylediğini keşfedin. Savaş alanında bize eşlik eden muhteşem topluluğumuza teşekkür ederiz. Warhammer 40,000: Dawn of War IV’ü şimdi şu platformlarda oynayın…"
-    },
-    "es": {
-     "baslik": "Warhammer 40.000: Dawn of War IV - Tráiler de premios",
-     "ozet": "Descubre lo que dicen los críticos sobre Warhammer 40.000: Dawn of War IV en nuestro tráiler oficial de elogios. Gracias a nuestra increíble comunidad por acompañarnos en el campo de batalla. Juega ya a Warhammer 40.000: Dawn of War IV en…"
-    },
-    "pt": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Trailer de Prêmios",
-     "ozet": "Descubra o que os críticos estão dizendo sobre Warhammer 40.000: Dawn of War IV em nosso trailer oficial de elogios. Agradecemos à nossa incrível comunidade por se juntar a nós no campo de batalha. Jogue Warhammer 40.000: Dawn of War IV agora em…"
-    },
-    "de": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Trailer zu den Auszeichnungen",
-     "ozet": "Erfahrt in unserem offiziellen „Accolades“-Trailer, was Kritiker über „Warhammer 40.000: Dawn of War IV“ sagen. Vielen Dank an unsere großartige Community, die uns auf dem Schlachtfeld begleitet. Spielt „Warhammer 40.000: Dawn of War IV“ jetzt auf…"
-    },
-    "fr": {
-     "baslik": "Warhammer 40 000 : Dawn of War IV - Bande-annonce des distinctions",
-     "ozet": "Découvrez ce que les critiques pensent de Warhammer 40 000 : Dawn of War IV dans notre bande-annonce officielle consacrée aux distinctions. Merci à notre incroyable communauté de nous rejoindre sur le champ de bataille. Jouez dès maintenant à Warhammer 40 000 : Dawn of War IV sur…"
-    },
-    "ru": {
-     "baslik": "Warhammer 40,000: Dawn of War IV — трейлер с наградами",
-     "ozet": "Узнайте, что говорят критики об игре «Warhammer 40,000: Dawn of War IV», в нашем официальном трейлере с отзывами. Спасибо нашему замечательному сообществу за то, что вы присоединились к нам на поле боя. Играйте в «Warhammer 40,000: Dawn of War IV» прямо сейчас на…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567587489",
-   "tur": "oyun",
-   "baslik": "Su-35S: Nesiller Arasındaki Eşik",
-   "ozet": "Bugün, Su-27 ailesinin en gelişmiş üyesi olan Su-35S çok amaçlı avcı uçağından bahsedeceğiz! Su-35S: SSCB / RF için IX. Seviye bir avcı uçağı Bir bakışta: [*] Mükemmel performans özellikleri [/*][*]…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567587489",
-   "tarih": 1796652416,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Su-35S: The Threshold of Generations",
-     "ozet": "Today we’re talking about the most advanced member of the Su-27 family, the Su-35S multirole fighter! Su-35S: A Jet Fighter for the USSR / RF at Rank IX At a glance: [*] Excellent performance characteristics [/*][*]…"
-    },
-    "tr": {
-     "baslik": "Su-35S: Nesiller Arasındaki Eşik",
-     "ozet": "Bugün, Su-27 ailesinin en gelişmiş üyesi olan Su-35S çok amaçlı avcı uçağından bahsedeceğiz! Su-35S: SSCB / RF için IX. Seviye bir avcı uçağı Bir bakışta: [*] Mükemmel performans özellikleri [/*][*]…"
-    },
-    "es": {
-     "baslik": "Su-35S: El umbral entre generaciones",
-     "ozet": "¡Hoy hablamos del miembro más avanzado de la familia Su-27, el caza polivalente Su-35S! Su-35S: un caza a reacción para la URSS / Federación Rusa de rango IX. De un vistazo: [*] Excelentes características de rendimiento [/*][*]…"
-    },
-    "pt": {
-     "baslik": "Su-35S: O limiar entre gerações",
-     "ozet": "Hoje vamos falar sobre o membro mais avançado da família Su-27, o caça multifuncional Su-35S! Su-35S: Um caça a jato para a URSS / Federação Russa no Nível IX. Em resumo: [*] Excelentes características de desempenho [/*][*]…"
-    },
-    "de": {
-     "baslik": "Su-35S: An der Schwelle zwischen den Generationen",
-     "ozet": "Heute sprechen wir über das fortschrittlichste Modell der Su-27-Familie, den Mehrzweckjäger Su-35S! Su-35S: Ein Kampfjet für die UdSSR / Russische Föderation auf Rang IX Auf einen Blick: [*] Hervorragende Leistungsmerkmale [/*][*]…"
-    },
-    "fr": {
-     "baslik": "Su-35S : à l'aube d'une nouvelle génération",
-     "ozet": "Aujourd’hui, nous allons parler du modèle le plus avancé de la famille des Su-27, le chasseur polyvalent Su-35S ! Su-35S : un avion de chasse pour l’URSS / la Fédération de Russie de rang IX. En bref : [*] Excellentes performances [/*][*]…"
-    },
-    "ru": {
-     "baslik": "Су-35С: на рубеже поколений",
-     "ozet": "Сегодня мы поговорим о самом совершенном представителе семейства Су-27 — многоцелевом истребителе Су-35С! Су-35С: истребитель для СССР / РФ IX уровня. Краткий обзор: [*] Превосходные лётные характеристики [/*][*]…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567587143",
-   "tur": "oyun",
-   "baslik": "FM27 Güncellemesi 27.2.0 Değişiklik Listesi",
-   "ozet": "FM27 Güncellemesi 27.2.0 - Resmi Yama Notları Merhaba arkadaşlar, umarım her şey yolundadır. Geçen hafta FM27’nin bir sonraki güncellemesiyle ilgili paylaştığımız bilgilerin ardından, şimdi bu güncellemenin (27.2.0) tam ve onaylanmış yama notlarını sizlerle paylaşabiliyoruz. Bu…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567587143",
-   "tarih": 1796644971,
-   "kaynak": "Football Manager 27",
-   "oyunId": 4530370,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46407636/db06b15a3b1f1b1ff4de62d00202b4667422e51f.jpg",
-   "diller": {
-    "en": {
-     "baslik": "FM27 Update 27.2.0 Changelist",
-     "ozet": "FM27 Update 27.2.0 - Official Patch Notes Hey everyone, hope you're doing well, Following last week's info drop for FM27's next update, we’re now able to share the full and confirmed patch notes for this update (27.2.0). This is…"
-    },
-    "tr": {
-     "baslik": "FM27 Güncellemesi 27.2.0 Değişiklik Listesi",
-     "ozet": "FM27 Güncellemesi 27.2.0 - Resmi Yama Notları Merhaba arkadaşlar, umarım her şey yolundadır. Geçen hafta FM27’nin bir sonraki güncellemesiyle ilgili paylaştığımız bilgilerin ardından, şimdi bu güncellemenin (27.2.0) tam ve onaylanmış yama notlarını sizlerle paylaşabiliyoruz. Bu…"
-    },
-    "es": {
-     "baslik": "FM27, actualización 27.2.0: lista de cambios",
-     "ozet": "Actualización 27.2.0 de FM27 - Notas oficiales del parche Hola a todos, espero que estéis bien. Tras la información adelantada la semana pasada sobre la próxima actualización de FM27, ya podemos compartir las notas completas y confirmadas de esta actualización (27.2.0). Se trata de…"
-    },
-    "pt": {
-     "baslik": "FM27 – Atualização 27.2.0: Lista de alterações",
-     "ozet": "Atualização 27.2.0 do FM27 – Notas oficiais da atualização Olá a todos, espero que estejam bem. Após as informações divulgadas na semana passada sobre a próxima atualização do FM27, agora podemos compartilhar as notas completas e confirmadas desta atualização (27.2.0). Esta é…"
-    },
-    "de": {
-     "baslik": "FM27 Update 27.2.0 – Liste der Änderungen",
-     "ozet": "FM27 Update 27.2.0 – Offizielle Patch-Hinweise Hallo zusammen, ich hoffe, es geht euch gut. Nach den Informationen zur nächsten Aktualisierung von FM27, die wir letzte Woche veröffentlicht haben, können wir euch nun die vollständigen und bestätigten Patch-Hinweise für dieses Update (27.2.0) präsentieren. Dies ist…"
-    },
-    "fr": {
-     "baslik": "FM27 Mise à jour 27.2.0 Liste des modifications",
-     "ozet": "Mise à jour 27.2.0 de FM27 - Notes de mise à jour officielles Bonjour à tous, j'espère que vous allez bien. Suite aux informations dévoilées la semaine dernière concernant la prochaine mise à jour de FM27, nous sommes désormais en mesure de vous communiquer les notes de mise à jour complètes et confirmées pour cette version (27.2.0). Il s'agit…"
-    },
-    "ru": {
-     "baslik": "FM27, обновление 27.2.0: список изменений",
-     "ozet": "FM27 Обновление 27.2.0 — Официальные заметки к обновлению Привет всем, надеюсь, у вас всё хорошо. В продолжение информации, опубликованной на прошлой неделе о предстоящем обновлении FM27, мы теперь можем поделиться полным и подтверждённым списком изменений для этого обновления (27.2.0). Это…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567586952",
-   "tur": "oyun",
-   "baslik": "Hindistan Silahlı Kuvvetleri Bayrak Günü’nde Vijayanta’da İndirim!",
-   "ozet": "Her yıl 7 Aralık’ta, Hindistan’da ülkenin silahlı kuvvetlerini desteklemek amacıyla halka açık bir bağış kampanyası düzenlenir; bu gelenek 1949 yılından beri sürmektedir. Toplanan bağışlar, …’da yaralananların tıbbi tedavisi için kullanılır.",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567586952",
-   "tarih": 1796641350,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "The Vijayanta at a Discount for Indian Armed Forces Flag Day!",
-     "ozet": "Every year on December 7th, a public fundraising campaign is held in India to support the country’s armed forces, a tradition that has existed since 1949. The funds raised are used for the medical treatment of those wounded in…"
-    },
-    "tr": {
-     "baslik": "Hindistan Silahlı Kuvvetleri Bayrak Günü’nde Vijayanta’da İndirim!",
-     "ozet": "Her yıl 7 Aralık’ta, Hindistan’da ülkenin silahlı kuvvetlerini desteklemek amacıyla halka açık bir bağış kampanyası düzenlenir; bu gelenek 1949 yılından beri sürmektedir. Toplanan bağışlar, …’da yaralananların tıbbi tedavisi için kullanılır."
-    },
-    "es": {
-     "baslik": "¡El Vijayanta con descuento con motivo del Día de la Bandera de las Fuerzas Armadas de la India!",
-     "ozet": "Cada año, el 7 de diciembre, se celebra en la India una campaña pública de recaudación de fondos para apoyar a las fuerzas armadas del país, una tradición que se remonta a 1949. Los fondos recaudados se destinan al tratamiento médico de los heridos en…"
-    },
-    "pt": {
-     "baslik": "O Vijayanta com desconto por ocasião do Dia da Bandeira das Forças Armadas da Índia!",
-     "ozet": "Todos os anos, no dia 7 de dezembro, é realizada na Índia uma campanha pública de arrecadação de fundos para apoiar as forças armadas do país, uma tradição que existe desde 1949. Os recursos arrecadados são destinados ao tratamento médico dos feridos em…"
-    },
-    "de": {
-     "baslik": "Der Vijayanta zum Sonderpreis anlässlich des Flaggen-Tages der indischen Streitkräfte!",
-     "ozet": "Jedes Jahr am 7. Dezember findet in Indien eine öffentliche Spendenaktion zur Unterstützung der Streitkräfte des Landes statt – eine Tradition, die seit 1949 besteht. Die gesammelten Gelder werden für die medizinische Versorgung der Verwundeten aus… verwendet."
-    },
-    "fr": {
-     "baslik": "Le Vijayanta à prix réduit à l'occasion de la Journée du drapeau des forces armées indiennes !",
-     "ozet": "Chaque année, le 7 décembre, une campagne publique de collecte de fonds est organisée en Inde afin de soutenir les forces armées du pays, une tradition qui existe depuis 1949. Les fonds récoltés servent à financer les soins médicaux des blessés de…"
-    },
-    "ru": {
-     "baslik": "«Виджаянта» со скидкой в честь Дня флага индийских вооружённых сил!",
-     "ozet": "Ежегодно 7 декабря в Индии проводится общественная кампания по сбору средств в поддержку вооружённых сил страны — эта традиция существует с 1949 года. Собранные средства направляются на лечение раненых в…"
     }
    },
    "ceviri": true,
