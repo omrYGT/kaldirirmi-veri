@@ -49,6 +49,20 @@
   "kullanici": 0,
   "youtube": 1
  },
+ "1238820": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.888,
+  "kullanici": 0,
+  "youtube": 1
+ },
+ "1238840": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.303,
+  "kullanici": 0,
+  "youtube": 1
+ },
  "1238860": {
   "cihaz": 9,
   "grup": 3,
@@ -60,6 +74,13 @@
   "cihaz": 3,
   "grup": 1,
   "k": 0.782,
+  "kullanici": 0,
+  "youtube": 1
+ },
+ "1363080": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.823,
   "kullanici": 0,
   "youtube": 1
  },
@@ -111,6 +132,13 @@
   "k": 1.94,
   "kullanici": 0,
   "youtube": 3
+ },
+ "2051620": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.061,
+  "kullanici": 0,
+  "youtube": 1
  },
  "2073620": {
   "cihaz": 3,
@@ -200,6 +228,13 @@
   "cihaz": 3,
   "grup": 1,
   "k": 1.045,
+  "kullanici": 0,
+  "youtube": 1
+ },
+ "2651280": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.973,
   "kullanici": 0,
   "youtube": 1
  },
