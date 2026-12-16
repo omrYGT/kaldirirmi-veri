@@ -3,6 +3,96 @@
  "tarih": "2026-12-16",
  "haberler": [
   {
+   "id": "steam-1852363463723805",
+   "tur": "oyun",
+   "baslik": "“Spectre 35” Büyük Güncellemesiyle Tanışın!",
+   "ozet": "Spectre 35, SSCB ve Çin hariç tüm ülkelere F-35 Lightning II jetini sunuyor; bu iki ülke ise sırasıyla Su-35S ve J-35’i alıyor! Bu modern jetler, mükemmel uçuş performansı ve gelişmiş havadan havaya silah sistemlerine sahip…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723805",
+   "tarih": 1797412960,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/5528c23da769df6c30e038cca0d36744d160500f.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Meet the “Spectre 35” Major Update!",
+     "ozet": "Spectre 35 introduces the F-35 Lightning II jet for all nations aside from the USSR and China, who get the Su-35S and J-35 respectively! These modern jets feature excellent flight performance and advanced air-to-air weaponry…"
+    },
+    "tr": {
+     "baslik": "“Spectre 35” Büyük Güncellemesiyle Tanışın!",
+     "ozet": "Spectre 35, SSCB ve Çin hariç tüm ülkelere F-35 Lightning II jetini sunuyor; bu iki ülke ise sırasıyla Su-35S ve J-35’i alıyor! Bu modern jetler, mükemmel uçuş performansı ve gelişmiş havadan havaya silah sistemlerine sahip…"
+    },
+    "es": {
+     "baslik": "¡Descubre la gran actualización de «Spectre 35»!",
+     "ozet": "¡Spectre 35 presenta el avión F-35 Lightning II para todos los países, excepto la URSS y China, que reciben el Su-35S y el J-35, respectivamente! Estos modernos aviones cuentan con un excelente rendimiento de vuelo y un armamento aire-aire avanzado…"
+    },
+    "pt": {
+     "baslik": "Conheça a grande atualização do “Spectre 35”!",
+     "ozet": "O Spectre 35 apresenta o jato F-35 Lightning II para todos os países, exceto a URSS e a China, que recebem o Su-35S e o J-35, respectivamente! Esses jatos modernos apresentam excelente desempenho de voo e armamento ar-ar avançado…"
+    },
+    "de": {
+     "baslik": "Lernen Sie das große Update „Spectre 35“ kennen!",
+     "ozet": "„Spectre 35“ führt den Kampfflugzeugtyp F-35 Lightning II für alle Nationen ein – mit Ausnahme der UdSSR und Chinas, die jeweils die Su-35S und die J-35 erhalten! Diese modernen Kampfflugzeuge zeichnen sich durch hervorragende Flugleistung und fortschrittliche Luft-Luft-Waffen aus…"
+    },
+    "fr": {
+     "baslik": "Découvrez la mise à jour majeure « Spectre 35 » !",
+     "ozet": "Spectre 35 propose l'avion de chasse F-35 Lightning II à tous les pays, à l'exception de l'URSS et de la Chine, qui reçoivent respectivement le Su-35S et le J-35 ! Ces avions de chasse modernes offrent d'excellentes performances de vol et un armement air-air de pointe…"
+    },
+    "ru": {
+     "baslik": "Представляем крупное обновление «Spectre 35»!",
+     "ozet": "В дополнении «Spectre 35» представлен истребитель F-35 Lightning II для всех стран, за исключением СССР и Китая, которые получают соответственно Су-35С и J-35! Эти современные истребители отличаются превосходными лётными характеристиками и передовым вооружением класса «воздух-воздух»…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463723721",
+   "tur": "oyun",
+   "baslik": "Hızlı Düzeltme 12.7.1",
+   "ozet": "Merhaba Yarışmacılar, 12.7 Güncellemesi’nde ortaya çıkan bazı sorunları gidermek için bir Hotfix yayınladık. Bildirimleriniz için teşekkürler, Arena’da görüşmek üzere! OYUN GÜNCELLEMESİ | İÇERİK VE HATA DÜZELTMELERİ PERFORMANS İstemcinin çökmesine neden olan sorunlar giderildi; bunlardan bazıları…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723721",
+   "tarih": 1797411561,
+   "kaynak": "THE FINALS",
+   "oyunId": 2073850,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/5c60886e037b309d98d4cbc9c2b368522a3ba3b9.png",
+   "diller": {
+    "en": {
+     "baslik": "Hotfix 12.7.1",
+     "ozet": "Hey Contestants, We have deployed a Hotfix to fix some issues introduced in Update 12.7. Thanks for your reports, see you in the Arena! GAME UPDATE | CONTENT & BUG FIXES PERFORMANCE Fixed issues causing client crashes, including…"
+    },
+    "tr": {
+     "baslik": "Hızlı Düzeltme 12.7.1",
+     "ozet": "Merhaba Yarışmacılar, 12.7 Güncellemesi’nde ortaya çıkan bazı sorunları gidermek için bir Hotfix yayınladık. Bildirimleriniz için teşekkürler, Arena’da görüşmek üzere! OYUN GÜNCELLEMESİ | İÇERİK VE HATA DÜZELTMELERİ PERFORMANS İstemcinin çökmesine neden olan sorunlar giderildi; bunlardan bazıları…"
+    },
+    "es": {
+     "baslik": "Parche 12.7.1",
+     "ozet": "Hola, participantes: Hemos implementado una corrección de emergencia para solucionar algunos problemas que surgieron con la actualización 12.7. Gracias por vuestros informes. ¡Nos vemos en la Arena! ACTUALIZACIÓN DEL JUEGO | CONTENIDO Y CORRECCIONES DE ERRORES RENDIMIENTO Se han solucionado problemas que provocaban fallos en el cliente, entre ellos…"
+    },
+    "pt": {
+     "baslik": "Correção 12.7.1",
+     "ozet": "Olá, participantes! Lançamos uma correção de emergência para resolver alguns problemas introduzidos na Atualização 12.7. Obrigado pelos relatos de vocês. Nos vemos na Arena! ATUALIZAÇÃO DO JOGO | CONTEÚDO E CORREÇÕES DE BUG DESEMPENHO Problemas que causavam travamentos do cliente foram corrigidos, incluindo…"
+    },
+    "de": {
+     "baslik": "Hotfix 12.7.1",
+     "ozet": "Hallo Teilnehmer, wir haben einen Hotfix bereitgestellt, um einige Probleme zu beheben, die mit Update 12.7 aufgetreten sind. Vielen Dank für eure Meldungen, wir sehen uns in der Arena! SPIEL-UPDATE | INHALTE & FEHLERBEHEBUNGEN LEISTUNG Es wurden Probleme behoben, die zu Client-Abstürzen führten, darunter…"
+    },
+    "fr": {
+     "baslik": "Correctif 12.7.1",
+     "ozet": "Salut à tous les joueurs ! Nous avons déployé un correctif pour résoudre certains problèmes apparus avec la mise à jour 12.7. Merci pour vos signalements, rendez-vous dans l’Arène ! MISE À JOUR DU JEU | CONTENU ET CORRECTIONS DE BOGUES PERFORMANCES Problèmes résolus provoquant des plantages du client, notamment…"
+    },
+    "ru": {
+     "baslik": "Исправление 12.7.1",
+     "ozet": "Привет, участники! Мы выпустили исправление, устраняющее некоторые проблемы, возникшие в обновлении 12.7. Спасибо за ваши сообщения, до встречи на Арене! ОБНОВЛЕНИЕ ИГРЫ | НОВЫЙ КОНТЕНТ И ИСПРАВЛЕНИЯ ОШИБОК ПРОИЗВОДИТЕЛЬНОСТЬ Исправлены проблемы, приводившие к сбоям клиента, в том числе…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463723408",
    "tur": "oyun",
    "baslik": "[Bakım Duyurusu] Planlı Bakım – 17 Aralık",
@@ -5288,96 +5378,6 @@
    },
    "ceviri": true,
    "detay": false
-  },
-  {
-   "id": "steam-1851095567586660",
-   "tur": "oyun",
-   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567586660",
-   "tarih": 1796635541,
-   "kaynak": "Delta Force",
-   "oyunId": 2507950,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/9d938de7b588193afadad45b590771028faabcf6.jpg",
-   "diller": {
-    "en": {
-     "baslik": "G.T.I. Security | Notice of penalties for violations",
-     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
-    },
-    "tr": {
-     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
-    },
-    "es": {
-     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
-     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
-    },
-    "pt": {
-     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
-     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
-    },
-    "de": {
-     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
-     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
-    },
-    "fr": {
-     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
-     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
-    },
-    "ru": {
-     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
-     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567585496",
-   "tur": "oyun",
-   "baslik": "Steam Topluluğu Öğeleri!",
-   "ozet": "Başlık zaten her şeyi açıklıyor! Kartlarda Edmango’nun hazırladığı 5 adet güzel sanat eseri yer alıyor; umarız beğenirsiniz! Kartları aldığınızda, Steam üzerinden sanat eserlerinin tam halini görebileceksiniz. Ayrıca…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567585496",
-   "tarih": 1796594852,
-   "kaynak": "Selkie's Salvage&Co.",
-   "oyunId": 4984870,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46232785/b722100a7e025c8a7f2fedb34c5d7b067d49ac3e.png",
-   "diller": {
-    "en": {
-     "baslik": "Steam Community Items!",
-     "ozet": "The title is pretty self explanatory! The cards feature 5 lovely artworks made by Edmango , we hope you'll like them! Once you get the cards themselves, you'll be able to look at the full artwork through Steam. There are also…"
-    },
-    "tr": {
-     "baslik": "Steam Topluluğu Öğeleri!",
-     "ozet": "Başlık zaten her şeyi açıklıyor! Kartlarda Edmango’nun hazırladığı 5 adet güzel sanat eseri yer alıyor; umarız beğenirsiniz! Kartları aldığınızda, Steam üzerinden sanat eserlerinin tam halini görebileceksiniz. Ayrıca…"
-    },
-    "es": {
-     "baslik": "¡Objetos de la comunidad de Steam!",
-     "ozet": "¡El título lo dice todo! Las tarjetas incluyen 5 preciosas ilustraciones creadas por Edmango; ¡esperamos que te gusten! Cuando tengas las tarjetas, podrás ver las ilustraciones completas a través de Steam. También hay…"
-    },
-    "pt": {
-     "baslik": "Itens da Comunidade do Steam!",
-     "ozet": "O título já diz tudo! Os cartões trazem 5 lindas ilustrações criadas por Edmango; esperamos que você goste delas! Assim que receber os cartões, você poderá ver as ilustrações completas pelo Steam. Há também…"
-    },
-    "de": {
-     "baslik": "Steam-Community-Gegenstände!",
-     "ozet": "Der Titel spricht eigentlich schon für sich! Auf den Karten sind 5 wunderschöne Kunstwerke von Edmango zu sehen – wir hoffen, sie gefallen euch! Sobald ihr die Karten erhalten habt, könnt ihr euch die Kunstwerke in voller Größe über Steam ansehen. Außerdem gibt es…"
-    },
-    "fr": {
-     "baslik": "Objets de la communauté Steam !",
-     "ozet": "Le titre parle de lui-même ! Les cartes présentent 5 superbes illustrations réalisées par Edmango, nous espérons qu'elles vous plairont ! Une fois que vous aurez reçu les cartes, vous pourrez découvrir les illustrations dans leur intégralité sur Steam. Il y a également…"
-    },
-    "ru": {
-     "baslik": "Предметы из сообщества Steam!",
-     "ozet": "Название говорит само за себя! На открытках изображены 5 прекрасных иллюстраций, созданных Edmango — надеемся, они вам понравятся! Как только вы получите сами открытки, вы сможете посмотреть полную версию иллюстраций в Steam. Кроме того…"
-    }
-   },
-   "ceviri": true
   }
  ]
 }
