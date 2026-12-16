@@ -2580,11 +2580,12 @@
   "durum": "kontrol",
   "tarih": "2026-12-16",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   35,
-   122
-  ]
+  "ornek": "tutmadi",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 15.0,
+  "ornek_fark": 1.8,
+  "ornek_tarih": "2026-12-16",
+  "not": "örneklem kontrolünde gemini-4-hydrogen 15 okudu (fark %180)"
  },
  {
   "video": "ELwyzvSa5pQ",
