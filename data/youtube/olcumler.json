@@ -2479,11 +2479,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-16",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   334,
-   454
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 76.0,
+  "ornek_fark": 0.092,
+  "ornek_tarih": "2026-12-16"
  },
  {
   "video": "D_ZwSzddsWE",
