@@ -786,14 +786,21 @@ class YouTube:
 
 # ------------------------------------------------------------------ Gemini
 class Gemini:
-    def __init__(self, anahtar, model=None, istek_hakki=GUNLUK_ISTEK, zincir=None, kontrolcular=(), model_hakki=None):
+    def __init__(self, anahtar, model=None, istek_hakki=GUNLUK_ISTEK, zincir=None, kontrolcular=(), model_hakki=None,
+                 gunluk_sayac=None, dolu_kaydi=None, kaydet=None):
         """zincir verilirse okumalar yalnız bu modellerle yapılır (ilki ana model; yedek / hafif yok, model listesi
-        sorulmaz). kontrolcular: örneklem kontrolü ve doğrulama modelleri. model_hakki: {model: bugün kalan istek}."""
+        sorulmaz). kontrolcular: örneklem kontrolü ve doğrulama modelleri. model_hakki: {model: bugün kalan istek}.
+        gunluk_sayac: bütçenin {model: bugün giden istek} sözlüğü; her deneme (zaman aşımı, 503, 5xx dahil) anında
+        buna da eklenir. dolu_kaydi: bütçenin {model: 429 geldiğinde sayaç} sözlüğü (o gün için dolu modeller).
+        kaydet(): sayaç / dolu kaydı değişince bütçeyi diske yazar (iş süre sınırında kesilse de sayım kaybolmasın)."""
         self.anahtar = anahtar
         self._zincir = list(zincir) if zincir else None
         self.kontrolcular = list(kontrolcular)
         self.model_hakki = dict(model_hakki or {})
         self.model_istek = {}          # bu çalıştırmada modele giden istek
+        self.gunluk_sayac = gunluk_sayac if gunluk_sayac is not None else {}
+        self.dolu_kaydi = dolu_kaydi if dolu_kaydi is not None else {}
+        self._kaydet = kaydet
         self.ardisik_503 = 0           # arka arkaya geçici hata (503 / 5xx / zaman aşımı); başarıda sıfırlanır
         if self._zincir:
             self.model, self.yedek, self.hafif = self._zincir[0], None, None
@@ -804,7 +811,7 @@ class Gemini:
             # Üçüncü yedek: video anlamayı destekleyen en yeni kararlı Flash-Lite (ör. gemini-3.5-flash-lite); daha hafif
             # olduğu için yoğunlukta (503) çoğu zaman hâlâ cevap verir. Okuma doğruluğu yine sıra/tutarlılık kontrolünden geçer.
             self.hafif = os.environ.get("GEMINI_HAFIF_MODEL") or (hafifler[0] if hafifler else "gemini-flash-lite-latest")
-        self.gunluk_dolu = set()   # bugün günlük sınırı dolan modeller
+        self.gunluk_dolu = set(self.dolu_kaydi)   # bugün günlük sınırı dolan modeller (önceki çalıştırmalar dahil)
         self.istek_hakki = istek_hakki   # bu çalıştırmada atılabilecek en fazla istek (günlük toplamdan kalan)
         self.gonderilen = 0   # bu çalıştırmada Gemini'ye gönderilen video saniyesi
         self.sure = 0
@@ -821,9 +828,31 @@ class Gemini:
 
     def model_kalan(self, model):
         """Modelin bugün kalan isteği (sınırı bilinmeyen model için sınırsız)."""
+        if model in getattr(self, "gunluk_dolu", ()):
+            return 0
         if model not in getattr(self, "model_hakki", {}):
             return float("inf")
         return self.model_hakki[model] - self.model_istek.get(model, 0)
+
+    def _say(self, model, n=1):
+        """Modele giden denemeyi bu çalıştırmanın ve günün sayacına yazar (Google her denemeyi sayar)."""
+        self.model_istek = getattr(self, "model_istek", {})
+        self.model_istek[model] = self.model_istek.get(model, 0) + n
+        sayac = getattr(self, "gunluk_sayac", None)
+        if sayac is not None:
+            sayac[model] = sayac.get(model, 0) + n
+        if getattr(self, "_kaydet", None):
+            self._kaydet()
+
+    def _dolu_isaretle(self, model):
+        """Google 429 verdi: model o kota günü için dolu; 429 geldiği andaki günlük sayaç saklanır (raporda)."""
+        self.gunluk_dolu.add(model)
+        kayit = getattr(self, "dolu_kaydi", None)
+        if kayit is not None and model not in kayit:
+            sayac = getattr(self, "gunluk_sayac", None) or {}
+            kayit[model] = sayac.get(model, self.model_istek.get(model, 0))
+        if getattr(self, "_kaydet", None):
+            self._kaydet()
 
     def _modeller(self):
         """Hesapta kullanılabilen modeller, en yeniden eskiye: (flash'lar, flash-lite'lar). tts/image/live/audio/
@@ -863,7 +892,9 @@ class Gemini:
         }
         # Geçici hatada (503 vb.) sıradaki modelle tekrar (ana -> yedek -> hafif), en fazla EN_FAZLA_DENEME deneme;
         # hepsi olmazsa GeciciHata: video "geçici" işaretlenir, pencere devre kesiciyle durur. Günlük sınırı dolan
-        # model (429 PerDay) deneme sayılmaz, diğer modele geçilir. Her deneme günlük istek hakkından düşer.
+        # Her deneme (zaman aşımı, 503, 5xx dahil) günlük sayaca anında yazılır: Google da hepsini sayar. 429 (Google
+        # isteği reddetti) sayılmaz; model o gün için "dolu" işaretlenir ve diğer modele geçilir. Yalnız açıkça
+        # dakikalık sınır (PerMinute) yazan 429 beklenip bir kez daha denenir; yine 429 gelirse o da gün için dolu.
         r, deneme, son_hata = None, 0, "bütün modellerin günlük sınırı doldu"
         while r is None:
             # yalniz_ana: hafif model okumasının doğrulaması; sadece ana model, geçici hatada tek deneme.
@@ -878,18 +909,21 @@ class Gemini:
                 raise LimitDoldu(f"günlük toplam {GUNLUK_ISTEK} istek sınırı doldu")
             model = acik[deneme % len(acik)]
             self.istek += 1
-            self.model_istek = getattr(self, "model_istek", {})
-            self.model_istek[model] = self.model_istek.get(model, 0) + 1
+            self._say(model)
             try:
                 r = _istek(GEM + f"models/{model}:generateContent", govde,
                            baslik={"x-goog-api-key": self.anahtar}, zaman=900)
             except urllib.error.HTTPError as e:
                 ayrinti = _hata_ayrintisi(e)
                 print(f"   {model}: HTTP {e.code} — {ayrinti}", flush=True)
-                if e.code == 429 and "perday" in ayrinti.lower().replace("_", ""):
-                    self.gunluk_dolu.add(model)   # günlük sınır modele özel: bu model bugün atlanır
-                    son_hata = ayrinti
-                    continue
+                if e.code == 429:
+                    self._say(model, -1)          # reddedilen istek Google'ın günlük sayımına girmez
+                    sade = ayrinti.lower().replace("_", "")
+                    if "perminute" not in sade or model in getattr(self, "_dakika_429", set()):
+                        self._dolu_isaretle(model)   # günlük sınır modele özel: bu model bugün atlanır
+                        son_hata = ayrinti
+                        continue
+                    self._dakika_429 = getattr(self, "_dakika_429", set()) | {model}
                 if e.code not in (429, 500, 502, 503, 504):
                     raise
                 if e.code != 429:
@@ -897,6 +931,7 @@ class Gemini:
                 deneme += 1
                 if deneme >= (len(acik) if modeller else 1 if yalniz_ana else EN_FAZLA_DENEME):
                     if e.code == 429:
+                        self._dolu_isaretle(model)
                         raise LimitDoldu(ayrinti) from e
                     raise GeciciHata(f"HTTP {e.code}, {deneme} denemede de olmadı: {ayrinti}"[:200]) from e
                 m = re.search(r"tekrar dene: (\d+(?:\.\d+)?)s", ayrinti)
@@ -1537,6 +1572,18 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None,
     return degisen
 
 
+def model_sayac_satiri(butce):
+    """Bugünkü model sayaçları; 429 ile dolan model için 429 geldiği andaki sayaç yazılır."""
+    dolu = butce.get("model_dolu") or {}
+    parca = []
+    for m, n in MODEL_GUNLUK.items():
+        s = f"{m}: {butce.get('model_istek', {}).get(m, 0)}/{n}"
+        if m in dolu:
+            s += f" (Google 429 verdi: bugün dolu; 429 geldiğinde sayaç {dolu[m]}/{n})"
+        parca.append(s)
+    return ", ".join(parca)
+
+
 def kontrol_modeli_kalani(gem, butce):
     """3.8 Flash + Hydrogen'in bugün kalan isteği, örneklem kontrolü ve kanal paylarının (Benchmark Blitzz, kanal
     doğrulaması) kalanları ayrıldıktan sonra: Lite'ın "kontrol" okumalarının yeniden okunmasına kalan."""
@@ -2173,7 +2220,8 @@ def calistir(adet=3, sure_dk=None):
     if butce.get("tarih") != kota:
         butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0,
                  "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0, "yeni_nesil": 0,
-                 "gpu_dagilim": {}, "model_istek": {}, "ornek_istek": 0, "kanal_dogrulama": 0, "kanal_istek": {}}
+                 "gpu_dagilim": {}, "model_istek": {}, "model_dolu": {}, "ornek_istek": 0, "kanal_dogrulama": 0,
+                 "kanal_istek": {}}
     else:
         for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama", "yeni_nesil", "ornek_istek",
                   "kanal_dogrulama"):
@@ -2181,12 +2229,14 @@ def calistir(adet=3, sure_dk=None):
         butce.setdefault("populer_oyunlar", [])
         butce.setdefault("gpu_dagilim", {})
         butce.setdefault("model_istek", {})
+        butce.setdefault("model_dolu", {})
         butce.setdefault("kanal_istek", {})
     # Okuyucu (Flash-Lite) + örneklem kontrol modelleri; her modelin günlük sınırı ayrı (MODEL_GUNLUK)
     yt = YouTube(yt_anahtar)
     gem = Gemini(gem_anahtar, istek_hakki=GUNLUK_ISTEK - butce["istek"], zincir=[OKUYUCU_MODEL],
                  kontrolcular=KONTROL_MODELLERI,
-                 model_hakki={m: max(0, n - butce["model_istek"].get(m, 0)) for m, n in MODEL_GUNLUK.items()})
+                 model_hakki={m: max(0, n - butce["model_istek"].get(m, 0)) for m, n in MODEL_GUNLUK.items()},
+                 gunluk_sayac=butce["model_istek"], dolu_kaydi=butce["model_dolu"], kaydet=lambda: _yaz(BUTCE, butce))
     oyunlar_listesi = _oku(os.path.join(KOK, "yayin", "oyunlar.json"), [])
     esl = Eslestirici(oyunlar_listesi, _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []}))
     oyun_sira = {o["id"]: o.get("sira", 10 ** 9) for o in oyunlar_listesi if "id" in o}
@@ -2702,8 +2752,9 @@ def calistir(adet=3, sure_dk=None):
     _yaz(HATALAR, dict(sorted(hatalar.items())))
     if set(gem.zincir) <= gem.gunluk_dolu or butce["istek"] >= GUNLUK_ISTEK:
         butce["dolu"] = True       # bu kota gününün sonraki çalıştırmaları hiç istek atmadan biter
-    for m, n in (getattr(gem, "model_istek", None) or {}).items():
-        butce["model_istek"][m] = butce["model_istek"].get(m, 0) + n
+    if getattr(gem, "gunluk_sayac", None) is not butce["model_istek"]:   # sayacı bütçeye anında yazmayan Gemini
+        for m, n in (getattr(gem, "model_istek", None) or {}).items():
+            butce["model_istek"][m] = butce["model_istek"].get(m, 0) + n
     _yaz(BUTCE, butce)
     _yaz(OLCEKLEME, dict(sorted(olc_depo.items(), key=lambda x: int(x[0]))))
     if istenen or os.path.exists(ISTENEN):
@@ -2751,8 +2802,7 @@ def calistir(adet=3, sure_dk=None):
                   f"{yeniden['istek']} istek, otomatiğe geçen {yeniden['tuttu']}, tutmayan {yeniden['tutmadi']}, "
                   f"okunamayan {yeniden['okunamadi']} · bekleyen {len(yeniden_okunacaklar(olcumler))}",
               "", f"503 nedeniyle atlanan video: {butce.get('atlanan_503', 0)} (bugün)",
-              "", "Modellere giden istek (bugün): " + (", ".join(
-                  f"{m}: {butce['model_istek'].get(m, 0)}/{n}" for m, n in MODEL_GUNLUK.items()))]
+              "", "Modellere giden istek (bugün, her deneme dahil): " + model_sayac_satiri(butce)]
     if kilit_yeni:
         rapor += ["", f"Kısmi FPS kilidi: eski okumalardan {kilit_yeni} tanesi kilide takılmış işaretlendi (k'ya girmez)"]
     rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)

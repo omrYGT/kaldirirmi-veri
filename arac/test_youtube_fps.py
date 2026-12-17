@@ -111,7 +111,8 @@ class SahteGemini(Y.Gemini):
     kontrolcular_ayar = []   # testte örneklem kontrol modelleri (gerçekte Y.KONTROL_MODELLERI)
     model_ayar = "sahte"     # testte okuyucu modelin adı (Y.OKUYUCU_MODEL verilirse Lite yolu: 7 an, kırpma)
 
-    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK, zincir=None, kontrolcular=(), model_hakki=None):
+    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK, zincir=None, kontrolcular=(), model_hakki=None,
+                 **_):
         self.anahtar, self.model, self.yedek, self.hafif = anahtar, SahteGemini.model_ayar, "sahte-yedek", "sahte-hafif"
         self.kontrolcular = list(SahteGemini.kontrolcular_ayar)
         self.model_hakki, self.model_istek = {}, {}
@@ -476,6 +477,18 @@ class Akis(unittest.TestCase):
         self.assertEqual(g, ["ana", "yedek"])
         self.assertEqual(self.oku("islenen", []), ["v"])
         self.assertIn("Gemini'ye giden istek: 2 (başarılı 1)", self.rapor)
+
+    def test_model_sayaci_butceye_her_deneme_ve_429_dolu_raporu(self):
+        """503 denemesi de bütçenin model sayacına girer (çift sayılmaz); 429 alan model bütçede gün için dolu kalır
+        ve raporda 429 geldiği andaki sayaçla yazılır."""
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v")}
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "model_istek": {"gemini-3.8-flash": 14},
+                                      "model_dolu": {"gemini-3.8-flash": 14}})
+        self.gercek_gemini_ile([http_hata(503), gemini_yaniti], adet=1)
+        butce = self.oku("butce", {})
+        self.assertEqual(butce["model_istek"], {"gemini-3.8-flash": 14, "ana": 1, "yedek": 1})
+        self.assertEqual(butce["model_dolu"], {"gemini-3.8-flash": 14})
+        self.assertIn("gemini-3.8-flash: 14/20 (Google 429 verdi: bugün dolu; 429 geldiğinde sayaç 14/20)", self.rapor)
 
     def test_gunluk_toplam_20_istek_pencereler_arasinda_paylasilir(self):
         """Önceki pencereler 19 istek harcadıysa bu pencere 1 istek atar; 20'ye ulaşınca gün kapanır."""
@@ -1367,6 +1380,46 @@ class OkuyucuVeOrneklem(unittest.TestCase):
         self.assertIn("günlük sınırı", str(h.exception))
         self.assertEqual(gem.model_kalan(Y.OKUYUCU_MODEL), 500, "kontrol istekleri okuyucu hakkından düşmez")
 
+    def test_sayac_her_denemeyi_sayar_ve_aninda_kaydeder(self):
+        """Zaman aşımı, 503 ve 5xx denemeleri de günlük sayaca girer (Google hepsini sayar); her denemede kaydedilir."""
+        sayac, kayit = {"gemini-3.8-flash": 10}, []
+        gem = self.gemini([TimeoutError("timed out"), http_hata(503), http_hata(500), gemini_yaniti],
+                          gunluk_sayac=sayac, kaydet=lambda: kayit.append(dict(sayac)))
+        with self.assertRaises(Y.GeciciHata):
+            gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)   # 3.8 Flash zaman aşımı, Hydrogen 503
+        gem.oku("v", [{"bas": 30, "son": 120}])                                   # Lite: 500, sonra cevap
+        self.assertEqual(sayac, {"gemini-3.8-flash": 11, "gemini-4-hydrogen": 1, Y.OKUYUCU_MODEL: 2})
+        self.assertEqual(gem.model_istek, {"gemini-3.8-flash": 1, "gemini-4-hydrogen": 1, Y.OKUYUCU_MODEL: 2})
+        self.assertEqual(len(kayit), 4, "her deneme anında kaydedilir")
+
+    def test_429_modeli_gun_icin_dolu_isaretler_sayilmaz(self):
+        """Ayrıntısız (ya da günlük) 429: deneme sayılmaz, model o gün dolu, 429 anındaki sayaç saklanır; Hydrogen'e geçilir."""
+        sayac, dolu = {"gemini-3.8-flash": 14}, {}
+        gem = self.gemini([http_hata(429), gemini_yaniti, gemini_yaniti], gunluk_sayac=sayac, dolu_kaydi=dolu,
+                          model_hakki={"gemini-3.8-flash": 6, "gemini-4-hydrogen": 20, Y.OKUYUCU_MODEL: 500})
+        gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)
+        self.assertEqual(self.giden, ["gemini-3.8-flash", "gemini-4-hydrogen"])
+        self.assertEqual(sayac["gemini-3.8-flash"], 14, "Google'ın reddettiği istek sayılmaz")
+        self.assertEqual(dolu, {"gemini-3.8-flash": 14})
+        self.assertEqual(gem.model_kalan("gemini-3.8-flash"), 0)
+        gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)
+        self.assertEqual(self.giden[-1], "gemini-4-hydrogen", "dolu model bir daha denenmez")
+        # sonraki çalıştırma: dolu kaydı bütçeden gelir, model hiç denenmez
+        gem2 = self.gemini([gemini_yaniti], dolu_kaydi=dolu)
+        gem2.oku("v", [{"bas": 30, "son": 120}], modeller=gem2.kontrolcular)
+        self.assertEqual(self.giden, ["gemini-4-hydrogen"])
+
+    def test_dakikalik_429_bir_kez_beklenir_tekrarlarsa_dolu(self):
+        dakika = "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+        gem = self.gemini([http_hata(429, dakika), gemini_yaniti], dolu_kaydi={})
+        gem.oku("v", [{"bas": 30, "son": 120}])
+        self.assertEqual(self.giden, [Y.OKUYUCU_MODEL] * 2)
+        self.assertEqual(gem.gunluk_dolu, set())
+        gem = self.gemini([http_hata(429, dakika), http_hata(429, dakika)], dolu_kaydi={})
+        with self.assertRaises(Y.LimitDoldu):
+            gem.oku("v", [{"bas": 30, "son": 120}])
+        self.assertEqual(gem.gunluk_dolu, {Y.OKUYUCU_MODEL})
+
     def test_kontrol_modeli_503te_digerine_gecer(self):
         gem = self.gemini([http_hata(503), gemini_yaniti])
         gem.oku("v", [{"bas": 30, "son": 120}], modeller=gem.kontrolcular)
@@ -1648,8 +1701,9 @@ class KotaGunu(unittest.TestCase):
 class ModelliGemini(Y.Gemini):
     """Zincir mekanizmasının (ana -> yedek -> hafif) testleri için: calistir'in verdiği okuyucu zinciri ve kontrol
     modelleri yok sayılır (üretimdeki tek modelli okuyucu ayrıca test edilir: OkuyucuVeOrneklem)."""
-    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK, **_):
-        super().__init__(anahtar, model, istek_hakki)
+    def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK, gunluk_sayac=None, dolu_kaydi=None,
+                 kaydet=None, **_):
+        super().__init__(anahtar, model, istek_hakki, gunluk_sayac=gunluk_sayac, dolu_kaydi=dolu_kaydi, kaydet=kaydet)
 
     def _modeller(self):
         return ["ana", "yedek"], ["hafif"]
