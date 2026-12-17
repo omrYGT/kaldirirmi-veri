@@ -39,10 +39,11 @@ class SupabaseYoksa(unittest.TestCase):
         self.cpu_cikti = os.path.join(d, "cpu_sinirli.json")
         self.son = os.path.join(d, "kalibrasyon_ozeti_son.json")
         self.kararlar = os.path.join(d, "kalibrasyon_kararlari.json")
+        self.kilit = os.path.join(d, "kilit_sinirli.json")   # gerçek data/kilit_sinirli.json'a yazılmasın
 
     def calistir(self, getir):
         return TK.calistir(getir, YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
-                           bugun="2026-12-06", kararlar_cikti=self.kararlar)
+                           bugun="2026-12-06", kararlar_cikti=self.kararlar, kilit_cikti=self.kilit)
 
     def oku(self, yol):
         with open(yol, encoding="utf-8") as f:
@@ -85,7 +86,7 @@ class SupabaseYoksa(unittest.TestCase):
         self.calistir(lambda: [])
         once = open(self.son, "rb").read()
         TK.calistir(lambda: [], YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
-                    bugun="2026-12-09", kararlar_cikti=self.kararlar)
+                    bugun="2026-12-09", kararlar_cikti=self.kararlar, kilit_cikti=self.kilit)
         self.assertEqual(open(self.son, "rb").read(), once)
 
     def test_ulasilirsa_hesaplanir(self):
