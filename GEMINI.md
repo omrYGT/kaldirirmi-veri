@@ -10,6 +10,8 @@
 - Kullanıcıya açıkça sormadan dosya silme, git push, mağaza gönderimi ve Supabase migration çağrısı yapılmaz.
 - SEMA 1 yapısı bozulmaz; yeni alanlar yalnızca isteğe bağlı eklenir.
 - FPS motoru 3 kopya (Dart, Python, topluluk_kalibrasyon) her zaman eşitlik testiyle doğrulanır.
+- Testler `python arac/testleri_calistir.py` ile çalıştırılır: bütün test dosyalarını çalıştırır ve testlerden önce
+  ve sonra `git status`'un temiz olduğunu denetler (test repodaki bir veri dosyasını değiştirirse başarısız olur).
 
 > Not: Bu depoda gizli bilgi yoktur ve hiçbir zaman olmamalıdır. Supabase *publishable* anahtarı herkese açıktır.
 
