@@ -3,6 +3,366 @@
  "tarih": "2026-12-17",
  "haberler": [
   {
+   "id": "steam-1852363463729117",
+   "tur": "oyun",
+   "baslik": "FM Maç Günü Programı - 1. Sayı",
+   "ozet": "Herkese merhaba – ilk FM Maç Günü Programı’na hoş geldiniz! Bu, Sports Interactive Topluluk Ekibi’nin düzenli olarak yayınlayacağı makale dizisinin ilk sayısı. Size en son oyun ve stüdyo haberlerini aktaracak, perde arkasını ortaya çıkaracağız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729117",
+   "tarih": 1797509532,
+   "kaynak": "Football Manager 27",
+   "oyunId": 4530370,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://media.invisioncic.com/Msigames/monthly_2026_12/SocialWide(1).thumb.jpg.9d545023f2fae1503b41089612782538.jpg",
+   "diller": {
+    "en": {
+     "baslik": "The FM Matchday Programme - Edition #1",
+     "ozet": "Hey everyone – welcome to the first FM Matchday Programme! This is the debut edition of a recurring series of articles from the Sports Interactive Community Team. We'll bring you the latest game and studio news, peel back the…"
+    },
+    "tr": {
+     "baslik": "FM Maç Günü Programı - 1. Sayı",
+     "ozet": "Herkese merhaba – ilk FM Maç Günü Programı’na hoş geldiniz! Bu, Sports Interactive Topluluk Ekibi’nin düzenli olarak yayınlayacağı makale dizisinin ilk sayısı. Size en son oyun ve stüdyo haberlerini aktaracak, perde arkasını ortaya çıkaracağız…"
+    },
+    "es": {
+     "baslik": "El programa de la jornada de la FM - Edición n.º 1",
+     "ozet": "Hola a todos: ¡bienvenidos al primer «FM Matchday Programme»! Esta es la primera entrega de una serie de artículos periódicos del equipo de la comunidad de Sports Interactive. Os traeremos las últimas noticias sobre el juego y el estudio, y desvelaremos los entresijos de…"
+    },
+    "pt": {
+     "baslik": "O Programa do Dia de Jogo da FM – Edição nº 1",
+     "ozet": "Olá a todos – sejam bem-vindos ao primeiro “FM Matchday Programme”! Esta é a edição de estreia de uma série recorrente de artigos da Equipe da Comunidade da Sports Interactive. Vamos trazer a vocês as últimas notícias sobre o jogo e o estúdio, revelar os bastidores…"
+    },
+    "de": {
+     "baslik": "Das FM-Spieltagsprogramm – Ausgabe Nr. 1",
+     "ozet": "Hallo zusammen – willkommen zum ersten FM-Matchday-Programm! Dies ist die erste Ausgabe einer regelmäßigen Artikelserie des Sports Interactive Community-Teams. Wir versorgen euch mit den neuesten Nachrichten zum Spiel und aus dem Studio und geben euch einen Einblick in die…"
+    },
+    "fr": {
+     "baslik": "Le programme du match de la FM - Numéro 1",
+     "ozet": "Salut à tous ! Bienvenue dans le tout premier numéro du « FM Matchday Programme » ! Il s'agit du premier volet d'une série d'articles réguliers rédigés par l'équipe communautaire de Sports Interactive. Nous vous présenterons les dernières actualités concernant le jeu et le studio, et nous vous dévoilerons les coulisses…"
+    },
+    "ru": {
+     "baslik": "Программа матча FM — Выпуск № 1",
+     "ozet": "Привет всем — добро пожаловать в первый выпуск «FM Matchday Programme»! Это дебютный выпуск новой серии статей от команды сообщества Sports Interactive. Мы будем знакомить вас с последними новостями об игре и студии, раскрывать…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463728956",
+   "tur": "oyun",
+   "baslik": "Sürüm 2.07.03 Güncelleme Notları",
+   "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728956",
+   "tarih": 1797507389,
+   "kaynak": "Crimson Desert",
+   "oyunId": 3321460,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1795743151",
+   "diller": {
+    "en": {
+     "baslik": "Patch Notes Version 2.07.03",
+     "ozet": "Fellow Greymanes, Here are the fixes and improvements that have been added this patch. Update Schedule The patch is rolling out across all platforms. Please refer to the Update section below to see the state of the patch for each…"
+    },
+    "tr": {
+     "baslik": "Sürüm 2.07.03 Güncelleme Notları",
+     "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización, versión 2.07.03",
+     "ozet": "Estimados Greymanes: A continuación os presentamos las correcciones y mejoras que se han incorporado en este parche. Calendario de actualizaciones: El parche se está implementando en todas las plataformas. Consultad la sección «Actualizaciones» más abajo para ver el estado del parche en cada una de ellas…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização – Versão 2.07.03",
+     "ozet": "Caros Greymanes, aqui estão as correções e melhorias que foram adicionadas nesta atualização. Cronograma de atualização: A atualização está sendo lançada em todas as plataformas. Consulte a seção “Atualização” abaixo para verificar o status da atualização em cada…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise Version 2.07.03",
+     "ozet": "Liebe Greyman-Fans, hier sind die Fehlerbehebungen und Verbesserungen, die mit diesem Patch hinzugefügt wurden. Zeitplan für das Update Der Patch wird derzeit auf allen Plattformen ausgerollt. Im Abschnitt „Update“ weiter unten findet ihr den aktuellen Stand des Patches für die einzelnen…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour - Version 2.07.03",
+     "ozet": "Chers Greymanes, voici les corrections et améliorations apportées par ce patch. Calendrier de mise à jour Le patch est en cours de déploiement sur toutes les plateformes. Veuillez consulter la section « Mise à jour » ci-dessous pour connaître l'état d'avancement du patch sur chacune d'entre elles…"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении версии 2.07.03",
+     "ozet": "Дорогие Греймены! Ниже приведены исправления и улучшения, добавленные в этом обновлении. График обновлений Обновление постепенно распространяется на все платформы. Пожалуйста, ознакомьтесь с разделом «Обновления» ниже, чтобы узнать о статусе обновления для каждой…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463728907",
+   "tur": "oyun",
+   "baslik": "Yılın Takımı'na oy verin",
+   "ozet": "Son on iki ayda futbolda en iyiler hakkında görüşünüzü belirtin. EA SPORTS FC™ 27 Yılın Takımı için taraftar oylamasına hemen katılın. TOTY OYLAMASI",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728907",
+   "tarih": 1797506618,
+   "kaynak": "EA SPORTS FC 27",
+   "oyunId": 4080220,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1793610006",
+   "diller": {
+    "en": {
+     "baslik": "Vote for your Team of the Year",
+     "ozet": "Have your say on the best in football over the last twelve months. Join the fans’ vote for the EA SPORTS FC™ 27 Team of the Year now. TOTY VOTE"
+    },
+    "tr": {
+     "baslik": "Yılın Takımı'na oy verin",
+     "ozet": "Son on iki ayda futbolda en iyiler hakkında görüşünüzü belirtin. EA SPORTS FC™ 27 Yılın Takımı için taraftar oylamasına hemen katılın. TOTY OYLAMASI"
+    },
+    "es": {
+     "baslik": "Vota por tu equipo del año",
+     "ozet": "Da tu opinión sobre lo mejor del fútbol de los últimos doce meses. Participa ya en la votación de los aficionados para elegir el Equipo del Año de EA SPORTS FC™ 27. VOTACIÓN DEL EQUIPO DEL AÑO"
+    },
+    "pt": {
+     "baslik": "Vote na sua equipe do ano",
+     "ozet": "Dê sua opinião sobre o que de melhor aconteceu no futebol nos últimos doze meses. Participe agora da votação dos torcedores para a Seleção do Ano do EA SPORTS FC™ 27. VOTAÇÃO NA SELEÇÃO DO ANO"
+    },
+    "de": {
+     "baslik": "Stimmen Sie für Ihre Mannschaft des Jahres ab",
+     "ozet": "Sagen Sie Ihre Meinung zu den besten Leistungen im Fußball der letzten zwölf Monate. Nehmen Sie jetzt an der Fan-Abstimmung für das EA SPORTS FC™ 27-Team des Jahres teil. TOTY-ABSTIMMUNG"
+    },
+    "fr": {
+     "baslik": "Votez pour votre équipe de l'année",
+     "ozet": "Donnez votre avis sur les meilleurs moments du football de ces douze derniers mois. Participez dès maintenant au vote des supporters pour élire l’Équipe de l’année EA SPORTS FC™ 27. VOTE TOTY"
+    },
+    "ru": {
+     "baslik": "Проголосуйте за свою команду года",
+     "ozet": "Выскажите своё мнение о лучших событиях в футболе за последние двенадцать месяцев. Присоединяйтесь к голосованию болельщиков за «Команду года» EA SPORTS FC™ 27 прямо сейчас. ГОЛОСОВАНИЕ ЗА КОМАНДУ ГОДА"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463728866",
+   "tur": "oyun",
+   "baslik": "War Thunder’da Oyun İçi Kış İndirimi!",
+   "ozet": "Kış tatili kapıda ve beraberinde bolca boş zaman getiriyor! Bu zamanı War Thunder’da geçirmeyi planlıyorsanız, yeni premium araçlar, kullanışlı sarf malzemeleri ve bir Premium Hesap’ın işinize yarayacağından emin olabilirsiniz; hepsi de…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728866",
+   "tarih": 1797505774,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/f20d225efdac38c39222aec8fe78625b744e9f5d.png",
+   "diller": {
+    "en": {
+     "baslik": "The In-Game Winter Sale in War Thunder!",
+     "ozet": "The winter holidays are just around the corner, bringing plenty of free time! If you’re planning to spend it in War Thunder, you’ll surely find some new premium vehicles, useful consumables, and a Premium Account handy, all of…"
+    },
+    "tr": {
+     "baslik": "War Thunder’da Oyun İçi Kış İndirimi!",
+     "ozet": "Kış tatili kapıda ve beraberinde bolca boş zaman getiriyor! Bu zamanı War Thunder’da geçirmeyi planlıyorsanız, yeni premium araçlar, kullanışlı sarf malzemeleri ve bir Premium Hesap’ın işinize yarayacağından emin olabilirsiniz; hepsi de…"
+    },
+    "es": {
+     "baslik": "¡Las rebajas de invierno dentro del juego en War Thunder!",
+     "ozet": "¡Las vacaciones de invierno están a la vuelta de la esquina y traen consigo mucho tiempo libre! Si tienes pensado pasarlas en War Thunder, seguro que te vendrán bien algunos vehículos premium nuevos, consumibles útiles y una cuenta premium, todo ello…"
+    },
+    "pt": {
+     "baslik": "A Promoção de Inverno no Jogo do War Thunder!",
+     "ozet": "As férias de inverno estão chegando, trazendo muito tempo livre! Se você planeja aproveitá-las no War Thunder, com certeza vai achar úteis alguns novos veículos premium, consumíveis úteis e uma Conta Premium, tudo isso…"
+    },
+    "de": {
+     "baslik": "Der Winter-Sale im Spiel „War Thunder“!",
+     "ozet": "Die Winterferien stehen vor der Tür und bringen jede Menge Freizeit mit sich! Wenn ihr vorhabt, diese Zeit in War Thunder zu verbringen, werden euch sicherlich einige neue Premium-Fahrzeuge, nützliche Verbrauchsmaterialien und ein Premium-Account zugute kommen – all das…"
+    },
+    "fr": {
+     "baslik": "Les soldes d'hiver dans le jeu War Thunder !",
+     "ozet": "Les vacances d'hiver approchent à grands pas, et avec elles, beaucoup de temps libre ! Si vous comptez les passer sur War Thunder, vous trouverez certainement utiles de nouveaux véhicules premium, des consommables pratiques et un compte Premium, le tout…"
+    },
+    "ru": {
+     "baslik": "Зимняя распродажа в игре War Thunder!",
+     "ozet": "Зимние каникулы уже не за горами, а значит, у вас появится много свободного времени! Если вы планируете провести его в War Thunder, вам наверняка пригодятся новые премиум-техники, полезные расходные материалы и премиум-аккаунт — всё это…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463728820",
+   "tur": "oyun",
+   "baslik": "Kış ödülleri gelmeye devam ediyor! AZ3 - Supercritical, sınırlı bir süre için açılıyor.",
+   "ozet": "Merhaba, Oyuncular: 17 Aralık’ta kesintiye neden olmayacak bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728820",
+   "tarih": 1797505208,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/e9d3aa8403267d25c605b622df5b503150e4c7f5.png",
+   "diller": {
+    "en": {
+     "baslik": "Winter rewards keep coming! AZ3 - Supercritical opens for a limited time.",
+     "ozet": "Hello, Operators: We'll be rolling out an update on 12/17 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the…"
+    },
+    "tr": {
+     "baslik": "Kış ödülleri gelmeye devam ediyor! AZ3 - Supercritical, sınırlı bir süre için açılıyor.",
+     "ozet": "Merhaba, Oyuncular: 17 Aralık’ta kesintiye neden olmayacak bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…"
+    },
+    "es": {
+     "baslik": "¡Las recompensas de invierno no dejan de llegar! AZ3 - Supercritical abre sus puertas por tiempo limitado.",
+     "ozet": "Hola, operadores: El 17 de diciembre lanzaremos una actualización sin tiempo de inactividad. La jugabilidad y el emparejamiento no se verán afectados durante la actualización. Si experimentáis algún problema tras la actualización, reiniciad el juego para completar la…"
+    },
+    "pt": {
+     "baslik": "As recompensas de inverno não param de chegar! AZ3 - Supercritical está disponível por tempo limitado.",
+     "ozet": "Olá, jogadores: Estaremos lançando uma atualização no dia 17/12, sem tempo de inatividade. A jogabilidade e o emparelhamento não serão afetados durante a atualização. Se você encontrar algum problema após a atualização, reinicie o jogo para concluir o…"
+    },
+    "de": {
+     "baslik": "Die Winter-Belohnungen gehen weiter! AZ3 – „Supercritical“ ist für begrenzte Zeit verfügbar.",
+     "ozet": "Hallo, liebe Spieler: Am 17.12. werden wir ein Update ohne Ausfallzeiten veröffentlichen. Das Gameplay und das Matchmaking werden während des Updates nicht beeinträchtigt. Sollten nach dem Update Probleme auftreten, startet das Spiel bitte neu, um den Vorgang abzuschließen…"
+    },
+    "fr": {
+     "baslik": "Les récompenses d'hiver s'enchaînent ! AZ3 - Supercritical est disponible pour une durée limitée.",
+     "ozet": "Bonjour à tous les opérateurs : nous allons déployer une mise à jour le 17 décembre sans interruption de service. Le gameplay et le matchmaking ne seront pas affectés pendant la mise à jour. Si vous rencontrez des problèmes après la mise à jour, veuillez redémarrer le jeu pour terminer la…"
+    },
+    "ru": {
+     "baslik": "Зимние подарки продолжают поступать! AZ3 — «Supercritical» открывается на ограниченный срок.",
+     "ozet": "Здравствуйте, игроки! 17 декабря мы проведем обновление без остановки серверов. В ходе обновления игровой процесс и подбор игроков не будут нарушены. Если после обновления у вас возникнут какие-либо проблемы, пожалуйста, перезапустите игру, чтобы завершить…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463728594",
+   "tur": "oyun",
+   "baslik": "12.8.0 Güncellemesi",
+   "ozet": "Bayram sezonu hâlâ tüm hızıyla devam ediyor ve bununla birlikte yeni bir Mağaza, ücretsiz bir paket ve bazı dengeleme değişiklikleri de geliyor! Bir sonraki istemci güncellememiz 12.11 tarihinde yayınlanacak ve uzun bir hata düzeltme listesi ile küçük çaplı bir dengeleme getirecek. Ne zaman…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728594",
+   "tarih": 1797501673,
+   "kaynak": "THE FINALS",
+   "oyunId": 2073850,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/b54694ed5a2b9063d56f1a2c0d2ce4ac588a1eb0.png",
+   "diller": {
+    "en": {
+     "baslik": "Update 12.8.0",
+     "ozet": "The festive season is still going full blast and with it, a new Store alongside a free bundle and some balance changes! Our next client update will land on 12.11, bringing a long list of bug-fixes and a small balance pass. When…"
+    },
+    "tr": {
+     "baslik": "12.8.0 Güncellemesi",
+     "ozet": "Bayram sezonu hâlâ tüm hızıyla devam ediyor ve bununla birlikte yeni bir Mağaza, ücretsiz bir paket ve bazı dengeleme değişiklikleri de geliyor! Bir sonraki istemci güncellememiz 12.11 tarihinde yayınlanacak ve uzun bir hata düzeltme listesi ile küçük çaplı bir dengeleme getirecek. Ne zaman…"
+    },
+    "es": {
+     "baslik": "Actualización 12.8.0",
+     "ozet": "La temporada festiva sigue en pleno apogeo y, con ella, ¡una nueva tienda, un paquete gratuito y algunos ajustes de equilibrio! Nuestra próxima actualización del cliente llegará el 12 de noviembre, con una larga lista de correcciones de errores y unos pequeños ajustes de equilibrio. Cuando…"
+    },
+    "pt": {
+     "baslik": "Atualização 12.8.0",
+     "ozet": "A época festiva continua a todo vapor e, com ela, uma nova Loja, além de um pacote gratuito e alguns ajustes de equilíbrio! Nossa próxima atualização do cliente será lançada no dia 12/11, trazendo uma longa lista de correções de bugs e um pequeno ajuste de equilíbrio. Quando…"
+    },
+    "de": {
+     "baslik": "Update 12.8.0",
+     "ozet": "Die Festtage sind noch in vollem Gange – und mit ihnen gibt es einen neuen Shop, ein kostenloses Bundle und einige Anpassungen am Spielgleichgewicht! Unser nächstes Client-Update erscheint am 12.11. und bringt eine lange Liste von Fehlerbehebungen sowie eine kleine Anpassung am Spielgleichgewicht mit sich. Wenn…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 12.8.0",
+     "ozet": "Les fêtes battent toujours leur plein et, pour l'occasion, nous vous proposons une nouvelle boutique, un pack gratuit et quelques ajustements d'équilibrage ! Notre prochaine mise à jour client sera disponible le 12 novembre et apportera une longue liste de corrections de bugs ainsi qu'un petit ajustement d'équilibrage. Quand…"
+    },
+    "ru": {
+     "baslik": "Обновление 12.8.0",
+     "ozet": "Праздничный сезон по-прежнему в самом разгаре, и вместе с ним появился новый магазин, бесплатный набор предметов и некоторые изменения в балансе! Следующее обновление клиента выйдет 12 ноября и принесет с собой длинный список исправлений ошибок и небольшую доработку баланса. Когда…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463728198",
+   "tur": "oyun",
+   "baslik": "Delta Force | Aurora Sezonu Streamer Rumble",
+   "ozet": "Değerli Operatörler, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF ve Gingy, Delta Force Streamer Rumble’da kaptanlık görevini üstleniyor. Canlı oyuncu açık artırmasında takım arkadaşları için teklif verdiklerini, hayallerindeki kadroları oluşturduklarını ve şunun için mücadele ettiklerini izleyin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728198",
+   "tarih": 1797494460,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/5caa45acc288f84dbc5e1931b4ac6f679fabeae4.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Delta Force | Season Aurora Streamer Rumble",
+     "ozet": "Dear Operators, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF and Gingy are stepping up as captains in Delta Force Streamer Rumble. Watch them bid for teammates in a live player auction, build their dream squads and battle for…"
+    },
+    "tr": {
+     "baslik": "Delta Force | Aurora Sezonu Streamer Rumble",
+     "ozet": "Değerli Operatörler, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF ve Gingy, Delta Force Streamer Rumble’da kaptanlık görevini üstleniyor. Canlı oyuncu açık artırmasında takım arkadaşları için teklif verdiklerini, hayallerindeki kadroları oluşturduklarını ve şunun için mücadele ettiklerini izleyin…"
+    },
+    "es": {
+     "baslik": "Delta Force | Temporada «Aurora» — Rumble de streamers",
+     "ozet": "Estimados operadores: NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF y Gingy se han convertido en capitanes del Delta Force Streamer Rumble. No os perdáis cómo pujan por sus compañeros de equipo en una subasta de jugadores en directo, forman sus equipos de ensueño y luchan por…"
+    },
+    "pt": {
+     "baslik": "Delta Force | Temporada Aurora: Rumble dos Streamers",
+     "ozet": "Prezados Operadores, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF e Gingy assumirão o papel de capitães no Delta Force Streamer Rumble. Acompanhem-nos enquanto disputam companheiros de equipe em um leilão ao vivo, montam seus times dos sonhos e lutam por…"
+    },
+    "de": {
+     "baslik": "Delta Force | Saison „Aurora“ – Streamer Rumble",
+     "ozet": "Liebe Streamer, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF und Gingy treten beim „Delta Force Streamer Rumble“ als Kapitäne an. Seht zu, wie sie bei einer Live-Spielerauktion um Teamkollegen bieten, ihre Traumteams zusammenstellen und um … kämpfen."
+    },
+    "fr": {
+     "baslik": "Delta Force | Saison Aurora : Rumble des streamers",
+     "ozet": "Chers streamers, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF et Gingy endossent le rôle de capitaines dans le « Delta Force Streamer Rumble ». Suivez-les alors qu’ils enchérissent pour recruter leurs coéquipiers lors d’une vente aux enchères en direct, qu’ils constituent leurs équipes de rêve et qu’ils s’affrontent pour…"
+    },
+    "ru": {
+     "baslik": "Delta Force | Сезон «Аврора»: Rumble со стримерами",
+     "ozet": "Уважаемые операторы! NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF и Gingy выступят в роли капитанов в турнире «Delta Force Streamer Rumble». Следите за тем, как они будут выкупать товарищей по команде на живом аукционе игроков, формировать свои команды мечты и сражаться за…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463728175",
+   "tur": "oyun",
+   "baslik": "Marvel Rivals Sürüm 20261217 Yama Notları",
+   "ozet": "Selamlar, Rakipler! 17 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Kaptan…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728175",
+   "tarih": 1797494014,
+   "kaynak": "Marvel Rivals",
+   "oyunId": 2767030,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://r.res.easebar.com/pic/20261216/b3981225-cd8a-4227-9b0e-82c9b1508a7b.png",
+   "diller": {
+    "en": {
+     "baslik": "Marvel Rivals Version 20261217 Patch Notes",
+     "ozet": "Greetings, Rivals! We're thrilled to announce the upcoming patch drops on December 17th, 2026, at 09 : 00 : 00 (UTC)! No server downtime; just patch and play! Here's what's coming your way: All-New Content New In Store - Captain…"
+    },
+    "tr": {
+     "baslik": "Marvel Rivals Sürüm 20261217 Yama Notları",
+     "ozet": "Selamlar, Rakipler! 17 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Kaptan…"
+    },
+    "es": {
+     "baslik": "Notas del parche de Marvel Rivals, versión 20261217",
+     "ozet": "¡Hola, rivales! ¡Estamos encantados de anunciar que la próxima actualización se lanzará el 17 de diciembre de 2026 a las 09:00:00 (UTC)! No habrá interrupción del servicio; ¡solo tendrás que actualizar y jugar! Esto es lo que te espera: Contenido totalmente nuevo. Novedades en la tienda: Capitán…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização do Marvel Rivals, versão 20261217",
+     "ozet": "Olá, rivais! Estamos muito animados em anunciar que a próxima atualização será lançada em 17 de dezembro de 2026, às 09:00:00 (UTC)! Sem interrupção nos servidores; basta atualizar e jogar! Veja o que está por vir: Conteúdo totalmente novo Novidades na loja – Capitão…"
+    },
+    "de": {
+     "baslik": "Marvel Rivals Version 20261217 – Patch-Hinweise",
+     "ozet": "Hallo, Rivalen! Wir freuen uns riesig, euch mitteilen zu können, dass der nächste Patch am 17. Dezember 2026 um 09:00:00 Uhr (UTC) erscheint! Keine Serverausfälle – einfach patchen und loslegen! Das erwartet euch: Brandneue Inhalte Neu im Shop – Captain…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261217",
+     "ozet": "Bonjour à tous, rivaux ! Nous sommes ravis de vous annoncer la sortie prochaine d'une mise à jour le 17 décembre 2026 à 09 h 00 min 00 s (UTC) ! Pas d'interruption de service : installez la mise à jour et jouez ! Voici ce qui vous attend : Du contenu inédit Nouveautés dans la boutique - Capitaine…"
+    },
+    "ru": {
+     "baslik": "Marvel Rivals, версия 20261217: список изменений",
+     "ozet": "Привет, соперники! Мы рады объявить о выходе нового обновления 17 декабря 2026 года в 09:00:00 (UTC)! Серверы не будут отключаться — просто установите обновление и играйте! Вот что вас ждёт: Совершенно новый контент Новинки в магазине — Капитан…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463727877",
    "tur": "oyun",
    "baslik": "[Geliştiricinin Notu] Yıl Sonu Yol Haritası Güncellemesi",
@@ -5027,364 +5387,6 @@
    },
    "ceviri": true,
    "detay": false
-  },
-  {
-   "id": "steam-1851095567593100",
-   "tur": "oyun",
-   "baslik": "Kış Harikalar Diyarı’na hoş geldiniz",
-   "ozet": "Winter Wanderland’e hoş geldiniz! Winter Wanderland sırasında Hudson’ın yerine geçin. Karlı tatil günleri şehir merkezine ulaştığında, Hudson’a neşe yaymasında ve topluluğu için iyilikler yapmasında yardım edin; bu süreçte ödüller kazanın. Sıcak giyinip…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593100",
-   "tarih": 1796765925,
-   "kaynak": "Overwatch 2",
-   "oyunId": 2357570,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/44392706/4684038f5c7df340239e40affbc9b9aab76dea77.png",
-   "diller": {
-    "en": {
-     "baslik": "Welcome to Winter Wanderland",
-     "ozet": "Welcome to Winter Wanderland Step into Hudson's shoes during Winter Wanderland. As the snowy holidays arrive in midtown, help Hudson spread joy and do good deeds for his community, and earn rewards along the way. Bundle up for a…"
-    },
-    "tr": {
-     "baslik": "Kış Harikalar Diyarı’na hoş geldiniz",
-     "ozet": "Winter Wanderland’e hoş geldiniz! Winter Wanderland sırasında Hudson’ın yerine geçin. Karlı tatil günleri şehir merkezine ulaştığında, Hudson’a neşe yaymasında ve topluluğu için iyilikler yapmasında yardım edin; bu süreçte ödüller kazanın. Sıcak giyinip…"
-    },
-    "es": {
-     "baslik": "Bienvenidos a Winter Wanderland",
-     "ozet": "Bienvenido a «Winter Wanderland». Ponte en la piel de Hudson durante «Winter Wanderland». Ahora que llegan las fiestas navideñas nevadas al centro de la ciudad, ayuda a Hudson a repartir alegría y a hacer buenas obras por su comunidad, y gana recompensas por el camino. Abrígate bien para una…"
-    },
-    "pt": {
-     "baslik": "Bem-vindo ao País das Maravilhas do Inverno",
-     "ozet": "Bem-vindo ao Winter Wanderland. Entre na pele de Hudson durante o Winter Wanderland. À medida que as festas de fim de ano nevadas chegam ao centro da cidade, ajude Hudson a espalhar alegria e praticar boas ações pela comunidade, ganhando recompensas ao longo do caminho. Agasalhe-se bem para uma…"
-    },
-    "de": {
-     "baslik": "Willkommen im Winter-Wunderland",
-     "ozet": "Willkommen bei „Winter Wanderland“! Schlüpfe während „Winter Wanderland“ in Hudsons Rolle. Wenn die verschneiten Feiertage in Midtown Einzug halten, hilf Hudson dabei, Freude zu verbreiten und Gutes für seine Gemeinde zu tun – und verdiene dir dabei Belohnungen. Zieh dich warm an für ein…"
-    },
-    "fr": {
-     "baslik": "Bienvenue au Pays des merveilles hivernales",
-     "ozet": "Bienvenue à Winter Wanderland ! Mettez-vous dans la peau d'Hudson pendant Winter Wanderland. Alors que les fêtes de fin d'année enneigées s'installent dans le centre-ville, aidez Hudson à répandre la joie et à faire de bonnes actions pour sa communauté, tout en gagnant des récompenses au fil de l'aventure. Couvrez-vous bien pour une…"
-    },
-    "ru": {
-     "baslik": "Добро пожаловать в «Зимнюю страну чудес»",
-     "ozet": "Добро пожаловать в «Зимнюю страну чудес»! Во время мероприятия «Зимняя страна чудес» почувствуйте себя на месте Хадсона. Когда в центре города наступают снежные праздники, помогите Хадсону дарить радость и совершать добрые дела для своего сообщества, а заодно зарабатывайте награды. Укутайтесь потеплее, чтобы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567593097",
-   "tur": "oyun",
-   "baslik": "Karanlıkta Bir Atış | Hudson Hero Fragmanı",
-   "ozet": "Karanlıkta Bir Atış | Hudson Kahraman Fragmanı Null Sector istilası geride kalmış olabilir, ancak Omniclere verdiği zarar hâlâ devam ediyor. En yeni Kahraman Fragmanımızda, Hudson’a katılarak kayıp ortağı Rigby’nin olayını irdelemesine eşlik edin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593097",
-   "tarih": 1796765882,
-   "kaynak": "Overwatch 2",
-   "oyunId": 2357570,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/5c208b2699cd38ed6125d039be388fa744db54a4/header_alt_assets_23.jpg?t=1793732501",
-   "diller": {
-    "en": {
-     "baslik": "Shot in the Dark | Hudson Hero Trailer",
-     "ozet": "Shot in the Dark | Hudson Hero Trailer The Null Sector invasion may be behind us, but the harm it caused Omnics still lingers on. Join Hudson as he reflects on the case of his missing partner, Rigby, in our newest Hero Trailer…"
-    },
-    "tr": {
-     "baslik": "Karanlıkta Bir Atış | Hudson Hero Fragmanı",
-     "ozet": "Karanlıkta Bir Atış | Hudson Kahraman Fragmanı Null Sector istilası geride kalmış olabilir, ancak Omniclere verdiği zarar hâlâ devam ediyor. En yeni Kahraman Fragmanımızda, Hudson’a katılarak kayıp ortağı Rigby’nin olayını irdelemesine eşlik edin…"
-    },
-    "es": {
-     "baslik": "«Shot in the Dark» | Tráiler de «Hudson Hero»",
-     "ozet": "Shot in the Dark | Tráiler del héroe Hudson Puede que la invasión de Null Sector ya haya quedado atrás, pero el daño que causó a los Omnics aún persiste. Acompaña a Hudson mientras reflexiona sobre el caso de la desaparición de su compañero, Rigby, en nuestro nuevo tráiler del héroe…"
-    },
-    "pt": {
-     "baslik": "Shot in the Dark | Trailer de Hudson Hero",
-     "ozet": "Shot in the Dark | Trailer do Herói Hudson A invasão do Null Sector pode ter ficado para trás, mas os danos que causou aos Omnics ainda perduram. Acompanhe Hudson enquanto ele reflete sobre o caso do desaparecimento de seu parceiro, Rigby, em nosso mais novo trailer de herói…"
-    },
-    "de": {
-     "baslik": "„Shot in the Dark“ | Trailer zu „Hudson Hero“",
-     "ozet": "„Shot in the Dark“ | Hudson-Helden-Trailer Die Invasion des Null-Sektors mag zwar hinter uns liegen, doch die Folgen für die Omnics sind noch immer spürbar. Begleite Hudson in unserem neuesten Helden-Trailer, während er über den Fall seines vermissten Partners Rigby nachdenkt …"
-    },
-    "fr": {
-     "baslik": "Shot in the Dark | Bande-annonce de « Hudson Hero »",
-     "ozet": "Shot in the Dark | Bande-annonce du héros Hudson L'invasion du Secteur Null est peut-être derrière nous, mais les ravages qu'elle a causés aux Omnics persistent encore. Rejoignez Hudson alors qu'il revient sur la disparition de son partenaire, Rigby, dans notre toute nouvelle bande-annonce de héros…"
-    },
-    "ru": {
-     "baslik": "«Выстрел в темноте» | Трейлер фильма «Герой Хадсона»",
-     "ozet": "«Выстрел в темноте» | Трейлер героя Хадсона Вторжение «Нулл Сектор» может и осталось позади, но последствия, которые оно нанесло Омникам, до сих пор дают о себе знать. Присоединяйтесь к Хадсону, который размышляет о деле своего пропавшего напарника Ригби, в нашем новом трейлере героя…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567593082",
-   "tur": "oyun",
-   "baslik": "Apex Legends™: Kış Ekspresi Etkinliği",
-   "ozet": "Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o şenlikli treni koruyun. 3 takım biniyor, sadece 1’i iniyor. Oyuna başlamadan önce herhangi bir Efsane karakteri ve 5 ekipman setinden birini seçin. Saldıran 2 takım…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593082",
-   "tarih": 1796765367,
-   "kaynak": "Apex Legends",
-   "oyunId": 1172470,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Apex Legends™: Winter Express Event",
-     "ozet": "Fight to take the train from the defending squad, or hold that festive train like your life depends on it. 3 squads get on, only 1 gets off Take your pick from any Legend and one of 5 loadouts before you spawn. The 2 attacking…"
-    },
-    "tr": {
-     "baslik": "Apex Legends™: Kış Ekspresi Etkinliği",
-     "ozet": "Savunan takımdan treni ele geçirmek için savaşın ya da hayatınız buna bağlıymış gibi o şenlikli treni koruyun. 3 takım biniyor, sadece 1’i iniyor. Oyuna başlamadan önce herhangi bir Efsane karakteri ve 5 ekipman setinden birini seçin. Saldıran 2 takım…"
-    },
-    "es": {
-     "baslik": "Apex Legends™: Evento «Winter Express»",
-     "ozet": "Lucha por arrebatarle el tren al equipo defensor o defiende ese tren festivo como si tu vida dependiera de ello. Tres equipos suben, solo uno baja. Elige cualquier leyenda y uno de los cinco equipamientos antes de reaparecer. Los dos equipos atacantes…"
-    },
-    "pt": {
-     "baslik": "Apex Legends™: Evento Winter Express",
-     "ozet": "Lute para tomar o trem das mãos do esquadrão defensor ou defenda esse trem festivo como se sua vida dependesse disso. Três esquadrões entram, só um sai. Escolha qualquer Lenda e um dos cinco conjuntos de equipamentos antes de reaparecer. Os dois atacantes…"
-    },
-    "de": {
-     "baslik": "Apex Legends™: „Winter Express“-Event",
-     "ozet": "Kämpft darum, den Zug von der verteidigenden Truppe zu erobern, oder verteidigt diesen festlichen Zug, als ginge es um euer Leben. 3 Trupps steigen ein, nur 1 steigt aus. Wählt vor eurem Spawn eine beliebige Legende und eine von 5 Ausrüstungskombinationen aus. Die 2 angreifenden…"
-    },
-    "fr": {
-     "baslik": "Apex Legends™ : Événement « Winter Express »",
-     "ozet": "Battez-vous pour s'emparer du train aux mains de l'équipe en défense, ou défendez ce train festif comme si votre vie en dépendait. 3 équipes montent à bord, une seule en descend. Choisissez n'importe quelle Légende et l'un des 5 équipements avant votre apparition. Les 2 équipes attaquantes…"
-    },
-    "ru": {
-     "baslik": "Apex Legends™: Событие «Зимний экспресс»",
-     "ozet": "Сражайтесь, чтобы отбить поезд у обороняющейся команды, или защищайте этот праздничный поезд, как будто от этого зависит ваша жизнь. 3 команды садятся в поезд, но выйти из него удастся только одной. Перед появлением на поле боя выберите любую Легенду и один из 5 наборов снаряжения. Две атакующие…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567592272",
-   "tur": "oyun",
-   "baslik": "PGL Singapur Major’da Playofflar",
-   "ozet": "PGL Major Singapur 2026’nın Playoff’ları başlıyor ve sekiz takım, Major Şampiyonluğu için mücadele etmek üzere Singapur Kapalı Stadyumu’na yükseldi. III. Aşama’da FURIA ve FUT, 3-0’lık skorla kusursuz bir performans sergileyerek bir üst tura yükseldi. G2…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272",
-   "tarih": 1796750502,
-   "kaynak": "Counter-Strike 2",
-   "oyunId": 730,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.fastly.steamstatic.com/images/3381077/337a1000a0f1527221309a0505207d3b464f07de.png",
-   "diller": {
-    "en": {
-     "baslik": "Playoffs at the PGL Singapore Major",
-     "ozet": "The Playoffs of the PGL Major Singapore 2026 are upon us, and eight teams have advanced to Singapore Indoor Stadium to compete for a Major Championship. In Stage III, FURIA and FUT advanced with perfect records, finishing 3-0. G2…"
-    },
-    "tr": {
-     "baslik": "PGL Singapur Major’da Playofflar",
-     "ozet": "PGL Major Singapur 2026’nın Playoff’ları başlıyor ve sekiz takım, Major Şampiyonluğu için mücadele etmek üzere Singapur Kapalı Stadyumu’na yükseldi. III. Aşama’da FURIA ve FUT, 3-0’lık skorla kusursuz bir performans sergileyerek bir üst tura yükseldi. G2…"
-    },
-    "es": {
-     "baslik": "Fases eliminatorias del PGL Singapore Major",
-     "ozet": "Ya están aquí las eliminatorias del PGL Major Singapur 2026, y ocho equipos se han clasificado para disputar el título del Major en el Singapore Indoor Stadium. En la Fase III, FURIA y FUT se clasificaron con un balance perfecto, tras terminar con un 3-0. G2…"
-    },
-    "pt": {
-     "baslik": "Fases eliminatórias do PGL Singapore Major",
-     "ozet": "As eliminatórias do PGL Major Cingapura 2026 estão prestes a começar, e oito equipes se classificaram para o Singapore Indoor Stadium para disputar o título do Major. Na Fase III, a FURIA e a FUT avançaram com campanhas perfeitas, terminando com 3 a 0. A G2…"
-    },
-    "de": {
-     "baslik": "Playoffs beim PGL Singapore Major",
-     "ozet": "Die Playoffs des PGL Major Singapore 2026 stehen vor der Tür, und acht Teams haben sich für das Singapore Indoor Stadium qualifiziert, um dort um den Major-Titel zu kämpfen. In Phase III zogen FURIA und FUT mit einer makellosen Bilanz von 3:0 weiter. G2…"
-    },
-    "fr": {
-     "baslik": "Phase finale du PGL Singapore Major",
-     "ozet": "Les phases éliminatoires du PGL Major Singapour 2026 battent leur plein, et huit équipes se sont qualifiées pour le Singapore Indoor Stadium afin de disputer le titre de champion du Major. Lors de la phase III, FURIA et FUT se sont qualifiées avec un bilan parfait, terminant sur un score de 3-0. G2…"
-    },
-    "ru": {
-     "baslik": "Плей-офф на турнире PGL Singapore Major",
-     "ozet": "Наступает этап плей-офф турнира PGL Major Singapore 2026, и восемь команд вышли в Singapore Indoor Stadium, чтобы побороться за титул чемпиона Major. На третьем этапе команды FURIA и FUT прошли дальше с идеальным результатом, завершив его со счётом 3:0. G2…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567591900",
-   "tur": "oyun",
-   "baslik": "Battlefield 6 | REDSEC 5. Sezon: Frozen Aces Şimdi Yayında",
-   "ozet": "5. sezonda şans yüzlerine gülmüyor. OPERASYON: HIGH ROLLER - BATTLEFIELD 6’da PAX ve NATO, Las Vegas ve Area 51’in kontrolü için savaşıyor. PAX, cepheyi ileriye doğru kaydırarak ele geçirme noktalarıyla sektörleri ele geçirmeli; NATO ise kendi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591900",
-   "tarih": 1796745698,
-   "kaynak": "Battlefield 6",
-   "oyunId": 2807960,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45712411/ebb4ab3df2b93e7c5eb3c5beb724f3f4f86f2a31.png",
-   "diller": {
-    "en": {
-     "baslik": "Battlefield 6 | REDSEC Season 5 Frozen Aces Live Now",
-     "ozet": "Luck’s run cold in Season 5. OPERATION: HIGH ROLLER - BATTLEFIELD 6 PAX and NATO fight for control of Las Vegas and Area 51. PAX must push the frontline forward, securing sectors with capture points, while NATO must hold their…"
-    },
-    "tr": {
-     "baslik": "Battlefield 6 | REDSEC 5. Sezon: Frozen Aces Şimdi Yayında",
-     "ozet": "5. sezonda şans yüzlerine gülmüyor. OPERASYON: HIGH ROLLER - BATTLEFIELD 6’da PAX ve NATO, Las Vegas ve Area 51’in kontrolü için savaşıyor. PAX, cepheyi ileriye doğru kaydırarak ele geçirme noktalarıyla sektörleri ele geçirmeli; NATO ise kendi…"
-    },
-    "es": {
-     "baslik": "Battlefield 6 | La 5.ª temporada de REDSEC, «Frozen Aces», ya está disponible",
-     "ozet": "La suerte le ha dado la espalda en la temporada 5. OPERACIÓN: HIGH ROLLER - BATTLEFIELD 6: PAX y la OTAN luchan por el control de Las Vegas y el Área 51. PAX debe avanzar el frente y asegurar sectores con puntos de captura, mientras que la OTAN debe mantener su…"
-    },
-    "pt": {
-     "baslik": "Battlefield 6 | 5ª Temporada do REDSEC: “Frozen Aces” já está no ar",
-     "ozet": "A sorte não está mais do lado deles na 5ª temporada. OPERAÇÃO: HIGH ROLLER – BATTLEFIELD 6: A PAX e a OTAN lutam pelo controle de Las Vegas e da Área 51. A PAX precisa avançar a linha de frente, garantindo o controle de setores com pontos de captura, enquanto a OTAN precisa manter seu…"
-    },
-    "de": {
-     "baslik": "Battlefield 6 | REDSEC Staffel 5: „Frozen Aces“ – Jetzt live",
-     "ozet": "In Staffel 5 hat das Glück den Rücken gekehrt. OPERATION: HIGH ROLLER – BATTLEFIELD 6: PAX und die NATO kämpfen um die Kontrolle über Las Vegas und Area 51. PAX muss die Frontlinie vorantreiben und Sektoren mit Eroberungspunkten sichern, während die NATO ihre Positionen halten muss…"
-    },
-    "fr": {
-     "baslik": "Battlefield 6 | La saison 5 de REDSEC, « Frozen Aces », est désormais disponible",
-     "ozet": "La chance a tourné dans la saison 5. OPÉRATION : HIGH ROLLER - BATTLEFIELD 6 : les PAX et l'OTAN s'affrontent pour le contrôle de Las Vegas et de la Zone 51. Les PAX doivent faire avancer la ligne de front et sécuriser des secteurs grâce à des points de capture, tandis que l'OTAN doit tenir ses…"
-    },
-    "ru": {
-     "baslik": "Battlefield 6 | 5-й сезон REDSEC «Frozen Aces» уже в эфире",
-     "ozet": "В 5-м сезоне удача отвернулась от игроков. ОПЕРАЦИЯ «ХАЙ-РОЛЛЕР» — «БАТТЛФИЛД 6»: PAX и НАТО сражаются за контроль над Лас-Вегасом и Зоной 51. PAX должны продвигать линию фронта, захватывая секторы с контрольными точками, а НАТО — удерживать свои…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567591643",
-   "tur": "oyun",
-   "baslik": "Nükleer Tırmanma: Kıyı Füze Sistemleri",
-   "ozet": "Bugün, Nükleer Eskalasyon savaşlarına yeni bir katılımcıyı karşılıyoruz: karadan havaya füze sistemleriyle desteklenen kıyı gemi savar füze sistemleri! Spectre 35 büyük güncellemesinde, Nükleer’e yeni bir araç türü ekliyoruz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591643",
-   "tarih": 1796742371,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Nuclear Escalation: Coastal Missile Systems",
-     "ozet": "Today we’re welcoming a new participant to Nuclear Escalation battles: coastal anti-ship missile systems, supported by surface-to-air missile systems! In the Spectre 35 major update, we’re adding a new type of vehicle to Nuclear…"
-    },
-    "tr": {
-     "baslik": "Nükleer Tırmanma: Kıyı Füze Sistemleri",
-     "ozet": "Bugün, Nükleer Eskalasyon savaşlarına yeni bir katılımcıyı karşılıyoruz: karadan havaya füze sistemleriyle desteklenen kıyı gemi savar füze sistemleri! Spectre 35 büyük güncellemesinde, Nükleer’e yeni bir araç türü ekliyoruz…"
-    },
-    "es": {
-     "baslik": "Escalada nuclear: sistemas de misiles costeros",
-     "ozet": "Hoy damos la bienvenida a un nuevo participante a las batallas de «Escalada nuclear»: ¡los sistemas costeros de misiles antibuque, respaldados por sistemas de misiles tierra-aire! En la gran actualización «Spectre 35», añadimos un nuevo tipo de vehículo a «Escalada nuclear»…"
-    },
-    "pt": {
-     "baslik": "Escalada nuclear: sistemas de mísseis costeiros",
-     "ozet": "Hoje damos as boas-vindas a um novo participante nas batalhas de “Nuclear Escalation”: sistemas costeiros de mísseis antinavio, apoiados por sistemas de mísseis terra-ar! Na grande atualização do Spectre 35, estamos adicionando um novo tipo de veículo ao Nuclear…"
-    },
-    "de": {
-     "baslik": "Nukleare Eskalation: Küstenraketensysteme",
-     "ozet": "Heute begrüßen wir einen neuen Teilnehmer in den „Nuclear Escalation“-Kämpfen: Küsten-Schiffsabwehrraketensysteme, unterstützt von Boden-Luft-Raketensystemen! Im großen Update „Spectre 35“ fügen wir dem Modus „Nuclear“ einen neuen Fahrzeugtyp hinzu…"
-    },
-    "fr": {
-     "baslik": "Escalade nucléaire : systèmes de missiles côtiers",
-     "ozet": "Aujourd’hui, nous accueillons un nouveau participant dans les combats de « Nuclear Escalation » : les systèmes de missiles antinavires côtiers, appuyés par des systèmes de missiles sol-air ! Dans la mise à jour majeure « Spectre 35 », nous ajoutons un nouveau type de véhicule à Nuclear…"
-    },
-    "ru": {
-     "baslik": "Ядерная эскалация: прибрежные ракетные системы",
-     "ozet": "Сегодня мы приветствуем нового участника сражений в режиме «Ядерная эскалация»: береговые противокорабельные ракетные комплексы, поддерживаемые зенитными ракетными комплексами! В крупном обновлении «Spectre 35» мы добавляем новый тип техники в режим «Ядерная эскалация»…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567591192",
-   "tur": "oyun",
-   "baslik": "HELLDIVERS™ 2’nin “Wings of Annihilation” Büyük Güncellemesinde Otomatların İstilası",
-   "ozet": "Cyberstan Savaşı ve “Valid Pretext” Operasyonu’ndan bu yana, kana susamış Otomatonların bir gün savaş çığırtkanı savaş makineleriyle egemenliğimizi tehdit edeceğini biliyorduk. Bugün, Helldivers, o gün geldi. Eşi benzeri görülmemiş bir…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591192",
-   "tarih": 1796735151,
-   "kaynak": "HELLDIVERS 2",
-   "oyunId": 553850,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/44156989/71435c0bc99598b440213f3cc64663698060dcaa.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Invasion of the Automatons in HELLDIVERS™ 2’s Wings of Annihilation Major Update",
-     "ozet": "Since the battle of Cyberstan and Operation Valid Pretext, we have known the bloodthirsty Automatons would one day threaten our sovereignty with their warmongering war machines. Today, Helldivers, is that day. In an unprecedented…"
-    },
-    "tr": {
-     "baslik": "HELLDIVERS™ 2’nin “Wings of Annihilation” Büyük Güncellemesinde Otomatların İstilası",
-     "ozet": "Cyberstan Savaşı ve “Valid Pretext” Operasyonu’ndan bu yana, kana susamış Otomatonların bir gün savaş çığırtkanı savaş makineleriyle egemenliğimizi tehdit edeceğini biliyorduk. Bugün, Helldivers, o gün geldi. Eşi benzeri görülmemiş bir…"
-    },
-    "es": {
-     "baslik": "La invasión de los autómatas en la gran actualización «Wings of Annihilation» de HELLDIVERS™ 2",
-     "ozet": "Desde la batalla de Cyberstan y la Operación Pretexto Válido, sabíamos que los sanguinarios Autómatas amenazarían algún día nuestra soberanía con sus belicosas máquinas de guerra. Hoy, Helldivers, ha llegado ese día. En un acontecimiento sin precedentes…"
-    },
-    "pt": {
-     "baslik": "A invasão dos autômatos na grande atualização “Wings of Annihilation” do HELLDIVERS™ 2",
-     "ozet": "Desde a batalha de Cyberstan e a Operação Pretexto Válido, sabemos que os sanguinários Autômatos um dia ameaçariam nossa soberania com suas máquinas de guerra belicistas. Hoje, Helldivers, chegou esse dia. Em um evento sem precedentes…"
-    },
-    "de": {
-     "baslik": "Die Invasion der Automaten im großen Update „Wings of Annihilation“ von HELLDIVERS™ 2",
-     "ozet": "Seit der Schlacht von Cyberstan und der Operation „Valid Pretext“ wissen wir, dass die blutrünstigen Automaten eines Tages unsere Souveränität mit ihren kriegstreiberischen Kriegsmaschinen bedrohen würden. Heute, Helldivers, ist dieser Tag gekommen. In einer beispiellosen…"
-    },
-    "fr": {
-     "baslik": "L'invasion des automates dans la mise à jour majeure « Wings of Annihilation » de HELLDIVERS™ 2",
-     "ozet": "Depuis la bataille de Cyberstan et l’opération « Valid Pretext », nous savions que les automates sanguinaires menaceraient un jour notre souveraineté avec leurs machines de guerre bellicistes. Aujourd’hui, Helldivers, ce jour est arrivé. Dans un contexte sans précédent…"
-    },
-    "ru": {
-     "baslik": "«Вторжение автоматонов» в крупном обновлении «Крылья уничтожения» для игры HELLDIVERS™ 2",
-     "ozet": "Еще со времени битвы за Киберстан и операции «Обоснованный повод» мы знали, что кровожадные Автоматоны однажды угрозят нашему суверенитету своими воинственными боевыми машинами. Сегодня, Хеллдайверы, этот день настал. В беспрецедентной…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567591013",
-   "tur": "oyun",
-   "baslik": "Phasmophobia v0.21.0.0 - Aralık Güncellemesi Yama Notları",
-   "ozet": "Hoş geldiniz, Hayalet Avcıları. Bugün, 2026 yılının son Phasmophobia güncellemesini yayınladık. Bu güncellemede iki önemli içerik yer alıyor: 42 Edgefield Road’un yeniden tasarımı ve Oyuncu Karakteri Görsel Güncellemesi (birçok yeni kozmetik öğe içeren…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591013",
-   "tarih": 1796731248,
-   "kaynak": "Phasmophobia",
-   "oyunId": 739630,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/37002678/a6de78ec9a5e678ad8454628cf8821a71e911b5f.png",
-   "diller": {
-    "en": {
-     "baslik": "Phasmophobia v0.21.0.0 - December Update Patch Notes",
-     "ozet": "Welcome back, Ghost Hunters. Today, we have released the last Phasmophobia update for 2026, featuring two major content drops; the 42 Edgefield Road rework and our Player Character Visual Update (featuring lots of new cosmetic…"
-    },
-    "tr": {
-     "baslik": "Phasmophobia v0.21.0.0 - Aralık Güncellemesi Yama Notları",
-     "ozet": "Hoş geldiniz, Hayalet Avcıları. Bugün, 2026 yılının son Phasmophobia güncellemesini yayınladık. Bu güncellemede iki önemli içerik yer alıyor: 42 Edgefield Road’un yeniden tasarımı ve Oyuncu Karakteri Görsel Güncellemesi (birçok yeni kozmetik öğe içeren…"
-    },
-    "es": {
-     "baslik": "Phasmophobia v0.21.0.0 - Notas del parche de la actualización de diciembre",
-     "ozet": "Bienvenidos de nuevo, cazafantasmas. Hoy hemos lanzado la última actualización de Phasmophobia para 2026, que incluye dos grandes novedades: la remodelación de 42 Edgefield Road y nuestra actualización visual de los personajes de los jugadores (con un montón de nuevos elementos cosméticos…"
-    },
-    "pt": {
-     "baslik": "Phasmophobia v0.21.0.0 – Notas da atualização de dezembro",
-     "ozet": "Bem-vindos de volta, Caçadores de Fantasmas. Hoje, lançamos a última atualização do Phasmophobia para 2026, que traz duas grandes novidades: a reformulação do 42 Edgefield Road e nossa Atualização Visual dos Personagens dos Jogadores (com muitos novos itens cosméticos…"
-    },
-    "de": {
-     "baslik": "Phasmophobia v0.21.0.0 – Patch-Hinweise zum Dezember-Update",
-     "ozet": "Willkommen zurück, Ghost Hunters. Heute haben wir das letzte Phasmophobia-Update für das Jahr 2026 veröffentlicht, das zwei große Inhaltsupdates enthält: die Überarbeitung von „42 Edgefield Road“ und unser visuelles Update für die Spielercharaktere (mit vielen neuen kosmetischen …"
-    },
-    "fr": {
-     "baslik": "Phasmophobia v0.21.0.0 - Notes de mise à jour de décembre",
-     "ozet": "Bon retour parmi nous, chasseurs de fantômes. Aujourd’hui, nous avons publié la dernière mise à jour de Phasmophobia pour 2026, qui comprend deux ajouts majeurs : la refonte de 42 Edgefield Road et la mise à jour visuelle des personnages joueurs (avec de nombreux nouveaux éléments cosmétiques…"
-    },
-    "ru": {
-     "baslik": "Phasmophobia v0.21.0.0 — Сведения об обновлении за декабрь",
-     "ozet": "С возвращением, «Охотники за привидениями»! Сегодня мы выпустили последнее обновление Phasmophobia в 2026 году, в котором представлены два крупных обновления контента: переработка локации «42 Edgefield Road» и обновление внешнего вида игровых персонажей (с множеством новых косметических предметов…"
-    }
-   },
-   "ceviri": true
   }
  ]
 }

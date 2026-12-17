@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 2,
   "tarih": "2026-12-17"
  },
  "oyunlar": {
@@ -6892,6 +6892,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "4668220": {
+   "bulundu": false,
+   "tarih": "2026-12-17"
+  },
   "4672480": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -7928,6 +7932,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Darwin Project",
    "tarih": "2026-12-07"
+  },
+  "5457010": {
+   "bulundu": false,
+   "tarih": "2026-12-17"
   },
   "546560": {
    "bulundu": true,

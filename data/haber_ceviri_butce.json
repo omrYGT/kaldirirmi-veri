@@ -1,1 +1,1 @@
-{"tarih": "2026-12-16", "istek": 15, "tekrar": 3, "hata": 0, "uyusmaz": 6, "hata_turu": {}, "uyusmaz_neden": {"boş metin": 6}}
+{"tarih": "2026-12-17", "istek": 12, "tekrar": 5, "hata": 3, "uyusmaz": 0, "hata_turu": {"zaman aşımı": 2, "HTTP 503": 1}, "uyusmaz_neden": {}}

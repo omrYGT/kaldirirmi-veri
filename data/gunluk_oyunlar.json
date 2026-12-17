@@ -3593,5 +3593,81 @@
   "pop": 14.176,
   "eklenme": "2026-12-16",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4668220,
+  "ad": "Farm Factory Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "17 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 133,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4668220/6544efa5ff311e20101f6b08f1dacf7202f12039/header.jpg?t=1797507723",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64bit\nProcessor: AMD Ryzen 5 1600 / Intel Core i5-8400\nMemory: 8 GB RAM\nGraphics: GeForce GTX 970\nDirectX: Version 11\nStorage: 10 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64bit",
+     "islemci": "AMD Ryzen 5 1600 / Intel Core i5-8400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 970",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64bit\nProcessor: AMD Ryzen 5 5600X / Intel Core i5-12400\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2060 / Radeon RX 5600 XT\nDirectX: Version 11\nStorage: 10 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64bit",
+     "islemci": "AMD Ryzen 5 5600X / Intel Core i5-12400",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce RTX 2060 / Radeon RX 5600 XT",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 7.776,
+  "eklenme": "2026-12-17",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 5457010,
+  "ad": "777 HERO ~The One Who Defies Time~",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "RPG",
+   "Simulation"
+  ],
+  "cikis_tarihi": "17 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 276,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5457010/26005ae358477f62f4eaabbfb9e9f4d491b92ea2/header.jpg?t=1797498189",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit (version 1709 or later)\nProcessor: 2 cores, 4 threads (comparable to i3-6100 or Ryzen 3 1200)\nMemory: 4 GB RAM\nGraphics: Integrated graphics with DirectX 12 support (comparable to Intel UHD 620)\nDirectX: Version 12\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit (version 1709 or later)",
+     "islemci": "2 cores, 4 threads (comparable to i3-6100 or Ryzen 3 1200)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Integrated graphics with DirectX 12 support (comparable to Intel UHD 620)",
+     "directx": "Version 12",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 8.724,
+  "eklenme": "2026-12-17",
+  "kaynak": "gunluk"
  }
 ]

@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 125,
+  "sayi": 127,
   "tarih": "2026-12-17"
  },
  "oyunlar": {
@@ -4084,6 +4084,10 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/466560/a0579cd59209024fbc1b9679dbc766fbf121a213/library_capsule.jpg?t=1791289604",
    "tarih": "2026-12-13"
   },
+  "4668220": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4668220/f260121cb253809c9665abf266a51729e9d86307/library_capsule.jpg?t=1797507723",
+   "tarih": "2026-12-17"
+  },
   "4672480": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4672480/e6ad4bc39d33cd1000ed572b944d8cfd7f32354a/library_capsule.jpg?t=1794562641",
    "tarih": "2026-12-17"
@@ -4995,6 +4999,10 @@
   "544920": {
    "dikey": null,
    "tarih": "2026-12-15"
+  },
+  "5457010": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5457010/b07122da8e407fca998d76fb1219991afa1e2c10/library_capsule.jpg?t=1797498189",
+   "tarih": "2026-12-17"
   },
   "546560": {
    "dikey": null,
