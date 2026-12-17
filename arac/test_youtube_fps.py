@@ -131,7 +131,10 @@ class SahteGemini(Y.Gemini):
         self.istek += 1
         c = self.cevaplar.pop(0) if self.cevaplar else dogru_cevap
         if isinstance(c, Exception):
+            if isinstance(c, Y.GeciciHata):
+                self.ardisik_503 = getattr(self, "ardisik_503", 0) + Y.EN_FAZLA_DENEME   # gerçek: 3 deneme
             raise c
+        self.ardisik_503 = 0
         self.basarili += 1
         self.son_model = self.modeller.pop(0) if self.modeller else (modeller[0] if modeller else self.model)
         return c(kesitler)
@@ -154,6 +157,7 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "POPULER", self.yollar["populer"]),
                   mock.patch.object(Y, "POPULER_EN_AZ", 0),
                   mock.patch.object(Y, "OKUMASI_DURDURULAN", {}),   # laptop kanalı testleri okuma mekaniğini sınar
+                  mock.patch.object(Y, "bekle_503", lambda: None),
                   mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming"}),
                   mock.patch.object(Y, "KANAL_TUR", {}),
                   mock.patch.object(Y, "YouTube", SahteYT), mock.patch.object(Y, "Gemini", SahteGemini),
@@ -392,21 +396,32 @@ class Akis(unittest.TestCase):
         self.rapor = cikti.getvalue()
         return gonderilen
 
-    def test_503te_uc_model_denenir_sonra_devre_kesici_pencereyi_durdurur(self):
-        """8 Aralık: 4 istek, 0 başarı. Artık: ana -> yedek -> hafif; üçü de 503 ise pencere durur (w denenmez),
-        v "geçici" işaretlenir (başarısızlık sayılmaz), kalan günlük hak sonraki pencerelere kalır."""
-        SahteYT.sayfalar, SahteYT.videolar = [["v", "w"]], {"v": video("v"), "w": video("w")}
+    def test_503te_uc_model_denenir_video_atlanir_calistirma_surer(self):
+        """ana -> yedek -> hafif; üçü de geçici hata ise v "geçici" işaretlenip atlanır (başarısızlık sayılmaz,
+        işlenmemiş kalır), beklenip sonraki video (w) okunur."""
+        SahteYT.sayfalar = [["v", "w"]]
+        SahteYT.videolar = {"v": video("v"), "w": video("w", baslik=BASLIK.replace("RTX 3060", "GTX 1650"))}
         g = self.gercek_gemini_ile([http_hata(503), http_hata(503), TimeoutError("timed out"), gemini_yaniti])
-        self.assertEqual(g, ["ana", "yedek", "hafif"], "w denenmemeli")
+        self.assertEqual(g, ["ana", "yedek", "hafif", "ana"], "w okunur")
         h = self.oku("hatalar", {})
         self.assertEqual(h["v"]["sayi"], 0, "geçici hata kalıcı hata sayacına yazılmamalı")
         self.assertTrue(h["v"]["gecici"])
-        self.assertEqual(self.oku("islenen", []), [])
+        self.assertEqual(self.oku("islenen", []), ["w"])
         butce = self.oku("butce", {})
-        self.assertEqual(butce["istek"], 3)
-        self.assertFalse(butce.get("dolu", False))
-        self.assertIn("Devre kesici", self.rapor)
-        self.assertIn("Gemini'ye giden istek: 3 (başarılı 0)", self.rapor)
+        self.assertEqual((butce["istek"], butce["atlanan_503"]), (4, 1))
+        self.assertNotIn("Devre kesici", self.rapor)
+        self.assertIn("503 nedeniyle atlanan video: 1", self.rapor)
+
+    def test_arka_arkaya_8_gecici_hatada_calistirma_durur(self):
+        ids = ["v1", "v2", "v3", "v4"]
+        SahteYT.sayfalar = [ids]
+        SahteYT.videolar = {v: video(v, baslik=BASLIK.replace("RTX 3060", k))
+                            for v, k in zip(ids, ("RTX 3060", "GTX 1650", "RTX 4060", "RX 6600"))}
+        SahteGemini.cevaplar = [Y.GeciciHata("HTTP 503")] * 3      # 3 video x 3 deneme = 9 >= 8
+        _, gem = self.calistir(adet=10)
+        self.assertEqual(len(gem.istekler), 3, "üçüncü videodan sonra durur, dördüncü denenmez")
+        self.assertEqual(self.oku("butce", {})["atlanan_503"], 3)
+        self.assertIn("Devre kesici: arka arkaya 9 geçici hata", self.rapor)
 
     def test_gecici_video_sonraki_pencerede_once_denenir(self):
         """Geçici işaretli video arşivin derinliklerinde olsa da (3. sayfa) sonraki pencerede ilk okunan olur."""
@@ -1450,6 +1465,7 @@ class GunlukKapsam(unittest.TestCase):
         self.assertEqual(G.kapsam_satirlari(oyunlar, butce, olcum_yolu=olcum, bugun="2026-12-15"),
                          ["- Popüler ilk 200 oyunun 67'inde kalibrasyona giren ölçüm var",
                           "- Bekleyen okunacak video: 1234 (YouTube FPS, 2026-12-15)",
+                          "- 503 nedeniyle atlanan video: 0",
                           "- Lite örneklem kontrolü: son 7 gün 4 kontrol, 1 fark >%15 (kanal bazında: zWORMz Gaming 1/4)"])
 
 

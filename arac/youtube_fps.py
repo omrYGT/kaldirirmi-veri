@@ -150,6 +150,8 @@ ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bö
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
 EN_FAZLA_DENEME = 3                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir (ana, yedek, hafif model)
+ARDISIK_503_SINIR = 8              # arka arkaya bu kadar geçici hata (503 / 5xx / zaman aşımı) olursa çalıştırma durur
+BEKLE_503 = (60, 120)              # geçici hatalı video atlanınca beklenen süre (sn, rastgele)
 EN_FAZLA_GECICI = 1                # devre kesici: bir video bütün modellerde geçici hata alırsa pencere durur; kalan
                                    # günlük hak sonraki pencerelere kalır, video "geçici" işaretlenip önce denenir
 # Popüler oyun kotası: günlük istek bütçesinin en az POPULER_EN_AZ, en fazla POPULER_EN_FAZLA'sı "sira"sı en iyi
@@ -203,6 +205,11 @@ GEM = "https://generativelanguage.googleapis.com/v1beta/"
 
 
 # ------------------------------------------------------------------ yardımcılar
+def bekle_503():
+    """Geçici hatalı video atlandıktan sonra bekleme (model yoğunluğu geçsin)."""
+    time.sleep(random.uniform(*BEKLE_503))
+
+
 def _istek(url, veri=None, baslik=None, zaman=600):
     req = urllib.request.Request(url, data=json.dumps(veri).encode() if veri is not None else None,
                                  headers={"Content-Type": "application/json", **(baslik or {})})
@@ -786,6 +793,7 @@ class Gemini:
         self.kontrolcular = list(kontrolcular)
         self.model_hakki = dict(model_hakki or {})
         self.model_istek = {}          # bu çalıştırmada modele giden istek
+        self.ardisik_503 = 0           # arka arkaya geçici hata (503 / 5xx / zaman aşımı); başarıda sıfırlanır
         if self._zincir:
             self.model, self.yedek, self.hafif = self._zincir[0], None, None
         else:
@@ -883,6 +891,8 @@ class Gemini:
                     continue
                 if e.code not in (429, 500, 502, 503, 504):
                     raise
+                if e.code != 429:
+                    self.ardisik_503 = getattr(self, "ardisik_503", 0) + 1
                 deneme += 1
                 if deneme >= (len(acik) if modeller else 1 if yalniz_ana else EN_FAZLA_DENEME):
                     if e.code == 429:
@@ -894,12 +904,14 @@ class Gemini:
                 time.sleep(bekle)
             except (TimeoutError, urllib.error.URLError) as e:
                 print(f"   {model}: {e}", flush=True)
+                self.ardisik_503 = getattr(self, "ardisik_503", 0) + 1
                 deneme += 1
                 if deneme >= (len(acik) if modeller else 1 if yalniz_ana else EN_FAZLA_DENEME):
                     raise GeciciHata(f"{e}, {deneme} denemede de olmadı"[:200]) from e
                 print("   20 sn bekleniyor...", flush=True)
                 time.sleep(20)
         self.basarili += 1
+        self.ardisik_503 = 0
         self.son_model = model
         time.sleep(ISTEK_ARASI)
         return cevap_coz(r)
@@ -2292,14 +2304,22 @@ def calistir(adet=3):
                           "", f"**Sebep:** `{s['limit']}`"])
             return "dur"
         if s["hata"] and s.get("gecici"):
-            # Devre kesici: bütün modellerde geçici hata (503 vb.). Video "geçici" işaretlenir (başarısızlık
-            # sayılmaz) ve sonraki pencerede önce denenir; kalan günlük hak sonraki pencerelere kalır.
+            # Geçici hata (503 vb.): video "geçici" işaretlenir (başarısızlık sayılmaz, işlenmemiş kalır, sonraki
+            # çalıştırmada önce denenir); 60-120 sn beklenip sonraki videoya geçilir. Arka arkaya ARDISIK_503_SINIR
+            # geçici hata olursa (model uzun süre yoğun) çalıştırma durur: devre kesici.
             h = hatalar.setdefault(vid, {"sayi": 0})
             h["gecici"] = bugun
-            rapor.extend([f"| — | {s['hata']} (geçici sunucu hatası, videoya yazılmadı) | | | |",
-                          f"| — | Devre kesici: pencere durdu, kalan günlük hak ({GUNLUK_ISTEK - butce['istek']} istek) "
-                          "sonraki pencerelere bırakıldı; bu video orada önce denenecek | | | |"])
-            return "dur"
+            butce["atlanan_503"] = butce.get("atlanan_503", 0) + 1
+            if getattr(gem, "ardisik_503", 0) >= ARDISIK_503_SINIR:
+                rapor.extend([f"| — | {s['hata']} (geçici sunucu hatası, videoya yazılmadı) | | | |",
+                              f"| — | Devre kesici: arka arkaya {gem.ardisik_503} geçici hata; çalıştırma durdu, kalan "
+                              f"günlük hak ({GUNLUK_ISTEK - butce['istek']} istek) sonraki çalıştırmaya; bu video orada "
+                              "önce denenecek | | | |"])
+                return "dur"
+            rapor.append(f"| — | {s['hata']} (geçici sunucu hatası): video atlandı, sonraki çalıştırmada önce "
+                         "denenecek | | | |")
+            bekle_503()
+            return None
         if s["hata"]:
             h = hatalar.setdefault(vid, {"sayi": 0})
             h.pop("gecici", None)
@@ -2636,6 +2656,7 @@ def calistir(adet=3):
               "", f"Lite 'kontrol' okumalarının yeniden okunması (kalan 3.8 Flash + Hydrogen bütçesi, {yeniden_hak} istek): "
                   f"{yeniden['istek']} istek, otomatiğe geçen {yeniden['tuttu']}, tutmayan {yeniden['tutmadi']}, "
                   f"okunamayan {yeniden['okunamadi']} · bekleyen {len(yeniden_okunacaklar(olcumler))}",
+              "", f"503 nedeniyle atlanan video: {butce.get('atlanan_503', 0)} (bugün)",
               "", "Modellere giden istek (bugün): " + (", ".join(
                   f"{m}: {butce['model_istek'].get(m, 0)}/{n}" for m, n in MODEL_GUNLUK.items()))]
     rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)
