@@ -708,11 +708,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-17",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   35,
-   155
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 112.0,
+  "ornek_fark": 0.062,
+  "ornek_tarih": "2026-12-17"
  },
  {
   "video": "3M9xOzHmqns",
@@ -737,11 +737,12 @@
   "durum": "kontrol",
   "tarih": "2026-12-17",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   270,
-   390
-  ]
+  "ornek": "tutmadi",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 74.0,
+  "ornek_fark": 0.432,
+  "ornek_tarih": "2026-12-17",
+  "not": "örneklem kontrolünde gemini-3.8-flash 74 okudu (fark %43)"
  },
  {
   "video": "3M9xOzHmqns",
@@ -766,11 +767,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-17",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   445,
-   565
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 57.0,
+  "ornek_fark": 0.018,
+  "ornek_tarih": "2026-12-17"
  },
  {
   "video": "3M9xOzHmqns",
@@ -795,11 +796,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-17",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   610,
-   730
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 47.0,
+  "ornek_fark": 0.0,
+  "ornek_tarih": "2026-12-17"
  },
  {
   "video": "3SPmEwgtxy4",
@@ -1844,6 +1845,31 @@
   "not": "hafif model 100 okumuştu, ana modelin okuması kaldı"
  },
  {
+  "video": "ALyiwO14bwg",
+  "kanal": "UCAB89lnjc4d84tWcJ3T01gw",
+  "bas": 19,
+  "oyun_id": 1962700,
+  "gpu": "RTX 3050 Laptop 4GB",
+  "cpu": "Intel Core i5-11400H",
+  "ram": 16,
+  "cozunurluk": 1080,
+  "ayar": "dusuk",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "dlaa",
+  "tgp": 75,
+  "fps": 22.0,
+  "low1": 12.0,
+  "okuma": 5,
+  "yayilim": 0.18,
+  "durum": "otomatik",
+  "tarih": "2026-12-17",
+  "model": "gemini-3.8-flash"
+ },
+ {
   "video": "AVNgFB5STjs",
   "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
   "bas": 1382,
@@ -2648,11 +2674,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-17",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   54,
-   174
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 62.0,
+  "ornek_fark": 0.113,
+  "ornek_tarih": "2026-12-17"
  },
  {
   "video": "DlnyRghg_ww",
@@ -3336,6 +3362,30 @@
   "yayilim": 2.55,
   "durum": "kontrol",
   "tarih": "2026-12-16",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "video": "J88buwhnJeg",
+  "kanal": "UCTRVJFBQxb-aCNzBQ--g4pg",
+  "bas": 198,
+  "oyun_id": -3,
+  "gpu": "GTX 1660 Super",
+  "cpu": "AMD Ryzen 7 2700X",
+  "ram": null,
+  "cozunurluk": 1080,
+  "ayar": "dusuk",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 261.0,
+  "low1": 144.0,
+  "okuma": 5,
+  "yayilim": 0.33,
+  "durum": "kontrol",
+  "tarih": "2026-12-17",
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -4242,11 +4292,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-16",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   794,
-   914
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 143.0,
+  "ornek_fark": 0.112,
+  "ornek_tarih": "2026-12-17"
  },
  {
   "video": "QK1fVvGN1y0",
@@ -4444,11 +4494,12 @@
   "durum": "kontrol",
   "tarih": "2026-12-16",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   37,
-   157
-  ]
+  "ornek": "tutmadi",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 162.0,
+  "ornek_fark": 0.364,
+  "ornek_tarih": "2026-12-17",
+  "not": "örneklem kontrolünde gemini-3.8-flash 162 okudu (fark %36)"
  },
  {
   "video": "SNw3jHCQ7hs",
@@ -4569,11 +4620,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-16",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   35,
-   155
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 110.0,
+  "ornek_fark": 0.027,
+  "ornek_tarih": "2026-12-17"
  },
  {
   "video": "SgoUw8zr6ww",
@@ -5682,6 +5733,54 @@
   "model": "gemini-3.8-flash"
  },
  {
+  "video": "dHrU3bSMgFs",
+  "kanal": "UCTRVJFBQxb-aCNzBQ--g4pg",
+  "bas": 12,
+  "oyun_id": -3,
+  "gpu": "GTX 1660 Super",
+  "cpu": "AMD Ryzen 5 3600XT",
+  "ram": null,
+  "cozunurluk": 1080,
+  "ayar": "dusuk",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 200.0,
+  "low1": 162.0,
+  "okuma": 5,
+  "yayilim": 0.22,
+  "durum": "otomatik",
+  "tarih": "2026-12-17",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "video": "dHrU3bSMgFs",
+  "kanal": "UCTRVJFBQxb-aCNzBQ--g4pg",
+  "bas": 306,
+  "oyun_id": -3,
+  "gpu": "GTX 1660 Super",
+  "cpu": "AMD Ryzen 5 3600XT",
+  "ram": null,
+  "cozunurluk": 1080,
+  "ayar": "ultra",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 90.0,
+  "low1": 77.0,
+  "okuma": 5,
+  "yayilim": 0.08,
+  "durum": "otomatik",
+  "tarih": "2026-12-17",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
   "video": "dX9K2Np6W54",
   "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
   "bas": 32,
@@ -6303,11 +6402,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-16",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   39,
-   142
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 29.0,
+  "ornek_fark": 0.069,
+  "ornek_tarih": "2026-12-17"
  },
  {
   "video": "hYqh7WIxkcw",

@@ -1,10 +1,10 @@
 {
  "tarih": "2026-12-17",
- "saniye": 2478,
+ "saniye": 3926,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 17,
- "populer": 7,
+ "istek": 35,
+ "populer": 11,
  "populer_oyunlar": [
   2073850,
   444090,
@@ -22,16 +22,18 @@
  "arama": 20,
  "yeni_nesil": 0,
  "gpu_dagilim": {
-  "yuksek": 6,
+  "yuksek": 14,
   "diger": 1
  },
  "model_istek": {
-  "gemini-3.5-flash-lite": 7,
-  "gemini-3.8-flash": 6,
-  "gemini-4-hydrogen": 4
+  "gemini-3.5-flash-lite": 11,
+  "gemini-3.8-flash": 14,
+  "gemini-4-hydrogen": 10
  },
- "ornek_istek": 10,
- "kanal_dogrulama": 3,
- "kanal_istek": {},
- "bekleyen": 882
+ "ornek_istek": 20,
+ "kanal_dogrulama": 5,
+ "kanal_istek": {
+  "UCAB89lnjc4d84tWcJ3T01gw": 4
+ },
+ "bekleyen": 809
 }
