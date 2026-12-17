@@ -1041,6 +1041,36 @@ class Akis(unittest.TestCase):
         self.assertEqual(k, {(self.TI, "yuksek"), ("UCYcVUqtQ0Bjl_h9qyWu969Q", "yuksek")})
         self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], 2)
 
+    def test_kanal_dogrulamasi_cakisma_kontrol_modelleriyle_okunur(self):
+        SahteGemini.kontrolcular_ayar = list(Y.KONTROL_MODELLERI)
+        zw = video_bolumlu("z1", [(30, "1080p High")], 200, baslik="GTX 1660 Super | Cyberpunk 2077")
+        ti = video_bolumlu("t1", [(30, "1080p High")], 200, baslik="GTX 1660 Super | Cyberpunk 2077")
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [["z1"]], self.TI: [["t1"]]}
+        SahteYT.videolar = {"z1": zw, "t1": ti}
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.TI: "Tech Imperium"}):
+            _, gem = self.calistir(adet=2)
+        self.assertEqual(gem.kontrol_istekleri, ["t1", "z1"], "iki taraf da Lite yerine kontrol modelleriyle")
+        self.assertEqual({k["model"] for k in self.oku("olcumler", [])}, {"gemini-3.8-flash"})
+
+    def test_lite_okunmus_cakismalar_kontrol_modelleriyle_yeniden_okunur(self):
+        SahteGemini.kontrolcular_ayar = list(Y.KONTROL_MODELLERI)
+        zw = {**self.kabul_olcum(1091500, "GTX 1660 Super", "yuksek", video_id="z"), "model": Y.OKUYUCU_MODEL,
+              "fps": 90.0, "kesit": [35, 155]}
+        ti = {**self.kabul_olcum(1091500, "GTX 1660 Super", "yuksek", kanal=self.TI, video_id="t"),
+              "model": Y.OKUYUCU_MODEL, "fps": 142.0, "kesit": [35, 155]}
+        Y._yaz(self.yollar["olcumler"], [zw, ti])
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.TI: [[]]}
+        SahteGemini.cevaplar = [fpsli_cevap(100), fpsli_cevap(104)]
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.TI: "Tech Imperium"}):
+            _, gem = self.calistir(adet=0)
+        self.assertEqual(sorted(gem.kontrol_istekleri), ["t", "z"])
+        k = {x["video"]: x for x in self.oku("olcumler", [])}
+        self.assertEqual((k["t"]["fps"], k["t"]["onceki_lite_fps"], k["t"]["model"]), (100.0, 142.0, "gemini-3.8-flash"))
+        self.assertEqual((k["z"]["fps"], k["z"]["onceki_lite_fps"]), (104.0, 90.0))
+        self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], 2)
+        self.assertEqual(Y.cakisma_yeniden_okunacaklar(self.oku("olcumler", []), self.TI), [],
+                         "kontrol modeliyle okunanlar bir daha okunmaz")
+
     def test_kanal_dogrulamasi_gunluk_payi(self):
         Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "RTX 3060 12GB", "yuksek")])
         ids = [f"t{i}" for i in range(8)]

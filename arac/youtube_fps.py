@@ -1454,15 +1454,40 @@ def yeniden_uygula(k, d, model):
     return "tutmadi"
 
 
-def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None):
-    """Lite'ın "kontrol" okumalarını kontrol modelleriyle (aynı kesit, kanal talimatıyla) yeniden okur; en fazla
-    en_fazla istek. Kesiti saklanmamış eski kayıtların bölüm sınırları video açıklamasından kurulur (yt).
-    sayac: {"tuttu", "tutmadi", "okunamadi", "istek"}. Dönüş: değişen kayıtların videoları."""
+def cakisma_yeniden_okunacaklar(olcumler, kanal_id):
+    """Kanal doğrulaması: kanalın zWORMz'la çakışan okumalarından (iki taraf da) Lite'ın okudukları; kontrol
+    modelleriyle yeniden okunur (Lite'ın gürültüsü farkı bozmasın)."""
+    ref, kanal = {}, {}
+    for k in olcumler:
+        a = TK._cakisma_anahtari(k)
+        if a and k.get("kanal") == TK.REFERANS_KANAL:
+            ref.setdefault(a, []).append(k)
+        elif a and k.get("kanal") == kanal_id:
+            kanal.setdefault(a, []).append(k)
+    return [k for a in sorted(set(ref) & set(kanal), key=str) for k in kanal[a] + ref[a]
+            if k.get("model") == OKUYUCU_MODEL and k.get("yeniden_deneme", 0) < YENIDEN_EN_FAZLA_DENEME]
+
+
+def cakisma_uygula(k, d, model):
+    """Çakışma okumasının değeri kontrol modelininkiyle değiştirilir (Lite'ın değeri onceki_lite_fps'te kalır)."""
+    k["onceki_lite_fps"] = k["fps"]
+    k.update({a: d.get(a) for a in ("fps", "low1", "okuma", "yayilim", "durum")}, model=model)
+    for a in ("kesit", "ornek", "yeniden", "yeniden_deneme"):
+        k.pop(a, None)
+    return "tuttu"
+
+
+def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None, uygula=None):
+    """Lite'ın "kontrol" okumalarını (ya da verilen kayıtları) kontrol modelleriyle (aynı kesit, kanal talimatıyla)
+    yeniden okur; en fazla en_fazla istek. Kesiti saklanmamış eski kayıtların bölüm sınırları video açıklamasından
+    kurulur (yt). uygula(k, d, model): varsayılan yeniden_uygula. sayac: {"tuttu", "tutmadi", "okunamadi",
+    "istek"}. Dönüş: değişen kayıtların videoları."""
     degisen = set()
+    uygula = uygula or yeniden_uygula
     if not getattr(gem, "kontrolcular", None) or en_fazla <= 0:
         return degisen
     bekleyen = {}
-    for k in yeniden_okunacaklar(olcumler):
+    for k in (yeniden_okunacaklar(olcumler) if kayitlar is None else kayitlar):
         bekleyen.setdefault(k["video"], []).append(k)
     eksik = [v for v, ks in bekleyen.items() if any(not k.get("kesit") for k in ks)]
     if eksik and yt is not None:
@@ -1503,7 +1528,7 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None):
                     continue
                 d = okunan.get(ks)
                 if d:
-                    sonuc = yeniden_uygula(k, d, gem.son_model or gem.kontrolcular[0])
+                    sonuc = uygula(k, d, gem.son_model or gem.kontrolcular[0])
                     sayac[sonuc] = sayac.get(sonuc, 0) + 1
                     degisen.add(vid)
                 else:
@@ -2239,7 +2264,10 @@ def calistir(adet=3, sure_dk=None):
         vid = p["vid"]
         if kanal_id in OKUMASI_DURDURULAN:      # hata düzelene kadar bu kanala istek harcanmaz
             return None
-        if kanal_id in KANAL_MODELLER and kanal_tur != "cpu":
+        if p.get("modeller"):
+            if kanal_id in kontrol_dolu:      # kontrol modellerinin bütçesi bu çalıştırmada bitti
+                return None
+        elif kanal_id in KANAL_MODELLER and kanal_tur != "cpu":
             # yalnız izinli modellerle (Lite asla), günlük payı içinde; pay bitince video yarın sürer
             if kanal_id in kontrol_dolu:
                 return None
@@ -2574,6 +2602,18 @@ def calistir(adet=3, sure_dk=None):
         ref = [x[1:] for x in sorted((x for x in liste if x[3] != kanal_id), key=lambda x: x[0])]
         sirali[kanal_id] = [x for ikili in zip(kendi, ref) for x in ikili] + kendi[len(ref):] + ref[len(kendi):]
     dogrulama_okunan = 0
+    cakisma_yeniden = {"tuttu": 0, "okunamadi": 0, "istek": 0}
+    for kanal_id in [k for k in KANALLAR if k not in onayli and k not in KANAL_LAPTOP and k not in OKUMASI_DURDURULAN
+                     and KANAL_TUR.get(k, "gpu") != "cpu"]:
+        hak = KANAL_DOGRULAMA_GUNLUK - butce["kanal_dogrulama"]
+        if hak <= 0 or durum["dur"]:
+            break
+        once_istek, once_sn = cakisma_yeniden["istek"], gem.gonderilen
+        lite_kontrol_yeniden(gem, olcumler, cakisma_yeniden, once_istek + hak, yt,
+                             kayitlar=cakisma_yeniden_okunacaklar(olcumler, kanal_id), uygula=cakisma_uygula)
+        butce["kanal_dogrulama"] += cakisma_yeniden["istek"] - once_istek
+        butce["istek"] += cakisma_yeniden["istek"] - once_istek
+        butce["saniye"] += gem.gonderilen - once_sn
     while (not durum["dur"] and butce["kanal_dogrulama"] < KANAL_DOGRULAMA_GUNLUK
            and any(sirali.values())):
         for kanal_id in list(sirali):
@@ -2582,6 +2622,9 @@ def calistir(adet=3, sure_dk=None):
             q, link, okunan_kanal = sirali[kanal_id].pop(0)
             if q["vid"] in islenen:
                 continue
+            if kanal_id not in KANAL_LAPTOP and getattr(gem, "kontrolcular", None):
+                # çakışma okumaları (iki taraf da) Lite yerine kontrol modelleriyle: Lite'ın gürültüsü farkı bozmasın
+                q = {**q, "modeller": list(gem.kontrolcular)}
             once_istek, once_sayi, once_okunan = gem.istek, len(yeni), durum["okunan"]
             sonuc = oku(q, link, okunan_kanal, "gpu")
             butce["kanal_dogrulama"] += gem.istek - once_istek
@@ -2721,6 +2764,9 @@ def calistir(adet=3, sure_dk=None):
     rapor += [f"- {KANALLAR.get(a, a)}: yalnız {' / '.join(m)} okur (Lite okumaz); bugün "
               f"{butce['kanal_istek'].get(a, 0)}/{KANAL_GUNLUK_ISTEK.get(a, '∞')} istek"
               for a, m in KANAL_MODELLER.items() if a in KANALLAR]
+    if cakisma_yeniden["istek"]:
+        rapor += ["", f"Kanal doğrulaması: Lite'ın okuduğu çakışmalar kontrol modelleriyle yeniden okundu: "
+                      f"{cakisma_yeniden['tuttu']} okuma ({cakisma_yeniden['istek']} istek)"]
     rapor += [laptop_dogrulama_satiri(d.get("ad", a), d) for a, d in kanallar.items() if d.get("laptop")]
     for a, kd in kanallar.items():
         if kd.get("laptop") and kd.get("durum") == "kontrol":

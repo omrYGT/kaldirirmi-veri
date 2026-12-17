@@ -5754,13 +5754,14 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 200.0,
-  "low1": 162.0,
+  "fps": 202.0,
+  "low1": 128.0,
   "okuma": 5,
-  "yayilim": 0.22,
+  "yayilim": 0.13,
   "durum": "otomatik",
   "tarih": "2026-12-17",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.8-flash",
+  "onceki_lite_fps": 200.0
  },
  {
   "video": "dHrU3bSMgFs",
