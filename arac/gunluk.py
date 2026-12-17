@@ -428,6 +428,18 @@ def cpu_uyari_satiri(liste):
     return f"\n- UYARI: işlemcisi tanınmadığı için k'ya girmeyen {len(liste)} YouTube ölçümü: " + ", ".join(parca)
 
 
+GUVEN_TUTARSIZ = []   # son oyun listesi üretiminde güven / katılan test sayısı çelişen oyunlar (liste yazılmadı)
+
+
+def guven_uyari_satiri(liste):
+    """Güven sayısı ile tahmine katılan test sayısı çelişirse yayin/ yazılmaz; raporda UYARI."""
+    if not liste:
+        return "- Güven / test listesi tutarlılığı: tamam"
+    return (f"- UYARI: {len(liste)} oyunda güven sayısı ile tahmine katılan YouTube testi sayısı çelişiyor; "
+            "yayin/oyunlar.json ve surum.json YAZILMADI (eski liste yayında): "
+            + ", ".join(f"{x['ad']} ({x['id']}): guven.youtube {x['guven']}, katılan {x['katilan']}" for x in liste[:20]))
+
+
 def oyun_listesini_yaz(kalibrasyon_sonra=False):
     """yayin/parcalar.json, yayin/oyunlar.json ve yayin/surum.json'u üretir (liste değişmediyse sürüm değişmez).
     Yeni oyunların DLSS / FSR desteği eşleştirilir. kalibrasyon_sonra=False: ilk tur (günlük işte ardından topluluk
@@ -436,10 +448,12 @@ def oyun_listesini_yaz(kalibrasyon_sonra=False):
     os.makedirs(YAYIN, exist_ok=True)
     if not kalibrasyon_sonra:
         parca_uret.yaz(YAYIN)
-        uygulama_verisi.main(YAYIN)
+        ilk = uygulama_verisi.main(YAYIN)
+        GUVEN_TUTARSIZ[:] = ilk.get("guven_tutarsiz") or []
         olcekleme_eslestir.main(os.path.join(YAYIN, "oyunlar.json"), ayrinti=False)
         return None
     rapor = uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
+    GUVEN_TUTARSIZ[:] = rapor.get("guven_tutarsiz") or []
     os.makedirs(os.path.join(DATA, "rapor"), exist_ok=True)
     yaz(os.path.join(DATA, "rapor", "eksik_parcalar.json"), rapor)
     return rapor
@@ -605,6 +619,7 @@ def main():
         kapak_satiri,
         igdb_satiri,
         kal_satiri,
+        guven_uyari_satiri(GUVEN_TUTARSIZ),
         lap_satiri,
         *kapsam_satirlari(),
         yt_olc_satiri,

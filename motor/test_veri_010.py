@@ -2,12 +2,15 @@
 0.10.0 veri hazırlığı testleri: kanıtlı FPS, Steam bilgisi, FPS aralığı / %1 low, kalıcı parça numaraları.
 Ağa çıkılmaz (Steam yanıtları sahte). Kullanım:  python motor/test_veri_010.py
 """
+import contextlib
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
 import urllib.parse
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kanit  # noqa: E402
@@ -101,6 +104,30 @@ class Kanit(unittest.TestCase):
         d = kanit.kanitlar([olcum(oyun_id=1), olcum(oyun_id=2)])
         self.assertEqual(set(d), {1, 2})
 
+    def test_dislanan_olcum_katilanin_yerini_almaz(self):
+        """17.12.2026 Fortnite: doğrulanmamış kanalın (dis: kanal) daha yeni okuması aynı kart / çözünürlük / ayardaki
+        kalibrasyona giren okumayı listeden düşürüyordu; guven.youtube 4, katılan test 3 görünüyordu."""
+        liste = [olcum(video="zw", bas=813, ayar="dusuk", tarih="2026-12-16", fps=181),
+                 olcum(video="ti", bas=12, ayar="dusuk", tarih="2026-12-17", fps=202),
+                 olcum(video="ti", bas=306, ayar="yuksek", tarih="2026-12-17", fps=90)]
+        d = kanit.kanitlar(liste, {"zw@813": "k", "ti@12": "kanal", "ti@306": "kanal"})[100]
+        self.assertEqual([(x["v"], x["t"], x.get("dis")) for x in d], [("ti", 306, "kanal"), ("zw", 813, None)])
+
+    def test_katilan_olcumler_ayni_anahtarda_da_hepsi_listede(self):
+        """Kalibrasyona giren her ölçüm guven.youtube'da sayılır: aynı kart + ayardaki iki katılan da listelenir."""
+        liste = [olcum(video="a", tarih="2026-12-01"), olcum(video="b", tarih="2026-12-02"),
+                 olcum(video="c", tarih="2026-12-03", durum="otomatik")]
+        d = kanit.kanitlar(liste, {"a@30": "k", "b@30": "kc", "c@30": "cpu"})[100]
+        self.assertEqual([(x["v"], x.get("dis")) for x in d], [("b", None), ("a", None)])
+
+    def test_12_siniri_once_katilanlar(self):
+        liste = ([olcum(video=f"d{i}", gpu=f"D {i}", tarih="2026-12-10") for i in range(10)]
+                 + [olcum(video=f"k{i}", gpu=f"K {i}", tarih="2026-11-01") for i in range(5)])
+        kararlar = {**{f"d{i}@30": "kanal" for i in range(10)}, **{f"k{i}@30": "k" for i in range(5)}}
+        d = kanit.kanitlar(liste, kararlar)[100]
+        self.assertEqual(len(d), 12)
+        self.assertEqual(sum("dis" not in x for x in d), 5)
+
     def test_kalibrasyonda_kullanilmayan_kanit_isaretlenir(self):
         """14.12.2026: "dis" = tahmine katılmama nedeni; k / kc'ye katılan ya da kararı bilinmeyen ölçümde yok."""
         liste = [olcum(video=v, bas=i, gpu=f"Kart {i}") for i, v in enumerate("abcdef")]
@@ -109,6 +136,34 @@ class Kanit(unittest.TestCase):
         self.assertEqual(d, {"a": None, "b": None, "c": "cpu", "d": "kanal", "e": "diger", "f": None})
         self.assertNotIn("dis", json.dumps(kanit.kanitlar(liste)))          # kararsız: eski biçim
         self.assertEqual([kanit.dis_kodu(x) for x in (None, "k", "kc", "coz", "x")], [None, None, None, "coz", "diger"])
+
+
+class GuvenKanitTutarliligi(unittest.TestCase):
+    """Uygulamanın varsayımı: guven.youtube (kalibrasyon.guven varsa o) = "dis"siz test sayısı (en fazla 12)."""
+
+    def test_yayindaki_butun_oyunlarda_tutarli(self):
+        oyunlar = oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json"))
+        self.assertEqual(uygulama_verisi.guven_kanit_tutarsizliklari(oyunlar), [])
+
+    def test_tutarsizlik_bulunur(self):
+        fortnite = {"id": -3, "ad": "Fortnite", "guven": {"youtube": 4}, "kanit": [{"v": "a"}],
+                    "kalibrasyon": {"kanit": [{"v": "a"}, {"v": "b"}, {"v": "c"}, {"v": "t", "dis": "kanal"}]}}
+        kc = {"id": 1, "ad": "X", "guven": {"youtube": 1}, "kanit": [{"v": "a"}],
+              "kalibrasyon": {"guven": {"youtube": 2}, "kanit": [{"v": "a"}, {"v": "b"}]}}
+        cok = {"id": 2, "ad": "Y", "guven": {"youtube": 15}, "kanit": [{"v": str(i)} for i in range(12)]}
+        self.assertEqual(uygulama_verisi.guven_kanit_tutarsizliklari([fortnite, kc, cok, {"id": 3, "ad": "Z"}]),
+                         [(-3, "Fortnite", 4, 3)])
+
+    def test_tutarsizsa_yayin_yazilmaz(self):
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch.object(uygulama_verisi, "guven_kanit_tutarsizliklari",
+                                   lambda out: [(-3, "Fortnite", 4, 3)]), \
+                    contextlib.redirect_stdout(io.StringIO()) as cikti:
+                rapor = uygulama_verisi.main(d)
+            self.assertFalse(os.path.exists(os.path.join(d, "oyunlar.json")))
+            self.assertFalse(os.path.exists(os.path.join(d, "surum.json")))
+            self.assertIn("UYARI", cikti.getvalue())
+            self.assertEqual(rapor["guven_tutarsiz"], [{"id": -3, "ad": "Fortnite", "guven": 4, "katilan": 3}])
 
 
 class AralikVeLow(unittest.TestCase):

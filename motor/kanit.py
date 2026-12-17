@@ -64,27 +64,45 @@ def dis_kodu(karar):
     return karar if karar in DIS_KODLARI else "diger"
 
 
+def _karar(kararlar, k):
+    return kararlar.get(f"{k['video']}@{k.get('bas') or 0}")
+
+
 def kanitlar(olcumler, kararlar=None):
-    """{appid: [kanıt, ...]}. Aynı kart + çözünürlük + ayar için sadece en yeni ölçüm; en yeniden eskiye, en fazla 12.
-    Video başlığı saklanmaz. kararlar: {"video@bas": karar} (topluluk_kalibrasyon.kararlari_oku); verilirse
-    kalibrasyonda kullanılmayan kanıta "dis" yazılır."""
+    """{appid: [kanıt, ...]}, en yeniden eskiye, en fazla 12. Video başlığı saklanmaz. kararlar: {"video@bas": karar}
+    (topluluk_kalibrasyon.kararlari_oku); verilirse kalibrasyonda kullanılmayan kanıta "dis" yazılır.
+    Kalibrasyona giren (karar "k" / "kc") her ölçüm listede kalır: güven sayısı (guven.youtube) tam bunları sayar,
+    liste onunla çelişmemeli. Girmeyenlerden aynı kart + çözünürlük + ayar için yalnız en yeni ölçüm gösterilir;
+    aynı anahtarda kalibrasyona giren bir ölçüm varsa girmeyen hiç gösterilmez (onun yerini alamaz).
+    12'yi aşarsa önce kalibrasyona girenler alınır."""
     kararlar = kararlar or {}
-    secilen = {}   # (appid, gpu, coz, ayar) -> ölçüm
+    giren, secilen = [], {}   # secilen: (appid, gpu, coz, ayar) -> girmeyen ölçüm
     for k in olcumler:
         if not (_onayli(k) and _yerli(k) and k.get("gpu") and k.get("video")):
+            continue
+        if kararlar and not dis_kodu(_karar(kararlar, k)):
+            giren.append(k)
             continue
         anahtar = (k["oyun_id"], k["gpu"], k.get("cozunurluk"), k.get("ayar"))
         eski = secilen.get(anahtar)
         if eski is None or (k.get("tarih") or "", k.get("bas") or 0) > (eski.get("tarih") or "", eski.get("bas") or 0):
             secilen[anahtar] = k
+    giren_anahtar = {(k["oyun_id"], k["gpu"], k.get("cozunurluk"), k.get("ayar")) for k in giren}
     oyunlar = {}
-    for k in secilen.values():
-        oyunlar.setdefault(k["oyun_id"], []).append(k)
+    for k in giren:
+        oyunlar.setdefault(k["oyun_id"], ([], []))[0].append(k)
+    for a, k in secilen.items():
+        if a not in giren_anahtar:
+            oyunlar.setdefault(k["oyun_id"], ([], []))[1].append(k)
+    sira = lambda k: (k.get("tarih") or "", k["video"], -(k.get("bas") or 0))   # noqa: E731
     sonuc = {}
-    for appid, liste in oyunlar.items():
-        liste.sort(key=lambda k: (k.get("tarih") or "", k["video"], -(k.get("bas") or 0)), reverse=True)
+    for appid, (gir, girmez) in oyunlar.items():
+        gir.sort(key=sira, reverse=True)
+        girmez.sort(key=sira, reverse=True)
+        liste = gir[:EN_FAZLA_KANIT]
+        liste = sorted(liste + girmez[:EN_FAZLA_KANIT - len(liste)], key=sira, reverse=True)
         kayitlar = []
-        for k in liste[:EN_FAZLA_KANIT]:
+        for k in liste:
             kayit = {"v": k["video"], "t": int(k.get("bas") or 0),
                      "kanal": KANALLAR.get(k.get("kanal"), k.get("kanal") or ""), "gpu": k["gpu"]}
             if k.get("cpu"):
@@ -96,7 +114,7 @@ def kanitlar(olcumler, kararlar=None):
             kayit["fps"] = round(k["fps"])
             if _sayi(k.get("low1")):
                 kayit["low1"] = round(k["low1"])
-            dis = dis_kodu(kararlar.get(f"{k['video']}@{k.get('bas') or 0}"))
+            dis = dis_kodu(_karar(kararlar, k))
             if dis:
                 kayit["dis"] = dis
             kayitlar.append(kayit)

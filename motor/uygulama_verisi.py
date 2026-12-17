@@ -223,6 +223,23 @@ def eski_surum_kanitlari(tam, k_var, youtube):
     return [x for x in tam if 'dis' not in x][:youtube]
 
 
+def guven_kanit_tutarsizliklari(oyunlar):
+    """Güven sayısı ile tahmine katılan kanıt sayısının çeliştiği oyunlar: [(id, ad, guven.youtube, katılan)].
+    Uygulama (kc'yi bilen sürümler) guven'i "kalibrasyon.guven"den (yoksa üst düzeyden), test listesini
+    "kalibrasyon.kanit"ten (yoksa üst düzeyden) okur ve "dis"siz test sayısının guven.youtube'a (en fazla 12)
+    eşit olduğunu varsayar."""
+    hatali = []
+    for o in oyunlar:
+        kal = o.get('kalibrasyon') if isinstance(o.get('kalibrasyon'), dict) else {}
+        gv = kal.get('guven') if isinstance(kal.get('guven'), dict) else (o.get('guven') or {})
+        youtube = gv.get('youtube', 0) or 0
+        liste = kal['kanit'] if 'kanit' in kal else (o.get('kanit') or [])
+        katilan = sum(1 for x in liste if 'dis' not in x)
+        if katilan != min(youtube, kanit.EN_FAZLA_KANIT):
+            hatali.append((o.get('id'), o.get('ad'), youtube, katilan))
+    return hatali
+
+
 def main(cikti=None):
     d = json.load(open(os.path.join(KOK, 'data', 'oyunlar.json'), encoding='utf-8'))
     # Ek kaynaklar: SteamSpy listesinde görünmeyen Steam oyunları ve Steam dışı oyunlar (elle girilmiş,
@@ -390,35 +407,41 @@ def main(cikti=None):
         o['sira'] = sira
         del o['_pop'], o['_steamSira']
 
-    klasor = cikti or os.path.join(KOK, 'flutter', 'assets', 'data')
-    os.makedirs(klasor, exist_ok=True)
-    yol = os.path.join(klasor, 'oyunlar.json')
-    yeni = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-    with open(yol, 'wb') as f:
-        f.write(yeni)
-    # Parça listesi (motor/parca_uret.py aynı klasöre yazar) de sürüme dahil: biri değişince sürüm büyür
-    parca_yol = os.path.join(klasor, 'parcalar.json')
-    parca = open(parca_yol, 'rb').read() if os.path.exists(parca_yol) else b''
-    ozet = hashlib.sha256(yeni + b'\n' + parca).hexdigest()
-    surum_yol = os.path.join(klasor, 'surum.json')
-    try:
-        eski = json.load(open(surum_yol, encoding='utf-8'))
-    except (OSError, ValueError):
-        eski = {}
-    if eski.get('sha256') != ozet:
-        # Uygulama bu dosyaya bakıp yeni liste olup olmadığını anlar. surum: YYYYAAGGSS (UTC)
-        simdi = datetime.datetime.now(datetime.timezone.utc)
-        # Aynı saat içinde ikinci kez değişirse de sürüm büyüsün (uygulama sadece büyük sürümü indirir)
-        surum = {'surum': max(int(simdi.strftime('%Y%m%d%H')), eski.get('surum', 0) + 1), 'sema': VERI_SEMASI,
-                 'sayi': len(out), 'tarih': simdi.date().isoformat(), 'sha256': ozet}
-        if parca:
-            p = json.loads(parca)
-            surum['parcaSayi'] = len(p['gpu']) + len(p['cpu'])
-        with open(surum_yol, 'w', encoding='utf-8') as f:
-            json.dump(surum, f, ensure_ascii=False, indent=1)
-        print(f"Yeni liste yazıldı, sürüm {surum['surum']}")
+    # Koruma: güven sayısı ile tahmine katılan test sayısı çelişirse liste yazılmaz (eski liste yayında kalır)
+    tutarsiz = guven_kanit_tutarsizliklari(out)
+    if tutarsiz:
+        print('UYARI: güven sayısı ile tahmine katılan test sayısı çelişiyor, oyunlar.json / surum.json YAZILMADI: '
+              + ', '.join(f'{ad} ({i}): guven.youtube {g}, katılan test {n}' for i, ad, g, n in tutarsiz))
     else:
-        print('Liste değişmedi, sürüm aynı kaldı')
+        klasor = cikti or os.path.join(KOK, 'flutter', 'assets', 'data')
+        os.makedirs(klasor, exist_ok=True)
+        yol = os.path.join(klasor, 'oyunlar.json')
+        yeni = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        with open(yol, 'wb') as f:
+            f.write(yeni)
+        # Parça listesi (motor/parca_uret.py aynı klasöre yazar) de sürüme dahil: biri değişince sürüm büyür
+        parca_yol = os.path.join(klasor, 'parcalar.json')
+        parca = open(parca_yol, 'rb').read() if os.path.exists(parca_yol) else b''
+        ozet = hashlib.sha256(yeni + b'\n' + parca).hexdigest()
+        surum_yol = os.path.join(klasor, 'surum.json')
+        try:
+            eski = json.load(open(surum_yol, encoding='utf-8'))
+        except (OSError, ValueError):
+            eski = {}
+        if eski.get('sha256') != ozet:
+            # Uygulama bu dosyaya bakıp yeni liste olup olmadığını anlar. surum: YYYYAAGGSS (UTC)
+            simdi = datetime.datetime.now(datetime.timezone.utc)
+            # Aynı saat içinde ikinci kez değişirse de sürüm büyüsün (uygulama sadece büyük sürümü indirir)
+            surum = {'surum': max(int(simdi.strftime('%Y%m%d%H')), eski.get('surum', 0) + 1), 'sema': VERI_SEMASI,
+                     'sayi': len(out), 'tarih': simdi.date().isoformat(), 'sha256': ozet}
+            if parca:
+                p = json.loads(parca)
+                surum['parcaSayi'] = len(p['gpu']) + len(p['cpu'])
+            with open(surum_yol, 'w', encoding='utf-8') as f:
+                json.dump(surum, f, ensure_ascii=False, indent=1)
+            print(f"Yeni liste yazıldı, sürüm {surum['surum']}")
+        else:
+            print('Liste değişmedi, sürüm aynı kaldı')
     # data/yeni_parcalar.json'daki "yoksay" listesi: incelenip bilerek eklenmeyen adlar (çok eski kartlar, yazım hataları)
     yp_yol = os.path.join(KOK, 'data', 'yeni_parcalar.json')
     yoksay = set(json.load(open(yp_yol, encoding='utf-8')).get('yoksay', [])) if os.path.exists(yp_yol) else set()
@@ -431,6 +454,7 @@ def main(cikti=None):
             key=lambda x: (not x['yeni'], x['durum'] != 'taninmadi', -x['sayi'], x['ad'])),
         'okunamayan': [x for x in okunamayan if x['yeni']],
         'okunamayan_toplam': len(okunamayan),
+        'guven_tutarsiz': [{'id': i, 'ad': ad, 'guven': g, 'katilan': n} for i, ad, g, n in tutarsiz],
     }
     gpu_yok = sum(1 for o in out if not (o['min'] or {}).get('gpu') and not (o['oner'] or {}).get('gpu'))
     olc_var = sum(1 for o in out if o.get('olc'))
