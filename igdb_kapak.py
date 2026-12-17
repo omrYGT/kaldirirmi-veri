@@ -9,12 +9,16 @@ Kullanım:  python igdb_kapak.py
   bölümünde de yok) bulunan kapakları doğrudan data/kapak_duzeltme.json "elle" bölümüne yazılır.
   Varsayılan olarak sadece bu kapaksız oyunlar aranır; hepsini aramak için: python igdb_kapak.py --hepsi
 """
+import datetime
 import getpass
 import json
 import os
 import sys
 import urllib.parse
 import urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "motor"))
+import steam_dikey  # noqa: E402
 
 # uygulamadaki numara: IGDB'de aranacak ad
 OYUNLAR = {
@@ -121,14 +125,27 @@ def yayinda_kapaksizlar(yol=os.path.join(KOK, "yayin", "oyunlar.json"), duzeltme
             and not o.get("kapakUrl") and str(o["id"]) not in elle}
 
 
+def dikey_aranacaklar(yol, dikey_yol, bugun):
+    """Steam'de dikey kapağı olmayan oyunlar {appid: ad}, popülerlik sırasıyla (steam_dikey.igdb_aranacaklar)."""
+    oyunlar = sorted((o for o in _oku(yol, []) if isinstance(o, dict) and isinstance(o.get("id"), int) and o["id"] > 0),
+                     key=lambda o: o.get("sira", 10 ** 9))
+    return steam_dikey.igdb_aranacaklar([(o["id"], o.get("ad")) for o in oyunlar], bugun, dikey_yol)
+
+
 def gunluk_calistir(ortam=None, istek=istek, yol=os.path.join(KOK, "yayin", "oyunlar.json"),
-                    duzeltme_yol=KAPAK_DUZELTME):
+                    duzeltme_yol=KAPAK_DUZELTME, dikey_yol=steam_dikey.ONBELLEK, bugun=None):
     """Günlük iş için: anahtarlar TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET ortam değişkenlerinden (GitHub Secrets).
-    Döndürür: {"aranan", "bulunan", "yazilan", "durum": "tamam" | "anahtar_yok" | "gerek_yok" | "giris_hatasi"}."""
+    İki iş: kapaksız oyunların kapağı (kapak_duzeltme.json "elle") ve Steam'de dikey kapağı olmayan oyunların dikey
+    kapağı (data/steam_dikey.json "igdb"; günde en fazla steam_dikey.IGDB_GUNLUK, 30 günde bir).
+    Döndürür: {"aranan", "bulunan", "yazilan", "dikey_aranan", "dikey_bulunan",
+    "durum": "tamam" | "anahtar_yok" | "gerek_yok" | "giris_hatasi"}."""
     ortam = os.environ if ortam is None else ortam
+    bugun = bugun or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     aranacak = yayinda_kapaksizlar(yol, duzeltme_yol)
-    sonuc = {"aranan": len(aranacak), "bulunan": 0, "yazilan": 0, "durum": "tamam"}
-    if not aranacak:
+    dikey = dikey_aranacaklar(yol, dikey_yol, bugun)
+    sonuc = {"aranan": len(aranacak), "bulunan": 0, "yazilan": 0, "dikey_aranan": len(dikey), "dikey_bulunan": 0,
+             "durum": "tamam"}
+    if not aranacak and not dikey:
         sonuc["durum"] = "gerek_yok"
         return sonuc
     client_id, secret = ortam.get("TWITCH_CLIENT_ID", "").strip(), ortam.get("TWITCH_CLIENT_SECRET", "").strip()
@@ -140,20 +157,28 @@ def gunluk_calistir(ortam=None, istek=istek, yol=os.path.join(KOK, "yayin", "oyu
     except RuntimeError:
         sonuc["durum"] = "giris_hatasi"
         return sonuc
-    bulunan = kapak_ara(aranacak, client_id, token, istek, yazdir=lambda *_: None)
-    sonuc["bulunan"] = len(bulunan)
-    sonuc["yazilan"] = duzeltmeye_yaz(bulunan, aranacak, duzeltme_yol)
+    if aranacak:
+        bulunan = kapak_ara(aranacak, client_id, token, istek, yazdir=lambda *_: None)
+        sonuc["bulunan"] = len(bulunan)
+        sonuc["yazilan"] = duzeltmeye_yaz(bulunan, aranacak, duzeltme_yol)
+    if dikey:
+        bulunan = kapak_ara(dikey, client_id, token, istek, yazdir=lambda *_: None)
+        sonuc["dikey_bulunan"] = len(bulunan)
+        steam_dikey.igdb_yaz(bulunan, dikey, bugun, dikey_yol)
     return sonuc
 
 
 def rapor_satiri(s):
+    dikey = s.get("dikey_aranan", 0)
     if s["durum"] == "anahtar_yok":
-        return f"- IGDB kapak: anahtar yok (TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET), {s['aranan']} kapaksız oyun aranamadı"
+        return (f"- IGDB kapak: anahtar yok (TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET), {s['aranan']} kapaksız oyun ve "
+                f"{dikey} dikey kapaksız oyun aranamadı")
     if s["durum"] == "giris_hatasi":
-        return f"- IGDB kapak: Twitch girişi başarısız, {s['aranan']} kapaksız oyun aranamadı"
+        return f"- IGDB kapak: Twitch girişi başarısız, {s['aranan']} kapaksız oyun ve {dikey} dikey kapaksız oyun aranamadı"
     if s["durum"] == "gerek_yok":
-        return "- IGDB kapak: kapaksız oyun yok"
-    return f"- IGDB kapak: {s['bulunan']} bulundu ({s['aranan']} kapaksız oyun arandı, {s['yazilan']} eklendi)"
+        return "- IGDB kapak: kapaksız oyun yok, IGDB'de aranacak dikey kapak yok"
+    return (f"- IGDB kapak: {s['bulunan']} bulundu ({s['aranan']} kapaksız oyun arandı, {s['yazilan']} eklendi); "
+            f"Steam'de dikey kapağı olmayan {dikey} oyunun {s.get('dikey_bulunan', 0)} tanesine IGDB dikey kapağı bulundu")
 
 
 def main():

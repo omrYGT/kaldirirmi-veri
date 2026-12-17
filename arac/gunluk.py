@@ -517,6 +517,7 @@ def main():
         idler = [o["id"] for o in onceki] + [g["appid"] for g in oku(GUNLUK, [])]
         dk = steam_dikey.guncelle(idler, bugun, lambda u: S.indir(u, deneme=2))
         dikey_satiri = (f"- Dikey kapak: {dk['yeni']} oyun soruldu, varsayılandan farklı adresi olan: {dk['farkli']}, "
+                        f"Steam'de dikey kapağı olmayan: {dk.get('yok', 0)} (IGDB yedeği bulunan: {dk.get('igdb', 0)}), "
                         f"sırada bekleyen: {dk['bekleyen']}" + (f", {dk['hata']} hata" if dk["hata"] else ""))
     except Exception as e:  # noqa: BLE001 - dikey kapak oyun listesini durdurmamalı
         dikey_satiri = f"- Dikey kapak: alınamadı ({e})"

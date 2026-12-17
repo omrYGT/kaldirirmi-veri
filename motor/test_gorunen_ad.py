@@ -143,6 +143,43 @@ class DikeyKapak(unittest.TestCase):
         D.guncelle([2, 4], "2026-12-01", self.indir, yol=self.yol, bekle=lambda _: None)
         self.assertEqual(self.istekler, [[2, 4]])
 
+    def test_steam_durumu_yok_varsayilan_farkli(self):
+        self.assertEqual(D.steam_durumu(_oge(1, "abc/library_capsule.jpg")), "farkli")
+        self.assertEqual(D.steam_durumu(_oge(1, "library_600x900.jpg")), "varsayilan")
+        cod = {"id": 2933620, "success": 1, "assets": {"asset_url_format": "steam/apps/2933620/${FILENAME}",
+                                                       "main_capsule": "x.jpg", "header": "h.jpg"}}
+        self.assertEqual(D.steam_durumu(cod), "yok")                         # Black Ops 6: library_capsule yok
+        self.assertEqual(D.steam_durumu({"id": 1, "success": 2}), "yok")
+
+    def test_eski_kayit_yeniden_sorulur_populer_once(self):
+        """17.12.2026 öncesi kayıtlarda "steam" yok (varsayılanla yok ayırt edilmiyordu): hiç sorulmamış sayılır;
+        yenileme de popülerlik sırasıyla."""
+        D.yaz({"oyunlar": {"5": {"tarih": "2026-12-16", "dikey": None},
+                           "6": {"tarih": "2026-11-01", "dikey": None, "steam": "varsayilan"},
+                           "7": {"tarih": "2026-12-16", "dikey": None, "steam": "varsayilan"}}, "gun": {}}, self.yol)
+        self.assertEqual(D.sorulacaklar([7, 6, 5, 8], D.oku(self.yol), "2026-12-17"), [5, 8, 6])
+
+    def test_igdb_yedegi(self):
+        D.yaz({"oyunlar": {"10": {"tarih": "2026-12-17", "dikey": None, "steam": "yok"},
+                           "11": {"tarih": "2026-12-17", "dikey": None, "steam": "varsayilan"},
+                           "12": {"tarih": "2026-12-17", "dikey": None, "steam": "yok", "igdb": None,
+                                  "igdb_tarih": "2026-12-10"},
+                           "13": {"tarih": "2026-12-17", "dikey": None, "steam": "yok"}}, "gun": {}}, self.yol)
+        oyunlar = [(13, "C"), (10, "A"), (11, "B"), (12, "D")]
+        self.assertEqual(D.igdb_aranacaklar(oyunlar, "2026-12-17", self.yol), {13: "C", 10: "A"})
+        self.assertEqual(D.igdb_aranacaklar(oyunlar, "2026-12-17", self.yol, en_fazla=1), {13: "C"})
+        D.igdb_yaz({"10": {"kapak": D.IGDB_KAPAK + "co1.jpg"}, "13": {"kapak": "https://baska/x.jpg"}},
+                   {10: "A", 13: "C"}, "2026-12-17", self.yol)
+        self.assertEqual(D.adresler(self.yol), {"10": D.IGDB_KAPAK + "co1.jpg"})
+        self.assertEqual(D.igdb_aranacaklar(oyunlar, "2026-12-17", self.yol), {})   # 30 gün sorulmaz
+        self.assertEqual(D.igdb_aranacaklar(oyunlar, "2027-01-11", self.yol), {12: "D"})    # 12: 32 gün
+        self.assertEqual(D.igdb_aranacaklar(oyunlar, "2027-01-16", self.yol), {13: "C", 10: "A", 12: "D"})
+        # Steam'e yeniden sorulduğunda yine yoksa IGDB yedeği korunur; Steam kapak verirse Steam'inki
+        def indir(url):
+            return {"response": {"store_items": [{"id": 10, "success": 1, "assets": {"asset_url_format": "f/${FILENAME}"}}]}}
+        D.guncelle([10], "2027-02-01", indir, yol=self.yol, bekle=lambda _: None)
+        self.assertEqual(D.adresler(self.yol)["10"], D.IGDB_KAPAK + "co1.jpg")
+
     def test_yayinda(self):
         yayin = {o["id"]: o for o in json.load(open(os.path.join(KOK, "yayin", "oyunlar.json"), encoding="utf-8"))}
         self.assertIn("/2807960/", yayin[2807960]["dikey"])
@@ -151,6 +188,8 @@ class DikeyKapak(unittest.TestCase):
         for o in yayin.values():
             if "dikey" in o:
                 self.assertNotEqual(o["dikey"], D.VARSAYILAN.format(o["id"]))
+            if o["id"] < 0 and str(o.get("kapakUrl", "")).startswith(D.IGDB_KAPAK):
+                self.assertEqual(o.get("dikey"), o["kapakUrl"], o["ad"])  # Steam dışı: IGDB kapağı dikey
 
 
 class IgdbKapak(unittest.TestCase):
@@ -209,6 +248,26 @@ class IgdbGunluk(unittest.TestCase):
         # ikinci çalıştırma: -5 artık elle'de, yalnız -8 aranır
         self.istekler.clear()
         self.assertEqual(self.calistir({"TWITCH_CLIENT_ID": "id", "TWITCH_CLIENT_SECRET": self.SIR})["aranan"], 1)
+
+    def test_steamde_dikey_kapagi_olmayan_igdbde_aranir(self):
+        dikey_yol = os.path.join(os.path.dirname(self.yayin), "dikey.json")
+        json.dump([{"id": 2933620, "ad": "Call of Duty: Black Ops 6", "sira": 1, "kapakUrl": "https://k"},
+                   {"id": 730, "ad": "Counter-Strike 2", "sira": 0, "kapakUrl": "https://k"}], open(self.yayin, "w"))
+        D.yaz({"oyunlar": {"2933620": {"tarih": "2026-12-17", "dikey": None, "steam": "yok"},
+                           "730": {"tarih": "2026-12-17", "dikey": None, "steam": "varsayilan"}}, "gun": {}}, dikey_yol)
+
+        def istek(url, veri=None, basliklar=None):
+            self.istekler.append((url, veri, basliklar))
+            if "oauth2/token" in url:
+                return {"access_token": "jeton"}
+            return [{"name": "Call of Duty: Black Ops 6", "cover": {"image_id": "co8abc"}}] if b"Black Ops 6" in veri else []
+        s = igdb_kapak.gunluk_calistir({"TWITCH_CLIENT_ID": "id", "TWITCH_CLIENT_SECRET": self.SIR}, istek,
+                                       self.yayin, self.duz, dikey_yol, bugun="2026-12-17")
+        self.assertEqual((s["aranan"], s["dikey_aranan"], s["dikey_bulunan"]), (0, 1, 1))
+        self.assertNotIn(b"Counter-Strike", b" ".join(v for u, v, _ in self.istekler if "igdb" in u))
+        self.assertEqual(D.adresler(dikey_yol), {"2933620": D.IGDB_KAPAK + "co8abc.jpg"})
+        self.assertIn("1 tanesine IGDB dikey kapağı bulundu", igdb_kapak.rapor_satiri(s))
+        self.assertNotIn(self.SIR, open(dikey_yol, encoding="utf-8").read())
 
     def test_anahtar_yoksa_atlanir(self):
         s = self.calistir({})

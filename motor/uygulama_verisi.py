@@ -375,6 +375,9 @@ def main(cikti=None):
             out[-1]['etiket'] = etk
         if dikey_adresler.get(str(g['appid'])):
             out[-1]['dikey'] = dikey_adresler[str(g['appid'])]
+        elif g['appid'] < 0 and str(out[-1].get('kapakUrl') or '').startswith(steam_dikey.IGDB_KAPAK):
+            # Steam dışı oyun: varsayılan Steam adresi yok; kapağı zaten IGDB'nin dikey kapağı (igdb_kapak.py)
+            out[-1]['dikey'] = out[-1]['kapakUrl']
         dep = depolama_bilgisi(g['gereksinim'])
         if dep:   # 0.9.0+: {"gb": 70, "ssd": "gerekli" | "onerilen"} — oyun sayfasında "SSD gerekli" etiketi
             out[-1]['depolama'] = dep
