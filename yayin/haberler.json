@@ -3,6 +3,51 @@
  "tarih": "2026-12-17",
  "haberler": [
   {
+   "id": "steam-1852363463729803",
+   "tur": "oyun",
+   "baslik": "500.000 adet satıldı!!",
+   "ozet": "Herkese merhaba!! Sizinle birlikte önemli bir dönüm noktasını kutlamak için uğradık; resmi olarak 500.000 kopya sattık! Tüm desteğiniz için çok teşekkür ederiz! Ayrıca, az önce yepyeni bir “Accolades” fragmanı yayınladık; bunu izleyebilirsiniz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729803",
+   "tarih": 1797517912,
+   "kaynak": "Queen's Domain",
+   "oyunId": 1799840,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/1a209734951f53b019ec9fa03f835def14f2a968/header.jpg?t=1796296483",
+   "diller": {
+    "en": {
+     "baslik": "500,000 copies sold!!",
+     "ozet": "Hello everyone!! We’re dropping by to celebrate a major milestone with you, we’ve officially sold 500,000 copies! Thank you so much for all the support! We’ve also just released a brand new Accolades Trailer which you can check…"
+    },
+    "tr": {
+     "baslik": "500.000 adet satıldı!!",
+     "ozet": "Herkese merhaba!! Sizinle birlikte önemli bir dönüm noktasını kutlamak için uğradık; resmi olarak 500.000 kopya sattık! Tüm desteğiniz için çok teşekkür ederiz! Ayrıca, az önce yepyeni bir “Accolades” fragmanı yayınladık; bunu izleyebilirsiniz…"
+    },
+    "es": {
+     "baslik": "¡¡500 000 ejemplares vendidos!!",
+     "ozet": "¡¡Hola a todos!! Nos pasamos por aquí para celebrar con vosotros un hito muy importante: ¡ya hemos vendido oficialmente 500 000 copias! ¡Muchísimas gracias por todo vuestro apoyo! Además, acabamos de publicar un nuevo tráiler de «Accolades» que podéis ver…"
+    },
+    "pt": {
+     "baslik": "500 mil exemplares vendidos!!",
+     "ozet": "Olá a todos!! Estamos aqui para comemorar um grande marco com vocês: vendemos oficialmente 500.000 exemplares! Muito obrigado por todo o apoio! Também acabamos de lançar um novo trailer de reconhecimentos, que vocês podem conferir…"
+    },
+    "de": {
+     "baslik": "500.000 verkaufte Exemplare!!",
+     "ozet": "Hallo zusammen!! Wir melden uns kurz, um gemeinsam mit euch einen wichtigen Meilenstein zu feiern: Wir haben offiziell 500.000 Exemplare verkauft! Vielen, vielen Dank für eure Unterstützung! Außerdem haben wir gerade einen brandneuen „Accolades“-Trailer veröffentlicht, den ihr euch hier ansehen könnt…"
+    },
+    "fr": {
+     "baslik": "500 000 exemplaires vendus !!",
+     "ozet": "Bonjour à tous !! Nous passons vous voir pour fêter avec vous une étape importante : nous avons officiellement vendu 500 000 exemplaires ! Un grand merci pour tout votre soutien ! Nous venons également de publier une toute nouvelle bande-annonce « Accolades » que vous pouvez découvrir…"
+    },
+    "ru": {
+     "baslik": "Продано 500 000 экземпляров!!",
+     "ozet": "Всем привет!! Мы заглянули, чтобы отпраздновать вместе с вами важное событие — мы официально продали 500 000 экземпляров! Огромное спасибо за вашу поддержку! Кроме того, мы только что выпустили новый трейлер «Accolades», который вы можете посмотреть…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463729669",
    "tur": "oyun",
    "baslik": "2.63.0.15 Güncellemesi",
@@ -5347,50 +5392,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1851729137108504",
-   "tur": "oyun",
-   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]Mann vs. Machine için güvenlik düzeltmeleri",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137108504",
-   "tarih": 1796776477,
-   "kaynak": "Team Fortress 2",
-   "oyunId": 440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Team Fortress 2 Update Released",
-     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: [*]Security fixes for Mann vs. Machine"
-    },
-    "tr": {
-     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: [*]Mann vs. Machine için güvenlik düzeltmeleri"
-    },
-    "es": {
-     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
-     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: [*]Correcciones de seguridad para «Mann vs. Machine»"
-    },
-    "pt": {
-     "baslik": "Lançamento da atualização do Team Fortress 2",
-     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: [*]Correções de segurança para o modo Mann vs. Machine"
-    },
-    "de": {
-     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
-     "ozet": "Ein Update für Team Fortress 2 wurde veröffentlicht. Das Update wird automatisch installiert, sobald du Team Fortress 2 neu startest. Zu den wichtigsten Änderungen gehören: [*]Sicherheitskorrekturen für „Mann vs. Machine“"
-    },
-    "fr": {
-     "baslik": "Sortie de la mise à jour de Team Fortress 2",
-     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Les principales modifications sont les suivantes : [*]Corrections de sécurité pour le mode « Mann vs. Machine »"
-    },
-    "ru": {
-     "baslik": "Вышло обновление для Team Fortress 2",
-     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения включают: [*]Исправления, связанные с безопасностью в режиме «Манн против машин»"
-    }
-   },
-   "ceviri": true,
-   "detay": false
   }
  ]
 }
