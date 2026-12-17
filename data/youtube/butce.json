@@ -1,37 +1,37 @@
 {
- "tarih": "2026-12-16",
- "saniye": 25592,
+ "tarih": "2026-12-17",
+ "saniye": 2478,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 199,
- "populer": 11,
+ "istek": 17,
+ "populer": 7,
  "populer_oyunlar": [
-  3513350,
-  1172470,
+  2073850,
+  444090,
+  264710,
+  381210,
   -3
  ],
  "populer_kanal": {
-  "3513350": "Benchmark Blitzz",
-  "1172470": "Tech Imperium",
-  "-3": "zWORMz Gaming"
+  "2073850": "zWORMz Gaming",
+  "444090": "zWORMz Gaming",
+  "264710": "zWORMz Gaming",
+  "381210": "zWORMz Gaming",
+  "-3": "Tech Imperium"
  },
- "arama": 6,
- "yeni_nesil": 3,
+ "arama": 20,
+ "yeni_nesil": 0,
  "gpu_dagilim": {
-  "yuksek": 138,
-  "normal": 20,
-  "diger": 8,
-  "dusuk": 3
+  "yuksek": 6,
+  "diger": 1
  },
  "model_istek": {
-  "gemini-4-hydrogen": 20,
-  "gemini-3.8-flash": 20,
-  "gemini-3.5-flash-lite": 159
+  "gemini-3.5-flash-lite": 7,
+  "gemini-3.8-flash": 6,
+  "gemini-4-hydrogen": 4
  },
- "ornek_istek": 27,
- "kanal_dogrulama": 4,
- "kanal_istek": {
-  "UCAB89lnjc4d84tWcJ3T01gw": 10
- },
- "bekleyen": 883
+ "ornek_istek": 10,
+ "kanal_dogrulama": 3,
+ "kanal_istek": {},
+ "bekleyen": 882
 }
