@@ -1,5 +1,64 @@
 [
  {
+  "ayar": "yuksek",
+  "bas": 57,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 490.0,
+  "gpu": "RTX 3080 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.214,
+  "oyun_id": -1,
+  "ram": 32.0,
+  "video": "O7_tYaWAyOw",
+  "yakinlik": 1.214
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 804,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 5800X3D",
+  "fps": 444.0,
+  "gpu": "RTX 3060 12GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 730,
+  "ram": 32.0,
+  "video": "nNJ7woEhmN8",
+  "yakinlik": 0.951
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 24,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 260.0,
+  "gpu": "RTX 3060 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.496,
+  "oyun_id": 1172470,
+  "ram": 32.0,
+  "video": "PPGYNBpan8E",
+  "yakinlik": 1.496
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 32,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 137.0,
+  "gpu": "RTX 3060 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.001,
+  "oyun_id": 1240440,
+  "ram": 32.0,
+  "video": "gHb_VnAlltg",
+  "yakinlik": 0.994
+ },
+ {
   "ayar": "dusuk",
   "bas": 765,
   "cihaz": 3,
@@ -28,5 +87,33 @@
   "ram": 32.0,
   "video": "jON2TIKFOB8",
   "yakinlik": 0.914
+ },
+ {
+  "ayar": "ultra",
+  "bas": 1214,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 9800X3D",
+  "fps": 120.0,
+  "gpu": "RTX 5090",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2069250,
+  "ram": 32.0,
+  "video": "qowdQpHjXxs",
+  "yakinlik": 0.929
+ },
+ {
+  "ayar": "ultra",
+  "bas": 30,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 7950X3D",
+  "fps": 114.0,
+  "gpu": "RTX 4070",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2677660,
+  "ram": 32.0,
+  "video": "0_vfs3Ru_4g",
+  "yakinlik": 0.909
  }
 ]

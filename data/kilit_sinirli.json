@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "ayar": "ultra",
+  "bas": 58,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 7950X3D",
+  "fps": 60.0,
+  "gpu": "RTX 3060 12GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 1245620,
+  "ram": 32.0,
+  "video": "himwwL7c2fc",
+  "yakinlik": 1.0
+ },
+ {
+  "ayar": "ultra",
+  "bas": 29,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 60.0,
+  "gpu": "RTX 3060 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 1245620,
+  "ram": 32.0,
+  "video": "hyHkspgHgvM",
+  "yakinlik": 1.0
+ },
+ {
+  "ayar": "yuksek",
+  "bas": 30,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 60.0,
+  "gpu": "RX 6600",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 1245620,
+  "ram": 32.0,
+  "video": "EbvUfYjzOOA",
+  "yakinlik": 1.0
+ }
+]
