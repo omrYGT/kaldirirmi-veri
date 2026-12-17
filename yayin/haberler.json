@@ -1,7 +1,412 @@
 {
  "sema": 1,
- "tarih": "2026-12-16",
+ "tarih": "2026-12-17",
  "haberler": [
+  {
+   "id": "steam-1852363463727877",
+   "tur": "oyun",
+   "baslik": "[Geliştiricinin Notu] Yıl Sonu Yol Haritası Güncellemesi",
+   "ozet": "Merhaba arkadaşlar, Daha önce duyurduğumuz yıl sonu yol haritasında yapılan bazı değişiklikleri sizlerle paylaşmak istedik. Bu değişikliklerin bir kısmını önceki güncelleme duyurularında da belirtmiştik, ancak her şeyi tek bir yerde toplamak istedik ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463727877",
+   "tarih": 1797488024,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5135440/d3fcdb6ee90fdb554d3c573f849e5c4a93334d10/header_alt_assets_1.jpg?t=1795393417",
+   "diller": {
+    "en": {
+     "baslik": "[Developer's Note] Year-End Roadmap Update",
+     "ozet": "Hey everyone, We wanted to share some changes to the year-end roadmap we announced earlier. We've mentioned some of these changes in previous update announcements, but we wanted to bring everything together in one place and…"
+    },
+    "tr": {
+     "baslik": "[Geliştiricinin Notu] Yıl Sonu Yol Haritası Güncellemesi",
+     "ozet": "Merhaba arkadaşlar, Daha önce duyurduğumuz yıl sonu yol haritasında yapılan bazı değişiklikleri sizlerle paylaşmak istedik. Bu değişikliklerin bir kısmını önceki güncelleme duyurularında da belirtmiştik, ancak her şeyi tek bir yerde toplamak istedik ve…"
+    },
+    "es": {
+     "baslik": "[Nota del desarrollador] Actualización de la hoja de ruta de fin de año",
+     "ozet": "Hola a todos: Queríamos compartir con vosotros algunos cambios en la hoja de ruta de fin de año que anunciamos anteriormente. Ya hemos mencionado algunos de estos cambios en anuncios de actualizaciones anteriores, pero queríamos reunirlo todo en un solo lugar y…"
+    },
+    "pt": {
+     "baslik": "[Nota do desenvolvedor] Atualização do roteiro de fim de ano",
+     "ozet": "Olá a todos, gostaríamos de compartilhar algumas mudanças no roteiro de fim de ano que anunciamos anteriormente. Já mencionamos algumas dessas mudanças em comunicados de atualização anteriores, mas queríamos reunir tudo em um só lugar e…"
+    },
+    "de": {
+     "baslik": "[Anmerkung des Entwicklers] Aktualisierung der Roadmap zum Jahresende",
+     "ozet": "Hallo zusammen, wir möchten euch über einige Änderungen an der zuvor angekündigten Roadmap für das Jahresende informieren. Einige dieser Änderungen haben wir bereits in früheren Update-Meldungen erwähnt, aber wir wollten nun alles an einem Ort zusammenfassen und…"
+    },
+    "fr": {
+     "baslik": "[Note des développeurs] Mise à jour de la feuille de route de fin d'année",
+     "ozet": "Bonjour à tous, nous souhaitions vous faire part de quelques modifications apportées à la feuille de route de fin d'année que nous avions annoncée précédemment. Nous avons déjà évoqué certaines de ces modifications dans nos précédentes annonces, mais nous avons souhaité rassembler toutes ces informations en un seul endroit et…"
+    },
+    "ru": {
+     "baslik": "[Примечание разработчика] Обновление плана развития на конец года",
+     "ozet": "Привет всем! Мы хотели бы рассказать о некоторых изменениях в планах на конец года, о которых мы объявляли ранее. О некоторых из этих изменений мы уже упоминали в предыдущих объявлениях, но хотели бы собрать всю информацию в одном месте и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463727849",
+   "tur": "oyun",
+   "baslik": "Sürüm 2.07.02 Güncelleme Notları",
+   "ozet": "Sevgili Greymanlar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Önemli Güncellemeler Bu yama, Royal Trading’i iyileştiriyor ve çeşitli hata düzeltmeleri ile kararlılık iyileştirmeleri içeriyor. Güncelleme Takvimi Yama…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463727849",
+   "tarih": 1797487456,
+   "kaynak": "Crimson Desert",
+   "oyunId": 3321460,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1795743151",
+   "diller": {
+    "en": {
+     "baslik": "Patch Notes Version 2.07.02",
+     "ozet": "Fellow Greymanes, Here are the fixes and improvements that have been added this patch. Major Updates This patch improves Royal Trading and includes various bug fixes and stability improvements. Update Schedule The patch is…"
+    },
+    "tr": {
+     "baslik": "Sürüm 2.07.02 Güncelleme Notları",
+     "ozet": "Sevgili Greymanlar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Önemli Güncellemeler Bu yama, Royal Trading’i iyileştiriyor ve çeşitli hata düzeltmeleri ile kararlılık iyileştirmeleri içeriyor. Güncelleme Takvimi Yama…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización, versión 2.07.02",
+     "ozet": "Estimados Greymanes: A continuación os presentamos las correcciones y mejoras que se han incorporado en este parche. Actualizaciones principales Este parche mejora Royal Trading e incluye diversas correcciones de errores y mejoras de estabilidad. Calendario de actualizaciones El parche está…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização – Versão 2.07.02",
+     "ozet": "Caros Greymanes, aqui estão as correções e melhorias que foram adicionadas nesta atualização. Principais atualizações Esta atualização aprimora o Royal Trading e inclui várias correções de bugs e melhorias de estabilidade. Cronograma de atualizações A atualização está…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise Version 2.07.02",
+     "ozet": "Liebe Greymane-Mitglieder, hier sind die Korrekturen und Verbesserungen, die mit diesem Patch hinzugefügt wurden. Wichtige Neuerungen Dieser Patch verbessert „Royal Trading“ und enthält verschiedene Fehlerbehebungen sowie Stabilitätsverbesserungen. Zeitplan für das Update Der Patch ist…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour, version 2.07.02",
+     "ozet": "Chers Greymanes, voici les corrections et améliorations apportées par ce patch. Mises à jour majeures Ce patch améliore le système « Royal Trading » et comprend diverses corrections de bugs ainsi que des améliorations de stabilité. Calendrier des mises à jour Le patch est…"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении версии 2.07.02",
+     "ozet": "Дорогие Greymane, вот исправления и улучшения, добавленные в этом обновлении. Основные изменения В этом обновлении улучшена система «Royal Trading», а также исправлены различные ошибки и повышена стабильность. График обновлений Обновление…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463727708",
+   "tur": "oyun",
+   "baslik": "[Güncelleme Notları] Ekipman Yuvası İyileştirme Güncellemesi - v1.0.11",
+   "ozet": "Herkese merhaba! Karakterlerinizi güçlendirmek için yepyeni bir yol sunuyoruz: Ekipman Yuvası Geliştirme! Ruhlarınızı harcayarak ekipman yuvalarınızı yükseltin ve ekibinizi daha da güçlendirin! Ayrıca üç adet ücretsiz Noel görünümü ekledik, bazı…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463727708",
+   "tarih": 1797484311,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46286709/ff4021167320e36b461a289a014c30b6efee0bfb.png",
+   "diller": {
+    "en": {
+     "baslik": "[Patch Notes] Equipment Slot Enhancement Update - v1.0.11",
+     "ozet": "Hey everyone! We've got a new way to power up your characters: Equipment Slot Enhancement! Spend Souls to upgrade your equipment slots and make your squad even stronger! We've also added three free Christmas skins, made some…"
+    },
+    "tr": {
+     "baslik": "[Güncelleme Notları] Ekipman Yuvası İyileştirme Güncellemesi - v1.0.11",
+     "ozet": "Herkese merhaba! Karakterlerinizi güçlendirmek için yepyeni bir yol sunuyoruz: Ekipman Yuvası Geliştirme! Ruhlarınızı harcayarak ekipman yuvalarınızı yükseltin ve ekibinizi daha da güçlendirin! Ayrıca üç adet ücretsiz Noel görünümü ekledik, bazı…"
+    },
+    "es": {
+     "baslik": "[Notas del parche] Actualización de la mejora de las ranuras de equipamiento - v1.0.11",
+     "ozet": "¡Hola a todos! Tenemos una nueva forma de potenciar a vuestros personajes: ¡la mejora de las ranuras de equipamiento! ¡Gastad almas para mejorar vuestras ranuras de equipamiento y hacer que vuestro equipo sea aún más fuerte! También hemos añadido tres aspectos navideños gratuitos y hemos hecho algunos…"
+    },
+    "pt": {
+     "baslik": "[Notas da atualização] Atualização do aprimoramento dos slots de equipamento - v1.0.11",
+     "ozet": "Olá, pessoal! Temos uma nova maneira de fortalecer seus personagens: o Aprimoramento de Espaços de Equipamento! Gaste Almas para melhorar seus espaços de equipamento e tornar seu esquadrão ainda mais forte! Também adicionamos três skins natalinas gratuitas, fizemos algumas…"
+    },
+    "de": {
+     "baslik": "[Patch-Hinweise] Update zur Verbesserung der Ausrüstungsplätze – v1.0.11",
+     "ozet": "Hallo zusammen! Wir haben eine neue Möglichkeit, eure Charaktere zu verstärken: die Verbesserung der Ausrüstungsplätze! Gebt Seelen aus, um eure Ausrüstungsplätze zu verbessern und euer Team noch stärker zu machen! Außerdem haben wir drei kostenlose Weihnachts-Skins hinzugefügt und einige…"
+    },
+    "fr": {
+     "baslik": "[Notes de mise à jour] Mise à jour concernant l'amélioration des emplacements d'équipement - v1.0.11",
+     "ozet": "Salut à tous ! On vous propose une nouvelle façon de renforcer vos personnages : l'amélioration des emplacements d'équipement ! Dépensez des âmes pour améliorer vos emplacements d'équipement et rendre votre équipe encore plus forte ! On a également ajouté trois skins de Noël gratuits, et on a apporté quelques…"
+    },
+    "ru": {
+     "baslik": "[Информация об обновлении] Обновление, касающееся улучшения слотов для снаряжения — версия 1.0.11",
+     "ozet": "Привет всем! У нас появился новый способ усилить ваших персонажей: улучшение слотов для снаряжения! Тратьте души, чтобы улучшить слоты для снаряжения и сделать свой отряд ещё сильнее! Мы также добавили три бесплатных рождественских скина, внесли некоторые…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463727412",
+   "tur": "oyun",
+   "baslik": "2.0.0a ve 2.0.0b sürümleri",
+   "ozet": "Sürüm 2.0.0a CTRL+R tuşu artık düzenleyicide yazı tipi boyutunu sıfırlıyor. GLSL4’ü desteklemeyen cihazlarda gölgelendiricilerin yüklenmesi sırasında meydana gelen çökme sorunu giderildi. Zorluk seviyeleri için dize kullanan özel seviyelerde meydana gelen çökme sorunu giderildi. BEATROCK ile ilgili çökme sorunu giderildi (anladınız mı?)…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463727412",
+   "tarih": 1797477542,
+   "kaynak": "Beatblock",
+   "oyunId": 3045200,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3045200/9b009d43cca0f95cbbcdb77619fa2d47f9a2cee6/header.jpg?t=1797357667",
+   "diller": {
+    "en": {
+     "baslik": "Version 2.0.0a and 2.0.0b",
+     "ozet": "Version 2.0.0a CTRL+R now resets font size in editor Fixed crash when loading shaders on devices that dont support glsl4 Fixed crash with custom levels that use strings for difficulties Fixed crash with the BEATROCK (get it?)…"
+    },
+    "tr": {
+     "baslik": "2.0.0a ve 2.0.0b sürümleri",
+     "ozet": "Sürüm 2.0.0a CTRL+R tuşu artık düzenleyicide yazı tipi boyutunu sıfırlıyor. GLSL4’ü desteklemeyen cihazlarda gölgelendiricilerin yüklenmesi sırasında meydana gelen çökme sorunu giderildi. Zorluk seviyeleri için dize kullanan özel seviyelerde meydana gelen çökme sorunu giderildi. BEATROCK ile ilgili çökme sorunu giderildi (anladınız mı?)…"
+    },
+    "es": {
+     "baslik": "Versiones 2.0.0a y 2.0.0b",
+     "ozet": "Versión 2.0.0a: CTRL+R ahora restablece el tamaño de la fuente en el editor. Se ha corregido un fallo que provocaba un bloqueo al cargar shaders en dispositivos que no son compatibles con GLSL4. Se ha corregido un fallo con los niveles personalizados que utilizan cadenas de texto para indicar el nivel de dificultad. Se ha corregido un fallo con BEATROCK (¿lo pillas?)…"
+    },
+    "pt": {
+     "baslik": "Versões 2.0.0a e 2.0.0b",
+     "ozet": "Versão 2.0.0a: CTRL+R agora redefine o tamanho da fonte no editor. Corrigida falha ao carregar shaders em dispositivos que não suportam glsl4. Corrigida falha com níveis personalizados que usam strings para indicar os níveis de dificuldade. Corrigida falha com o BEATROCK (entendeu?)…"
+    },
+    "de": {
+     "baslik": "Version 2.0.0a und 2.0.0b",
+     "ozet": "Version 2.0.0a: Mit STRG+R wird nun die Schriftgröße im Editor zurückgesetzt. Absturz beim Laden von Shadern auf Geräten, die GLSL4 nicht unterstützen, behoben. Absturz bei benutzerdefinierten Levels, die Zeichenketten für den Schwierigkeitsgrad verwenden, behoben. Absturz bei BEATROCK (verstanden?) behoben…"
+    },
+    "fr": {
+     "baslik": "Versions 2.0.0a et 2.0.0b",
+     "ozet": "Version 2.0.0a : la combinaison CTRL+R réinitialise désormais la taille de la police dans l'éditeur. Correction d'un plantage lors du chargement des shaders sur les appareils ne prenant pas en charge glsl4. Correction d'un plantage avec les niveaux personnalisés utilisant des chaînes de caractères pour indiquer les niveaux de difficulté. Correction d'un plantage avec BEATROCK (vous avez compris ?)…"
+    },
+    "ru": {
+     "baslik": "Версии 2.0.0a и 2.0.0b",
+     "ozet": "Версия 2.0.0a: комбинация клавиш CTRL+R теперь сбрасывает размер шрифта в редакторе. Исправлен сбой при загрузке шейдеров на устройствах, не поддерживающих glsl4. Исправлен сбой при работе с пользовательскими уровнями, в которых для обозначения уровней сложности используются строки. Исправлен сбой при работе с BEATROCK (поняли?)…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463727383",
+   "tur": "oyun",
+   "baslik": "Operasyonel Duyuru 1.0.8: Yürüyen Merdivenler",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.8 Sayın Envanter Sorumlusu, Tesis Yönetimi arşivi yedeklemiştir. Lütfen bunu dikkate alınız. Düzeltmeler Alışveriş merkezi ile ana oyun arasında geçiş yaparken yaşanan bir sorun giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463727383",
+   "tarih": 1797476740,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Operational Notice 1.0.8: Escalators",
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.8 Dear Inventory Associate, Facility Management has backed up the archive. Please take note. Fixes Fixed an issue when switching between the mall and the main game…"
+    },
+    "tr": {
+     "baslik": "Operasyonel Duyuru 1.0.8: Yürüyen Merdivenler",
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.8 Sayın Envanter Sorumlusu, Tesis Yönetimi arşivi yedeklemiştir. Lütfen bunu dikkate alınız. Düzeltmeler Alışveriş merkezi ile ana oyun arasında geçiş yaparken yaşanan bir sorun giderildi…"
+    },
+    "es": {
+     "baslik": "Aviso operativo 1.0.8: Escaleras mecánicas",
+     "ozet": "De: Gestión de instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.8 Estimado responsable de inventario: El departamento de Gestión de instalaciones ha realizado una copia de seguridad del archivo. Por favor, toma nota. Correcciones: Se ha solucionado un problema que se producía al cambiar entre el centro comercial y el juego principal…"
+    },
+    "pt": {
+     "baslik": "Aviso Operacional 1.0.8: Escadas rolantes",
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.8 Prezado(a) Colaborador(a) de Inventário, A Gestão de Instalações fez o backup do arquivo. Por favor, tome nota. Correções Corrigido um problema ao alternar entre o shopping e o jogo principal…"
+    },
+    "de": {
+     "baslik": "Betriebshinweis 1.0.8: Rolltreppen",
+     "ozet": "Von: Facility Management Betreff: Wartungsarbeiten, Version 1.0.8 Sehr geehrte Mitarbeiterin, sehr geehrter Mitarbeiter der Bestandsverwaltung, das Facility Management hat das Archiv gesichert. Bitte beachten Sie dies. Fehlerbehebungen Ein Problem beim Wechsel zwischen dem Einkaufszentrum und dem Hauptspiel wurde behoben…"
+    },
+    "fr": {
+     "baslik": "Avis opérationnel 1.0.8 : Escaliers roulants",
+     "ozet": "De : Gestion des installations Objet : Travaux de maintenance, version 1.0.8 Cher collaborateur chargé de l'inventaire, le service de gestion des installations a effectué une sauvegarde des archives. Veuillez en prendre bonne note. Corrections : correction d'un problème survenant lors du passage entre le centre commercial et le jeu principal…"
+    },
+    "ru": {
+     "baslik": "Операционное уведомление 1.0.8: Эскалаторы",
+     "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.8 Уважаемый сотрудник отдела инвентаризации! Отдел управления объектами создал резервную копию архива. Просим принять это к сведению. Исправления Исправлена проблема, возникавшая при переключении между торговым центром и основной игрой…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463726828",
+   "tur": "oyun",
+   "baslik": "Counter-Strike 2 Güncellemesi",
+   "ozet": "[ SİNGAPUR 2026 MAJOR ] Şampiyonların İmzalı Çıkartmaları artık Major Mağazası’nda satışta; FURIA’yı tebrik ederiz! Major Mağazası’ndaki tüm çıkartmalar şu anda indirimde. [ HARİTALAR ] Cache’de cephane sandıklarındaki piksel boşluğu düzeltildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726828",
+   "tarih": 1797462593,
+   "kaynak": "Counter-Strike 2",
+   "oyunId": 730,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
+   "diller": {
+    "en": {
+     "baslik": "Counter-Strike 2 Update",
+     "ozet": "[ SINGAPORE 2026 MAJOR ] Champions Autograph Stickers are now available for purchase in the Major Shop, congratulations to FURIA! All stickers in the Major Shop are now on sale. [ MAPS ] Cache Fixed a pixel gap on ammo crates in…"
+    },
+    "tr": {
+     "baslik": "Counter-Strike 2 Güncellemesi",
+     "ozet": "[ SİNGAPUR 2026 MAJOR ] Şampiyonların İmzalı Çıkartmaları artık Major Mağazası’nda satışta; FURIA’yı tebrik ederiz! Major Mağazası’ndaki tüm çıkartmalar şu anda indirimde. [ HARİTALAR ] Cache’de cephane sandıklarındaki piksel boşluğu düzeltildi…"
+    },
+    "es": {
+     "baslik": "Actualización de Counter-Strike 2",
+     "ozet": "[ SINGAPUR 2026 MAJOR ] Las pegatinas con autógrafos de los campeones ya están disponibles en la tienda del Major. ¡Enhorabuena a FURIA! Todas las pegatinas de la tienda del Major están ahora rebajadas. [ MAPAS ] Cache: se ha corregido un hueco de un píxel en las cajas de munición en…"
+    },
+    "pt": {
+     "baslik": "Atualização do Counter-Strike 2",
+     "ozet": "[ SINGAPURA 2026 MAJOR ] Os adesivos autografados dos campeões já estão disponíveis para compra na Loja do Major. Parabéns à FURIA! Todos os adesivos da Loja do Major estão agora em promoção. [ MAPAS ] Cache: Corrigida uma falha de pixels nas caixas de munição em…"
+    },
+    "de": {
+     "baslik": "Counter-Strike 2-Update",
+     "ozet": "[ SINGAPUR 2026 MAJOR ] Autogramm-Sticker der Champions sind ab sofort im Major-Shop erhältlich – herzlichen Glückwunsch an FURIA! Alle Sticker im Major-Shop sind ab sofort im Angebot. [ KARTEN ] Cache: Eine Pixellücke bei den Munitionskisten in … wurde behoben."
+    },
+    "fr": {
+     "baslik": "Mise à jour de Counter-Strike 2",
+     "ozet": "[ MAJOR DE SINGAPOUR 2026 ] Les autocollants dédicacés des champions sont désormais disponibles à l'achat dans la boutique du Major. Félicitations à FURIA ! Tous les autocollants de la boutique du Major sont désormais en promotion. [ CARTES ] Cache : correction d'un décalage de quelques pixels sur les caisses de munitions dans…"
+    },
+    "ru": {
+     "baslik": "Обновление Counter-Strike 2",
+     "ozet": "[ SINGAPORE 2026 MAJOR ] В магазине Major Shop теперь можно приобрести наклейки с автографами чемпионов — поздравляем команду FURIA! Все наклейки в магазине Major Shop теперь продаются со скидкой. [ КАРТЫ ] Cache: устранена пиксельная щель на ящиках с боеприпасами в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463726825",
+   "tur": "oyun",
+   "baslik": "FURIA, Singapur Şampiyonları",
+   "ozet": "FURIA, üst üste ikinci Major turnuvasında da güçlü bir performans sergileyerek III. Aşamayı yenilgisiz tamamladı ve Major Büyük Finali’ne yükseldi. Ve bu kez, Natus Vincere ile karşılaştıklarında işi bitirip organizasyonun ilk Major şampiyonluğunu kazandılar…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726825",
+   "tarih": 1797462574,
+   "kaynak": "Counter-Strike 2",
+   "oyunId": 730,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.fastly.steamstatic.com/images/3381077/b064ac759ca8a98a9bd8a2a8fd59e8997ae6839f.png",
+   "diller": {
+    "en": {
+     "baslik": "FURIA, Champions of Singapore",
+     "ozet": "For the second consecutive Major, FURIA reached the Major Grand Finals in strong form, finishing undefeated in Stage III. And this time, facing Natus Vincere, they would finish the job and capture the organization's first Major…"
+    },
+    "tr": {
+     "baslik": "FURIA, Singapur Şampiyonları",
+     "ozet": "FURIA, üst üste ikinci Major turnuvasında da güçlü bir performans sergileyerek III. Aşamayı yenilgisiz tamamladı ve Major Büyük Finali’ne yükseldi. Ve bu kez, Natus Vincere ile karşılaştıklarında işi bitirip organizasyonun ilk Major şampiyonluğunu kazandılar…"
+    },
+    "es": {
+     "baslik": "FURIA, campeones de Singapur",
+     "ozet": "Por segundo Major consecutivo, FURIA llegó a la gran final del Major en plena forma, tras terminar invicta en la Fase III. Y esta vez, frente a Natus Vincere, rematarían la faena y se harían con el primer Major de la organización…"
+    },
+    "pt": {
+     "baslik": "FURIA, Campeões de Cingapura",
+     "ozet": "Pelo segundo Major consecutivo, a FURIA chegou à Grande Final do Major em excelente forma, terminando invicta na Fase III. E, desta vez, enfrentando a Natus Vincere, eles completariam a tarefa e conquistariam o primeiro título de Major da organização…"
+    },
+    "de": {
+     "baslik": "FURIA, Meister von Singapur",
+     "ozet": "Zum zweiten Mal in Folge erreichte FURIA in bester Form das Major-Finale und beendete die dritte Phase ungeschlagen. Und dieses Mal, im Duell gegen Natus Vincere, brachten sie es zu Ende und holten den ersten Major-Titel für ihre Organisation…"
+    },
+    "fr": {
+     "baslik": "FURIA, champions de Singapour",
+     "ozet": "Pour le deuxième Major consécutif, FURIA s'est qualifiée pour la grande finale en grande forme, terminant invaincue lors de la phase III. Et cette fois-ci, face à Natus Vincere, elle allait aller jusqu'au bout et remporter le premier Major de l'organisation…"
+    },
+    "ru": {
+     "baslik": "FURIA, чемпионы Сингапура",
+     "ozet": "Второй раз подряд команда FURIA вышла в гранд-финал Major, продемонстрировав отличную форму и завершив III этап без единого поражения. И на этот раз, встретившись с Natus Vincere, она довела дело до конца и завоевала первый титул Major в истории организации…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463726752",
+   "tur": "oyun",
+   "baslik": "Tesis Duyurusu 1.0.7: Nöbetler ve Kat Görevleri",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.7 Sayın Envanter Sorumlusu, Tesis Yönetimi gece vardiyasını gözden geçirmiş ve robotların görevlerini yeniden belirlemiştir. Lütfen bunu dikkate alınız. Kış Etkinliği: …’daki korkutucu unsurlar yeniden düzenlendi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726752",
+   "tarih": 1797461109,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Facility Notice 1.0.7: Heartbeats and Floor Duty",
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.7 Dear Inventory Associate, Facility Management has reviewed the night shift and reassigned the robots. Please take note. Winter Event Reworked the scares in the…"
+    },
+    "tr": {
+     "baslik": "Tesis Duyurusu 1.0.7: Nöbetler ve Kat Görevleri",
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.7 Sayın Envanter Sorumlusu, Tesis Yönetimi gece vardiyasını gözden geçirmiş ve robotların görevlerini yeniden belirlemiştir. Lütfen bunu dikkate alınız. Kış Etkinliği: …’daki korkutucu unsurlar yeniden düzenlendi…"
+    },
+    "es": {
+     "baslik": "Aviso de las instalaciones 1.0.7: Señales de presencia y servicio de guardia en planta",
+     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.7 Estimado responsable de inventario: El departamento de Gestión de Instalaciones ha revisado el turno de noche y ha reasignado los robots. Por favor, toma nota. Evento de invierno: Se han rediseñado los sustos en el…"
+    },
+    "pt": {
+     "baslik": "Aviso da Instituição 1.0.7: Verificação de presença e plantão no andar",
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.7 Prezado(a) Colaborador(a) de Estoque, A Gestão de Instalações analisou o turno da noite e reatribuiu os robôs. Por favor, tome nota. Evento de Inverno: Reformulação dos sustos no…"
+    },
+    "de": {
+     "baslik": "Einrichtungsmitteilung 1.0.7: Heartbeats und Dienst auf der Station",
+     "ozet": "Von: Facility Management Betreff: Wartungsarbeiten, Version 1.0.7 Sehr geehrte Mitarbeiter der Bestandsverwaltung, das Facility Management hat den Nachtdienst überprüft und die Roboter neu zugewiesen. Bitte beachten Sie dies. Winter-Event: Die Schreckmomente im… wurden überarbeitet"
+    },
+    "fr": {
+     "baslik": "Avis interne 1.0.7 : Signaux de présence et service d'astreinte à l'étage",
+     "ozet": "De : Gestion des installations Objet : Travaux d'entretien, version 1.0.7 Cher collaborateur chargé de l'inventaire, le service de gestion des installations a passé en revue l'équipe de nuit et réaffecté les robots. Veuillez en prendre note. Événement hivernal : refonte des effets effrayants dans le…"
+    },
+    "ru": {
+     "baslik": "Уведомление об объекте 1.0.7: Сигналы о работоспособности и дежурство на этаже",
+     "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.7 Уважаемый сотрудник отдела инвентаризации! Отдел управления объектами проанализировал работу ночной смены и перераспределил задачи роботов. Просьба принять это к сведению. Зимнее мероприятие: переработаны элементы, вызывающие страх, в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463726743",
+   "tur": "oyun",
+   "baslik": "1.0.3 Güncellemesi Yama Notları",
+   "ozet": "Hata Düzeltmeleri - fizik sisteminin kararlılığına yönelik çeşitli iyileştirmeler; umarız bu sayede rastgele çökmelerin ve aksaklıkların çoğu ortadan kalkar - oyuncunun çok düşük hızda karaya çıkarken rıhtımın içinden geçebilmesine neden olan bir sorun giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726743",
+   "tarih": 1797460894,
+   "kaynak": "Sailwind",
+   "oyunId": 1764530,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
+   "diller": {
+    "en": {
+     "baslik": "Update 1.0.3 Patch Notes",
+     "ozet": "Bug Fixes - various improvements to the stability of the physics system, hopefully eliminating most random crashes and glitches - fixed an issue where the player could fall through the dock when disembarking with very low…"
+    },
+    "tr": {
+     "baslik": "1.0.3 Güncellemesi Yama Notları",
+     "ozet": "Hata Düzeltmeleri - fizik sisteminin kararlılığına yönelik çeşitli iyileştirmeler; umarız bu sayede rastgele çökmelerin ve aksaklıkların çoğu ortadan kalkar - oyuncunun çok düşük hızda karaya çıkarken rıhtımın içinden geçebilmesine neden olan bir sorun giderildi…"
+    },
+    "es": {
+     "baslik": "Notas del parche de la actualización 1.0.3",
+     "ozet": "Correcciones de errores: diversas mejoras en la estabilidad del sistema de física, con las que esperamos eliminar la mayoría de los fallos y errores aleatorios; se ha solucionado un problema por el que el jugador podía caer a través del muelle al desembarcar con muy poca…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização 1.0.3",
+     "ozet": "Correções de bugs — várias melhorias na estabilidade do sistema de física, o que, esperamos, elimine a maioria das falhas aleatórias e glitches — corrigimos um problema em que o jogador podia cair através do cais ao desembarcar com…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise zum Update 1.0.3",
+     "ozet": "Fehlerbehebungen – verschiedene Verbesserungen an der Stabilität des Physiksystems, wodurch hoffentlich die meisten zufälligen Abstürze und Störungen beseitigt werden – ein Problem wurde behoben, bei dem der Spieler beim Aussteigen mit sehr niedriger … durch das Dock fallen konnte"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour 1.0.3",
+     "ozet": "Corrections de bugs – diverses améliorations apportées à la stabilité du système de physique, qui devraient permettre d’éliminer la plupart des plantages et des anomalies aléatoires – correction d’un problème qui faisait que le joueur pouvait passer à travers le quai en débarquant avec un niveau de…"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении 1.0.3",
+     "ozet": "Исправления ошибок — различные улучшения стабильности физической системы, которые, как мы надеемся, устранят большинство случайных сбоев и глюков — устранена проблема, из-за которой игрок мог проваливаться сквозь причал при высадке с очень низким…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463725892",
    "tur": "oyun",
@@ -4977,407 +5382,6 @@
     "ru": {
      "baslik": "Phasmophobia v0.21.0.0 — Сведения об обновлении за декабрь",
      "ozet": "С возвращением, «Охотники за привидениями»! Сегодня мы выпустили последнее обновление Phasmophobia в 2026 году, в котором представлены два крупных обновления контента: переработка локации «42 Edgefield Road» и обновление внешнего вида игровых персонажей (с множеством новых косметических предметов…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567590961",
-   "tur": "oyun",
-   "baslik": "1.0.2 Güncellemesi Yama Notları",
-   "ozet": "- Oyun ilk kez başlatıldığında artık doğru varsayılan ekran çözünürlüğü ayarlanmalıdır - Oyun artık yanlış bir çözünürlük kullanılıp kullanılmadığını tespit etmeye çalışacak ve manuel olarak ayarlamak için ekranın ortasında yeni bir menü gösterecektir…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590961",
-   "tarih": 1796730298,
-   "kaynak": "Sailwind",
-   "oyunId": 1764530,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
-   "diller": {
-    "en": {
-     "baslik": "Update 1.0.2 Patch Notes",
-     "ozet": "- launching the game for the first time should now set the correct default screen resolution - the game will now attempt to detect if an incorrect resolution is used, and show a new menu in the center of the screen for manually…"
-    },
-    "tr": {
-     "baslik": "1.0.2 Güncellemesi Yama Notları",
-     "ozet": "- Oyun ilk kez başlatıldığında artık doğru varsayılan ekran çözünürlüğü ayarlanmalıdır - Oyun artık yanlış bir çözünürlük kullanılıp kullanılmadığını tespit etmeye çalışacak ve manuel olarak ayarlamak için ekranın ortasında yeni bir menü gösterecektir…"
-    },
-    "es": {
-     "baslik": "Notas del parche de la actualización 1.0.2",
-     "ozet": "- Al iniciar el juego por primera vez, ahora debería establecerse la resolución de pantalla predeterminada correcta. El juego intentará detectar si se está utilizando una resolución incorrecta y mostrará un nuevo menú en el centro de la pantalla para ajustar manualmente…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização 1.0.2",
-     "ozet": "- Ao iniciar o jogo pela primeira vez, a resolução padrão da tela agora deve ser definida corretamente — o jogo agora tentará detectar se uma resolução incorreta está sendo usada e exibirá um novo menu no centro da tela para que você possa, manualmente…"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise zum Update 1.0.2",
-     "ozet": "- Beim ersten Start des Spiels sollte nun die richtige Standardauflösung eingestellt werden – das Spiel versucht nun zu erkennen, ob eine falsche Auflösung verwendet wird, und zeigt in der Mitte des Bildschirms ein neues Menü an, über das manuell…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour 1.0.2",
-     "ozet": "- Le premier lancement du jeu devrait désormais définir la bonne résolution d'écran par défaut. Le jeu tentera désormais de détecter si une résolution incorrecte est utilisée et affichera un nouveau menu au centre de l'écran pour permettre de…"
-    },
-    "ru": {
-     "baslik": "Сведения об обновлении 1.0.2",
-     "ozet": "- при первом запуске игры теперь должно устанавливаться правильное разрешение экрана по умолчанию — игра теперь будет пытаться определить, используется ли неверное разрешение, и отображать новое меню в центре экрана для ручной настройки…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567590846",
-   "tur": "oyun",
-   "baslik": "2.51 numaralı güncelleme Cyberpunk 2077’ye geldi!",
-   "ozet": "O parlak kromunuzu her zaman güncel tutmalısınız, dostlar! Cyberpunk 2077 için 2.51 numaralı yama artık kullanıma sunuldu ve Night City genelinde bir dizi düzeltme ve iyileştirme getiriyor. Bunlar arasında Iconic silahlarına ve çift…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590846",
-   "tarih": 1796728272,
-   "kaynak": "Cyberpunk 2077",
-   "oyunId": 1091500,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg?t=1794474878",
-   "diller": {
-    "en": {
-     "baslik": "Patch 2.51 hits Cyberpunk 2077!",
-     "ozet": "Gotta keep that shiny chrome of yours up-to-date, chooms! Patch 2.51 for Cyberpunk 2077 is now available and brings a range of fixes and improvements across Night City. These include adjustments to Iconic weapons and dual…"
-    },
-    "tr": {
-     "baslik": "2.51 numaralı güncelleme Cyberpunk 2077’ye geldi!",
-     "ozet": "O parlak kromunuzu her zaman güncel tutmalısınız, dostlar! Cyberpunk 2077 için 2.51 numaralı yama artık kullanıma sunuldu ve Night City genelinde bir dizi düzeltme ve iyileştirme getiriyor. Bunlar arasında Iconic silahlarına ve çift…"
-    },
-    "es": {
-     "baslik": "¡Ya está disponible el parche 2.51 para Cyberpunk 2077!",
-     "ozet": "¡Tenéis que mantener a punto ese cromo brillante que tenéis, chooms! El parche 2.51 de Cyberpunk 2077 ya está disponible y trae consigo una serie de correcciones y mejoras en toda Night City. Entre ellas se incluyen ajustes en las armas «Iconic» y el sistema de doble…"
-    },
-    "pt": {
-     "baslik": "A atualização 2.51 chega ao Cyberpunk 2077!",
-     "ozet": "É preciso manter esse cromo brilhante de vocês em dia, galera! A atualização 2.51 para Cyberpunk 2077 já está disponível e traz uma série de correções e melhorias por toda Night City. Entre elas, estão ajustes nas armas icônicas e no sistema de dupla…"
-    },
-    "de": {
-     "baslik": "Patch 2.51 ist für Cyberpunk 2077 da!",
-     "ozet": "Ihr müsst euer glänzendes Chrom auf dem neuesten Stand halten, Leute! Patch 2.51 für Cyberpunk 2077 ist jetzt verfügbar und bringt eine Reihe von Fehlerbehebungen und Verbesserungen in ganz Night City mit sich. Dazu gehören Anpassungen an den „Iconic“-Waffen und dem Dual-…"
-    },
-    "fr": {
-     "baslik": "La mise à jour 2.51 débarque sur Cyberpunk 2077 !",
-     "ozet": "Il faut que vous gardiez votre chrome bien brillant, les chooms ! La mise à jour 2.51 de Cyberpunk 2077 est désormais disponible et apporte toute une série de corrections et d’améliorations à travers Night City. Parmi celles-ci, on trouve des ajustements concernant les armes emblématiques et le combat à deux armes…"
-    },
-    "ru": {
-     "baslik": "Обновление 2.51 вышло для Cyberpunk 2077!",
-     "ozet": "Не забывайте поддерживать свой блестящий хром в идеальном состоянии, друзья! Вышел патч 2.51 для Cyberpunk 2077, который привносит целый ряд исправлений и улучшений по всему Найт-Сити. Среди них — изменения, касающиеся культового оружия и двойного…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567590832",
-   "tur": "oyun",
-   "baslik": "Ön sipariş: MiG-29M2 ve F-4F Phantom II KWS LV WTD61",
-   "ozet": "Bugün, Mısır Hava Kuvvetleri’ne ait ihracat versiyonu MiG-29M2 ve Luftwaffe’nin WTD 61 test birimine ait F-4F Phantom II KWS LV için ön siparişleri başlatıyoruz! MiG-29M2 Ön Sipariş - MiG-29M2 Paketi Gaijin Store’a ulaşmak için…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590832",
-   "tarih": 1796727909,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Pre-order: MiG-29M2 and F-4F Phantom II KWS LV WTD61",
-     "ozet": "Today we’re opening pre-orders for the export-version MiG-29M2 of the Egyptian Air Force and the F-4F Phantom II KWS LV of the Luftwaffe’s WTD 61 test unit! MiG-29M2 Pre-order - MiG-29M2 Pack To get to the Gaijin Store through…"
-    },
-    "tr": {
-     "baslik": "Ön sipariş: MiG-29M2 ve F-4F Phantom II KWS LV WTD61",
-     "ozet": "Bugün, Mısır Hava Kuvvetleri’ne ait ihracat versiyonu MiG-29M2 ve Luftwaffe’nin WTD 61 test birimine ait F-4F Phantom II KWS LV için ön siparişleri başlatıyoruz! MiG-29M2 Ön Sipariş - MiG-29M2 Paketi Gaijin Store’a ulaşmak için…"
-    },
-    "es": {
-     "baslik": "Reserva: MiG-29M2 y F-4F Phantom II KWS LV WTD61",
-     "ozet": "¡Hoy abrimos la preventa del MiG-29M2 (versión de exportación) de la Fuerza Aérea Egipcia y del F-4F Phantom II KWS LV de la unidad de pruebas WTD 61 de la Luftwaffe! Reserva del MiG-29M2 - Pack MiG-29M2 Para acceder a la tienda de Gaijin a través de…"
-    },
-    "pt": {
-     "baslik": "Pré-venda: MiG-29M2 e F-4F Phantom II KWS LV WTD61",
-     "ozet": "Hoje estamos abrindo as pré-vendas do MiG-29M2 na versão de exportação da Força Aérea Egípcia e do F-4F Phantom II KWS LV da unidade de testes WTD 61 da Luftwaffe! Pré-venda do MiG-29M2 - Pacote MiG-29M2 Para acessar a Loja Gaijin através de…"
-    },
-    "de": {
-     "baslik": "Vorbestellung: MiG-29M2 und F-4F Phantom II KWS LV WTD61",
-     "ozet": "Heute starten wir die Vorbestellungen für die Exportversion der MiG-29M2 der ägyptischen Luftwaffe und die F-4F Phantom II KWS LV der Teststaffel WTD 61 der Luftwaffe! MiG-29M2 Vorbestellung – MiG-29M2-Paket So gelangt ihr zum Gaijin Store über…"
-    },
-    "fr": {
-     "baslik": "Précommande : MiG-29M2 et F-4F Phantom II KWS LV WTD61",
-     "ozet": "Aujourd’hui, nous ouvrons les précommandes pour la version d’exportation du MiG-29M2 de l’armée de l’air égyptienne et du F-4F Phantom II KWS LV de l’unité d’essai WTD 61 de la Luftwaffe ! Précommande du MiG-29M2 - Pack MiG-29M2 Pour accéder à la boutique Gaijin via…"
-    },
-    "ru": {
-     "baslik": "Предзаказ: МиГ-29М2 и F-4F Phantom II KWS LV WTD61",
-     "ozet": "Сегодня мы открываем предзаказ на экспортную версию МиГ-29М2, используемую ВВС Египта, и F-4F Phantom II KWS LV из испытательной части WTD 61 Люфтваффе! Предзаказ MiG-29M2 — набор MiG-29M2. Чтобы перейти в магазин Gaijin Store через…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567590646",
-   "tur": "oyun",
-   "baslik": "Canlı Güncelleme 2.9.0",
-   "ozet": "Raiders! Şu anda tüm platformlarda 2.9.0 güncellemesini yayınlıyoruz. Bu güncelleme, “Flickering Flames” projesinin İkinci Bölümü’nü, iki yeni harita koşulu, yeni bir ödül kartı ve bir dizi iyileştirme ile düzeltmeyi içeriyor. İndirmek için oyunu yeniden başlatın!…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590646",
-   "tarih": 1796724112,
-   "kaynak": "ARC Raiders",
-   "oyunId": 1808500,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/41624047/ac97ab182c57d53bb774666da34de1706ee58250.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Live Update 2.9.0",
-     "ozet": "Raiders! We are rolling out update 2.9.0 right now on all platforms with Part Two of the Flickering Flames project, two new map conditions, a new reward pass, and a number of improvements and fixes. Restart the game to download!…"
-    },
-    "tr": {
-     "baslik": "Canlı Güncelleme 2.9.0",
-     "ozet": "Raiders! Şu anda tüm platformlarda 2.9.0 güncellemesini yayınlıyoruz. Bu güncelleme, “Flickering Flames” projesinin İkinci Bölümü’nü, iki yeni harita koşulu, yeni bir ödül kartı ve bir dizi iyileştirme ile düzeltmeyi içeriyor. İndirmek için oyunu yeniden başlatın!…"
-    },
-    "es": {
-     "baslik": "Actualización en directo 2.9.0",
-     "ozet": "¡Raiders! Estamos lanzando ahora mismo la actualización 2.9.0 en todas las plataformas con la segunda parte del proyecto «Flickering Flames», dos nuevas condiciones de mapa, un nuevo pase de recompensas y varias mejoras y correcciones. ¡Reinicia el juego para descargarla!…"
-    },
-    "pt": {
-     "baslik": "Atualização ao vivo 2.9.0",
-     "ozet": "Raiders! Estamos lançando agora mesmo a atualização 2.9.0 em todas as plataformas, com a Segunda Parte do projeto “Flickering Flames”, duas novas condições de mapa, um novo passe de recompensas e várias melhorias e correções. Reinicie o jogo para fazer o download!…"
-    },
-    "de": {
-     "baslik": "Live-Update 2.9.0",
-     "ozet": "Raiders! Wir veröffentlichen gerade das Update 2.9.0 auf allen Plattformen – mit dem zweiten Teil des „Flickering Flames“-Projekts, zwei neuen Kartenbedingungen, einem neuen Belohnungspass sowie einer Reihe von Verbesserungen und Fehlerbehebungen. Starte das Spiel neu, um das Update herunterzuladen!…"
-    },
-    "fr": {
-     "baslik": "Mise à jour en direct 2.9.0",
-     "ozet": "Raiders ! Nous déployons dès maintenant la mise à jour 2.9.0 sur toutes les plateformes, avec la deuxième partie du projet « Flickering Flames », deux nouvelles conditions de carte, un nouveau passe de récompenses, ainsi que plusieurs améliorations et corrections. Redémarrez le jeu pour télécharger la mise à jour !…"
-    },
-    "ru": {
-     "baslik": "Обновление в режиме реального времени 2.9.0",
-     "ozet": "Рейдеры! Прямо сейчас мы выпускаем обновление 2.9.0 на всех платформах, в которое вошла вторая часть проекта «Мерцающие пламена», два новых условия карты, новый пропуск с наградами, а также ряд улучшений и исправлений. Перезапустите игру, чтобы загрузить обновление!…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567590636",
-   "tur": "oyun",
-   "baslik": "Yok Etmenin Kanatları: 8.0.0",
-   "ozet": "🌍 Genel Bakış Tüm Süper Yıkıcılar, dikkat! Ben Yayın Kaptanı Morris – kaybedecek zaman yok! Süper Dünya Yüksek Komutanlığı’ndan gelen en son emirleriniz, acil durum frekansından Galaktik Harita’nın dört bir yanına yayınlanıyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590636",
-   "tarih": 1796724025,
-   "kaynak": "HELLDIVERS 2",
-   "oyunId": 553850,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Wings of Annihilation: 8.0.0",
-     "ozet": "🌍 Overview Calling all Super Destroyers! This is Release Captain Morris - there’s no time to waste! Your latest orders from Super Earth High Command are being broadcast on the emergency band to all corners of the Galactic Map…"
-    },
-    "tr": {
-     "baslik": "Yok Etmenin Kanatları: 8.0.0",
-     "ozet": "🌍 Genel Bakış Tüm Süper Yıkıcılar, dikkat! Ben Yayın Kaptanı Morris – kaybedecek zaman yok! Süper Dünya Yüksek Komutanlığı’ndan gelen en son emirleriniz, acil durum frekansından Galaktik Harita’nın dört bir yanına yayınlanıyor…"
-    },
-    "es": {
-     "baslik": "Alas de la Aniquilación: 8.0.0",
-     "ozet": "🌍 Resumen general ¡Atención, Superdestructores! Aquí el capitán Morris: ¡no hay tiempo que perder! Vuestras últimas órdenes del Alto Mando de Super Earth se están transmitiendo por la banda de emergencia a todos los rincones del mapa galáctico…"
-    },
-    "pt": {
-     "baslik": "Asas da Aniquilação: 8.0.0",
-     "ozet": "🌍 Visão geral Atenção, todos os Superdestruidores! Aqui é o Capitão Morris — não há tempo a perder! Suas últimas ordens do Alto Comando da Super Terra estão sendo transmitidas na frequência de emergência para todos os cantos do Mapa Galáctico…"
-    },
-    "de": {
-     "baslik": "Wings of Annihilation: 8.0.0",
-     "ozet": "🌍 Überblick Aufruf an alle Super-Zerstörer! Hier spricht Release Captain Morris – wir dürfen keine Zeit verlieren! Eure neuesten Befehle vom Oberkommando der Super-Erde werden über den Notfallkanal in alle Ecken der Galaxiekarte ausgestrahlt…"
-    },
-    "fr": {
-     "baslik": "Wings of Annihilation : 8.0.0",
-     "ozet": "🌍 Aperçu À tous les Super-Destructeurs ! Ici le capitaine Morris : pas une seconde à perdre ! Vos derniers ordres émanant du Haut Commandement de Super Earth sont diffusés sur la bande d'urgence vers les quatre coins de la carte galactique…"
-    },
-    "ru": {
-     "baslik": "«Крылья уничтожения»: 8.0.0",
-     "ozet": "🌍 Обзор Внимание, все «Супер-разрушители»! Говорит капитан Моррис — терять время нельзя! Ваши последние приказы от Верховного командования «Супер-Земли» транслируются по аварийному каналу во все уголки Галактической карты…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567590489",
-   "tur": "oyun",
-   "baslik": "C1 Ariete Hitfact Mk.2: Condottiero",
-   "ozet": "Bu, Leonardo tarafından geliştirilen ve C1 Ariete tankının şasisi üzerine Hitfact Mk.2 savaş modülünün monte edildiği deneysel bir tank olan C1 Ariete Hitfact Mk.2’dir! Karşınızda C1 Hitfact Mk.2! İtalya’nın yeni C1 Hitfact Mk.2 hafif…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590489",
-   "tarih": 1796720468,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "C1 Ariete Hitfact Mk.2: The Condottiero",
-     "ozet": "This is the C1 Ariete Hitfact Mk.2, an experimental tank developed by Leonardo, featuring the Hitfact Mk.2 combat module on the chassis of the C1 Ariete tank! Introducing the C1 Hitfact Mk.2! Italy’s new C1 Hitfact Mk.2 light…"
-    },
-    "tr": {
-     "baslik": "C1 Ariete Hitfact Mk.2: Condottiero",
-     "ozet": "Bu, Leonardo tarafından geliştirilen ve C1 Ariete tankının şasisi üzerine Hitfact Mk.2 savaş modülünün monte edildiği deneysel bir tank olan C1 Ariete Hitfact Mk.2’dir! Karşınızda C1 Hitfact Mk.2! İtalya’nın yeni C1 Hitfact Mk.2 hafif…"
-    },
-    "es": {
-     "baslik": "C1 Ariete Hitfact Mk.2: El Condottiero",
-     "ozet": "¡Este es el C1 Ariete Hitfact Mk.2, un carro de combate experimental desarrollado por Leonardo, que incorpora el módulo de combate Hitfact Mk.2 sobre el chasis del carro de combate C1 Ariete! ¡Os presentamos el C1 Hitfact Mk.2! El nuevo carro ligero italiano C1 Hitfact Mk.2…"
-    },
-    "pt": {
-     "baslik": "C1 Ariete Hitfact Mk.2: O Condottiero",
-     "ozet": "Este é o C1 Ariete Hitfact Mk.2, um tanque experimental desenvolvido pela Leonardo, que incorpora o módulo de combate Hitfact Mk.2 no chassi do tanque C1 Ariete! Apresentamos o C1 Hitfact Mk.2! O novo tanque leve C1 Hitfact Mk.2 da Itália…"
-    },
-    "de": {
-     "baslik": "C1 Ariete Hitfact Mk.2: Der Condottiero",
-     "ozet": "Das ist der C1 Ariete Hitfact Mk.2, ein von Leonardo entwickelter Versuchspanzer, der das Hitfact Mk.2-Kampfmodul auf dem Fahrgestell des C1 Ariete-Panzers vereint! Wir stellen vor: den C1 Hitfact Mk.2! Italiens neuer leichter C1 Hitfact Mk.2…"
-    },
-    "fr": {
-     "baslik": "C1 Ariete Hitfact Mk.2 : Le Condottiero",
-     "ozet": "Voici le C1 Ariete Hitfact Mk.2, un char expérimental développé par Leonardo, équipé du module de combat Hitfact Mk.2 monté sur le châssis du char C1 Ariete ! Découvrez le C1 Hitfact Mk.2 ! Le nouveau char léger italien C1 Hitfact Mk.2…"
-    },
-    "ru": {
-     "baslik": "C1 Ariete Hitfact Mk.2: «Кондотьеро»",
-     "ozet": "Перед вами C1 Ariete Hitfact Mk.2 — экспериментальный танк, разработанный компанией Leonardo, в котором боевой модуль Hitfact Mk.2 установлен на шасси танка C1 Ariete! Представляем C1 Hitfact Mk.2! Новый итальянский лёгкий танк C1 Hitfact Mk.2…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567589435",
-   "tur": "oyun",
-   "baslik": "Dota 2 Güncellemesi - 7 Aralık 2026",
-   "ozet": "Son birkaç gün içinde çeşitli hata düzeltmeleri ve iyileştirmeler yaptık: Midway of Madness Games artık oyuna katıldığınızda Görme Taşları veriyor ve Cogliacci yenildiğinde yarım Candyworks yeniden atma hakkı veriyor. Kazanılan Cogs artık her bir… için %10 oranında artıyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435",
-   "tarih": 1796687563,
-   "kaynak": "Dota 2",
-   "oyunId": 570,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1791407503",
-   "diller": {
-    "en": {
-     "baslik": "Dota 2 Update - 12/7/2026",
-     "ozet": "Over the past few days we've made various bug fixes and improvements: Midway of Madness Games now award Seeing Stones for playing and half a candyworks reroll if Cogliacci is defeated Cogs earned now scale by 10% for each…"
-    },
-    "tr": {
-     "baslik": "Dota 2 Güncellemesi - 7 Aralık 2026",
-     "ozet": "Son birkaç gün içinde çeşitli hata düzeltmeleri ve iyileştirmeler yaptık: Midway of Madness Games artık oyuna katıldığınızda Görme Taşları veriyor ve Cogliacci yenildiğinde yarım Candyworks yeniden atma hakkı veriyor. Kazanılan Cogs artık her bir… için %10 oranında artıyor…"
-    },
-    "es": {
-     "baslik": "Actualización de Dota 2 - 7 de diciembre de 2026",
-     "ozet": "En los últimos días hemos realizado varias correcciones de errores y mejoras: Midway of Madness Games ahora otorga «Seeing Stones» por jugar y media repetición de tirada en Candyworks si se derrota a Cogliacci. Los «Cogs» obtenidos ahora aumentan un 10 % por cada…"
-    },
-    "pt": {
-     "baslik": "Atualização do Dota 2 – 7/12/2026",
-     "ozet": "Nos últimos dias, fizemos várias correções de bugs e melhorias: o Midway of Madness Games agora concede Pedras da Visão por jogar e meia chance de repetir a jogada na Candyworks se o Cogliacci for derrotado. Os Cogs ganhos agora aumentam em 10% a cada…"
-    },
-    "de": {
-     "baslik": "Dota 2-Update – 7.12.2026",
-     "ozet": "In den letzten Tagen haben wir verschiedene Fehlerbehebungen und Verbesserungen vorgenommen: Bei „Midway of Madness Games“ gibt es nun „Seeing Stones“ für das Spielen und einen halben „Candyworks“-Neustart, wenn Cogliacci besiegt wird. Die verdienten „Cogs“ skalieren nun um 10 % für jeden…"
-    },
-    "fr": {
-     "baslik": "Mise à jour de Dota 2 - 7 décembre 2026",
-     "ozet": "Au cours des derniers jours, nous avons apporté diverses corrections de bugs et améliorations : les jeux « Midway of Madness » rapportent désormais des « Seeing Stones » lorsque vous y jouez, ainsi qu’un demi-relance « Candyworks » si Cogliacci est vaincu. Les « Cogs » gagnés augmentent désormais de 10 % pour chaque…"
-    },
-    "ru": {
-     "baslik": "Обновление Dota 2 — 7 декабря 2026 г.",
-     "ozet": "За последние несколько дней мы исправили ряд ошибок и внесли различные улучшения: в игре «Midway of Madness Games» теперь за игру начисляются «Камни видения», а в случае победы над Коглиаччи предоставляется половина переигрыва в «Candyworks»; количество зарабатываемых «Cogs» теперь увеличивается на 10 % за каждый…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567588736",
-   "tur": "oyun",
-   "baslik": "Soğuk bölgeye şık bir şekilde dalın",
-   "ozet": "Outlands’a kış resmen geldi! Apex Legends™’teki en büyük savaş için ekipmanlarınızı parlatın ve arkadaşlarınızla bir takım oluşturun. Oyuna girin ve Gold World’s Edge Tren Silah Tılsımı’nı kazanarak tatil havanızı gösterin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588736",
-   "tarih": 1796670795,
-   "kaynak": "Apex Legends",
-   "oyunId": 1172470,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Drop into the cold zone in style",
-     "ozet": "Winter has officially arrived in the Outlands! Shine up your loadout and squad up with your friends for the ultimate battle in Apex Legends™. Boot up and claim the Gold World's Edge Train Weapon charm to show off your holiday…"
-    },
-    "tr": {
-     "baslik": "Soğuk bölgeye şık bir şekilde dalın",
-     "ozet": "Outlands’a kış resmen geldi! Apex Legends™’teki en büyük savaş için ekipmanlarınızı parlatın ve arkadaşlarınızla bir takım oluşturun. Oyuna girin ve Gold World’s Edge Tren Silah Tılsımı’nı kazanarak tatil havanızı gösterin…"
-    },
-    "es": {
-     "baslik": "Adéntrate en la zona fría con estilo",
-     "ozet": "¡El invierno ha llegado oficialmente a las Tierras Exteriores! Pon a punto tu equipamiento y forma un equipo con tus amigos para la batalla definitiva en Apex Legends™. Entra en el juego y hazte con el amuleto de arma «Tren de World’s Edge» dorado para presumir de tu estilo navideño…"
-    },
-    "pt": {
-     "baslik": "Entre na zona fria com estilo",
-     "ozet": "O inverno chegou oficialmente às Outlands! Deixe seu equipamento em dia e junte-se aos seus amigos para a batalha definitiva em Apex Legends™. Entre no jogo e ganhe o amuleto de arma “Gold World’s Edge Train” para exibir seu visual festivo…"
-    },
-    "de": {
-     "baslik": "Tauchen Sie stilvoll in die Kältezone ein",
-     "ozet": "Der Winter ist offiziell in den Outlands angekommen! Bringt eure Ausrüstung auf Vordermann und schließt euch mit euren Freunden zusammen, um die ultimative Schlacht in Apex Legends™ zu bestreiten. Startet das Spiel und holt euch den goldenen „World’s Edge Train“-Waffenanhänger, um eure Festtagsstimmung zu zeigen …"
-    },
-    "fr": {
-     "baslik": "Plongez dans la zone froide avec style",
-     "ozet": "L'hiver est officiellement arrivé dans les Outlands ! Peaufinez votre équipement et formez une équipe avec vos amis pour la bataille ultime dans Apex Legends™. Lancez le jeu et remportez le charm d'arme « Train d'Or de World's Edge » pour afficher votre style pour les fêtes…"
-    },
-    "ru": {
-     "baslik": "Отправляйтесь в холодную зону со стилем",
-     "ozet": "Зима официально наступила в «Запределье»! Приведите в порядок своё снаряжение и объединитесь с друзьями для участия в грандиозном сражении в Apex Legends™. Запустите игру и получите золотой брелок «Поезд на краю мира», чтобы продемонстрировать свой праздничный наряд…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851095567588007",
-   "tur": "oyun",
-   "baslik": "BATTLEFIELD 6 OYUN GÜNCELLEMESİ 2.1.3.0",
-   "ozet": "Battlefield 6’nın 2.1.3.0 sürüm güncellemesi, 5. Sezon: Frozen Aces’i başlatarak Battlefield 6 ve REDSEC’e ölümcül bir kış getiriyor. Operation: High Roller’a katılın, Freezeout Koleksiyon Etkinliği’nde fırtınaya göğüs gerin, Mk 1 Mod 0 DMR’yi açın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588007",
-   "tarih": 1796659379,
-   "kaynak": "Battlefield 6",
-   "oyunId": 2807960,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45712411/493a31604a042b0a92b6f230496efea605cbcc3e.png",
-   "diller": {
-    "en": {
-     "baslik": "BATTLEFIELD 6 GAME UPDATE 2.1.3.0",
-     "ozet": "Battlefield 6 Game Update 2.1.3.0 launches Season 5: Frozen Aces, bringing a deadly winter to Battlefield 6 and REDSEC. Take on Operation: High Roller, brave the storm in the Freezeout Collection Event, unlock the Mk 1 Mod 0 DMR…"
-    },
-    "tr": {
-     "baslik": "BATTLEFIELD 6 OYUN GÜNCELLEMESİ 2.1.3.0",
-     "ozet": "Battlefield 6’nın 2.1.3.0 sürüm güncellemesi, 5. Sezon: Frozen Aces’i başlatarak Battlefield 6 ve REDSEC’e ölümcül bir kış getiriyor. Operation: High Roller’a katılın, Freezeout Koleksiyon Etkinliği’nde fırtınaya göğüs gerin, Mk 1 Mod 0 DMR’yi açın…"
-    },
-    "es": {
-     "baslik": "ACTUALIZACIÓN DEL JUEGO BATTLEFIELD 6 2.1.3.0",
-     "ozet": "La actualización 2.1.3.0 de Battlefield 6 lanza la temporada 5: «Frozen Aces», que trae un invierno letal a Battlefield 6 y a REDSEC. Enfréntate a la «Operación: High Roller», desafía la tormenta en el evento «Freezeout Collection» y desbloquea el DMR Mk 1 Mod 0…"
-    },
-    "pt": {
-     "baslik": "ATUALIZAÇÃO DO JOGO BATTLEFIELD 6 2.1.3.0",
-     "ozet": "A atualização 2.1.3.0 do jogo Battlefield 6 lança a 5ª Temporada: Frozen Aces, trazendo um inverno mortal para o Battlefield 6 e para a REDSEC. Participe da Operação: High Roller, enfrente a tempestade no evento Freezeout Collection e desbloqueie o DMR Mk 1 Mod 0…"
-    },
-    "de": {
-     "baslik": "BATTLEFIELD 6 SPIEL-UPDATE 2.1.3.0",
-     "ozet": "Das Spiel-Update 2.1.3.0 für „Battlefield 6“ startet Saison 5: „Frozen Aces“ und bringt einen tödlichen Winter nach „Battlefield 6“ und REDSEC. Stellt euch der Operation „High Roller“, trotzt dem Sturm im „Freezeout“-Collection-Event und schaltet das Mk 1 Mod 0 DMR frei …"
-    },
-    "fr": {
-     "baslik": "MISE À JOUR 2.1.3.0 DU JEU BATTLEFIELD 6",
-     "ozet": "La mise à jour 2.1.3.0 de Battlefield 6 lance la saison 5 : « Frozen Aces », qui plonge Battlefield 6 et REDSEC dans un hiver glacial. Lancez-vous dans l’opération « High Roller », affrontez la tempête lors de l’événement « Freezeout Collection » et débloquez le DMR Mk 1 Mod 0…"
-    },
-    "ru": {
-     "baslik": "ОБНОВЛЕНИЕ ИГРЫ «BATTLEFIELD 6» ВЕРСИЯ 2.1.3.0",
-     "ozet": "В обновлении 2.1.3.0 для игры «Battlefield 6» стартует 5-й сезон «Frozen Aces», который принесёт суровую зиму в «Battlefield 6» и REDSEC. Примите участие в операции «High Roller», бросьте вызов буре в рамках события «Freezeout Collection» и разблокируйте снайперскую винтовку Mk 1 Mod 0…"
     }
    },
    "ceviri": true
