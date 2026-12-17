@@ -5216,7 +5216,9 @@
   "yayilim": 0.02,
   "durum": "otomatik",
   "tarih": "2026-12-16",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "sinirli": true,
+  "not": "FPS kilidi ~60"
  },
  {
   "video": "ZHlUMKdD3eE",
@@ -5241,7 +5243,9 @@
   "yayilim": 0.02,
   "durum": "otomatik",
   "tarih": "2026-12-16",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "sinirli": true,
+  "not": "FPS kilidi ~60"
  },
  {
   "video": "ZHlUMKdD3eE",
@@ -5266,7 +5270,9 @@
   "yayilim": 0.07,
   "durum": "otomatik",
   "tarih": "2026-12-16",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "sinirli": true,
+  "not": "FPS kilidi ~60"
  },
  {
   "video": "ZHlUMKdD3eE",
@@ -7772,7 +7778,9 @@
   "yayilim": 0.0,
   "durum": "otomatik",
   "tarih": "2026-12-16",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "sinirli": true,
+  "not": "FPS kilidi ~60"
  },
  {
   "video": "uitXJej4S2Y",
@@ -7797,7 +7805,9 @@
   "yayilim": 0.0,
   "durum": "otomatik",
   "tarih": "2026-12-16",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "sinirli": true,
+  "not": "FPS kilidi ~60"
  },
  {
   "video": "uitXJej4S2Y",

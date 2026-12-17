@@ -1104,6 +1104,32 @@ def not_ekle(k, metin):
         k["not"] = "; ".join(eski + [metin])
 
 
+KILIT_DEGERLERI = (30, 60, 120, 144)   # yaygın FPS kilitleri (V-Sync / oyun içi sınır)
+KILIT_YAKINLIK = 1                     # bu kadar FPS yakınındaki okuma o kilide takılmış sayılır
+
+
+def kismi_kilit_isaretle(kayitlar):
+    """Aynı video + çözünürlük + ölçekleme içinde en az 2 ayarın okuması aynı yaygın kilit değerinin (30 / 60 / 120 /
+    144) KILIT_YAKINLIK FPS yakınındaysa bu okumalar kilide takılmış sayılır: "sinirli" (k'ya girmez). Örnek: Detroit
+    RTX 3050 Laptop Düşük / Orta / Yüksek 59, Ultra 45 (2026-12-17). Dönüş: yeni işaretlenen kayıt sayısı."""
+    gruplar, sayi = {}, 0
+    for k in kayitlar:
+        if k.get("tur") == "cpu" or not isinstance(k.get("fps"), (int, float)):
+            continue
+        gruplar.setdefault((k["video"], k.get("cozunurluk"), k.get("olcekleme"), k.get("fg"), k.get("dlss5", False)),
+                           []).append(k)
+    for g in gruplar.values():
+        for kilit in KILIT_DEGERLERI:
+            yakin = [k for k in g if abs(k["fps"] - kilit) <= KILIT_YAKINLIK]
+            if len({k.get("ayar") for k in yakin}) >= 2:
+                for k in yakin:
+                    if not k.get("sinirli"):
+                        k["sinirli"] = True
+                        not_ekle(k, f"FPS kilidi ~{kilit}")
+                        sayi += 1
+    return sayi
+
+
 def sira_kontrol(kayitlar):
     """Aynı video + çözünürlük + ölçekleme içinde Düşük ≥ Orta ≥ Yüksek ≥ Ultra (±%5) olmalı."""
     gruplar = {}
@@ -1121,6 +1147,7 @@ def sira_kontrol(kayitlar):
         if len(g) >= 3 and max(k["fps"] for k in g) - min(k["fps"] for k in g) <= 1:
             for k in g:   # bütün ayarlarda aynı FPS: oyun FPS sınırına takılı
                 k["sinirli"] = True
+    kismi_kilit_isaretle(kayitlar)
 
 
 def tekillestir(kayitlar):
@@ -2143,6 +2170,7 @@ def calistir(adet=3, sure_dk=None):
                  if "id" in o and (o.get("k") is not None or isinstance(o.get("kalibrasyon"), dict))}
     olcumler, islenen, hatalar = _oku(OLCUMLER, []), set(_oku(ISLENEN, [])), _oku(HATALAR, {})
     kalici = {v for v, h in hatalar.items() if h.get("sayi", 0) >= EN_FAZLA_HATA}
+    kilit_yeni = kismi_kilit_isaretle(olcumler)     # kısmi FPS kilidi: eski okumalar da (k'ya girmez)
     olculen = {(k["video"], k["bas"]) for k in olcumler if k.get("tur") != "cpu"}
     olculen_cpu = {(k["video"], k["bas"], k["cpu"]) for k in olcumler if k.get("tur") == "cpu" and k.get("cpu")}
     bugun = datetime.date.today().isoformat()
@@ -2682,6 +2710,8 @@ def calistir(adet=3, sure_dk=None):
               "", f"503 nedeniyle atlanan video: {butce.get('atlanan_503', 0)} (bugün)",
               "", "Modellere giden istek (bugün): " + (", ".join(
                   f"{m}: {butce['model_istek'].get(m, 0)}/{n}" for m, n in MODEL_GUNLUK.items()))]
+    if kilit_yeni:
+        rapor += ["", f"Kısmi FPS kilidi: eski okumalardan {kilit_yeni} tanesi kilide takılmış işaretlendi (k'ya girmez)"]
     rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)
     elle = elle_kontrol_satirlari()
     if elle:

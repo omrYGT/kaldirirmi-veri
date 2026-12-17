@@ -1479,6 +1479,41 @@ class LiteGurultusu(unittest.TestCase):
                                                        "kanal_dogrulama": 4}), 40)
 
 
+class KismiKilit(unittest.TestCase):
+    def k(self, ayar, fps, video="v"):
+        return {"video": video, "cozunurluk": 1080, "olcekleme": "kapali", "fg": False, "ayar": ayar, "fps": fps}
+
+    def test_detroit_uc_ayar_59_ultra_45(self):
+        ks = [self.k("dusuk", 59.0), self.k("orta", 59.0), self.k("yuksek", 59.0), self.k("ultra", 45.0)]
+        self.assertEqual(Y.kismi_kilit_isaretle(ks), 3)
+        self.assertEqual([k.get("sinirli", False) for k in ks], [True, True, True, False])
+        self.assertIn("FPS kilidi ~60", ks[0]["not"])
+        self.assertEqual(Y.kismi_kilit_isaretle(ks), 0, "ikinci kez işaretlemez")
+
+    def test_kilitler_ve_sinirlar(self):
+        for kilit in (30, 120, 144):
+            ks = [self.k("dusuk", kilit + 1), self.k("orta", kilit - 1), self.k("yuksek", kilit - 20)]
+            self.assertEqual(Y.kismi_kilit_isaretle(ks), 2, kilit)
+        self.assertEqual(Y.kismi_kilit_isaretle([self.k("dusuk", 62.0), self.k("orta", 58.0)]), 0, "1 FPS dışı")
+        self.assertEqual(Y.kismi_kilit_isaretle([self.k("dusuk", 60.0)]), 0, "tek ayar yetmez")
+        self.assertEqual(Y.kismi_kilit_isaretle([self.k("dusuk", 60.0, "a"), self.k("orta", 60.0, "b")]), 0,
+                         "farklı videolar ayrı")
+        self.assertEqual(Y.kismi_kilit_isaretle([self.k("dusuk", 75.0), self.k("orta", 75.0)]), 0, "yaygın kilit değil")
+
+    def test_kilitli_okuma_kalibrasyona_girmez(self):
+        import topluluk_kalibrasyon as TK
+        d = tempfile.mkdtemp()
+        olcum, ayar = os.path.join(d, "o.json"), os.path.join(d, "a.json")
+        ks = [{"video": "v", "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q", "bas": i, "oyun_id": 1, "gpu": "RTX 4060",
+               "cpu": "AMD Ryzen 5 7600", "cozunurluk": 1080, "olcekleme": "kapali", "fg": False, "rt": False,
+               "ayar": a, "fps": f, "durum": "otomatik"} for i, (a, f) in enumerate((("dusuk", 59.0), ("orta", 60.0),
+                                                                                       ("ultra", 45.0)))]
+        Y.kismi_kilit_isaretle(ks)
+        Y._yaz(olcum, ks)
+        Y._yaz(ayar, {"kalibrasyona_kat": True})
+        self.assertEqual([g["ayar"] for g in TK.youtube_gruplari(olcum, ayar)], ["ultra"])
+
+
 class GunlukKapsam(unittest.TestCase):
     def test_kapsam_satirlari(self):
         import gunluk as G
