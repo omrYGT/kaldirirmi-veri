@@ -1,10 +1,11 @@
-# Kaldırır Mı? - YouTube benchmark videolarından FPS okuma (deneme)
-# Günde 4 pencere: Türkiye saatiyle 11:17, 14:17, 18:17, 22:17 (08:17, 11:17, 15:17, 19:17 UTC). Gemini'nin günlük
-# sınırı Pasifik saatiyle gece yarısı (kışın 08:00, yazın 07:00 UTC) sıfırlanır; bir kota gününde bütün pencereler
-# toplam en fazla 20 istek atar (data/youtube/butce.json "istek"). Bir pencere geçici sunucu yoğunluğunda (503)
-# devre kesiciyle durur: kalan hak sonraki pencerelere kalır, 503 alan video "geçici" işaretlenir ve sonraki
-# pencerede önce denenir. Her "Günlük güncelleme" bittiğinde de çalışır (GitHub'ın zamanlayıcısı bazen hiç
-# çalışmıyor); o gün sınır daha önce dolduysa iş hiç istek atmadan, hatasız biter (butce.json "dolu").
+# Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
+# Tek çalıştırma, Gemini'nin günlük model / video sınırlarına (data/youtube/butce.json) ya da 200 dakikalık süre
+# sınırına ulaşana kadar okur (iş sınırı 240 dk; kalan süre kayıt için). Gemini'nin günlük sınırı Pasifik saatiyle
+# gece yarısı (kışın 08:00, yazın 07:00 UTC) sıfırlanır. GitHub zamanlanmış çalışmaları bazen atladığı ya da
+# geciktirdiği için birkaç saat tanımlı; aynı anda iki çalışma koşmaz (concurrency), o gün sınırlar dolduysa iş
+# YouTube'a ve Gemini'ye gitmeden hatasız biter (butce.json "dolu"). Geçici sunucu yoğunluğunda (503) video atlanır
+# ("geçici", sonraki çalıştırmada önce denenir); arka arkaya 8 geçici hatada çalıştırma durur. Her "Günlük
+# güncelleme" bittiğinde de çalışır.
 # Elle de çalıştırılabilir: Actions > "YouTube FPS" > Run workflow.
 # Listede olmayan oyunun videosu (ekran kartı bulunan) için otomatik oyun isteği açılır
 # (data/youtube/oyun_istekleri.json); yeni istek varsa "Oyun istekleri" işi başlatılır, oyun Steam'de bulunup
@@ -21,15 +22,18 @@ on:
     workflows: ["Günlük güncelleme"]
     types: [completed]
   schedule:
-    - cron: "17 8 * * *"      # 08:17 UTC = 11:17 Türkiye
+    - cron: "17 8 * * *"      # 08:17 UTC = 11:17 Türkiye (kota günü başı)
+    - cron: "47 9 * * *"      # 09:47 UTC: 08:17 atlandıysa
     - cron: "17 11 * * *"     # 11:17 UTC = 14:17 Türkiye
+    - cron: "17 13 * * *"     # 13:17 UTC
     - cron: "17 15 * * *"     # 15:17 UTC = 18:17 Türkiye
     - cron: "17 19 * * *"     # 19:17 UTC = 22:17 Türkiye
+    - cron: "17 23 * * *"     # 23:17 UTC
   workflow_dispatch:
     inputs:
       adet:
-        description: "Kaç video işlensin"
-        default: "40"
+        description: "En fazla kaç video işlensin (sınırlar: günlük model / video bütçesi, 200 dk)"
+        default: "1000"
         required: true
 
 permissions:
@@ -65,13 +69,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ADET: ${{ github.event.inputs.adet }}
         run: |
-          # Flash-Lite okuyucu (günde 500 istek; günlük 7 saat video sınırı ~170 istek): pencere başına 40 video
-          adet="${ADET:-40}"
+          # Tek çalıştırma günlük sınırlara ya da 200 dakikaya kadar okur (iş sınırı 240 dk)
+          adet="${ADET:-1000}"
           if ! [[ "$adet" =~ ^[0-9]+$ ]]; then
             echo "::error::Geçersiz adet değeri: $adet"
             exit 1
           fi
-          python arac/youtube_fps.py "$adet"
+          python arac/youtube_fps.py "$adet" --sure=200
 
       - name: Değişiklik varsa kaydet
         id: kaydet

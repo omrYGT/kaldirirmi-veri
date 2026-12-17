@@ -150,6 +150,7 @@ ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bö
 EN_FAZLA_SAYFA = 40                # bir çalıştırmada kanal arşivinde en fazla 40 x 50 video geriye gidilir
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
 EN_FAZLA_DENEME = 3                # bir istek geçici hatada (503 vb.) en fazla bu kadar denenir (ana, yedek, hafif model)
+ARA_KAYIT = 10                     # uzun çalıştırmada her bu kadar videodan sonra dosyalar ara kaydedilir
 ARDISIK_503_SINIR = 8              # arka arkaya bu kadar geçici hata (503 / 5xx / zaman aşımı) olursa çalıştırma durur
 BEKLE_503 = (60, 120)              # geçici hatalı video atlanınca beklenen süre (sn, rastgele)
 EN_FAZLA_GECICI = 1                # devre kesici: bir video bütün modellerde geçici hata alırsa pencere durur; kalan
@@ -2019,9 +2020,10 @@ def populer_temizle(depo, gun):
 
 
 def kota_dolu_mu(butce, gun):
-    """Bu kota gününde bütün modellerin günlük sınırı ya da günlük toplam istek sınırı (GUNLUK_ISTEK) daha önce
-    dolduysa True: iş hiç istek atmadan biter."""
-    return butce.get("tarih") == gun and (bool(butce.get("dolu")) or butce.get("istek", 0) >= GUNLUK_ISTEK)
+    """Bu kota gününde bütün modellerin günlük sınırı, günlük toplam istek sınırı (GUNLUK_ISTEK) ya da günlük video
+    süresi (GUNLUK_VIDEO_SANIYE) daha önce dolduysa True: iş YouTube'a ve Gemini'ye gitmeden biter."""
+    return butce.get("tarih") == gun and (bool(butce.get("dolu")) or butce.get("istek", 0) >= GUNLUK_ISTEK
+                                          or butce.get("saniye", 0) >= GUNLUK_VIDEO_SANIYE)
 
 
 # "Oyun listede yok" videolarından otomatik oyun isteği (data/youtube/oyun_istekleri.json -> arac/gunluk.py
@@ -2099,7 +2101,11 @@ def gpu_dagilim_satiri(butce):
             f"RTX50/RX9000: {butce.get('yeni_nesil', 0)}/{YENI_NESIL_GUNLUK}" + (" · " + ", ".join(ek) if ek else ""))
 
 
-def calistir(adet=3):
+def calistir(adet=3, sure_dk=None):
+    """adet: en fazla okunacak video; sure_dk: çalıştırmanın süre sınırı (dakika). Tek çalıştırma günlük model /
+    video sınırlarına ya da süre sınırına ulaşana kadar okur (GitHub'ın atladığı zamanlanmış çalışmalar kayıp olmaz);
+    her ARA_KAYIT videoda bir dosyalar ara kaydedilir."""
+    basla = time.monotonic()
     yt_anahtar, gem_anahtar = os.environ.get("YT_API_KEY"), os.environ.get("GEMINI_API_KEY")
     if not yt_anahtar or not gem_anahtar:
         sys.exit("YT_API_KEY ve GEMINI_API_KEY gerekli (GitHub Secrets).")
@@ -2168,6 +2174,15 @@ def calistir(adet=3):
     durum = {"okunan": 0, "dur": False}   # okunan: Gemini'ye gönderilen video sayısı (adet bununla sınırlı)
     denenen = set()   # bu çalıştırmada planı çıkarılan videolar (öncelikli geçişte bakılanlar tekrar bakılmaz)
 
+    def ara_kayit():
+        """Uzun çalıştırma iş süresi sınırında kesilirse emek kaybolmasın: ölçümler, işlenenler, hatalar, bütçe."""
+        anahtar = lambda k: (k.get("tur") == "cpu", k["video"], k["bas"], k.get("cpu") if k.get("tur") == "cpu" else None)  # noqa: E731
+        yeni_a = {anahtar(k) for k in yeni}
+        _yaz(OLCUMLER, tekillestir([k for k in olcumler if anahtar(k) not in yeni_a] + yeni))
+        _yaz(ISLENEN, sorted(islenen))
+        _yaz(HATALAR, dict(sorted(hatalar.items())))
+        _yaz(BUTCE, butce)
+
     def planla(v, kanal_id, kanal_tur, istek_ac=True):
         """Planı çıkarır; okunmayacaksa atlanana yazar (ve gerekirse oyun isteği açar), okunacaksa planı döndürür.
         istek_ac=False: listede olmayan oyun için istek açılmaz (kanal arşivinin eski sayfaları)."""
@@ -2215,6 +2230,11 @@ def calistir(adet=3):
             p = {**p, "modeller": list(gem.kontrolcular)}
         if durum["okunan"] >= adet:
             return "dur"
+        if sure_dk and time.monotonic() - basla > sure_dk * 60:
+            rapor.append(f"- Çalıştırma süre sınırına ({sure_dk} dk) ulaştı; kalan videolar sonraki çalıştırmada.")
+            return "dur"
+        if durum["okunan"] and durum["okunan"] % ARA_KAYIT == 0:
+            ara_kayit()
         if butce["istek"] >= GUNLUK_ISTEK:
             rapor.append(f"- Günlük toplam {GUNLUK_ISTEK} Gemini isteği doldu, kalanlar yarın.")
             return "dur"
@@ -2232,8 +2252,10 @@ def calistir(adet=3):
         istek = len(p["gruplar"])
         p_oyunlar = plan_oyunlari(p) & havuz_id
         populer = bool(p_oyunlar)
-        if populer and butce["populer"] + istek > POPULER_EN_FAZLA:
-            return None         # bugünün popüler üst sınırı: havuzdaki oyunun videosu bugün okunmaz
+        if p.get("populer_kota") and butce["populer"] + istek > POPULER_EN_FAZLA:
+            # popüler kota (arama ile bulunan) evresinin üst sınırı; kapsam sırası (onaylı kanalların bekleyen
+            # videoları, ölçümsüz popüler oyunlar önce) bu sınıra takılmaz: tek çalıştırma sınırlara kadar okur
+            return None
         if kanal_tur == "cpu" and (butce["cpu_saniye"] + p["tahmini"] > CPU_GUNLUK_SANIYE
                                    or butce["cpu_istek"] + istek > CPU_GUNLUK_ISTEK):
             rapor.append("- Günlük CPU video payı (2 saat / 6 istek) doldu, kalan CPU videoları yarın.")
@@ -2417,7 +2439,8 @@ def calistir(adet=3):
                 continue
             for pl, kanal_id, _, _ in adaylar:
                 once_okunan = durum["okunan"]
-                sonuc = oku(pl, f"https://youtu.be/{pl['vid']}", kanal_id, KANAL_TUR.get(kanal_id, "gpu"))
+                sonuc = oku({**pl, "populer_kota": True}, f"https://youtu.be/{pl['vid']}", kanal_id,
+                            KANAL_TUR.get(kanal_id, "gpu"))
                 if sonuc == "dur":
                     durum["dur"] = True
                 if durum["okunan"] > once_okunan:
@@ -2785,4 +2808,6 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["--cpu-tamamla"]:
         cpu_geri_doldur()
     else:
-        calistir(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
+        argumanlar = [a for a in sys.argv[1:] if not a.startswith("--sure")]
+        sure = next((int(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--sure=")), None)
+        calistir(int(argumanlar[0]) if argumanlar else 3, sure)

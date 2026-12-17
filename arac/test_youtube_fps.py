@@ -412,6 +412,34 @@ class Akis(unittest.TestCase):
         self.assertNotIn("Devre kesici", self.rapor)
         self.assertIn("503 nedeniyle atlanan video: 1", self.rapor)
 
+    def test_sure_siniri_ve_ara_kayit(self):
+        ids = [f"s{i}" for i in range(12)]
+        kartlar = ["RTX 3060", "GTX 1650", "RTX 4060", "RX 6600", "GTX 1080 Ti", "RX 6700 XT", "RTX 3070", "GTX 1050 Ti",
+                   "RX 7600", "RTX 3080 Ti", "GTX 1660 Super", "RTX 4070"]
+        SahteYT.sayfalar = [ids]
+        SahteYT.videolar = {v: video(v, baslik=BASLIK.replace("RTX 3060", k)) for v, k in zip(ids, kartlar)}
+        kayitlar = []
+        gercek_yaz = Y._yaz
+        with mock.patch.object(Y, "_yaz", lambda yol, veri: (kayitlar.append(yol), gercek_yaz(yol, veri))[1]):
+            _, gem = self.calistir(adet=100)
+        self.assertEqual(len(gem.istekler), 12)
+        self.assertGreaterEqual(kayitlar.count(self.yollar["olcumler"]), 2, "10. videoda ara kayıt + son kayıt")
+        # süre sınırı: zaman dolmuşsa yeni video başlamaz
+        Y._yaz(self.yollar["islenen"], [])
+        Y._yaz(self.yollar["olcumler"], [])
+        Y._yaz(self.yollar["butce"], {})
+        saat = iter([0] + [10 ** 6] * 100)
+        with mock.patch.object(Y.time, "monotonic", lambda: next(saat)), \
+                contextlib.redirect_stdout(io.StringIO()) as cikti:
+            Y.calistir(100, sure_dk=200)
+        self.assertEqual(len(SahteGemini.son.istekler), 0)
+        self.assertIn("süre sınırına (200 dk)", cikti.getvalue())
+
+    def test_video_suresi_dolunca_gun_dolu(self):
+        self.assertTrue(Y.kota_dolu_mu({"tarih": "g", "saniye": Y.GUNLUK_VIDEO_SANIYE}, "g"))
+        self.assertFalse(Y.kota_dolu_mu({"tarih": "g", "saniye": Y.GUNLUK_VIDEO_SANIYE - 1}, "g"))
+        self.assertFalse(Y.kota_dolu_mu({"tarih": "dun", "saniye": Y.GUNLUK_VIDEO_SANIYE}, "g"))
+
     def test_arka_arkaya_8_gecici_hatada_calistirma_durur(self):
         ids = ["v1", "v2", "v3", "v4"]
         SahteYT.sayfalar = [ids]
@@ -655,8 +683,9 @@ class Akis(unittest.TestCase):
         yt2, _ = self.calistir(adet=20)
         self.assertEqual(yt2.arama_istekleri, [])
 
-    def test_populer_ust_sinir_10(self):
-        """Kanal akışı havuzdaki oyunları da okur; popüler sayaç 10'a ulaşınca havuz oyunları o gün okunmaz."""
+    def test_populer_ust_sinir_kapsam_sirasini_durdurmaz(self):
+        """Popüler sayaç 10'a ulaşsa da kapsam sırası (onaylı kanalların bekleyen videoları) havuz oyunlarını okumaya
+        devam eder: tek çalıştırma sınırlara kadar okur; üst sınır yalnız popüler kota (arama) evresinde."""
         self.populer_kur(videolu={}, kanal_sayfasi={
             "a": "RTX 3060 - Counter-Strike 2 - 1080p", "b": "RTX 3060 - Dota 2 - 1080p",
             "n": BASLIK.replace("Cyberpunk 2077", "Hogwarts Legacy")})
@@ -664,11 +693,9 @@ class Akis(unittest.TestCase):
                                       "populer_oyunlar": [252950], "arama": 0})
         _, gem = self.calistir(adet=20)
         okunan = [v for v, _ in gem.istekler]
-        self.assertEqual(len([v for v in okunan if v in "ab"]), 1, "9 + 1 = 10: ikinci havuz oyunu okunmaz")
+        self.assertEqual(sorted(v for v in okunan if v in "ab"), ["a", "b"], "ikisi de okunur (sınır 10'u aşsa da)")
         self.assertIn("n", okunan, "havuz dışı video okunur")
-        butce = self.oku("butce", {})
-        self.assertEqual(butce["populer"], 10)
-        self.assertEqual(len({"a", "b"} & set(self.oku("islenen", []))), 1, "okunmayan yarın okunabilsin")
+        self.assertEqual(self.oku("butce", {})["populer"], 11, "sayaç saymaya devam eder")
 
     def test_alt_sinir_altindayken_son_pencerede_once_populer(self):
         """Günün son penceresi: 17 istek harcanmış, popüler 2 -> kalan 3 isteğin hepsi önce popüler kotaya."""
@@ -1478,10 +1505,19 @@ class IsAkislari(unittest.TestCase):
         cls.yt = open(os.path.join(kok, "youtube_fps.yml"), encoding="utf-8").read()
         cls.gunluk = open(os.path.join(kok, "gunluk.yml"), encoding="utf-8").read()
 
+    def test_tek_calistirma_sure_siniri_ve_esit_zamanlama(self):
+        y = open(os.path.join(Y.KOK, ".github", "workflows", "youtube_fps.yml"), encoding="utf-8").read()
+        self.assertIn('python arac/youtube_fps.py "$adet" --sure=200', y)
+        self.assertIn("timeout-minutes: 240", y)
+        self.assertGreaterEqual(y.count("- cron:"), 6)
+        self.assertIn("group: youtube-fps", y)
+        self.assertIn("cancel-in-progress: false", y)
+
     def test_saat_ve_tetikler(self):
-        """Günde 4 pencere: Türkiye 11:17, 14:17, 18:17, 22:17 (UTC+3)."""
+        """Tek çalıştırma sınırlara kadar okur; GitHub'ın atladığı saatler için 7 tetik (UTC 08:17 ... 23:17)."""
         cronlar = re.findall(r'cron: "(\d+) (\d+) \* \* \*"', self.yt)
-        self.assertEqual(sorted(((int(s) + 3) % 24, int(d)) for d, s in cronlar), [(11, 17), (14, 17), (18, 17), (22, 17)])
+        self.assertEqual(sorted((int(s), int(d)) for d, s in cronlar),
+                         [(8, 17), (9, 47), (11, 17), (13, 17), (15, 17), (19, 17), (23, 17)])
         self.assertIn('workflows: ["Günlük güncelleme"]', self.yt, "Günlük güncellemeden sonraki tetik kalmalı")
 
     def test_dongu_korumasi(self):
