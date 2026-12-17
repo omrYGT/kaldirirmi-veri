@@ -514,5 +514,109 @@ class DetayDosyalari(unittest.TestCase):
                                                butce_yolu=os.path.join(d, "b.json"))["cevrilen"], 0)
 
 
+UZUN = "[p]" + "Balance changes and new content for everyone. " * 40 + "[/p]"
+MADDELI = "[list]" + "".join(f"[*]Fixed bug number {i} in the menu" for i in range(30)) + "[/list]"
+
+
+class HaberFiltresi(unittest.TestCase):
+    """Rutin Steam duyuruları elenir; büyük güncelleme, sezon ve yama notları asla (17.12.2026, son 30 gün)."""
+
+    def test_ban_raporlari_7_dilde(self):
+        for b in ("PUBG: BATTLEGROUNDS Weekly Bans Notice (11/16~11/22)", "Ban Wave #12", "Anti-Cheat Report - November",
+                  "Haftalık ban raporu", "Oleada de baneos", "Onda de banimentos", "Bannwelle im Dezember",
+                  "Vague de bannissements", "Волна банов"):
+            self.assertEqual(H.elenme_nedeni(b, UZUN), "ban", b)
+
+    def test_rutin_bakim(self):
+        for b in ("[Maintenance Notice] Scheduled Maintenance – Dec 17", "Server Maintenance 12/03", "Sunucu bakımı",
+                  "Mantenimiento programado", "Wartungsarbeiten am Dienstag", "Технические работы на серверах"):
+            self.assertEqual(H.elenme_nedeni(b, "[p]Servers will be down for 2 hours.[/p]"), "bakim", b)
+        # etkinlik / güncelleme de anlatan ya da uzun bakım duyurusu kalır
+        self.assertIsNone(H.elenme_nedeni("Facility Notice 1.0.4: Winter Event and Maintenance", MADDELI))
+        self.assertIsNone(H.elenme_nedeni("Maintenance", UZUN * 2))
+
+    def test_kucuk_hotfix_elenir_buyuk_kalir(self):
+        kucuk = "[list][*]Fixed a crash[*]Fixed a typo[/list]"
+        self.assertEqual(H.elenme_nedeni("Hotfix 12.7.1", kucuk), "hotfix")
+        self.assertEqual(H.elenme_nedeni("Dawn of War IV – Hotfix Update 1.0.3", kucuk), "hotfix")
+        self.assertIsNone(H.elenme_nedeni("Dawn of War IV – Hotfix Update 1.0.5", MADDELI), "23+ madde: kalır")
+        self.assertIsNone(H.elenme_nedeni("Season 3 Hotfix", kucuk), "sezonla gelen düzeltme kalır")
+
+    def test_bos_ya_da_cok_kisa(self):
+        bos = "[img]{STEAM_CLAN_IMAGE}/1/a.png[/img][h2][url=https://x/1]Read the full announcement here![/url][/h2]"
+        self.assertEqual(H.elenme_nedeni("Special Drops - December 2026", bos), "kisa")
+        self.assertEqual(H.elenme_nedeni("Some news", ""), "kisa")
+        self.assertIsNone(H.elenme_nedeni("Patch Notes - Update 44.2", bos), "yama notu boş da olsa kalır")
+        self.assertIsNone(H.elenme_nedeni("Apex Legends: Latest Update 11/16/2026", "Short."), "sürümlü güncelleme")
+
+    def test_buyuk_guncelleme_sezon_yama_notlari_asla_elenmez(self):
+        for b in ("Call of Duty: Warzone Season 1 Reloaded Patch Notes", "Rocket League S25 Patch Notes v2.80",
+                  "Major Update Teaser", "Patch Notes 1.1.1", "Path of Exile 2 1.0 Full Release is Here!",
+                  "Sezon 4 yama notları", "Notas del parche 2.0", "Patchnotes 1.2", "Notes de mise à jour 3.1",
+                  "Сезон 5", "Weekly Bans and Season 2 Patch Notes", "Server maintenance and patch notes 2.1"):
+            for icerik in ("", "[list][*]Fix[/list]", UZUN):
+                self.assertIsNone(H.elenme_nedeni(b, icerik), (b, icerik[:10]))
+
+    def test_icerik_yoksa_yalniz_baslik_kurallari(self):
+        self.assertEqual(H.elenme_nedeni("Weekly Bans Notice"), "ban")
+        self.assertEqual(H.elenme_nedeni("Scheduled Maintenance"), "bakim")
+        self.assertIsNone(H.elenme_nedeni("Hotfix"))
+        self.assertIsNone(H.elenme_nedeni("Some news"))
+
+    def test_oyun_haberleri_elenen_oyun_basina_siniri_doldurmaz(self):
+        simdi = int(time.time())
+        ogeler = [{"gid": str(i), "title": t, "date": simdi - i, "url": f"https://s/{i}",
+                   "feedname": "steam_community_announcements", "contents": c}
+                  for i, (t, c) in enumerate([("Weekly Bans Notice", UZUN), ("Scheduled Maintenance", "[p]Down.[/p]"),
+                                              ("Patch Notes 2.0", MADDELI), ("NEW HERO: BEX & BOGG", UZUN)])]
+        elenen = []
+        hs = H.oyun_haberleri({"id": 570, "ad": "Dota 2"}, simdi, indir=lambda a: {"appnews": {"newsitems": ogeler}},
+                              elenen=elenen)
+        self.assertEqual([h["baslik"] for h in hs], ["Patch Notes 2.0", "New Hero: Bex & Bogg"])
+        self.assertEqual([e[0] for e in elenen], ["ban", "bakim"])
+        self.assertEqual(set(hs[0]), {"id", "tur", "baslik", "ozet", "url", "tarih", "kaynak", "oyunId", "dil",
+                                      "orijinal", "_icerik"}, "haber şeması değişmez")
+
+    def test_eski_haberden_ban_duyurusu_kalkar(self):
+        simdi = int(time.time())
+        d = tempfile.mkdtemp()
+        eski = [{"id": "steam-1", "tur": "oyun", "baslik": "Haftalık ban", "ozet": "", "url": "u", "tarih": simdi - 60,
+                 "kaynak": "PUBG", "oyunId": 1, "dil": "tr", "orijinal": "en",
+                 "diller": {"en": {"baslik": "PUBG Weekly Bans Notice (12/07~12/13)", "ozet": ""}}},
+                {"id": "steam-2", "tur": "oyun", "baslik": "Yama 2", "ozet": "", "url": "u", "tarih": simdi - 60,
+                 "kaynak": "PUBG", "oyunId": 1, "dil": "en", "orijinal": "en"}]
+        json.dump({"sema": 1, "haberler": eski}, open(os.path.join(d, "haberler.json"), "w", encoding="utf-8"))
+        with mock.patch.object(H, "cevir", lambda hs, **k: 0), \
+                mock.patch.object(H, "tam_metin_cevir", lambda ds: {a: 0 for a in ("cevrilen", "atlanan", "istek",
+                                                                             "tekrar", "hata", "uyusmaz", "kota")}), \
+                mock.patch.object(H, "elle_duyurular", lambda s: []), mock.patch.object(H, "nvidia_haberi", lambda i: None):
+            ozet = H.uret(d, oyunlar=[], indir=lambda a: {}, bekle=0)
+        kalan = json.load(open(os.path.join(d, "haberler.json"), encoding="utf-8"))["haberler"]
+        self.assertEqual([h["id"] for h in kalan], ["steam-2"])
+        self.assertEqual(ozet["elenen"], 1)
+
+
+class DogalYazim(unittest.TestCase):
+    def test_tamamen_buyuk_baslik(self):
+        self.assertEqual(H.dogal_yazim("NEW HERO: BEX & BOGG", baslik=True), "New Hero: Bex & Bogg")
+        self.assertEqual(H.dogal_yazim("BATTLEFIELD 6 GAME UPDATE 2.1.3.0", baslik=True),
+                         "Battlefield 6 Game Update 2.1.3.0")
+        self.assertEqual(H.dogal_yazim("THIS MONTH ON KAIROS", baslik=True), "This Month on Kairos")
+
+    def test_kisaltma_oyun_adi_roma_rakami_korunur(self):
+        koru = H._oyun_adi_sozcukleri("PUBG: BATTLEGROUNDS")
+        self.assertEqual(H.dogal_yazim("PUBG: BATTLEGROUNDS NEW PVP MODE AND DLSS 4 SUPPORT", koru, baslik=True),
+                         "PUBG: BATTLEGROUNDS New PVP Mode and DLSS 4 Support")
+        self.assertEqual(H.dogal_yazim("DAWN OF WAR IV: NEW DLC OUT NOW", baslik=True), "Dawn of War IV: New DLC Out Now")
+
+    def test_ozet_cumle_duzeni(self):
+        self.assertEqual(H.dogal_yazim("THE EVENT STARTS TODAY. GET 2X XP ON PC!"),
+                         "The event starts today. Get 2X XP on PC!")
+
+    def test_karisik_metin_degismez(self):
+        for m in ("THE SQUAD feat. IVE", "Patch Notes 1.2", "CHRISTMAS EVENT Season's Beatings! It's that time", "4K", ""):
+            self.assertEqual(H.dogal_yazim(m, baslik=True), m)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

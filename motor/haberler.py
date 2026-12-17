@@ -374,8 +374,149 @@ def haber_oyunlari(oyunlar, bugun):
     return list(secilen.values())
 
 
-def oyun_haberleri(oyun, simdi, indir=_indir):
-    """Bir oyunun son resmî Steam duyuruları."""
+# ---------------------------------------------------------------- haber filtresi
+# Steam duyurularından rutin, haber değeri olmayanlar elenir: haftalık ban raporları, rutin bakım / kesinti
+# duyuruları, yalnız birkaç küçük düzeltme içeren hotfix'ler ve içeriği boş / çok kısa duyurular. Büyük
+# güncellemeler, sezon ve yama notları hiçbir kuralla elenmez (KORUNAN). Kalıplar 7 dilde (tr en es pt de fr ru).
+KISA_ICERIK = 120          # düz metni bundan kısa ve hiç maddesi olmayan duyuru "kısa"
+HOTFIX_EN_FAZLA_MADDE = 8  # hotfix başlıklı duyuru bundan az/eşit madde ve ...
+HOTFIX_EN_FAZLA_UZUNLUK = 1500   # ... bundan kısa düz metinle "yalnız birkaç küçük düzeltme"
+BAKIM_EN_FAZLA_UZUNLUK = 1500    # bakım duyurusu bundan uzunsa (güncelleme içeriği de anlatıyordur) elenmez
+
+_K = re.I | re.U
+# Sezon / büyük güncelleme / genişleme / çıkış: hiçbir kuralla elenmez
+_GUCLU = re.compile(
+    r"\bseason\b|\bmajor update\b|\bbig update\b|\bexpansion\b|\bdlc\b|\brelease\b|\blaunch|\bupdate notes\b"
+    r"|\bpatch ?notes\b|\bsezon|\bbüyük güncelleme|\bgenişleme|yama notları|güncelleme notları"
+    r"|\btemporada\b|notas del parche|notas de (la )?actualizaci[oó]n|expansi[oó]n|lanzamiento"
+    r"|notas de atualiza[cç][aã]o|notas do patch|expans[aã]o|lan[cç]amento"
+    r"|\bsaison\b|patchnotes|patch-notes|erweiterung|gro[ßs]es update"
+    r"|notes de (mise à jour|patch)|grosse mise à jour|extension"
+    r"|сезон|крупное обновление|список изменений|дополнени|патч-ноут", _K)
+# Kısa duyuruda ayrıca korunan: sürüm numaralı güncelleme / yama ("Update 44.2", "Patch 1.3", "v1.0.5")
+_SURUMLU = re.compile(r"\b(update|patch|version|güncelleme|yama|sürüm|actualizaci[oó]n|parche|versi[oó]n"
+                      r"|atualiza[cç][aã]o|vers[aã]o|aktualisierung|mise à jour|обновлени\w*|патч|верси\w*)"
+                      r"\s*#?\s*v?\d|\bv\d+(\.\d+)+", _K)
+_BAN = re.compile(
+    r"\bban ?waves?\b|\bweekly bans?\b|\bbans? (notice|report|update|list|announcement)s?\b|\bbanned accounts\b"
+    r"|\banti-?cheat (report|update|statistics)\b"
+    r"|\bban (raporu|duyurusu|dalgası)|haftalık (ban|yasaklama)|yasaklama (raporu|duyurusu|dalgası)|yasaklanan hesap"
+    r"|oleada de (baneos|bloqueos)|baneos semanales|informe de (baneos|sanciones)|cuentas baneadas"
+    r"|onda de banimentos|banimentos semanais|relat[oó]rio de banimento|contas banidas"
+    r"|bannwelle|sperrwelle|w[öo]chentliche (sperren|bans)|gesperrte konten"
+    r"|vague de bannissements|bannissements hebdomadaires|rapport de bannissement|comptes bannis"
+    r"|волна (банов|блокировок)|еженедельн\w* (баны|блокировк\w*)|заблокированн\w* аккаунт|отчёт о блокировк", _K)
+_BAKIM = re.compile(
+    r"\bmaintenance\b|\bscheduled downtime\b|\bserver (outage|downtime|restart|maintenance)s?\b"
+    r"|\bservers? (are |is )?(down|offline)\b|\boutage\b"
+    r"|\bbakım\b|\bbakim\b|sunucu (bakımı|kesintisi)|planlı kesinti|\bkesinti\b"
+    r"|mantenimiento|ca[ií]da de (los )?servidores|manuten[cç][aã]o|servidores (fora do ar|offline)"
+    r"|wartung|serverausfall|server-?wartung|wartungsarbeiten"
+    r"|maintenance programmée|interruption de service|serveurs (hors ligne|indisponibles)"
+    r"|технически\w* работ|профилактик|обслуживани\w* сервер|сервер\w* недоступн", _K)
+# Bakım duyurusunda etkinlik / güncelleme de anlatılıyorsa elenmez ("Winter Event and Maintenance")
+_BAKIM_ISTISNA = re.compile(r"\bevent\b|\bupdate\b|etkinlik|güncelleme|evento|actualizaci|atualiza|veranstaltung"
+                            r"|aktualisierung|événement|mise à jour|событи|обновлени", _K)
+_HOTFIX = re.compile(r"\bhot ?fix(es)?\b|\bquick ?fix(es)?\b|\bminor fix(es)?\b|\bsmall fix(es)?\b"
+                     r"|\bcompatibility fix\b|küçük düzeltme|hızlı düzeltme|hızlı yama|correcci[oó]n r[aá]pida"
+                     r"|parche r[aá]pido|corre[cç][aã]o r[aá]pida|kleine korrektur|schnellkorrektur"
+                     r"|correctif|исправлени\w*|хотфикс", _K)
+# Hotfix'i bile korur (sezonla ya da büyük güncellemeyle gelen düzeltme)
+_HOTFIX_KORUMA = re.compile(r"\bseason\b|\bmajor update\b|\bexpansion\b|\bdlc\b|\brelease\b|\bsezon|\btemporada\b"
+                            r"|\bsaison\b|сезон", _K)
+
+
+def icerik_olcusu(icerik):
+    """Steam duyurusunun (BBCode / HTML) düz metin uzunluğu ve madde sayısı."""
+    icerik = icerik or ""
+    return len(temizle(icerik, 10 ** 9)), len(_MADDE.findall(icerik))
+
+
+def elenme_nedeni(baslik, icerik=None):
+    """Duyuru elenecekse kural adı ("ban", "bakim", "hotfix", "kisa"), yoksa None. icerik=None: yalnız başlık
+    kuralları (ban, bakım) uygulanır (içeriği elde olmayan eski haberler)."""
+    baslik = baslik or ""
+    if _GUCLU.search(baslik):
+        return None
+    if _BAN.search(baslik):
+        return "ban"
+    if icerik is None:
+        if _BAKIM.search(baslik) and not _BAKIM_ISTISNA.search(baslik):
+            return "bakim"
+        return None
+    uzunluk, madde = icerik_olcusu(icerik)
+    if _BAKIM.search(baslik) and not _BAKIM_ISTISNA.search(baslik) and uzunluk < BAKIM_EN_FAZLA_UZUNLUK:
+        return "bakim"
+    if (_HOTFIX.search(baslik) and not _HOTFIX_KORUMA.search(baslik)
+            and madde <= HOTFIX_EN_FAZLA_MADDE and uzunluk < HOTFIX_EN_FAZLA_UZUNLUK):
+        return "hotfix"
+    if uzunluk < KISA_ICERIK and madde == 0 and not _SURUMLU.search(baslik):
+        return "kisa"
+    return None
+
+
+# ---------------------------------------------------------------- BÜYÜK HARF -> doğal yazım
+KISALTMALAR = {
+    "PC", "PS4", "PS5", "XBOX", "DLC", "DLCS", "FPS", "RPG", "MMO", "MMORPG", "PVP", "PVE", "NPC", "NPCS", "XP", "HP",
+    "UI", "UX", "HUD", "HDR", "DLSS", "FSR", "XESS", "RTX", "GPU", "CPU", "RAM", "VRAM", "AI", "VR", "AR", "4K",
+    "FAQ", "QA", "QOL", "BETA", "AMA", "PTR", "PTS", "TTK", "MVP", "EU", "NA", "US", "UK", "EA", "FC", "TV", "OST",
+    "API", "SDK", "LTM", "ID", "OK", "GOTY", "AAA", "TGA", "PVPVE", "2D", "3D", "UTC", "CET", "PST", "PT", "ET",
+}
+_KUCUK_KELIME = {"a", "an", "and", "the", "of", "in", "on", "at", "to", "for", "or", "nor", "but", "by", "with",
+                 "from", "as", "vs", "via"}
+_KELIME = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?|\w+", re.U)
+
+
+def tamamen_buyuk_mu(metin):
+    harfler = [c for c in metin or "" if c.isalpha()]
+    return len(harfler) >= 4 and sum(c.isupper() for c in harfler) / len(harfler) >= 0.9
+
+
+def dogal_yazim(metin, korunan=(), baslik=False):
+    """Tamamen BÜYÜK HARF metni doğal yazıma çevirir; değilse olduğu gibi döner. Kısaltmalar (KISALTMALAR), rakam
+    içeren sözcükler (S25, V1.2), Roma rakamları ve korunan sözcükler (oyun adının sözcükleri) olduğu gibi kalır.
+    baslik=True: İngilizce başlık yazımı (her sözcük büyük harfle, bağlaçlar küçük); değilse cümle düzeni."""
+    if not tamamen_buyuk_mu(metin):
+        return metin
+    koru = {k.upper() for k in KISALTMALAR} | {k.upper() for k in korunan if k}
+    cumle_basi = [True]
+
+    def cevir(m):
+        s = m.group(0)
+        bas = cumle_basi[0]
+        cumle_basi[0] = False
+        if (s.upper() in koru or any(c.isdigit() for c in s)
+                or re.fullmatch(r"[IVX]{2,4}", s)):
+            return s
+        k = s.lower()
+        if bas or (baslik and k not in _KUCUK_KELIME):
+            return k[:1].upper() + k[1:]
+        return k
+
+    parcalar, son = [], 0
+    for m in _KELIME.finditer(metin):
+        ara = metin[son:m.start()]
+        if re.search(r"[.!?:]\s*$", ara) or (son == 0 and not ara.strip()):
+            cumle_basi[0] = True
+        parcalar.append(ara)
+        parcalar.append(cevir(m))
+        son = m.end()
+    parcalar.append(metin[son:])
+    return "".join(parcalar)
+
+
+def orijinal_baslik(h):
+    """Haberin kaynak dildeki başlığı (çevrilmiş haberde diller[orijinal].baslik)."""
+    return ((h.get("diller") or {}).get(h.get("orijinal") or "en") or {}).get("baslik") or h.get("baslik") or ""
+
+
+def _oyun_adi_sozcukleri(ad):
+    return {w for w in _KELIME.findall(ad or "") if w.isupper() or any(c.isdigit() for c in w)}
+
+
+def oyun_haberleri(oyun, simdi, indir=_indir, elenen=None):
+    """Bir oyunun son resmî Steam duyuruları. Rutin duyurular (elenme_nedeni) elenir ve OYUN_BASINA sınırına
+    sayılmaz; elenen: liste verilirse elenenler (kural, başlık) buraya eklenir."""
     try:
         veri = indir(STEAM_HABER.format(id=oyun["id"]))
     except Exception as e:  # noqa: BLE001
@@ -390,11 +531,17 @@ def oyun_haberleri(oyun, simdi, indir=_indir):
         baslik = (h.get("title") or "").strip()
         if tarih < sinir or not baslik:
             continue
+        neden = elenme_nedeni(baslik, h.get("contents") or "")
+        if neden:
+            if elenen is not None:
+                elenen.append((neden, oyun.get("ad", ""), baslik))
+            continue
+        koru = _oyun_adi_sozcukleri(oyun.get("ad"))
         sonuc.append({
             "id": f"steam-{h.get('gid')}",
             "tur": "oyun",
-            "baslik": baslik,
-            "ozet": temizle(h.get("contents") or ""),
+            "baslik": dogal_yazim(baslik, koru, baslik=True),
+            "ozet": dogal_yazim(temizle(h.get("contents") or ""), koru),
             "url": h.get("url") or f"https://store.steampowered.com/news/app/{oyun['id']}",
             "tarih": tarih,
             "kaynak": oyun.get("ad", ""),
@@ -997,20 +1144,27 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
         oyunlar = _oku(os.path.join(cikti, "oyunlar.json"), [])
     yol = os.path.join(cikti, "haberler.json")
     eski = _oku(yol, {}).get("haberler", [])
+    eski_metin = json.dumps(eski, ensure_ascii=False, sort_keys=True)   # aşağıda eski haberler yerinde düzeltilir
 
     yeni = list(elle_duyurular(simdi))
     surucu = nvidia_haberi(indir)
     if surucu:
         yeni.append(surucu)
     oyun_sayisi = 0
+    elenen = []
     for o in haber_oyunlari(oyunlar, bugun):
-        bulunan = oyun_haberleri(o, simdi, indir)
+        bulunan = oyun_haberleri(o, simdi, indir, elenen=elenen)
         oyun_sayisi += len(bulunan)
         yeni.extend(bulunan)
         if bekle:
             time.sleep(bekle)
 
-    haberler = birlestir(eski, yeni, simdi)
+    # Önceki günlerden kalan oyun haberlerine de başlık kuralları (ban, bakım) uygulanır: içerikleri elde yok
+    yeni_id = {y["id"] for y in yeni}
+    kalan_eski = [h for h in eski if not (h.get("tur") == "oyun" and h["id"] not in yeni_id
+                                          and elenme_nedeni(orijinal_baslik(h)))]
+    eski_elenen = len(eski) - len(kalan_eski)
+    haberler = birlestir(kalan_eski, yeni, simdi)
     for h in haberler:   # kaynak (oyun adı) görünen addır: ™ ® © yok (eski günlerden kalan haberler dahil)
         if isinstance(h.get("kaynak"), str):
             h["kaynak"] = gorunen_ad.temizle(h["kaynak"])
@@ -1021,14 +1175,18 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
     tam = tam_metin_cevir(detaylar)                      # Gemini: tam metin
     yazilan, silinen = detaylari_yaz(detaylar, klasor)
     # Başlık ya da özet değiştiyse de (ör. temizleme düzeldiyse) dosya yeniden yazılır
-    if haberler != eski or not os.path.exists(yol):
+    if json.dumps(haberler, ensure_ascii=False, sort_keys=True) != eski_metin or not os.path.exists(yol):
         os.makedirs(cikti, exist_ok=True)
         gecici = yol + ".gecici"
         with open(gecici, "w", encoding="utf-8") as f:
             json.dump({"sema": SEMA, "tarih": bugun.isoformat(), "haberler": haberler}, f,
                       ensure_ascii=False, indent=1)
         os.replace(gecici, yol)
+    kurallar = {}
+    for kural, _, _ in elenen:
+        kurallar[kural] = kurallar.get(kural, 0) + 1
     return {"toplam": len(haberler), "surucu": surucu["baslik"] if surucu else None, "oyun": oyun_sayisi,
+            "elenen": len(elenen) + eski_elenen, "elenen_kural": kurallar,
             "cevrilen": cevrilen, "ingilizce": sum(1 for h in haberler if h.get("dil") == "en"),
             "eksik": eksik_dil_sayisi(haberler), "detay": len(detaylar), "detay_yazilan": yazilan,
             "detay_silinen": silinen, "tam_metin_cevrilen": tam["cevrilen"], "tam_metin_atlanan": tam["atlanan"],

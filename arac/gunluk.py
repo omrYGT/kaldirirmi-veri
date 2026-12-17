@@ -581,6 +581,9 @@ def main():
     try:
         haber = haberler.uret(YAYIN)
         haber_satiri = (f"- Haberler: {haber['toplam']} haber (bugün bulunan oyun duyurusu: {haber['oyun']}; "
+                        f"elenen rutin duyuru: {haber.get('elenen', 0)}"
+                        + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted((haber.get('elenen_kural') or {}).items()))
+                           + ")" if haber.get('elenen_kural') else "") + "; "
                         f"sürücü: {haber['surucu'] or 'ulaşılamadı'}; yeni çevrilen metin: {haber['cevrilen']}; "
                         f"çevrilemeyen haber: {haber['ingilizce']}; başlığı eksik dil: {haber['eksik']}; "
                         f"tam metinli: {haber.get('detay', 0)}, silinen dosya {haber.get('detay_silinen', 0)}; "
