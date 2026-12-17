@@ -171,6 +171,10 @@ YENI_NESIL_GUNLUK = 3              # günlük Gemini isteklerinin en fazla bu ka
 HAFIF_FARK = 0.10                  # hafif model okuması ana modelinkinden en fazla bu kadar farklıysa doğrulanır
 EN_FAZLA_DOGRULAMA = 2             # ana model bölümü bu kadar denemede okuyamazsa doğrulama bırakılır ("kontrol" kalır)
 HAFIF_NOT = "hafif model okuması, ana modelle doğrulanacak"
+# Lite gürültüsü (2026-12-17: Lite okumalarının %43'ü 5 örnekteki yayılım yüzünden "kontrol"dü): Lite bölüm başına
+# LITE_AN_SAYISI anda okur; en büyük ve en küçük değer atılır, ortanca ve yayılım kalanlardan hesaplanır (aynı istek).
+LITE_AN_SAYISI = 7
+KIRPMA = 1                         # her uçtan atılan değer sayısı (en az 2 * KIRPMA + 3 okuma varsa)
 # Modeller ve sınırları (AI Studio, 2026-12-15): günlük istek ve dakikalık istek. Okuyucu model bütün okumaları yapar;
 # kontrol modelleri yalnız örneklem kontrolü ve eski hafif model okumalarının doğrulaması için.
 OKUYUCU_MODEL = "gemini-3.5-flash-lite"
@@ -180,7 +184,9 @@ MODEL_DAKIKA = {"gemini-3.5-flash-lite": 15, "gemini-3.8-flash": 5, "gemini-4-hy
 GUNLUK_ISTEK = MODEL_GUNLUK[OKUYUCU_MODEL]   # bütün pencereler toplamı: okuyucu modelin günlük isteği
 ORNEK_ORANI = 4                    # her 4 videodan biri örneklem kontrolüne (video kimliğinin özetiyle, kararlı)
 ORNEK_FARK = 0.15                  # örneklem kontrolünde fark bundan büyükse kayıt "kontrol"
-ORNEK_PENCERE_ISTEK = 10           # bir pencerede en fazla bu kadar örneklem kontrol isteği (4 pencere: günde 40)
+ORNEK_PENCERE_ISTEK = 20           # bir çalıştırmada en fazla bu kadar örneklem kontrol isteği
+ORNEK_GUNLUK = 20                  # örneklem kontrolüne günde en fazla bu kadar istek (3.8 Flash + Hydrogen'den)
+YENIDEN_EN_FAZLA_DENEME = 2        # Lite'ın "kontrol" okuması kontrol modelleriyle en fazla bu kadar yeniden okunur
 LITE_KORUMA_GUN = 7                # Lite koruması: son bu kadar gündeki örneklem kontrolleri
 LITE_KORUMA_ORAN = 0.20            # kanalda kontrollerin bundan fazlası >%15 farklıysa Lite o kanalı okumaz
 LITE_KORUMA_EN_AZ = 5              # karar için kanalda en az bu kadar kontrol (tek kötü kontrol kanalı kapatmasın)
@@ -934,14 +940,14 @@ class Gemini:
                             if etiket else None)
         return bolumler
 
-    def oku(self, video_id, bolumler, yalniz_ana=False, modeller=None, ek_istem=""):
+    def oku(self, video_id, bolumler, yalniz_ana=False, modeller=None, ek_istem="", anlar=5):
         """Verilen bölümler (en fazla ISTEK_BASI_BOLUM) TEK istekte gönderilir: her bölüm ayrı bir video kesiti,
         sırası bölüm numarasıdır. Numaraların 0..n-1 olduğunu çağıran numaralar_tamam ile kontrol eder."""
         kesitler = [kesit(b) for b in bolumler]
         istem = (
             f"You are given {len(kesitler)} clips from the same PC game benchmark video, in order (clip 0 is the "
             "first). Each clip is one test segment. A performance overlay (MSI Afterburner / RivaTuner) shows the "
-            "current FPS on screen, often also '1% low'. For EACH clip, read the FPS shown in the overlay at 5 "
+            f"current FPS on screen, often also '1% low'. For EACH clip, read the FPS shown in the overlay at {anlar} "
             "different moments spread across that clip (skip menus and loading screens). " + ek_istem + LOW1_ISTEM
             + "Only report numbers you can "
             "actually read; if the overlay is not readable, use null. Never estimate or guess. "
@@ -1042,16 +1048,23 @@ def cevap_coz(r):
 
 
 # ------------------------------------------------------------------ doğrulama
-def degerlendir(okumalar):
+def degerlendir(okumalar, kirp=False):
+    """5 (Lite: 7) andaki okumalardan ortanca FPS, yayılım ve durum. kirp: en az 2 * KIRPMA + 3 okuma varsa her
+    uçtan KIRPMA değer atılır (tek bir yanlış okunmuş kare yayılımı bozmasın); "okuma" okunan toplam andır."""
     okumalar = [o for o in okumalar if isinstance(o, dict)]   # bozuk cevap bütün çalıştırmayı durdurmasın
     fps =[float(o["fps"]) for o in okumalar if isinstance(o.get("fps"), (int, float)) and 1 <= o["fps"] <= 1000]
     low = [float(o["low1"]) for o in okumalar if isinstance(o.get("low1"), (int, float)) and 1 <= o["low1"] <= 1000]
     if len(fps) < 3:
         return None
+    okunan = len(fps)
+    if kirp and len(fps) >= 2 * KIRPMA + 3:
+        fps = sorted(fps)[KIRPMA:-KIRPMA]
+        if len(low) >= 2 * KIRPMA + 3:
+            low = sorted(low)[KIRPMA:-KIRPMA]
     ort = statistics.median(fps)
     yayilim = (max(fps) - min(fps)) / ort if ort else 9
     d = {"fps": round(ort, 1), "low1": round(statistics.median(low), 1) if len(low) >= 3 else None,
-         "okuma": len(fps), "yayilim": round(yayilim, 2),
+         "okuma": okunan, "yayilim": round(yayilim, 2),
          "durum": "otomatik" if yayilim <= 0.25 else "kontrol"}
     sorun = low1_sorunu(d["fps"], d["low1"])
     if sorun:
@@ -1376,6 +1389,99 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
                         sayac["okunamadi"] = sayac.get("okunamadi", 0) + 1
 
 
+def yeniden_okunacaklar(olcumler):
+    """Lite'ın "kontrol" okumaları (yayılım / tutarsızlık), kontrol modelleriyle yeniden okunacaklar; en yeniler önce.
+    Örneklem kontrolünde tutmayan, birden fazla kartlı ve deneme hakkı bitenler hariç."""
+    return [k for k in sorted(olcumler, key=lambda k: k.get("tarih") or "", reverse=True)
+            if k.get("model") == OKUYUCU_MODEL and k.get("durum") == "kontrol" and k.get("tur") != "cpu"
+            and k.get("ornek") != "tutmadi" and "birden fazla kart" not in (k.get("not") or "")
+            and k.get("yeniden") != "tuttu" and k.get("yeniden_deneme", 0) < YENIDEN_EN_FAZLA_DENEME]
+
+
+def yeniden_uygula(k, d, model):
+    """Kontrol modelinin okuması d tutarlıysa (kendi okuması otomatik ve Lite'ınkine %15 içinde) Lite kaydı
+    "otomatik" olur; okuyan model "model"de kalır, yeniden okuyan ve değeri ayrıca yazılır. Dönüş: "tuttu" | "tutmadi"."""
+    fark = abs(k["fps"] - d["fps"]) / d["fps"] if d.get("fps") else 1.0
+    k.update(yeniden_model=model, yeniden_fps=d["fps"], yeniden_fark=round(fark, 3))
+    k["yeniden_deneme"] = k.get("yeniden_deneme", 0) + 1
+    if d.get("durum") == "otomatik" and fark <= ORNEK_FARK:
+        k.update(yeniden="tuttu", durum="otomatik")
+        k.pop("kesit", None)
+        k.pop("not", None)
+        not_ekle(k, f"{model} yeniden okudu: {d['fps']:g} (fark %{round(fark * 100)})")
+        return "tuttu"
+    k["yeniden"] = "tutmadi"
+    return "tutmadi"
+
+
+def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None):
+    """Lite'ın "kontrol" okumalarını kontrol modelleriyle (aynı kesit, kanal talimatıyla) yeniden okur; en fazla
+    en_fazla istek. Kesiti saklanmamış eski kayıtların bölüm sınırları video açıklamasından kurulur (yt).
+    sayac: {"tuttu", "tutmadi", "okunamadi", "istek"}. Dönüş: değişen kayıtların videoları."""
+    degisen = set()
+    if not getattr(gem, "kontrolcular", None) or en_fazla <= 0:
+        return degisen
+    bekleyen = {}
+    for k in yeniden_okunacaklar(olcumler):
+        bekleyen.setdefault(k["video"], []).append(k)
+    eksik = [v for v, ks in bekleyen.items() if any(not k.get("kesit") for k in ks)]
+    if eksik and yt is not None:
+        for i in range(0, len(eksik), 50):
+            for v in yt.detaylar(eksik[i:i + 50]):
+                sure = sure_saniye(v["contentDetails"]["duration"])
+                bas = {b["bas"]: b for b in bolumleri_ayir(v["snippet"].get("description"), sure)}
+                for k in bekleyen.get(v["id"], []):
+                    if not k.get("kesit") and k["bas"] in bas:
+                        k["kesit"] = list(kesit(bas[k["bas"]]))
+    for vid, kayitlar in bekleyen.items():
+        kayitlar = [k for k in kayitlar if k.get("kesit")]
+        kesitler = sorted({tuple(k["kesit"]) for k in kayitlar})
+        for i in range(0, len(kesitler), ISTEK_BASI_BOLUM):
+            if sayac.get("istek", 0) >= en_fazla:
+                return degisen
+            grup = kesitler[i:i + ISTEK_BASI_BOLUM]
+            kanal_ = kayitlar[0].get("kanal")
+            once = gem.istek
+            try:
+                cevap = gem.oku(vid, [{"bas": b - 5, "son": s_} for b, s_ in grup], modeller=gem.kontrolcular,
+                                **({"ek_istem": KANAL_ISTEM[kanal_]} if kanal_ in KANAL_ISTEM else {}))
+                okunan = {}
+                if numaralar_tamam(cevap, len(grup)):
+                    for bc in cevap["bolumler"]:
+                        okunan[grup[_bolum_no(bc["bolum"])]] = degerlendir(bc.get("okumalar") or [])
+            except (LimitDoldu, GeciciHata) as e:
+                sayac["istek"] = sayac.get("istek", 0) + gem.istek - once
+                if isinstance(e, LimitDoldu):
+                    sayac["limit"] = str(e)
+                return degisen
+            except Exception:  # noqa: BLE001
+                okunan = {}
+            sayac["istek"] = sayac.get("istek", 0) + gem.istek - once
+            for k in kayitlar:
+                ks = tuple(k["kesit"])
+                if ks not in grup:
+                    continue
+                d = okunan.get(ks)
+                if d:
+                    sonuc = yeniden_uygula(k, d, gem.son_model or gem.kontrolcular[0])
+                    sayac[sonuc] = sayac.get(sonuc, 0) + 1
+                    degisen.add(vid)
+                else:
+                    k["yeniden_deneme"] = k.get("yeniden_deneme", 0) + 1
+                    sayac["okunamadi"] = sayac.get("okunamadi", 0) + 1
+    return degisen
+
+
+def kontrol_modeli_kalani(gem, butce):
+    """3.8 Flash + Hydrogen'in bugün kalan isteği, örneklem kontrolü ve kanal paylarının (Benchmark Blitzz, kanal
+    doğrulaması) kalanları ayrıldıktan sonra: Lite'ın "kontrol" okumalarının yeniden okunmasına kalan."""
+    kalan = sum(max(0, min(gem.model_kalan(m), MODEL_GUNLUK.get(m, 0))) for m in getattr(gem, "kontrolcular", None) or [])
+    rezerv = max(0, ORNEK_GUNLUK - butce.get("ornek_istek", 0))
+    rezerv += sum(max(0, KANAL_GUNLUK_ISTEK.get(a, 0) - butce.get("kanal_istek", {}).get(a, 0)) for a in KANAL_MODELLER)
+    rezerv += max(0, KANAL_DOGRULAMA_GUNLUK - butce.get("kanal_dogrulama", 0))
+    return max(0, kalan - rezerv)
+
+
 # ------------------------------------------------------------------ kapsam önceliği ve kanal doğrulaması
 def plan_kartlari(p):
     return [k for k in (p.get("kartlar") or [p.get("gpu")]) if k]
@@ -1573,6 +1679,8 @@ def video_oku(gem, p, kanal_id, bugun):
     önceki grupların doğrulanmış ölçümleri kalır."""
     s = {"kayitlar": [], "adlar": {}, "satirlar": [], "hata": None, "limit": None, "gecici": False}
     cok_gpu = False
+    # Lite okuyucuyla okunan gruplar: 7 an, kırpılmış ortanca (bölüm listesi verilmişse)
+    lite = not p.get("modeller") and gem.model == OKUYUCU_MODEL
     for grup in p["gruplar"]:
         try:
             if grup is None:
@@ -1585,7 +1693,8 @@ def video_oku(gem, p, kanal_id, bugun):
                     break
             else:
                 cevap = gem.oku(p["vid"], grup, **({"modeller": p["modeller"]} if p.get("modeller") else {}),
-                                **({"ek_istem": KANAL_ISTEM[kanal_id]} if kanal_id in KANAL_ISTEM else {}))
+                                **({"ek_istem": KANAL_ISTEM[kanal_id]} if kanal_id in KANAL_ISTEM else {}),
+                                **({"anlar": LITE_AN_SAYISI} if lite else {}))
                 bolumler = grup
                 if not numaralar_tamam(cevap, len(grup)):
                     s.update(kayitlar=[], adlar={}, satirlar=[],
@@ -1606,7 +1715,7 @@ def video_oku(gem, p, kanal_id, bugun):
             b = bolumler[_bolum_no(b_cevap["bolum"])]
             if not b:
                 continue
-            d = degerlendir(b_cevap.get("okumalar") or [])
+            d = degerlendir(b_cevap.get("okumalar") or [], kirp=lite and grup is not None)
             if not d:
                 s["satirlar"].append(f"| {b['ad_ham']} | okunamadı | | | |")
                 continue
@@ -1620,6 +1729,9 @@ def video_oku(gem, p, kanal_id, bugun):
                 **({"cpu_ham": p.get("cpu_ham") or "", "cpu_denendi": bugun} if not p["cpu"] else {}),
                 **d, "tarih": bugun, "model": gem.son_model or gem.model}, gem, kesit(b)))
             ornek_isaretle(s["kayitlar"][-1], gem, kesit(b))
+            k_son = s["kayitlar"][-1]
+            if k_son["durum"] == "kontrol" and k_son.get("model") == OKUYUCU_MODEL and not k_son.get("kesit"):
+                k_son["kesit"] = list(kesit(b))      # kontrol modelleriyle yeniden okunabilsin
     if cok_gpu:
         for k in s["kayitlar"]:
             k["durum"] = "kontrol"
@@ -2308,7 +2420,7 @@ def calistir(adet=3):
     ornek = {"tuttu": 0, "tutmadi": 0, "okunamadi": 0, "istek": 0}
     if not durum["dur"]:
         once = gem.gonderilen
-        ornek_kontrol(gem, olcumler, ornek, ORNEK_PENCERE_ISTEK, bugun)
+        ornek_kontrol(gem, olcumler, ornek, min(ORNEK_PENCERE_ISTEK, max(0, ORNEK_GUNLUK - butce["ornek_istek"])), bugun)
         butce["saniye"] += gem.gonderilen - once
         butce["istek"] += ornek["istek"]
         butce["ornek_istek"] += ornek["istek"]
@@ -2455,6 +2567,17 @@ def calistir(adet=3):
             if sonuc:
                 break
 
+    # 3) Kalan 3.8 Flash + Hydrogen bütçesi: Lite'ın "kontrol" okumaları yeniden okunur (tutarlıysa "otomatik")
+    yeniden = {"tuttu": 0, "tutmadi": 0, "okunamadi": 0, "istek": 0}
+    yeniden_hak = kontrol_modeli_kalani(gem, butce)
+    if yeniden_hak:
+        once = gem.gonderilen
+        for vid in lite_kontrol_yeniden(gem, olcumler, yeniden, yeniden_hak, yt):
+            sira_kontrol([k for k in olcumler if k["video"] == vid])
+        butce["saniye"] += gem.gonderilen - once
+        butce["istek"] += yeniden["istek"]
+        butce["yeniden_istek"] = butce.get("yeniden_istek", 0) + yeniden["istek"]
+
     def _olcum_anahtar(k):
         return (k.get("tur") == "cpu", k["video"], k["bas"], k.get("cpu") if k.get("tur") == "cpu" else None)
 
@@ -2510,6 +2633,9 @@ def calistir(adet=3):
                   f"bu pencerede {ornek['istek']} istek, tutan {ornek['tuttu']}, tutmayan {ornek['tutmadi']}, "
                   f"okunamayan {ornek['okunamadi']} · bekleyen {sum(k.get('ornek') == 'bekliyor' for k in olcumler)}"
                   + (f" · sınır: `{ornek['limit']}`" if ornek.get("limit") else ""),
+              "", f"Lite 'kontrol' okumalarının yeniden okunması (kalan 3.8 Flash + Hydrogen bütçesi, {yeniden_hak} istek): "
+                  f"{yeniden['istek']} istek, otomatiğe geçen {yeniden['tuttu']}, tutmayan {yeniden['tutmadi']}, "
+                  f"okunamayan {yeniden['okunamadi']} · bekleyen {len(yeniden_okunacaklar(olcumler))}",
               "", "Modellere giden istek (bugün): " + (", ".join(
                   f"{m}: {butce['model_istek'].get(m, 0)}/{n}" for m, n in MODEL_GUNLUK.items()))]
     rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)

@@ -109,9 +109,10 @@ class SahteGemini(Y.Gemini):
     modeller = []   # sırayla: cevabı veren model (boşsa ana model)
 
     kontrolcular_ayar = []   # testte örneklem kontrol modelleri (gerçekte Y.KONTROL_MODELLERI)
+    model_ayar = "sahte"     # testte okuyucu modelin adı (Y.OKUYUCU_MODEL verilirse Lite yolu: 7 an, kırpma)
 
     def __init__(self, anahtar, model=None, istek_hakki=Y.GUNLUK_ISTEK, zincir=None, kontrolcular=(), model_hakki=None):
-        self.anahtar, self.model, self.yedek, self.hafif = anahtar, "sahte", "sahte-yedek", "sahte-hafif"
+        self.anahtar, self.model, self.yedek, self.hafif = anahtar, SahteGemini.model_ayar, "sahte-yedek", "sahte-hafif"
         self.kontrolcular = list(SahteGemini.kontrolcular_ayar)
         self.model_hakki, self.model_istek = {}, {}
         self.gunluk_dolu, self.gonderilen, self.sure = set(), 0, 0
@@ -164,6 +165,7 @@ class Akis(unittest.TestCase):
         SahteGemini.cevaplar = []
         SahteGemini.modeller = []
         SahteGemini.kontrolcular_ayar = []
+        SahteGemini.model_ayar = "sahte"
         SahteYT.aramalar, SahteYT.kanal_sayfalari = {}, {}
 
     def tearDown(self):
@@ -949,6 +951,38 @@ class Akis(unittest.TestCase):
         self.assertNotIn("t1", self.oku("islenen", []))
         self.assertIn("3.8 Flash + Hydrogen bütçesi doldu", self.rapor)
 
+    def test_lite_yedi_an_kirpma_ve_kontrol_kesiti(self):
+        SahteGemini.model_ayar = Y.OKUYUCU_MODEL
+        SahteYT.sayfalar, SahteYT.videolar = [["v"]], {"v": video("v", bolum_sayisi=2)}
+        # bölüm 0: tek uç değer (kırpılınca tutarlı); bölüm 1: geniş yayılım (kırpılsa da kontrol)
+        SahteGemini.cevaplar = [lambda ks: {"bolumler": [
+            {"bolum": 0, "okumalar": [{"fps": f} for f in (100, 101, 99, 100, 102, 98, 20)]},
+            {"bolum": 1, "okumalar": [{"fps": f} for f in (40, 80, 60, 100, 50, 90, 70)]}]}]
+        _, gem = self.calistir(adet=1)
+        self.assertIn("at 7 different moments", gem.istemler[0])
+        k = sorted(self.oku("olcumler", []), key=lambda x: x["bas"])
+        self.assertEqual((k[0]["durum"], k[0]["fps"], k[0]["okuma"]), ("otomatik", 100.0, 7))
+        self.assertEqual(k[1]["durum"], "kontrol")
+        self.assertTrue(k[1]["kesit"], "kontrol okumasının kesiti yeniden okuma için saklanır")
+
+    def test_lite_kontrol_okumasi_kalan_butceyle_yeniden_okunur(self):
+        SahteGemini.kontrolcular_ayar = list(Y.KONTROL_MODELLERI)
+        eski = {**self.kabul_olcum(1091500, "RTX 3060 12GB", "yuksek", video_id="z"), "model": Y.OKUYUCU_MODEL,
+                "durum": "kontrol", "fps": 100.0, "kesit": [35, 155], "tarih": "2026-12-16"}
+        Y._yaz(self.yollar["olcumler"], [eski])
+        # örneklem / Blitzz / kanal doğrulaması payları bugün dolmuş: kalan bütçe yeniden okumaya
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "ornek_istek": Y.ORNEK_GUNLUK,
+                                      "kanal_istek": {a: n for a, n in Y.KANAL_GUNLUK_ISTEK.items()},
+                                      "kanal_dogrulama": Y.KANAL_DOGRULAMA_GUNLUK})
+        SahteGemini.cevaplar = [fpsli_cevap(104)]
+        _, gem = self.calistir(adet=0)
+        self.assertEqual(gem.kontrol_istekleri, ["z"])
+        k = self.oku("olcumler", [])[0]
+        self.assertEqual((k["durum"], k["model"], k["yeniden"], k["yeniden_model"], k["yeniden_fps"]),
+                         ("otomatik", Y.OKUYUCU_MODEL, "tuttu", "gemini-3.8-flash", 104.0))
+        self.assertNotIn("kesit", k)
+        self.assertIn("otomatiğe geçen 1", self.rapor)
+
     def test_kanal_dogrulamasi_iki_taraf_bekleyen_ortak_okunur(self):
         """zWORMz'da ölçülmemiş ama iki kanalda da bekleyen oyun + kart + ayar: önce kontrol kanalı, sonra zWORMz
         tarafı (yalnız ortak bölümler) okunur; böylece çakışma oluşur."""
@@ -1031,7 +1065,8 @@ class Akis(unittest.TestCase):
         self.assertTrue(gem.istemler)
         self.assertIn("Read ONLY the value labelled 'FPS'", gem.istemler[0])
         self.assertIn("NEVER report the '1% LOW'", gem.istemler[0])
-        self.assertNotIn("Read ONLY the value labelled 'FPS'", Y.Gemini.oku.__defaults__[-1] or "")
+        import inspect
+        self.assertEqual(inspect.signature(Y.Gemini.oku).parameters["ek_istem"].default, "")
 
     def test_laptop_kanali_okunur_elle_kontrol_listesi_rapora_yazilir(self):
         Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
@@ -1371,6 +1406,35 @@ class ElleKontrol(unittest.TestCase):
         self.assertIn("geçti — 143/143, 47/47, 783/840 (fark %-7..%0)", zw)
         bb = next(x for x in s if "Benchmark Blitzz" in x)
         self.assertIn("kaldı — 90/142", bb)
+
+
+class LiteGurultusu(unittest.TestCase):
+    def test_kirpilmis_ortanca(self):
+        ok = [{"fps": f} for f in (100, 101, 99, 100, 102, 98, 20)]
+        self.assertEqual(Y.degerlendir(ok)["durum"], "kontrol", "kırpmasız: tek uç değer yayılımı bozar")
+        d = Y.degerlendir(ok, kirp=True)
+        self.assertEqual((d["fps"], d["okuma"], d["durum"]), (100.0, 7, "otomatik"))
+        self.assertLessEqual(d["yayilim"], 0.05)
+        # 4 okumada kırpılmaz
+        self.assertEqual(Y.degerlendir([{"fps": f} for f in (100, 100, 100, 20)], kirp=True)["yayilim"], 0.8)
+
+    def test_yeniden_uygula(self):
+        k = {"fps": 100.0, "durum": "kontrol", "model": Y.OKUYUCU_MODEL, "kesit": [1, 2], "not": "ayar sırası tutarsız"}
+        self.assertEqual(Y.yeniden_uygula(k, {"fps": 90.0, "durum": "otomatik"}, "gemini-4-hydrogen"), "tuttu")
+        self.assertEqual((k["durum"], k["model"], k["yeniden_model"]), ("otomatik", Y.OKUYUCU_MODEL, "gemini-4-hydrogen"))
+        k2 = {"fps": 100.0, "durum": "kontrol", "model": Y.OKUYUCU_MODEL}
+        self.assertEqual(Y.yeniden_uygula(k2, {"fps": 80.0, "durum": "otomatik"}, "m"), "tutmadi")    # %25
+        k3 = {"fps": 100.0, "durum": "kontrol", "model": Y.OKUYUCU_MODEL}
+        self.assertEqual(Y.yeniden_uygula(k3, {"fps": 100.0, "durum": "kontrol"}, "m"), "tutmadi")  # kendisi tutarsız
+        self.assertEqual(k3["durum"], "kontrol")
+        self.assertEqual(Y.yeniden_okunacaklar([k3, {**k3, "yeniden_deneme": 2}, {**k3, "ornek": "tutmadi"}]), [k3])
+
+    def test_kontrol_modeli_kalani(self):
+        gem = Y.Gemini("x", zincir=[Y.OKUYUCU_MODEL], kontrolcular=Y.KONTROL_MODELLERI,
+                       model_hakki={"gemini-3.8-flash": 20, "gemini-4-hydrogen": 20})
+        self.assertEqual(Y.kontrol_modeli_kalani(gem, {}), 40 - Y.ORNEK_GUNLUK - 10 - Y.KANAL_DOGRULAMA_GUNLUK)
+        self.assertEqual(Y.kontrol_modeli_kalani(gem, {"ornek_istek": 20, "kanal_istek": {"UCAB89lnjc4d84tWcJ3T01gw": 10},
+                                                       "kanal_dogrulama": 4}), 40)
 
 
 class GunlukKapsam(unittest.TestCase):
