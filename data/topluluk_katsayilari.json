@@ -271,6 +271,13 @@
   "kullanici": 0,
   "youtube": 1
  },
+ "2073850": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.626,
+  "kullanici": 0,
+  "youtube": 1
+ },
  "220240": {
   "cihaz": 3,
   "grup": 1,
@@ -541,6 +548,13 @@
   "cihaz": 3,
   "grup": 1,
   "k": 0.857,
+  "kullanici": 0,
+  "youtube": 1
+ },
+ "381210": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.719,
   "kullanici": 0,
   "youtube": 1
  },

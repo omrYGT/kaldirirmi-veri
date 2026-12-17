@@ -3,6 +3,96 @@
  "tarih": "2026-12-17",
  "haberler": [
   {
+   "id": "steam-1852363463729669",
+   "tur": "oyun",
+   "baslik": "2.63.0.15 Güncellemesi",
+   "ozet": "Fokker D.VII ve SPAD S.XIII uçakları — bu uçakların farklı araştırma ağaçlarında yer almasına ve SPAD S.XIII’ün kullanılamaz hale gelmesine neden olan bir hata düzeltildi. (Bildir). J-35 — radarın… işaretlemeyi durdurmasına neden olan bir hata…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729669",
+   "tarih": 1797516148,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/a1456441fdd90eab1363996b1783f3865e1926d2.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Update 2.63.0.15",
+     "ozet": "Aircraft Fokker D.VII, SPAD S.XIII — a bug that caused the planes to be in a different research tree and the SPAD S.XIII to become unavailable has been fixed. ( Report ). J-35 — a bug that caused the radar to stop cueing the…"
+    },
+    "tr": {
+     "baslik": "2.63.0.15 Güncellemesi",
+     "ozet": "Fokker D.VII ve SPAD S.XIII uçakları — bu uçakların farklı araştırma ağaçlarında yer almasına ve SPAD S.XIII’ün kullanılamaz hale gelmesine neden olan bir hata düzeltildi. (Bildir). J-35 — radarın… işaretlemeyi durdurmasına neden olan bir hata…"
+    },
+    "es": {
+     "baslik": "Actualización 2.63.0.15",
+     "ozet": "Aviones Fokker D.VII, SPAD S.XIII: se ha corregido un error que provocaba que los aviones se encontraran en un árbol de investigación diferente y que el SPAD S.XIII dejara de estar disponible. (Informar). J-35: se ha corregido un error que provocaba que el radar dejara de señalar el…"
+    },
+    "pt": {
+     "baslik": "Atualização 2.63.0.15",
+     "ozet": "Aeronaves Fokker D.VII, SPAD S.XIII — foi corrigido um bug que fazia com que as aeronaves ficassem em árvores de pesquisa diferentes e que o SPAD S.XIII ficasse indisponível. (Relatar). J-35 — um bug que fazia com que o radar parasse de sinalizar o…"
+    },
+    "de": {
+     "baslik": "Update 2.63.0.15",
+     "ozet": "Flugzeuge Fokker D.VII, SPAD S.XIII – Ein Fehler, der dazu führte, dass die Flugzeuge in unterschiedlichen Forschungsbäumen eingestuft waren und die SPAD S.XIII nicht mehr verfügbar war, wurde behoben. (Melden). J-35 – Ein Fehler, der dazu führte, dass das Radar die Zielerfassung nicht mehr durchführte…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 2.63.0.15",
+     "ozet": "Avions Fokker D.VII, SPAD S.XIII — un bug qui plaçait ces avions dans un arbre de recherche différent et rendait le SPAD S.XIII indisponible a été corrigé. ( Signaler ). J-35 — un bug qui empêchait le radar de guider le…"
+    },
+    "ru": {
+     "baslik": "Обновление 2.63.0.15",
+     "ozet": "Самолеты Fokker D.VII, SPAD S.XIII — устранена ошибка, из-за которой эти самолеты оказывались в разных деревьях исследований, а SPAD S.XIII становился недоступным. (Сообщить). J-35 — устранена ошибка, из-за которой радар переставал указывать…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463729661",
+   "tur": "oyun",
+   "baslik": "“The Snowman”, Gümüş Aslan Ödülleri’ne aday!",
+   "ozet": "Neşeli bir kardan adam, kışın gerçek bir simgesidir; ona bir bakış bile moralinizi yükseltmeye yeter! Ancak bu kardan adam sıradan bir kardan adam değildir, çünkü içinde pek çok hediyeden birini saklamaktadır. Bu sefer size ne hediye edecek acaba? Kardan Adam…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729661",
+   "tarih": 1797516058,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/16d795f043c33e8df3cb24f616a71423c1ad3a29.jpg",
+   "diller": {
+    "en": {
+     "baslik": "The Snowman for Silver Lions!",
+     "ozet": "A cheerful snowman is a true symbol of winter, just one look at him is enough to lift your spirits! But this snowman is no ordinary one, as he’s hiding one of many gifts inside. What will he bestow upon you this time? The Snowman…"
+    },
+    "tr": {
+     "baslik": "“The Snowman”, Gümüş Aslan Ödülleri’ne aday!",
+     "ozet": "Neşeli bir kardan adam, kışın gerçek bir simgesidir; ona bir bakış bile moralinizi yükseltmeye yeter! Ancak bu kardan adam sıradan bir kardan adam değildir, çünkü içinde pek çok hediyeden birini saklamaktadır. Bu sefer size ne hediye edecek acaba? Kardan Adam…"
+    },
+    "es": {
+     "baslik": "¡«El muñeco de nieve», a por los Leones de Plata!",
+     "ozet": "Un alegre muñeco de nieve es un auténtico símbolo del invierno; ¡basta con mirarlo para que te suba el ánimo! Pero este muñeco de nieve no es uno cualquiera, ya que esconde uno de sus muchos regalos en su interior. ¿Qué te regalará esta vez? El muñeco de nieve…"
+    },
+    "pt": {
+     "baslik": "O Boneco de Neve concorre aos Leões de Prata!",
+     "ozet": "Um boneco de neve alegre é um verdadeiro símbolo do inverno; basta olhar para ele para ficar de bom humor! Mas esse boneco de neve não é qualquer um, pois esconde um dos muitos presentes em seu interior. O que ele vai lhe dar desta vez? O Boneco de Neve…"
+    },
+    "de": {
+     "baslik": "„Der Schneemann“ im Rennen um die Silbernen Löwen!",
+     "ozet": "Ein fröhlicher Schneemann ist ein wahres Symbol des Winters – schon ein Blick auf ihn reicht aus, um die Stimmung zu heben! Doch dieser Schneemann ist kein gewöhnlicher Schneemann, denn in seinem Inneren verbirgt sich eines von vielen Geschenken. Was wird er dir diesmal schenken? Der Schneemann…"
+    },
+    "fr": {
+     "baslik": "« Le Bonhomme de neige » en lice pour les Lions d'argent !",
+     "ozet": "Un bonhomme de neige souriant est un véritable symbole de l'hiver : il suffit de le regarder pour se remonter le moral ! Mais ce bonhomme de neige n'est pas comme les autres, car il cache en son sein l'un de ses nombreux cadeaux. Que va-t-il vous offrir cette fois-ci ? Le bonhomme de neige…"
+    },
+    "ru": {
+     "baslik": "«Снеговик» претендует на «Серебряных львов»!",
+     "ozet": "Весёлый снеговик — настоящий символ зимы: одного взгляда на него достаточно, чтобы поднять настроение! Но этот снеговик не обычный: внутри него спрятан один из множества подарков. Что же он подарит тебе на этот раз? Снеговик…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463729117",
    "tur": "oyun",
    "baslik": "FM Maç Günü Programı - 1. Sayı",
@@ -5297,92 +5387,6 @@
     "ru": {
      "baslik": "Вышло обновление для Team Fortress 2",
      "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения включают: [*]Исправления, связанные с безопасностью в режиме «Манн против машин»"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "duyuru-surum-0-10-1",
-   "tur": "duyuru",
-   "baslik": "0.10 yayında: Ekip modu, Steam'den içe aktarma ve fazlası",
-   "ozet": "Ekip moduyla arkadaşlarınla hangi oyunları birlikte oynayabileceğinizi gör. \"Hangi kartla oynarım?\" seçtiğin oyunlar için yeterli ekran kartını bulur. Steam kütüphaneni, istek listeni ve aile kütüphaneni tek linkle içe aktar; Windows'ta Epic oyunların da gelir.",
-   "url": "",
-   "tarih": 1796774400,
-   "kaynak": "Kaldırır Mı?",
-   "dil": "tr",
-   "orijinal": "tr",
-   "diller": {
-    "tr": {
-     "baslik": "0.10 yayında: Ekip modu, Steam'den içe aktarma ve fazlası",
-     "ozet": "Ekip moduyla arkadaşlarınla hangi oyunları birlikte oynayabileceğinizi gör. \"Hangi kartla oynarım?\" seçtiğin oyunlar için yeterli ekran kartını bulur. Steam kütüphaneni, istek listeni ve aile kütüphaneni tek linkle içe aktar; Windows'ta Epic oyunların da gelir."
-    },
-    "en": {
-     "baslik": "Version 0.10 is now live: Team Mode, Steam Import, and more",
-     "ozet": "See which games you can play with your friends in Co-op mode. \"Which GPU should I use?\" helps you find a graphics card that meets the requirements for the games you select. Import your Steam library, wishlist, and family library with a single link; Epic Games titles are also available on Windows."
-    },
-    "es": {
-     "baslik": "Versión 0.10 ya está disponible: modo equipo, importación desde Steam y mucho más",
-     "ozet": "Descubre qué juegos puedes jugar con tus amigos en el modo de equipo. «¿Con qué tarjeta puedo jugar?» te ayuda a encontrar una tarjeta gráfica adecuada para los juegos que elijas. Importa tu biblioteca de Steam, tu lista de deseos y tu biblioteca familiar con un solo enlace; también incluye los juegos de Epic en Windows."
-    },
-    "pt": {
-     "baslik": "Versão 0.10 já está disponível: Modo de equipe, importação do Steam e muito mais",
-     "ozet": "No modo “Equipe”, veja quais jogos você pode jogar junto com seus amigos. A função “Com qual placa de vídeo posso jogar?” identifica se a placa de vídeo do seu computador é compatível com os jogos que você escolher. Importe sua biblioteca do Steam, sua lista de desejos e sua biblioteca familiar com um único link; os jogos da Epic também estão disponíveis no Windows."
-    },
-    "de": {
-     "baslik": "Version 0.10 ist da: Team-Modus, Import aus Steam und mehr",
-     "ozet": "Schau dir im Team-Modus an, welche Spiele du gemeinsam mit deinen Freunden spielen kannst. „Mit welcher Grafikkarte spiele ich?“ findet die passende Grafikkarte für die von dir ausgewählten Spiele. Importiere deine Steam-Bibliothek, deine Wunschliste und deine Familienbibliothek mit einem einzigen Link; unter Windows sind auch Epic-Spiele dabei."
-    },
-    "fr": {
-     "baslik": "Version 0.10 disponible : mode Équipe, importation depuis Steam et bien plus encore",
-     "ozet": "Découvrez quels jeux vous pouvez jouer avec vos amis grâce au mode « Équipe ». La fonction « Avec quelle carte puis-je jouer ? » vous aide à trouver une carte graphique adaptée aux jeux que vous avez sélectionnés. Importez votre bibliothèque Steam, votre liste de souhaits et votre bibliothèque familiale en un seul clic ; les jeux Epic sont également disponibles sous Windows."
-    },
-    "ru": {
-     "baslik": "Версия 0.10: Командный режим, импорт из Steam и многое другое",
-     "ozet": "В режиме «Команда» узнайте, в какие игры вы можете играть вместе с друзьями. Функция «На какой видеокарте я могу играть?» подберет видеокарту с достаточной производительностью для выбранных вами игр. Импортируйте свою библиотеку Steam, список желаний и семейную библиотеку по одной ссылке; в Windows также доступны игры Epic."
-    }
-   },
-   "detay": false
-  },
-  {
-   "id": "steam-1851729137108401",
-   "tur": "oyun",
-   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Mutlu Smissmas 2026! [*]Etkinlik süresince TF2 oynayan tüm oyuncular…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137108401",
-   "tarih": 1796772970,
-   "kaynak": "Team Fortress 2",
-   "oyunId": 440,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Team Fortress 2 Update Released",
-     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: Happy Smissmas 2026! [*]All players who play TF2 during the event will receive…"
-    },
-    "tr": {
-     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Mutlu Smissmas 2026! [*]Etkinlik süresince TF2 oynayan tüm oyuncular…"
-    },
-    "es": {
-     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
-     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: ¡Feliz Smissmas 2026! [*]Todos los jugadores que jueguen a TF2 durante el evento recibirán…"
-    },
-    "pt": {
-     "baslik": "Lançamento da atualização do Team Fortress 2",
-     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: Feliz Smissmas 2026! [*]Todos os jogadores que jogarem o TF2 durante o evento receberão…"
-    },
-    "de": {
-     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
-     "ozet": "Ein Update für Team Fortress 2 wurde veröffentlicht. Das Update wird automatisch installiert, sobald ihr Team Fortress 2 neu startet. Zu den wichtigsten Änderungen gehören: Frohe Smissmas 2026! [*]Alle Spieler, die während des Events TF2 spielen, erhalten…"
-    },
-    "fr": {
-     "baslik": "Sortie de la mise à jour de Team Fortress 2",
-     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Voici les principales modifications : Joyeux Smissmas 2026 ! [*]Tous les joueurs qui joueront à TF2 pendant l'événement recevront…"
-    },
-    "ru": {
-     "baslik": "Вышло обновление для Team Fortress 2",
-     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: Счастливого Смиссмаса 2026! [*]Все игроки, которые будут играть в TF2 во время мероприятия, получат…"
     }
    },
    "ceviri": true,
