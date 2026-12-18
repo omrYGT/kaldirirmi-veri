@@ -144,6 +144,15 @@ KAYNAK_ALANLARI = ("tur", "ytBulunan", "ytKatilan", "kullanici", "gelistirici", 
                    "toplam", "seviye", "aralik")
 assert DART_ESKI != DART_ANA and "hedefte" not in DART_ESKI and "minimumAlti" not in DART_ESKI
 
+# 0.10.4: FpsMotoru.kaynak var (dogrulamaSeviyesi modeller.dart'tan çıktı), "hedefte" ve minimum altı yok
+DART_0104 = DART_ANA.replace(
+    "      final hedefte = [for (final hp in hedefPc) FpsMotoru.hedefte(o, hp)];\n"
+    "      final ma = FpsMotoru.minimumAlti(o, pc);\n", "").replace(
+    ", hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);", "]);")
+assert DART_0104 != DART_ANA and "hedefte" not in DART_0104 and "minimumAlti" not in DART_0104
+# 0.10.4 kalibrasyon nesnesini (kc) okur: yayının tamamıyla karşılaştırılır; rozet alanlarını üretmez
+ESKI_SURUCU = {"0.10.4": DART_0104}  # verilmeyen sürümler DART_ESKI ile ve kalibrasyonsuz görünümle
+
 # Yayındaki eski sürümlerin (0.10.2, 0.10.3, 0.10.4) uygulama deposundaki commit'leri
 ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1", "0.10.4": "237001f"}
 
@@ -441,14 +450,17 @@ class EskiSurumUyumu(unittest.TestCase):
         kalibrasyonlu = {o["id"] for o in self.yayin if "kalibrasyon" in o}
         for surum, ref in ESKI_SURUMLER.items():
             with self.subTest(surum=surum):
+                yeni_kc = surum in ESKI_SURUCU
                 sonuc = dart_calistir(self.dart, os.path.join(KOK, "yayin", "oyunlar.json"), self.durumlar,
-                                      motor=self.motor(ref), ana=DART_ESKI)
+                                      motor=self.motor(ref), ana=ESKI_SURUCU.get(surum, DART_ESKI))
                 self.assertEqual(len(sonuc), len(self.durumlar) * len(self.yayin))
-                sayi, farklar = karsilastir(sonuc, eski_gorunum, self.durumlar, self.gpu, self.cpu,
-                                            seviye=seviye_eski, ek=False)
+                sayi, farklar = karsilastir(sonuc, self.yayin if yeni_kc else eski_gorunum, self.durumlar, self.gpu,
+                                            self.cpu, seviye=seviye_eski, ek=False)
                 print(f"\n{surum} ({ref}) yeni yayında: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
                 if farklar:
                     self.fail(f"{surum}: {len(farklar)} fark (ilk 25):\n" + "\n".join(farklar[:25]))
+                if yeni_kc:
+                    continue
                 celiski = sorted({(s[1], s[8]) for s in sonuc if s[8] != "tahmini" and s[6] != "kalibre"})
                 self.assertEqual(celiski, [], f"{surum}: rozet ölçüm sayıyor ama tahmin ölçümsüz")
                 # Gösterilen YouTube testleri: tahmin ölçümsüzse hiç yok ("ölçüm yok" yanında test görünmez) ve
