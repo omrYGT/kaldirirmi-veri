@@ -76,6 +76,18 @@ class GercekListe(unittest.TestCase):
         self.assertFalse(ekle & cikar)
         self.assertFalse(belirsiz & ekle)
 
+    def test_dovus_kilitleri(self):
+        # Karar 8: rekabetçi dövüş oyunlarında 60 FPS kilidi yalnız PCGamingWiki'den doğrulananlarda
+        with open(os.path.join(KOK, "data", "fps_kilidi.json"), encoding="utf-8") as f:
+            kilit = json.load(f)
+        dogrulanan_60 = (389730, 1778820, 678950, 1364780, 307780, 1971870, 627270, 45760, 383980, 245170)
+        for appid in dogrulanan_60:
+            self.assertEqual(kilit["kilitler"].get(str(appid)), 60, appid)
+            self.assertTrue(kilit["notlar"].get(str(appid)), appid)
+        # PCGW 120 fps = true: kilitsiz (Brawlhalla, KurtzPel, Undisputed)
+        for appid in (291550, 844870, 1451190):
+            self.assertNotIn(str(appid), kilit["kilitler"])
+
     def test_her_kayitta_ad_var(self):
         for bolum in ("ekle", "cikar", "kilit_belirsiz"):
             for appid, ad in self.ham.get(bolum, {}).items():
