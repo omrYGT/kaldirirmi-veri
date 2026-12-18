@@ -5,7 +5,8 @@ Steam'in herkese açık uç noktasından (anahtar gerekmez), tek istekte 50 oyun
   api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=...
     -> inceleme sayısı ve olumlu oy oranı (reviews.summary_filtered), kategoriler (tek / çok oyunculu / co-op)
 (Eski appreviews adresi 2026-12'den beri Steam ana sayfasına yönlendiriyor; önbellek hiç dolmamıştı.)
-Önbellek: data/steam_ek.json. Bir oyun 30 günde bir yenilenir; günde en fazla 2000 oyun sorulur,
+Önbellek: data/steam_ek.json. Bir oyun 30 günde bir yenilenir (son 30 günde çıkanlar her gün: uygulamadaki
+"Yeni çıkanlar" inceleme eşiği çıkış gününe göre artar, çıkış günü alınmış sayı bir ay kalırsa büyük çıkış elenir); günde en fazla 2000 oyun sorulur,
 istekler arasında beklenir. Steam dışı (eksi numaralı, elle eklenen) oyunlar hiç sorulmaz.
 Oyun isteklerinde aday seçimi (arac/gunluk.py) inceleme sayısını önce bu önbellekten okur (inceleme_sayilari).
 Çıktı (motor/uygulama_verisi.py ekler): "steam": {"olumlu": 92, "inceleme": 154000, "mod": ["tek", "cok", "coop", "yerel"]}
@@ -19,6 +20,7 @@ import urllib.parse
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ONBELLEK = os.path.join(KOK, "data", "steam_ek.json")
 YENILEME_GUN = 30
+YENI_CIKIS_GUN = 30       # çıkışı bu kadar gün içinde olan oyunlar her gün yeniden sorulur
 GUNLUK_EN_FAZLA = 2000
 PAKET = 50                # bir istekte sorulan oyun sayısı
 BEKLEME = 1.5
@@ -122,9 +124,10 @@ def _yas(kayit, bugun):
         return None
 
 
-def sorulacaklar(appidler, onbellek, bugun):
-    """Sorulması gereken Steam oyunları: önce hiç sorulmamışlar (verilen sırayla), sonra 30 günü geçenler (en eskisi önce)."""
-    yeni, eski = [], []
+def sorulacaklar(appidler, onbellek, bugun, taze=frozenset()):
+    """Sorulması gereken Steam oyunları: önce hiç sorulmamışlar (verilen sırayla), sonra [taze]dekilerden (yeni
+    çıkanlar) bugün sorulmamışlar (verilen sırayla), sonra 30 günü geçenler (en eskisi önce)."""
+    yeni, tazele, eski = [], [], []
     for a in appidler:
         if not isinstance(a, int) or a <= 0:
             continue
@@ -132,20 +135,40 @@ def sorulacaklar(appidler, onbellek, bugun):
         yas = _yas(kayit, bugun) if kayit else None
         if yas is None:
             yeni.append(a)
+        elif a in taze and yas >= 1:
+            tazele.append(a)
         elif yas >= YENILEME_GUN:
             eski.append((kayit["tarih"], a))
-    return yeni + [a for _, a in sorted(eski)]
+    return yeni + tazele + [a for _, a in sorted(eski)]
+
+
+def yeni_cikanlar(oyunlar, bugun, gun=YENI_CIKIS_GUN):
+    """Çıkışı son [gun] gün içinde olan oyunların appid'leri (yayin/oyunlar.json kayıtlarından: "id", "cikis")."""
+    try:
+        b = datetime.date.fromisoformat(bugun)
+    except (TypeError, ValueError):
+        return set()
+    sonuc = set()
+    for o in oyunlar or []:
+        try:
+            c = datetime.date.fromisoformat(o.get("cikis"))
+        except (AttributeError, TypeError, ValueError):
+            continue
+        if 0 <= (b - c).days <= gun and isinstance(o.get("id"), int) and o["id"] > 0:
+            sonuc.add(o["id"])
+    return sonuc
 
 
 def guncelle(appidler, bugun, indir, yol=ONBELLEK, bekle=time.sleep, saat=time.monotonic,
-             en_fazla=GUNLUK_EN_FAZLA, sure_siniri=SURE_SINIRI):
+             en_fazla=GUNLUK_EN_FAZLA, sure_siniri=SURE_SINIRI, taze=frozenset()):
     """Önbelleği günceller (PAKET'er oyunluk isteklerle). indir(url) -> JSON ya da None. Günlük sayaç önbellekte
-    tutulur (iş günde iki kez çalışır). Döndürür: {"sorulan": n, "yeni": n, "hata": n, "bekleyen": n}"""
+    tutulur (iş günde iki kez çalışır). [taze]: her gün yenilenecek oyunlar (yeni_cikanlar).
+    Döndürür: {"sorulan": n, "yeni": n, "hata": n, "bekleyen": n}"""
     veri = oku(yol)
     if veri["gun"].get("tarih") != bugun:
         veri["gun"] = {"tarih": bugun, "sayi": 0}
     kalan_hak = max(0, en_fazla - veri["gun"].get("sayi", 0))
-    liste = sorulacaklar(appidler, veri, bugun)
+    liste = sorulacaklar(appidler, veri, bugun, taze)
     sonuc = {"sorulan": 0, "yeni": 0, "hata": 0, "bekleyen": len(liste)}
     basla = saat()
     liste = liste[:kalan_hak]

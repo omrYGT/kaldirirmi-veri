@@ -324,6 +324,31 @@ class Steam(unittest.TestCase):
         self.guncelle([2, 1, 3], "2026-12-05", steam, en_fazla=2)
         self.assertEqual(steam.sorulanlar(), [3, 1])
 
+    def test_yeni_cikanlar_her_gun_yenilenir(self):
+        steam = SahteSteam()
+        self.guncelle([1, 2], "2026-12-01", steam)
+        steam.istekler.clear()
+        self.guncelle([1, 2], "2026-12-01", steam, taze={1})   # aynı gün ikinci çalışma: yeniden sorulmaz
+        self.assertEqual(steam.sorulanlar(), [])
+        self.guncelle([1, 2], "2026-12-02", steam, taze={1})   # ertesi gün: yalnız yeni çıkan
+        self.assertEqual(steam.sorulanlar(), [1])
+        self.assertEqual(oku(self.yol)["oyunlar"]["1"]["tarih"], "2026-12-02")
+        self.assertEqual(oku(self.yol)["oyunlar"]["2"]["tarih"], "2026-12-01")
+
+    def test_yeni_cikanlar_once_hic_sorulmamislardan_sonra(self):
+        steam = SahteSteam()
+        self.guncelle([1, 2], "2026-10-01", steam)
+        steam.istekler.clear()
+        self.guncelle([1, 2, 3], "2026-12-05", steam, taze={2}, en_fazla=2)
+        self.assertEqual(steam.sorulanlar(), [3, 2])   # 3 hiç sorulmamış, 2 yeni çıkan; 1 (eski) sırada bekler
+
+    def test_yeni_cikanlar_listesi(self):
+        oyunlar = [{"id": 1, "cikis": "2026-12-01"}, {"id": 2, "cikis": "2026-11-01"},
+                   {"id": 3, "cikis": "2026-12-20"}, {"id": 4}, {"id": 5, "cikis": "bozuk"},
+                   {"id": -6, "cikis": "2026-12-10"}, {"id": 7, "cikis": "2026-11-18"}, {"id": 8, "cikis": "2026-11-17"}]
+        self.assertEqual(steam_ek.yeni_cikanlar(oyunlar, "2026-12-18"), {1, 7})   # 30 gün dahil; Steam dışı yok
+        self.assertEqual(steam_ek.yeni_cikanlar(oyunlar, "bozuk"), set())
+
     def test_hata_onbellege_yazilmaz(self):
         sonuc = self.guncelle([1, 2], "2026-12-05", SahteSteam(hatali={1}))
         self.assertEqual((sonuc["yeni"], sonuc["hata"]), (1, 1))

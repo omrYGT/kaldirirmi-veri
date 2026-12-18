@@ -505,7 +505,9 @@ def main():
         # Popüler oyunlar önce: bir önceki listenin sırasıyla, ardından bugün eklenen oyunlar
         onceki = sorted(oku(os.path.join(YAYIN, "oyunlar.json"), []), key=lambda o: o.get("sira", 0))
         idler = [o["id"] for o in onceki] + [g["appid"] for g in oku(GUNLUK, [])]
-        st = steam_ek.guncelle(list(dict.fromkeys(idler)), bugun, lambda u: S.indir(u, deneme=2))
+        # Son 30 günde çıkanlar her gün yeniden sorulur (uygulamadaki "Yeni çıkanlar" inceleme eşiği)
+        st = steam_ek.guncelle(list(dict.fromkeys(idler)), bugun, lambda u: S.indir(u, deneme=2),
+                               taze=steam_ek.yeni_cikanlar(onceki, bugun))
         steam_satiri = (f"- Steam inceleme / mod bilgisi: {st['yeni']} oyun güncellendi, {st['hata']} hata, "
                         f"sırada bekleyen: {st['bekleyen']}")
     except Exception as e:  # noqa: BLE001 - Steam bilgisi oyun listesini durdurmamalı
