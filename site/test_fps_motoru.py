@@ -20,7 +20,9 @@ yayin/oyunlar.json ve yayin/parcalar.json'dan okunur.
 
 Karşılaştırılanlar, her oyun ve her PC için:
   * 1080p ve 1440p'de Düşük / Orta / Yüksek / Ultra FPS (tam sayı, birebir) ve sınırlayan parça
-  * 30, 60 ve 144 FPS hedefinde seviye (Ultra'da rahat ... Kaldırmaz)
+  * akıllı (0), 30, 60 ve 144 FPS hedefinde seviye (Ultra'da rahat ... Kaldırmaz) ve "hedefte" (hedefe en geç
+    Düşük'te ulaşılıyor mu)
+  * minimum altı (ekran kartı / VRAM minimumun %3'ten fazla altında)
   * tahmin kaynağı (FpsMotoru.kaynak = fps_motoru.kaynak) ve rozetin ölçüm sayısı (Oyun.dogrulama = fps_motoru.guven)
 PC'ler: sitedeki bütün kartlar, sitenin kullandığı işlemci ve RAM'le (data/site.json) + kenar durumlar
 (işlemci sınırı, RAM ve VRAM cezası, laptop watt'ı, dahili grafik).
@@ -48,7 +50,8 @@ import topluluk_kalibrasyon as TK  # noqa: E402
 
 UYGULAMA = os.environ.get("KALDIRIRMI_UYGULAMA") or os.path.join(os.path.dirname(KOK), "kaldirirmi")
 MOTOR = os.path.join(UYGULAMA, "lib", "motor")
-HEDEFLER = (30, 60, 144)
+HEDEFLER = (0, 30, 60, 144)          # 0 = akıllı hedef (rekabetçi oyunda 144, diğerlerinde 60)
+ESKI_HEDEFLER = (30, 60, 144)        # 0.10.4 ve öncesi akıllı hedefi bilmez
 SINIR_ADI = {"ekranKarti": "gpu", "islemci": "cpu", "ram": "ram"}
 
 # Sitedeki kartlara ek olarak motorun her dalını çalıştıran PC'ler: (ekran kartı, işlemci, RAM, watt)
@@ -96,8 +99,10 @@ void main(List<String> a) {
         }
       }
       final seviye = [for (final hp in hedefPc) FpsMotoru.seviye(o, hp).name];
+      final hedefte = [for (final hp in hedefPc) FpsMotoru.hedefte(o, hp)];
+      final ma = FpsMotoru.minimumAlti(o, pc);
       sonuc.add([i, o.id, [for (final c in Cozunurluk.values) c.deger], fps, sinir, seviye,
-          FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1]);
+          FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1, hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);
     }
   }
   File(a[3]).writeAsStringSync(jsonEncode(sonuc));
@@ -108,7 +113,9 @@ void main(List<String> a) {
 # rozet guven.olcum'dan (dogrulamaSeviyesi). -> [..., kaynak ("kalibre" = o.k var), guven.olcum, rozet seviyesi,
 # gösterilen YouTube testi sayısı, guven.youtube ("YouTube testleri: n")]
 DART_ESKI = DART_ANA.replace(
-    "FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1]);",
+    "      final hedefte = [for (final hp in hedefPc) FpsMotoru.hedefte(o, hp)];\n"
+    "      final ma = FpsMotoru.minimumAlti(o, pc);\n", "").replace(
+    "FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1, hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);",
     "o.k != null ? 'kalibre' : 'gereksinim', o.dogrulama?.olcum ?? -1, dogrulamaSeviyesi(o.dogrulama).name,\n"
     "          o.kanitlar.length, o.dogrulama?.youtube ?? 0]);")
 
@@ -135,10 +142,10 @@ void main(List<String> a) {
 """
 KAYNAK_ALANLARI = ("tur", "ytBulunan", "ytKatilan", "kullanici", "gelistirici", "katilmayanKodlar", "islemciAyarli",
                    "toplam", "seviye", "aralik")
-assert DART_ESKI != DART_ANA
+assert DART_ESKI != DART_ANA and "hedefte" not in DART_ESKI and "minimumAlti" not in DART_ESKI
 
-# Mağazadaki (0.10.2) ve incelemedeki (0.10.3) sürümlerin uygulama deposundaki commit'leri
-ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1"}
+# Yayındaki eski sürümlerin (0.10.2, 0.10.3, 0.10.4) uygulama deposundaki commit'leri
+ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1", "0.10.4": "237001f"}
 
 # Motor, ../dil.dart'tan sadece l10n'u kullanır (enum etiketleri, Seviye adları gibi görünen metinler).
 DART_DIL = """// Test için boş dil dosyası: hesaplarda l10n hiç çağrılmaz; çağrılırsa test hata verir.
@@ -151,7 +158,7 @@ def _oku(yol):
         return json.load(f)
 
 
-def durumlar():
+def durumlar(hedefler=HEDEFLER):
     """[{gpu, cpu, ram, watt, hedefler}] — önce sitedeki kartlar (uret.py'deki işlemci seçimiyle), sonra kenar durumlar."""
     import uret  # site/uret.py; sitenin hangi kartı hangi işlemciyle hesapladığı orada
     site = uret.Site(os.path.join(tempfile.gettempdir(), "kaldirirmi_site_test_kullanilmaz"))
@@ -159,7 +166,7 @@ def durumlar():
              for k in site.kartlar]
     liste += [{"gpu": g, "cpu": c, "ram": r, "watt": w} for g, c, r, w in KENAR_DURUMLAR]
     for d in liste:
-        d["hedefler"] = list(HEDEFLER)
+        d["hedefler"] = list(hedefler)
     return liste
 
 
@@ -231,12 +238,29 @@ def _olcum(g):
     return round(n) if F._sayi(n) and n > 0 else 0
 
 
-def karsilastir(dart_sonuc, oyunlar, durum_listesi, gpu, cpu):
-    """Dart sonuçlarını Python motoruyla karşılaştırır. -> (karşılaştırma sayısı, farklar)"""
+def seviye_eski(o, pc, hedef=60):
+    """0.10.4 ve önceki sürümlerin seviyesi: Orta eşiği hedefin 50/60'ı (uygulamanın kendi kuralı; veri değişmedi)."""
+    h = F.etkin_hedef(o, hedef)
+    f = {a: F.tahmin(o, pc, a)[0] for a in F.AYAR_SIRA}
+    if f["ultra"] >= F.rahat_esigi(h):
+        return "ultra"
+    if f["yuksek"] >= F.rahat_esigi(h):
+        return "yuksek"
+    if f["orta"] >= h * 50 / 60:
+        return "orta"
+    if f["dusuk"] >= 28:
+        return "dusuk"
+    return "kaldirmaz"
+
+
+def karsilastir(dart_sonuc, oyunlar, durum_listesi, gpu, cpu, seviye=F.seviye, ek=True):
+    """Dart sonuçlarını Python motoruyla karşılaştırır. seviye: Python'daki seviye kuralı (eski sürümler için
+    seviye_eski); ek: "hedefte" ve minimum altı da karşılaştırılsın mı (eski sürümler bilmez).
+    -> (karşılaştırma sayısı, farklar)"""
     oyun = {o["id"]: o for o in oyunlar}
     pcler = [F.pc_olustur(gpu[d["gpu"]], cpu[d["cpu"]], d["ram"], d["watt"]) for d in durum_listesi]
     farklar, sayi = [], 0
-    for i, oyun_id, cozler, d_fps, d_sinir, d_seviye, d_kaynak, d_olcum, *_ in dart_sonuc:
+    for i, oyun_id, cozler, d_fps, d_sinir, d_seviye, d_kaynak, d_olcum, *kalan in dart_sonuc:
         o, pc, d = oyun[oyun_id], pcler[i], durum_listesi[i]
         if F.kaynak(o) != d_kaynak:
             farklar.append(f"{o['ad']} ({oyun_id}) kaynak: Dart {d_kaynak}, Python {F.kaynak(o)}")
@@ -253,10 +277,23 @@ def karsilastir(dart_sonuc, oyunlar, durum_listesi, gpu, cpu):
                 n += 1
                 sayi += 1
         for hedef, d_sev in zip(d["hedefler"], d_seviye):
-            p_sev = F.seviye(o, pc, hedef)
+            p_sev = seviye(o, pc, hedef)
             if p_sev != d_sev:
                 farklar.append(f"{o['ad']} ({oyun_id}) | {d['gpu']} + {d['cpu']}, {d['ram']} GB | "
                                f"hedef {hedef} seviye: Dart {d_sev}, Python {p_sev}")
+            sayi += 1
+        if ek:
+            d_hedefte, d_min = kalan[0], kalan[1]
+            for hedef, d_h in zip(d["hedefler"], d_hedefte):
+                p_h = F.hedefte(o, pc, hedef)
+                if p_h != d_h:
+                    farklar.append(f"{o['ad']} ({oyun_id}) | {d['gpu']} + {d['cpu']} | hedef {hedef} hedefte: "
+                                   f"Dart {d_h}, Python {p_h}")
+                sayi += 1
+            p_min = list(F.minimum_alti(o, pc) or [])
+            if p_min != d_min:
+                farklar.append(f"{o['ad']} ({oyun_id}) | {d['gpu']} + {d['cpu']} | minimum altı: Dart {d_min}, "
+                               f"Python {p_min}")
             sayi += 1
     return sayi, farklar
 
@@ -387,7 +424,7 @@ class EskiSurumUyumu(unittest.TestCase):
         p = _oku(os.path.join(KOK, "yayin", "parcalar.json"))
         cls.gpu = {g["ad"]: g for g in p["gpu"]}
         cls.cpu = {c["ad"]: c for c in p["cpu"]}
-        cls.durumlar = [{**KalibreKayit.OW2_PC, "hedefler": list(HEDEFLER)}] + durumlar()
+        cls.durumlar = [{**KalibreKayit.OW2_PC, "hedefler": list(ESKI_HEDEFLER)}] + durumlar(ESKI_HEDEFLER)
 
     def motor(self, ref):
         dosyalar = {}
@@ -407,7 +444,8 @@ class EskiSurumUyumu(unittest.TestCase):
                 sonuc = dart_calistir(self.dart, os.path.join(KOK, "yayin", "oyunlar.json"), self.durumlar,
                                       motor=self.motor(ref), ana=DART_ESKI)
                 self.assertEqual(len(sonuc), len(self.durumlar) * len(self.yayin))
-                sayi, farklar = karsilastir(sonuc, eski_gorunum, self.durumlar, self.gpu, self.cpu)
+                sayi, farklar = karsilastir(sonuc, eski_gorunum, self.durumlar, self.gpu, self.cpu,
+                                            seviye=seviye_eski, ek=False)
                 print(f"\n{surum} ({ref}) yeni yayında: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
                 if farklar:
                     self.fail(f"{surum}: {len(farklar)} fark (ilk 25):\n" + "\n".join(farklar[:25]))

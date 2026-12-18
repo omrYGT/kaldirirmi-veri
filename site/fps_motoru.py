@@ -226,9 +226,23 @@ def _kilit_degeri(o):
     return None
 
 
+AKILLI_HEDEF = 0            # uygulamada Pc.hedefFps = 0: oyuna göre 144 ya da 60 (site 60 kullanır)
+AKILLI_REKABETCI = 144
+AKILLI_NORMAL = 60
+MINIMUM_TOLERANSI = 0.97
+
+
+def hedef_icin(o, hedef=60):
+    """Uygulamadaki FpsMotoru.hedefIcin: akıllı hedefte rekabetçi oyunda 144, diğerlerinde 60; sabit hedefte kendisi."""
+    if hedef == AKILLI_HEDEF:
+        return AKILLI_REKABETCI if o.get("rekabetci") is True else AKILLI_NORMAL
+    return hedef
+
+
 def etkin_hedef(o, hedef=60):
+    h = hedef_icin(o, hedef)
     kilit = _kilit_degeri(o)
-    return kilit if kilit is not None and kilit < hedef else hedef
+    return kilit if kilit is not None and kilit < h else h
 
 
 def tahmin(o, pc, ayar="yuksek", coz=1080):
@@ -259,8 +273,26 @@ def seviye(o, pc, hedef=60):
         return "ultra"
     if f["yuksek"] >= rahat_esigi(h):
         return "yuksek"
-    if f["orta"] >= h * 50 / 60:
+    if f["orta"] >= rahat_esigi(h):   # 0.10.5+: Orta da aynı eşik (eskiden h * 50 / 60)
         return "orta"
     if f["dusuk"] >= 28:
         return "dusuk"
     return "kaldirmaz"
+
+
+def hedefte(o, pc, hedef=60):
+    """Uygulamadaki FpsMotoru.hedefte: hedefe herhangi bir ayarda (en geç Düşük'te) ulaşılıyor mu."""
+    s = seviye(o, pc, hedef)
+    if s == "kaldirmaz":
+        return False
+    return s != "dusuk" or tahmin(o, pc, "dusuk")[0] >= rahat_esigi(etkin_hedef(o, hedef))
+
+
+def minimum_alti(o, pc):
+    """Uygulamadaki FpsMotoru.minimumAlti: (gpu, vram) — minimumun %3'ten fazla altında olan yanlar; ikisi de
+    değilse None. Bilinmeyen minimum ve paylaşımlı bellek (vram 0) sayılmaz."""
+    mn = _gereksinim(o.get("min"))
+    g, v = mn["gpu"], mn["vram"]
+    gpu = g is not None and g > 0 and pc["gpu"] < g * MINIMUM_TOLERANSI
+    vram = v is not None and v > 0 and pc["vram"] > 0 and pc["vram"] < v * MINIMUM_TOLERANSI
+    return (gpu, vram) if gpu or vram else None
