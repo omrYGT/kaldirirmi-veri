@@ -3,6 +3,456 @@
  "tarih": "2026-12-18",
  "haberler": [
   {
+   "id": "steam-1852363463738477",
+   "tur": "oyun",
+   "baslik": "Kışa hazırlık",
+   "ozet": "ICON’lar ve Kahramanlar, Winter Wildcards’ın geçmişten günümüze uzanan seçkin Football Ultimate Team™ kampanyalarından esinlenerek hazırladığı sezonluk sürprizler ve oyuncu yükseltmeleriyle tatil döneminin başrolünü üstleniyor.",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463738477",
+   "tarih": 1797617063,
+   "kaynak": "EA SPORTS FC 27",
+   "oyunId": 4080220,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46226104/635dd3c9672e907510a219e9f9ce33cd094f1981.png",
+   "diller": {
+    "en": {
+     "baslik": "Build for the winter",
+     "ozet": "ICONs and Heroes headline the holidays as Winter Wildcards delivers seasonal surprises and player upgrades inspired by standout Football Ultimate Team™ campaigns, past and present."
+    },
+    "tr": {
+     "baslik": "Kışa hazırlık",
+     "ozet": "ICON’lar ve Kahramanlar, Winter Wildcards’ın geçmişten günümüze uzanan seçkin Football Ultimate Team™ kampanyalarından esinlenerek hazırladığı sezonluk sürprizler ve oyuncu yükseltmeleriyle tatil döneminin başrolünü üstleniyor."
+    },
+    "es": {
+     "baslik": "Prepárate para el invierno",
+     "ozet": "Los ICON y los Héroes protagonizan estas fiestas, mientras que «Winter Wildcards» ofrece sorpresas de temporada y mejoras para los jugadores inspiradas en las campañas más destacadas de Football Ultimate Team™, tanto del pasado como del presente."
+    },
+    "pt": {
+     "baslik": "Prepare-se para o inverno",
+     "ozet": "Os ICONs e os Heróis são os destaques das festas de fim de ano, enquanto o Winter Wildcards traz surpresas sazonais e melhorias para os jogadores inspiradas nas campanhas de destaque do Football Ultimate Team™, tanto do passado quanto do presente."
+    },
+    "de": {
+     "baslik": "Vorbereitungen für den Winter treffen",
+     "ozet": "ICONs und Helden stehen in der Weihnachtszeit im Mittelpunkt, denn „Winter Wildcards“ bietet saisonale Überraschungen und Spieler-Upgrades, die von herausragenden Football Ultimate Team™-Kampagnen aus Vergangenheit und Gegenwart inspiriert sind."
+    },
+    "fr": {
+     "baslik": "Se préparer pour l'hiver",
+     "ozet": "Les ICONs et les héros sont à l'honneur pendant les fêtes, tandis que « Winter Wildcards » propose des surprises de saison et des améliorations de joueurs inspirées des campagnes marquantes de Football Ultimate Team™, passées et présentes."
+    },
+    "ru": {
+     "baslik": "Подготовьтесь к зиме",
+     "ozet": "ICON и Heroes становятся главными героями праздничного сезона, а Winter Wildcards дарит сезонные сюрпризы и улучшения для игроков, вдохновленные выдающимися кампаниями Football Ultimate Team™ — как прошлыми, так и нынешними."
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463738098",
+   "tur": "oyun",
+   "baslik": "CALL OF DUTY®: MODERN WARFARE® 4 - Ücretsiz Deneme Sürümü",
+   "ozet": "18 Aralık’tan 21 Aralık’a kadar sınırlı bir süre için, ikonik Call of Duty® birinci şahıs nişancı oyununda ilk iki Kampanya görevini, seçkin bir Çok Oyunculu oynatma listesini ve tam DMZ tahliye deneyimini…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463738098",
+   "tarih": 1797613236,
+   "kaynak": "Call of Duty: Warzone",
+   "oyunId": 1938090,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1794591176",
+   "diller": {
+    "en": {
+     "baslik": "CALL OF DUTY®: MODERN WARFARE® 4 - Free Trial",
+     "ozet": "For a limited time from December 18th to December 21st, play the first two Campaign missions, a select Multiplayer playlist in the iconic Call of Duty® first-person shooter experience and the full DMZ extraction experience in…"
+    },
+    "tr": {
+     "baslik": "CALL OF DUTY®: MODERN WARFARE® 4 - Ücretsiz Deneme Sürümü",
+     "ozet": "18 Aralık’tan 21 Aralık’a kadar sınırlı bir süre için, ikonik Call of Duty® birinci şahıs nişancı oyununda ilk iki Kampanya görevini, seçkin bir Çok Oyunculu oynatma listesini ve tam DMZ tahliye deneyimini…"
+    },
+    "es": {
+     "baslik": "CALL OF DUTY®: MODERN WARFARE® 4 - Prueba gratuita",
+     "ozet": "Por tiempo limitado, del 18 al 21 de diciembre, disfruta de las dos primeras misiones de la campaña, una selección de partidas multijugador en el emblemático shooter en primera persona Call of Duty® y la experiencia completa de extracción en DMZ en…"
+    },
+    "pt": {
+     "baslik": "CALL OF DUTY®: MODERN WARFARE® 4 - Versão de teste gratuita",
+     "ozet": "Por tempo limitado, de 18 a 21 de dezembro, jogue as duas primeiras missões da Campanha, uma lista de reprodução selecionada do modo Multijogador na icônica experiência de jogo de tiro em primeira pessoa de Call of Duty® e a experiência completa de extração da DMZ em…"
+    },
+    "de": {
+     "baslik": "CALL OF DUTY®: MODERN WARFARE® 4 – Kostenlose Testversion",
+     "ozet": "Spielt vom 18. bis zum 21. Dezember für begrenzte Zeit die ersten beiden Kampagnenmissionen, eine ausgewählte Multiplayer-Playlist im legendären Call of Duty®-Ego-Shooter-Erlebnis und das komplette DMZ-Extraktionserlebnis in…"
+    },
+    "fr": {
+     "baslik": "CALL OF DUTY® : MODERN WARFARE® 4 - Essai gratuit",
+     "ozet": "Pendant une durée limitée, du 18 au 21 décembre, jouez aux deux premières missions de la campagne, à une sélection de parties multijoueur issues de l'expérience emblématique du jeu de tir à la première personne Call of Duty® et à l'expérience complète d'extraction DMZ dans…"
+    },
+    "ru": {
+     "baslik": "CALL OF DUTY®: MODERN WARFARE® 4 — бесплатная пробная версия",
+     "ozet": "В течение ограниченного периода с 18 по 21 декабря сыграйте в первые две миссии кампании, выбранный плейлист многопользовательского режима в культовом шутере от первого лица Call of Duty® и полную версию режима «Эвакуация из DMZ» в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463737887",
+   "tur": "oyun",
+   "baslik": "Dawn of War IV – Geliştirme Güncellemesi",
+   "ozet": "Komutanlar, Warhammer 40,000: Dawn of War IV’ün piyasaya sürülmesinden bu yana gösterdiğiniz sürekli destek ve geri bildirimleriniz için teşekkür ederiz. İkinci büyük güncellememiz artık yayında olduğundan, geliştirme önceliklerimizi daha net bir şekilde ortaya koymak istedik, yani…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737887",
+   "tarih": 1797610416,
+   "kaynak": "Warhammer 40,000: Dawn of War IV",
+   "oyunId": 2272360,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45746738/c7449f83173db5e4a455be1ce42420d7c1b068cd.png",
+   "diller": {
+    "en": {
+     "baslik": "Dawn of War IV – Development Update",
+     "ozet": "Commanders, Thank you for your continued support and feedback since the launch of Warhammer 40,000: Dawn of War IV. With our second major patch now live, we wanted to provide greater visibility of our development priorities, the…"
+    },
+    "tr": {
+     "baslik": "Dawn of War IV – Geliştirme Güncellemesi",
+     "ozet": "Komutanlar, Warhammer 40,000: Dawn of War IV’ün piyasaya sürülmesinden bu yana gösterdiğiniz sürekli destek ve geri bildirimleriniz için teşekkür ederiz. İkinci büyük güncellememiz artık yayında olduğundan, geliştirme önceliklerimizi daha net bir şekilde ortaya koymak istedik, yani…"
+    },
+    "es": {
+     "baslik": "Dawn of War IV – Actualización sobre el desarrollo",
+     "ozet": "Comandantes, gracias por vuestro apoyo constante y vuestros comentarios desde el lanzamiento de Warhammer 40.000: Dawn of War IV. Ahora que ya está disponible nuestro segundo parche importante, queríamos ofreceros una mayor claridad sobre nuestras prioridades de desarrollo, las…"
+    },
+    "pt": {
+     "baslik": "Dawn of War IV – Atualização sobre o desenvolvimento",
+     "ozet": "Comandantes, agradecemos pelo apoio contínuo e pelos comentários de vocês desde o lançamento de Warhammer 40.000: Dawn of War IV. Com nossa segunda grande atualização já disponível, gostaríamos de dar maior visibilidade às nossas prioridades de desenvolvimento, as…"
+    },
+    "de": {
+     "baslik": "Dawn of War IV – Entwicklungs-Update",
+     "ozet": "Liebe Kommandanten, vielen Dank für eure anhaltende Unterstützung und euer Feedback seit der Veröffentlichung von „Warhammer 40.000: Dawn of War IV“. Da unser zweiter großer Patch nun live ist, möchten wir euch einen besseren Einblick in unsere Entwicklungsprioritäten geben, die…"
+    },
+    "fr": {
+     "baslik": "Dawn of War IV – Le point sur le développement",
+     "ozet": "Chers commandants, merci pour votre soutien sans faille et vos commentaires depuis le lancement de Warhammer 40 000 : Dawn of War IV. Alors que notre deuxième mise à jour majeure est désormais disponible, nous souhaitons vous donner un aperçu plus clair de nos priorités en matière de développement, notamment…"
+    },
+    "ru": {
+     "baslik": "Dawn of War IV — Новости о разработке",
+     "ozet": "Командиры, благодарим вас за постоянную поддержку и отзывы с момента выхода игры «Warhammer 40,000: Dawn of War IV». В связи с выходом нашего второго крупного обновления мы хотели бы более подробно рассказать о наших приоритетах в разработке, а также о…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463737826",
+   "tur": "oyun",
+   "baslik": "FC 27 Yol Haritası: 4. Sezon, 5. Sezon ve Sonrasında Neler Geliyor?",
+   "ozet": "3. Sezon çoktan başlamışken, önümüzdeki aylarda FC 27’de Ultimate Team, Kariyer Modu, The Grounds ve temel güncellemeler kapsamında neler olacağına bir göz atalım: Ultimate Team 4. Sezon: Yılın Takımı (TOTY), Takım…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737826",
+   "tarih": 1797609619,
+   "kaynak": "EA SPORTS FC 27",
+   "oyunId": 4080220,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46226104/7f4fb0a896f4a4399c562293c77e9129304593e5.png",
+   "diller": {
+    "en": {
+     "baslik": "FC 27 Roadmap: What’s Coming in Season 4, Season 5 and Beyond",
+     "ozet": "With Season 3 already underway, here is a look at what’s coming next to FC 27 over the coming months across Ultimate Team, Career Mode, The Grounds, and core updates: Ultimate Team Season 4: Team of the Year (TOTY), Team of the…"
+    },
+    "tr": {
+     "baslik": "FC 27 Yol Haritası: 4. Sezon, 5. Sezon ve Sonrasında Neler Geliyor?",
+     "ozet": "3. Sezon çoktan başlamışken, önümüzdeki aylarda FC 27’de Ultimate Team, Kariyer Modu, The Grounds ve temel güncellemeler kapsamında neler olacağına bir göz atalım: Ultimate Team 4. Sezon: Yılın Takımı (TOTY), Takım…"
+    },
+    "es": {
+     "baslik": "Hoja de ruta de FC 27: Novedades de la temporada 4, la temporada 5 y más allá",
+     "ozet": "Ahora que la temporada 3 ya está en marcha, aquí tienes un avance de lo que nos espera en FC 27 durante los próximos meses en Ultimate Team, el modo Carrera, The Grounds y las actualizaciones principales: Temporada 4 de Ultimate Team: Equipo del Año (TOTY), Equipo del…"
+    },
+    "pt": {
+     "baslik": "Roteiro do FC 27: O que está por vir na 4ª temporada, na 5ª temporada e além",
+     "ozet": "Com a 3ª Temporada já em andamento, veja a seguir o que está por vir no FC 27 nos próximos meses, incluindo o Ultimate Team, o Modo Carreira, o The Grounds e as principais atualizações: 4ª Temporada do Ultimate Team: Time do Ano (TOTY), Time do…"
+    },
+    "de": {
+     "baslik": "FC 27-Roadmap: Was kommt in Staffel 4, Staffel 5 und darüber hinaus?",
+     "ozet": "Da die dritte Saison bereits läuft, geben wir euch hier einen Überblick darüber, was in den kommenden Monaten bei FC 27 in den Bereichen „Ultimate Team“, „Karrieremodus“, „The Grounds“ und bei den Kern-Updates auf euch zukommt: „Ultimate Team“ Saison 4: „Team des Jahres“ (TOTY), „Team der…“"
+    },
+    "fr": {
+     "baslik": "Feuille de route du FC 27 : ce qui vous attend dans les saisons 4 et 5, et au-delà",
+     "ozet": "Alors que la saison 3 bat déjà son plein, voici un aperçu des nouveautés à venir dans FC 27 au cours des prochains mois, notamment dans Ultimate Team, le mode Carrière, The Grounds et les mises à jour principales : Saison 4 d’Ultimate Team : Équipe de l’année (TOTY), Équipe de…"
+    },
+    "ru": {
+     "baslik": "План развития FC 27: что нас ждёт в 4-м и 5-м сезонах и далее",
+     "ozet": "Поскольку 3-й сезон уже в разгаре, предлагаем вам ознакомиться с тем, что ждёт FC 27 в ближайшие месяцы в режимах «Ultimate Team», «Карьера», «The Grounds», а также в рамках основных обновлений: 4-й сезон «Ultimate Team»: «Команда года» (TOTY), «Команда…»"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463737811",
+   "tur": "oyun",
+   "baslik": "Battlefield 6 - Topluluk Güncellemesi - Mutlu Bayramlar ve Mutlu 2027!",
+   "ozet": "Merhaba millet, Aralık ayının sonlarına doğru ilerlerken, Battlefield Studios bünyesindeki ekiplerimiz tatil sezonu için iş temposunu biraz yavaşlatmaya hazırlanıyor; böylece aileleri ve arkadaşlarıyla vakit geçirebilecek ve önümüzdeki yıl için enerji toplayabilecekler. Bizim…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737811",
+   "tarih": 1797609600,
+   "kaynak": "Battlefield 6",
+   "oyunId": 2807960,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45712411/d7937ba219eb3116a1961e6f7d642ae495adfb11.png",
+   "diller": {
+    "en": {
+     "baslik": "Battlefield 6 - Community Update - Happy Holidays and Happy 2027!",
+     "ozet": "Hey everyone, As we head into late December, our teams across Battlefield Studios are preparing to wind down for the holiday season to spend time with family and friends and recharge their batteries for the year ahead. While our…"
+    },
+    "tr": {
+     "baslik": "Battlefield 6 - Topluluk Güncellemesi - Mutlu Bayramlar ve Mutlu 2027!",
+     "ozet": "Merhaba millet, Aralık ayının sonlarına doğru ilerlerken, Battlefield Studios bünyesindeki ekiplerimiz tatil sezonu için iş temposunu biraz yavaşlatmaya hazırlanıyor; böylece aileleri ve arkadaşlarıyla vakit geçirebilecek ve önümüzdeki yıl için enerji toplayabilecekler. Bizim…"
+    },
+    "es": {
+     "baslik": "Battlefield 6 - Noticias de la comunidad - ¡Felices fiestas y feliz 2027!",
+     "ozet": "Hola a todos: A medida que nos acercamos a finales de diciembre, nuestros equipos de Battlefield Studios se están preparando para tomarse un respiro durante las fiestas, con el fin de pasar tiempo con la familia y los amigos y recargar las pilas de cara al año que viene. Aunque nuestro…"
+    },
+    "pt": {
+     "baslik": "Battlefield 6 - Atualização da Comunidade - Boas Festas e Feliz 2027!",
+     "ozet": "Olá a todos, À medida que chegamos ao final de dezembro, nossas equipes em toda a Battlefield Studios estão se preparando para dar uma pausa durante as festas de fim de ano, a fim de passar tempo com a família e os amigos e recarregar as energias para o ano que vem. Embora nossa…"
+    },
+    "de": {
+     "baslik": "Battlefield 6 – Community-Update – Frohe Feiertage und ein gutes neues Jahr 2027!",
+     "ozet": "Hallo zusammen, nun, da wir uns dem Ende des Dezembers nähern, bereiten sich unsere Teams bei Battlefield Studios darauf vor, die Arbeit für die Feiertage etwas zurückzuschrauben, um Zeit mit Familie und Freunden zu verbringen und neue Energie für das kommende Jahr zu tanken. Während unsere…"
+    },
+    "fr": {
+     "baslik": "Battlefield 6 - Actualités de la communauté - Joyeuses fêtes et bonne année 2027 !",
+     "ozet": "Bonjour à tous, Alors que nous approchons de la fin du mois de décembre, nos équipes de Battlefield Studios s'apprêtent à lever le pied pour les fêtes de fin d'année afin de passer du temps avec leur famille et leurs amis et de se ressourcer pour l'année à venir. Bien que notre…"
+    },
+    "ru": {
+     "baslik": "Battlefield 6 — Новости сообщества — С праздниками и счастливого 2027 года!",
+     "ozet": "Привет всем! По мере приближения конца декабря наши команды в Battlefield Studios готовятся к праздничным каникулам, чтобы провести время с семьёй и друзьями и набраться сил перед новым годом. Хотя наши…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463737288",
+   "tur": "oyun",
+   "baslik": "Yılbaşı Aksiyon Filmi: HIMAG",
+   "ozet": "Bugün sizlere “Yeni Yıl Aksiyon Filmi” etkinliğindeki ana tank ödülünden bahsedeceğiz. Oyundaki en hızlı tank olan HIMAG ile tanışın! HIMAG: VII. Seviye’de ABD için bir etkinlik aracı hafif tankı. Bir bakışta: 115 km/h’ye varan hızlar…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737288",
+   "tarih": 1797602469,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/3e34310c7f5f2cf2648d94e29389999a67a537ef.gif",
+   "diller": {
+    "en": {
+     "baslik": "New Year’s Action Movie: HIMAG",
+     "ozet": "Today we’ll tell you about the main tank reward in the New Year’s Action Movie event. Meet the fastest tank in the game, the HIMAG! HIMAG: An Event Vehicle Light Tank for the USA at Rank VII At a glance: Speeds of up to 115 km/h…"
+    },
+    "tr": {
+     "baslik": "Yılbaşı Aksiyon Filmi: HIMAG",
+     "ozet": "Bugün sizlere “Yeni Yıl Aksiyon Filmi” etkinliğindeki ana tank ödülünden bahsedeceğiz. Oyundaki en hızlı tank olan HIMAG ile tanışın! HIMAG: VII. Seviye’de ABD için bir etkinlik aracı hafif tankı. Bir bakışta: 115 km/h’ye varan hızlar…"
+    },
+    "es": {
+     "baslik": "Película de acción de Año Nuevo: HIMAG",
+     "ozet": "Hoy os hablaremos del tanque principal que se puede conseguir como recompensa en el evento «Película de acción de Año Nuevo». ¡Os presentamos el tanque más rápido del juego, el HIMAG! HIMAG: un tanque ligero de EE. UU. de rango VII, exclusivo del evento. A simple vista: velocidades de hasta 115 km/h…"
+    },
+    "pt": {
+     "baslik": "Filme de ação de Ano Novo: HIMAG",
+     "ozet": "Hoje vamos falar sobre a principal recompensa de tanque do evento “Filme de Ação de Ano Novo”. Conheça o tanque mais rápido do jogo, o HIMAG! HIMAG: um tanque leve de evento dos EUA no Nível VII. Em resumo: velocidades de até 115 km/h…"
+    },
+    "de": {
+     "baslik": "Actionfilm zum Jahreswechsel: HIMAG",
+     "ozet": "Heute stellen wir euch die Hauptbelohnung des Events „Neujahrs-Actionfilm“ vor. Lernt den schnellsten Panzer im Spiel kennen: den HIMAG! HIMAG: Ein Event-Leichtpanzer für die USA auf Rang VII Auf einen Blick: Geschwindigkeiten von bis zu 115 km/h…"
+    },
+    "fr": {
+     "baslik": "Film d'action du Nouvel An : HIMAG",
+     "ozet": "Aujourd’hui, nous allons vous présenter le char principal à gagner lors de l’événement « Action Movie » du Nouvel An. Découvrez le char le plus rapide du jeu : le HIMAG ! HIMAG : un char léger américain de rang VII disponible dans le cadre de l’événement. En bref : une vitesse pouvant atteindre 115 km/h…"
+    },
+    "ru": {
+     "baslik": "Новогодний боевик: «HIMAG»",
+     "ozet": "Сегодня мы расскажем вам о главном танке, который можно получить в качестве награды в рамках новогоднего мероприятия «Боевик». Встречайте самый быстрый танк в игре — HIMAG! HIMAG: легкий танк США VII уровня, доступный в рамках мероприятия. Краткая характеристика: скорость до 115 км/ч…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463737278",
+   "tur": "oyun",
+   "baslik": "PEAK 3.2.0 Güncellemesi: Kitap Kurdu rozeti, kırpma hatalarının düzeltilmesi ve oyun kumandası ayarlamaları!",
+   "ozet": "PEAK 3.2.0 Güncellemesi: Zemin kesilmesi, kontrolcüyle ilgili sorunlar ve zıplayan mantar düzeltmesi Merhaba İzciler! Güncelleme döngüsünün sonuna yaklaşıyoruz ama ayrılmadan önce düzeltmemiz gereken bazı şeyler hâlâ var. ːPEAKbingbongː Birçoğunuzun sorun yaşadığını biliyoruz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737278",
+   "tarih": 1797602393,
+   "kaynak": "PEAK",
+   "oyunId": 3527290,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45656916/c3b5402378bb86d13776149c61be7fe5b3f9f496.png",
+   "diller": {
+    "en": {
+     "baslik": "PEAK Patch 3.2.0: Bookworm badge, clipping fixes and controller tweaks!",
+     "ozet": "PEAK Patch 3.2.0: Ground clipping, controller stuff and bouncy mushroom fix Hello Scouts! We’re nearing the end of patches but we still have some things to fix before we go. ːPEAKbingbongː We know a lot of you are having issues…"
+    },
+    "tr": {
+     "baslik": "PEAK 3.2.0 Güncellemesi: Kitap Kurdu rozeti, kırpma hatalarının düzeltilmesi ve oyun kumandası ayarlamaları!",
+     "ozet": "PEAK 3.2.0 Güncellemesi: Zemin kesilmesi, kontrolcüyle ilgili sorunlar ve zıplayan mantar düzeltmesi Merhaba İzciler! Güncelleme döngüsünün sonuna yaklaşıyoruz ama ayrılmadan önce düzeltmemiz gereken bazı şeyler hâlâ var. ːPEAKbingbongː Birçoğunuzun sorun yaşadığını biliyoruz…"
+    },
+    "es": {
+     "baslik": "Actualización 3.2.0 de PEAK: ¡Insignia «Ratón de biblioteca», correcciones de recorte y ajustes en el mando!",
+     "ozet": "Parche 3.2.0 de PEAK: Recorte del terreno, cuestiones relacionadas con los mandos y corrección del hongo rebotador. ¡Hola, Scouts! Nos estamos acercando al final de los parches, pero aún nos quedan algunas cosas que arreglar antes de despedirnos. ːPEAKbingbongː Sabemos que muchos de vosotros estáis teniendo problemas…"
+    },
+    "pt": {
+     "baslik": "Atualização 3.2.0 do PEAK: Emblema “Bookworm”, correções de clipping e ajustes no controle!",
+     "ozet": "Atualização 3.2.0 do PEAK: Clipping no solo, ajustes no controle e correção do cogumelo que quica Olá, Scouts! Estamos chegando ao fim das atualizações, mas ainda temos algumas coisas para corrigir antes de encerrarmos. ːPEAKbingbongː Sabemos que muitos de vocês estão enfrentando problemas…"
+    },
+    "de": {
+     "baslik": "PEAK Patch 3.2.0: „Bookworm“-Abzeichen, Korrekturen bei Clipping-Fehlern und Optimierungen für den Controller!",
+     "ozet": "PEAK-Patch 3.2.0: Boden-Clipping, Controller-Probleme und Fehlerbehebung beim hüpfenden Pilz Hallo Scouts! Wir nähern uns dem Ende der Patches, aber bevor wir uns verabschieden, müssen wir noch ein paar Dinge beheben. ːPEAKbingbongː Wir wissen, dass viele von euch Probleme haben…"
+    },
+    "fr": {
+     "baslik": "Mise à jour PEAK 3.2.0 : insigne « Bookworm », corrections de problèmes de clipping et ajustements des commandes !",
+     "ozet": "Mise à jour 3.2.0 de PEAK : correction des problèmes de clipping au sol, des manettes et des champignons rebondissants Bonjour à tous les Scouts ! Nous arrivons bientôt au terme des mises à jour, mais il nous reste encore quelques problèmes à régler avant de partir. ːPEAKbingbongː Nous savons que beaucoup d'entre vous rencontrent des difficultés…"
+    },
+    "ru": {
+     "baslik": "PEAK, обновление 3.2.0: значок «Книголюб», исправления сбоев и настройки контроллера!",
+     "ozet": "Обновление PEAK 3.2.0: исправление проваливания в землю, проблемы с контроллерами и исправление «прыгающего гриба». Привет, скауты! Мы подходим к концу цикла обновлений, но перед тем, как закончить, нам ещё нужно исправить несколько вещей. ːPEAKbingbongː Мы знаем, что у многих из вас возникают проблемы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463737177",
+   "tur": "oyun",
+   "baslik": "Güncelleme",
+   "ozet": "Şu anda ekibimizin en büyük önceliği, ROB RUN’ın istikrarı ve geliştirilmesidir. Ancak, şenlik havası yaratmak amacıyla küçük bir Noel güncellemesi yayınlamaya karar verdik. Artık mekanlarda Noel süslemelerinin yanı sıra yeni tür…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737177",
+   "tarih": 1797601061,
+   "kaynak": "ROB RUN",
+   "oyunId": 4262460,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46131078/91eb5c9148c9300c68fb71c6bbe634f3fa50653d.png",
+   "diller": {
+    "en": {
+     "baslik": "Update",
+     "ozet": "Right now, our team's top priority is ROB RUN's stability and improvement. However, to set a festive mood, we've decided to release a small Christmas update. Locations now feature Christmas decorations as well as new types of…"
+    },
+    "tr": {
+     "baslik": "Güncelleme",
+     "ozet": "Şu anda ekibimizin en büyük önceliği, ROB RUN’ın istikrarı ve geliştirilmesidir. Ancak, şenlik havası yaratmak amacıyla küçük bir Noel güncellemesi yayınlamaya karar verdik. Artık mekanlarda Noel süslemelerinin yanı sıra yeni tür…"
+    },
+    "es": {
+     "baslik": "Actualización",
+     "ozet": "En estos momentos, la principal prioridad de nuestro equipo es la estabilidad y la mejora de ROB RUN. Sin embargo, para crear un ambiente festivo, hemos decidido lanzar una pequeña actualización navideña. Ahora, los escenarios cuentan con decoraciones navideñas, así como con nuevos tipos de…"
+    },
+    "pt": {
+     "baslik": "Atualização",
+     "ozet": "No momento, a principal prioridade da nossa equipe é a estabilidade e o aprimoramento do ROB RUN. No entanto, para criar um clima festivo, decidimos lançar uma pequena atualização de Natal. Os locais agora contam com decorações natalinas, além de novos tipos de…"
+    },
+    "de": {
+     "baslik": "Aktualisierung",
+     "ozet": "Derzeit hat die Stabilität und Weiterentwicklung von ROB RUN für unser Team oberste Priorität. Um jedoch für festliche Stimmung zu sorgen, haben wir uns entschlossen, ein kleines Weihnachts-Update zu veröffentlichen. Die Schauplätze sind nun weihnachtlich geschmückt und es gibt neue Arten von…"
+    },
+    "fr": {
+     "baslik": "Mise à jour",
+     "ozet": "Pour l'instant, la priorité absolue de notre équipe est d'assurer la stabilité et l'amélioration de ROB RUN. Cependant, pour créer une ambiance festive, nous avons décidé de publier une petite mise à jour de Noël. Les lieux sont désormais décorés pour Noël et proposent de nouveaux types de…"
+    },
+    "ru": {
+     "baslik": "Обновление",
+     "ozet": "На данный момент главным приоритетом нашей команды является обеспечение стабильности и совершенствование ROB RUN. Однако, чтобы создать праздничное настроение, мы решили выпустить небольшое рождественское обновление. Теперь локации украшены рождественскими декорациями, а также появились новые виды…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463737064",
+   "tur": "oyun",
+   "baslik": "Escape from Tarkov ve Broken Arrow paketi!",
+   "ozet": "Soğukkanlı hesaplama ve uyum sağlama becerisinin zafere giden anahtar olduğu oyunlardan oluşan paket serimize devam ediyoruz. Sırada “Escape from Tarkov & Broken Arrow” paketi var. Eğer sahada savaşmaktan vazgeçmek istiyorsanız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737064",
+   "tarih": 1797599173,
+   "kaynak": "Escape from Tarkov",
+   "oyunId": 3932890,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45781996/1eca07fb6a845fd51aa1641d117895f83d87f098.png",
+   "diller": {
+    "en": {
+     "baslik": "Escape from Tarkov & Broken Arrow bundle!",
+     "ozet": "We’re continuing our series of bundles featuring games where cold calculation and adaptability are the keys to victory. Next up is the Escape from Tarkov & Broken Arrow bundle. If you want to switch from boots-on-the-ground…"
+    },
+    "tr": {
+     "baslik": "Escape from Tarkov ve Broken Arrow paketi!",
+     "ozet": "Soğukkanlı hesaplama ve uyum sağlama becerisinin zafere giden anahtar olduğu oyunlardan oluşan paket serimize devam ediyoruz. Sırada “Escape from Tarkov & Broken Arrow” paketi var. Eğer sahada savaşmaktan vazgeçmek istiyorsanız…"
+    },
+    "es": {
+     "baslik": "¡Paquete de «Escape from Tarkov» y «Broken Arrow»!",
+     "ozet": "Seguimos con nuestra serie de paquetes de videojuegos en los que el cálculo frío y la capacidad de adaptación son la clave para la victoria. El siguiente es el paquete «Escape from Tarkov & Broken Arrow». Si quieres pasar de la acción sobre el terreno…"
+    },
+    "pt": {
+     "baslik": "Pacote com “Escape from Tarkov” e “Broken Arrow”!",
+     "ozet": "Continuamos nossa série de pacotes com jogos em que o raciocínio frio e a capacidade de adaptação são a chave para a vitória. O próximo é o pacote Escape from Tarkov & Broken Arrow. Se você quiser mudar do estilo de jogo “boots-on-the-ground”…"
+    },
+    "de": {
+     "baslik": "„Escape from Tarkov“ & „Broken Arrow“-Bundle!",
+     "ozet": "Wir setzen unsere Reihe von Bundles fort, in denen kühles Kalkül und Anpassungsfähigkeit der Schlüssel zum Sieg sind. Als Nächstes steht das „Escape from Tarkov & Broken Arrow“-Bundle auf dem Programm. Wenn ihr von Action vor Ort umsteigen möchtet…"
+    },
+    "fr": {
+     "baslik": "Pack « Escape from Tarkov » et « Broken Arrow » !",
+     "ozet": "Nous poursuivons notre série de packs consacrés aux jeux où le calcul froid et la capacité d'adaptation sont les clés de la victoire. Le prochain pack à découvrir est celui d'Escape from Tarkov & Broken Arrow. Si vous souhaitez passer d'une expérience « sur le terrain »…"
+    },
+    "ru": {
+     "baslik": "Набор «Побег из Таркова» и «Сломанная стрела»!",
+     "ozet": "Мы продолжаем нашу серию наборов игр, в которых хладнокровие и способность адаптироваться являются залогом победы. Следующий в списке — набор «Escape from Tarkov & Broken Arrow». Если вы хотите переключиться с наземных операций…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463736931",
+   "tur": "oyun",
+   "baslik": "2.63.0.21 Güncellemesi",
+   "ozet": "Uçaklar: F-35A (tüm varyantları), F-35I, F-15C Golden Eagle, F-15EX, F-15IA Ra’am II, EF-2000 (AESA), Typhoon (AESA), F-2000A (AESA), Su-35S, Su-30SM2, J-35, J-16, J-15T, Rafale (tüm varyantları), JAS39E — Kara Savaş Derecesi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463736931",
+   "tarih": 1797597140,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/9f21ef162424c37ac248a1b9cd8b7140759f3d9f.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Update 2.63.0.21",
+     "ozet": "Aircraft F-35A (all variants), F-35I, F-15C Golden Eagle, F-15EX, F-15IA Ra’am II, EF-2000 (AESA), Typhoon (AESA), F-2000A (AESA), Su-35S, Su-30SM2, J-35, J-16, J-15T, Rafale (all variants), JAS39E — the Battle Rating in Ground…"
+    },
+    "tr": {
+     "baslik": "2.63.0.21 Güncellemesi",
+     "ozet": "Uçaklar: F-35A (tüm varyantları), F-35I, F-15C Golden Eagle, F-15EX, F-15IA Ra’am II, EF-2000 (AESA), Typhoon (AESA), F-2000A (AESA), Su-35S, Su-30SM2, J-35, J-16, J-15T, Rafale (tüm varyantları), JAS39E — Kara Savaş Derecesi…"
+    },
+    "es": {
+     "baslik": "Actualización 2.63.0.21",
+     "ozet": "Aviones F-35A (todas las variantes), F-35I, F-15C Golden Eagle, F-15EX, F-15IA Ra’am II, EF-2000 (AESA), Typhoon (AESA), F-2000A (AESA), Su-35S, Su-30SM2, J-35, J-16, J-15T, Rafale (todas las variantes), JAS39E — la clasificación de combate en tierra…"
+    },
+    "pt": {
+     "baslik": "Atualização 2.63.0.21",
+     "ozet": "Aeronaves F-35A (todas as variantes), F-35I, F-15C Golden Eagle, F-15EX, F-15IA Ra’am II, EF-2000 (AESA), Typhoon (AESA), F-2000A (AESA), Su-35S, Su-30SM2, J-35, J-16, J-15T, Rafale (todas as variantes), JAS39E — a Classificação de Combate em Solo…"
+    },
+    "de": {
+     "baslik": "Update 2.63.0.21",
+     "ozet": "Flugzeuge F-35A (alle Varianten), F-35I, F-15C Golden Eagle, F-15EX, F-15IA Ra’am II, EF-2000 (AESA), Typhoon (AESA), F-2000A (AESA), Su-35S, Su-30SM2, J-35, J-16, J-15T, Rafale (alle Varianten), JAS39E – die Kampfbewertung am Boden…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 2.63.0.21",
+     "ozet": "Aéronefs F-35A (toutes variantes), F-35I, F-15C Golden Eagle, F-15EX, F-15IA Ra’am II, EF-2000 (AESA), Typhoon (AESA), F-2000A (AESA), Su-35S, Su-30SM2, J-35, J-16, J-15T, Rafale (toutes variantes), JAS39E — l’indice de combat au sol…"
+    },
+    "ru": {
+     "baslik": "Обновление 2.63.0.21",
+     "ozet": "Самолеты F-35A (все модификации), F-35I, F-15C «Golden Eagle», F-15EX, F-15IA «Раам II», EF-2000 (AESA), «Тайфун» (AESA), F-2000A (AESA), Су-35С, Су-30СМ2, J-35, J-16, J-15T, Rafale (все модификации), JAS39E — боевой рейтинг в наземном режиме…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463736765",
    "tur": "oyun",
    "baslik": "Finale kaldık!",
@@ -4948,455 +5398,6 @@
     "ru": {
      "baslik": "Apex Legends: Последнее обновление от 10.12.2026",
      "ozet": "ИСПРАВЛЕНО: Проблема в матчах «Алмазный Голиаф», из-за которой на вкладке «Сводка» > «Опыт» отображалась неверная стоимость входа. Проблема, из-за которой игроки могли атаковать противников, находясь в состоянии временной неуязвимости после возрождения на поезде в режиме «Зима»…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137116544",
-   "tur": "oyun",
-   "baslik": "Path of Exile 2: The Fall of Innocence - 1.0 Sürüm Tanıtım Videosu",
-   "ozet": "“Masumiyetin Düşüşü”, Wraeclast’ın kaderini sonsuza dek değiştirecek bir olaylar zincirini harekete geçirdi. Karanlık topraklar üzerinde yayılırken, destansı bir yolculuğun son bölümleri sizi bekliyor. Kampanyanın sonunu keşfedin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116544",
-   "tarih": 1796943917,
-   "kaynak": "Path of Exile 2",
-   "oyunId": 2694490,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797012584",
-   "diller": {
-    "en": {
-     "baslik": "Path of Exile 2: The Fall of Innocence - 1.0 Release Cinematic",
-     "ozet": "The Fall of Innocence has set in motion a chain of events that will forever change the fate of Wraeclast. As darkness spreads across the land, the final chapters of an epic journey await. Discover the conclusion to the campaign…"
-    },
-    "tr": {
-     "baslik": "Path of Exile 2: The Fall of Innocence - 1.0 Sürüm Tanıtım Videosu",
-     "ozet": "“Masumiyetin Düşüşü”, Wraeclast’ın kaderini sonsuza dek değiştirecek bir olaylar zincirini harekete geçirdi. Karanlık topraklar üzerinde yayılırken, destansı bir yolculuğun son bölümleri sizi bekliyor. Kampanyanın sonunu keşfedin…"
-    },
-    "es": {
-     "baslik": "Path of Exile 2: The Fall of Innocence - Secuencia cinemática del lanzamiento de la versión 1.0",
-     "ozet": "«La caída de la inocencia» ha desencadenado una serie de acontecimientos que cambiarán para siempre el destino de Wraeclast. A medida que la oscuridad se extiende por toda la tierra, nos esperan los capítulos finales de un viaje épico. Descubre el desenlace de la campaña…"
-    },
-    "pt": {
-     "baslik": "Path of Exile 2: The Fall of Innocence – Cinemática do Lançamento da Versão 1.0",
-     "ozet": "A Queda da Inocência desencadeou uma cadeia de eventos que mudará para sempre o destino de Wraeclast. À medida que a escuridão se espalha pela terra, os capítulos finais de uma jornada épica aguardam por você. Descubra o desfecho da campanha…"
-    },
-    "de": {
-     "baslik": "Path of Exile 2: The Fall of Innocence – Cinematic zur Veröffentlichung der Version 1.0",
-     "ozet": "„Der Untergang der Unschuld“ hat eine Kette von Ereignissen in Gang gesetzt, die das Schicksal von Wraeclast für immer verändern wird. Während sich die Dunkelheit über das Land ausbreitet, warten die letzten Kapitel einer epischen Reise auf euch. Entdeckt den Abschluss der Kampagne…"
-    },
-    "fr": {
-     "baslik": "Path of Exile 2 : The Fall of Innocence - Cinématique de la version 1.0",
-     "ozet": "« La Chute de l'innocence » a déclenché une série d'événements qui vont changer à jamais le destin de Wraeclast. Alors que les ténèbres envahissent le pays, les derniers chapitres d'un périple épique vous attendent. Découvrez la conclusion de la campagne…"
-    },
-    "ru": {
-     "baslik": "Path of Exile 2: The Fall of Innocence — Кинематографический ролик к выходу версии 1.0",
-     "ozet": "«Падение невинности» запустило цепь событий, которые навсегда изменят судьбу Врейкласта. Пока тьма охватывает землю, вас ждут последние главы эпического путешествия. Узнайте, чем завершится кампания…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137116521",
-   "tur": "oyun",
-   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: “Olağandışı Ayarla” kaydırma çubuğunun kozmetik öğelerin duman efektini de etkilemesi sorunu giderildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116521",
-   "tarih": 1796943024,
-   "kaynak": "Team Fortress 2",
-   "oyunId": 440,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
-   "diller": {
-    "en": {
-     "baslik": "Team Fortress 2 Update Released",
-     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: Fixed the Adjust Unusual slider also affecting the smoke effect for cosmetics…"
-    },
-    "tr": {
-     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: “Olağandışı Ayarla” kaydırma çubuğunun kozmetik öğelerin duman efektini de etkilemesi sorunu giderildi…"
-    },
-    "es": {
-     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
-     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: Se ha corregido un error por el que el control deslizante «Ajustar inusual» también afectaba al efecto de humo de los objetos cosméticos…"
-    },
-    "pt": {
-     "baslik": "Lançamento da atualização do Team Fortress 2",
-     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: Corrigida a falha que fazia com que o controle deslizante “Ajustar Incomum” também afetasse o efeito de fumaça dos itens cosméticos…"
-    },
-    "de": {
-     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
-     "ozet": "Es wurde ein Update für Team Fortress 2 veröffentlicht. Das Update wird automatisch installiert, sobald du Team Fortress 2 neu startest. Zu den wichtigsten Änderungen gehören: Es wurde behoben, dass der Schieberegler „Unusual anpassen“ auch den Raucheffekt bei kosmetischen Gegenständen beeinflusste…"
-    },
-    "fr": {
-     "baslik": "Sortie de la mise à jour de Team Fortress 2",
-     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Parmi les principales modifications, on peut citer : correction d'un bug qui faisait que le curseur « Ajuster les effets inhabituels » affectait également l'effet de fumée des objets cosmétiques…"
-    },
-    "ru": {
-     "baslik": "Вышло обновление для Team Fortress 2",
-     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: исправлена ошибка, из-за которой ползунок «Настроить необычность» также влиял на эффект дыма для косметических предметов…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137115638",
-   "tur": "oyun",
-   "baslik": "Bu hafta sonu Steam'de Palworld'ü ücretsiz oynayın!",
-   "ozet": "Merhaba, Pal Tamers! Steam Ücretsiz Hafta Sonu başladı! 14 Aralık saat 10:00 PST’ye kadar oyunun tam sürümünü ücretsiz olarak oynayabilirsiniz. Palworld’ü denemek istiyorsanız, işte size fırsat! Zaten oynayanlar içinse, neden birkaç kişiyi davet etmiyorsunuz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137115638",
-   "tarih": 1796925677,
-   "kaynak": "Palworld",
-   "oyunId": 1623730,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/6912f19c43a95ff5fe514eedd35e68bf12335459/header.jpg?t=1795546914",
-   "diller": {
-    "en": {
-     "baslik": "Play Palworld for Free This Weekend on Steam!",
-     "ozet": "Hey, Pal Tamers! The Steam Free Weekend is here! You can play the full game for free until December 14 at 10 AM PST. If you've been wanting to try Palworld, now's your chance! And for those already playing, why not invite a few…"
-    },
-    "tr": {
-     "baslik": "Bu hafta sonu Steam'de Palworld'ü ücretsiz oynayın!",
-     "ozet": "Merhaba, Pal Tamers! Steam Ücretsiz Hafta Sonu başladı! 14 Aralık saat 10:00 PST’ye kadar oyunun tam sürümünü ücretsiz olarak oynayabilirsiniz. Palworld’ü denemek istiyorsanız, işte size fırsat! Zaten oynayanlar içinse, neden birkaç kişiyi davet etmiyorsunuz…"
-    },
-    "es": {
-     "baslik": "¡Juega gratis a Palworld este fin de semana en Steam!",
-     "ozet": "¡Hola, domadores de Pal! ¡Ya está aquí el fin de semana gratuito de Steam! Podéis jugar al juego completo de forma gratuita hasta el 14 de diciembre a las 10:00 a. m. (hora del Pacífico). Si lleváis tiempo queriendo probar Palworld, ¡ahora es vuestra oportunidad! Y para los que ya estáis jugando, ¿por qué no invitáis a unos cuantos…"
-    },
-    "pt": {
-     "baslik": "Jogue Palworld de graça neste fim de semana no Steam!",
-     "ozet": "E aí, domadores de Pal! Chegou o fim de semana gratuito no Steam! Vocês podem jogar o jogo completo de graça até 14 de dezembro, às 10h (horário do Pacífico). Se vocês estavam querendo experimentar o Palworld, agora é a hora! E para quem já está jogando, por que não convidar alguns…"
-    },
-    "de": {
-     "baslik": "Spielt „Palworld“ dieses Wochenende kostenlos auf Steam!",
-     "ozet": "Hey, Pal-Bändiger! Das kostenlose Steam-Wochenende ist da! Ihr könnt das komplette Spiel bis zum 14. Dezember um 10 Uhr PST kostenlos spielen. Wenn ihr Palworld schon immer mal ausprobieren wolltet, ist jetzt eure Chance! Und für alle, die bereits spielen: Warum ladet ihr nicht ein paar Freunde ein …"
-    },
-    "fr": {
-     "baslik": "Jouez gratuitement à Palworld ce week-end sur Steam !",
-     "ozet": "Salut, les « Pal Tamers » ! Le week-end gratuit sur Steam est là ! Vous pouvez jouer gratuitement à la version complète du jeu jusqu’au 14 décembre à 10 h (heure du Pacifique). Si vous aviez envie d’essayer Palworld, c’est le moment ou jamais ! Et pour ceux qui y jouent déjà, pourquoi ne pas inviter quelques…"
-    },
-    "ru": {
-     "baslik": "Играйте в Palworld бесплатно в эти выходные в Steam!",
-     "ozet": "Привет, «укротители питомцев»! Начался бесплатный уик-энд в Steam! Вы можете играть в полную версию игры бесплатно до 14 декабря в 10:00 по тихоокеанскому стандартному времени. Если вы давно хотели попробовать Palworld, сейчас у вас есть отличная возможность! А тем, кто уже играет, почему бы не пригласить нескольких…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137115390",
-   "tur": "oyun",
-   "baslik": "Borderlands 4 Haftalık Etkinlikler: 10-17 Aralık",
-   "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137115390",
-   "tarih": 1796922047,
-   "kaynak": "Borderlands 4",
-   "oyunId": 1285190,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45157740/c44b6c7d25c79887e8369eace3e9d23805b189c1.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Borderlands 4 Weekly Activities: December 10-17",
-     "ozet": "A new set of Weekly Activities (Weekly Big Encore Boss, Weekly Wildcard Mission, and the relocation of Maurice’s Black Market Vending Machine) is now live via a server-side update! As long as you're playing Borderlands 4 with an…"
-    },
-    "tr": {
-     "baslik": "Borderlands 4 Haftalık Etkinlikler: 10-17 Aralık",
-     "ozet": "Sunucu tarafında yapılan bir güncellemeyle yeni bir Haftalık Etkinlikler paketi (Haftalık Büyük Encore Boss, Haftalık Wildcard Görevi ve Maurice’in Kara Borsa Otomatının yerinin değiştirilmesi) artık yayında! Borderlands 4’ü bir… ile oynadığınız sürece…"
-    },
-    "es": {
-     "baslik": "Actividades semanales de Borderlands 4: del 10 al 17 de diciembre",
-     "ozet": "¡Ya está disponible un nuevo conjunto de actividades semanales (el jefe semanal «Big Encore», la misión semanal «Wildcard» y el cambio de ubicación de la máquina expendedora del mercado negro de Maurice) gracias a una actualización del servidor! Siempre que juegues a Borderlands 4 con un…"
-    },
-    "pt": {
-     "baslik": "Atividades semanais de Borderlands 4: 10 a 17 de dezembro",
-     "ozet": "Um novo conjunto de Atividades Semanais (Chefe Extra Semanal, Missão Curinga Semanal e a mudança de local da Máquina de Venda do Mercado Negro do Maurice) já está disponível por meio de uma atualização do servidor! Desde que você esteja jogando Borderlands 4 com um…"
-    },
-    "de": {
-     "baslik": "Wöchentliche Aktivitäten in Borderlands 4: 10. bis 17. Dezember",
-     "ozet": "Eine neue Reihe wöchentlicher Aktivitäten (wöchentlicher „Big Encore“-Boss, wöchentliche „Wildcard“-Mission und die Verlegung von Maurices Schwarzmarkt-Automaten) ist nun über ein serverseitiges Update verfügbar! Solange ihr „Borderlands 4“ mit einem…"
-    },
-    "fr": {
-     "baslik": "Activités hebdomadaires de Borderlands 4 : du 10 au 17 décembre",
-     "ozet": "Une nouvelle série d’activités hebdomadaires (le grand boss hebdomadaire, la mission joker hebdomadaire et le déplacement du distributeur automatique du marché noir de Maurice) est désormais disponible grâce à une mise à jour côté serveur ! Tant que vous jouez à Borderlands 4 avec un…"
-    },
-    "ru": {
-     "baslik": "Еженедельные задания в Borderlands 4: 10–17 декабря",
-     "ozet": "Благодаря обновлению на стороне сервера доступен новый набор еженедельных заданий (еженедельный босс «Big Encore», еженедельное задание «Wildcard» и перемещение автомата «Черный рынок» Мориса)! Если вы играете в Borderlands 4 с…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137115266",
-   "tur": "oyun",
-   "baslik": "Warhammer 40.000: Dawn of War IV – Yama 1",
-   "ozet": "Komutanlar, küresel lansmanımızın üzerinden bir hafta geçti ve sizlere sürekli desteğiniz ve geri bildirimleriniz için teşekkür etmek istiyoruz. Topluluğumuzu dikkatle dinliyor ve deneyiminizi iyileştirmek için çeşitli iyileştirmeler üzerinde çalışıyoruz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137115266",
-   "tarih": 1796920008,
-   "kaynak": "Warhammer 40,000: Dawn of War IV",
-   "oyunId": 2272360,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1796317720",
-   "diller": {
-    "en": {
-     "baslik": "Warhammer 40,000: Dawn of War IV – Patch 1",
-     "ozet": "Commanders, it's been a week since our global launch, and we'd like to thank you for your continued support and feedback. We've been listening closely to the community and working on a range of improvements to enhance your…"
-    },
-    "tr": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Yama 1",
-     "ozet": "Komutanlar, küresel lansmanımızın üzerinden bir hafta geçti ve sizlere sürekli desteğiniz ve geri bildirimleriniz için teşekkür etmek istiyoruz. Topluluğumuzu dikkatle dinliyor ve deneyiminizi iyileştirmek için çeşitli iyileştirmeler üzerinde çalışıyoruz…"
-    },
-    "es": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Parche 1",
-     "ozet": "Comandantes, ha pasado una semana desde nuestro lanzamiento mundial y nos gustaría daros las gracias por vuestro apoyo constante y vuestros comentarios. Hemos estado escuchando atentamente a la comunidad y trabajando en una serie de mejoras para potenciar vuestra…"
-    },
-    "pt": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Atualização 1",
-     "ozet": "Comandantes, já faz uma semana desde o nosso lançamento global, e gostaríamos de agradecer a vocês pelo apoio e pelos comentários contínuos. Temos ouvido atentamente a comunidade e trabalhado em uma série de melhorias para aprimorar a sua…"
-    },
-    "de": {
-     "baslik": "Warhammer 40.000: Dawn of War IV – Patch 1",
-     "ozet": "Liebe Kommandanten, seit unserem weltweiten Start ist nun eine Woche vergangen, und wir möchten uns bei euch für eure anhaltende Unterstützung und euer Feedback bedanken. Wir haben der Community aufmerksam zugehört und an einer Reihe von Verbesserungen gearbeitet, um euer…"
-    },
-    "fr": {
-     "baslik": "Warhammer 40 000 : Dawn of War IV – Mise à jour n° 1",
-     "ozet": "Chers commandants, cela fait une semaine que nous avons lancé le jeu à l'échelle mondiale, et nous tenons à vous remercier pour votre soutien indéfectible et vos commentaires. Nous avons écouté attentivement la communauté et travaillé sur toute une série d'améliorations visant à optimiser votre…"
-    },
-    "ru": {
-     "baslik": "Warhammer 40,000: Dawn of War IV — Патч 1",
-     "ozet": "Командиры, прошла уже неделя с момента нашего глобального запуска, и мы хотели бы поблагодарить вас за постоянную поддержку и отзывы. Мы внимательно прислушиваемся к мнению сообщества и работаем над целым рядом улучшений, чтобы сделать вашу…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137115143",
-   "tur": "oyun",
-   "baslik": "2.61.0.69 Sürüm Güncellemesi ve Sunucu Güncellemesi",
-   "ozet": "Mekanlar ve Görevler: Havaalanlarındaki durdurma halatlarının yakınındaki sarı daire işaretlerinin kaybolmasına neden olan bir hata düzeltildi. Diğer: Bazen fare ve klavyeden gelen komutların gecikmesine neden olan bir hata düzeltildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137115143",
-   "tarih": 1796918387,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/0334a6d8e525fab902083906cd8708627144d881.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Update 2.61.0.69 and a Server Update",
-     "ozet": "Locations and Missions A bug that caused the yellow circle markings near the arresting cables on the airfields to disappear has been fixed. Other A bug that sometimes caused an input from mouse and keyboard to lag has been fixed…"
-    },
-    "tr": {
-     "baslik": "2.61.0.69 Sürüm Güncellemesi ve Sunucu Güncellemesi",
-     "ozet": "Mekanlar ve Görevler: Havaalanlarındaki durdurma halatlarının yakınındaki sarı daire işaretlerinin kaybolmasına neden olan bir hata düzeltildi. Diğer: Bazen fare ve klavyeden gelen komutların gecikmesine neden olan bir hata düzeltildi…"
-    },
-    "es": {
-     "baslik": "Actualización 2.61.0.69 y una actualización del servidor",
-     "ozet": "Ubicaciones y misiones: Se ha corregido un error que provocaba que desaparecieran las marcas circulares amarillas situadas cerca de los cables de frenado en los aeródromos. Otros: Se ha corregido un error que, en ocasiones, provocaba un retraso en la respuesta del ratón y el teclado…"
-    },
-    "pt": {
-     "baslik": "Atualização 2.61.0.69 e uma atualização do servidor",
-     "ozet": "Locais e Missões: Foi corrigido um bug que fazia com que as marcações em círculo amarelo próximas aos cabos de travamento nos aeródromos desaparecessem. Outros: Foi corrigido um bug que, às vezes, causava atrasos na resposta do mouse e do teclado…"
-    },
-    "de": {
-     "baslik": "Update 2.61.0.69 und ein Server-Update",
-     "ozet": "Orte und Missionen Ein Fehler, der dazu führte, dass die gelben Kreismarkierungen in der Nähe der Fangseile auf den Flugplätzen verschwanden, wurde behoben. Sonstiges Ein Fehler, der manchmal zu Verzögerungen bei der Eingabe über Maus und Tastatur führte, wurde behoben…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 2.61.0.69 et mise à jour du serveur",
-     "ozet": "Lieux et missions : un bug qui provoquait la disparition des cercles jaunes près des câbles d'arrêt sur les aérodromes a été corrigé. Autres : un bug qui entraînait parfois un décalage dans la réponse de la souris et du clavier a été corrigé…"
-    },
-    "ru": {
-     "baslik": "Обновление 2.61.0.69 и обновление сервера",
-     "ozet": "Локации и миссии: устранена ошибка, из-за которой исчезали желтые кружки возле тормозных тросов на аэродромах. Прочее: устранена ошибка, из-за которой иногда возникала задержка при вводе данных с помощью мыши и клавиатуры…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137114972",
-   "tur": "oyun",
-   "baslik": "EA SPORTS FC 27, sürüm 1.3.1",
-   "ozet": "EA SPORTS FC 27 sürüm 1.3.1 yakında yayınlanacak ve aşağıdaki güncellemeleri içerecek. Genel, Ses ve Görsel alanlarında aşağıdaki değişiklikler yapıldı: Bazı yorum sesleri güncellendi. Aşağıdaki sorunlar giderildi: Çeşitli kararlılık sorunları giderildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114972",
-   "tarih": 1796915940,
-   "kaynak": "EA SPORTS FC 27",
-   "oyunId": 4080220,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1793610006",
-   "diller": {
-    "en": {
-     "baslik": "EA SPORTS FC 27 version 1.3.1",
-     "ozet": "EA SPORTS FC 27 version 1.3.1 will be live soon and includes the updates below. General, Audio, and Visual Made the following changes: Updated some commentary audio. Addressed the following issues: Addressed various stability…"
-    },
-    "tr": {
-     "baslik": "EA SPORTS FC 27, sürüm 1.3.1",
-     "ozet": "EA SPORTS FC 27 sürüm 1.3.1 yakında yayınlanacak ve aşağıdaki güncellemeleri içerecek. Genel, Ses ve Görsel alanlarında aşağıdaki değişiklikler yapıldı: Bazı yorum sesleri güncellendi. Aşağıdaki sorunlar giderildi: Çeşitli kararlılık sorunları giderildi…"
-    },
-    "es": {
-     "baslik": "EA SPORTS FC 27, versión 1.3.1",
-     "ozet": "EA SPORTS FC 27, versión 1.3.1, estará disponible en breve e incluye las actualizaciones que se indican a continuación. General, Audio y Gráficos: se han realizado los siguientes cambios: se ha actualizado parte del audio de los comentarios. Se han solucionado los siguientes problemas: se han solucionado diversos problemas de estabilidad…"
-    },
-    "pt": {
-     "baslik": "EA SPORTS FC 27, versão 1.3.1",
-     "ozet": "O EA SPORTS FC 27, versão 1.3.1, estará disponível em breve e inclui as atualizações abaixo. Geral, Áudio e Visual: Foram feitas as seguintes alterações: Atualização de alguns trechos do áudio dos comentários. Foram corrigidos os seguintes problemas: Corrigidos vários problemas de estabilidade…"
-    },
-    "de": {
-     "baslik": "EA SPORTS FC 27, Version 1.3.1",
-     "ozet": "EA SPORTS FC 27, Version 1.3.1, wird in Kürze verfügbar sein und enthält die folgenden Updates. Allgemein, Audio und Grafik: Es wurden folgende Änderungen vorgenommen: Einige Kommentaraufnahmen wurden aktualisiert. Folgende Probleme wurden behoben: Verschiedene Stabilitätsprobleme wurden behoben…"
-    },
-    "fr": {
-     "baslik": "EA SPORTS FC 27, version 1.3.1",
-     "ozet": "EA SPORTS FC 27, version 1.3.1, sera bientôt disponible et inclura les mises à jour ci-dessous. Modifications générales, audio et visuelles : Mise à jour de certains commentaires audio. Correction des problèmes suivants : Correction de divers problèmes de stabilité…"
-    },
-    "ru": {
-     "baslik": "EA SPORTS FC 27, версия 1.3.1",
-     "ozet": "В ближайшее время выйдет версия 1.3.1 игры EA SPORTS FC 27, в которую включены перечисленные ниже обновления. Общие изменения, аудио и графика: внесены следующие изменения: обновлены некоторые аудиокомментарии. Устранены следующие проблемы: устранены различные проблемы со стабильностью…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137114877",
-   "tur": "oyun",
-   "baslik": "Spectre 35 Güncellemesinde Yeni Mekanlar ve Sergi Merkezi!",
-   "ozet": "Bugün, “Ground Battles” için “Christmas Cologne”, bir Sergi Merkezi, kış temalı bir test sürüşü ve “Nuclear Escalation” için “Northern Islands”a bir göz atacağız! Christmas Cologne: İşte “Ground Battles” için yeni “Christmas Cologne” mekanı…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114877",
-   "tarih": 1796914833,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "New Locations and the Exhibition Center in the Spectre 35 Update!",
-     "ozet": "Today we’re taking a look at Christmas Cologne for Ground Battles, an Exhibition Center, a winter-themed test drive, and Northern Islands for Nuclear Escalation! Christmas Cologne Meet the new Christmas Cologne location for…"
-    },
-    "tr": {
-     "baslik": "Spectre 35 Güncellemesinde Yeni Mekanlar ve Sergi Merkezi!",
-     "ozet": "Bugün, “Ground Battles” için “Christmas Cologne”, bir Sergi Merkezi, kış temalı bir test sürüşü ve “Nuclear Escalation” için “Northern Islands”a bir göz atacağız! Christmas Cologne: İşte “Ground Battles” için yeni “Christmas Cologne” mekanı…"
-    },
-    "es": {
-     "baslik": "¡Nuevas ubicaciones y el centro de exposiciones en la actualización Spectre 35!",
-     "ozet": "Hoy echamos un vistazo a «Christmas Cologne» para «Ground Battles», un centro de exposiciones, una prueba de conducción con temática invernal y «Northern Islands» para «Nuclear Escalation». «Christmas Cologne»: descubre la nueva ubicación de «Christmas Cologne» para…"
-    },
-    "pt": {
-     "baslik": "Novos locais e o Centro de Exposições na atualização Spectre 35!",
-     "ozet": "Hoje vamos dar uma olhada em “Colônia de Natal” para “Batalhas Terrestres”, um Centro de Exposições, um test drive com tema de inverno e “Ilhas do Norte” para “Escalada Nuclear”! Colônia de Natal: Conheça o novo cenário “Colônia de Natal” para…"
-    },
-    "de": {
-     "baslik": "Neue Orte und das Ausstellungszentrum im „Spectre 35“-Update!",
-     "ozet": "Heute werfen wir einen Blick auf „Weihnachts-Köln“ für „Ground Battles“, ein Ausstellungszentrum, eine Testfahrt im Winter-Look und „Northern Islands“ für „Nuclear Escalation“! Weihnachts-Köln: Lernt den neuen Schauplatz „Weihnachts-Köln“ kennen für…"
-    },
-    "fr": {
-     "baslik": "De nouveaux lieux et le centre d'exposition dans la mise à jour Spectre 35 !",
-     "ozet": "Aujourd’hui, nous allons découvrir « Cologne de Noël » pour « Ground Battles », un centre d’exposition, un essai routier sur le thème de l’hiver, ainsi que « Northern Islands » pour « Nuclear Escalation » ! Cologne de Noël : découvrez le nouveau décor « Cologne de Noël » pour…"
-    },
-    "ru": {
-     "baslik": "Новые локации и выставочный центр в обновлении «Spectre 35»!",
-     "ozet": "Сегодня мы рассмотрим «Рождественский Кельн» для режима «Наземные сражения», выставочный центр, тест-драйв в зимней тематике, а также «Северные острова» для режима «Ядерная эскалация»! «Рождественский Кельн» — познакомьтесь с новой локацией «Рождественский Кельн» для…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851729137114810",
-   "tur": "oyun",
-   "baslik": "12/10 (Perşembe) Güncelleme Sonrası Bilinen Sorunlar",
-   "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. 10 Aralık (Perşembe) güncellemesinin ardından aşağıdaki sorunlar tespit edilmiştir. 1. World Arena’da oyuncuların diğer sunuculardan gelen oyuncularla eşleştiriliyor gibi görünmesi → Bu rakipler World Arena…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114810",
-   "tarih": 1796913743,
-   "kaynak": "Epic Seven",
-   "oyunId": 5019180,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46265574/c12c5a826c073182fc8b14e638fb475a34ba7320.jpg",
-   "diller": {
-    "en": {
-     "baslik": "12/10 (Thu) Known Issues Following the Update",
-     "ozet": "Hello, Heirs. This is GM Dominiel. The following issues have been identified following the 12/10 (Thu) update. 1. Players appearing to be matched with players from other servers in World Arena → These opponents are World Arena…"
-    },
-    "tr": {
-     "baslik": "12/10 (Perşembe) Güncelleme Sonrası Bilinen Sorunlar",
-     "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. 10 Aralık (Perşembe) güncellemesinin ardından aşağıdaki sorunlar tespit edilmiştir. 1. World Arena’da oyuncuların diğer sunuculardan gelen oyuncularla eşleştiriliyor gibi görünmesi → Bu rakipler World Arena…"
-    },
-    "es": {
-     "baslik": "10 de diciembre (jueves) Problemas conocidos tras la actualización",
-     "ozet": "Hola, Herederos. Soy GM Dominiel. Se han detectado los siguientes problemas tras la actualización del jueves 10 de diciembre. 1. Los jugadores parecen estar siendo emparejados con jugadores de otros servidores en la Arena Mundial → Estos oponentes son de la Arena Mundial…"
-    },
-    "pt": {
-     "baslik": "10/12 (qui) Problemas conhecidos após a atualização",
-     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. Os seguintes problemas foram identificados após a atualização de 10/12 (qui). 1. Jogadores que parecem estar sendo emparelhados com jogadores de outros servidores na Arena Mundial → Esses adversários são da Arena Mundial…"
-    },
-    "de": {
-     "baslik": "10.12. (Do) Bekannte Probleme nach dem Update",
-     "ozet": "Hallo, Erben. Hier spricht GM Dominiel. Nach dem Update vom 10.12. (Do) wurden die folgenden Probleme festgestellt. 1. Spieler werden in der World Arena scheinbar mit Spielern von anderen Servern zusammengebracht → Diese Gegner sind World Arena…"
-    },
-    "fr": {
-     "baslik": "10/12 (jeu.) Problèmes connus suite à la mise à jour",
-     "ozet": "Bonjour à tous, chers héritiers. Ici GM Dominiel. Les problèmes suivants ont été identifiés à la suite de la mise à jour du jeudi 10 décembre. 1. Des joueurs semblent être appariés à des joueurs d’autres serveurs dans l’Arène mondiale → Ces adversaires proviennent de l’Arène mondiale…"
-    },
-    "ru": {
-     "baslik": "10 декабря (четв.) Известные проблемы после обновления",
-     "ozet": "Здравствуйте, Наследники. Это GM Dominiel. После обновления 10 декабря (четверг) были выявлены следующие проблемы. 1. Игроки, которые, по-видимому, сопоставляются с игроками с других серверов в «Мировой арене» → Эти соперники — участники «Мировой арены»…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137114405",
-   "tur": "oyun",
-   "baslik": "Sıcak Bir Kış Geliyor ve Sezon Ortası Denge Ayarlamaları",
-   "ozet": "Merhaba, oyuncular: 10 Aralık’ta, hizmet kesintisi olmadan bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114405",
-   "tarih": 1796907647,
-   "kaynak": "Delta Force",
-   "oyunId": 2507950,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/d87680535d06cf05638d6ecc4247cb107a64737c.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Cozy Winter Is Coming & Mid-Season Balance Adjustments",
-     "ozet": "Hello, operators: We'll be rolling out an update on 12/10 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the…"
-    },
-    "tr": {
-     "baslik": "Sıcak Bir Kış Geliyor ve Sezon Ortası Denge Ayarlamaları",
-     "ozet": "Merhaba, oyuncular: 10 Aralık’ta, hizmet kesintisi olmadan bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…"
-    },
-    "es": {
-     "baslik": "Se acerca un invierno acogedor y ajustes de equilibrio a mitad de temporada",
-     "ozet": "Hola, operadores: El 10 de diciembre lanzaremos una actualización sin interrupciones en el servicio. La jugabilidad y el emparejamiento no se verán afectados durante la actualización. Si experimentáis algún problema tras la actualización, reiniciad el juego para completar el…"
-    },
-    "pt": {
-     "baslik": "O inverno aconchegante está chegando e os ajustes de equilíbrio no meio da temporada",
-     "ozet": "Olá, jogadores: Estaremos lançando uma atualização no dia 10/12, sem interrupção no serviço. A jogabilidade e o emparelhamento não serão afetados durante a atualização. Se você encontrar algum problema após a atualização, reinicie o jogo para concluir o…"
-    },
-    "de": {
-     "baslik": "„Cozy Winter Is Coming“ & Anpassungen der Bilanz zur Saisonmitte",
-     "ozet": "Hallo, liebe Spieler: Am 10.12. werden wir ein Update ohne Ausfallzeiten bereitstellen. Das Gameplay und das Matchmaking werden während des Updates nicht beeinträchtigt. Sollten nach dem Update Probleme auftreten, startet das Spiel bitte neu, um den Vorgang abzuschließen…"
-    },
-    "fr": {
-     "baslik": "« Un hiver douillet s'annonce » et ajustements de l'équilibre en milieu de saison",
-     "ozet": "Bonjour à tous les opérateurs : nous allons déployer une mise à jour le 10 décembre sans interruption de service. Le gameplay et le matchmaking ne seront pas affectés pendant la mise à jour. Si vous rencontrez des problèmes après la mise à jour, veuillez redémarrer le jeu pour terminer la…"
-    },
-    "ru": {
-     "baslik": "«Уютная зима» приближается и корректировки баланса в середине сезона",
-     "ozet": "Здравствуйте, игроки! 10 декабря мы проведем обновление без остановки серверов. Обновление не повлияет на игровой процесс и подбор игроков. Если после обновления у вас возникнут какие-либо проблемы, пожалуйста, перезапустите игру, чтобы завершить…"
     }
    },
    "ceviri": true
