@@ -29,6 +29,7 @@ import kanit  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
+import rekabetci as R  # noqa: E402
 import gorunen_ad  # noqa: E402
 import steam_dikey  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
@@ -292,6 +293,9 @@ def main(cikti=None):
     steam_bilgi = steam_ek.bilgiler()
     # Steam kullanıcı etiketleri (benzer oyun önerileri; motor/steam_etiket.py, data/steam_etiket.json)
     steam_etiketleri = steam_etiket.etiketler()
+    # 0.10.5+: rekabetçi oyunlar (akıllı hedef 144 FPS; motor/rekabetci.py, data/rekabetci.json)
+    tum_etiket_anahtarlari = steam_etiket.tum_anahtarlar()
+    rekabet_listesi = R.oku()
     # Gerçek dikey kapak adresi, yalnız varsayılan library_600x900.jpg adresinden farklıysa (motor/steam_dikey.py)
     dikey_adresler = steam_dikey.adresler()
 
@@ -373,6 +377,9 @@ def main(cikti=None):
         etk = steam_etiket.secilen(g['etiket']) if g.get('etiket') else steam_etiketleri.get(str(g['appid']))
         if etk:
             out[-1]['etiket'] = etk
+        if R.rekabetci_mi(g['appid'], set(etk or ()) | tum_etiket_anahtarlari.get(str(g['appid']), set()),
+                          rekabet_listesi):
+            out[-1]['rekabetci'] = True   # 0.10.5+: isteğe bağlı; eski sürümler okumaz
         if dikey_adresler.get(str(g['appid'])):
             out[-1]['dikey'] = dikey_adresler[str(g['appid'])]
         elif g['appid'] < 0 and str(out[-1].get('kapakUrl') or '').startswith(steam_dikey.IGDB_KAPAK):

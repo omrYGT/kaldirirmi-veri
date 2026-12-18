@@ -161,6 +161,19 @@ def guncelle(appidler, bugun, indir=None, yol=ONBELLEK, bekle=time.sleep, saat=t
     return sonuc
 
 
+def tum_anahtarlar(yol=ONBELLEK):
+    """rekabetci.py için: {"appid": {önbellekteki ilk SAKLANAN etiketin anahtarı}} (kara liste uygulanmaz:
+    "competitive", "e_sports" de sayılır)."""
+    sonuc = {}
+    for a, k in oku(yol)["oyunlar"].items():
+        if isinstance(k, dict) and isinstance(k.get("etiket"), list):
+            s = {anahtar(x) for x in k["etiket"][:SAKLANAN] if isinstance(x, str)}
+            s.discard("")
+            if s:
+                sonuc[a] = s
+    return sonuc
+
+
 def etiketler(yol=ONBELLEK):
     """uygulama_verisi.py için: {"appid": ["fps", "shooter", ...]} (boş olanlar yazılmaz)."""
     sonuc = {}

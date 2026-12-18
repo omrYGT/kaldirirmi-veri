@@ -1,0 +1,39 @@
+{
+ "_aciklama": "Rekabetçi oyunlar (uygulama 0.10.5+ 'akıllı hedef': rekabetçi oyunda hedef 144, diğerlerinde 60 FPS). Kural motor/rekabetci.py'de: Steam etiketlerinde 'competitive' ya da 'e_sports' VE FPS / MOBA / dövüş / yarış / hero-arena shooter / battle royale / taktik nişancı türü. 'ekle' etiketi olmayan ya da eksik oyunları ekler, 'cikar' kurala uyup rekabetçi olmayanları çıkarır (ikisi de her zaman kazanır). 'kilit_belirsiz': FPS kilidi PCGamingWiki'den doğrulanamayan dövüş oyunları; akıllı hedefte 60 kalsın diye rekabetçi yazılmaz. Anahtar: Steam appid (elle eklenen oyunlarda negatif id).",
+ "ekle": {
+  "2357570": "Overwatch 2",
+  "1172470": "Apex Legends",
+  "1938090": "Call of Duty: Warzone",
+  "2933620": "Call of Duty: Black Ops 6",
+  "3606480": "Call of Duty: Black Ops 7",
+  "2807960": "Battlefield 6",
+  "1517290": "Battlefield 2042",
+  "2073850": "THE FINALS",
+  "2507950": "Delta Force",
+  "444090": "Paladins",
+  "-11": "Minecraft: Java Edition 1.8.9 (PvP)",
+  "1237970": "Titanfall 2",
+  "1203220": "NARAKA: BLADEPOINT",
+  "2073620": "Arena Breakout: Infinite",
+  "714210": "Zula",
+  "3059520": "F1 25"
+ },
+ "cikar": {
+  "500": "Left 4 Dead",
+  "4813930": "MOBA Manager",
+  "1046930": "Dota Underlords",
+  "1289670": "EA Play",
+  "555160": "Pavlov (VR)",
+  "1262560": "Need for Speed Most Wanted",
+  "207140": "SpeedRunners",
+  "681280": "Descenders",
+  "759740": "RIDE 3",
+  "1085660": "Destiny 2",
+  "444200": "World of Tanks Blitz",
+  "763710": "River City Melee Mach!!",
+  "204300": "Awesomenauts"
+ },
+ "kilit_belirsiz": {
+  "1790600": "DRAGON BALL: Sparking! ZERO (PCGW: varsayılan 60 FPS, 120 FPS 'hackable'; data/fps_kilidi.json 'haric')"
+ }
+}
