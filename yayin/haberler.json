@@ -3,6 +3,96 @@
  "tarih": "2026-12-18",
  "haberler": [
   {
+   "id": "steam-1852363463736765",
+   "tur": "oyun",
+   "baslik": "Finale kaldık!",
+   "ozet": "Adaylıklarınız sayesinde ROB RUN, Steam Awards 2026’da “Tarif Edilemez” kategorisinde finalist oldu. Polisler, haydutlar, siviller ve hiçbir kaçışın planlandığı gibi gitmediği bir şehir — açıkçası, bunu hiç tarif edemedik…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463736765",
+   "tarih": 1797594884,
+   "kaynak": "ROB RUN",
+   "oyunId": 4262460,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46131078/81e32da09e80b65aa61d9ca621ca3697a9a7d9ff.jpg",
+   "diller": {
+    "en": {
+     "baslik": "We made the finals!",
+     "ozet": "Thanks to your nominations, ROB RUN is a finalist in the Steam Awards 2026 in the \" Defies Description\" category. Cops, bandits, civilians, and a city where no run goes as planned — honestly, we've never managed to describe it in…"
+    },
+    "tr": {
+     "baslik": "Finale kaldık!",
+     "ozet": "Adaylıklarınız sayesinde ROB RUN, Steam Awards 2026’da “Tarif Edilemez” kategorisinde finalist oldu. Polisler, haydutlar, siviller ve hiçbir kaçışın planlandığı gibi gitmediği bir şehir — açıkçası, bunu hiç tarif edemedik…"
+    },
+    "es": {
+     "baslik": "¡Hemos llegado a la final!",
+     "ozet": "Gracias a vuestras nominaciones, ROB RUN es finalista en los Steam Awards 2026 en la categoría «Indescriptible». Policías, bandidos, civiles y una ciudad en la que ninguna huida sale según lo previsto… Sinceramente, nunca hemos conseguido describirlo en…"
+    },
+    "pt": {
+     "baslik": "Chegamos à final!",
+     "ozet": "Graças às suas indicações, ROB RUN está entre os finalistas do Steam Awards 2026 na categoria “Defies Description”. Policiais, bandidos, civis e uma cidade onde nenhuma corrida sai como planejado — sinceramente, nunca conseguimos descrevê-la em…"
+    },
+    "de": {
+     "baslik": "Wir haben es ins Finale geschafft!",
+     "ozet": "Dank eurer Nominierungen ist ROB RUN Finalist bei den Steam Awards 2026 in der Kategorie „Defies Description“. Polizisten, Banditen, Zivilisten und eine Stadt, in der kein Lauf so verläuft, wie geplant – ehrlich gesagt, wir haben es noch nie geschafft, das in …"
+    },
+    "fr": {
+     "baslik": "On est en finale !",
+     "ozet": "Grâce à vos votes, ROB RUN figure parmi les finalistes des Steam Awards 2026 dans la catégorie « Indescriptible ». Des flics, des bandits, des civils et une ville où aucune course ne se déroule comme prévu… Honnêtement, on n’a jamais réussi à la décrire en…"
+    },
+    "ru": {
+     "baslik": "Мы вышли в финал!",
+     "ozet": "Благодаря вашим номинациям игра ROB RUN вошла в число финалистов премии Steam Awards 2026 в номинации «Неподдающееся описанию». Полицейские, бандиты, мирные жители и город, где ни одна погоня не проходит так, как запланировано — честно говоря, нам так и не удалось описать это в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463736590",
+   "tur": "oyun",
+   "baslik": "War Thunder’da Bayram Hediyeleri ve Kampanyalar!",
+   "ozet": "Kış tatili kutlamaları başladı, gelin eğlenceye katılın! “Yılbaşı Aksiyon Filmi” etkinliğinde süslemeler, çıkartmalar ve dört araç sizi bekliyor. Artık oyun içinde harika ekipmanları yarı fiyatına edinebilirsiniz ve bunlar…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463736590",
+   "tarih": 1797591929,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/aad586d1dd89ff57922aeb52adbdfc3a66e27118.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Festive Gifts and Promotions in War Thunder!",
+     "ozet": "The winter holiday celebrations are underway, so come join the fun! Decorations, decals, and four vehicles await you in the New Year’s Action Movie event. You can now pick up some awesome hardware in-game at half price, and it’s…"
+    },
+    "tr": {
+     "baslik": "War Thunder’da Bayram Hediyeleri ve Kampanyalar!",
+     "ozet": "Kış tatili kutlamaları başladı, gelin eğlenceye katılın! “Yılbaşı Aksiyon Filmi” etkinliğinde süslemeler, çıkartmalar ve dört araç sizi bekliyor. Artık oyun içinde harika ekipmanları yarı fiyatına edinebilirsiniz ve bunlar…"
+    },
+    "es": {
+     "baslik": "¡Regalos y promociones navideñas en War Thunder!",
+     "ozet": "Las celebraciones de las fiestas de invierno ya están en marcha, ¡así que ven a unirte a la diversión! Te esperan decoraciones, pegatinas y cuatro vehículos en el evento «Película de acción de Año Nuevo». Ahora puedes hacerte con algunos vehículos increíbles en el juego a mitad de precio, y son…"
+    },
+    "pt": {
+     "baslik": "Presentes e promoções festivas no War Thunder!",
+     "ozet": "As comemorações das festas de fim de ano já começaram, então venha se divertir! Decorações, adesivos e quatro veículos esperam por você no evento “Filme de Ação de Ano Novo”. Agora você pode adquirir equipamentos incríveis no jogo pela metade do preço, e são…"
+    },
+    "de": {
+     "baslik": "Festliche Geschenke und Aktionen in War Thunder!",
+     "ozet": "Die Winterfeiertage sind in vollem Gange – also macht mit! Im Event „Neujahrs-Actionfilm“ erwarten euch Dekorationen, Aufkleber und vier Fahrzeuge. Ihr könnt euch jetzt im Spiel tolle Ausrüstung zum halben Preis sichern, und zwar…"
+    },
+    "fr": {
+     "baslik": "Cadeaux et promotions de fin d'année dans War Thunder !",
+     "ozet": "Les festivités des fêtes de fin d'année battent leur plein, alors venez vous amuser avec nous ! Des décorations, des autocollants et quatre véhicules vous attendent dans l'événement « Film d'action du Nouvel An ». Vous pouvez désormais vous procurer du super matériel en jeu à moitié prix, et c'est…"
+    },
+    "ru": {
+     "baslik": "Праздничные подарки и акции в War Thunder!",
+     "ozet": "Празднование зимних праздников в самом разгаре, так что присоединяйтесь к веселью! В рамках события «Новогодний боевик» вас ждут украшения, наклейки и четыре транспортных средства. Теперь вы можете приобрести в игре классную технику за полцены, и это…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463736397",
    "tur": "oyun",
    "baslik": "2026 Steam Ödülleri'nde Phantom Blade Zero'ya oy verin",
@@ -5310,95 +5400,6 @@
     }
    },
    "ceviri": true
-  },
-  {
-   "id": "steam-1851729137114402",
-   "tur": "oyun",
-   "baslik": "Yok Etmenin Kanatları: 8.0.1",
-   "ozet": "Kaptan Morris, Marfark’ta “Yönetilen Demokrasi”nin zorlukla yeniden tesis edildiğini bildirmek üzere buraya geldi; ancak Vernen Wells ve Bekvam III’teki mega şehirlerimiz hâlâ alevler içinde! Otomaton donanmasının kuşatması altındaki vatandaşlar, Helldivers’ı çağırıyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114402",
-   "tarih": 1796907643,
-   "kaynak": "HELLDIVERS 2",
-   "oyunId": 553850,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/44156989/84ffb3f2799483e92363675ffa55580df4f239f0.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Wings of Annihilation: 8.0.1",
-     "ozet": "Release Captain Morris here to report that Managed Democracy is tenuously restored on Marfark but our megacities on Vernen Wells and Bekvam III still burn! Citizens under siege by the Automaton armada call for the Helldivers…"
-    },
-    "tr": {
-     "baslik": "Yok Etmenin Kanatları: 8.0.1",
-     "ozet": "Kaptan Morris, Marfark’ta “Yönetilen Demokrasi”nin zorlukla yeniden tesis edildiğini bildirmek üzere buraya geldi; ancak Vernen Wells ve Bekvam III’teki mega şehirlerimiz hâlâ alevler içinde! Otomaton donanmasının kuşatması altındaki vatandaşlar, Helldivers’ı çağırıyor…"
-    },
-    "es": {
-     "baslik": "Alas de la Aniquilación: 8.0.1",
-     "ozet": "El capitán Morris se pone en contacto para informar de que la «democracia controlada» se ha restablecido de forma precaria en Marfark, ¡pero nuestras megaciudades de Vernen Wells y Bekvam III siguen en llamas! Los ciudadanos, sitiados por la armada de autómatas, piden la ayuda de los Helldivers…"
-    },
-    "pt": {
-     "baslik": "Asas da Aniquilação: 8.0.1",
-     "ozet": "O Capitão Morris entra em contato para informar que a Democracia Controlada foi restaurada de forma precária em Marfark, mas nossas megacidades em Vernen Wells e Bekvam III ainda estão em chamas! Os cidadãos sitiados pela armada dos Autômatos clamam pela ajuda dos Helldivers…"
-    },
-    "de": {
-     "baslik": "Wings of Annihilation: 8.0.1",
-     "ozet": "Captain Morris meldet sich hier, um zu berichten, dass die „Managed Democracy“ auf Marfark zwar notdürftig wiederhergestellt wurde, unsere Megastädte auf Vernen Wells und Bekvam III jedoch weiterhin in Flammen stehen! Die Bürger, die von der Automaton-Armada belagert werden, rufen nach den Helldivers…"
-    },
-    "fr": {
-     "baslik": "Wings of Annihilation : 8.0.1",
-     "ozet": "Le capitaine Morris intervient ici pour signaler que la « démocratie contrôlée » a été rétablie de justesse sur Marfark, mais que nos mégapoles de Vernen Wells et Bekvam III sont toujours en proie aux flammes ! Les citoyens assiégés par l’armada des Automates appellent à l’aide les Helldivers…"
-    },
-    "ru": {
-     "baslik": "«Крылья уничтожения»: 8.0.1",
-     "ozet": "Капитан Моррис сообщает, что на Марфарке «Управляемая демократия» с трудом восстановлена, но наши мегаполисы на Вернен-Уэллс и Беквам III по-прежнему горят! Граждане, осажденные армадой автоматонов, взывают к «Хеллдайверам»…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137114246",
-   "tur": "oyun",
-   "baslik": "Ön sipariş: VBCI/T40",
-   "ozet": "Bugün, 40 mm top ve “ateşle ve unut” füzeleriyle donatılmış VBCI Mark II IFV prototipi için ön siparişler başladı! VBCI/T40 Ön Sipariş - VBCI/T40 Paketi Steam üzerinden Gaijin Store’a ulaşmak için oyun içi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114246",
-   "tarih": 1796904238,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Pre-order: VBCI/T40",
-     "ozet": "Today, pre-orders for a prototype of the VBCI Mark II IFV have started, equipped with a 40 mm cannon and fire and forget missiles! VBCI/T40 Pre-order - VBCI/T40 Pack To get to the Gaijin Store through Steam, go to the in-game…"
-    },
-    "tr": {
-     "baslik": "Ön sipariş: VBCI/T40",
-     "ozet": "Bugün, 40 mm top ve “ateşle ve unut” füzeleriyle donatılmış VBCI Mark II IFV prototipi için ön siparişler başladı! VBCI/T40 Ön Sipariş - VBCI/T40 Paketi Steam üzerinden Gaijin Store’a ulaşmak için oyun içi…"
-    },
-    "es": {
-     "baslik": "Reserva: VBCI/T40",
-     "ozet": "¡Hoy han comenzado los pedidos anticipados de un prototipo del vehículo de combate de infantería (VCI) VBCI Mark II, equipado con un cañón de 40 mm y misiles «disparar y olvidar»! Pedido anticipado del VBCI/T40 - Paquete VBCI/T40. Para acceder a la tienda de Gaijin a través de Steam, ve a la sección del juego…"
-    },
-    "pt": {
-     "baslik": "Pré-venda: VBCI/T40",
-     "ozet": "Hoje começaram as pré-vendas de um protótipo do veículo de combate de infantaria (IFV) VBCI Mark II, equipado com um canhão de 40 mm e mísseis do tipo “disparar e esquecer”! Pré-venda do VBCI/T40 – Pacote VBCI/T40 Para acessar a Loja Gaijin pelo Steam, vá até a seção no jogo…"
-    },
-    "de": {
-     "baslik": "Vorbestellung: VBCI/T40",
-     "ozet": "Ab heute können Vorbestellungen für einen Prototyp des Schützenpanzers VBCI Mark II aufgegeben werden, der mit einer 40-mm-Kanone und „Fire-and-Forget“-Raketen ausgestattet ist! VBCI/T40-Vorbestellung – VBCI/T40-Paket Um über Steam zum Gaijin Store zu gelangen, geht im Spiel auf…"
-    },
-    "fr": {
-     "baslik": "Précommande : VBCI/T40",
-     "ozet": "Les précommandes d'un prototype du véhicule de combat d'infanterie VBCI Mark II, équipé d'un canon de 40 mm et de missiles « tir et oublie », ont commencé aujourd'hui ! Précommande VBCI/T40 - Pack VBCI/T40 Pour accéder à la boutique Gaijin via Steam, rendez-vous dans le jeu…"
-    },
-    "ru": {
-     "baslik": "Предзаказ: VBCI/T40",
-     "ozet": "Сегодня начался прием предзаказов на прототип БМП VBCI Mark II, оснащенный 40-мм пушкой и ракетами типа «выстрелил и забыл»! Предзаказ VBCI/T40 — набор VBCI/T40. Чтобы перейти в магазин Gaijin Store через Steam, откройте в игре…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
   }
  ]
 }

@@ -1,5 +1,33 @@
 [
  {
+  "ayar": "dusuk",
+  "bas": 893,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 3600X",
+  "fps": 176.0,
+  "gpu": "GTX 1060 6GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": -3,
+  "ram": 32.0,
+  "video": "p7-zkSiPktw",
+  "yakinlik": 0.948
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 1620,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 7950X3D",
+  "fps": 412.0,
+  "gpu": "RTX 3060 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": -3,
+  "ram": 32.0,
+  "video": "ZA6RHB3ySSc",
+  "yakinlik": 0.972
+ },
+ {
   "ayar": "yuksek",
   "bas": 57,
   "cihaz": 3,
@@ -42,6 +70,35 @@
   "ram": 32.0,
   "video": "PPGYNBpan8E",
   "yakinlik": 1.496
+ },
+ {
+  "ayar": "yuksek",
+  "bas": 48,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 139.0,
+  "gpu": "GTX 1660 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 1196590,
+  "ram": 32.0,
+  "video": "u1XiXcdtGrE",
+  "yakinlik": 0.935
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 17,
+  "cihaz": 3,
+  "cpu": "Intel Core i5-11400H",
+  "fps": 115.0,
+  "gpu": "RTX 3050 Laptop 4GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.032,
+  "oyun_id": 1203220,
+  "ram": 16.0,
+  "video": "GaWX0DD07tg",
+  "yakinlik": 1.032
  },
  {
   "ayar": "dusuk",
@@ -114,6 +171,20 @@
   "oyun_id": 2677660,
   "ram": 32.0,
   "video": "0_vfs3Ru_4g",
+  "yakinlik": 0.909
+ },
+ {
+  "ayar": "ultra",
+  "bas": 1228,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 7950X3D",
+  "fps": 114.0,
+  "gpu": "RTX 4070 Super",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2677660,
+  "ram": 32.0,
+  "video": "PqkO-dDVKFY",
   "yakinlik": 0.909
  }
 ]
