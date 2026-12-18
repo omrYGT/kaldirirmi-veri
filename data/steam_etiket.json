@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 127,
-  "tarih": "2026-12-17"
+  "sayi": 2,
+  "tarih": "2026-12-18"
  },
  "oyunlar": {
   "10": {
@@ -6571,6 +6571,31 @@
     "Simulation"
    ],
    "tarih": "2026-12-16"
+  },
+  "1493640": {
+   "etiket": [
+    "Third Person",
+    "Lore-Rich",
+    "Emotional",
+    "Atmospheric",
+    "Action RPG",
+    "Exploration",
+    "Choices Matter",
+    "RPG",
+    "Action-Adventure",
+    "Story Rich",
+    "Horror",
+    "Dark Fantasy",
+    "Action",
+    "Fantasy",
+    "Adventure",
+    "Vampires",
+    "Cinematic",
+    "Supernatural",
+    "Singleplayer",
+    "Combat"
+   ],
+   "tarih": "2026-12-18"
   },
   "1496790": {
    "etiket": [
@@ -20733,6 +20758,10 @@
     "Building"
    ],
    "tarih": "2026-12-14"
+  },
+  "3717330": {
+   "etiket": [],
+   "tarih": "2026-12-18"
   },
   "371970": {
    "etiket": [

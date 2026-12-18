@@ -3669,5 +3669,87 @@
   "pop": 8.724,
   "eklenme": "2026-12-17",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1493640,
+  "ad": "Banishers: Ghosts of New Eden",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "12 Feb, 2024",
+  "yakinda": false,
+  "inceleme": 6674,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1493640/header.jpg?t=1763044792",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-bit\nProcessor: Intel Core i3-8300 / AMD Ryzen 3 2200G\nMemory: 8 GB RAM\nGraphics: 4 GB VRAM, Nvidia GeForce GTX 1050 Ti / AMD Radeon RX 580\nDirectX: Version 12\nStorage: 52 GB available space\nAdditional Notes: 30 FPS in 1920x1080 with the \"Low\" preset",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i3-8300 / AMD Ryzen 3 2200G",
+     "ram": "8 GB RAM",
+     "ekran_karti": "4 GB VRAM, Nvidia GeForce GTX 1050 Ti / AMD Radeon RX 580",
+     "directx": "Version 12",
+     "depolama": "52 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-bit\nProcessor: Intel Core i5-10600K / AMD Ryzen 5 5600X\nMemory: 16 GB RAM\nGraphics: 6 GB VRAM, Nvidia GeForce RTX 2060 / AMD Radeon RX 6700 XT\nDirectX: Version 12\nStorage: 52 GB available space\nAdditional Notes: 60 FPS in 1920x1080 with the \"Very High\" preset + SSD Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i5-10600K / AMD Ryzen 5 5600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "6 GB VRAM, Nvidia GeForce RTX 2060 / AMD Radeon RX 6700 XT",
+     "directx": "Version 12",
+     "depolama": "52 GB available space"
+    }
+   }
+  },
+  "pop": 12.871,
+  "eklenme": "2026-12-18",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3717330,
+  "ad": "Yakuza Kiwami",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "11 Dec, 2025",
+  "yakinda": false,
+  "inceleme": 1893,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3717330/07bf98df23eb154febbf878a79ff02b915b6cc43/header.jpg?t=1796997636",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i3-8100, 3.6 GHz or AMD Ryzen 3 2300X, 3.5 GHz\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX960, 4GB or AMD Radeon RX460, 4GB or Intel Arc A380, 6GB\nDirectX: Version 12\nStorage: 31 GB available space\nAdditional Notes: Low 1080p @ 30FPS. Requires a CPU which supports AVX and SSE4.2 instruction set.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i3-8100, 3.6 GHz or AMD Ryzen 3 2300X, 3.5 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX960, 4GB or AMD Radeon RX460, 4GB or Intel Arc A380, 6GB",
+     "directx": "Version 12",
+     "depolama": "31 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i5-8600K, 3.6 GHz or AMD Ryzen 5 2500X, 3.6 GHz\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX1070, 8GB or AMD Radeon RX Vega 56, 8GB or Intel Arc A750, 8GB\nDirectX: Version 12\nStorage: 31 GB available space\nAdditional Notes: High 1080p @ 60FPS. Requires a CPU which supports AVX and SSE4.2 instruction set.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i5-8600K, 3.6 GHz or AMD Ryzen 5 2500X, 3.6 GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX1070, 8GB or AMD Radeon RX Vega 56, 8GB or Intel Arc A750, 8GB",
+     "directx": "Version 12",
+     "depolama": "31 GB available space"
+    }
+   }
+  },
+  "pop": 11.23,
+  "eklenme": "2026-12-18",
+  "kaynak": "gunluk"
  }
 ]

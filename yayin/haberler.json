@@ -1,7 +1,457 @@
 {
  "sema": 1,
- "tarih": "2026-12-17",
+ "tarih": "2026-12-18",
  "haberler": [
+  {
+   "id": "steam-1852363463734707",
+   "tur": "oyun",
+   "baslik": "1.0.4 Güncellemesi Yama Notları",
+   "ozet": "- Düşük kare hızında uyuduktan sonra tekneden düşmenize neden olan bir hata düzeltildi",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734707",
+   "tarih": 1797558992,
+   "kaynak": "Sailwind",
+   "oyunId": 1764530,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
+   "diller": {
+    "en": {
+     "baslik": "Update 1.0.4 Patch Notes",
+     "ozet": "- fixed a bug causing you to fall out of your boat after sleeping with low framerate"
+    },
+    "tr": {
+     "baslik": "1.0.4 Güncellemesi Yama Notları",
+     "ozet": "- Düşük kare hızında uyuduktan sonra tekneden düşmenize neden olan bir hata düzeltildi"
+    },
+    "es": {
+     "baslik": "Notas del parche de la actualización 1.0.4",
+     "ozet": "- Se ha corregido un error que provocaba que te cayeras de la embarcación tras dormir cuando la tasa de fotogramas era baja."
+    },
+    "pt": {
+     "baslik": "Notas da atualização 1.0.4",
+     "ozet": "- corrigimos um bug que fazia com que você caísse do barco depois de dormir quando a taxa de quadros estava baixa"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise zum Update 1.0.4",
+     "ozet": "- Es wurde ein Fehler behoben, der dazu führte, dass man bei niedriger Bildwiederholrate nach dem Schlafen aus dem Boot fiel."
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour 1.0.4",
+     "ozet": "- correction d'un bug qui provoquait votre chute hors du bateau après avoir dormi lorsque le nombre d'images par seconde était faible"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении 1.0.4",
+     "ozet": "- исправлена ошибка, из-за которой вы выпадали из лодки после сна при низкой частоте смены кадров"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463734528",
+   "tur": "oyun",
+   "baslik": "“Resident Evil Requiem”i Yılın Oyunu olarak oylayın!",
+   "ozet": "Yine o zaman geldi – Steam Ödülleri’nde en sevdiğiniz oyunlara oy verin! İnanılmaz desteğiniz sayesinde Resident Evil Requiem, iki kategoride aday gösterildi: Yılın Oyunu ve En İyi Görsel…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734528",
+   "tarih": 1797555795,
+   "kaynak": "Resident Evil Requiem",
+   "oyunId": 3764200,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172",
+   "diller": {
+    "en": {
+     "baslik": "Vote Resident Evil Requiem for Game of the Year!",
+     "ozet": "It's that time of year again – cast your votes for your favorite games at the Steam Awards! Thanks to your incredible support, Resident Evil Requiem has been nominated in two categories: Game of the Year and Outstanding Visual…"
+    },
+    "tr": {
+     "baslik": "“Resident Evil Requiem”i Yılın Oyunu olarak oylayın!",
+     "ozet": "Yine o zaman geldi – Steam Ödülleri’nde en sevdiğiniz oyunlara oy verin! İnanılmaz desteğiniz sayesinde Resident Evil Requiem, iki kategoride aday gösterildi: Yılın Oyunu ve En İyi Görsel…"
+    },
+    "es": {
+     "baslik": "¡Vota a «Resident Evil: Requiem» como Juego del Año!",
+     "ozet": "Ya ha llegado otra vez esa época del año: ¡vota por tus juegos favoritos en los Steam Awards! Gracias a vuestro increíble apoyo, Resident Evil Requiem ha sido nominado en dos categorías: Juego del Año y Mejor Diseño Visual…"
+    },
+    "pt": {
+     "baslik": "Vote em Resident Evil: Requiem como Jogo do Ano!",
+     "ozet": "Chegou novamente essa época do ano – votem nos seus jogos favoritos no Steam Awards! Graças ao seu incrível apoio, Resident Evil Requiem foi indicado em duas categorias: Jogo do Ano e Melhores Efeitos Visuais…"
+    },
+    "de": {
+     "baslik": "Stimmt für „Resident Evil Requiem“ als Spiel des Jahres ab!",
+     "ozet": "Es ist wieder soweit – stimmt bei den Steam Awards für eure Lieblingsspiele ab! Dank eurer unglaublichen Unterstützung wurde „Resident Evil Requiem“ in zwei Kategorien nominiert: „Spiel des Jahres“ und „Herausragende Grafik“…"
+    },
+    "fr": {
+     "baslik": "Votez pour « Resident Evil Requiem » comme jeu de l'année !",
+     "ozet": "C'est à nouveau cette période de l'année : votez pour vos jeux préférés aux Steam Awards ! Grâce à votre incroyable soutien, Resident Evil Requiem a été nominé dans deux catégories : « Jeu de l'année » et « Meilleurs graphismes »…"
+    },
+    "ru": {
+     "baslik": "Проголосуйте за «Resident Evil: Requiem» в номинации «Игра года»!",
+     "ozet": "Настало то самое время года — проголосуйте за свои любимые игры на Steam Awards! Благодаря вашей невероятной поддержке игра «Resident Evil Requiem» была номинирована в двух номинациях: «Игра года» и «Лучшая графика»…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463734180",
+   "tur": "oyun",
+   "baslik": "1.0 Yükleme Ekranları",
+   "ozet": "Path of Exile 2’nin yükleme ekranlarında, ekibimizdeki olağanüstü ve yetenekli sanatçılar tarafından yaratılan ve yönetilen görseller yer alıyor. Sizin için Birinci’den Altıncı’ya kadar olan bölümlerden yeni, yüksek çözünürlüklü yükleme ekranı görsellerinden oluşan bir koleksiyon hazırladık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734180",
+   "tarih": 1797548409,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/44770983/d833974e668bb1fce5f49fbe552754d8a5fc343e.jpg",
+   "diller": {
+    "en": {
+     "baslik": "1.0 Loading Screens",
+     "ozet": "Path of Exile 2's loading screens feature artwork created and directed by the fantastic and talented artists on our team. We've gathered a collection of new high-resolution loading screen artwork from Acts One through Six for you…"
+    },
+    "tr": {
+     "baslik": "1.0 Yükleme Ekranları",
+     "ozet": "Path of Exile 2’nin yükleme ekranlarında, ekibimizdeki olağanüstü ve yetenekli sanatçılar tarafından yaratılan ve yönetilen görseller yer alıyor. Sizin için Birinci’den Altıncı’ya kadar olan bölümlerden yeni, yüksek çözünürlüklü yükleme ekranı görsellerinden oluşan bir koleksiyon hazırladık…"
+    },
+    "es": {
+     "baslik": "1.0 Pantallas de carga",
+     "ozet": "Las pantallas de carga de Path of Exile 2 incluyen ilustraciones creadas y dirigidas por los fantásticos y talentosos artistas de nuestro equipo. Hemos recopilado para vosotros una colección de nuevas ilustraciones en alta resolución de las pantallas de carga de los actos I a VI…"
+    },
+    "pt": {
+     "baslik": "1.0 Telas de carregamento",
+     "ozet": "As telas de carregamento do Path of Exile 2 apresentam ilustrações criadas e supervisionadas pelos fantásticos e talentosos artistas da nossa equipe. Reunimos para vocês uma coleção de novas ilustrações em alta resolução das telas de carregamento dos Atos Um a Seis…"
+    },
+    "de": {
+     "baslik": "1.0 Ladebildschirme",
+     "ozet": "Die Ladebildschirme von „Path of Exile 2“ zeigen Grafiken, die von den fantastischen und talentierten Künstlern unseres Teams entworfen und gestaltet wurden. Wir haben für euch eine Sammlung neuer, hochauflösender Ladebildschirm-Grafiken aus den Akten eins bis sechs zusammengestellt …"
+    },
+    "fr": {
+     "baslik": "1.0 Écrans de chargement",
+     "ozet": "Les écrans de chargement de Path of Exile 2 présentent des illustrations créées et mises en scène par les artistes exceptionnels et talentueux de notre équipe. Nous avons rassemblé pour vous une sélection de nouvelles illustrations en haute résolution issues des écrans de chargement des Actes I à VI…"
+    },
+    "ru": {
+     "baslik": "1.0 Экраны загрузки",
+     "ozet": "На экранах загрузки в игре Path of Exile 2 представлены иллюстрации, созданные и разработанные под руководством наших замечательных и талантливых художников. Мы собрали для вас подборку новых иллюстраций для экранов загрузки в высоком разрешении из первых шести актов…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463733869",
+   "tur": "oyun",
+   "baslik": "Sayenizde aday gösterildik! “This Is My Job Now” için oylar muhtemelen çalındı",
+   "ozet": "\"Probably Stolen\", \"This Is My Job Now\" Ödülü'nün finalistleri arasında yer alıyor, BUNUN TÜMÜ SİZİN SAYENİZDE!! Adaylığımıza destek oldunuz, şimdi de kazanabilmemiz için oyunuzu bekliyoruz! Nasıl Oy Verilir: Bu gönderinin üst kısmındaki \"Oy Ver\" düğmesine tıklayın veya Steam Ödülleri sayfasına gidin. Bulun…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463733869",
+   "tarih": 1797542897,
+   "kaynak": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+   "oyunId": 4348910,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46226174/6447cc8707a69b4f5078f75e9e20d4f76804857a.png",
+   "diller": {
+    "en": {
+     "baslik": "You Got Us Nominated! Vote Probably Stolen for \"This Is My Job Now\"",
+     "ozet": "Probably Stolen is a finalist for the \"This Is My Job Now\" Award, ALL THANKS TO YOU!! You helped nominate us, and now we need your vote to win it! How to Vote Click Vote at the top of this post or go to the Steam Awards page Find…"
+    },
+    "tr": {
+     "baslik": "Sayenizde aday gösterildik! “This Is My Job Now” için oylar muhtemelen çalındı",
+     "ozet": "\"Probably Stolen\", \"This Is My Job Now\" Ödülü'nün finalistleri arasında yer alıyor, BUNUN TÜMÜ SİZİN SAYENİZDE!! Adaylığımıza destek oldunuz, şimdi de kazanabilmemiz için oyunuzu bekliyoruz! Nasıl Oy Verilir: Bu gönderinin üst kısmındaki \"Oy Ver\" düğmesine tıklayın veya Steam Ödülleri sayfasına gidin. Bulun…"
+    },
+    "es": {
+     "baslik": "¡Gracias a ti nos han nominado! Vota por «This Is My Job Now», aunque probablemente el voto sea fraudulento.",
+     "ozet": "«Probably Stolen» es finalista del premio «This Is My Job Now», ¡¡TODO GRACIAS A VOSOTROS!! Nos habéis ayudado a ser nominados y ahora necesitamos vuestro voto para ganar. Cómo votar: haz clic en «Votar» en la parte superior de esta publicación o ve a la página de los Steam Awards. Encuentra…"
+    },
+    "pt": {
+     "baslik": "Você nos indicou! Voto provavelmente fraudulento para “This Is My Job Now”",
+     "ozet": "“Probably Stolen” é finalista do prêmio “This Is My Job Now”, TUDO GRAÇAS A VOCÊS!! Vocês ajudaram a nos indicar, e agora precisamos do voto de vocês para ganharmos! Como votar: clique em “Votar” na parte superior desta postagem ou acesse a página do Steam Awards. Encontre…"
+    },
+    "de": {
+     "baslik": "Dank euch wurden wir nominiert! Die Stimmen für „This Is My Job Now“ wurden wahrscheinlich gestohlen.",
+     "ozet": "„Probably Stolen“ ist Finalist für den „This Is My Job Now“-Award – UND DAS ALLES DANK EUCH!! Ihr habt uns nominiert, und jetzt brauchen wir eure Stimme, um zu gewinnen! So könnt ihr abstimmen: Klickt oben in diesem Beitrag auf „Abstimmen“ oder geht auf die Seite der Steam Awards. Hier findet ihr…"
+    },
+    "fr": {
+     "baslik": "C'est grâce à vous qu'on a été nominés ! Un vote probablement piraté pour « This Is My Job Now »",
+     "ozet": "« Probably Stolen » est finaliste du prix « This Is My Job Now », ET C'EST ENTIÈREMENT GRÂCE À VOUS !! Vous nous avez aidés à être nominés, et nous avons maintenant besoin de votre vote pour remporter ce prix ! Comment voter ? Cliquez sur « Vote » en haut de cet article ou rendez-vous sur la page des Steam Awards. Trouvez…"
+    },
+    "ru": {
+     "baslik": "Благодаря вам мы попали в номинацию! Голоса за песню «This Is My Job Now», скорее всего, были украдены",
+     "ozet": "«Probably Stolen» вошла в число финалистов премии «This Is My Job Now» — И ВСЁ ЭТО БЛАГОДАРЯ ВАМ!! Вы помогли нам попасть в номинацию, а теперь нам нужен ваш голос, чтобы победить! Как проголосовать: нажмите кнопку «Проголосовать» в верхней части этого поста или перейдите на страницу Steam Awards. Найдите…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463733773",
+   "tur": "oyun",
+   "baslik": "Geliştirici Blogu: Aralık 2026",
+   "ozet": "Aralık ayı kutlu olsun, Helldivers – umarız “Wings of Annihilation”dan keyif alıyorsunuzdur! Geçen ay, Stratagem’in geri sekmesi ve Hellpod’un yönlendirilmesi sorunlarını gidermek için yapılan değişikliklere dair bir ön izleme paylaşmıştık. Ekip, bunları sizlerle paylaşmak için sabırsızlanıyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463733773",
+   "tarih": 1797541278,
+   "kaynak": "HELLDIVERS 2",
+   "oyunId": 553850,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/850e2f9e5bb15c5706bb9a1edc832f4f782e8be5/header.jpg?t=1793395133",
+   "diller": {
+    "en": {
+     "baslik": "Developer Blog: December 2026",
+     "ozet": "Happy December, Helldivers - we hope you’ve been enjoying Wings of Annihilation! Last month we shared an early look at the changes being made to address Stratagem bouncing and Hellpod steering. The team has been eager to share…"
+    },
+    "tr": {
+     "baslik": "Geliştirici Blogu: Aralık 2026",
+     "ozet": "Aralık ayı kutlu olsun, Helldivers – umarız “Wings of Annihilation”dan keyif alıyorsunuzdur! Geçen ay, Stratagem’in geri sekmesi ve Hellpod’un yönlendirilmesi sorunlarını gidermek için yapılan değişikliklere dair bir ön izleme paylaşmıştık. Ekip, bunları sizlerle paylaşmak için sabırsızlanıyor…"
+    },
+    "es": {
+     "baslik": "Blog de los desarrolladores: diciembre de 2026",
+     "ozet": "¡Feliz diciembre, Helldivers! Esperamos que hayáis disfrutado de «Wings of Annihilation». El mes pasado os adelantamos algunos detalles sobre los cambios que se están llevando a cabo para solucionar el rebote de las estratagemas y el control de los Hellpods. El equipo estaba deseando compartir…"
+    },
+    "pt": {
+     "baslik": "Blog dos Desenvolvedores: dezembro de 2026",
+     "ozet": "Feliz dezembro, Helldivers — esperamos que vocês estejam curtindo o “Wings of Annihilation”! No mês passado, compartilhamos uma prévia das mudanças que estão sendo feitas para resolver o problema do “salto” das Estratégias e da direção do Hellpod. A equipe está ansiosa para compartilhar…"
+    },
+    "de": {
+     "baslik": "Entwickler-Blog: Dezember 2026",
+     "ozet": "Einen schönen Dezember, Helldivers – wir hoffen, euch hat „Wings of Annihilation“ gefallen! Letzten Monat haben wir euch einen ersten Einblick in die Änderungen gegeben, die wir vornehmen, um das „Stratagem-Bouncing“ und die Steuerung der Hellpods zu verbessern. Das Team kann es kaum erwarten, euch mehr darüber zu erzählen…"
+    },
+    "fr": {
+     "baslik": "Blog des développeurs : décembre 2026",
+     "ozet": "Bon mois de décembre à tous les Helldivers ! Nous espérons que vous appréciez « Wings of Annihilation » ! Le mois dernier, nous vous avons donné un premier aperçu des modifications apportées pour remédier au rebond des stratagèmes et au pilotage des Hellpods. L'équipe avait hâte de vous en parler…"
+    },
+    "ru": {
+     "baslik": "Блог разработчиков: декабрь 2026 года",
+     "ozet": "С декабрем, «Хеллдайверы»! Надеемся, вам понравилось дополнение «Крылья уничтожения»! В прошлом месяце мы рассказали о предстоящих изменениях, направленных на устранение проблемы с отскоком стратегий и управлением «Хеллподами». Команда с нетерпением ждала возможности поделиться…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463733708",
+   "tur": "oyun",
+   "baslik": "Path of Exile 2’nin Tam Sürümü – Üzerinde Çalıştığımız Konular",
+   "ozet": "Path of Exile 2’nin 1.0 sürümüne geçeli dört gün oldu ve ne muhteşem bir sürüm oldu! Ancak elbette, oyuncularımızdan geri bildirim aldığımız oyunun bazı alanlarında ne tür iyileştirmeler yapabileceğimize bakmamız gerekiyor ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463733708",
+   "tarih": 1797540532,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797012584",
+   "diller": {
+    "en": {
+     "baslik": "Path of Exile 2 Full Release - What We Are Working On",
+     "ozet": "It's been four days since Path of Exile 2 went into 1.0, and what a release it has been! But of course we have to look at what kind of improvements we can make to some areas of the game that we have been getting feedback on, and…"
+    },
+    "tr": {
+     "baslik": "Path of Exile 2’nin Tam Sürümü – Üzerinde Çalıştığımız Konular",
+     "ozet": "Path of Exile 2’nin 1.0 sürümüne geçeli dört gün oldu ve ne muhteşem bir sürüm oldu! Ancak elbette, oyuncularımızdan geri bildirim aldığımız oyunun bazı alanlarında ne tür iyileştirmeler yapabileceğimize bakmamız gerekiyor ve…"
+    },
+    "es": {
+     "baslik": "Lanzamiento completo de Path of Exile 2: en qué estamos trabajando",
+     "ozet": "Han pasado cuatro días desde que Path of Exile 2 llegó a la versión 1.0, ¡y menuda versión ha sido! Pero, por supuesto, tenemos que analizar qué mejoras podemos introducir en algunas áreas del juego sobre las que hemos recibido comentarios, y…"
+    },
+    "pt": {
+     "baslik": "Lançamento completo de Path of Exile 2 — No que estamos trabalhando",
+     "ozet": "Já se passaram quatro dias desde que o Path of Exile 2 chegou à versão 1.0, e que lançamento incrível foi esse! Mas, é claro, precisamos analisar que tipo de melhorias podemos fazer em algumas áreas do jogo sobre as quais temos recebido feedback, e…"
+    },
+    "de": {
+     "baslik": "Vollversion von „Path of Exile 2“ – Woran wir gerade arbeiten",
+     "ozet": "Es ist nun vier Tage her, seit „Path of Exile 2“ die Version 1.0 erreicht hat, und was für ein Release das war! Aber natürlich müssen wir uns anschauen, welche Verbesserungen wir in einigen Bereichen des Spiels vornehmen können, zu denen wir Feedback erhalten haben, und…"
+    },
+    "fr": {
+     "baslik": "Sortie officielle de Path of Exile 2 - Nos travaux en cours",
+     "ozet": "Cela fait quatre jours que Path of Exile 2 est passé à la version 1.0, et quelle sortie mémorable ! Mais bien sûr, nous devons examiner quelles améliorations nous pouvons apporter à certains aspects du jeu pour lesquels nous avons reçu des retours, et…"
+    },
+    "ru": {
+     "baslik": "Полная версия Path of Exile 2 — над чем мы сейчас работаем",
+     "ozet": "Прошло уже четыре дня с тех пор, как Path of Exile 2 перешла на версию 1.0, и какой же это был релиз! Но, конечно же, нам нужно проанализировать, какие улучшения можно внести в те аспекты игры, по которым мы получали отзывы, и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463733619",
+   "tur": "oyun",
+   "baslik": "Phasmophobia v0.21.1.0 - Güncelleme Notları",
+   "ozet": "Hoş geldiniz, Hayalet Avcıları. Krampus’tan sağ salim kurtulup “Kış Şakası” Topluluk Hedefi’ni tamamladığınız için tebrikler! Etkinlik süresince oyuna giriş yapan tüm oyuncular için “Krampus Nöbeti” Kimlik Kartı ve Rozet seti artık kullanılabilir. Genel Düzeltmeler…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463733619",
+   "tarih": 1797539681,
+   "kaynak": "Phasmophobia",
+   "oyunId": 739630,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/8fc6642a091321343695b2273f8f7137c5d26483/header_alt_assets_14.jpg?t=1795522435",
+   "diller": {
+    "en": {
+     "baslik": "Phasmophobia v0.21.1.0 - Patch Notes",
+     "ozet": "Welcome back, Ghost Hunters. Fantastic work surviving Krampus and completing the Winter's Jest Community Goal! The Krampus Watch ID Card & Badge set is now available for all players who log in during the event. General Fixes…"
+    },
+    "tr": {
+     "baslik": "Phasmophobia v0.21.1.0 - Güncelleme Notları",
+     "ozet": "Hoş geldiniz, Hayalet Avcıları. Krampus’tan sağ salim kurtulup “Kış Şakası” Topluluk Hedefi’ni tamamladığınız için tebrikler! Etkinlik süresince oyuna giriş yapan tüm oyuncular için “Krampus Nöbeti” Kimlik Kartı ve Rozet seti artık kullanılabilir. Genel Düzeltmeler…"
+    },
+    "es": {
+     "baslik": "Phasmophobia v0.21.1.0 - Notas del parche",
+     "ozet": "Bienvenidos de nuevo, Cazadores de Fantasmas. ¡Enhorabuena por haber sobrevivido a Krampus y haber completado el objetivo comunitario «Broma de invierno»! El conjunto de tarjeta de identificación y insignia de la Vigilancia de Krampus ya está disponible para todos los jugadores que inicien sesión durante el evento. Correcciones generales…"
+    },
+    "pt": {
+     "baslik": "Phasmophobia v0.21.1.0 - Notas da atualização",
+     "ozet": "Bem-vindos de volta, Caçadores de Fantasmas. Excelente trabalho ao sobreviverem ao Krampus e ao concluírem a Meta da Comunidade “Brincadeira de Inverno”! O conjunto de cartão de identificação e crachá da Vigilância do Krampus já está disponível para todos os jogadores que fizerem login durante o evento. Correções gerais…"
+    },
+    "de": {
+     "baslik": "Phasmophobia v0.21.1.0 – Patch-Hinweise",
+     "ozet": "Willkommen zurück, Ghost Hunters. Großartige Leistung, dass ihr den Krampus überstanden und das Community-Ziel „Winter's Jest“ erreicht habt! Das Set aus Krampus-Wache-Ausweis und -Abzeichen ist nun für alle Spieler verfügbar, die sich während des Events einloggen. Allgemeine Fehlerbehebungen…"
+    },
+    "fr": {
+     "baslik": "Phasmophobia v0.21.1.0 - Notes de mise à jour",
+     "ozet": "Bon retour parmi nous, chasseurs de fantômes ! Bravo d’avoir survécu au Krampus et d’avoir atteint l’objectif communautaire « Winter’s Jest » ! Le lot comprenant la carte d’identité et l’insigne « Krampus Watch » est désormais disponible pour tous les joueurs qui se connectent pendant l’événement. Corrections générales…"
+    },
+    "ru": {
+     "baslik": "Phasmophobia v0.21.1.0 — Список изменений",
+     "ozet": "Добро пожаловать обратно, «Охотники за привидениями»! Вы проделали фантастическую работу, пережив Крампуса и выполнив общественную задачу «Зимняя шутка»! Набор «Удостоверение и значок Крампуса» теперь доступен всем игрокам, которые войдут в игру во время мероприятия. Общие исправления…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463733331",
+   "tur": "oyun",
+   "baslik": "Moon Sweepers 1.1 Güncellemesi",
+   "ozet": "Merhaba Moon Sweepers!🌕 1.1 Güncellemesi, Moon Sweepers’a fabrikalar, araştırma, otomasyon, yeni araçlar, robotlar, Yaratıcı Mod ve sayısız iyileştirme getiren, bugüne kadarki en büyük güncellememiz! Ay tozu artık çok daha fazla…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463733331",
+   "tarih": 1797536977,
+   "kaynak": "Moon Sweepers",
+   "oyunId": 5335510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46536274/f2da741028a0020b8e7186651f9e9bb349a7f102.gif",
+   "diller": {
+    "en": {
+     "baslik": "Moon Sweepers 1.1 Update",
+     "ozet": "Hello Moon Sweepers!🌕 Update 1.1 is our biggest update yet, bringing factories, research, automation, new vehicles, robots, Creative mode and countless improvements to Moon Sweepers! Moon dust just became a whole lot more…"
+    },
+    "tr": {
+     "baslik": "Moon Sweepers 1.1 Güncellemesi",
+     "ozet": "Merhaba Moon Sweepers!🌕 1.1 Güncellemesi, Moon Sweepers’a fabrikalar, araştırma, otomasyon, yeni araçlar, robotlar, Yaratıcı Mod ve sayısız iyileştirme getiren, bugüne kadarki en büyük güncellememiz! Ay tozu artık çok daha fazla…"
+    },
+    "es": {
+     "baslik": "Actualización 1.1 de Moon Sweepers",
+     "ozet": "¡Hola, Moon Sweepers!🌕 La actualización 1.1 es la más importante hasta la fecha: ¡trae fábricas, investigación, automatización, nuevos vehículos, robots, el modo Creativo y un sinfín de mejoras para Moon Sweepers! El polvo lunar acaba de volverse mucho más…"
+    },
+    "pt": {
+     "baslik": "Atualização 1.1 do Moon Sweepers",
+     "ozet": "Olá, jogadores do Moon Sweepers!🌕 A atualização 1.1 é a nossa maior atualização até agora, trazendo fábricas, pesquisa, automação, novos veículos, robôs, o modo Criativo e inúmeras melhorias para o Moon Sweepers! O pó lunar acaba de se tornar muito mais…"
+    },
+    "de": {
+     "baslik": "Update „Moon Sweepers“ 1.1",
+     "ozet": "Hallo Moon Sweepers!🌕 Update 1.1 ist unser bisher größtes Update und bringt Fabriken, Forschung, Automatisierung, neue Fahrzeuge, Roboter, den Kreativmodus und unzählige Verbesserungen für Moon Sweepers! Mondstaub ist gerade um einiges interessanter geworden…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 1.1 de Moon Sweepers",
+     "ozet": "Bonjour à tous les Moon Sweepers !🌕 La mise à jour 1.1 est notre plus grande mise à jour à ce jour : elle apporte des usines, de la recherche, de l'automatisation, de nouveaux véhicules, des robots, le mode Créatif et d'innombrables améliorations à Moon Sweepers ! La poussière lunaire vient de devenir bien plus…"
+    },
+    "ru": {
+     "baslik": "Обновление Moon Sweepers 1.1",
+     "ozet": "Привет, «Moon Sweepers»!🌕 Обновление 1.1 — наше самое масштабное обновление на сегодняшний день, которое привносит в «Moon Sweepers» фабрики, исследования, автоматизацию, новые транспортные средства, роботов, творческий режим и бесчисленное множество улучшений! Лунная пыль стала гораздо…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463732978",
+   "tur": "oyun",
+   "baslik": "Kış Güncellemesi",
+   "ozet": "-%20 Oyunun piyasaya sürülmesinden bu yana Steam’de sunduğumuz en büyük indirim. Yalnızca Steam Kış İndirimi süresince geçerlidir. Steam Kış İndirimi sırasında Find The Needle’ı satın alın, kış ödülleri sonsuza kadar sizin olsun: dört adet Noel Baba şapkası ve Şeker Kamışı Çekici! Bunlar sadece bu indirimde mevcut…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463732978",
+   "tarih": 1797533788,
+   "kaynak": "Find The Needle",
+   "oyunId": 5160800,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46280801/4f6e50a9c4f036d7e03d79927dd57e689ba780b9.png",
+   "diller": {
+    "en": {
+     "baslik": "Winter Update",
+     "ozet": "-20% Our biggest Steam discount since launch. Only during steam winter sale. Grab Find The Needle during the Steam Winter Sale and the winter rewards are yours forever: four Santa hats and the Candy Cane Hammer! They're exclusive…"
+    },
+    "tr": {
+     "baslik": "Kış Güncellemesi",
+     "ozet": "-%20 Oyunun piyasaya sürülmesinden bu yana Steam’de sunduğumuz en büyük indirim. Yalnızca Steam Kış İndirimi süresince geçerlidir. Steam Kış İndirimi sırasında Find The Needle’ı satın alın, kış ödülleri sonsuza kadar sizin olsun: dört adet Noel Baba şapkası ve Şeker Kamışı Çekici! Bunlar sadece bu indirimde mevcut…"
+    },
+    "es": {
+     "baslik": "Actualización de invierno",
+     "ozet": "-20 % Nuestro mayor descuento en Steam desde el lanzamiento. Solo durante las rebajas de invierno de Steam. ¡Hazte con «Find The Needle» durante las rebajas de invierno de Steam y las recompensas de invierno serán tuyas para siempre: cuatro gorros de Papá Noel y el martillo de bastón de caramelo! Son exclusivos…"
+    },
+    "pt": {
+     "baslik": "Atualização de inverno",
+     "ozet": "-20% Nosso maior desconto no Steam desde o lançamento. Apenas durante a Promoção de Inverno do Steam. Compre o “Find The Needle” durante a Promoção de Inverno do Steam e as recompensas de inverno serão suas para sempre: quatro chapéus de Papai Noel e o Martelo de Bastão de Doces! São itens exclusivos…"
+    },
+    "de": {
+     "baslik": "Winter-Update",
+     "ozet": "-20 % Unser größter Steam-Rabatt seit dem Start. Nur während des Steam-Winter-Sales. Hol dir „Find The Needle“ während des Steam-Winter-Sales und die Winter-Belohnungen gehören für immer dir: vier Weihnachtsmützen und der Zuckerstangenhammer! Sie sind exklusiv…"
+    },
+    "fr": {
+     "baslik": "Mise à jour d'hiver",
+     "ozet": "-20 % Notre plus grosse réduction sur Steam depuis le lancement du jeu. Uniquement pendant les soldes d'hiver de Steam. Procurez-vous « Find The Needle » pendant les soldes d'hiver de Steam et vous recevrez définitivement les récompenses d'hiver : quatre bonnets de Père Noël et le marteau en forme de canne à sucre ! Ce sont des objets exclusifs…"
+    },
+    "ru": {
+     "baslik": "Зимнее обновление",
+     "ozet": "-20 % — наша самая большая скидка в Steam с момента выпуска игры. Только во время зимней распродажи Steam. Приобретите игру «Find The Needle» во время зимней распродажи Steam, и зимние награды останутся у вас навсегда: четыре шапки Санты и молоток в виде рождественской трости! Это эксклюзивные предметы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463732958",
+   "tur": "oyun",
+   "baslik": "Steam Kış İndirimi ve Onur Listesi Ödülü",
+   "ozet": "Selam millet! Bir yılın daha sonuna yaklaşırken, verimli geçen on iki aylık RPG geliştirme sürecini ve deniz seyrüseferinde yaşadığımız oldukça zorlu bir öğrenme sürecini değerlendirebiliriz – her ikisi de ilk Topluluk Güncellememizde ele alınmıştır…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463732958",
+   "tarih": 1797533596,
+   "kaynak": "Baldur's Gate 3",
+   "oyunId": 1086940,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1777363040",
+   "diller": {
+    "en": {
+     "baslik": "Steam Winter Sale and Hall of Fame Award",
+     "ozet": "Hey gang! As another year draws to a close, we can reflect on a productive twelve months of RPG development and a rather steep learning curve in maritime navigation - both of which are covered in our very first Community Update…"
+    },
+    "tr": {
+     "baslik": "Steam Kış İndirimi ve Onur Listesi Ödülü",
+     "ozet": "Selam millet! Bir yılın daha sonuna yaklaşırken, verimli geçen on iki aylık RPG geliştirme sürecini ve deniz seyrüseferinde yaşadığımız oldukça zorlu bir öğrenme sürecini değerlendirebiliriz – her ikisi de ilk Topluluk Güncellememizde ele alınmıştır…"
+    },
+    "es": {
+     "baslik": "Rebajas de invierno de Steam y Premio del Salón de la Fama",
+     "ozet": "¡Hola a todos! Ahora que otro año llega a su fin, podemos hacer balance de doce meses muy productivos dedicados al desarrollo de un juego de rol y de una curva de aprendizaje bastante pronunciada en materia de navegación marítima; ambos temas se tratan en nuestra primera actualización de la comunidad…"
+    },
+    "pt": {
+     "baslik": "Promoção de Inverno do Steam e Prêmio Hall da Fama",
+     "ozet": "E aí, galera! Com mais um ano chegando ao fim, podemos refletir sobre doze meses produtivos de desenvolvimento de RPG e uma curva de aprendizado bastante íngreme em navegação marítima — ambos os temas abordados em nossa primeira Atualização da Comunidade…"
+    },
+    "de": {
+     "baslik": "Steam-Winter-Sale und „Hall of Fame“-Auszeichnung",
+     "ozet": "Hallo Leute! Nun, da sich ein weiteres Jahr dem Ende zuneigt, können wir auf zwölf produktive Monate der RPG-Entwicklung und eine ziemlich steile Lernkurve in Sachen Seefahrt zurückblicken – beides Themen, die in unserem allerersten Community-Update behandelt werden…"
+    },
+    "fr": {
+     "baslik": "Soldes d'hiver Steam et prix du « Hall of Fame »",
+     "ozet": "Salut tout le monde ! Alors qu'une nouvelle année touche à sa fin, nous pouvons faire le bilan de douze mois fructueux consacrés au développement de notre jeu de rôle et d'un apprentissage assez intense de la navigation maritime — deux sujets que nous abordons dans notre toute première mise à jour communautaire…"
+    },
+    "ru": {
+     "baslik": "Зимняя распродажа в Steam и награда «Зал славы»",
+     "ozet": "Привет, ребята! Поскольку еще один год подходит к концу, мы можем подвести итоги плодотворных двенадцати месяцев разработки RPG и довольно интенсивного освоения морской навигации — об обоих этих аспектах мы расскажем в нашем самом первом обновлении для сообщества…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463732743",
    "tur": "oyun",
@@ -1758,96 +2208,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463723408",
-   "tur": "oyun",
-   "baslik": "[Bakım Duyurusu] Planlı Bakım – 17 Aralık",
-   "ozet": "Herkese merhaba! DPS’nin sorunsuz bir şekilde çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 17 Aralık…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723408",
-   "tarih": 1797405243,
-   "kaynak": "DPS: Desktop Pension Squad",
-   "oyunId": 5135440,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5135440/d3fcdb6ee90fdb554d3c573f849e5c4a93334d10/header_alt_assets_1.jpg?t=1795393417",
-   "diller": {
-    "en": {
-     "baslik": "[Maintenance Notice] Scheduled Maintenance – Dec 17",
-     "ozet": "Hey everyone! We'll be performing server maintenance tomorrow to help keep DPS running smoothly. The game will be unavailable during maintenance, so please check the schedule below. ■ Maintenance Schedule Date & Time: December 17…"
-    },
-    "tr": {
-     "baslik": "[Bakım Duyurusu] Planlı Bakım – 17 Aralık",
-     "ozet": "Herkese merhaba! DPS’nin sorunsuz bir şekilde çalışmasını sağlamak amacıyla yarın sunucu bakımı gerçekleştireceğiz. Bakım süresince oyuna erişim mümkün olmayacaktır; bu nedenle lütfen aşağıdaki programı kontrol edin. ■ Bakım Programı Tarih ve Saat: 17 Aralık…"
-    },
-    "es": {
-     "baslik": "[Aviso de mantenimiento] Mantenimiento programado – 17 de diciembre",
-     "ozet": "¡Hola a todos! Mañana realizaremos un mantenimiento del servidor para garantizar el buen funcionamiento de DPS. El juego no estará disponible durante el mantenimiento, así que consultad el horario que aparece a continuación. ■ Horario de mantenimiento Fecha y hora: 17 de diciembre…"
-    },
-    "pt": {
-     "baslik": "[Aviso de manutenção] Manutenção programada – 17 de dezembro",
-     "ozet": "Olá a todos! Amanhã realizaremos uma manutenção no servidor para garantir o bom funcionamento do DPS. O jogo ficará indisponível durante a manutenção; portanto, verifiquem a programação abaixo. ■ Programação da manutenção Data e horário: 17 de dezembro…"
-    },
-    "de": {
-     "baslik": "[Wartungshinweis] Geplante Wartungsarbeiten – 17. Dezember",
-     "ozet": "Hallo zusammen! Morgen führen wir Serverwartungsarbeiten durch, damit DPS reibungslos läuft. Während der Wartungsarbeiten ist das Spiel nicht verfügbar. Bitte beachtet den unten stehenden Zeitplan. ■ Zeitplan für die Wartungsarbeiten Datum und Uhrzeit: 17. Dezember…"
-    },
-    "fr": {
-     "baslik": "[Avis de maintenance] Maintenance programmée – 17 décembre",
-     "ozet": "Salut à tous ! Nous allons effectuer une maintenance des serveurs demain afin d'assurer le bon fonctionnement de DPS. Le jeu ne sera pas accessible pendant la maintenance ; veuillez donc consulter le calendrier ci-dessous. ■ Calendrier de maintenance Date et heure : 17 décembre…"
-    },
-    "ru": {
-     "baslik": "[Уведомление о техническом обслуживании] Плановое техническое обслуживание — 17 декабря",
-     "ozet": "Привет всем! Завтра мы проведем техническое обслуживание серверов, чтобы обеспечить бесперебойную работу DPS. Во время технического обслуживания игра будет недоступна, поэтому, пожалуйста, ознакомьтесь с расписанием ниже. ■ Расписание технического обслуживания Дата и время: 17 декабря…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463723369",
-   "tur": "oyun",
-   "baslik": "PUBG: BATTLEGROUNDS Haftalık Yasaklama Duyurusu (7 Aralık – 13 Aralık)",
-   "ozet": "Duyurunun tamamını buradan okuyun!",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723369",
-   "tarih": 1797404410,
-   "kaynak": "PUBG: BATTLEGROUNDS",
-   "oyunId": 578080,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/27971017/6665b8db8893f3f61b8adffd82c7fa3705dd09be.png",
-   "diller": {
-    "en": {
-     "baslik": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
-     "ozet": "Read the full announcement here!"
-    },
-    "tr": {
-     "baslik": "PUBG: BATTLEGROUNDS Haftalık Yasaklama Duyurusu (7 Aralık – 13 Aralık)",
-     "ozet": "Duyurunun tamamını buradan okuyun!"
-    },
-    "es": {
-     "baslik": "PUBG: BATTLEGROUNDS - Aviso sobre las suspensiones semanales (del 7 al 13 de diciembre)",
-     "ozet": "¡Lee aquí el comunicado completo!"
-    },
-    "pt": {
-     "baslik": "PUBG: BATTLEGROUNDS – Aviso sobre suspensões semanais (07/12 a 13/12)",
-     "ozet": "Leia o comunicado completo aqui!"
-    },
-    "de": {
-     "baslik": "PUBG: BATTLEGROUNDS – Mitteilung zu den wöchentlichen Sperren (07.12. bis 13.12.)",
-     "ozet": "Lesen Sie hier die vollständige Ankündigung!"
-    },
-    "fr": {
-     "baslik": "PUBG: BATTLEGROUNDS – Avis concernant les suspensions hebdomadaires (du 7 au 13 décembre)",
-     "ozet": "Lisez l'annonce complète ici !"
-    },
-    "ru": {
-     "baslik": "PUBG: BATTLEGROUNDS — Уведомление о еженедельных банах (07.12–13.12)",
-     "ozet": "Ознакомьтесь с полным текстом объявления здесь!"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463723110",
    "tur": "oyun",
    "baslik": "Apex Legends: Son Güncelleme 15 Aralık 2026",
@@ -2075,7 +2435,7 @@
   {
    "id": "steam-1851729137134661",
    "tur": "oyun",
-   "baslik": "BEATBLOCK - ALBÜMÜN TAMAMI ŞİMDİ ÇIKTI!",
+   "baslik": "Beatblock - Albümün Tam Sürümü Şimdi Çıktı!",
    "ozet": "HABERİN TAM METNİ BURADA. YENİ ŞARKILAR Alaska Sargent’ın “VESSEL COMPLEX (ft. Micah Callari)” şarkısı Bounces atomuna eklendi. TÜM SEVGİMLE BEN SADECE BİR KAPIM / ÖYLEYSE BENİ PARÇA PARÇA AYIR! Filtrelerle boğulmuş…",
    "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134661",
    "tarih": 1797357711,
@@ -2087,31 +2447,31 @@
    "kapak": "https://clan.akamai.steamstatic.com/images/45069954/3a823a2da849007e922aa624eb2cccebfd4e9bac.png",
    "diller": {
     "en": {
-     "baslik": "BEATBLOCK - FULL RELEASE OUT NOW!",
+     "baslik": "Beatblock - Full Release Out Now!",
      "ozet": "THE FULL RELEASE IS HERE. NEW SONGS Alaska Sargent's \" VESSEL COMPLEX (ft. Micah Callari) \" has been added to the Bounces atom. WITH ALL THE AFFECTION I'M MERELY A VESSEL / SO PICK ME APART LITTLE BY LITTLE! Filter-drowned…"
     },
     "tr": {
-     "baslik": "BEATBLOCK - ALBÜMÜN TAMAMI ŞİMDİ ÇIKTI!",
+     "baslik": "Beatblock - Albümün Tam Sürümü Şimdi Çıktı!",
      "ozet": "HABERİN TAM METNİ BURADA. YENİ ŞARKILAR Alaska Sargent’ın “VESSEL COMPLEX (ft. Micah Callari)” şarkısı Bounces atomuna eklendi. TÜM SEVGİMLE BEN SADECE BİR KAPIM / ÖYLEYSE BENİ PARÇA PARÇA AYIR! Filtrelerle boğulmuş…"
     },
     "es": {
-     "baslik": "BEATBLOCK: ¡YA ESTÁ DISPONIBLE EL ÁLBUM COMPLETO!",
+     "baslik": "Beatblock: ¡Ya está disponible el álbum completo!",
      "ozet": "AQUÍ TIENES EL COMUNICADO COMPLETO. NUEVAS CANCIONES: «VESSEL COMPLEX (con Micah Callari)», de Alaska Sargent, se ha añadido al atom de Bounces. CON TODO EL CARIÑO, NO SOY MÁS QUE UN RECIPIENTE / ¡ASÍ QUE DESMONTAME POCO A POCO! Ahogado por los filtros…"
     },
     "pt": {
-     "baslik": "BEATBLOCK – LANÇAMENTO COMPLETO JÁ DISPONÍVEL!",
+     "baslik": "Beatblock – Álbum completo já está disponível!",
      "ozet": "O COMUNICADO COMPLETO ESTÁ AQUI. NOVAS MÚSICAS A faixa “VESSEL COMPLEX (ft. Micah Callari)” de Alaska Sargent foi adicionada ao atom do Bounces. COM TODO O CARINHO, SOU APENAS UM RECIPIENTE / ENTÃO ME DESMEMBRE POUCO A POUCO! Afogada em filtros…"
     },
     "de": {
-     "baslik": "BEATBLOCK – DAS KOMPLETTE ALBUM IST JETZT ERHÄLTLICH!",
+     "baslik": "Beatblock – Das komplette Album ist jetzt erhältlich!",
      "ozet": "DIE VOLLSTÄNDIGE PRESSEMITTEILUNG FINDET IHR HIER. NEUE SONGS Alaska Sargents „VESSEL COMPLEX (ft. Micah Callari)“ wurde zum Bounces-Atom hinzugefügt. MIT ALLER ZUNEIGUNG BIN ICH NUR EIN GEFÄSS / Also zerlege mich Stück für Stück! Von Filtern überlagert…"
     },
     "fr": {
-     "baslik": "BEATBLOCK - L'ALBUM COMPLET EST MAINTENANT DISPONIBLE !",
+     "baslik": "Beatblock - L'album complet est désormais disponible !",
      "ozet": "LE COMMUNIQUÉ COMPLET EST DISPONIBLE ICI. NOUVELLES CHANSONS Le titre « VESSEL COMPLEX (ft. Micah Callari) » d’Alaska Sargent a été ajouté à l’atome Bounces. AVEC TOUTE MON AFFECTION, JE NE SUIS QU’UN RÉCIPIENT / ALORS DÉMANTELLE-MOI PETIT À PETIT ! Noyé sous les filtres…"
     },
     "ru": {
-     "baslik": "BEATBLOCK — ПОЛНЫЙ АЛЬБОМ УЖЕ В ПРОДАЖЕ!",
+     "baslik": "Beatblock — полная версия уже в продаже!",
      "ozet": "ПОЛНЫЙ ТЕКСТ РЕЛИЗА МОЖНО НАЙТИ ЗДЕСЬ. НОВЫЕ ПЕСНИ Песня Аляски Сарджент «VESSEL COMPLEX (при участии Мики Каллари)» добавлена в атом Bounces. СО ВСЕЙ ЛЮБОВЬЮ Я ПРОСТО СОСУД / ТАК ЧТО РАЗБИВАЙ МЕНЯ НА ЧАСТИ ПО МАЛЕНЬКИМ! Заглушенная фильтрами…"
     }
    },
@@ -5035,364 +5395,6 @@
     "ru": {
      "baslik": "Сезон 11.5: Дракула пополняет состав // «Видение разработчиков», выпуск 24 | Marvel Rivals",
      "ozet": "Гуангуан и Чжиюн возвращаются в выпуске Dev Vision № 24: «Дракула пополняет состав»! 🦇 Устройтесь поудобнее и расслабьтесь, пока наш любимый дуэт рассказывает обо всех новинках, которые появятся 11 декабря (UTC) вместе с 11.5 сезоном! Начиная с зимней тематики…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137113922",
-   "tur": "oyun",
-   "baslik": "Marvel Rivals Sürüm 20261211 Güncelleme Notları - 11.5. Sezon Başlıyor!",
-   "ozet": "Selamlar, Rakipler! 11.5. Sezonda, Vampirlerin Efendisi’nin bizzat geri dönüşüne tanık olurken, ebedi gece bir kez daha çöküyor! Bu güncelleme, 11 Aralık 2026 tarihinde saat 09:00:00 (UTC) ‘da başlayacak ve tahmini bakım süresi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113922",
-   "tarih": 1796897622,
-   "kaynak": "Marvel Rivals",
-   "oyunId": 2767030,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/c82a472adcccdc8ad28c3a764150fb9629998a87/header_alt_assets_11.jpg?t=1795685356",
-   "diller": {
-    "en": {
-     "baslik": "Marvel Rivals Version 20261211 Patch Notes - Season 11.5 Begins!",
-     "ozet": "Greetings, Rivals! In Season 11.5, the eternal night descends once more as we witness the return of the Lord of the Vampires himself! This update begins on December 11th, 2026, at 09 : 00 : 00 (UTC) , with estimated maintenance…"
-    },
-    "tr": {
-     "baslik": "Marvel Rivals Sürüm 20261211 Güncelleme Notları - 11.5. Sezon Başlıyor!",
-     "ozet": "Selamlar, Rakipler! 11.5. Sezonda, Vampirlerin Efendisi’nin bizzat geri dönüşüne tanık olurken, ebedi gece bir kez daha çöküyor! Bu güncelleme, 11 Aralık 2026 tarihinde saat 09:00:00 (UTC) ‘da başlayacak ve tahmini bakım süresi…"
-    },
-    "es": {
-     "baslik": "Notas del parche de Marvel Rivals, versión 20261211: ¡Comienza la temporada 11.5!",
-     "ozet": "¡Saludos, rivales! En la temporada 11.5, la noche eterna vuelve a cernirse sobre nosotros y asistimos al regreso del mismísimo Señor de los Vampiros. Esta actualización comienza el 11 de diciembre de 2026 a las 09:00:00 (UTC), con un mantenimiento estimado…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização do Marvel Rivals, versão 20261211 – Começa a 11ª temporada e meia!",
-     "ozet": "Saudações, rivais! Na Temporada 11.5, a noite eterna volta a se instalar enquanto testemunhamos o retorno do próprio Senhor dos Vampiros! Esta atualização começa no dia 11 de dezembro de 2026, às 09:00:00 (UTC), com manutenção prevista…"
-    },
-    "de": {
-     "baslik": "Marvel Rivals Version 20261211 – Patch-Hinweise – Saison 11.5 beginnt!",
-     "ozet": "Seid gegrüßt, Rivalen! In Saison 11.5 bricht erneut die ewige Nacht herein, während wir die Rückkehr des Fürsten der Vampire höchstpersönlich miterleben! Dieses Update beginnt am 11. Dezember 2026 um 09:00:00 Uhr (UTC), mit voraussichtlichen Wartungsarbeiten…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261211 - Début de la saison 11.5 !",
-     "ozet": "Bonjour à tous, rivaux ! Dans la saison 11.5, la nuit éternelle s'abat une nouvelle fois sur nous, alors que nous assistons au retour du Seigneur des vampires en personne ! Cette mise à jour débutera le 11 décembre 2026 à 09 h 00 min 00 s (UTC), avec une maintenance prévue…"
-    },
-    "ru": {
-     "baslik": "Marvel Rivals, версия 20261211: список изменений — старт 11.5 сезона!",
-     "ozet": "Привет, соперники! В сезоне 11.5 вновь наступает вечная ночь, и мы становимся свидетелями возвращения самого Повелителя вампиров! Это обновление начнётся 11 декабря 2026 года в 09:00:00 (UTC), с ориентировочным временем технического обслуживания…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137113873",
-   "tur": "oyun",
-   "baslik": "Jingle Blast, 12.7.0 güncellemesiyle yayında!",
-   "ozet": "KIZAK ZAMANI! Blast Off geri döndü, artık 6'ya 6 olarak! 12 yarışmacı, ilk kez karla kaplanan Starlight Hollow'un gökyüzüne yükseliyor ve her çatı, sokak ve donmuş nehri havada patlamalarla dolu bir ortama dönüştürüyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113873",
-   "tarih": 1796896841,
-   "kaynak": "THE FINALS",
-   "oyunId": 2073850,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/70a5b06a2fd373843be10a03ccf4c2b42d1722fd.png",
-   "diller": {
-    "en": {
-     "baslik": "Jingle Blast is live with update 12.7.0!",
-     "ozet": "IT'S TIME TO SLEIGH! Blast Off is back, now in 6v6! 12 Contestants take to the skies over Starlight Hollow , covered in snow for the first time , turning every rooftop, street and frozen river into an explosive mid-air…"
-    },
-    "tr": {
-     "baslik": "Jingle Blast, 12.7.0 güncellemesiyle yayında!",
-     "ozet": "KIZAK ZAMANI! Blast Off geri döndü, artık 6'ya 6 olarak! 12 yarışmacı, ilk kez karla kaplanan Starlight Hollow'un gökyüzüne yükseliyor ve her çatı, sokak ve donmuş nehri havada patlamalarla dolu bir ortama dönüştürüyor…"
-    },
-    "es": {
-     "baslik": "¡Ya está disponible la versión 12.7.0 de Jingle Blast!",
-     "ozet": "¡ES HORA DE LANZARSE! ¡Vuelve «Blast Off», ahora en formato 6 contra 6! Doce concursantes surcan los cielos de Starlight Hollow, cubierto de nieve por primera vez, convirtiendo cada tejado, cada calle y cada río helado en un explosivo escenario en el aire…"
-    },
-    "pt": {
-     "baslik": "O Jingle Blast já está no ar com a atualização 12.7.0!",
-     "ozet": "É HORA DE ARRASAR! O Blast Off está de volta, agora no modo 6x6! 12 competidores voam pelos céus de Starlight Hollow, coberta de neve pela primeira vez, transformando cada telhado, rua e rio congelado em uma batalha explosiva no ar…"
-    },
-    "de": {
-     "baslik": "„Jingle Blast“ ist mit dem Update 12.7.0 jetzt live!",
-     "ozet": "ES IST ZEIT FÜR EINE RASANTE FAHRT! „Blast Off“ ist zurück – jetzt im 6-gegen-6-Modus! 12 Teilnehmer erheben sich in die Lüfte über Starlight Hollow, das zum ersten Mal schneebedeckt ist, und verwandeln jedes Dach, jede Straße und jeden zugefrorenen Fluss in ein explosives Spektakel in der Luft…"
-    },
-    "fr": {
-     "baslik": "Jingle Blast est désormais disponible avec la mise à jour 12.7.0 !",
-     "ozet": "C'EST L'HEURE DE FAIRE DES FOLIES ! Blast Off est de retour, désormais en mode 6 contre 6 ! 12 participants s'élancent dans les airs au-dessus de Starlight Hollow, recouverte de neige pour la première fois, transformant chaque toit, chaque rue et chaque rivière gelée en un champ de bataille explosif en plein ciel…"
-    },
-    "ru": {
-     "baslik": "Jingle Blast вышел в эфир с обновлением 12.7.0!",
-     "ozet": "ВРЕМЯ ВЫХОДИТЬ НА ЛЬД! «Blast Off» возвращается — теперь в формате 6 на 6! 12 участников взмывают в небо над Старлайт-Холлоу, впервые покрытым снегом, превращая каждую крышу, улицу и замерзшую реку в взрывоопасную арену в воздухе…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137113431",
-   "tur": "oyun",
-   "baslik": "Güncelleme",
-   "ozet": "Herkese merhaba! ROB RUN için küçük bir deneysel güncelleme paylaşıyorum. Şehirde, partiye dahil olan oyuncuların katılamayacağı geçici bir Solo modu ekledim. Bu modda, Solo bonusları devre dışı bırakılmış ve polis sayısı üçe indirilmiştir. Solo…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113431",
-   "tarih": 1796888946,
-   "kaynak": "ROB RUN",
-   "oyunId": 4262460,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46131078/47819ca024cadbb4e4456d758ac8adc6a8d09c73.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Update",
-     "ozet": "Hey everyone! Here’s a small experimental update for ROB RUN. Added a temporary Solo mode in the city that players in a party cannot join. In this mode, Solo bonuses are disabled and the number of cops is reduced to three. Solo…"
-    },
-    "tr": {
-     "baslik": "Güncelleme",
-     "ozet": "Herkese merhaba! ROB RUN için küçük bir deneysel güncelleme paylaşıyorum. Şehirde, partiye dahil olan oyuncuların katılamayacağı geçici bir Solo modu ekledim. Bu modda, Solo bonusları devre dışı bırakılmış ve polis sayısı üçe indirilmiştir. Solo…"
-    },
-    "es": {
-     "baslik": "Actualización",
-     "ozet": "¡Hola a todos! Aquí tenéis una pequeña actualización experimental para ROB RUN. Se ha añadido un modo «Solo» temporal en la ciudad al que los jugadores de un grupo no pueden unirse. En este modo, las bonificaciones de «Solo» están desactivadas y el número de policías se reduce a tres. Solo…"
-    },
-    "pt": {
-     "baslik": "Atualização",
-     "ozet": "Olá, pessoal! Aqui vai uma pequena atualização experimental para o ROB RUN. Adicionamos um modo Solo temporário na cidade, no qual os jogadores de um grupo não podem participar. Nesse modo, os bônus do modo Solo estão desativados e o número de policiais é reduzido para três. Solo…"
-    },
-    "de": {
-     "baslik": "Aktualisierung",
-     "ozet": "Hallo zusammen! Hier ist ein kleines experimentelles Update für ROB RUN. Es wurde ein vorübergehender Solo-Modus in der Stadt hinzugefügt, an dem Spieler in einer Gruppe nicht teilnehmen können. In diesem Modus sind die Solo-Boni deaktiviert und die Anzahl der Polizisten auf drei reduziert. Solo…"
-    },
-    "fr": {
-     "baslik": "Mise à jour",
-     "ozet": "Salut tout le monde ! Voici une petite mise à jour expérimentale pour ROB RUN. J'ai ajouté un mode Solo temporaire en ville, auquel les joueurs faisant partie d'un groupe ne peuvent pas participer. Dans ce mode, les bonus Solo sont désactivés et le nombre de flics est réduit à trois. Solo…"
-    },
-    "ru": {
-     "baslik": "Обновление",
-     "ozet": "Привет всем! Вот небольшое экспериментальное обновление для ROB RUN. Добавлен временный режим «Соло» в городе, к которому игроки из группы не могут присоединиться. В этом режиме бонусы за одиночную игру отключены, а количество полицейских сокращено до трёх. Соло…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137113395",
-   "tur": "oyun",
-   "baslik": "12/10 (Perşembe) Bakım Duyurusu",
-   "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. Epic Seven bakım çalışmaları 10 Aralık (Perşembe) saat 07:30 UTC’de sona ermiştir. Bakım süresince göstermiş olduğunuz sabır ve anlayış için Mirasçılarımıza teşekkür ederiz. ■ 10 Aralık (Perşembe) Bakım…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113395",
-   "tarih": 1796888071,
-   "kaynak": "Epic Seven",
-   "oyunId": 5019180,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "12/10 (Thu) Maintenance Notice",
-     "ozet": "Hello, Heirs. This is GM Dominiel. The Epic Seven maintenance has ended on 12/10 (Thu) 07:30 UTC. We want to thank our Heirs for their patience and understanding during the maintenance period. ■ 12/10 (Thu) Maintenance…"
-    },
-    "tr": {
-     "baslik": "12/10 (Perşembe) Bakım Duyurusu",
-     "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. Epic Seven bakım çalışmaları 10 Aralık (Perşembe) saat 07:30 UTC’de sona ermiştir. Bakım süresince göstermiş olduğunuz sabır ve anlayış için Mirasçılarımıza teşekkür ederiz. ■ 10 Aralık (Perşembe) Bakım…"
-    },
-    "es": {
-     "baslik": "10 de diciembre (jueves) Aviso de mantenimiento",
-     "ozet": "Hola, Herederos. Soy GM Dominiel. El mantenimiento de Epic Seven ha finalizado el 10 de diciembre (jueves) a las 07:30 UTC. Queremos agradecer a nuestros Herederos su paciencia y comprensión durante el periodo de mantenimiento. ■ Mantenimiento del 10 de diciembre (jueves)…"
-    },
-    "pt": {
-     "baslik": "10/12 (qui) Aviso de manutenção",
-     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. A manutenção do Epic Seven foi concluída no dia 10/12 (qui) às 07h30 UTC. Gostaríamos de agradecer aos nossos Herdeiros pela paciência e compreensão durante o período de manutenção. ■ Manutenção de 10/12 (qui)…"
-    },
-    "de": {
-     "baslik": "10.12. (Do) Hinweis zu Wartungsarbeiten",
-     "ozet": "Hallo, Erben. Hier spricht GM Dominiel. Die Wartungsarbeiten an Epic Seven wurden am 10.12. (Do) um 07:30 Uhr UTC abgeschlossen. Wir möchten uns bei unseren Erben für ihre Geduld und ihr Verständnis während der Wartungsarbeiten bedanken. ■ Wartungsarbeiten am 10.12. (Do)…"
-    },
-    "fr": {
-     "baslik": "10/12 (jeu.) Avis de maintenance",
-     "ozet": "Bonjour à tous, chers Héritiers. Ici GM Dominiel. La maintenance d’Epic Seven s’est terminée le jeudi 10 décembre à 07h30 UTC. Nous tenons à remercier nos Héritiers pour leur patience et leur compréhension pendant cette période de maintenance. ■ Maintenance du jeudi 10 décembre…"
-    },
-    "ru": {
-     "baslik": "10 декабря (четв.) Уведомление о техническом обслуживании",
-     "ozet": "Здравствуйте, Наследники. Это GM Доминиэль. Техническое обслуживание игры Epic Seven завершилось 10 декабря (четв.) в 07:30 по UTC. Мы хотим поблагодарить наших Наследников за терпение и понимание во время технического обслуживания. ■ Техническое обслуживание 10 декабря (четв.)…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851729137113022",
-   "tur": "oyun",
-   "baslik": "Sürüm 2.07.00 Güncelleme Notları",
-   "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Önemli Güncellemeler Güncelleme Takvimi Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Durumu görmek için lütfen aşağıdaki Güncelleme bölümüne bakınız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113022",
-   "tarih": 1796878964,
-   "kaynak": "Crimson Desert",
-   "oyunId": 3321460,
-   "dil": "tr",
-   "orijinal": "en",
-   "diller": {
-    "en": {
-     "baslik": "Patch Notes Version 2.07.00",
-     "ozet": "Fellow Greymanes, Here are the fixes and improvements that have been added this patch. Major Updates Update Schedule The patch is rolling out across all platforms. Please refer to the Update section below to see the state of the…"
-    },
-    "tr": {
-     "baslik": "Sürüm 2.07.00 Güncelleme Notları",
-     "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Önemli Güncellemeler Güncelleme Takvimi Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Durumu görmek için lütfen aşağıdaki Güncelleme bölümüne bakınız…"
-    },
-    "es": {
-     "baslik": "Notas de la actualización, versión 2.07.00",
-     "ozet": "Estimados Greymanes: A continuación os presentamos las correcciones y mejoras que se han incorporado en este parche. Actualizaciones principales Calendario de actualizaciones El parche se está implementando en todas las plataformas. Consultad la sección «Actualizaciones» que aparece a continuación para ver el estado de…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização – Versão 2.07.00",
-     "ozet": "Caros Greymanes, Aqui estão as correções e melhorias que foram adicionadas nesta atualização. Principais atualizações Cronograma de atualizações A atualização está sendo lançada em todas as plataformas. Consulte a seção “Atualizações” abaixo para verificar o status da…"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise Version 2.07.00",
-     "ozet": "Liebe Greymanes, hier sind die Korrekturen und Verbesserungen, die mit diesem Patch hinzugefügt wurden. Wichtige Updates Zeitplan für Updates Der Patch wird derzeit auf allen Plattformen ausgerollt. Im Abschnitt „Update“ weiter unten findet ihr den aktuellen Stand der…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 2.07.00",
-     "ozet": "Chers Greymanes, voici les corrections et améliorations apportées par ce patch. Mises à jour majeures Calendrier des mises à jour Le patch est en cours de déploiement sur toutes les plateformes. Veuillez vous reporter à la section « Mise à jour » ci-dessous pour connaître l'état d'avancement de…"
-    },
-    "ru": {
-     "baslik": "Сведения об обновлении версии 2.07.00",
-     "ozet": "Дорогие Греймены! Ниже представлены исправления и улучшения, добавленные в этом обновлении. Основные обновления График обновлений Обновление постепенно распространяется на все платформы. Пожалуйста, ознакомьтесь с разделом «Обновления» ниже, чтобы узнать о состоянии…"
-    }
-   },
-   "ceviri": true,
-   "detay": false
-  },
-  {
-   "id": "steam-1851729137113005",
-   "tur": "oyun",
-   "baslik": "💀 [Güncelleme Notları] v1.0.10 Güncellemesi – “Supply Rush” ile tanışın!",
-   "ozet": "Herkese merhaba! v1.0.10 sürümünde sizler için yeni bir şeyimiz var: Supply Rush! Bir Bölüm Boss’unda takılıp kalmanın ne kadar sinir bozucu olabileceğini biliyoruz, özellikle de bu durum daha önceki aşamalara geri dönüp daha iyi ekipman toplamak için saatlerce uğraşmak anlamına geldiğinde…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113005",
-   "tarih": 1796878772,
-   "kaynak": "DPS: Desktop Pension Squad",
-   "oyunId": 5135440,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46286709/0072e4f2f120c7e71dc63894be8eea9d58d039f8.png",
-   "diller": {
-    "en": {
-     "baslik": "💀 [Patch Notes] v1.0.10 Update – Introducing Supply Rush!",
-     "ozet": "Hey everyone! We've got something new for you in v1.0.10: Supply Rush! We know getting stuck on a Chapter Boss can be frustrating, especially when it means heading back to earlier stages and spending ages farming for better gear…"
-    },
-    "tr": {
-     "baslik": "💀 [Güncelleme Notları] v1.0.10 Güncellemesi – “Supply Rush” ile tanışın!",
-     "ozet": "Herkese merhaba! v1.0.10 sürümünde sizler için yeni bir şeyimiz var: Supply Rush! Bir Bölüm Boss’unda takılıp kalmanın ne kadar sinir bozucu olabileceğini biliyoruz, özellikle de bu durum daha önceki aşamalara geri dönüp daha iyi ekipman toplamak için saatlerce uğraşmak anlamına geldiğinde…"
-    },
-    "es": {
-     "baslik": "💀 [Notas del parche] Actualización v1.0.10: ¡Presentamos «Supply Rush»!",
-     "ozet": "¡Hola a todos! Tenemos una novedad para vosotros en la versión 1.0.10: ¡Supply Rush! Sabemos que quedarse atascado en un jefe de capítulo puede ser frustrante, sobre todo cuando eso implica volver a fases anteriores y pasar una eternidad farmando para conseguir mejor equipamiento…"
-    },
-    "pt": {
-     "baslik": "💀 [Notas da atualização] Atualização v1.0.10 – Apresentando o Supply Rush!",
-     "ozet": "Oi, pessoal! Temos uma novidade para vocês na versão 1.0.10: o Supply Rush! Sabemos que ficar preso em um chefe de capítulo pode ser frustrante, principalmente quando isso significa voltar a fases anteriores e passar uma eternidade farmando para conseguir equipamentos melhores…"
-    },
-    "de": {
-     "baslik": "💀 [Patch-Hinweise] Update v1.0.10 – Wir stellen „Supply Rush“ vor!",
-     "ozet": "Hallo zusammen! In Version 1.0.10 haben wir etwas Neues für euch: „Supply Rush“! Wir wissen, dass es frustrierend sein kann, wenn man an einem Kapitelboss feststeckt – vor allem, wenn man dafür zu früheren Levels zurückkehren und ewig nach besserer Ausrüstung suchen muss …"
-    },
-    "fr": {
-     "baslik": "💀 [Notes de mise à jour] Mise à jour v1.0.10 – Découverte de « Supply Rush » !",
-     "ozet": "Salut à tous ! On a une nouveauté pour vous dans la version 1.0.10 : « Supply Rush » ! On sait bien que se retrouver bloqué face à un boss de chapitre peut être frustrant, surtout quand ça implique de revenir sur des niveaux précédents et de passer un temps fou à farmer pour obtenir un meilleur équipement…"
-    },
-    "ru": {
-     "baslik": "💀 [Информация об обновлении] Обновление v1.0.10 — представляем режим «Supply Rush»!",
-     "ozet": "Привет всем! В версии 1.0.10 у нас для вас есть новинка: «Supply Rush»! Мы понимаем, что застрять на боссе главы может быть очень неприятно, особенно когда приходится возвращаться на предыдущие уровни и тратить уйму времени на фарм лучшего снаряжения…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137112123",
-   "tur": "oyun",
-   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Önemli değişiklikler arasında şunlar yer almaktadır: Ekipman ekranında PDA ve Sapper Festivizer modellerinin görüntülenmemesi sorunu giderildi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112123",
-   "tarih": 1796854708,
-   "kaynak": "Team Fortress 2",
-   "oyunId": 440,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
-   "diller": {
-    "en": {
-     "baslik": "Team Fortress 2 Update Released",
-     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: Fixed PDA and Sapper Festivizer models not drawing in the loadout screen…"
-    },
-    "tr": {
-     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Önemli değişiklikler arasında şunlar yer almaktadır: Ekipman ekranında PDA ve Sapper Festivizer modellerinin görüntülenmemesi sorunu giderildi…"
-    },
-    "es": {
-     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
-     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: Se ha corregido un error por el que los modelos de la PDA y del «Sapper Festivizer» no se mostraban en la pantalla de equipamiento…"
-    },
-    "pt": {
-     "baslik": "Lançamento da atualização do Team Fortress 2",
-     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: Corrigida a falha que impedia que os modelos do PDA e do Sapper Festivizer fossem exibidos na tela de equipamento…"
-    },
-    "de": {
-     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
-     "ozet": "Es wurde ein Update für „Team Fortress 2“ veröffentlicht. Das Update wird automatisch installiert, sobald Sie „Team Fortress 2“ neu starten. Zu den wichtigsten Änderungen gehören: Es wurde ein Fehler behoben, durch den die Modelle des PDA und des „Sapper Festivizer“ im Ausrüstungsbildschirm nicht angezeigt wurden…"
-    },
-    "fr": {
-     "baslik": "Sortie de la mise à jour de Team Fortress 2",
-     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Parmi les principales modifications, on peut citer : correction d'un problème empêchant l'affichage des modèles du PDA et du « Sapper Festivizer » dans l'écran d'équipement…"
-    },
-    "ru": {
-     "baslik": "Вышло обновление для Team Fortress 2",
-     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: исправлена ошибка, из-за которой модели PDA и Sapper Festivizer не отображались на экране снаряжения…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137112094",
-   "tur": "oyun",
-   "baslik": "YENİ KAHRAMAN: BEX & BOGG",
-   "ozet": "Hayatı boyunca herkes, Bex’e (ikinci sınıf genç cadı) Bogg Shuggoth’u (Dünya Yiyici) bizim dünyamıza çağırmamasını söylemişti; oysa Bogg Shuggoth, karanlıkta ona fısıldayarak onu bizim dünyamıza çağırmasını istediğinde her zaman gerçekten kibar görünüyordu…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094",
-   "tarih": 1796854132,
-   "kaynak": "Dota 2",
-   "oyunId": 570,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1791407503",
-   "diller": {
-    "en": {
-     "baslik": "NEW HERO: BEX & BOGG",
-     "ozet": "Her whole life, everyone's told Bex (junior witch second class) not to summon Bogg Shuggoth (the World Devourer) into our world, even though he always seemed really nice when he whispered to her in the dark to summon him into our…"
-    },
-    "tr": {
-     "baslik": "YENİ KAHRAMAN: BEX & BOGG",
-     "ozet": "Hayatı boyunca herkes, Bex’e (ikinci sınıf genç cadı) Bogg Shuggoth’u (Dünya Yiyici) bizim dünyamıza çağırmamasını söylemişti; oysa Bogg Shuggoth, karanlıkta ona fısıldayarak onu bizim dünyamıza çağırmasını istediğinde her zaman gerçekten kibar görünüyordu…"
-    },
-    "es": {
-     "baslik": "NUEVOS HÉROES: BEX Y BOGG",
-     "ozet": "Durante toda su vida, todo el mundo le ha dicho a Bex (bruja novata de segunda clase) que no invoque a Bogg Shuggoth (el Devorador del Mundo) a nuestro mundo, aunque él siempre parecía muy simpático cuando le susurraba en la oscuridad que lo invocara a nuestro…"
-    },
-    "pt": {
-     "baslik": "NOVO HERÓI: BEX & BOGG",
-     "ozet": "Durante toda a vida, todos disseram à Bex (bruxa júnior de segunda classe) para não invocar Bogg Shuggoth (o Devorador do Mundo) para o nosso mundo, embora ele sempre parecesse muito simpático quando sussurrava para ela no escuro, pedindo que ela o invocasse para o nosso…"
-    },
-    "de": {
-     "baslik": "NEUER HELD: BEX & BOGG",
-     "ozet": "Ihr ganzes Leben lang haben alle Bex (eine junge Hexe zweiter Klasse) gewarnt, Bogg Shuggoth (den Weltenverschlinger) nicht in unsere Welt zu beschwören, obwohl er immer so nett wirkte, wenn er ihr im Dunkeln zuflüsterte, sie solle ihn in unsere …"
-    },
-    "fr": {
-     "baslik": "NOUVEAUX HÉROS : BEX ET BOGG",
-     "ozet": "Toute sa vie, tout le monde a répété à Bex (jeune sorcière de deuxième classe) de ne pas invoquer Bogg Shuggoth (le Dévoreur du Monde) dans notre monde, même s’il avait toujours l’air vraiment gentil quand il lui murmurait dans l’obscurité de l’invoquer dans notre…"
-    },
-    "ru": {
-     "baslik": "НОВЫЙ ГЕРОЙ: БЕКС И БОГГ",
-     "ozet": "Всю свою жизнь всем приходилось повторять Бекс (юной ведьме второго класса), чтобы она не вызывала Богга Шуггота (Пожирателя Миров) в наш мир, хотя он всегда казался ей очень милым, когда шептал ей в темноте, чтобы она вызвала его в наш…"
     }
    },
    "ceviri": true

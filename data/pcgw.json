@@ -1,7 +1,7 @@
 {
  "gun": {
   "sayi": 2,
-  "tarih": "2026-12-17"
+  "tarih": "2026-12-18"
  },
  "oyunlar": {
   "-1": {
@@ -1848,6 +1848,19 @@
    ],
    "sayfa": "War Robots: Frontiers",
    "tarih": "2026-12-16"
+  },
+  "1493640": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Banishers: Ghosts of New Eden",
+   "tarih": "2026-12-18"
   },
   "1496790": {
    "bulundu": true,
@@ -5961,6 +5974,10 @@
    "motor": "Dunia 2",
    "sayfa": "Far Cry Primal",
    "tarih": "2026-12-07"
+  },
+  "3717330": {
+   "bulundu": false,
+   "tarih": "2026-12-18"
   },
   "371970": {
    "bulundu": true,

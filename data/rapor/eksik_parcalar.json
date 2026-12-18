@@ -88,6 +88,17 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "RYZEN 3 2300X",
+   "sayi": 2,
+   "oyunlar": [
+    "Dying Light 2 Stay Human: Reloaded Edition",
+    "Yakuza Kiwami"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-330M",
    "sayi": 1,
    "oyunlar": [
@@ -725,16 +736,6 @@
    "sayi": 1,
    "oyunlar": [
     "Road 96 🛣️"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "RYZEN 3 2300X",
-   "sayi": 1,
-   "oyunlar": [
-    "Dying Light 2 Stay Human: Reloaded Edition"
    ],
    "yeni": false
   },
