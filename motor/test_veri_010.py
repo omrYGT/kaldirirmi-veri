@@ -22,7 +22,7 @@ import topluluk_kalibrasyon  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
 ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
-YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi"}
+YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi", "rekabetci"}
 
 
 def tam_kanit(o):
@@ -521,6 +521,14 @@ class YayinDosyalari(unittest.TestCase):
             self.assertEqual(ust, f(tam_kanit(o), "k" in o, (o.get("guven") or {}).get("youtube", 0)), o["ad"])
             if "kanit" in (o.get("kalibrasyon") or {}):
                 self.assertNotEqual(o["kalibrasyon"]["kanit"], ust, o["ad"])
+
+    def test_rekabetci_alani(self):
+        """0.10.5+: isteğe bağlı "rekabetci": yalnız true yazılır (motor/rekabetci.py, data/rekabetci.json)"""
+        r = {o["id"] for o in self.oyunlar if "rekabetci" in o}
+        self.assertTrue(all(o["rekabetci"] is True for o in self.oyunlar if "rekabetci" in o))
+        self.assertTrue({730, 2357570} <= r)          # Counter-Strike 2 (kural), Overwatch 2 (ekle)
+        self.assertNotIn(1085660, r)                  # Destiny 2 (cikar)
+        self.assertNotIn(1790600, r)                  # Sparking! ZERO (kilit belirsiz)
 
     def test_var_olan_alanlar_degismez(self):
         yayin = os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json")
