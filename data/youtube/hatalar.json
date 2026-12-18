@@ -1,26 +1,27 @@
 {
- "BPRYZYP5zPo": {
+ "9BhyETu3gU4": {
   "sayi": 0,
-  "gecici": "2026-12-17"
+  "gecici": "2026-12-18"
  },
- "KBsFasYBQJ8": {
+ "ABJHA7WDAj0": {
   "sayi": 0,
-  "gecici": "2026-12-17"
+  "gecici": "2026-12-18"
  },
- "bKg1gZohQYk": {
+ "cpDwDjD8KGI": {
   "sayi": 0,
-  "gecici": "2026-12-17"
+  "gecici": "2026-12-18"
  },
- "eGyVD605xVA": {
+ "o0xEknnrE4k": {
   "sayi": 0,
-  "gecici": "2026-12-17"
+  "gecici": "2026-12-18"
  },
- "qwg_Ju468yA": {
+ "rPCw6zzYxpw": {
   "sayi": 0,
-  "gecici": "2026-12-17"
+  "gecici": "2026-12-18"
  },
- "xMXdS3s3hO8": {
-  "sayi": 0,
-  "gecici": "2026-12-17"
+ "ynXgLszi8rY": {
+  "sayi": 1,
+  "son": "2026-12-18",
+  "neden": "bölüm numaraları 0..5 değil: [0, 1, 2, 3]"
  }
 }
