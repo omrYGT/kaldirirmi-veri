@@ -1,6 +1,21 @@
 [
  {
   "ayar": "ultra",
+  "bas": 42,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 58.0,
+  "gpu": "RTX 3050 8GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 1245620,
+  "ram": 16.0,
+  "video": "kmuBsMs8fsg",
+  "yakinlik": 0.967
+ },
+ {
+  "ayar": "ultra",
   "bas": 58,
   "cihaz": 3,
   "cpu": "AMD Ryzen 9 7950X3D",
