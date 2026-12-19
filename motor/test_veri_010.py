@@ -166,6 +166,73 @@ class GuvenKanitTutarliligi(unittest.TestCase):
             self.assertEqual(rapor["guven_tutarsiz"], [{"id": -3, "ad": "Fortnite", "guven": 4, "katilan": 3}])
 
 
+class TemelSurum(unittest.TestCase):
+    """Minecraft sürümleri (data/elle_oyunlar.json "temel": -4): ana oyunun k ve kc'si sürümün "ek"ine eklenir."""
+
+    @staticmethod
+    def _site():
+        import importlib.util
+        yol = os.path.join(uygulama_verisi.KOK, "site", "fps_motoru.py")
+        spec = importlib.util.spec_from_file_location("site_fps_motoru", yol)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m
+
+    def test_k_ve_kc_eke_eklenir(self):
+        out = [{"id": -4, "k": 1.5, "kalibrasyon": {"k": 2.0, "kc": 4.0}},
+               {"id": -11, "ek": {"tum": 2.2}}, {"id": -13, "ek": {"gpu": 0.35}},
+               {"id": -14, "ek": {"tum": 1.4}, "k": 1.1},   # kendi ölçümü var: dokunulmaz
+               {"id": -15, "kalibrasyon": {"kanit": []}}]    # yalnız test listesi: ölçüm sayılmaz
+        uygulama_verisi.temel_katsayilari(out, {-11: -4, -13: -4, -14: -4, -15: -4, -16: -4, -17: -99})
+        o = {x["id"]: x for x in out}
+        self.assertEqual(o[-11]["ek"], {"gpu": 0.5, "tum": 8.8})
+        self.assertEqual(o[-13]["ek"], {"gpu": 0.175, "tum": 4.0})
+        self.assertEqual(o[-14]["ek"], {"tum": 1.4})
+        self.assertEqual(o[-15]["ek"], {"gpu": 0.5, "tum": 4.0})
+        for x in out[1:]:
+            self.assertNotIn("kc", x)
+            self.assertNotIn("guven", x)
+
+    def test_gecersiz_kalibrasyonda_ust_k_kc_yok(self):
+        out = [{"id": 1, "k": 1.5, "kalibrasyon": {"k": 2.0, "kc": 0.5}}, {"id": 2, "ek": {"tum": 2.0}},
+               {"id": 3, "kalibrasyon": {"k": 1.0, "kc": 1.0}}, {"id": 4, "ek": {"tum": 1.0}}]
+        uygulama_verisi.temel_katsayilari(out, {2: 1, 4: 3})
+        self.assertEqual(out[1]["ek"], {"gpu": 1.5, "tum": 2.0})
+        self.assertNotIn("ek", out[3])   # katsayılar 1: "ek" kalkar
+
+    def test_elle_oyunlarda_uc_minecraft_surumu(self):
+        elle = oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
+        self.assertEqual(sorted(o["appid"] for o in elle if o.get("temel") == -4), [-13, -12, -11])
+
+    def test_minecraft_sirasi_ve_rozet(self):
+        """1.8.9 > 1.12-1.17 > güncel > Shader (her PC'de); sürümler "tahmini" (ana oyunun ölçüm sayısı taşınmaz)"""
+        F = self._site()
+        yayin = {o["id"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json"))}
+        elle = {o["appid"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))}
+        out = [dict(yayin[-4])]
+        for i in (-11, -12, -13):   # yayındaki hâli zaten eklenmiş olabilir: elle yazılan farktan başla
+            out.append({**{a: v for a, v in yayin[i].items() if a != "ek"}, "ek": elle[i]["ek"]})
+        uygulama_verisi.temel_katsayilari(out, {i: elle[i]["temel"] for i in (-11, -12, -13)})
+        o = {x["id"]: x for x in out}
+        parcalar = oku(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"))
+        gpu = {p["ad"]: p for p in parcalar["gpu"]}
+        cpu = {p["ad"]: p for p in parcalar["cpu"]}
+        pcler = [{"gpu": 100, "cpu": 100, "ram": 16.0, "vram": 8.0},
+                 F.pc_olustur(gpu["RTX 3060 12GB"], cpu["AMD Ryzen 5 5600"]),
+                 F.pc_olustur(gpu["GTX 1650"], cpu["Intel Core i5-9400F"]),
+                 F.pc_olustur(gpu["RTX 4070"], cpu["AMD Ryzen 7 7800X3D"])]
+        for pc in pcler:
+            for ayar in F.AYAR_SIRA:
+                fps = [F.tahmin(o[i], pc, ayar)[0] for i in (-11, -12, -4, -13)]
+                self.assertEqual(fps, sorted(fps, reverse=True), f"{pc} {ayar}: {fps}")
+                self.assertGreater(fps[0], fps[1], f"{pc} {ayar}: {fps}")
+                self.assertGreater(fps[2], fps[3], f"{pc} {ayar}: {fps}")
+        self.assertNotEqual(F.kaynak_durumu(o[-4])["tur"], "gereksinim")
+        for i in (-11, -12, -13):
+            d = F.kaynak_durumu(o[i])
+            self.assertEqual((d["tur"], d["toplam"]), ("gereksinim", 0), i)
+
+
 class AralikVeLow(unittest.TestCase):
     def test_aralik(self):
         self.assertEqual([kanit.aralik(n) for n in (None, 0, 1, 4, 5, 30)], [0.20, 0.20, 0.12, 0.12, 0.08, 0.08])
@@ -559,8 +626,13 @@ class YayinDosyalari(unittest.TestCase):
         yayin = os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json")
         eski = {o["id"]: o for o in oku(yayin)}
 
+        # Sürüm satırlarının "ek"i ana oyunun k / kc'sini de içerir (temel_katsayilari): ana oyun ölçüldükçe değişir
+        temelli = {o["appid"] for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
+                   if o.get("temel") is not None}
+
         def sade(o):
-            return {k: v for k, v in o.items() if k not in YENI_ALANLAR}
+            return {k: v for k, v in o.items()
+                    if k not in YENI_ALANLAR and not (k == "ek" and o["id"] in temelli)}
         for o in self.oyunlar:
             if o["id"] in eski:
                 self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])

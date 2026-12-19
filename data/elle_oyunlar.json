@@ -170,6 +170,7 @@
   "ek": {
    "tum": 2.2
   },
+  "temel": -4,
   "notlar": {
    "en": "The lightest version, the most used on PvP servers like Hypixel. The official system requirements are for the current version. The estimates on this page are roughly adjusted for the version difference and will improve as FPS reports come in. Minecraft has no Low/Medium/High presets. The settings here roughly correspond to: Low = 8 chunk render distance + Fast graphics, Medium = 12 chunks + Fast, High = 12 chunks + Fancy, Ultra = 16 chunks or more + Fancy.",
    "es": "La versión más ligera, la más usada en servidores PvP como Hypixel. Los requisitos oficiales del sistema son de la versión actual. Las estimaciones de esta página están ajustadas aproximadamente a la diferencia de versión y mejorarán a medida que lleguen reportes de FPS. Minecraft no tiene ajustes predefinidos como Bajo/Medio/Alto. Aquí equivalen aproximadamente a: Bajo = 8 chunks de distancia de renderizado + gráficos Rápidos (Fast), Medio = 12 chunks + Rápidos, Alto = 12 chunks + Detallados (Fancy), Ultra = 16 chunks o más + Detallados.",
@@ -221,6 +222,7 @@
   "ek": {
    "tum": 1.4
   },
+  "temel": -4,
   "notlar": {
    "en": "Versions widely used by modpacks, such as 1.12.2 and 1.16.5. This page is for vanilla or lightly modded play; big modpacks can lower FPS a lot. The official system requirements are for the current version. The estimates on this page are roughly adjusted for the version difference and will improve as FPS reports come in. Minecraft has no Low/Medium/High presets. The settings here roughly correspond to: Low = 8 chunk render distance + Fast graphics, Medium = 12 chunks + Fast, High = 12 chunks + Fancy, Ultra = 16 chunks or more + Fancy.",
    "es": "Versiones muy usadas por los modpacks, como 1.12.2 y 1.16.5. Esta página es para jugar sin mods o con pocos mods; los modpacks grandes pueden bajar mucho los FPS. Los requisitos oficiales del sistema son de la versión actual. Las estimaciones de esta página están ajustadas aproximadamente a la diferencia de versión y mejorarán a medida que lleguen reportes de FPS. Minecraft no tiene ajustes predefinidos como Bajo/Medio/Alto. Aquí equivalen aproximadamente a: Bajo = 8 chunks de distancia de renderizado + gráficos Rápidos (Fast), Medio = 12 chunks + Rápidos, Alto = 12 chunks + Detallados (Fancy), Ultra = 16 chunks o más + Detallados.",
@@ -270,6 +272,7 @@
   "ek": {
    "gpu": 0.35
   },
+  "temel": -4,
   "notlar": {
    "en": "Current version with a popular shader pack such as Complementary or BSL (at medium settings). Shaders are very demanding on the graphics card; heavy shader packs lower FPS even more. The official system requirements are for the current version. The estimates on this page are roughly adjusted for the version difference and will improve as FPS reports come in. Minecraft has no Low/Medium/High presets. The settings here roughly correspond to: Low = 8 chunk render distance + Fast graphics, Medium = 12 chunks + Fast, High = 12 chunks + Fancy, Ultra = 16 chunks or more + Fancy.",
    "es": "Versión actual con un pack de shaders popular como Complementary o BSL (en ajustes medios). Los shaders exigen mucho a la tarjeta gráfica; con packs pesados los FPS bajan aún más. Los requisitos oficiales del sistema son de la versión actual. Las estimaciones de esta página están ajustadas aproximadamente a la diferencia de versión y mejorarán a medida que lleguen reportes de FPS. Minecraft no tiene ajustes predefinidos como Bajo/Medio/Alto. Aquí equivalen aproximadamente a: Bajo = 8 chunks de distancia de renderizado + gráficos Rápidos (Fast), Medio = 12 chunks + Rápidos, Alto = 12 chunks + Detallados (Fancy), Ultra = 16 chunks o más + Detallados.",

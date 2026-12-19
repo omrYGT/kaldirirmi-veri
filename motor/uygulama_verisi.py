@@ -241,6 +241,38 @@ def guven_kanit_tutarsizliklari(oyunlar):
     return hatali
 
 
+def temel_katsayilari(out, temeller):
+    """Sürüm satırları ({sürüm id: ana oyun id}, data/elle_oyunlar.json "temel"): ana oyunun ölçümle bulunan
+    katsayıları (k ve kc; uygulamanın okuduğu gibi: geçerli "kalibrasyon" nesnesi, yoksa üst düzey k) sürümün
+    elle yazılan farkının ("ek") üstüne uygulanır. Sürüme k / kc alanı olarak değil "ek" olarak yazılır:
+        ek.tum <- ek.tum x kc   (motor tum'u hem ekran kartı FPS'ine hem işlemci tavanına uygular)
+        ek.gpu <- ek.gpu x k / kc
+    Motorda sonuç, sürümün ana oyunun k ve kc'sini taşımasıyla aynı (ekran kartı x k x ek, işlemci tavanı x kc x ek);
+    ama sürümün kendi ölçümü yokmuş gibi görünür (rozet "tahmini", ana oyunun ölçüm sayısı taşınmaz) ve eski uygulama
+    sürümleri de "ek"i okur. Sürümün kendi k / kc'si varsa dokunulmaz."""
+    idler = {o['id']: o for o in out}
+    for surum, temel in temeller.items():
+        o, t = idler.get(surum), idler.get(temel)
+        if o is None or t is None:
+            continue
+        kal_o = o.get('kalibrasyon') if isinstance(o.get('kalibrasyon'), dict) else {}
+        if o.get('k') is not None or kal_o.get('k') is not None or kal_o.get('kc') is not None:
+            continue
+        kal = t.get('kalibrasyon') if isinstance(t.get('kalibrasyon'), dict) else {}
+        k_kal, kc_kal = kal.get('k'), kal.get('kc')
+        gecerli = (isinstance(k_kal, (int, float)) and k_kal > 0 and isinstance(kc_kal, (int, float))
+                   and 1 <= kc_kal <= 10)
+        k = float(k_kal) if gecerli else float(t.get('k') or 1.0)
+        kc = float(kc_kal) if gecerli else 1.0
+        ek = o.get('ek') or {}
+        yeni = {'gpu': round(ek.get('gpu', 1.0) * k / kc, 3), 'tum': round(ek.get('tum', 1.0) * kc, 3)}
+        yeni = {a: v for a, v in yeni.items() if v != 1.0}
+        if yeni:
+            o['ek'] = yeni
+        else:
+            o.pop('ek', None)
+
+
 def main(cikti=None):
     d = json.load(open(os.path.join(KOK, 'data', 'oyunlar.json'), encoding='utf-8'))
     # Ek kaynaklar: SteamSpy listesinde görünmeyen Steam oyunları ve Steam dışı oyunlar (elle girilmiş,
@@ -303,6 +335,7 @@ def main(cikti=None):
     # Gereksinimlerde tanınmayan ya da formülle tahmin edilen parçalar ve hiç okunamayan gereksinimler (günlük rapor)
     parca_olay = {}   # (tür, durum, ad) -> {"sayi": n, "oyunlar": [...], "yeni": bool}
     okunamayan = []
+    temeller = {}   # sürüm satırı -> ana oyun (data/elle_oyunlar.json "temel")
     for i, g in enumerate(d):
         if set(g['turler']) & YAZILIM or not g['turler']:
             continue
@@ -352,6 +385,8 @@ def main(cikti=None):
             out[-1]['k'] = katsayi[str(g['appid'])]
         if g.get('ek'):   # elle eklenen sürüm farkı katsayısı (tahmin; ölçüm değil): {"gpu": x, "tum": y}
             out[-1]['ek'] = g['ek']
+        if g.get('temel') is not None:   # sürüm satırı: ana oyunun katsayıları "ek"e eklenir (temel_katsayilari)
+            temeller[g['appid']] = g['temel']
         if g.get('not'):  # oyun sayfasında gösterilecek bilgi notu
             out[-1]['not'] = g['not']
         if g.get('notlar'):  # notun diğer dillerdeki hali: {"en": "...", "es": "...", ...} (0.8.0+)
@@ -408,6 +443,8 @@ def main(cikti=None):
         cikis = g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))
         if cikis:  # "Yeni çıkanlar" bölümü için (2026-11-04 biçiminde)
             out[-1]['cikis'] = cikis
+
+    temel_katsayilari(out, temeller)
 
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
     if ist:
