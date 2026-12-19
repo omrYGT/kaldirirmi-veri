@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 2,
   "tarih": "2026-12-19"
  },
  "oyunlar": {
@@ -2554,6 +2554,12 @@
    "sayfa": "Wandering Sword",
    "tarih": "2026-12-07"
   },
+  "1877020": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Jujutsu Kaisen: Cursed Clash",
+   "tarih": "2026-12-19"
+  },
   "1880330": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -5086,6 +5092,12 @@
    ],
    "sayfa": "Dying Light: The Beast",
    "tarih": "2026-12-10"
+  },
+  "300840": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Juju",
+   "tarih": "2026-12-19"
   },
   "301640": {
    "bulundu": true,

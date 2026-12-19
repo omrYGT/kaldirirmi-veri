@@ -3,6 +3,96 @@
  "tarih": "2026-12-19",
  "haberler": [
   {
+   "id": "steam-1852363463742108",
+   "tur": "oyun",
+   "baslik": "1.0.9 Yaması hazır, ancak bunu yayına alamıyoruz",
+   "ozet": "Merhaba millet, Perşembe gününden beri yayınlanmaya hazır başka bir güncellememiz var, ancak ne yazık ki şu anda bunu sizlere sunamıyoruz. Neler oluyor? Bir sürümü yayına almak için Steam bize bir onay kodu gönderir. Bu kod bize ulaşmıyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463742108",
+   "tarih": 1797704960,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Patch 1.0.9 is ready, but we can't set it live",
+     "ozet": "Hey everyone, since Thursday we have had another patch ready to go, but unfortunately we can't release it to you right now. What's going on? To set a build live, Steam sends us a confirmation code. That code simply isn't reaching…"
+    },
+    "tr": {
+     "baslik": "1.0.9 Yaması hazır, ancak bunu yayına alamıyoruz",
+     "ozet": "Merhaba millet, Perşembe gününden beri yayınlanmaya hazır başka bir güncellememiz var, ancak ne yazık ki şu anda bunu sizlere sunamıyoruz. Neler oluyor? Bir sürümü yayına almak için Steam bize bir onay kodu gönderir. Bu kod bize ulaşmıyor…"
+    },
+    "es": {
+     "baslik": "El parche 1.0.9 ya está listo, pero no podemos ponerlo en producción",
+     "ozet": "Hola a todos, desde el jueves tenemos lista otra actualización, pero, por desgracia, de momento no podemos publicarla. ¿Qué está pasando? Para publicar una versión, Steam nos envía un código de confirmación. Ese código simplemente no nos llega…"
+    },
+    "pt": {
+     "baslik": "A atualização 1.0.9 está pronta, mas não podemos colocá-la no ar",
+     "ozet": "Olá a todos, desde quinta-feira já temos outra atualização pronta, mas, infelizmente, não podemos lançá-la para vocês neste momento. O que está acontecendo? Para colocar uma versão no ar, o Steam nos envia um código de confirmação. Esse código simplesmente não está chegando…"
+    },
+    "de": {
+     "baslik": "Patch 1.0.9 ist fertig, aber wir können ihn noch nicht live schalten",
+     "ozet": "Hallo zusammen, seit Donnerstag haben wir bereits einen weiteren Patch fertig, aber leider können wir ihn euch im Moment noch nicht zur Verfügung stellen. Was ist los? Um einen Build live zu schalten, sendet uns Steam einen Bestätigungscode. Dieser Code kommt einfach nicht an…"
+    },
+    "fr": {
+     "baslik": "La mise à jour 1.0.9 est prête, mais nous ne pouvons pas la mettre en ligne",
+     "ozet": "Salut à tous, depuis jeudi, nous avons une nouvelle mise à jour prête à être déployée, mais malheureusement, nous ne pouvons pas encore vous la proposer. Que se passe-t-il ? Pour mettre une version en ligne, Steam nous envoie un code de confirmation. Or, ce code ne nous parvient tout simplement pas…"
+    },
+    "ru": {
+     "baslik": "Патч 1.0.9 готов, но мы не можем запустить его в производственной среде",
+     "ozet": "Привет всем! С четверга у нас уже готов очередной патч, но, к сожалению, мы пока не можем его выпустить. В чём дело? Чтобы запустить сборку в эксплуатацию, Steam отправляет нам код подтверждения. Но этот код просто не доходит…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463741748",
+   "tur": "oyun",
+   "baslik": "Xzone tarafından desteklenen yeni ürün mağazası",
+   "ozet": "Tüm Euro Truck Simulator 2 ve American Truck Simulator hayranlarına heyecan verici bir haberimiz var! Size özel bir çevrimiçi mağaza sunan dostlarımız ve iş ortaklarımız Xzone ile resmi işbirliğimizi duyurmaktan mutluluk duyuyoruz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463741748",
+   "tarih": 1797696052,
+   "kaynak": "Euro Truck Simulator 2",
+   "oyunId": 227300,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4036972/f91ad227942b5570c60c1516104ea1ea50449c3e.jpg",
+   "diller": {
+    "en": {
+     "baslik": "New Merch Store Powered by Xzone",
+     "ozet": "We have some exciting news for all Euro Truck Simulator 2 and American Truck Simulator fans! We're happy to announce our official cooperation with our friends and partners at Xzone , who are bringing you a dedicated online store…"
+    },
+    "tr": {
+     "baslik": "Xzone tarafından desteklenen yeni ürün mağazası",
+     "ozet": "Tüm Euro Truck Simulator 2 ve American Truck Simulator hayranlarına heyecan verici bir haberimiz var! Size özel bir çevrimiçi mağaza sunan dostlarımız ve iş ortaklarımız Xzone ile resmi işbirliğimizi duyurmaktan mutluluk duyuyoruz…"
+    },
+    "es": {
+     "baslik": "Nueva tienda de merchandising con tecnología de Xzone",
+     "ozet": "¡Tenemos noticias emocionantes para todos los aficionados a Euro Truck Simulator 2 y American Truck Simulator! Nos complace anunciar nuestra colaboración oficial con nuestros amigos y socios de Xzone, que os ofrecen una tienda online exclusiva…"
+    },
+    "pt": {
+     "baslik": "Nova loja de produtos oficiais com tecnologia da Xzone",
+     "ozet": "Temos novidades empolgantes para todos os fãs do Euro Truck Simulator 2 e do American Truck Simulator! Temos o prazer de anunciar nossa parceria oficial com nossos amigos e parceiros da Xzone, que estão lançando uma loja online exclusiva para vocês…"
+    },
+    "de": {
+     "baslik": "Neuer Merch-Shop, betrieben von Xzone",
+     "ozet": "Wir haben spannende Neuigkeiten für alle Fans von „Euro Truck Simulator 2“ und „American Truck Simulator“! Wir freuen uns, unsere offizielle Zusammenarbeit mit unseren Freunden und Partnern von Xzone bekannt zu geben, die euch einen eigenen Online-Shop bieten werden…"
+    },
+    "fr": {
+     "baslik": "Nouvelle boutique de produits dérivés, optimisée par Xzone",
+     "ozet": "Nous avons une excellente nouvelle pour tous les fans d’Euro Truck Simulator 2 et d’American Truck Simulator ! Nous sommes ravis d’annoncer notre collaboration officielle avec nos amis et partenaires de Xzone, qui vous proposent une boutique en ligne dédiée…"
+    },
+    "ru": {
+     "baslik": "Новый магазин сувенирной продукции на платформе Xzone",
+     "ozet": "У нас есть отличные новости для всех поклонников Euro Truck Simulator 2 и American Truck Simulator! Мы рады объявить об официальном сотрудничестве с нашими друзьями и партнерами из Xzone, которые открывают для вас специализированный интернет-магазин…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463740432",
    "tur": "oyun",
    "baslik": "War Thunder’da Piyade: Dördüncü Aşamada Çatışma Testi!",
@@ -5308,96 +5398,6 @@
     "ru": {
      "baslik": "[Известная проблема] Повтор этапа отключается после «Наплыва ресурсов»",
      "ozet": "Привет всем! Мы обнаружили ошибку, из-за которой функция «Повтор уровня» отключается при возвращении на главный уровень после «Спецоперации по снабжению». ■ Что происходит: как только у вас заканчиваются очки «Спецоперации» и вы возвращаетесь на тот же главный уровень, на котором находились ранее, функция «Повтор уровня»…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137117950",
-   "tur": "oyun",
-   "baslik": "Ek hikâye içeriği ve Yıldönümü Sürümü 19 Mart 2027’de yayınlanacak!",
-   "ozet": "Uzun zamandır beklenen ek hikâye “Echoes of Spencer”, 19 Mart 2027’de Resident Evil Requiem’e geliyor! Hound Wolf Squad’ın genç bir üyesi olan Canine’in hayatta kalma mücadelesini ve ana hikâyeye giden olayları takip edin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117950",
-   "tarih": 1796970306,
-   "kaynak": "Resident Evil Requiem",
-   "oyunId": 3764200,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45649667/5ef420f43116291bae49a52ab54e443a8aafa5ef.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Additional story content and Anniversary Edition will launch on Mar 19, 2027!",
-     "ozet": "The long-awaited additional story 'Echoes of Spencer' will be coming to Resident Evil Requiem on March 19, 2027! Follow the survival story of Canine, a young member of the Hound Wolf Squad, and the events that lead up to the main…"
-    },
-    "tr": {
-     "baslik": "Ek hikâye içeriği ve Yıldönümü Sürümü 19 Mart 2027’de yayınlanacak!",
-     "ozet": "Uzun zamandır beklenen ek hikâye “Echoes of Spencer”, 19 Mart 2027’de Resident Evil Requiem’e geliyor! Hound Wolf Squad’ın genç bir üyesi olan Canine’in hayatta kalma mücadelesini ve ana hikâyeye giden olayları takip edin…"
-    },
-    "es": {
-     "baslik": "¡El contenido adicional de la historia y la Edición Aniversario saldrán a la venta el 19 de marzo de 2027!",
-     "ozet": "¡La tan esperada historia adicional «Echoes of Spencer» llegará a Resident Evil Requiem el 19 de marzo de 2027! Sigue la historia de supervivencia de Canine, un joven miembro del escuadrón Hound Wolf, y los acontecimientos que conducen a la trama principal…"
-    },
-    "pt": {
-     "baslik": "Conteúdo adicional da história e a Edição de Aniversário serão lançados em 19 de março de 2027!",
-     "ozet": "A tão esperada história adicional “Echoes of Spencer” chegará ao Resident Evil Requiem em 19 de março de 2027! Acompanhe a história de sobrevivência de Canine, um jovem membro do Esquadrão Hound Wolf, e os eventos que antecedem a história principal…"
-    },
-    "de": {
-     "baslik": "Am 19. März 2027 erscheinen zusätzliche Story-Inhalte und die Jubiläumsausgabe!",
-     "ozet": "Die lang erwartete Zusatzgeschichte „Echoes of Spencer“ erscheint am 19. März 2027 in Resident Evil Requiem! Verfolge die Überlebensgeschichte von Canine, einem jungen Mitglied der Hound Wolf Squad, und die Ereignisse, die zum Haupt…"
-    },
-    "fr": {
-     "baslik": "Du contenu supplémentaire pour l'histoire et l'édition anniversaire seront disponibles le 19 mars 2027 !",
-     "ozet": "L'histoire supplémentaire tant attendue, « Echoes of Spencer », sera disponible dans Resident Evil Requiem le 19 mars 2027 ! Suivez l'histoire de survie de Canine, un jeune membre de l'escouade Hound Wolf, et les événements qui ont mené à l'intrigue principale…"
-    },
-    "ru": {
-     "baslik": "Дополнительный сюжетный контент и юбилейное издание появятся 19 марта 2027 года!",
-     "ozet": "Долгожданная дополнительная история «Эхо Спенсера» появится в игре Resident Evil Requiem 19 марта 2027 года! Следите за историей выживания Кайна, молодого члена отряда «Хаунд-Волф», и за событиями, которые привели к основной…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137117898",
-   "tur": "oyun",
-   "baslik": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı",
-   "ozet": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı. Tüm ödüller arasında bu ödül bizim için özellikle anlamlı. Geri bildirimlerini paylaşan ve bize destek olan Greyman’lar olmasaydı bunu başaramazdık…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117898",
-   "tarih": 1796968982,
-   "kaynak": "Crimson Desert",
-   "oyunId": 3321460,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://s1.pearlcdn.com/cd/brand/board/2026/12/11/ae34237c00720261211054821018.png",
-   "diller": {
-    "en": {
-     "baslik": "Crimson Desert Wins “Best Community Support” at The Game Awards",
-     "ozet": "Crimson Desert has won the Best Community Support award at The Game Awards . Of all the awards, this one is especially meaningful to us. We couldn’t have done it without the Greymanes who have shared their feedback, supported us…"
-    },
-    "tr": {
-     "baslik": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı",
-     "ozet": "Crimson Desert, The Game Awards’ta “En İyi Topluluk Desteği” ödülünü kazandı. Tüm ödüller arasında bu ödül bizim için özellikle anlamlı. Geri bildirimlerini paylaşan ve bize destek olan Greyman’lar olmasaydı bunu başaramazdık…"
-    },
-    "es": {
-     "baslik": "«Crimson Desert» gana el premio al «Mejor apoyo de la comunidad» en los Game Awards",
-     "ozet": "Crimson Desert ha ganado el premio al «Mejor apoyo de la comunidad» en los Game Awards. De todos los premios, este es especialmente significativo para nosotros. No lo habríamos conseguido sin los Greymanes, que han compartido sus opiniones y nos han apoyado…"
-    },
-    "pt": {
-     "baslik": "Crimson Desert ganha o prêmio de “Melhor Apoio à Comunidade” no The Game Awards",
-     "ozet": "Crimson Desert ganhou o prêmio de Melhor Apoio da Comunidade no The Game Awards. De todos os prêmios, este é especialmente significativo para nós. Não teríamos conseguido sem os Greymanes, que compartilharam seus comentários e nos apoiaram…"
-    },
-    "de": {
-     "baslik": "„Crimson Desert“ gewinnt bei den Game Awards den Preis für den „Besten Community-Support“",
-     "ozet": "„Crimson Desert“ hat bei den Game Awards den Preis für den besten Community-Support gewonnen. Von allen Auszeichnungen bedeutet uns diese ganz besonders viel. Ohne die Greymanes, die uns ihr Feedback gegeben und uns unterstützt haben, hätten wir das nicht geschafft …"
-    },
-    "fr": {
-     "baslik": "« Crimson Desert » remporte le prix du « Meilleur soutien communautaire » aux Game Awards",
-     "ozet": "Crimson Desert a remporté le prix du « Meilleur soutien communautaire » lors des Game Awards. Parmi toutes ces récompenses, celle-ci revêt une importance particulière à nos yeux. Nous n’aurions jamais pu y parvenir sans les Greymanes, qui nous ont fait part de leurs commentaires et nous ont soutenus…"
-    },
-    "ru": {
-     "baslik": "Crimson Desert получила награду «Лучшая поддержка сообщества» на церемонии The Game Awards",
-     "ozet": "Игра «Crimson Desert» получила награду «Лучшая поддержка сообщества» на церемонии The Game Awards. Из всех наград именно эта имеет для нас особое значение. Мы бы не смогли этого добиться без Greymanes, которые делились с нами своими отзывами, поддерживали нас…"
     }
    },
    "ceviri": true

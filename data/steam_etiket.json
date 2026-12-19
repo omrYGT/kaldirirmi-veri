@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 51,
+  "sayi": 53,
   "tarih": "2026-12-19"
  },
  "oyunlar": {
@@ -8966,6 +8966,27 @@
    ],
    "tarih": "2026-12-14"
   },
+  "1877020": {
+   "etiket": [
+    "Action",
+    "Anime",
+    "3D Fighter",
+    "3D",
+    "Multiplayer",
+    "Online Co-Op",
+    "PvP",
+    "3D Platformer",
+    "Co-op",
+    "PvE",
+    "Singleplayer",
+    "Gore",
+    "Violent",
+    "Fighting",
+    "Psychological Horror",
+    "Sexual Content"
+   ],
+   "tarih": "2026-12-19"
+  },
   "1880330": {
    "etiket": [
     "Mystery",
@@ -17712,6 +17733,19 @@
   },
   "3008130": {
    "etiket": [],
+   "tarih": "2026-12-19"
+  },
+  "300840": {
+   "etiket": [
+    "Action",
+    "Casual",
+    "Adventure",
+    "Indie",
+    "Platformer",
+    "Family Friendly",
+    "Local Co-Op",
+    "Cute"
+   ],
    "tarih": "2026-12-19"
   },
   "301640": {

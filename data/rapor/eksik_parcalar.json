@@ -88,6 +88,17 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I3-2125",
+   "sayi": 2,
+   "oyunlar": [
+    "What Remains of Edith Finch",
+    "Jujutsu Kaisen Cursed Clash"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "RYZEN 3 2300X",
    "sayi": 2,
    "oyunlar": [
@@ -356,16 +367,6 @@
    "sayi": 1,
    "oyunlar": [
     "Tropico 6"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I3-2125",
-   "sayi": 1,
-   "oyunlar": [
-    "What Remains of Edith Finch"
    ],
    "yeni": false
   },
