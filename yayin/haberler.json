@@ -3,6 +3,96 @@
  "tarih": "2026-12-19",
  "haberler": [
   {
+   "id": "steam-1852363463740432",
+   "tur": "oyun",
+   "baslik": "War Thunder’da Piyade: Dördüncü Aşamada Çatışma Testi!",
+   "ozet": "Herkese merhaba! War Thunder’ın piyade birimleri için kapalı beta testinin dördüncü aşamasına hazırız. Bugün sizlere yeni “Confrontation” modu ve diğer bazı değişiklikler hakkında bilgi vereceğiz. Henüz teste katılmadıysanız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463740432",
+   "tarih": 1797663624,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/fcdaa7e57e956e697ce38030186105a371d53f86.png",
+   "diller": {
+    "en": {
+     "baslik": "Infantry in War Thunder: Testing Confrontation in the Fourth Phase!",
+     "ozet": "Hello everyone! We’re ready for the fourth stage of the closed beta test for War Thunder’s infantry. Today, we’ll tell you about the new Confrontation mode and several other changes. If you haven’t taken part in the testing yet…"
+    },
+    "tr": {
+     "baslik": "War Thunder’da Piyade: Dördüncü Aşamada Çatışma Testi!",
+     "ozet": "Herkese merhaba! War Thunder’ın piyade birimleri için kapalı beta testinin dördüncü aşamasına hazırız. Bugün sizlere yeni “Confrontation” modu ve diğer bazı değişiklikler hakkında bilgi vereceğiz. Henüz teste katılmadıysanız…"
+    },
+    "es": {
+     "baslik": "La infantería en War Thunder: ¡Probando el modo «Confrontation» en la cuarta fase!",
+     "ozet": "¡Hola a todos! Ya estamos listos para la cuarta fase de la beta cerrada de la infantería de War Thunder. Hoy os hablaremos del nuevo modo «Confrontación» y de otros cambios. Si aún no habéis participado en las pruebas…"
+    },
+    "pt": {
+     "baslik": "A infantaria no War Thunder: Testando o “Confrontation” na quarta fase!",
+     "ozet": "Olá a todos! Estamos prontos para a quarta fase do teste beta fechado da infantaria do War Thunder. Hoje, vamos falar sobre o novo modo “Confrontation” e várias outras mudanças. Se você ainda não participou dos testes…"
+    },
+    "de": {
+     "baslik": "Infanterie in War Thunder: Test der Konfrontation in der vierten Phase!",
+     "ozet": "Hallo zusammen! Wir sind bereit für die vierte Phase des Closed-Beta-Tests für die Infanterie in War Thunder. Heute stellen wir euch den neuen „Confrontation“-Modus sowie einige weitere Änderungen vor. Falls ihr noch nicht am Test teilgenommen habt …"
+    },
+    "fr": {
+     "baslik": "L'infanterie dans War Thunder : test de la confrontation lors de la quatrième phase !",
+     "ozet": "Bonjour à tous ! Nous sommes prêts pour la quatrième phase du test bêta fermé consacré à l’infanterie dans War Thunder. Aujourd’hui, nous allons vous présenter le nouveau mode « Confrontation » ainsi que plusieurs autres changements. Si vous n’avez pas encore participé au test…"
+    },
+    "ru": {
+     "baslik": "Пехота в War Thunder: тестирование режима «Противостояние» на четвёртом этапе!",
+     "ozet": "Всем привет! Мы готовы к четвёртому этапу закрытого бета-тестирования пехоты в War Thunder. Сегодня мы расскажем вам о новом режиме «Столкновение» и ряде других изменений. Если вы ещё не принимали участие в тестировании…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463740385",
+   "tur": "oyun",
+   "baslik": "Ekran Görüntüsü Yarışması – Spectre 35!",
+   "ozet": "255. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen haftaki ekran görüntüleriniz muhteşemdi! Bu hafta, 2026 yılının son büyük güncellemesi olan Spectre 35 yayınlandı. Birçok yeni aracın yanı sıra bazı yeni ve yeniden tasarlanmış…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463740385",
+   "tarih": 1797662135,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/d66fbf64694823ff8108572f51a5f97fb097c0db.png",
+   "diller": {
+    "en": {
+     "baslik": "Screenshot Competition – Spectre 35!",
+     "ozet": "Welcome to the 255th War Thunder Steam Screenshot Competition! Your screenshots last week were fantastic! This week brought the last major update of 2026, Spectre 35. There are many new vehicles as well as some new and reworked…"
+    },
+    "tr": {
+     "baslik": "Ekran Görüntüsü Yarışması – Spectre 35!",
+     "ozet": "255. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen haftaki ekran görüntüleriniz muhteşemdi! Bu hafta, 2026 yılının son büyük güncellemesi olan Spectre 35 yayınlandı. Birçok yeni aracın yanı sıra bazı yeni ve yeniden tasarlanmış…"
+    },
+    "es": {
+     "baslik": "Concurso de capturas de pantalla: ¡Spectre 35!",
+     "ozet": "¡Bienvenidos al 255.º Concurso de capturas de pantalla de War Thunder en Steam! ¡Las capturas de pantalla que nos enviasteis la semana pasada fueron fantásticas! Esta semana se ha lanzado la última gran actualización de 2026, Spectre 35. Hay muchos vehículos nuevos, así como algunos nuevos y rediseñados…"
+    },
+    "pt": {
+     "baslik": "Concurso de capturas de tela – Spectre 35!",
+     "ozet": "Bem-vindos ao 255º Concurso de Capturas de Tela do War Thunder no Steam! Suas capturas de tela da semana passada ficaram fantásticas! Esta semana trouxe a última grande atualização de 2026, a Spectre 35. Há muitos veículos novos, além de alguns novos e reformulados…"
+    },
+    "de": {
+     "baslik": "Screenshot-Wettbewerb – Spectre 35!",
+     "ozet": "Willkommen zum 255. War Thunder Steam-Screenshot-Wettbewerb! Eure Screenshots der letzten Woche waren fantastisch! Diese Woche gab es das letzte große Update des Jahres 2026: „Spectre 35“. Es gibt viele neue Fahrzeuge sowie einige neue und überarbeitete…"
+    },
+    "fr": {
+     "baslik": "Concours de captures d'écran – Spectre 35 !",
+     "ozet": "Bienvenue au 255e concours de captures d'écran War Thunder sur Steam ! Vos captures d'écran de la semaine dernière étaient fantastiques ! Cette semaine a vu l'arrivée de la dernière mise à jour majeure de 2026, Spectre 35. Elle comprend de nombreux nouveaux véhicules, ainsi que des modèles inédits et retravaillés…"
+    },
+    "ru": {
+     "baslik": "Конкурс скриншотов – Spectre 35!",
+     "ozet": "Добро пожаловать на 255-й конкурс скриншотов War Thunder в Steam! Ваши скриншоты на прошлой неделе были просто потрясающими! На этой неделе вышло последнее крупное обновление 2026 года — Spectre 35. В нем появилось много новых машин, а также несколько новых и переработанных…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463739317",
    "tur": "oyun",
    "baslik": "Tau Hafta Sonu Uyarıları Yayında!",
@@ -5308,96 +5398,6 @@
     "ru": {
      "baslik": "Crimson Desert получила награду «Лучшая поддержка сообщества» на церемонии The Game Awards",
      "ozet": "Игра «Crimson Desert» получила награду «Лучшая поддержка сообщества» на церемонии The Game Awards. Из всех наград именно эта имеет для нас особое значение. Мы бы не смогли этого добиться без Greymanes, которые делились с нами своими отзывами, поддерживали нас…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137117814",
-   "tur": "oyun",
-   "baslik": "[STEAM] Steam İstemcisi Başlatma Sorunu Çözüldü",
-   "ozet": "Merhaba Heirs. Ben GM Dominiel. Steam’de bir hata mesajının görünmesi ve oyunun düzgün bir şekilde başlatılmasını engelleyen sorun giderildi. Artık oyunu normal şekilde oynayabilirsiniz. Lütfen Steam istemcinizi yeniden başlatın ve oturum açın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117814",
-   "tarih": 1796967615,
-   "kaynak": "Epic Seven",
-   "oyunId": 5019180,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46265574/2cdd2ea0c014cbde8573223be65f5585740ff9d7.png",
-   "diller": {
-    "en": {
-     "baslik": "[STEAM] Steam Client Launch Issue Resolved",
-     "ozet": "Hello Heirs. This is GM Dominiel. An issue where the error message appeared and prevented the game from launching properly on Steam has been resolved. You can now play the game normally. Please restart your Steam client and log…"
-    },
-    "tr": {
-     "baslik": "[STEAM] Steam İstemcisi Başlatma Sorunu Çözüldü",
-     "ozet": "Merhaba Heirs. Ben GM Dominiel. Steam’de bir hata mesajının görünmesi ve oyunun düzgün bir şekilde başlatılmasını engelleyen sorun giderildi. Artık oyunu normal şekilde oynayabilirsiniz. Lütfen Steam istemcinizi yeniden başlatın ve oturum açın…"
-    },
-    "es": {
-     "baslik": "[STEAM] Se ha resuelto el problema de inicio del cliente de Steam",
-     "ozet": "Hola, herederos. Soy GM Dominiel. Se ha resuelto el problema por el que aparecía un mensaje de error que impedía que el juego se iniciara correctamente en Steam. Ahora podéis jugar con normalidad. Por favor, reiniciad vuestro cliente de Steam e iniciad sesión…"
-    },
-    "pt": {
-     "baslik": "[STEAM] Problema na inicialização do cliente do Steam resolvido",
-     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. O problema que fazia com que uma mensagem de erro aparecesse e impedisse que o jogo fosse iniciado corretamente no Steam já foi resolvido. Agora vocês podem jogar normalmente. Reiniciem o cliente do Steam e façam login…"
-    },
-    "de": {
-     "baslik": "[STEAM] Problem beim Start des Steam-Clients behoben",
-     "ozet": "Hallo, Heirs. Hier spricht GM Dominiel. Das Problem, bei dem eine Fehlermeldung angezeigt wurde und das Spiel auf Steam nicht ordnungsgemäß gestartet werden konnte, wurde behoben. Ihr könnt das Spiel nun wie gewohnt spielen. Bitte startet euren Steam-Client neu und meldet euch an…"
-    },
-    "fr": {
-     "baslik": "[STEAM] Problème de lancement du client Steam résolu",
-     "ozet": "Bonjour à tous, chers héritiers. Ici GM Dominiel. Le problème qui provoquait l'affichage d'un message d'erreur et empêchait le jeu de se lancer correctement sur Steam a été résolu. Vous pouvez désormais jouer normalement. Veuillez redémarrer votre client Steam et vous connecter…"
-    },
-    "ru": {
-     "baslik": "[STEAM] Проблема с запуском клиента Steam устранена",
-     "ozet": "Привет, Наследники. Это GM Dominiel. Проблема, из-за которой появлялось сообщение об ошибке и не позволяла игре нормально запускаться в Steam, устранена. Теперь вы можете играть в игру в обычном режиме. Пожалуйста, перезапустите клиент Steam и войдите…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137117309",
-   "tur": "oyun",
-   "baslik": "Cyberpunk: Night City Stories’e hoş geldiniz",
-   "ozet": "Night City’de herkesin bir hikâyesi vardır. Cyberpunk 2077 evreninde geçen bu yepyeni animasyon antolojisi, Night City’nin dört bir yanından farklı bakış açılarından sekiz bağımsız hikâyeyi anlatarak umutları, hayalleri, yakınlığı ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117309",
-   "tarih": 1796959551,
-   "kaynak": "Cyberpunk 2077",
-   "oyunId": 1091500,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg?t=1794474878",
-   "diller": {
-    "en": {
-     "baslik": "Welcome to Cyberpunk: Night City Stories",
-     "ozet": "In Night City, every body has a story. Set in the world of Cyberpunk 2077, this brand-new animated anthology tells eight standalone stories from different perspectives across Night City, exploring the hopes, dreams, intimacy, and…"
-    },
-    "tr": {
-     "baslik": "Cyberpunk: Night City Stories’e hoş geldiniz",
-     "ozet": "Night City’de herkesin bir hikâyesi vardır. Cyberpunk 2077 evreninde geçen bu yepyeni animasyon antolojisi, Night City’nin dört bir yanından farklı bakış açılarından sekiz bağımsız hikâyeyi anlatarak umutları, hayalleri, yakınlığı ve…"
-    },
-    "es": {
-     "baslik": "Bienvenidos a Cyberpunk: Night City Stories",
-     "ozet": "En Night City, todo el mundo tiene una historia. Ambientada en el universo de Cyberpunk 2077, esta nueva antología animada narra ocho historias independientes desde diferentes perspectivas en toda Night City, explorando las esperanzas, los sueños, la intimidad y…"
-    },
-    "pt": {
-     "baslik": "Bem-vindo a Cyberpunk: Night City Stories",
-     "ozet": "Em Night City, todo mundo tem uma história. Ambientada no universo de Cyberpunk 2077, esta nova antologia animada conta oito histórias independentes a partir de diferentes perspectivas em Night City, explorando as esperanças, os sonhos, a intimidade e…"
-    },
-    "de": {
-     "baslik": "Willkommen bei „Cyberpunk: Night City Stories“",
-     "ozet": "In Night City hat jeder seine eigene Geschichte. Diese brandneue Animations-Anthologie spielt in der Welt von Cyberpunk 2077 und erzählt acht in sich abgeschlossene Geschichten aus unterschiedlichen Perspektiven in ganz Night City, die sich mit Hoffnungen, Träumen, Intimität und …"
-    },
-    "fr": {
-     "baslik": "Bienvenue dans Cyberpunk : Night City Stories",
-     "ozet": "À Night City, chacun a son histoire. Se déroulant dans l’univers de Cyberpunk 2077, cette toute nouvelle anthologie animée raconte huit histoires indépendantes vues sous différents angles à travers Night City, explorant les espoirs, les rêves, l’intimité et…"
-    },
-    "ru": {
-     "baslik": "Добро пожаловать в «Киберпанк: Истории Найт-Сити»",
-     "ozet": "В Найт-Сити у каждого есть своя история. Действие этой совершенно новой анимационной антологии разворачивается в мире Cyberpunk 2077 и рассказывает восемь самостоятельных историй, показанных с разных точек зрения по всему Найт-Сити, в которых раскрываются надежды, мечты, личные отношения и…"
     }
    },
    "ceviri": true
