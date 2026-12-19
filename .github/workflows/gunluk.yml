@@ -9,8 +9,8 @@ run-name: ${{ inputs.kaynak == 'youtube' && 'Günlük güncelleme [youtube]' || 
 
 on:
   schedule:
-    - cron: "17 1 * * *"
-    - cron: "17 13 * * *"
+    - cron: "1 8 * * *"
+    - cron: "0 16 * * *"
   workflow_dispatch:
     inputs:
       kaynak:
