@@ -1,7 +1,142 @@
 {
  "sema": 1,
- "tarih": "2026-12-18",
+ "tarih": "2026-12-19",
  "haberler": [
+  {
+   "id": "steam-1852363463739317",
+   "tur": "oyun",
+   "baslik": "Tau Hafta Sonu Uyarıları Yayında!",
+   "ozet": "Tau’ya doğru yolculuğun seni bekliyor, Tenno! İster en son güncellememizin sunduğu her şeyi şimdiden keşfediyor ol, ister Tau’ya doğru yoluna devam ediyor ol, bu hafta sonu Warframe’e dal ve özel bir setten yararlan…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463739317",
+   "tarih": 1797631055,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4437469/8fbc8f87ad2ffcfbb4d202df26dd078eb81d62d6.png",
+   "diller": {
+    "en": {
+     "baslik": "Tau Weekend Alerts Are Live!",
+     "ozet": "Your journey to Tau awaits, Tenno! Whether you’re already exploring everything our latest update has to offer or are still working your way towards Tau, jump into Warframe this weekend and take advantage of a special set of…"
+    },
+    "tr": {
+     "baslik": "Tau Hafta Sonu Uyarıları Yayında!",
+     "ozet": "Tau’ya doğru yolculuğun seni bekliyor, Tenno! İster en son güncellememizin sunduğu her şeyi şimdiden keşfediyor ol, ister Tau’ya doğru yoluna devam ediyor ol, bu hafta sonu Warframe’e dal ve özel bir setten yararlan…"
+    },
+    "es": {
+     "baslik": "¡Ya están disponibles las alertas del fin de semana de Tau!",
+     "ozet": "¡Tu viaje a Tau te espera, Tenno! Tanto si ya estás explorando todo lo que ofrece nuestra última actualización como si aún te queda camino por recorrer hasta llegar a Tau, únete a Warframe este fin de semana y aprovecha un conjunto especial de…"
+    },
+    "pt": {
+     "baslik": "Os alertas do Tau Weekend já estão no ar!",
+     "ozet": "Sua jornada para Tau está à sua espera, Tenno! Não importa se você já está explorando tudo o que nossa última atualização tem a oferecer ou se ainda está a caminho de Tau: entre no Warframe neste fim de semana e aproveite um conjunto especial de…"
+    },
+    "de": {
+     "baslik": "Die Tau-Wochenend-Benachrichtigungen sind online!",
+     "ozet": "Deine Reise nach Tau erwartet dich, Tenno! Ganz gleich, ob du bereits alles erkundest, was unser neuestes Update zu bieten hat, oder dich noch auf den Weg nach Tau machst – tauche dieses Wochenende in Warframe ein und profitiere von einer Reihe besonderer…"
+    },
+    "fr": {
+     "baslik": "Les alertes du week-end Tau sont en ligne !",
+     "ozet": "Votre aventure sur Tau vous attend, Tenno ! Que vous soyez déjà en train d'explorer tout ce que notre dernière mise à jour a à offrir ou que vous soyez encore en route vers Tau, plongez dans Warframe ce week-end et profitez d'un ensemble spécial de…"
+    },
+    "ru": {
+     "baslik": "Уведомления о мероприятиях «Tau Weekend» уже доступны!",
+     "ozet": "Тенно, тебя ждет путешествие на Тау! Независимо от того, уже ли ты исследуешь все, что предлагает наше последнее обновление, или еще только пробиваешься к Тау, загляни в Warframe в эти выходные и воспользуйся специальным набором…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463739165",
+   "tur": "oyun",
+   "baslik": "Bu Ay Kairos'ta",
+   "ozet": "Merhaba Vault Avcıları! “Bu Ay Kairos’ta” başlıklı yazımıza hoş geldiniz. Bu düzenli yayınımızda, geliştirici güncellemelerinden topluluk haberlerine ve daha fazlasına kadar Borderlands 4 dünyasında yaşanan her şeyi sizlerle paylaşıyoruz. Her ay burada olacağız…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463739165",
+   "tarih": 1797627967,
+   "kaynak": "Borderlands 4",
+   "oyunId": 1285190,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45157740/4b67de79a041ff6e22b99f1e28acb97d774dc818.png",
+   "diller": {
+    "en": {
+     "baslik": "This Month on Kairos",
+     "ozet": "Hey Vault Hunters! Welcome to “This Month on Kairos” - a recurring post where we share everything happening across the world of Borderlands 4 , from developer updates to community highlights and beyond. Every month, we'll be here…"
+    },
+    "tr": {
+     "baslik": "Bu Ay Kairos'ta",
+     "ozet": "Merhaba Vault Avcıları! “Bu Ay Kairos’ta” başlıklı yazımıza hoş geldiniz. Bu düzenli yayınımızda, geliştirici güncellemelerinden topluluk haberlerine ve daha fazlasına kadar Borderlands 4 dünyasında yaşanan her şeyi sizlerle paylaşıyoruz. Her ay burada olacağız…"
+    },
+    "es": {
+     "baslik": "Este mes en Kairos",
+     "ozet": "¡Hola, cazadores del Vault! Bienvenidos a «Este mes en Kairos», una sección periódica en la que compartimos todo lo que ocurre en el mundo de Borderlands 4, desde novedades de los desarrolladores hasta lo más destacado de la comunidad y mucho más. Cada mes estaremos aquí…"
+    },
+    "pt": {
+     "baslik": "Este mês na Kairos",
+     "ozet": "E aí, Caçadores do Vault! Sejam bem-vindos ao “Este Mês no Kairos” — uma postagem recorrente onde compartilhamos tudo o que está acontecendo no mundo de Borderlands 4, desde atualizações dos desenvolvedores até destaques da comunidade e muito mais. Todo mês, estaremos aqui…"
+    },
+    "de": {
+     "baslik": "Diesen Monat bei Kairos",
+     "ozet": "Hallo, Vault-Jäger! Willkommen bei „This Month on Kairos“ – einem regelmäßigen Beitrag, in dem wir euch über alles informieren, was in der Welt von Borderlands 4 passiert, von Entwickler-Updates bis hin zu Highlights aus der Community und vielem mehr. Jeden Monat sind wir hier für euch…"
+    },
+    "fr": {
+     "baslik": "Ce mois-ci dans Kairos",
+     "ozet": "Salut les chasseurs de coffres ! Bienvenue dans « Ce mois-ci sur Kairos », une rubrique régulière où nous partageons tout ce qui se passe dans l'univers de Borderlands 4, des actualités des développeurs aux moments forts de la communauté, et bien plus encore. Chaque mois, nous serons là…"
+    },
+    "ru": {
+     "baslik": "В этом месяце на Kairos",
+     "ozet": "Привет, охотники за сокровищами! Добро пожаловать в рубрику «В этом месяце в Kairos» — регулярную рубрику, в которой мы рассказываем обо всём, что происходит в мире Borderlands 4: от новостей от разработчиков до ярких моментов из жизни сообщества и многого другого. Каждый месяц мы будем здесь…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463739072",
+   "tur": "oyun",
+   "baslik": "Moon Sweepers 1.1.1 Yaması",
+   "ozet": "1.1 Güncellemesi’nde yükseltmeleri, aletleri ve araçları bu kadar pahalı hale getirdiğimiz için özür dileriz. Fiyatları yanlış belirlemişiz. İlk diş fırçanız ile ilk sürüşlü süpürgeniz arasındaki bekleme süresi, özellikle daha büyük Ay’larda çok uzundu. Teşekkür ederiz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463739072",
+   "tarih": 1797626388,
+   "kaynak": "Moon Sweepers",
+   "oyunId": 5335510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/41e1e802dfc069cc245b91043e451a2f9ffa80e3/header.jpg?t=1795596232",
+   "diller": {
+    "en": {
+     "baslik": "Moon Sweepers 1.1.1 Patch",
+     "ozet": "We're sorry we made upgrades, tools and vehicles so expensive in Update 1.1. We got the prices wrong. The wait between your first toothbrush and your first Ride-on sweeper was far too long, especially on bigger Moons. Thank you…"
+    },
+    "tr": {
+     "baslik": "Moon Sweepers 1.1.1 Yaması",
+     "ozet": "1.1 Güncellemesi’nde yükseltmeleri, aletleri ve araçları bu kadar pahalı hale getirdiğimiz için özür dileriz. Fiyatları yanlış belirlemişiz. İlk diş fırçanız ile ilk sürüşlü süpürgeniz arasındaki bekleme süresi, özellikle daha büyük Ay’larda çok uzundu. Teşekkür ederiz…"
+    },
+    "es": {
+     "baslik": "Parche para Moon Sweepers 1.1.1",
+     "ozet": "Sentimos haber encarecido tanto las mejoras, las herramientas y los vehículos en la actualización 1.1. Nos equivocamos con los precios. El tiempo que había que esperar entre el primer cepillo de dientes y la primera barredora autopropulsada era demasiado largo, sobre todo en las lunas más grandes. Gracias…"
+    },
+    "pt": {
+     "baslik": "Patch 1.1.1 do Moon Sweepers",
+     "ozet": "Lamentamos ter tornado as melhorias, as ferramentas e os veículos tão caros na Atualização 1.1. Erramos nos preços. O tempo de espera entre sua primeira escova de dentes e sua primeira varredora motorizada foi muito longo, especialmente nas Luas maiores. Obrigado…"
+    },
+    "de": {
+     "baslik": "Moon Sweepers 1.1.1 Patch",
+     "ozet": "Es tut uns leid, dass wir Upgrades, Werkzeuge und Fahrzeuge im Update 1.1 so teuer gestaltet haben. Wir haben uns bei den Preisen verrechnet. Die Wartezeit zwischen eurer ersten Zahnbürste und eurer ersten Kehrmaschine war viel zu lang, besonders auf größeren Monden. Vielen Dank…"
+    },
+    "fr": {
+     "baslik": "Patch Moon Sweepers 1.1.1",
+     "ozet": "Nous sommes désolés d'avoir rendu les améliorations, les outils et les véhicules si chers dans la mise à jour 1.1. Nous nous sommes trompés sur les prix. Le délai entre l'acquisition de votre première brosse à dents et celle de votre première balayeuse autoportée était bien trop long, surtout sur les grandes Lunes. Merci…"
+    },
+    "ru": {
+     "baslik": "Патч «Moon Sweepers» 1.1.1",
+     "ozet": "Мы приносим извинения за то, что в обновлении 1.1 мы сделали модернизации, инструменты и транспортные средства слишком дорогими. Мы неправильно рассчитали цены. Период между приобретением первой зубной щетки и первой уборочной машины с сиденьем оказался слишком долгим, особенно на больших Лунах. Спасибо…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463738477",
    "tur": "oyun",
@@ -5263,141 +5398,6 @@
     "ru": {
      "baslik": "Добро пожаловать в «Киберпанк: Истории Найт-Сити»",
      "ozet": "В Найт-Сити у каждого есть своя история. Действие этой совершенно новой анимационной антологии разворачивается в мире Cyberpunk 2077 и рассказывает восемь самостоятельных историй, показанных с разных точек зрения по всему Найт-Сити, в которых раскрываются надежды, мечты, личные отношения и…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137116843",
-   "tur": "oyun",
-   "baslik": "The Witcher 4 — Uçurumun Kenarındaki Dünya | The Game Awards 2026 Sinematik Fragmanı",
-   "ozet": "Dünyanın üzerinde korkunç bir değişim beliriyor… “Kürelerin Birleşimi” geri dönüyor. Kıtada karanlık anomaliler yayılıyor ve beraberinde tuhaf yaratıklar getiriyor. Bu dehşet verici varlıklar ortaya çıkarken, Ciri kendi yoluna çıkmaya karar verir…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116843",
-   "tarih": 1796952277,
-   "kaynak": "The Witcher 3: Wild Hunt — Remastered",
-   "oyunId": 292030,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/4b5b1ba5061b8a992cc69ac58b4245434edb4296/header.jpg?t=1793900434",
-   "diller": {
-    "en": {
-     "baslik": "The Witcher 4 — World on the Brink | The Game Awards 2026 Cinematic Trailer",
-     "ozet": "A wicked change looms over the world… The Conjunction of the Spheres is returning. Dark anomalies ripple across the Continent, bringing strange creatures in their wake. As these terrors emerge, Ciri chooses to embark upon her own…"
-    },
-    "tr": {
-     "baslik": "The Witcher 4 — Uçurumun Kenarındaki Dünya | The Game Awards 2026 Sinematik Fragmanı",
-     "ozet": "Dünyanın üzerinde korkunç bir değişim beliriyor… “Kürelerin Birleşimi” geri dönüyor. Kıtada karanlık anomaliler yayılıyor ve beraberinde tuhaf yaratıklar getiriyor. Bu dehşet verici varlıklar ortaya çıkarken, Ciri kendi yoluna çıkmaya karar verir…"
-    },
-    "es": {
-     "baslik": "The Witcher 4 — Un mundo al borde del abismo | Tráiler cinematográfico de The Game Awards 2026",
-     "ozet": "Un cambio funesto se cierne sobre el mundo… La Conjunción de las Esferas está a punto de volver. Las anomalías oscuras se extienden por todo el continente, trayendo a su paso extrañas criaturas. A medida que surgen estos terrores, Ciri decide emprender su propio…"
-    },
-    "pt": {
-     "baslik": "The Witcher 4 — Um mundo à beira do abismo | Trailer cinematográfico do The Game Awards 2026",
-     "ozet": "Uma mudança terrível paira sobre o mundo… A Conjunção das Esferas está voltando. Anomalias sombrias se espalham pelo Continente, trazendo criaturas estranhas em seu rastro. À medida que esses terrores surgem, Ciri decide embarcar em sua própria…"
-    },
-    "de": {
-     "baslik": "The Witcher 4 – Eine Welt am Abgrund | Cinematic-Trailer zu den Game Awards 2026",
-     "ozet": "Eine schreckliche Veränderung droht der Welt… Die Konjunktion der Sphären kehrt zurück. Dunkle Anomalien breiten sich über den Kontinent aus und bringen seltsame Kreaturen mit sich. Während diese Schrecken auftauchen, beschließt Ciri, sich auf ihre eigene Reise zu begeben…"
-    },
-    "fr": {
-     "baslik": "The Witcher 4 — Un monde au bord du gouffre | Bande-annonce cinématique des Game Awards 2026",
-     "ozet": "Un changement funeste plane sur le monde… La Conjonction des Sphères est de retour. Des anomalies ténébreuses se propagent à travers le continent, entraînant dans leur sillage d’étranges créatures. Alors que ces horreurs font leur apparition, Ciri décide de se lancer dans sa propre…"
-    },
-    "ru": {
-     "baslik": "«Ведьмак 4 — Мир на грани» | Кинематографический трейлер The Game Awards 2026",
-     "ozet": "Над миром нависает зловещая перемена… Возвращается «Соединение сфер». По континенту прокатываются мрачные аномалии, принося с собой странных существ. По мере появления этих ужасов Цири решает отправиться в своё собственное…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137116798",
-   "tur": "oyun",
-   "baslik": "Path of Exile 2 Yakında Tam Sürüm Olarak Çıkacak - Bilmeniz Gerekenler",
-   "ozet": "Zamanı geldi! Path of Exile 2 nihayet Erken Erişim aşamasından çıkıyor ve yarın ücretsiz oynanabilir bir oyun olarak piyasaya çıkıyor! Bu yolculuğu hepinizle paylaşmak için sabırsızlanıyoruz. İşte lansmanla ilgili bilmeniz gereken her şey. Path of…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116798",
-   "tarih": 1796951428,
-   "kaynak": "Path of Exile 2",
-   "oyunId": 2694490,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/44770983/433bc43ce838439ab1306aca8413390d9d6eb870.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Path of Exile 2 Fully Releases Soon - What You Need to Know",
-     "ozet": "The time has come! Path of Exile 2 is finally leaving Early Access and launching as a free-to-play game tomorrow! We can’t wait to share this journey with all of you. Here’s everything you need to know about the launch. Path of…"
-    },
-    "tr": {
-     "baslik": "Path of Exile 2 Yakında Tam Sürüm Olarak Çıkacak - Bilmeniz Gerekenler",
-     "ozet": "Zamanı geldi! Path of Exile 2 nihayet Erken Erişim aşamasından çıkıyor ve yarın ücretsiz oynanabilir bir oyun olarak piyasaya çıkıyor! Bu yolculuğu hepinizle paylaşmak için sabırsızlanıyoruz. İşte lansmanla ilgili bilmeniz gereken her şey. Path of…"
-    },
-    "es": {
-     "baslik": "«Path of Exile 2» saldrá pronto al mercado: lo que necesitas saber",
-     "ozet": "¡Ha llegado el momento! ¡Path of Exile 2 sale por fin del acceso anticipado y se lanzará mañana como juego gratuito! Estamos deseando compartir esta aventura con todos vosotros. Aquí tenéis todo lo que necesitáis saber sobre el lanzamiento. Path of…"
-    },
-    "pt": {
-     "baslik": "Path of Exile 2 será lançado em breve — o que você precisa saber",
-     "ozet": "Chegou a hora! Path of Exile 2 finalmente vai sair do Acesso Antecipado e será lançado amanhã como um jogo gratuito! Mal podemos esperar para compartilhar essa jornada com todos vocês. Aqui está tudo o que vocês precisam saber sobre o lançamento. Path of…"
-    },
-    "de": {
-     "baslik": "„Path of Exile 2“ erscheint bald in der Vollversion – Was ihr wissen müsst",
-     "ozet": "Es ist soweit! „Path of Exile 2“ verlässt endlich den Early Access und startet morgen als Free-to-Play-Spiel! Wir können es kaum erwarten, diese Reise mit euch allen zu teilen. Hier findet ihr alles, was ihr über den Start wissen müsst. Path of…"
-    },
-    "fr": {
-     "baslik": "La sortie officielle de Path of Exile 2 approche à grands pas : tout ce qu'il faut savoir",
-     "ozet": "Le moment est enfin venu ! Path of Exile 2 sort enfin de l'accès anticipé et sera lancé demain en tant que jeu gratuit ! Nous avons hâte de partager cette aventure avec vous tous. Voici tout ce que vous devez savoir sur ce lancement. Path of…"
-    },
-    "ru": {
-     "baslik": "Скоро состоится полноценный релиз Path of Exile 2 — что нужно знать",
-     "ozet": "Настал тот самый момент! Path of Exile 2 наконец-то выходит из раннего доступа и завтра стартует в формате free-to-play! Мы с нетерпением ждем возможности разделить это приключение со всеми вами. Здесь вы найдете всю необходимую информацию о запуске. Path of…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137116747",
-   "tur": "oyun",
-   "baslik": "Apex Legends: Son Güncelleme 10 Aralık 2026",
-   "ozet": "DÜZELTİLDİ: Diamond Goliath Maçlarında “Özet > Deneyim” sekmesinde yanlış giriş maliyeti gösterilmesine neden olan bir sorun. Winter’da trende yeniden doğduktan sonra geçici olarak zarar görmez durumdayken oyuncuların düşmanlara saldırabilmesine neden olan bir sorun…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116747",
-   "tarih": 1796950530,
-   "kaynak": "Apex Legends",
-   "oyunId": 1172470,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/38098458/69db7878d3ab95a48f02524e74fc4a0b9cc4f462.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Apex Legends: Latest Update 12/10/2026",
-     "ozet": "FIXED: An issue in Diamond Goliath Matches where the Summary > Experience tab displayed an incorrect entry costs An issue where players could attack enemies while temporarily invulnerable after respawning on the train in Winter…"
-    },
-    "tr": {
-     "baslik": "Apex Legends: Son Güncelleme 10 Aralık 2026",
-     "ozet": "DÜZELTİLDİ: Diamond Goliath Maçlarında “Özet > Deneyim” sekmesinde yanlış giriş maliyeti gösterilmesine neden olan bir sorun. Winter’da trende yeniden doğduktan sonra geçici olarak zarar görmez durumdayken oyuncuların düşmanlara saldırabilmesine neden olan bir sorun…"
-    },
-    "es": {
-     "baslik": "Apex Legends: Última actualización del 10 de diciembre de 2026",
-     "ozet": "CORREGIDO: Un problema en las partidas de Diamond Goliath en las que la pestaña «Resumen > Experiencia» mostraba unos costes de entrada incorrectos. Un problema por el que los jugadores podían atacar a los enemigos mientras eran temporalmente invulnerables tras reaparecer en el tren en Winter…"
-    },
-    "pt": {
-     "baslik": "Apex Legends: Última atualização em 10/12/2026",
-     "ozet": "CORRIGIDO: Um problema nas partidas do Diamond Goliath em que a aba “Resumo > Experiência” exibia valores incorretos de pontos de vida. Um problema em que os jogadores podiam atacar inimigos enquanto estavam temporariamente invulneráveis após reaparecerem no trem no modo Winter…"
-    },
-    "de": {
-     "baslik": "Apex Legends: Neuestes Update vom 10.12.2026",
-     "ozet": "BEHOBEN: Ein Problem in „Diamond Goliath“-Matches, bei dem auf der Registerkarte „Zusammenfassung > Erfahrung“ falsche Einträge zu den Kosten angezeigt wurden. Ein Problem, bei dem Spieler Gegner angreifen konnten, während sie nach dem Respawn im Zug in „Winter“ vorübergehend unverwundbar waren…"
-    },
-    "fr": {
-     "baslik": "Apex Legends : dernière mise à jour du 10 décembre 2026",
-     "ozet": "CORRIGÉ : un problème survenant lors des matchs « Diamond Goliath » où l'onglet « Résumé > Expérience » affichait des coûts d'entrée erronés. Un problème permettant aux joueurs d'attaquer des ennemis alors qu'ils étaient temporairement invulnérables après avoir réapparu dans le train en mode « Winter »…"
-    },
-    "ru": {
-     "baslik": "Apex Legends: Последнее обновление от 10.12.2026",
-     "ozet": "ИСПРАВЛЕНО: Проблема в матчах «Алмазный Голиаф», из-за которой на вкладке «Сводка» > «Опыт» отображалась неверная стоимость входа. Проблема, из-за которой игроки могли атаковать противников, находясь в состоянии временной неуязвимости после возрождения на поезде в режиме «Зима»…"
     }
    },
    "ceviri": true
