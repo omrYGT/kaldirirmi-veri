@@ -555,6 +555,15 @@ class KaynakDurumuAyni(unittest.TestCase):
             ({"kalibrasyon": {"k": 1.2, "kc": 0.5, "kanit": [test(1)]}}, "geçersiz kc, liste yine okunur"),
             ({"kalibrasyon": cls.KAL}, "kc, testsiz"),
             ({"k": 1.1, "guven": {"youtube": 7}}, "yüksek"),
+            ({"k": 1.1, "guven": {"olcum": 28, "youtube": 28}, "kanit": [test(i) for i in range(1, 13)]},
+             "kesik liste (12), guven 28"),
+            ({"k": 1.1, "guven": {"olcum": 20, "youtube": 20},
+              "kanit": [test(i) for i in range(1, 11)] + [test(11, dis="cpu"), test(12, dis="kanal")]},
+             "kesik liste, 2 katılmayan"),
+            ({"k": 1.1, "guven": {"olcum": 12, "youtube": 12}, "kanit": [test(i) for i in range(1, 13)]},
+             "tam 12, guven 12"),
+            ({"k": 1.1, "guven": {"olcum": 9, "youtube": 9}, "kanit": [test(i) for i in range(1, 6)]},
+             "kısa liste < guven: liste esas"),
         ]
 
     @classmethod
@@ -598,6 +607,13 @@ class KaynakDurumuAyni(unittest.TestCase):
         self.assertEqual((kd["karışık"]["tur"], kd["karışık"]["toplam"]), ("karisik", 4))
         self.assertEqual(kd["yarım sayı, negatif, elle 1"]["ytKatilan"], 3)      # Dart round(2.5) = 3
         self.assertEqual(kd["yarım sayı, negatif, elle 1"]["gelistirici"], 0)    # elle yalnız true
+        # Liste 12'de kesildiyse gerçek sayı guven'deki; kesilmediyse liste esas
+        k28 = kd["kesik liste (12), guven 28"]
+        self.assertEqual((k28["ytKatilan"], k28["ytBulunan"], k28["toplam"], k28["seviye"]), (28, 28, 28, "yuksek"))
+        k20 = kd["kesik liste, 2 katılmayan"]
+        self.assertEqual((k20["ytKatilan"], k20["ytBulunan"], k20["katilmayanKodlar"]), (20, 22, ["cpu", "kanal"]))
+        self.assertEqual(kd["tam 12, guven 12"]["toplam"], 12)
+        self.assertEqual(kd["kısa liste < guven: liste esas"]["toplam"], 5)
         self.assertEqual(kd["bozuk testler atlanır, boş dis katılmış"]["ytKatilan"], 2)
         self.assertEqual(kd["yalnız kalibrasyon.kanit"]["ytBulunan"], 2)
         self.assertEqual(kd["kc + tam liste"]["ytKatilan"], 2)

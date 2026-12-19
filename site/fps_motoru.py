@@ -135,6 +135,10 @@ def _dogrulama(g):
             "youtube": sayi(g.get("youtube")), "elle": g.get("elle") is True}
 
 
+# Veride oyun başına en fazla bu kadar test listelenir (motor/kanit.py EN_FAZLA_KANIT; uygulamada kanitEnFazla)
+KANIT_EN_FAZLA = 12
+
+
 def kaynak_durumu(o):
     """Tahminin kaynağı, uygulamadaki kaynakDurumu(o) ile aynı (kullanıcı katmanı yok: site kişisel ölçüm bilmez).
     Rozet, rengi ve sitedeki ölçüm sayıları yalnız buradan gelir. k ve kc yoksa guven sayıları yok sayılır.
@@ -146,13 +150,16 @@ def kaynak_durumu(o):
              "katilmayanKodlar": sorted({k["dis"] or "diger" for k in kl}), "islemciAyarli": False}
     else:
         g = _dogrulama(guven(o)) or {}
-        yt = sum(1 for k in kl if k["dis"] is None) if kl else g.get("youtube", 0)
+        # Liste en fazla KANIT_EN_FAZLA testle kesildiyse ve guven daha fazla diyorsa gerçek sayı guven'deki
+        listede = sum(1 for k in kl if k["dis"] is None)
+        kesik = len(kl) >= KANIT_EN_FAZLA and g.get("youtube", 0) > listede
+        yt = g.get("youtube", 0) if not kl or kesik else listede
         kullanici = g.get("kullanici", 0)
         gelistirici = 1 if g.get("elle") else 0
         kaynaklar = [n for n in (yt, kullanici, gelistirici) if n > 0]
         tur = ("sayisiz" if not kaynaklar else "karisik" if len(kaynaklar) > 1 else
                "youtube" if yt else "kullanici" if kullanici else "gelistirici")
-        d = {"tur": tur, "ytBulunan": len(kl) if kl else yt, "ytKatilan": yt, "kullanici": kullanici,
+        d = {"tur": tur, "ytBulunan": len(kl) + (yt - listede) if kl else yt, "ytKatilan": yt, "kullanici": kullanici,
              "gelistirici": gelistirici, "katilmayanKodlar": sorted({k["dis"] for k in kl if k["dis"]}),
              "islemciAyarli": _kc_degeri(o) is not None}
     d["toplam"] = d["ytKatilan"] + d["kullanici"] + d["gelistirici"]
