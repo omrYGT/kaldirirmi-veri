@@ -3,6 +3,96 @@
  "tarih": "2026-12-20",
  "haberler": [
   {
+   "id": "steam-1852363463744365",
+   "tur": "oyun",
+   "baslik": "Bu yılki Steam Ödülleri'nde The Witcher 3: Wild Hunt'a oy verin!",
+   "ozet": "The Witcher 3: Wild Hunt’ı piyasaya sürdüğümüzden bu yana 11 yıldan fazla zaman geçtiğine inanmak zor. Bu süre zarfında oyun, bu Eylül ayında yayınlanan Remastered Güncellemesi de dahil olmak üzere sayısız ücretsiz güncelleme aldı ve bu güncellemeler bir dizi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463744365",
+   "tarih": 1797775256,
+   "kaynak": "The Witcher 3: Wild Hunt — Remastered",
+   "oyunId": 292030,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/4b5b1ba5061b8a992cc69ac58b4245434edb4296/header.jpg?t=1793900434",
+   "diller": {
+    "en": {
+     "baslik": "Vote for The Witcher 3: Wild Hunt in this year's Steam Awards!",
+     "ozet": "It's hard to believe that over 11 years passed since we released The Witcher 3: Wild Hunt. Through this time the game received numerous free updates, including the Remastered Update published this September, bringing an array of…"
+    },
+    "tr": {
+     "baslik": "Bu yılki Steam Ödülleri'nde The Witcher 3: Wild Hunt'a oy verin!",
+     "ozet": "The Witcher 3: Wild Hunt’ı piyasaya sürdüğümüzden bu yana 11 yıldan fazla zaman geçtiğine inanmak zor. Bu süre zarfında oyun, bu Eylül ayında yayınlanan Remastered Güncellemesi de dahil olmak üzere sayısız ücretsiz güncelleme aldı ve bu güncellemeler bir dizi…"
+    },
+    "es": {
+     "baslik": "¡Vota por «The Witcher 3: Wild Hunt» en los Steam Awards de este año!",
+     "ozet": "Cuesta creer que hayan pasado más de 11 años desde que lanzamos «The Witcher 3: Wild Hunt». A lo largo de este tiempo, el juego ha recibido numerosas actualizaciones gratuitas, incluida la actualización «Remastered», publicada este mes de septiembre, que aporta una gran variedad de…"
+    },
+    "pt": {
+     "baslik": "Vote em The Witcher 3: Wild Hunt no Steam Awards deste ano!",
+     "ozet": "É difícil acreditar que já se passaram mais de 11 anos desde que lançamos *The Witcher 3: Wild Hunt*. Ao longo desse tempo, o jogo recebeu inúmeras atualizações gratuitas, incluindo a Atualização Remasterizada, lançada em setembro deste ano, que trouxe uma série de…"
+    },
+    "de": {
+     "baslik": "Stimmt bei den diesjährigen Steam Awards für „The Witcher 3: Wild Hunt“ ab!",
+     "ozet": "Es ist kaum zu glauben, dass seit der Veröffentlichung von „The Witcher 3: Wild Hunt“ bereits über 11 Jahre vergangen sind. In dieser Zeit erhielt das Spiel zahlreiche kostenlose Updates, darunter das im September dieses Jahres veröffentlichte „Remastered“-Update, das eine ganze Reihe von…"
+    },
+    "fr": {
+     "baslik": "Votez pour « The Witcher 3 : Wild Hunt » aux Steam Awards de cette année !",
+     "ozet": "On a du mal à croire que plus de 11 ans se sont écoulés depuis la sortie de The Witcher 3 : Wild Hunt. Au fil du temps, le jeu a bénéficié de nombreuses mises à jour gratuites, notamment la mise à jour « Remastered » publiée en septembre dernier, qui apporte toute une série de…"
+    },
+    "ru": {
+     "baslik": "Проголосуйте за игру «Ведьмак 3: Дикая охота» на церемонии Steam Awards этого года!",
+     "ozet": "Трудно поверить, что с момента выхода игры «Ведьмак 3: Дикая охота» прошло уже более 11 лет. За это время игра получила множество бесплатных обновлений, в том числе обновление «Remastered», выпущенное в сентябре этого года, которое принесло целый ряд…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463744010",
+   "tur": "oyun",
+   "baslik": "Operasyonel Duyuru 1.0.9: Stok Kontrolü",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.9 Sayın Envanter Sorumlusu, Tesis Yönetimi stok kontrolünü gerçekleştirmiş ve gece vardiyasını sakinleştirmiştir. Lütfen bunu dikkate alınız. Alışveriş merkezindeki kış etkinliği korkuları azalmıştır…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463744010",
+   "tarih": 1797765152,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Operational Notice 1.0.9: Bestandskontrolle",
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.9 Dear Inventory Associate, Facility Management has checked the stock and calmed the night shift. Please take note. Winter Event Scares in the mall are less…"
+    },
+    "tr": {
+     "baslik": "Operasyonel Duyuru 1.0.9: Stok Kontrolü",
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.9 Sayın Envanter Sorumlusu, Tesis Yönetimi stok kontrolünü gerçekleştirmiş ve gece vardiyasını sakinleştirmiştir. Lütfen bunu dikkate alınız. Alışveriş merkezindeki kış etkinliği korkuları azalmıştır…"
+    },
+    "es": {
+     "baslik": "Aviso operativo 1.0.9: Control de existencias",
+     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.9 Estimado responsable de inventario: El departamento de Gestión de Instalaciones ha comprobado las existencias y ha tranquilizado al turno de noche. Por favor, toma nota. Los incidentes relacionados con el evento de invierno en el centro comercial son menos…"
+    },
+    "pt": {
+     "baslik": "Aviso Operacional 1.0.9: Controle de estoque",
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.9 Prezado(a) funcionário(a) do almoxarifado, A Gestão de Instalações verificou o estoque e orientou o turno da noite. Por favor, tome nota. Os sustos causados pelo evento de inverno no shopping estão diminuindo…"
+    },
+    "de": {
+     "baslik": "Betriebshinweis 1.0.9: Bestandskontrolle",
+     "ozet": "Von: Facility Management Betreff: Wartungsarbeiten, Version 1.0.9 Sehr geehrte(r) Mitarbeiter(in) im Lager, das Facility Management hat den Lagerbestand überprüft und die Nachtschicht beruhigt. Bitte beachten Sie dies. Die Angst vor Winterereignissen im Einkaufszentrum ist geringer…"
+    },
+    "fr": {
+     "baslik": "Note opérationnelle 1.0.9 : Contrôle des stocks",
+     "ozet": "De : Service de gestion des installations Objet : Travaux d'entretien, version 1.0.9 Cher responsable des stocks, Le service de gestion des installations a vérifié les stocks et rassuré l'équipe de nuit. Veuillez en prendre bonne note. Les incidents liés à l'hiver dans le centre commercial sont moins fréquents…"
+    },
+    "ru": {
+     "baslik": "Оперативное уведомление 1.0.9: Проверка запасов",
+     "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.9 Уважаемый сотрудник отдела инвентаризации! Отдел управления объектами проверил запасы и успокоил ночную смену. Просьба принять к сведению. Зимние мероприятия в торговом центре вызывают меньше опасений…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463742957",
    "tur": "oyun",
    "baslik": "1.0.5 Güncellemesi Yama Notları",
@@ -5308,96 +5398,6 @@
     "ru": {
      "baslik": "Исправление",
      "ozet": "Привет всем! Мы подготовили небольшое обновление для ROB RUN. Вот что в него вошло: скорректированы правила подбора игроков в городе, чтобы сократить количество встреч между игроками с серверов, на которых сроки сброса данных значительно различаются. Вернули 4…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137118861",
-   "tur": "oyun",
-   "baslik": "Yapım Aşamasında: Piyade Çatışması",
-   "ozet": "Askerler! “Confrontation” adlı yeni bir piyade oyun modu üzerinde aktif olarak çalışıyoruz ve çok yakında, kapalı beta’nın dördüncü aşamasının başlangıcına yaklaşırken, bu modu size tam olarak ve çok daha ayrıntılı bir şekilde sunmaya hazır olacağız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137118861",
-   "tarih": 1796986411,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/7f365ff88778385c6cb3828871f17e6938cbdab5.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Work-In-Progress: Infantry Confrontation",
-     "ozet": "Soldiers! We’re actively working on another infantry game mode called Confrontation, and we will be ready to present it to you fully and in much greater detail very soon, closer to the start of the fourth stage of the closed beta…"
-    },
-    "tr": {
-     "baslik": "Yapım Aşamasında: Piyade Çatışması",
-     "ozet": "Askerler! “Confrontation” adlı yeni bir piyade oyun modu üzerinde aktif olarak çalışıyoruz ve çok yakında, kapalı beta’nın dördüncü aşamasının başlangıcına yaklaşırken, bu modu size tam olarak ve çok daha ayrıntılı bir şekilde sunmaya hazır olacağız…"
-    },
-    "es": {
-     "baslik": "En desarrollo: Enfrentamiento de infantería",
-     "ozet": "¡Soldados! Estamos trabajando activamente en otro modo de juego de infantería llamado «Confrontation», y muy pronto estaremos listos para presentároslo en su totalidad y con mucho más detalle, cuando se acerque el inicio de la cuarta fase de la beta cerrada…"
-    },
-    "pt": {
-     "baslik": "Em andamento: Confronto de infantaria",
-     "ozet": "Soldados! Estamos trabalhando ativamente em outro modo de jogo de infantaria chamado “Confrontation”, e estaremos prontos para apresentá-lo a vocês na íntegra e com muito mais detalhes em breve, mais perto do início da quarta fase do beta fechado…"
-    },
-    "de": {
-     "baslik": "In Arbeit: Infanterie-Auseinandersetzung",
-     "ozet": "Soldaten! Wir arbeiten derzeit intensiv an einem weiteren Infanterie-Spielmodus namens „Confrontation“ und werden ihn euch schon sehr bald – kurz vor Beginn der vierten Phase der Closed Beta – vollständig und mit vielen weiteren Details vorstellen können…"
-    },
-    "fr": {
-     "baslik": "En cours de réalisation : Affrontement d'infanterie",
-     "ozet": "Soldats ! Nous travaillons activement sur un nouveau mode de jeu d’infanterie intitulé « Confrontation », et nous serons très bientôt prêts à vous le présenter dans son intégralité et de manière beaucoup plus détaillée, à l’approche du début de la quatrième phase de la bêta fermée…"
-    },
-    "ru": {
-     "baslik": "В процессе разработки: «Пехотное столкновение»",
-     "ozet": "Солдаты! Мы активно работаем над ещё одним режимом игры для пехоты под названием «Столкновение», и очень скоро, ближе к началу четвёртого этапа закрытого бета-тестирования, мы будем готовы представить его вам в полном объёме и гораздо подробнее…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137118370",
-   "tur": "oyun",
-   "baslik": "Sürüm 2.07.01 Güncelleme Notları",
-   "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137118370",
-   "tarih": 1796978593,
-   "kaynak": "Crimson Desert",
-   "oyunId": 3321460,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1795743151",
-   "diller": {
-    "en": {
-     "baslik": "Patch Notes Version 2.07.01",
-     "ozet": "Fellow Greymanes, Here are the fixes and improvements that have been added this patch. Update Schedule The patch is rolling out across all platforms. Please refer to the Update section below to see the state of the patch for each…"
-    },
-    "tr": {
-     "baslik": "Sürüm 2.07.01 Güncelleme Notları",
-     "ozet": "Sevgili Greyman'lar, İşte bu yamada eklenen düzeltmeler ve iyileştirmeler. Güncelleme Takvimi: Yama, tüm platformlarda kademeli olarak yayınlanmaktadır. Her bir platform için yamanın durumunu görmek üzere lütfen aşağıdaki “Güncelleme” bölümüne bakınız…"
-    },
-    "es": {
-     "baslik": "Notas del parche, versión 2.07.01",
-     "ozet": "Estimados Greymanes: A continuación os presentamos las correcciones y mejoras que se han incorporado en este parche. Calendario de actualizaciones: El parche se está implementando en todas las plataformas. Consultad la sección «Actualizaciones» más abajo para ver el estado del parche en cada una de ellas…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização – Versão 2.07.01",
-     "ozet": "Caros Greymanes, aqui estão as correções e melhorias que foram adicionadas nesta atualização. Cronograma de atualização: A atualização está sendo lançada em todas as plataformas. Consulte a seção “Atualização” abaixo para verificar o status da atualização em cada…"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise Version 2.07.01",
-     "ozet": "Liebe Greyman-Fans, hier sind die Fehlerbehebungen und Verbesserungen, die mit diesem Patch hinzugefügt wurden. Zeitplan für das Update Der Patch wird derzeit auf allen Plattformen ausgerollt. Im Abschnitt „Update“ weiter unten findet ihr den aktuellen Stand des Patches für die einzelnen…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 2.07.01",
-     "ozet": "Chers Greymanes, voici les corrections et améliorations apportées par ce patch. Calendrier de mise à jour Le patch est en cours de déploiement sur toutes les plateformes. Veuillez consulter la section « Mise à jour » ci-dessous pour connaître l'état d'avancement du patch sur chacune d'entre elles…"
-    },
-    "ru": {
-     "baslik": "Сведения об обновлении версии 2.07.01",
-     "ozet": "Дорогие Греймены! Ниже приведены исправления и улучшения, добавленные в этом обновлении. График обновлений Обновление постепенно распространяется на все платформы. Пожалуйста, ознакомьтесь с разделом «Обновления» ниже, чтобы узнать о статусе обновления для каждой…"
     }
    },
    "ceviri": true
