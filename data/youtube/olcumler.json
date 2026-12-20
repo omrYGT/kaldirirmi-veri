@@ -1331,13 +1331,15 @@
   "low1": 265.0,
   "okuma": 7,
   "yayilim": 0.26,
-  "durum": "kontrol",
+  "durum": "otomatik",
   "tarih": "2026-12-20",
   "model": "gemini-3.5-flash-lite",
-  "kesit": [
-   20,
-   117
-  ]
+  "yeniden_model": "gemini-4-hydrogen",
+  "yeniden_fps": 491.0,
+  "yeniden_fark": 0.081,
+  "yeniden_deneme": 1,
+  "yeniden": "tuttu",
+  "not": "gemini-4-hydrogen yeniden okudu: 491 (fark %8)"
  },
  {
   "video": "2VOou0jiw0U",
@@ -1365,7 +1367,12 @@
   "kesit": [
    122,
    215
-  ]
+  ],
+  "yeniden_model": "gemini-4-hydrogen",
+  "yeniden_fps": 292.0,
+  "yeniden_fark": 0.178,
+  "yeniden_deneme": 1,
+  "yeniden": "tutmadi"
  },
  {
   "video": "2Vg7vJk8-LI",
