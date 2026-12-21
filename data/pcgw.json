@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 1,
   "tarih": "2026-12-21"
  },
  "oyunlar": {
@@ -6731,6 +6731,10 @@
    "motor": "Source",
    "sayfa": "Team Fortress 2",
    "tarih": "2026-12-07"
+  },
+  "4406280": {
+   "bulundu": false,
+   "tarih": "2026-12-21"
   },
   "440900": {
    "bulundu": false,
