@@ -1,57 +1,46 @@
 {
- "tarih": "2026-12-20",
- "saniye": 25248,
+ "tarih": "2026-12-21",
+ "saniye": 25591,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 148,
- "populer": 102,
+ "istek": 169,
+ "populer": 34,
  "populer_oyunlar": [
-  892970,
-  236390,
-  230410,
-  730,
-  -3,
-  578080,
-  1938090,
-  1172470,
+  440,
+  252950,
   359550,
   2357570,
   2807960,
+  1091500,
   1174180
  ],
  "populer_kanal": {
-  "892970": "zWORMz Gaming",
-  "236390": "zWORMz Gaming",
-  "230410": "zWORMz Gaming",
-  "730": "Tech Imperium",
-  "-3": "Tech Imperium",
-  "578080": "Tech Imperium",
-  "1938090": "Tech Imperium",
-  "1172470": "Tech Imperium",
+  "440": "zWORMz Gaming",
+  "252950": "zWORMz Gaming",
   "359550": "Tech Imperium",
   "2357570": "Tech Imperium",
   "2807960": "Tech Imperium",
+  "1091500": "Tech Imperium",
   "1174180": "Tech Imperium"
  },
  "arama": 20,
- "yeni_nesil": 2,
+ "yeni_nesil": 0,
  "gpu_dagilim": {
-  "yuksek": 130,
-  "diger": 2,
-  "dusuk": 2
+  "diger": 1,
+  "yuksek": 148
  },
  "model_istek": {
-  "gemini-3.5-flash-lite": 124,
-  "gemini-3.8-flash": 13,
-  "gemini-4-hydrogen": 11
+  "gemini-3.5-flash-lite": 139,
+  "gemini-3.8-flash": 15,
+  "gemini-4-hydrogen": 15
  },
  "model_dolu": {},
- "ornek_istek": 8,
+ "ornek_istek": 14,
  "kanal_dogrulama": 0,
  "kanal_istek": {
   "UCAB89lnjc4d84tWcJ3T01gw": 10
  },
  "atlanan_503": 4,
- "bekleyen": 537,
+ "bekleyen": 413,
  "yeniden_istek": 6
 }
