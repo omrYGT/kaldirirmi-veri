@@ -27,10 +27,10 @@ dosyaya yazılır: yayin/haber/<id>.json {"sema", "id", "tur", "baslik", "kaynak
 "orijinal", "bloklar": [{"t": "p"|"h"|"li", "x"} | {"t": "img"|"link", "u"}], "diller": {dil: [bloklar]}}.
 haberler.json'a yalnız "kapak" (ilk görsel, yoksa oyunun kapakUrl'si) ve "detay": true/false eklenir.
 Tam metin Gemini (GEMINI_MODEL) ile çevrilir, DeepL'e hiç gitmez (DeepL yalnız başlık + özet): haber başına TEK
-istek, girdi bloklar (JSON), çıktı 6 dilin blokları. Haber başına en fazla TAM_METIN_SINIR karakter çevrilir;
-sonrası orijinal dilde kalır ve bloğa "ceviri": false yazılır. Bir dilin blok sayısı / türü / görsel adresi
-tutmazsa ya da dil çevrilmeden (İngilizce) dönmüşse o dilin bütün metin blokları "ceviri": false (orijinal) kalır
-(model blokları düz metin listesi olarak döndürürse önce kaynak bloklara göre onarılır: bloklari_onar). Yapısı
+istek; modele yalnız metinler gider ve her dilde yalnız metin listesi döner (görsel adresleri ve blok türleri kodda
+kaynak bloklardan konur: metinleri_yerlestir). Haber başına en fazla TAM_METIN_SINIR karakter çevrilir;
+sonrası orijinal dilde kalır ve bloğa "ceviri": false yazılır. Bir dilin metin sayısı tutmazsa ya da dil
+çevrilmeden (İngilizce) dönmüşse o dilin bütün metin blokları "ceviri": false (orijinal) kalır. Yapısı
 tutmayan dil sonraki günlerde en fazla CEVIRI_EK_DENEME kez daha denenir ("ceviri_eksik": {dil: deneme},
 "ceviri_tarih"); tutan diller korunur. Günde en fazla TAM_METIN_GUNLUK istek (data/haber_ceviri_butce.json;
 YouTube FPS'in Gemini bütçesinden ayrı; hata türleri ve eleme nedenleri de orada sayılır). 503'te GEMINI_ZINCIR'deki
@@ -87,6 +87,7 @@ YEDEK_BUTCE = 20000  # kullanım bilgisi alınamazsa bir çalışmada en fazla b
 TAM_METIN_SINIR = 2500  # haber başına çevrilen tam metin karakteri (her hedef dilde aynı bölüm)
 TAM_METIN_GUNLUK = 15  # tam metin çevirisi için günde en fazla bu kadar Gemini isteği
 TAM_METIN_DILLER = ("tr", "es", "pt", "de", "fr", "ru")
+TAM_METIN_CIKTI = 16384  # yanıtın token sınırı
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 # 503 (model meşgul) olunca sıradaki model denenir (arac/youtube_fps.py'deki zincir gibi); her deneme günlük
 # TAM_METIN_GUNLUK istek hakkından düşer
@@ -794,77 +795,41 @@ def _gemini_gonder(govde, anahtar, model=GEMINI_MODEL):
         raise
 
 
-def ceviri_istemi(bloklar):
+def ceviri_istemi(metinler):
     return (
-        "Translate the \"x\" texts of these news article blocks from English into Turkish (tr), Spanish (es), "
+        "Translate every string of this news article from English into Turkish (tr), Spanish (es), "
         "Brazilian Portuguese (pt), German (de), French (fr) and Russian (ru).\n"
         "Return ONLY a JSON object: {\"tr\": [...], \"es\": [...], \"pt\": [...], \"de\": [...], \"fr\": [...], "
-        "\"ru\": [...]}. Each list must have exactly the same number of blocks, in the same order, with the same "
-        "\"t\" values as the input. Copy \"img\" and \"link\" blocks unchanged (same \"u\"); text blocks have only "
-        "\"t\" and \"x\".\n"
+        f"\"ru\": [...]}}. Each list has exactly {len(metinler)} strings: the translations of the input strings, in the "
+        "same order, written in that list's language. Never copy an English sentence unchanged.\n"
         "Do NOT translate: game names, graphics setting / preset names (Low, Medium, High, Ultra, Epic, ...), "
         "numbers and version numbers, units, and technical terms or acronyms (DLSS, FSR, XeSS, FPS, RTX, ray "
-        "tracing, ...). Keep them exactly as written.\n"
-        "Blocks:\n" + json.dumps(bloklar, ensure_ascii=False))
+        "tracing, ...). Keep them exactly as written inside the translated sentence.\n"
+        "Texts:\n" + json.dumps(metinler, ensure_ascii=False))
 
 
-def bloklari_onar(kaynak, ceviri):
-    """Modelin bazen döndürdüğü kısaltılmış biçimi blok listesine çevirir (2026-12-12: flash-lite her dili
-    ["metin", ...] diye, "t"/"x" olmadan döndürdü). Metin bloğunun yerinde düz metin -> {"t": kaynağın türü, "x"};
-    "t"si eksik metin bloğu -> kaynağın türü eklenir; görsel/bağlantı bloğunun yerinde adresin kendisi -> kaynak blok.
-    Başka her şey olduğu gibi kalır (yapı kontrolü eler)."""
-    if not isinstance(ceviri, list) or len(ceviri) != len(kaynak):
-        return ceviri
-    onarilan = []
-    for k, c in zip(kaynak, ceviri):
-        if "u" in k:
-            if c == k["u"]:
-                c = dict(k)
-        elif isinstance(c, str):
-            c = {"t": k["t"], "x": c}
-        elif isinstance(c, dict) and set(c) == {"x"}:
-            c = {"t": k["t"], "x": c["x"]}
-        onarilan.append(c)
-    return onarilan
+def ceviri_semasi(sayi):
+    """Yanıtın biçimi: her dilde tam olarak [sayi] metin."""
+    liste = {"type": "ARRAY", "items": {"type": "STRING"}, "minItems": sayi, "maxItems": sayi}
+    return {"type": "OBJECT", "properties": {dil: liste for dil in TAM_METIN_DILLER},
+            "required": list(TAM_METIN_DILLER), "propertyOrdering": list(TAM_METIN_DILLER)}
 
 
-def uyusmazlik_nedeni(kaynak, ceviri):
-    """Dilin neden elendiği (None: sorun yok): "dil yok", "blok sayısı", "blok biçimi", "blok türü", "adres",
-    "boş metin", "fazla alan", "çevrilmemiş (İngilizceyle aynı)"."""
-    if ceviri is None:
-        return "dil yok"
-    if not isinstance(ceviri, list) or len(ceviri) != len(kaynak):
-        return "blok sayısı"
-    for k, c in zip(kaynak, ceviri):
-        if not isinstance(c, dict):
-            return "blok biçimi"
-        if c.get("t") != k["t"]:
-            return "blok türü"
-        if "u" in k:
-            if c.get("u") != k["u"] or "x" in c:
-                return "adres"
-        elif not isinstance(c.get("x"), str) or not c["x"].strip():
-            return "boş metin"
-        elif set(c) != {"t", "x"}:
-            return "fazla alan"
+def metinleri_yerlestir(kaynak, metinler):
+    """Bir dilin çevrilmiş metinlerini kaynak bloklara yerleştirir; tür, sıra ve görsel / bağlantı adresleri kaynaktan
+    gelir. Dönüş: (bloklar, None) ya da (None, neden): "dil yok", "metin sayısı", "boş metin",
+    "çevrilmemiş (İngilizceyle aynı)"."""
+    if metinler is None:
+        return None, "dil yok"
+    if not isinstance(metinler, list) or len(metinler) != sum("x" in k for k in kaynak):
+        return None, "metin sayısı"
+    if not all(isinstance(m, str) and m.strip() for m in metinler):
+        return None, "boş metin"
+    sira = iter(metinler)
+    ceviri = [{"t": k["t"], "x": next(sira)} if "x" in k else dict(k) for k in kaynak]
     if cevrilmemis(kaynak, ceviri):
-        return "çevrilmemiş (İngilizceyle aynı)"
-    return None
-
-
-def blok_yapisi_ayni(kaynak, ceviri):
-    """Çeviri bloklarının sayısı, türü ve görsel / bağlantı adresleri kaynakla birebir aynı mı?"""
-    if not isinstance(ceviri, list) or len(ceviri) != len(kaynak):
-        return False
-    for k, c in zip(kaynak, ceviri):
-        if not isinstance(c, dict) or c.get("t") != k["t"]:
-            return False
-        if "u" in k:
-            if c.get("u") != k["u"] or "x" in c:
-                return False
-        elif not isinstance(c.get("x"), str) or not c["x"].strip() or set(c) != {"t", "x"}:
-            return False
-    return True
+        return None, "çevrilmemiş (İngilizceyle aynı)"
+    return ceviri, None
 
 
 def cevrilmemis(kaynak, ceviri):
@@ -886,9 +851,11 @@ def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20, modeller=G
     gonder(govde, model) -> generateContent yanıtı."""
     gonder = gonder or (lambda govde, model: _gemini_gonder(govde, anahtar, model))
     sayac = {} if sayac is None else sayac
-    govde = {"contents": [{"parts": [{"text": ceviri_istemi(bloklar)}]}],
+    metinler = [b["x"] for b in bloklar if "x" in b]
+    govde = {"contents": [{"parts": [{"text": ceviri_istemi(metinler)}]}],
              "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
-                                  "maxOutputTokens": 16384}}
+                                  "responseSchema": ceviri_semasi(len(metinler)),
+                                  "maxOutputTokens": TAM_METIN_CIKTI}}
     for i, model in enumerate(modeller):
         sayac["istek"] = sayac.get("istek", 0) + 1
         try:
@@ -909,15 +876,15 @@ def gemini_cevir(bloklar, anahtar, gonder=None, sayac=None, bekle=20, modeller=G
         veri = None
     nedenler = sayac["son_nedenler"] = {}
     if not isinstance(veri, dict):
-        nedenler.update({dil: "yanıt JSON değil" for dil in TAM_METIN_DILLER})
+        yarim = isinstance(cevap, dict) and (cevap.get("candidates") or [{}])[0].get("finishReason") == "MAX_TOKENS"
+        neden = "yanıt yarım kaldı (token sınırı)" if yarim else "yanıt JSON değil"
+        nedenler.update({dil: neden for dil in TAM_METIN_DILLER})
         return {dil: None for dil in TAM_METIN_DILLER}
     sonuc = {}
     for dil in TAM_METIN_DILLER:
-        c = bloklari_onar(bloklar, veri.get(dil))
-        neden = uyusmazlik_nedeni(bloklar, c)
+        sonuc[dil], neden = metinleri_yerlestir(bloklar, veri.get(dil))
         if neden:
             nedenler[dil] = neden
-        sonuc[dil] = None if neden else c
     return sonuc
 
 

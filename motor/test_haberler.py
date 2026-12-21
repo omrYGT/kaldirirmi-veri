@@ -186,8 +186,8 @@ def _haber(hid="steam-1", tarih=1):
 
 
 class SahteGemini:
-    """Gemini generateContent taklidi: istemdeki blokları her dile "dil:metin" diye çevirir.
-    bozuk: {dil: fonksiyon(bloklar) -> bloklar} o dilin cevabını bozar. hata: sırayla fırlatılacak istisnalar."""
+    """Gemini generateContent taklidi: istemdeki metinleri her dile "dil:metin" diye çevirir.
+    bozuk: {dil: fonksiyon(metinler) -> metinler} o dilin cevabını bozar. hata: sırayla fırlatılacak istisnalar."""
 
     def __init__(self, bozuk=None, hata=None):
         self.istekler, self.bozuk, self.hata = [], bozuk or {}, list(hata or [])
@@ -195,14 +195,13 @@ class SahteGemini:
     def __call__(self, govde, model=None):
         self.modeller = getattr(self, "modeller", []) + [model]
         istem = govde["contents"][0]["parts"][0]["text"]
-        bloklar = json.loads(istem.split("Blocks:\n", 1)[1])
-        self.istekler.append(bloklar)
+        metinler = json.loads(istem.split("Texts:\n", 1)[1])
+        self.istekler.append(metinler)
         if self.hata:
             raise self.hata.pop(0)
         cevap = {}
         for dil in H.TAM_METIN_DILLER:
-            c = [({"t": b["t"], "x": f"{dil}:{b['x']}"} if "x" in b else dict(b)) for b in bloklar]
-            cevap[dil] = self.bozuk.get(dil, lambda x: x)(c)
+            cevap[dil] = self.bozuk.get(dil, lambda x: x)([f"{dil}:{m}" for m in metinler])
         return {"candidates": [{"content": {"parts": [{"text": json.dumps(cevap, ensure_ascii=False)}]}}]}
 
 
@@ -223,7 +222,7 @@ class TamMetinCevirisi(unittest.TestCase):
         det = {"steam-1": _detay(1000, 1000, 1000)}
         s = self.cevir(det, g)
         self.assertEqual((s["cevrilen"], s["atlanan"], s["istek"]), (1, 0, 1))
-        self.assertEqual([len(b.get("x", "")) for b in g.istekler[0]], [0, 1000, 1000], "yalnız 2500'e kadarki bölüm")
+        self.assertEqual([len(m) for m in g.istekler[0]], [1000, 1000], "yalnız 2500'e kadarki bölüm")
         diller = det["steam-1"]["diller"]
         self.assertEqual(set(diller), set(H.TAM_METIN_DILLER))
         tr = diller["tr"]
@@ -236,16 +235,16 @@ class TamMetinCevirisi(unittest.TestCase):
         self.assertEqual(len(g.istekler), 1)
 
     def test_istem_teknik_terimleri_ve_adlari_korur(self):
-        istem = H.ceviri_istemi([{"t": "p", "x": "DLSS"}])
+        istem = H.ceviri_istemi(["DLSS"])
         for terim in ("game names", "Low, Medium, High, Ultra", "numbers", "DLSS, FSR", "FPS"):
             self.assertIn(terim, istem)
 
     def test_blok_yapisi_korunmazsa_o_dil_ceviri_false(self):
         g = SahteGemini(bozuk={
-            "de": lambda c: c[:-1],                                                 # eksik blok
-            "fr": lambda c: [dict(c[0], u="https://baska/a.jpg")] + c[1:],          # görsel adresi değişmiş
-            "es": lambda c: [c[0], dict(c[1], t="h")] + c[2:],                      # tür değişmiş
-            "ru": lambda c: [c[0], {"t": "p", "x": ""}] + c[2:]})                   # boş metin
+            "de": lambda c: c[:-1],                       # eksik metin
+            "fr": lambda c: None,                         # dil yok
+            "es": lambda c: [c[0], {"x": c[1]}],          # metin değil
+            "ru": lambda c: ["", c[1]]})                  # boş metin
         det = {"steam-1": _detay(300, 400)}
         self.cevir(det, g)
         diller = det["steam-1"]["diller"]
@@ -261,8 +260,8 @@ class TamMetinCevirisi(unittest.TestCase):
         cumle = "Search for treasure across lonely islands and befriend a cast of salty seabugs"
         kaynak = [{"t": "h", "x": "Sea of Sorrow"}, {"t": "p", "x": cumle}, {"t": "li", "x": "Geekay Esports (GK)"}]
         det = {"steam-1": {"id": "steam-1", "tarih": 1, "orijinal": "en", "bloklar": kaynak}}
-        g = SahteGemini(bozuk={"tr": lambda c: [dict(b, x=k["x"]) for b, k in zip(c, kaynak)],    # 11.12 Silksong
-                               "es": lambda c: [c[0], c[1], dict(c[2], x="Geekay Esports (GK)")]})  # ad aynı: doğru
+        g = SahteGemini(bozuk={"tr": lambda c: [k["x"] for k in kaynak],                  # 11.12 Silksong
+                               "es": lambda c: [c[0], c[1], "Geekay Esports (GK)"]})  # ad aynı: doğru
         s = self.cevir(det, g)
         diller = det["steam-1"]["diller"]
         self.assertTrue(all(b.get("ceviri") is False for b in diller["tr"]), "Türkçe çevrilmeden döndü")
@@ -341,7 +340,7 @@ class TamMetinCevirisi(unittest.TestCase):
 
 
 class CeviriOnarimVeYenidenDeneme(unittest.TestCase):
-    """2026-12-12: flash-lite her dili düz metin listesi döndürdü (12 dil elendi); 503'te model zinciri;
+    """Modele yalnız metinler gider, yapı kaynak bloklardan kurulur (2026-12-21); 503'te model zinciri;
     yapısı tutmayan dilin sonraki günlerde yeniden denenmesi."""
     GUN1 = datetime.datetime(2026, 12, 12, 20, tzinfo=datetime.timezone.utc)
 
@@ -357,35 +356,41 @@ class CeviriOnarimVeYenidenDeneme(unittest.TestCase):
         return H.tam_metin_cevir(detaylar, anahtar=anahtar, gonder=gemini, butce_yolu=self.butce,
                                  simdi=self.gun(gun), bekle=0)
 
-    def test_duz_metin_listesi_onarilir(self):
-        # Gerçek yanıtın kısaltması (Path of Exile 2, gemini-3.5-flash-lite): her dil ["metin", ...]
+    def test_metinler_kaynak_bloklara_yerlesir(self):
         kaynak = [{"t": "p", "x": "Unleash your inner primal with the Mystery Box today, there is plenty to discover."},
                   {"t": "img", "u": "https://i/a.jpg"}, {"t": "h", "x": "Details"}]
-        gelen = ["Mystery Box ile içindeki vahşi doğayı serbest bırak, keşfedilecek çok şey var.",
-                 "https://i/a.jpg", {"x": "Ayrıntılar"}]
-        self.assertEqual(H.uyusmazlik_nedeni(kaynak, gelen), "blok biçimi")       # onarmadan: eski davranış
-        onarilan = H.bloklari_onar(kaynak, gelen)
-        self.assertEqual(onarilan, [{"t": "p", "x": gelen[0]}, {"t": "img", "u": "https://i/a.jpg"},
-                                    {"t": "h", "x": "Ayrıntılar"}])
-        self.assertIsNone(H.uyusmazlik_nedeni(kaynak, onarilan))
-        # onarım gerçek hataları gizlemez
-        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, gelen[:2])), "blok sayısı")
-        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, [gelen[0], "https://baska", "x"])),
-                         "blok biçimi")                                    # başka adres onarılmaz
-        self.assertEqual(H.uyusmazlik_nedeni(kaynak, [{"t": "p", "x": gelen[0]}, {"t": "img", "u": "https://baska"},
-                                                      {"t": "h", "x": "x"}]), "adres")
-        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, [kaynak[0]["x"], "https://i/a.jpg", "x"])),
-                         "çevrilmemiş (İngilizceyle aynı)")
-        self.assertEqual(H.uyusmazlik_nedeni(kaynak, H.bloklari_onar(kaynak, ["  ", "https://i/a.jpg", "x"])), "boş metin")
-        self.assertEqual(H.uyusmazlik_nedeni(kaynak, None), "dil yok")
+        metin = "Mystery Box ile içindeki vahşi doğayı serbest bırak, keşfedilecek çok şey var."
+        self.assertEqual(H.metinleri_yerlestir(kaynak, [metin, "Ayrıntılar"]), (
+            [{"t": "p", "x": metin}, {"t": "img", "u": "https://i/a.jpg"}, {"t": "h", "x": "Ayrıntılar"}], None))
+        for gelen, neden in ((None, "dil yok"), ([metin], "metin sayısı"), ("metin", "metin sayısı"),
+                             ([metin, "  "], "boş metin"), ([metin, {"x": "a"}], "boş metin"),
+                             ([kaynak[0]["x"], "Ayrıntılar"], "çevrilmemiş (İngilizceyle aynı)")):
+            self.assertEqual(H.metinleri_yerlestir(kaynak, gelen), (None, neden))
 
-    def test_uctan_uca_duz_metin_cevabi_cevrilir(self):
-        duz = SahteGemini(bozuk={d: (lambda c: [b.get("x", b.get("u")) for b in c]) for d in H.TAM_METIN_DILLER})
+    def test_istekte_gorsel_adresi_ve_blok_yapisi_yok(self):
+        # 2026-12-21 (Find The Needle): 18 görsel adresi 6 dilde tekrar yazılınca yanıt 16384 token'da kesiliyordu
+        govdeler = []
+        g = SahteGemini()
         det = _detay(300, 300)
-        s = self.cevir({"steam-1": det}, duz)
-        self.assertEqual((s["cevrilen"], s["uyusmaz"]), (1, 0))
-        self.assertEqual(det["diller"]["tr"][1], {"t": "p", "x": "tr:" + "a" * 300})
-        self.assertNotIn("ceviri_eksik", det)
+        H.tam_metin_cevir({"steam-1": det}, anahtar="k", butce_yolu=self.butce, simdi=self.gun(0), bekle=0,
+                          gonder=lambda govde, model=None: govdeler.append(govde) or g(govde, model))
+        istem = govdeler[0]["contents"][0]["parts"][0]["text"]
+        self.assertNotIn("https://", istem)
+        self.assertEqual(g.istekler[0], ["a" * 300, "b" * 300])
+        sema = govdeler[0]["generationConfig"]["responseSchema"]
+        self.assertEqual(sema["required"], list(H.TAM_METIN_DILLER))
+        self.assertEqual({(a["minItems"], a["maxItems"]) for a in sema["properties"].values()}, {(2, 2)})
+        self.assertEqual(det["diller"]["ru"], [{"t": "img", "u": "https://i/a.jpg"}, {"t": "p", "x": "ru:" + "a" * 300},
+                                               {"t": "p", "x": "ru:" + "b" * 300}])
+
+    def test_yarim_kalan_yanit_ayri_sayilir(self):
+        def yanit(metin, bitis):
+            return lambda govde, model=None: {"candidates": [{"finishReason": bitis,
+                                                              "content": {"parts": [{"text": metin}]}}]}
+        s = self.cevir({"steam-1": _detay(100)}, yanit('{"tr": ["Yarım kal', "MAX_TOKENS"))
+        self.assertEqual(s["uyusmaz_neden"], {"yanıt yarım kaldı (token sınırı)": 6})
+        s = self.cevir({"steam-1": _detay(100)}, yanit("bozuk", "STOP"), gun=1)
+        self.assertEqual(s["uyusmaz_neden"], {"yanıt JSON değil": 6})
 
     def test_503te_zincirdeki_model(self):
         g = SahteGemini(hata=[H.GeminiGecici("HTTP 503")])
@@ -420,7 +425,7 @@ class CeviriOnarimVeYenidenDeneme(unittest.TestCase):
         bozuk_tr = SahteGemini(bozuk={"tr": lambda c: c[:-1]})
         det = _detay(100)
         s = self.cevir({"steam-1": det}, bozuk_tr, gun=0)
-        self.assertEqual((s["uyusmaz"], s["uyusmaz_neden"]), (1, {"blok sayısı": 1}))
+        self.assertEqual((s["uyusmaz"], s["uyusmaz_neden"]), (1, {"metin sayısı": 1}))
         self.assertEqual(det["ceviri_eksik"], {"tr": 1})
         es_once = det["diller"]["es"]
         self.assertTrue(det["diller"]["tr"][1]["ceviri"] is False)
