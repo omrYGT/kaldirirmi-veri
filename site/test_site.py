@@ -203,8 +203,15 @@ class AnaSayfa(unittest.TestCase):
             self.assertIn(self.ayar["ms_store"], indir)
         if self.ayar.get("play_yakinda"):
             self.assertIn('<span class="dugme pasif">', indir)
+        else:
+            self.assertIn(f'href="{self.ayar["play"]}"', indir)
         self.assertRegex(indir, r'<img class="ekran-genis" src="[^"]*/ekran-yukselt\.webp\?v=[0-9a-f]{8}"[^>]* alt="[^"]{20,}"')
         self.assertRegex(indir, r'<img class="ekran-tel" src="[^"]*/ekran-cs2\.webp\?v=[0-9a-f]{8}"[^>]* alt="[^"]{20,}"')
+
+    def test_uygulama_google_playde_yayinda(self):
+        self.assertIs(self.ayar["play_yakinda"], False)
+        for h in self.sayfa.values():
+            self.assertNotIn("dugme pasif", h)
 
     def test_paylasim_gorseli(self):
         import hashlib

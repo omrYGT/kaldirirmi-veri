@@ -116,6 +116,7 @@ class GercekDosyalar(unittest.TestCase):
         self.assertEqual(set(u), {"sema", "android", "windows"})
         for p in ("android", "windows"):
             self.assertEqual(u[p]["enAz"], "0.8.0")
+            self.assertGreaterEqual(S.surum_sayisi(u[p]["son"]), (0, 11, 0), "0.11.0 iki mağazada da yayında (2026-12-19)")
         notlar = json.load(open(os.path.join(KOK, "data", "surum_notlari.json"), encoding="utf-8"))["notlar"]
         self.assertIn(S.en_yeni_surum(u), notlar, "yayındaki sürümün notu hazır olmalı")
 

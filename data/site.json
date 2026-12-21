@@ -53,5 +53,5 @@
  "ram": 16,
  "islemci_ust": "AMD Ryzen 7 9800X3D",
  "ust_kart_puani": 200,
- "play_yakinda": true
+ "play_yakinda": false
 }
