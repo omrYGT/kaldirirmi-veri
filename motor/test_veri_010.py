@@ -736,6 +736,39 @@ class YayinDosyalari(unittest.TestCase):
 
 
 
+class GuncelKartlar(unittest.TestCase):
+    """"guncel": uygulamanın yükseltme önerisi ve hızlı çiplerinde sunulan, yeni satılan masaüstü kartlar."""
+    KALKAN = {"RTX 4070", "RTX 4070 Super", "RX 7600 XT", "RX 7700 XT", "RX 7800 XT", "RX 7900 GRE", "RX 7900 XT",
+              "RX 7900 XTX", "RX 6750 XT", "RX 6650 XT", "Arc A750"}
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as g:
+            with contextlib.redirect_stdout(io.StringIO()):
+                yol = parca_uret.yaz(g, no_yol=os.path.join(g, "no.json"))
+            with open(yol, encoding="utf-8") as f:
+                cls.kartlar = [k for k in json.load(f)["gpu"] if not k.get("laptop") and not k.get("dahili")]
+        cls.guncel = [k for k in cls.kartlar if k.get("guncel")]
+
+    def test_onerilerden_cikarilan_kartlar_guncel_degil(self):
+        adlar = {k["ad"] for k in self.guncel}
+        self.assertEqual(adlar & self.KALKAN, set())
+        self.assertLessEqual({"Arc B570", "Arc B580", "RTX 5070", "RX 9070 XT"}, adlar)
+        self.assertLessEqual(self.KALKAN, {k["ad"] for k in self.kartlar}, "kartlar listede seçilebilir kalır")
+
+    def test_hizli_cipte_onerisiz_kart_kalmaz(self):
+        """Uygulamadaki çip kuralı (yukselt.dart): güncel, belleği az olmayan, en az %25 güçlü kart. En güçlü iki
+        kartın üstünde kart olmadığı için onlarda çip hiç yoktu."""
+        cipsiz = {k["ad"] for k in self.kartlar
+                  if not any(g["vram"] >= k["vram"] and g["puan"] >= k["puan"] * 1.25 for g in self.guncel)}
+        self.assertEqual(cipsiz, {"RTX 5090", "RTX 4090"})
+
+    def test_yayindaki_isaretler_uretilenle_ayni(self):
+        with open(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"), encoding="utf-8") as f:
+            yayin = {k["ad"] for k in json.load(f)["gpu"] if k.get("guncel")}
+        self.assertEqual(yayin, {k["ad"] for k in self.guncel})
+
+
 class IslemciAlternatifi(unittest.TestCase):
     """'A or B' işlemci alternatiflerinde en zayıfı referans alınır (her biri yeterli). Ekran kartında geometrik
     ortalama sürüyor."""

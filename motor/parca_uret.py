@@ -404,13 +404,13 @@ YAYGIN_CPU = {
  "Intel Core i5-12450H", "Intel Core i5-12500H", "Intel Core i7-12700H", "Intel Core i7-13620H",
  "Intel Core i5-11400H", "Intel Core i7-10750H", "Intel Core i5-1235U", "Intel Core i7-1255U",
 }
-# Yükseltme önerisinde kullanılan, yeni olarak satın alınabilecek masaüstü kartlar
+# Yükseltme önerisinde kullanılan, yeni olarak satın alınabilecek masaüstü kartlar. 11 kart (RTX 4070 /
+# 4070 Super, RX 7600 XT ve üstü, RX 6650 / 6750 XT, Arc A750) 22.12.2026'da önerilerden çıkarıldı; listeden seçilebilirler.
 GUNCEL_GPU = {
  "RTX 5050", "RTX 5060", "RTX 5060 Ti 8GB", "RTX 5060 Ti 16GB", "RTX 5070", "RTX 5070 Ti", "RTX 5080", "RTX 5090",
- "RTX 4060", "RTX 4060 Ti 8GB", "RTX 4070", "RTX 4070 Super", "RTX 3050 8GB", "RTX 3060 12GB",
- "RX 9060 XT 8GB", "RX 9060 XT 16GB", "RX 9070 GRE", "RX 9070", "RX 9070 XT", "RX 7600", "RX 7600 XT",
- "RX 7700 XT", "RX 7800 XT", "RX 7900 GRE", "RX 7900 XT", "RX 7900 XTX", "RX 6600", "RX 6650 XT", "RX 6750 XT",
- "Arc B570", "Arc B580", "Arc A750",
+ "RTX 4060", "RTX 4060 Ti 8GB", "RTX 3050 8GB", "RTX 3060 12GB",
+ "RX 9060 XT 8GB", "RX 9060 XT 16GB", "RX 9070 GRE", "RX 9070", "RX 9070 XT", "RX 7600", "RX 6600",
+ "Arc B570", "Arc B580",
 }
 
 
