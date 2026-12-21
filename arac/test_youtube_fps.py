@@ -147,7 +147,7 @@ class Akis(unittest.TestCase):
         k = self.gecici.name
         self.yollar = {ad: os.path.join(k, ad + ".json")
                        for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen",
-                                  "populer")}
+                                  "populer", "oncelikli")}
         for p in (mock.patch.object(Y, "OLCUMLER", self.yollar["olcumler"]),
                   mock.patch.object(Y, "AYAR_DOSYA", self.yollar["ayar"]),
                   mock.patch.object(Y, "OLCEKLEME", self.yollar["olcekleme"]),
@@ -156,6 +156,7 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "HATALAR", self.yollar["hatalar"]),
                   mock.patch.object(Y, "ISTENEN", self.yollar["istenen"]),
                   mock.patch.object(Y, "POPULER", self.yollar["populer"]),
+                  mock.patch.object(Y, "ONCELIKLI", self.yollar["oncelikli"]),
                   mock.patch.object(Y, "POPULER_EN_AZ", 0),
                   mock.patch.object(Y, "OKUMASI_DURDURULAN", {}),   # laptop kanalı testleri okuma mekaniğini sınar
                   mock.patch.object(Y, "bekle_503", lambda: None),
@@ -1094,6 +1095,83 @@ class Akis(unittest.TestCase):
             _, gem = self.calistir(adet=10)
         self.assertEqual(len(gem.istekler), 2)
         self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], Y.KANAL_DOGRULAMA_GUNLUK)
+
+    # ---- 2026-12-22: öncelikli oyunlar, laptop payı, onaylı kanalın çakışma sayısını artırma
+    def test_oncelikli_oyun_populer_kotada_once_ve_10_istege_kadar(self):
+        self.populer_kur()
+        sonuncu = [413150, 570]     # ikisinin de yayında katsayısı yok
+        Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": i} for i in sonuncu]})
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "populer": 4})
+        _, gem = self.calistir(adet=20)
+        self.assertEqual([v for v, _ in gem.istekler], [f"p{i}_0" for i in sonuncu],
+                         "en az kota (5) dolsa da öncelikli oyunlar sürer; diğerleri 5'te durur")
+
+    def test_oncelikli_oyun_olculunce_listeden_duser(self):
+        liste = {"oyunlar": [{"id": 730}, {"id": 570}, {"id": 440}, {"id": "bozuk"}, 5]}
+        Y._yaz(self.yollar["oncelikli"], liste)
+        self.assertEqual(Y.oncelikli_oyunlar({}, set()), [730, 570, 440])
+        self.assertEqual(Y.oncelikli_oyunlar({730: Y.AZ_OLCUM, 570: 1}, {440}), [570])
+        os.remove(self.yollar["oncelikli"])
+        self.assertEqual(Y.oncelikli_oyunlar({}, set()), [])
+
+    def test_oncelikli_oyun_kapsam_sirasinda_en_onde(self):
+        p = {"oyun_id": 5, "gpu": "RTX 3060 12GB"}
+        sira = {5: 90, 6: 1}
+        self.assertLess(Y.kapsam_anahtari(p, {5: 2}, sira, oncelikli={5}),
+                        Y.kapsam_anahtari({**p, "oyun_id": 6}, {}, sira, oncelikli={5}))
+
+    def laptop_kur(self):
+        self.bb_onayli()
+        zw = "UCYcVUqtQ0Bjl_h9qyWu969Q"
+        SahteYT.kanal_sayfalari = {zw: [["m1", "z4060"]], self.BB: [["bb"]]}
+        SahteYT.videolar = {"m1": self.kartli("m1", "RTX 3060", "Dota 2"), "bb": blitzz_video("bb"),
+                            "z4060": video("z4060", baslik="RTX 4060 Laptop | Cyberpunk 2077 - 1080p")}
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(730, g, "dusuk", video_id="x" + g)
+                                         for g in ("RTX 3050 Laptop 4GB", "RTX 5050 Laptop")])
+        return mock.patch.object(Y, "KANALLAR", {zw: "zWORMz Gaming", self.BB: "Benchmark Blitzz"})
+
+    def test_laptop_payi_once_az_olculen_kart_once(self):
+        with self.laptop_kur():
+            _, gem = self.calistir(adet=20)
+        self.assertEqual(list(dict.fromkeys(v for v, _ in gem.istekler)), ["z4060", "bb", "m1"])
+        b = self.oku("butce", {})
+        self.assertGreater(b["laptop_saniye"], 0)
+        self.assertLess(b["laptop_saniye"], b["saniye"])
+        self.assertIn("Laptop payı", self.rapor)
+
+    def test_laptop_payi_dolunca_masaustu_surer(self):
+        self.assertEqual(Y.LAPTOP_GUNLUK_SANIYE, Y.GUNLUK_VIDEO_SANIYE // 5)
+        with self.laptop_kur():
+            Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "laptop_saniye": Y.LAPTOP_GUNLUK_SANIYE})
+            _, gem = self.calistir(adet=1)
+        self.assertEqual([v for v, _ in gem.istekler], ["m1"])
+
+    def test_onayli_kanalin_cakismasi_8e_kadar_artirilir(self):
+        """Tech Imperium yalnız 3 çakışmayla onaylı: zWORMz'un ölçtüğü oyun + kart + ayar yeniden okunur; 8'de biter."""
+        for cakisma, beklenen in ((3, ["t1"]), (Y.CAKISMA_HEDEF, [])):
+            Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
+                self.TI: {"durum": "dogrulandi", "cakisma": cakisma, "medyan_fark": 0.1}}})
+            Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "GTX 1660 Super", "yuksek")])
+            for a in ("butce", "islenen"):
+                if os.path.exists(self.yollar[a]):
+                    os.remove(self.yollar[a])
+            SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.TI: [["t1"]]}
+            SahteYT.videolar = {"t1": video_bolumlu("t1", [(30, "1080p High")], 200,
+                                                    baslik="GTX 1660 Super | Cyberpunk 2077")}
+            with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming",
+                                                   self.TI: "Tech Imperium"}):
+                _, gem = self.calistir(adet=5)
+            self.assertEqual([v for v, _ in gem.istekler], beklenen, cakisma)
+            self.assertEqual(self.oku("butce", {})["kanal_dogrulama"], len(beklenen))
+
+    def test_oncelikli_liste_dosyasi(self):
+        with open(os.path.join(Y.KLASOR, "oncelikli_oyunlar.json"), encoding="utf-8") as f:
+            liste = json.load(f)["oyunlar"]
+        with open(os.path.join(Y.KOK, "yayin", "oyunlar.json"), encoding="utf-8") as f:
+            adlar = {o["id"]: o["ad"] for o in json.load(f)}
+        self.assertEqual(len({x["id"] for x in liste}), len(liste))
+        for x in liste:
+            self.assertEqual(adlar.get(x["id"]), x["ad"])
 
     def test_okumasi_durdurulan_kanala_hic_istek_gitmez(self):
         """Benchmark Blitzz (2026-12-15): elle kontrol başarısız; popüler kota, kanal doğrulaması ve kapsam sırası

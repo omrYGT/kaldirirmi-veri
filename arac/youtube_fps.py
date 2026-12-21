@@ -160,6 +160,7 @@ EN_FAZLA_GECICI = 1                # devre kesici: bir video bütün modellerde 
 # oyunların videoları okunmaz. Oyunlar ağırlıklı rastgele seçilir (YouTube ölçümü az olan önce), 7 gün tekrar
 # seçilmez; onaylı kanallarda video bulunamayan oyun 14 gün aranmaz (search.list = 100 YouTube kota birimi).
 POPULER = os.path.join(KLASOR, "populer.json")
+ONCELIKLI = os.path.join(KLASOR, "oncelikli_oyunlar.json")   # ölçümsüz popüler oyunlar: hepsinden önce okunur
 POPULER_HAVUZ = 100
 POPULER_EN_AZ = 5
 POPULER_EN_FAZLA = 10
@@ -196,6 +197,8 @@ LITE_KORUMA_EN_AZ = 5              # karar için kanalda en az bu kadar kontrol 
 AZ_OLCUM = 4                       # kabul edilen ölçümü bundan az olan oyun "az ölçümlü" (2. öncelik)
 AZ_TEMSIL = ("RX 6600", "GTX 1660 Super", "RTX 2060 6GB", "RTX 2060 12GB", "RTX 2060 Super", "RTX 3070")
 KANAL_DOGRULAMA_GUNLUK = 4         # "kontrol"deki kanalların okunmasına günde en fazla bu kadar istek
+CAKISMA_HEDEF = 8                  # onaylı kanalın (Tech Imperium) zWORMz çakışması buna ulaşana kadar aynı paydan artırılır
+LAPTOP_GUNLUK_SANIYE = GUNLUK_VIDEO_SANIYE // 5   # günlük sürenin %20'si önce laptop kartlarına (videosu yoksa masaüstüne)
 ELLE_KONTROL_SAYISI = 5            # laptop kanalı için rapordaki elle kontrol listesinin uzunluğu
 ISTEK_SAYFA = 2                    # listede olmayan oyun isteği yalnız kanalın son bu kadar sayfasındaki videolardan
 LOW1_ALT_ORAN = 0.20              # low1 < fps x bu oran ya da low1 > fps ise okuma hatası sayılır, kaydedilmez
@@ -1616,13 +1619,30 @@ def uclu(k):
     return (k.get("oyun_id"), k.get("gpu"), k.get("ayar"))
 
 
-def kapsam_anahtari(p, olcum_sayisi, oyun_sira, kalibreli=()):
+def oncelikli_oyunlar(olcum_sayisi, kalibreli):
+    """data/youtube/oncelikli_oyunlar.json'daki oyunlardan (dosyadaki sırayla) hâlâ ölçümsüz olanlar: katsayısı
+    oluşan ya da AZ_OLCUM kabul edilen ölçümü olan oyun düşer. Dosya yoksa boş."""
+    d = _oku(ONCELIKLI, {})
+    idler = [x.get("id") for x in (d.get("oyunlar") if isinstance(d, dict) else None) or [] if isinstance(x, dict)]
+    return [i for i in idler if isinstance(i, int) and i not in kalibreli and olcum_sayisi.get(i, 0) < AZ_OLCUM]
+
+
+def laptop_plani_mi(p):
+    """Planın bütün kartları laptop kartı mı?"""
+    kartlar = plan_kartlari(p)
+    return bool(kartlar) and all("Laptop" in k for k in kartlar)
+
+
+def kapsam_anahtari(p, olcum_sayisi, oyun_sira, kalibreli=(), oncelikli=()):
     """Okuma sırası: (1) kabul edilen ölçümü olmayan oyun, popülerlik sırasıyla; (2) ölçümü az olan oyun (az önce,
     sonra popülerlik); (3) diğerleri: az temsil edilen kart önce. Aynı katmanda az temsil edilen kart ve kart ağırlığı.
-    kalibreli: başka kaynaktan (kullanıcı bildirimi) katsayısı olan oyunlar; YouTube ölçümü yoksa 1 ölçümlü sayılır."""
+    kalibreli: başka kaynaktan (kullanıcı bildirimi) katsayısı olan oyunlar; YouTube ölçümü yoksa 1 ölçümlü sayılır.
+    oncelikli: hepsinden önce okunacak oyunlar (oncelikli_oyunlar)."""
     n = olcum_sayisi.get(p["oyun_id"], 0) or (1 if p["oyun_id"] in kalibreli else 0)
     sira = oyun_sira.get(p["oyun_id"], 10 ** 9)
     az, agirlik = not az_temsil_mi(p), -gpu_agirligi(p)
+    if p["oyun_id"] in oncelikli:
+        return (-1, n, sira, az, agirlik)
     if n == 0:
         return (0, sira, az, agirlik)
     if n < AZ_OLCUM:
@@ -2030,10 +2050,11 @@ def _gun_once(gun, tarih, sure):
         return False
 
 
-def populer_sirasi(havuz, olcum_sayisi, depo, gun, rng=None):
+def populer_sirasi(havuz, olcum_sayisi, depo, gun, rng=None, oncelikli=()):
     """Bugün denenecek popüler oyunlar, ağırlıklı rastgele sırada (Efraimidis-Spirakis: anahtar u^(1/w)).
     Son POPULER_TEKRAR_GUN günde seçilen ve son VIDEO_YOK_GUN günde videosu bulunamayan oyunlar çıkar.
-    rng verilmezse günün tarihiyle tohumlanır: aynı gündeki pencereler aynı sırayı görür."""
+    rng verilmezse günün tarihiyle tohumlanır: aynı gündeki pencereler aynı sırayı görür.
+    oncelikli: listedeki oyunlar verilen sırayla en başa (tekrar ve video yok süreleri onlarda da geçerli)."""
     rng = rng or random.Random(gun)
     adaylar = []
     for o in havuz:
@@ -2042,7 +2063,8 @@ def populer_sirasi(havuz, olcum_sayisi, depo, gun, rng=None):
                 or _gun_once(gun, depo.get("video_yok", {}).get(a), VIDEO_YOK_GUN)):
             continue
         adaylar.append((rng.random() ** (1 / populer_agirlik(olcum_sayisi.get(o["id"], 0))), o))
-    return [o for _, o in sorted(adaylar, key=lambda x: -x[0])]
+    yer = {a: i for i, a in enumerate(oncelikli)}
+    return [o for _, o in sorted(adaylar, key=lambda x: (yer.get(x[1]["id"], len(yer)), -x[0]))]
 
 
 def arama_sorgusu(ad):
@@ -2221,10 +2243,10 @@ def calistir(adet=3, sure_dk=None):
         butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0,
                  "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0, "yeni_nesil": 0,
                  "gpu_dagilim": {}, "model_istek": {}, "model_dolu": {}, "ornek_istek": 0, "kanal_dogrulama": 0,
-                 "kanal_istek": {}}
+                 "kanal_istek": {}, "laptop_saniye": 0}
     else:
         for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama", "yeni_nesil", "ornek_istek",
-                  "kanal_dogrulama"):
+                  "kanal_dogrulama", "laptop_saniye"):
             butce.setdefault(a, 0)
         butce.setdefault("populer_oyunlar", [])
         butce.setdefault("gpu_dagilim", {})
@@ -2391,6 +2413,8 @@ def calistir(adet=3, sure_dk=None):
         s = cpu_video_oku(gem, p, kanal_id, bugun, esl) if kanal_tur == "cpu" else video_oku(gem, p, kanal_id, bugun)
         harcanan_sn = gem.gonderilen - once
         butce["saniye"] += harcanan_sn
+        if kanal_tur != "cpu" and laptop_plani_mi(p):
+            butce["laptop_saniye"] += harcanan_sn
         butce["istek"] += gem.istek - once_istek
         if kanal_id in KANAL_MODELLER:
             butce["kanal_istek"][kanal_id] = butce["kanal_istek"].get(kanal_id, 0) + gem.istek - once_istek
@@ -2465,7 +2489,15 @@ def calistir(adet=3, sure_dk=None):
     # P) Popüler kota: günün en az POPULER_EN_AZ isteği havuz oyunlarına; her pencere önce bunu doldurur.
     # Aday oyun için önce kanalların son 50 videosunda (playlistItems + videos.list, kanal başına 2 birim, pencere
     # başına bir kez) eşleşme aranır; yoksa search.list (100 birim) önce onaylı, sonra kontrol kanallarında.
-    if butce["populer"] < POPULER_EN_AZ:
+    # Öncelikli (ölçümsüz popüler) oyunlar başta gelir ve onlar için kota POPULER_EN_FAZLA'ya kadar sürer.
+    kabul_sayisi = {}
+    for k in olcumler:
+        if kabul_edilen(k, set(onayli_kanallar())):
+            kabul_sayisi[k["oyun_id"]] = kabul_sayisi.get(k["oyun_id"], 0) + 1
+    katsayili = {o["id"] for o in oyunlar_listesi if "id" in o and (
+        o.get("k") is not None or (isinstance(o.get("kalibrasyon"), dict) and o["kalibrasyon"].get("k") is not None))}
+    oncelikli = oncelikli_oyunlar(kabul_sayisi, katsayili)
+    if butce["populer"] < (POPULER_EN_FAZLA if oncelikli else POPULER_EN_AZ):
         olcum_sayisi = {}
         for k in olcumler:
             if k.get("tur") != "cpu" and k.get("oyun_id") is not None:
@@ -2509,8 +2541,8 @@ def calistir(adet=3, sure_dk=None):
             return ([a for a in adaylar if not (dolu and yeni_nesil_mi(a[0]))],
                     [a for a in adaylar if dolu and yeni_nesil_mi(a[0])])
 
-        for o in populer_sirasi(havuz, olcum_sayisi, pop_depo, bugun):
-            if butce["populer"] >= POPULER_EN_AZ or durum["dur"]:
+        for o in populer_sirasi(havuz, olcum_sayisi, pop_depo, bugun, None, oncelikli):
+            if butce["populer"] >= (POPULER_EN_FAZLA if o["id"] in oncelikli else POPULER_EN_AZ) or durum["dur"]:
                 break
             # 1) bütün kanalların son 50 videosu (ucuz): aynı oyunun adayları arasında yüksek ağırlıklı kart önce
             adaylar, bekleyen = sec([(pl, kanal_id, ki, n) for ki, kanal_id in enumerate(kanal_sirasi)
@@ -2597,19 +2629,31 @@ def calistir(adet=3, sure_dk=None):
         if k.get("tur") != "cpu" and k.get("durum") in ("otomatik", "onayli"):
             kanal_uclu.setdefault(k.get("kanal"), set()).add(uclu(k))
     adaylar, dogrulama_adaylari = [], []
+    # Onaylı ama az çakışmayla onaylanmış kanal (Tech Imperium): çakışma sayısı CAKISMA_HEDEF olana kadar 2a'ya da girer
+    kanal_ayar = (_oku(AYAR_DOSYA, {}) or {}).get("kanallar") or {}
+    cakismasi_az = {k for k in onayli if k != TK.REFERANS_KANAL and k not in KANAL_LAPTOP
+                    and not (kanal_ayar.get(k) or {}).get("elle")
+                    and ((kanal_ayar.get(k) or {}).get("cakisma") or 0) < CAKISMA_HEDEF}
     gpu_kanallari = [k for k in KANALLAR if KANAL_TUR.get(k, "gpu") != "cpu" and k not in OKUMASI_DURDURULAN]
     for kanal_id in gpu_kanallari:
         for sayfa_no, sayfa in enumerate(yt.yuklemeler(kanal_id)):
             ids = [i for i in sayfa if i not in islenen and i not in kalici and i not in denenen]
             for v in yt.detaylar(ids):
                 plan = planla(v, kanal_id, "gpu", istek_ac=sayfa_no < ISTEK_SAYFA)
-                if plan:
-                    (adaylar if kanal_id in onayli else dogrulama_adaylari).append((plan[0], plan[1], kanal_id))
+                if plan and kanal_id in onayli:
+                    adaylar.append((plan[0], plan[1], kanal_id))
+                if plan and (kanal_id not in onayli or kanal_id in cakismasi_az):
+                    dogrulama_adaylari.append((plan[0], plan[1], kanal_id))
+
+    kart_sayisi = {}
+    for k in kabul:
+        kart_sayisi[k["gpu"]] = kart_sayisi.get(k["gpu"], 0) + 1
 
     def yeni_olcumleri_say(once_sayi):
         for k in yeni[once_sayi:]:
             kanal_uclu.setdefault(k.get("kanal"), set()).add(uclu(k))
             if kabul_edilen(k, onayli):
+                kart_sayisi[k["gpu"]] = kart_sayisi.get(k["gpu"], 0) + 1
                 gorulen.add(uclu(k))
                 olcum_sayisi[k["oyun_id"]] = olcum_sayisi.get(k["oyun_id"], 0) + 1
 
@@ -2685,12 +2729,26 @@ def calistir(adet=3, sure_dk=None):
                 if durum["okunan"] == once_okunan:
                     sirali[kanal_id].insert(0, (q, link, okunan_kanal))
 
-    # 2b) Onaylı kanallar: sıra her okumadan sonra yeniden hesaplanır (bir oyun okununca aynı oyunun diğer videoları
+    # 2b) Laptop payı: günlük sürenin LAPTOP_GUNLUK_SANIYE'si dolana kadar önce laptop kartlı videolar (az ölçülen kart
+    #     önce); laptop videosu kalmazsa süre masaüstüne kalır.
+    #     Onaylı kanallar: sıra her okumadan sonra yeniden hesaplanır (bir oyun okununca aynı oyunun diğer videoları
     #     geriye düşer); oyun + kart + ayarı ölçülmüş bölümler çıkarılır, hiç bölüm kalmayan video işlenmiş sayılır.
     kalan = list(adaylar)
     kapsam_okunan = 0
+
+    def kapsam_sirasi(j):
+        return kapsam_anahtari(kalan[j][0], olcum_sayisi, oyun_sira, kalibreli, oncelikli)
+
+    laptop_bitti = set()     # bu çalıştırmada laptop payında denenen videolar (kanal payı dolmuş olabilir)
     while kalan and not durum["dur"]:
-        i = min(range(len(kalan)), key=lambda j: kapsam_anahtari(kalan[j][0], olcum_sayisi, oyun_sira, kalibreli))
+        laptoplar = ([j for j, x in enumerate(kalan) if laptop_plani_mi(x[0]) and x[0]["vid"] not in laptop_bitti]
+                     if butce["laptop_saniye"] < LAPTOP_GUNLUK_SANIYE else [])
+        if laptoplar:
+            i = min(laptoplar, key=lambda j: (min(kart_sayisi.get(k, 0) for k in plan_kartlari(kalan[j][0])),
+                                              kapsam_sirasi(j)))
+            laptop_bitti.add(kalan[i][0]["vid"])
+        else:
+            i = min(range(len(kalan)), key=kapsam_sirasi)
         p, link, kanal_id = kalan.pop(i)
         p = yeni_bolumler(p, gorulen | kanal_uclu.get(kanal_id, set()))
         if not p["gruplar"]:
@@ -2794,6 +2852,8 @@ def calistir(adet=3, sure_dk=None):
     rapor += ["", f"Kapsam sırası: bu pencerede {kapsam_okunan} video (onaylı kanallar), kanal doğrulaması için "
                   f"{dogrulama_okunan} video (bugün {butce['kanal_dogrulama']}/{KANAL_DOGRULAMA_GUNLUK} istek) · "
                   f"bekleyen okunacak video: {butce['bekleyen']}",
+              "", f"Laptop payı: bugün {butce['laptop_saniye'] // 60}/{LAPTOP_GUNLUK_SANIYE // 60} dk · öncelikli "
+                  f"ölçümsüz oyun: {len(oncelikli)}",
               "", f"Örneklem kontrolü ({', '.join(KONTROL_MODELLERI)}; fark >%{round(ORNEK_FARK * 100)} -> kontrol): "
                   f"bu pencerede {ornek['istek']} istek, tutan {ornek['tuttu']}, tutmayan {ornek['tutmadi']}, "
                   f"okunamayan {ornek['okunamadi']} · bekleyen {sum(k.get('ornek') == 'bekliyor' for k in olcumler)}"
