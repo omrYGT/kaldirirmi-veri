@@ -15,6 +15,21 @@
   "yakinlik": 1.214
  },
  {
+  "ayar": "orta",
+  "bas": 202,
+  "cihaz": 3,
+  "cpu": "Intel Core i9-10900K",
+  "fps": 137.0,
+  "gpu": "RX 6900 XT",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.709,
+  "oyun_id": 1091500,
+  "ram": 16.0,
+  "video": "M4P9kuC9qmA",
+  "yakinlik": 1.709
+ },
+ {
   "ayar": "dusuk",
   "bas": 421,
   "cihaz": 3,
@@ -86,6 +101,21 @@
   "ram": 16.0,
   "video": "0k34WJ21mzw",
   "yakinlik": 0.904
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 784,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5950X",
+  "fps": 307.0,
+  "gpu": "RTX 3080 12GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.195,
+  "oyun_id": 1238810,
+  "ram": 16.0,
+  "video": "DIqdXkjMUMU",
+  "yakinlik": 1.195
  },
  {
   "ayar": "dusuk",
