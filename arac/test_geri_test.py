@@ -86,12 +86,28 @@ class KalibrasyonAyni(Ortak):
                          [(g["oyun_id"], g["gpu"], g["ayar"], g["fps"]) for g in gruplar])
         parcalar = {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()),
                     "eskiAdlar": self.veri.eski}
-        uretim = TK.katsayilari_hesapla(gruplar, self.oyunlar, parcalar, self.veri.elle)
+        oyunlar = TK.surumleri_kur(gruplar, self.oyunlar, parcalar, self.veri.elle)
+        uretim = TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, self.veri.elle)
         self.assertTrue(uretim)
         ks, kcs = G.katsayilar_ve_tavanlar(self.veri, kaynak)
         self.assertEqual(ks, {int(a): v["k"] for a, v in uretim.items()})
         self.assertEqual(kcs, {int(a): v["kc"] for a, v in uretim.items() if "kc" in v})
         self.assertEqual(G.katsayilar(self.veri, kaynak), ks)
+
+    def test_surum_satirlari_yayindakiyle_ayni(self):
+        """Minecraft sürümleri: geri testin bütün ölçümlerle kurduğu satır (ana oyunun k / kc'si + fark) ve kendi k / kc'si
+        yayındakiyle aynı."""
+        with open(os.path.join(G.KOK, "yayin", "oyunlar.json"), encoding="utf-8") as f:
+            yayin = {o["id"]: o for o in json.load(f)}
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
+        ks, kcs = G.katsayilar_ve_tavanlar(self.veri, kaynak)
+        satirlar = G.surum_kayitlari(self.veri, kaynak)
+        self.assertEqual(sorted(satirlar), [-13, -12, -11])
+        for i, o in satirlar.items():
+            self.assertEqual(o.get("ek"), yayin[i].get("ek"), i)
+            y = F._kal(yayin[i]) or yayin[i]
+            self.assertEqual((ks.get(i), kcs.get(i)), (y.get("k"), y.get("kc")), i)
+        self.assertIn(-13, ks, "shader sayfasının kendi ölçümü var")
 
     def test_yayindaki_kalibrasyon_kullanilmaz(self):
         """Yayındaki "kalibrasyon" (k, kc) bu ölçümlerle hesaplandı: Veri onu atar (sızıntı yok); yeniden hesaplanır."""
@@ -184,8 +200,8 @@ class KalibrasyonAyni(Ortak):
         parcalar = {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()),
                     "eskiAdlar": self.veri.eski}
         kilit = []
-        uretim = TK.katsayilari_hesapla(gruplar, list(veri.oyun.values()), parcalar, self.veri.elle,
-                                        kilit_sinirli=kilit)
+        oyunlar = TK.surumleri_kur(gruplar, list(veri.oyun.values()), parcalar, self.veri.elle)
+        uretim = TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, self.veri.elle, kilit_sinirli=kilit)
         self.assertGreaterEqual(len(kilit), len(kilitli))
         self.assertEqual(G.katsayilar(veri, kaynak), {int(a): v["k"] for a, v in uretim.items()})
         self.assertNotEqual(G.katsayilar(veri, kaynak), G.katsayilar(self.veri, kaynak), "kural hiçbir şeyi değiştirmedi")

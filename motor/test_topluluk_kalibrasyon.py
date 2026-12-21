@@ -401,6 +401,58 @@ class CpuSinirli(unittest.TestCase):
         self.assertEqual(kararlar, {"b@2": "coz", "c@3": "kanal", "d@4": "diger"})
 
 
+class SurumFarki(unittest.TestCase):
+    """2026-12-22: sürüm satırının (Minecraft + Shader) yayındaki "ek"i ana oyunun k / kc'sini de içerir. Kendi ölçümü
+    olunca "ek" elle yazılan farka döner; k da ona göre hesaplanmazsa ilk günle ikinci günün katsayısı farklı çıkar."""
+
+    def test_elle_yazilan_fark_kullanilir(self):
+        oyunlar = [{"id": -4, "ek": {"gpu": 0.4, "tum": 5.0}}, {"id": -13, "ek": {"gpu": 0.176, "tum": 3.912}},
+                   {"id": 5, "ek": {"gpu": 0.9}}]
+        elle = [{"appid": -4}, {"appid": -13, "temel": -4, "ek": {"gpu": 0.35}}, {"appid": 5, "ek": {"gpu": 0.7}}]
+        sonuc = TK.surum_farklari(oyunlar, elle)
+        self.assertEqual([o.get("ek") for o in sonuc], [None, {"gpu": 0.35}, {"gpu": 0.9}])
+        self.assertEqual(oyunlar[1]["ek"], {"gpu": 0.176, "tum": 3.912}, "yayındaki liste değişmez")
+
+    def test_surumun_kendi_katsayisi_ana_oyunun_ustune(self):
+        """Fark, ana oyunun k / kc'sinin üstüne kurulur; sürümün kendi ölçümü yalnız kalan sapmayı düzeltir."""
+        self.assertEqual(TK.temel_eki({"gpu": 0.35}, 2.0, 4.0), {"gpu": 0.175, "tum": 4.0})
+        self.assertEqual(TK.temel_eki({"tum": 1.4}, 1.0, 1.0), {"tum": 1.4})
+        self.assertIsNone(TK.temel_eki(None, 1.0, 1.0))
+        parcalar = {"gpu": [{"ad": "G", "puan": 50, "vram": 8}], "cpu": [{"ad": "C", "puan": 400}]}
+        oyun = {"min": {"gpu": 50, "ram": 8}}
+        oyunlar = [{"id": 1, **oyun}, {"id": 2, **oyun, "ek": {"gpu": 0.5}}]
+
+        def grup(oid, fps):
+            return {"oyun_id": oid, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": fps,
+                    "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube", "video": f"v{oid}{fps}", "bas": 0}
+        ana = [grup(1, 62 + i) for i in range(6)]
+        yeni = TK.surumleri_kur(ana + [grup(2, 40)], oyunlar, parcalar, {}, {2: 1})
+        k1 = TK.katsayilari_hesapla(ana, oyunlar, parcalar, {})["1"]["k"]
+        self.assertGreater(k1, 1.5)
+        self.assertEqual([o.get("ek") for o in yeni], [None, {"gpu": round(0.5 * k1, 3)}])
+        self.assertEqual(oyunlar[1]["ek"], {"gpu": 0.5}, "verilen liste değişmez")
+        k2 = TK.katsayilari_hesapla([grup(2, 31 * 0.5 * k1)], yeni, parcalar, {})["2"]["k"]
+        self.assertAlmostEqual(k2, 1.0, places=2, msg="ölçüm ana oyun + farkla aynıysa sürümün k'si 1")
+
+    def test_ikinci_gun_ayni_katsayi(self):
+        """calistir, yayındaki "ek" ana oyunun katsayısını içerse de içermese de aynı sonucu yazar"""
+        oyunlar = _yayin_oku("oyunlar.json")
+        k13 = []
+        for ek in ({"gpu": 0.176, "tum": 3.912}, {"gpu": 0.35}):
+            with tempfile.TemporaryDirectory() as d:
+                yeni = [{**o, "ek": ek} if o["id"] == -13 else o for o in oyunlar]
+                for ad, veri in (("oyunlar.json", yeni), ("parcalar.json", _yayin_oku("parcalar.json"))):
+                    with open(os.path.join(d, ad), "w", encoding="utf-8") as f:
+                        json.dump(veri, f)
+                yol = {a: os.path.join(d, a) for a in ("k", "cpu", "son", "kilit", "karar")}
+                TK.calistir(lambda: [], d, cikti=yol["k"], cpu_cikti=yol["cpu"], son_ozet=yol["son"],
+                            kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"])
+                with open(yol["k"], encoding="utf-8") as f:
+                    k13.append(json.load(f).get("-13"))
+        self.assertTrue(k13[0], "shader sayfasının kendi ölçümleri var")
+        self.assertEqual(k13[0], k13[1])
+
+
 class KanalDogrulama(unittest.TestCase):
     """Referans dışı kanal, zWORMz ile çapraz kontrol edilene kadar ("kontrol") k'ya girmez."""
     REF = TK.REFERANS_KANAL

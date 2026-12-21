@@ -248,15 +248,17 @@ def temel_katsayilari(out, temeller):
         ek.tum <- ek.tum x kc   (motor tum'u hem ekran kartı FPS'ine hem işlemci tavanına uygular)
         ek.gpu <- ek.gpu x k / kc
     Motorda sonuç, sürümün ana oyunun k ve kc'sini taşımasıyla aynı (ekran kartı x k x ek, işlemci tavanı x kc x ek);
-    ama sürümün kendi ölçümü yokmuş gibi görünür (rozet "tahmini", ana oyunun ölçüm sayısı taşınmaz) ve eski uygulama
-    sürümleri de "ek"i okur. Sürümün kendi k / kc'si varsa dokunulmaz."""
+    ama ana oyunun ölçüm sayısı taşınmaz (kendi ölçümü yoksa rozet "tahmini") ve eski uygulama sürümleri de "ek"i okur.
+    Sürümün kendi k / kc'si varsa (Minecraft + Shader, 22.12.2026) o da bu "ek"in üstüne hesaplanmıştır
+    (topluluk_kalibrasyon.surumleri_kur): "ek" yine ana oyunla birleştirilir.
+    Ana oyunun kc'si varsa onun k / kc'si de aynı biçimde "ek"e taşınır ("kalibrasyon" k = kc = 1, üst düzey k varsa
+    1 olur): FPS'i değişmez, ama kc'yi okumayan 0.10.3 ve öncesi de aynı FPS'i görür; yoksa orada ana oyun işlemci
+    tavanında kalıp shader'lı sürümünün altına düşerdi."""
     idler = {o['id']: o for o in out}
+    analar = {}
     for surum, temel in temeller.items():
         o, t = idler.get(surum), idler.get(temel)
         if o is None or t is None:
-            continue
-        kal_o = o.get('kalibrasyon') if isinstance(o.get('kalibrasyon'), dict) else {}
-        if o.get('k') is not None or kal_o.get('k') is not None or kal_o.get('kc') is not None:
             continue
         kal = t.get('kalibrasyon') if isinstance(t.get('kalibrasyon'), dict) else {}
         k_kal, kc_kal = kal.get('k'), kal.get('kc')
@@ -264,13 +266,21 @@ def temel_katsayilari(out, temeller):
                    and 1 <= kc_kal <= 10)
         k = float(k_kal) if gecerli else float(t.get('k') or 1.0)
         kc = float(kc_kal) if gecerli else 1.0
-        ek = o.get('ek') or {}
-        yeni = {'gpu': round(ek.get('gpu', 1.0) * k / kc, 3), 'tum': round(ek.get('tum', 1.0) * kc, 3)}
-        yeni = {a: v for a, v in yeni.items() if v != 1.0}
+        yeni = topluluk_kalibrasyon.temel_eki(o.get('ek'), k, kc)
         if yeni:
             o['ek'] = yeni
         else:
             o.pop('ek', None)
+        if gecerli:
+            analar[temel] = (k, kc)
+    for temel, (k, kc) in analar.items():
+        t = idler[temel]
+        if 'k' in t:
+            t['k'] = 1.0
+        t['kalibrasyon'] = {**t['kalibrasyon'], 'k': 1.0, 'kc': 1.0}
+        ek = topluluk_kalibrasyon.temel_eki(t.pop('ek', None), k, kc)
+        if ek:
+            t['ek'] = ek
 
 
 def main(cikti=None):
@@ -447,8 +457,12 @@ def main(cikti=None):
     temel_katsayilari(out, temeller)
 
     # 22.12.2026+: "Güven: Yüksek" kararı, yeni sürümün okuduğu guven sözlüğünde isteğe bağlı "yuksek": true
+    # Sürümlü oyun ailesi (Minecraft ve sürümleri) almaz: FPS sürüme, moda ve shader paketine göre çok değişir
     olcutler = kanit.guven_olcutleri()
+    surumlu = set(temeller) | set(temeller.values())
     for o in out:
+        if o['id'] in surumlu:
+            continue
         gv = (o.get('kalibrasyon') or {}).get('guven') or o.get('guven')
         if gv and kanit.yuksek_guven(gv['olcum'], olcutler.get(str(o['id']))):
             gv['yuksek'] = True

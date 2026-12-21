@@ -86,6 +86,7 @@ HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 YT_AYAR = os.path.join(KOK, "data", "youtube", "ayar.json")
 KARARLAR = os.path.join(KOK, "data", "kalibrasyon_kararlari.json")
+ELLE_OYUNLAR = os.path.join(KOK, "data", "elle_oyunlar.json")
 YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
 EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
 MAKS_GRUP_AGIRLIK = 10       # tek bir anonim kullanıcı grubunun alabileceği en yüksek ağırlık
@@ -607,6 +608,55 @@ def son_gruplar(son_ozet=SON_OZET, cikti=CIKTI):
     return None, "son bilinen kullanıcı grupları yok"
 
 
+def _elle_oyunlar():
+    with open(ELLE_OYUNLAR, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def surum_temelleri():
+    """{sürüm id: ana oyun id} (data/elle_oyunlar.json "temel"; ör. Minecraft + Shader -> Minecraft)"""
+    return {e["appid"]: e["temel"] for e in _elle_oyunlar() if e.get("temel") is not None}
+
+
+def temel_eki(ek, k, kc):
+    """Sürümün elle yazılan farkı ("ek") + ana oyunun k / kc'si -> sürüm satırının yayındaki "ek"i ya da None:
+    ek.tum x kc (motor tum'u hem ekran kartı FPS'ine hem işlemci tavanına uygular), ek.gpu x k / kc."""
+    ek = ek or {}
+    yeni = {"gpu": round(ek.get("gpu", 1.0) * k / kc, 3), "tum": round(ek.get("tum", 1.0) * kc, 3)}
+    return {a: v for a, v in yeni.items() if v != 1.0} or None
+
+
+def surumleri_kur(gruplar, oyunlar, parcalar, elle, temeller=None, onceki=None):
+    """Sürüm satırlarının "ek"i (elle yazılan fark) ana oyunun bu gruplarla hesaplanan k / kc'siyle birleştirilmiş oyun
+    listesi (temel_eki; yayındaki satırla aynı). Sürümün kendi ölçümleri buna göre değerlendirilir: katsayısı yalnız
+    ana oyun + farktan kalan sapmayı düzeltir. Verilen liste değişmez."""
+    temeller = surum_temelleri() if temeller is None else temeller
+    analar = {str(a) for a in temeller.values()}
+    ana = katsayilari_hesapla([s for s in gruplar if str(s.get("oyun_id")) in analar], oyunlar, parcalar, elle,
+                              harita_tablosu(), onceki=onceki)
+    sonuc = []
+    for o in oyunlar:
+        if o["id"] in temeller:
+            a = str(temeller[o["id"]])
+            v = ana.get(a) or {}
+            ek = temel_eki(o.get("ek"), float(v.get("k") or elle.get(a) or 1.0), float(v.get("kc") or 1.0))
+            o = {**{x: y for x, y in o.items() if x != "ek"}, **({"ek": ek} if ek else {})}
+        sonuc.append(o)
+    return sonuc
+
+
+def surum_farklari(oyunlar, elle_oyunlar=None):
+    """Sürüm satırlarında ve ana oyunlarında yayındaki "ek" yerine elle yazılan fark (ana oyunda genelde yok).
+    Yayındaki "ek" ana oyunun k / kc'sini de içerir (temel_eki); hesap her gün yalnız farktan başlar, yoksa ana oyunun katsayısı üst üste binerdi. Verilen liste
+    değişmez."""
+    if elle_oyunlar is None:
+        elle_oyunlar = _elle_oyunlar()
+    aile = {i for e in elle_oyunlar if e.get("temel") is not None for i in (e["appid"], e["temel"])}
+    fark = {i: next((e.get("ek") for e in elle_oyunlar if e["appid"] == i), None) for i in aile}
+    return [{**{a: v for a, v in o.items() if a != "ek"}, **({"ek": fark[o["id"]]} if fark[o["id"]] else {})}
+            if o["id"] in fark else o for o in oyunlar]
+
+
 def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_ozet=SON_OZET, bugun=None,
              kilit_cikti=KILIT_SINIRLI, kararlar_cikti=KARARLAR):
     """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür.
@@ -636,7 +686,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
     yt = youtube_gruplari(kararlar=kararlar, cpu_taninmayan=cpu_taninmayan)
     gruplar = gruplar + yt
     with open(os.path.join(yayin_klasoru, "oyunlar.json"), encoding="utf-8") as f:
-        oyunlar = json.load(f)
+        oyunlar = surum_farklari(json.load(f))
     with open(os.path.join(yayin_klasoru, "parcalar.json"), encoding="utf-8") as f:
         parcalar = json.load(f)
     elle = json.load(open(ELLE, encoding="utf-8")) if os.path.exists(ELLE) else {}
@@ -644,6 +694,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
         onceki_katsayilar = json.load(open(cikti, encoding="utf-8")) if os.path.exists(cikti) else {}
     except (OSError, ValueError):
         onceki_katsayilar = {}
+    oyunlar = surumleri_kur(gruplar, oyunlar, parcalar, elle, onceki=onceki_katsayilar)
     cpu_sinirli, kilit_sinirli = [], []
     sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), cpu_sinirli,
                                 onceki=onceki_katsayilar, kilit_sinirli=kilit_sinirli, kararlar=kararlar)

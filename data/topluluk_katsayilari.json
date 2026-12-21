@@ -14,6 +14,13 @@
   "kullanici": 0,
   "youtube": 4
  },
+ "-13": {
+  "cihaz": 15,
+  "grup": 5,
+  "k": 2.08,
+  "kullanici": 0,
+  "youtube": 5
+ },
  "-3": {
   "cihaz": 165,
   "eski": {
@@ -30,19 +37,13 @@
   "youtube": 55
  },
  "-4": {
-  "cihaz": 21,
-  "eski": {
-   "cihaz": 9,
-   "grup": 3,
-   "k": 1.855,
-   "kullanici": 0,
-   "youtube": 3
-  },
-  "grup": 7,
-  "k": 1.963,
-  "kc": 3.912,
+  "cihaz": 3,
+  "eski": null,
+  "grup": 1,
+  "k": 2.186,
+  "kc": 5.0,
   "kullanici": 0,
-  "youtube": 7
+  "youtube": 1
  },
  "1030300": {
   "cihaz": 3,

@@ -9,6 +9,7 @@ import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 import urllib.parse
 from unittest import mock
 
@@ -181,17 +182,20 @@ class TemelSurum(unittest.TestCase):
     def test_k_ve_kc_eke_eklenir(self):
         out = [{"id": -4, "k": 1.5, "kalibrasyon": {"k": 2.0, "kc": 4.0}},
                {"id": -11, "ek": {"tum": 2.2}}, {"id": -13, "ek": {"gpu": 0.35}},
-               {"id": -14, "ek": {"tum": 1.4}, "k": 1.1},   # kendi ölçümü var: dokunulmaz
+               {"id": -14, "ek": {"tum": 1.4}, "k": 1.1},   # kendi ölçümü de var: fark yine ana oyunun üstüne
                {"id": -15, "kalibrasyon": {"kanit": []}}]    # yalnız test listesi: ölçüm sayılmaz
         uygulama_verisi.temel_katsayilari(out, {-11: -4, -13: -4, -14: -4, -15: -4, -16: -4, -17: -99})
         o = {x["id"]: x for x in out}
         self.assertEqual(o[-11]["ek"], {"gpu": 0.5, "tum": 8.8})
         self.assertEqual(o[-13]["ek"], {"gpu": 0.175, "tum": 4.0})
-        self.assertEqual(o[-14]["ek"], {"tum": 1.4})
+        self.assertEqual((o[-14]["ek"], o[-14]["k"]), ({"gpu": 0.5, "tum": 5.6}, 1.1))
         self.assertEqual(o[-15]["ek"], {"gpu": 0.5, "tum": 4.0})
         for x in out[1:]:
             self.assertNotIn("kc", x)
             self.assertNotIn("guven", x)
+        # Ana oyunun kc'si de "ek"e taşınır (kc'yi okumayan 0.10.3 ve öncesi aynı FPS'i görsün, sıra bozulmasın)
+        self.assertEqual(o[-4], {"id": -4, "k": 1.0, "ek": {"gpu": 0.5, "tum": 4.0},
+                                 "kalibrasyon": {"k": 1.0, "kc": 1.0}})
 
     def test_gecersiz_kalibrasyonda_ust_k_kc_yok(self):
         out = [{"id": 1, "k": 1.5, "kalibrasyon": {"k": 2.0, "kc": 0.5}}, {"id": 2, "ek": {"tum": 2.0}},
@@ -205,15 +209,12 @@ class TemelSurum(unittest.TestCase):
         self.assertEqual(sorted(o["appid"] for o in elle if o.get("temel") == -4), [-13, -12, -11])
 
     def test_minecraft_sirasi_ve_rozet(self):
-        """1.8.9 > 1.12-1.17 > güncel > Shader (her PC'de); sürümler "tahmini" (ana oyunun ölçüm sayısı taşınmaz)"""
+        """1.8.9 > 1.12-1.17 > güncel > Shader (her PC'de); ana oyunun ölçüm sayısı sürüme taşınmaz"""
         F = self._site()
         yayin = {o["id"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json"))}
         elle = {o["appid"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))}
-        out = [dict(yayin[-4])]
-        for i in (-11, -12, -13):   # yayındaki hâli zaten eklenmiş olabilir: elle yazılan farktan başla
-            out.append({**{a: v for a, v in yayin[i].items() if a != "ek"}, "ek": elle[i]["ek"]})
-        uygulama_verisi.temel_katsayilari(out, {i: elle[i]["temel"] for i in (-11, -12, -13)})
-        o = {x["id"]: x for x in out}
+        self.assertEqual({elle[i]["temel"] for i in (-11, -12, -13)}, {-4})
+        o = {i: yayin[i] for i in (-4, -11, -12, -13)}
         parcalar = oku(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"))
         gpu = {p["ad"]: p for p in parcalar["gpu"]}
         cpu = {p["ad"]: p for p in parcalar["cpu"]}
@@ -221,6 +222,17 @@ class TemelSurum(unittest.TestCase):
                  F.pc_olustur(gpu["RTX 3060 12GB"], cpu["AMD Ryzen 5 5600"]),
                  F.pc_olustur(gpu["GTX 1650"], cpu["Intel Core i5-9400F"]),
                  F.pc_olustur(gpu["RTX 4070"], cpu["AMD Ryzen 7 7800X3D"])]
+        # Sıra her kart + işlemci birleşiminde, yayındaki satırlarla da korunur (999 FPS sınırında eşit olabilir);
+        # "kalibrasyon"u okumayan 0.10.3 ve öncesinde de.
+        eski = {i: {a: v for a, v in yayin[i].items() if a != "kalibrasyon"} for i in (-11, -12, -4, -13)}
+        for surum, satirlar in (("yeni", yayin), ("0.10.3", eski)):
+            for g in parcalar["gpu"][::9]:
+                for c in parcalar["cpu"][::23]:
+                    for coz in (1080, 1440):
+                        fps = [F.tahmin(satirlar[i], F.pc_olustur(g, c), "yuksek", coz)[0]
+                               for i in (-11, -12, -4, -13)]
+                        self.assertEqual(fps, sorted(fps, reverse=True),
+                                         f"{surum}: {g['ad']} + {c['ad']} {coz}p: {fps}")
         for pc in pcler:
             for ayar in F.AYAR_SIRA:
                 fps = [F.tahmin(o[i], pc, ayar)[0] for i in (-11, -12, -4, -13)]
@@ -228,9 +240,30 @@ class TemelSurum(unittest.TestCase):
                 self.assertGreater(fps[0], fps[1], f"{pc} {ayar}: {fps}")
                 self.assertGreater(fps[2], fps[3], f"{pc} {ayar}: {fps}")
         self.assertNotEqual(F.kaynak_durumu(o[-4])["tur"], "gereksinim")
-        for i in (-11, -12, -13):
+        for i in (-11, -12, -13):   # kendi ölçümü olan sürüm (2026-12-22: shader'lı testler -13'te) kendi sayısını gösterir
             d = F.kaynak_durumu(o[i])
-            self.assertEqual((d["tur"], d["toplam"]), ("gereksinim", 0), i)
+            kendi = ((F._kal(yayin[i]) or yayin[i]).get("guven") or {}).get("olcum", 0)
+            self.assertEqual((d["tur"] == "gereksinim", d["toplam"]), (kendi == 0, kendi), i)
+
+
+    def test_minecraft_sayfalari_yuksek_guven_almaz(self):
+        """Sürümlü oyun ailesi (ana oyun + sürümleri) ölçütler geçse de "Güven: Yüksek" almaz: FPS sürüme, moda ve
+        shader paketine göre çok değişir."""
+        yayin = {o["id"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json"))}
+        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), \
+                unittest.mock.patch.object(kanit, "guven_olcutleri", lambda *a: {str(i): {"hata": 1.0, "video": 9}
+                                                                                 for i in yayin}), \
+                unittest.mock.patch.object(kanit, "YUKSEK_OLCUM", 1):
+            uygulama_verisi.main(g)
+            uretilen = {o["id"]: o for o in oku(os.path.join(g, "oyunlar.json"))}
+
+        def yuksek(o):
+            return bool((o.get("guven") or {}).get("yuksek") or
+                        ((o.get("kalibrasyon") or {}).get("guven") or {}).get("yuksek"))
+        self.assertTrue(yuksek(uretilen[1091500]), "ölçüt sahtesi çalışıyor")
+        for i in (-4, -11, -12, -13):
+            self.assertFalse(yuksek(uretilen[i]), i)
+            self.assertFalse(yuksek(yayin[i]), i)
 
 
 class AralikVeLow(unittest.TestCase):
@@ -603,7 +636,8 @@ class YayinDosyalari(unittest.TestCase):
         for o in self.oyunlar:
             kal = o.get("kalibrasyon") or {}
             etkin = kal.get("guven") or o.get("guven") or {}
-            bekle = kanit.yuksek_guven(etkin.get("olcum"), olcut.get(str(o["id"])))
+            bekle = (kanit.yuksek_guven(etkin.get("olcum"), olcut.get(str(o["id"])))
+                     and o["id"] not in (-4, -11, -12, -13))   # sürümlü oyun ailesi almaz
             self.assertEqual(etkin.get("yuksek"), True if bekle else None, o["ad"])
             if kal.get("guven"):
                 self.assertNotIn("yuksek", o.get("guven") or {}, o["ad"])
@@ -708,13 +742,17 @@ class YayinDosyalari(unittest.TestCase):
                 self.assertTrue(kal is None or set(kal) == {"kanit"}, o["ad"])
                 continue
             t = tavanli[str(o["id"])]
-            self.assertEqual((kal["k"], kal["kc"]), (t["k"], t["kc"]), o["ad"])
-            self.assertTrue(kal["k"] > 0 and 1 < kal["kc"] <= 10, o["ad"])
+            if o["id"] == -4:    # sürümlü ana oyun (Minecraft): k / kc bütün sürümlerin okuduğu "ek"te
+                self.assertEqual((kal["k"], kal["kc"], o.get("k", 1.0)), (1.0, 1.0, 1.0))
+                self.assertEqual(o["ek"], topluluk_kalibrasyon.temel_eki(None, t["k"], t["kc"]))
+            else:
+                self.assertEqual((kal["k"], kal["kc"]), (t["k"], t["kc"]), o["ad"])
+                self.assertTrue(kal["k"] > 0 and 1 < kal["kc"] <= 10, o["ad"])
             g = kal["guven"]
             self.assertEqual((g["kullanici"], g["youtube"]), (t["kullanici"], t["youtube"]), o["ad"])
             self.assertEqual(g["olcum"], g["kullanici"] + g["youtube"] + (1 if g["elle"] else 0), o["ad"])
             self.assertTrue(0 < kal["aralik"] < 1, o["ad"])
-            if str(o["id"]) in katsayilar:
+            if str(o["id"]) in katsayilar and o["id"] != -4:
                 self.assertEqual(o.get("k"), katsayilar[str(o["id"])], o["ad"])
             for h in kal.get("haritalar", {}):
                 self.assertIn(h, {x["id"] for x in o.get("haritalar", [])}, o["ad"])

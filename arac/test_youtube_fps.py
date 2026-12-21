@@ -2208,6 +2208,71 @@ class Etiketler(unittest.TestCase):
         self.assertEqual(self.ozet("1080p High / DLAA (DLSS4.5)"), ("kapali", "dlaa", True), "sürüm notu ölçekleme değil")
 
 
+class MinecraftShader(unittest.TestCase):
+    """2026-12-22: "High 1080p Sildurs Extreme" ultra sanılıyor, shader'lı ölçüm shader'sız sayfaya yazılıyordu."""
+
+    def test_paket_adi_ayar_sanilmaz(self):
+        for metin, ayar in (("High 1080p Sildurs Extreme", "yuksek"), ("1080p High / Chocapic13 V6 Extreme", "yuksek"),
+                            ("1080p HIgh / Sildurs* Vibrant Extreme", "yuksek"), ("High 1080p BSL shaders", "yuksek"),
+                            ("1080p High / BSL_v10.0", "yuksek"), ("1080p Low / BSL High", "dusuk"),
+                            ("BSL High 1080p Ultra", "ultra"), ("1080p High / MakeUp UltraFast-9.3h", "yuksek"),
+                            ("1080p High / Complementary Reimagined_r5.6.1", "yuksek")):
+            e = Y.bolum_etiketi(metin, shader=True)
+            self.assertEqual((e["ayar"], e["shader"]), (ayar, True), metin)
+        for metin in ("1080p Sildurs Extreme", "1080p / Chocapic13 V6 High", "1080p BSL shaders"):
+            self.assertIsNone(Y.bolum_etiketi(metin, shader=True), "oyunun ayarı yazmıyor: " + metin)
+        for metin in ("1080p High", "1.16.5 / 1080p High", "1080p High / Vanilla", "High 1080p 18 chunks"):
+            e = Y.bolum_etiketi(metin, shader=True)
+            self.assertEqual((e["ayar"], e["shader"]), ("yuksek", False), metin)
+        self.assertTrue(Y.bolum_etiketi("1080p High / Sildurs Extreme VL / 60 FPS cap", shader=True)["degisik"])
+        self.assertTrue(Y.bolum_etiketi("High 1080p Complementary shaders, Quadral Textures", shader=True)["degisik"])
+        self.assertTrue(Y.bolum_etiketi("1080p High / SEUS PTGI E12 (PATH TRACING)", shader=True)["rt"])
+
+    def test_baska_oyunda_etiket_degismez(self):
+        self.assertEqual(Y.bolum_etiketi("1080p Extreme")["ayar"], "ultra")
+        self.assertNotIn("shader", Y.bolum_etiketi("1080p Photon Extreme"))
+
+    def plan(self, baslik_oyunu):
+        esl = mock.Mock()
+        esl.gpu_basliktan.return_value, esl.oyun_basliktan.return_value = "RX 6600", baslik_oyunu
+        esl.cpu_bul.return_value = "AMD Ryzen 9 5900X"
+        v = {"id": "v", "contentDetails": {"duration": "PT10M"}, "snippet": {"title": "x", "description": "\n".join(
+            ["0:00 Intro", "0:28 1080p High", "3:00 1080p High / BSL shaders", "5:00 1080p High / Sildurs Extreme",
+             "7:00 1080p Chocapic Extreme"])}}
+        return Y.video_plani(v, "UCYcVUqtQ0Bjl_h9qyWu969Q", esl, set())
+
+    def test_bolum_kendi_sayfasina_yazilir(self):
+        for baslik_oyunu, duz in ((-4, -4), (-13, -4), (-12, -12), (-11, -11)):
+            p = self.plan(baslik_oyunu)
+            self.assertEqual([(b["bas"], b["oyun_id"], b["ayar"]) for b in p["uygun"]],
+                             [(28, duz, "yuksek"), (180, -13, "yuksek"), (300, -13, "yuksek")])
+            gem = mock.Mock(model="m", hafif="h", son_model="m")
+            gem.oku.return_value = {"bolumler": [{"bolum": i, "okumalar": [{"t": 1, "fps": f}] * 5}
+                                                 for i, f in enumerate((592, 180, 146))]}
+            s = Y.video_oku(gem, p, "UCYcVUqtQ0Bjl_h9qyWu969Q", "2026-12-22")
+            self.assertEqual([(k["oyun_id"], k["fps"]) for k in s["kayitlar"]], [(duz, 592), (-13, 180), (-13, 146)])
+        self.assertNotIn("oyun_id", self.plan(730)["uygun"][0])
+
+    def test_shaderli_ve_shadersiz_ayni_ayar_ikisi_de_kalir(self):
+        def k(bas, oyun, fps, ayar="yuksek"):
+            return {"video": "v", "bas": bas, "oyun_id": oyun, "cozunurluk": 1080, "ayar": ayar, "olcekleme": "kapali",
+                    "olcekleyici": None, "fg": False, "rt": False, "dlss5": False, "fps": fps, "durum": "otomatik"}
+        ks = [k(1, -4, 683), k(2, -13, 114), k(3, -13, 100)]
+        self.assertEqual([x["bas"] for x in Y.tekillestir(ks)], [1, 2])
+        ks = [k(1, -4, 683), k(2, -13, 114, "dusuk")]
+        Y.sira_kontrol(ks)
+        self.assertEqual({x["durum"] for x in ks}, {"otomatik"}, "ayrı sayfaların ayar sırası karşılaştırılmaz")
+
+    def test_gercek_olcumler_dogru_sayfada(self):
+        with open(os.path.join(Y.KLASOR, "olcumler.json"), encoding="utf-8") as f:
+            d = {(k["video"], k["bas"]): (k["oyun_id"], k["ayar"]) for k in json.load(f)}
+        for a in (("J8YM0oMiF5o", 1226), ("6JdLONjyeC4", 1665), ("ynXgLszi8rY", 742), ("iNoLPCOTbKk", 795),
+                  ("eHW2Iru_YjU", 1037), ("5bJpUNQzVtY", 199), ("8mfs0D1DqiY", 441), ("xMXdS3s3hO8", 1127)):
+            self.assertEqual(d.get(a), (-13, "yuksek"), a)
+        for a in (("8mfs0D1DqiY", 28), ("sT9Xoo25d3Q", 44), ("xMXdS3s3hO8", 52), ("6JdLONjyeC4", 426)):
+            self.assertEqual(d.get(a), (-4, "yuksek"), a)
+
+
 class KenarYumusatma(unittest.TestCase):
     def test_etiket(self):
         beklenen = {

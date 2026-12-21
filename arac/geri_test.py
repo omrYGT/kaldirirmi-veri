@@ -156,11 +156,13 @@ def tahmin(o, pc, ayar="yuksek", coz=1080, P=VARSAYILAN):
 # ------------------------------------------------------------------ veri
 class Veri:
     def __init__(self, olcumler=None, oyunlar=None, parcalar=None, elle=None):
+        self.temel = TK.surum_temelleri()      # {sürüm id: ana oyun id}; sürümün "ek"i burada yalnız elle yazılan fark
         def oku(yol):
             with open(yol, encoding="utf-8") as f:
                 return json.load(f)
         self.olcumler = olcumler if olcumler is not None else oku(OLCUMLER)
-        oyunlar = oyunlar if oyunlar is not None else oku(os.path.join(KOK, "yayin", "oyunlar.json"))
+        if oyunlar is None:   # sürüm satırlarının (Minecraft + Shader) "ek"i kalibrasyondaki gibi elle yazılan fark
+            oyunlar = TK.surum_farklari(oku(os.path.join(KOK, "yayin", "oyunlar.json")))
         parcalar = parcalar if parcalar is not None else oku(os.path.join(KOK, "yayin", "parcalar.json"))
         self.elle = elle if elle is not None else (oku(TK.ELLE) if os.path.exists(TK.ELLE) else {})
         # yayindaki "kalibrasyon" (kc'li oyunun k / kc'si) bu ölçümlerle hesaplandı: sızıntı olmasın diye atılır
@@ -266,6 +268,20 @@ def olcum_tavani(o, pc, ayar, coz, P=VARSAYILAN):
     return None if math.isinf(tavan) or tavan <= 0 else tavan
 
 
+def surum_kayitlari(veri, kaynak, P=VARSAYILAN):
+    """{sürüm id: satır}: sürümün farkı ("ek"), ana oyunun yalnız bu kaynakla hesaplanan k / kc'siyle birleştirilmiş
+    (topluluk_kalibrasyon.surumleri_kur'un aynısı)."""
+    analar = set(veri.temel.values())
+    ks, kcs = katsayilar_ve_tavanlar(veri, [k for k in kaynak if k["oyun_id"] in analar], P)
+    sonuc = {}
+    for i, ana in veri.temel.items():
+        o = veri.oyun.get(i)
+        if o:
+            k = ks.get(ana) or veri.elle.get(str(ana)) or 1.0
+            sonuc[i] = {**o, "ek": TK.temel_eki(o.get("ek"), float(k), float(kcs.get(ana) or 1.0))}
+    return sonuc
+
+
 def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
     """topluluk_kalibrasyon.katsayilari_hesapla'nın (sadece YouTube grupları) parametreli motorla aynısı, iki geçiş:
     1) oyun başına işlemci tavanı katsayısı kc (ölçüm katsayısız tavanı aşıyor ve oranı makulse en büyük
@@ -278,8 +294,9 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
     alt, ust = P.get("ksinir", TK.SINIR)
     eski_kural = P.get("cpu_kural") == "tahmin"
     toplam, adaylar, kc_ham = {}, [], {}
+    surumler = surum_kayitlari(veri, kaynak, P) if any(k["oyun_id"] in veri.temel for k in kaynak) else {}
     for k in kaynak:
-        o = veri.oyun.get(k["oyun_id"])
+        o = surumler.get(k["oyun_id"]) or veri.oyun.get(k["oyun_id"])
         g, c = veri.parca(veri.gpu, k["gpu"]), veri.parca(veri.cpu, k["cpu"])
         fps = float(k["fps"])
         if not o or not g or not c or fps <= 0:
@@ -340,6 +357,17 @@ def oyun_katsayisi(veri, kaynak, s, mod, P, onbellek):
     return (k if k is not None else veri.elle.get(str(s["oyun_id"]))), kcs.get(s["oyun_id"])
 
 
+def oyun_satiri(veri, kaynak, s, mod, P, onbellek):
+    """Ölçüm s'nin oyun satırı. Sürüm satırında (Minecraft + Shader) ana oyunun k / kc'si de eklidir; ölçümün videosu
+    ana oyunun hesabına hiçbir modda girmez (aynı videoda iki sayfanın da bölümü olabilir)."""
+    if mod == "yok" or s["oyun_id"] not in veri.temel:
+        return s["o"]
+    anahtar = ("satir", s["video"])
+    if anahtar not in onbellek:
+        onbellek[anahtar] = surum_kayitlari(veri, [k for k in kaynak if k["video"] != s["video"]], P)
+    return onbellek[anahtar][s["oyun_id"]]
+
+
 def gpu_sinifi(g):
     return next(ad for ust, ad in SINIF if g["puan"] < ust)
 
@@ -349,7 +377,8 @@ def degerlendir(veri, secilen, kaynak, mod, P=VARSAYILAN):
     onbellek, satirlar = {}, []
     for s in secilen:
         k, kc = oyun_katsayisi(veri, kaynak, s, mod, P, onbellek)
-        t, sinir = tahmin(kayit(s["o"], k, kc), F.pc_olustur(s["g"], s["c"], float(s["ram"])), s["ayar"],
+        o = oyun_satiri(veri, kaynak, s, mod, P, onbellek)
+        t, sinir = tahmin(kayit(o, k, kc), F.pc_olustur(s["g"], s["c"], float(s["ram"])), s["ayar"],
                           s["coz"], P)
         satirlar.append({**s, "k": k, "kc": kc, "tahmin": t, "sinir": sinir, "hata": 100 * (t - s["fps"]) / s["fps"]})
     return satirlar
@@ -358,8 +387,8 @@ def degerlendir(veri, secilen, kaynak, mod, P=VARSAYILAN):
 # ------------------------------------------------------------------ "Güven: Yüksek" ölçütleri
 def oyun_olcutleri(veri=None, kararlar=None):
     """{appid: {"hata": video dışarıda medyan yüzde hata, "video": katsayıya ölçümü giren video sayısı}}
-    Hata, raporun "video" modundaki satırlarla aynıdır; oyunun katsayısı yalnız kendi ölçümlerinden geldiği için
-    kaynak oyun oyun ayrılır (saniyeler sürer). kararlar: kalibrasyon_kararlari.json; "cpu" / "diger" sayılmaz."""
+    Hata, raporun "video" modundaki satırlarla aynıdır; oyunun katsayısı yalnız kendi (sürümse ana oyunun da)
+    ölçümlerinden geldiği için kaynak oyun oyun ayrılır (saniyeler sürer). kararlar: kalibrasyon_kararlari.json; "cpu" / "diger" sayılmaz."""
     veri = veri or Veri()
     kararlar = TK.kararlari_oku() if kararlar is None else kararlar
     kaynak, secilen = {}, {}
@@ -369,7 +398,7 @@ def oyun_olcutleri(veri=None, kararlar=None):
         secilen.setdefault(s["oyun_id"], []).append(s)
     sonuc = {}
     for a in sorted(set(kaynak) & set(secilen)):
-        hata = ozet(degerlendir(veri, secilen[a], kaynak[a], "video"))["medyan"]
+        hata = ozet(degerlendir(veri, secilen[a], kaynak[a] + kaynak.get(veri.temel.get(a), []), "video"))["medyan"]
         videolar = {k["video"] for k in kaynak[a] if kararlar.get(f"{k['video']}@{k.get('bas') or 0}") in ("k", "kc")}
         sonuc[a] = {"hata": round(hata, 1), "video": len(videolar)}
     return sonuc

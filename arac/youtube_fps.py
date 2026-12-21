@@ -345,10 +345,36 @@ def cozunurluk_olcegi(m, coz):
     return "dusuk" if any(x < coz for x in icteki) else "dogal"
 
 
-def bolum_etiketi(metin):
+# Minecraft Java sayfaları. Aynı videoda shader'lı ve shader'sız bölümler olur: shader'lı bölüm shader sayfasına,
+# shader'sız bölüm (video shader sayfasıyla eşleştiyse) ana sayfaya yazılır.
+MINECRAFT_JAVA = (-4, -11, -12, -13)
+MINECRAFT_ANA, MINECRAFT_SHADER = -4, -13
+# Bölüm adındaki shader paketi ve ondan sonraki sürüm / profil sözcükleri ("Sildurs* Vibrant Extreme", "Chocapic13 V6
+# High"): oyunun ayarı değildir. "/", "|", ",", " - " ya da çözünürlükte biter.
+SHADER_PAKET = re.compile(
+    r"(?<![a-z])(?:bsl|chocapic|complementary|seus|sildur'?s?|continuum|kappa|lagless|project ?luma|nostalgia|bliss"
+    r"|makeup|photon|rethinking[- ]voxels|solas|shaders?)(?![a-z]).*?(?=[/|,]|\s[-–—]\s|\b(?:\d{3,4}p|4k)\b|$)")
+
+
+def bolum_oyunu(p, b):
+    """Bölümün ölçümünün yazılacağı oyun: Minecraft bölümünde bölümün kendi sayfası, yoksa videonun oyunu."""
+    return b.get("oyun_id") or p["oyun_id"]
+
+
+def minecraft_sayfasi(oyun_id, b):
+    return MINECRAFT_SHADER if b.get("shader") else MINECRAFT_ANA if oyun_id == MINECRAFT_SHADER else oyun_id
+
+
+def bolum_etiketi(metin, shader=False):
     """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, olcekleyici, fg, rt, dlss5, kenar, degisik}
-    ya da None. Doğaldan düşük çözünürlük ölçeği (ör. "75% RS") ölçekleme sayılır: olcekleme "ozel"."""
+    ya da None. Doğaldan düşük çözünürlük ölçeği (ör. "75% RS") ölçekleme sayılır: olcekleme "ozel".
+    shader=True (Minecraft Java): shader paketinin adı ve profili ayar sayılmaz, etikete "shader": bool eklenir."""
     m = metin.lower()
+    ek = {}
+    isin = bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m))
+    if shader:
+        ek = {"shader": bool(SHADER_PAKET.search(m))}
+        m = SHADER_PAKET.sub(" ", m)
     if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr)\b", m):
         return None   # Ultra + MSAA gibi uygulamada olmayan ayarlar kullanılmaz
     # DLSS 5 (nöral işleme) ayrı tutulur: ölçekleme değil, FPS'i düşüren ek bir efekt. Kalibrasyona girmez.
@@ -377,8 +403,8 @@ def bolum_etiketi(metin):
         olc = "rs" if olcek == "dusuk" else None
     return {"cozunurluk": coz, "ayar": ayar, "olcekleme": olcekleme,
             "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
-            "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5, "kenar": kenar,
-            "degisik": bool(re.search(DEGISIK, m))}
+            "rt": isin, "dlss5": dlss5, "kenar": kenar,
+            "degisik": bool(re.search(DEGISIK, m)), **ek}
 
 
 def olcekleme_teknikleri(aciklama):
@@ -419,15 +445,15 @@ def bolum_satirlari(aciklama):
     return sorted(satirlar)
 
 
-def bolumleri_ayir(aciklama, sure, varsayilan_coz=None):
+def bolumleri_ayir(aciklama, sure, varsayilan_coz=None, shader=False):
     """varsayilan_coz: etiketinde çözünürlük yazmayan bölümlerin çözünürlüğü (laptop kanalı "1920×1080" notu)."""
     satirlar = bolum_satirlari(aciklama)
     bolumler = []
     for i, (bas, ad) in enumerate(satirlar):
         son = satirlar[i + 1][0] if i + 1 < len(satirlar) else sure
-        etiket = bolum_etiketi(ad)
+        etiket = bolum_etiketi(ad, shader)
         if not etiket and varsayilan_coz and not any(re.search(r, ad.lower()) for r, _ in COZ):
-            etiket = bolum_etiketi(f"{varsayilan_coz}p {ad}")
+            etiket = bolum_etiketi(f"{varsayilan_coz}p {ad}", shader)
         if etiket and son - bas >= 20:
             bolumler.append({"bas": bas, "son": son, "ad_ham": ad, **etiket})
     # "Very High" sadece videoda Ultra yoksa Ultra sayılır; varsa atlanır (uygulamada 4 seviye var)
@@ -974,7 +1000,7 @@ class Gemini:
         return c
 
     @staticmethod
-    def bolumler_cevaptan(cevap, sure):
+    def bolumler_cevaptan(cevap, sure, shader=False):
         """bul_ve_oku cevabındaki bölümleri, açıklamadan çıkarılmış gibi bölüm listesine çevirir."""
         bolumler = []
         for i, b in enumerate(cevap.get("bolumler", [])):
@@ -984,7 +1010,7 @@ class Gemini:
             except (KeyError, TypeError, ValueError):
                 bolumler.append(None)
                 continue
-            etiket = bolum_etiketi(str(b.get("etiket") or ""))
+            etiket = bolum_etiketi(str(b.get("etiket") or ""), shader)
             if etiket and etiket["ayar"] == "cok_yuksek":
                 etiket["ayar"] = "ultra"   # emin değil; sıra kontrolü ve elle kontrol yakalar
             bolumler.append({"bas": bas, "son": son, "ad_ham": str(b.get("etiket"))[:60], **etiket}
@@ -1169,12 +1195,12 @@ def kismi_kilit_isaretle(kayitlar):
 
 
 def sira_kontrol(kayitlar):
-    """Aynı video + çözünürlük + ölçekleme içinde Düşük ≥ Orta ≥ Yüksek ≥ Ultra (±%5) olmalı."""
+    """Aynı video + oyun + çözünürlük + ölçekleme içinde Düşük ≥ Orta ≥ Yüksek ≥ Ultra (±%5) olmalı."""
     gruplar = {}
     for k in kayitlar:
         if k.get("tur") == "cpu":
             continue
-        gruplar.setdefault((k["video"], k["cozunurluk"], k["olcekleme"], k["fg"], k.get("dlss5", False)), []).append(k)
+        gruplar.setdefault((k["video"], k.get("oyun_id"), k["cozunurluk"], k["olcekleme"], k["fg"], k.get("dlss5", False)), []).append(k)
     for g in gruplar.values():
         g.sort(key=lambda k: SIRA[k["ayar"]])
         for a, b in zip(g, g[1:]):
@@ -1200,8 +1226,8 @@ def tekillestir(kayitlar):
             a = ("cpu", k["video"], k["bas"], k.get("oyun_id"), k.get("cpu"), k["cozunurluk"], k["ayar"],
                  k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"], k.get("dlss5", False))
         else:
-            a = (k["video"], k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"],
-                 k.get("dlss5", False))
+            a = (k["video"], k.get("oyun_id"), k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"),
+                 k["fg"], k["rt"], k.get("dlss5", False))
         if a not in en or sira(k) < sira(en[a]):
             en[a] = k
     return sorted(en.values(), key=lambda k: (k["video"], k["bas"], k.get("cpu") or ""))
@@ -1274,7 +1300,11 @@ def video_plani(v, kanal_id, esl, olculen):
     else:
         cpu = esl.cpu_bul(KANAL_ISLEMCI[kanal_id]) if kanal_id in KANAL_ISLEMCI else None
     lap = KANAL_LAPTOP.get(kanal_id)
-    tum = bolumleri_ayir(aciklama, sure, 1080 if lap and FHD_NOTU.search(aciklama or "") else None)
+    minecraft = oyun_id in MINECRAFT_JAVA
+    tum = bolumleri_ayir(aciklama, sure, 1080 if lap and FHD_NOTU.search(aciklama or "") else None, minecraft)
+    if minecraft:
+        for b in tum:
+            b["oyun_id"] = minecraft_sayfasi(oyun_id, b)
     ek = {}
     if lap:
         # Kart: önce açıklamadaki kart başlıkları (bölüm bölüm), yoksa başlıktaki tek kart, yoksa açıklamada
@@ -1658,7 +1688,7 @@ def yeni_bolumler(p, gorulen):
         if g is None:
             gruplar.append(None)
             continue
-        kalan = [b for b in g if (p["oyun_id"], b.get("gpu") or p["gpu"], b["ayar"]) not in gorulen]
+        kalan = [b for b in g if (bolum_oyunu(p, b), b.get("gpu") or p["gpu"], b["ayar"]) not in gorulen]
         if kalan:
             gruplar.append(kalan)
     tahmini = (p["sure"] if None in gruplar else 0) + sum(s - b for g in gruplar if g for b, s in map(kesit, g))
@@ -1671,7 +1701,7 @@ def cakisan_bolumler(p, ref_uclu):
     for g in p["gruplar"]:
         if g is None:
             continue
-        kalan = [b for b in g if (p["oyun_id"], b.get("gpu") or p["gpu"], b["ayar"]) in ref_uclu]
+        kalan = [b for b in g if (bolum_oyunu(p, b), b.get("gpu") or p["gpu"], b["ayar"]) in ref_uclu]
         if kalan:
             gruplar.append(kalan)
     return {**p, "gruplar": gruplar, "kismi": True,
@@ -1818,8 +1848,12 @@ def video_oku(gem, p, kanal_id, bugun):
             if grup is None:
                 gem.sure = p["sure"]
                 cevap = gem.bul_ve_oku(p["vid"], modeller=p.get("modeller"), ek_istem=KANAL_ISTEM.get(kanal_id, ""))
+                minecraft = p["oyun_id"] in MINECRAFT_JAVA
                 bolumler = [b if (b and gonderilir(b)) else None
-                            for b in Gemini.bolumler_cevaptan(cevap, p["sure"])]
+                            for b in Gemini.bolumler_cevaptan(cevap, p["sure"], minecraft)]
+                if minecraft:
+                    for b in filter(None, bolumler):
+                        b["oyun_id"] = minecraft_sayfasi(p["oyun_id"], b)
                 if not cevap.get("bolumler"):
                     s["hata"] = "Gemini videoda bölüm bulamadı"
                     break
@@ -1853,7 +1887,7 @@ def video_oku(gem, p, kanal_id, bugun):
                 continue
             s["adlar"][b["bas"]] = b["ad_ham"]
             s["kayitlar"].append(hafif_isaretle({
-                "video": p["vid"], "kanal": kanal_id, "bas": b["bas"], "oyun_id": p["oyun_id"],
+                "video": p["vid"], "kanal": kanal_id, "bas": b["bas"], "oyun_id": bolum_oyunu(p, b),
                 "gpu": b.get("gpu") or p["gpu"], "cpu": p["cpu"], "ram": p["ram"], "cozunurluk": b["cozunurluk"],
                 "ayar": b["ayar"], "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"],
                 "rt": b["rt"], "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
@@ -2662,7 +2696,7 @@ def calistir(adet=3, sure_dk=None):
     #     (yalnız o bölümler) okunur. Laptop kanalında (zWORMz'la çakışamaz) popüler oyunlar okunur. Günde en fazla
     #     KANAL_DOGRULAMA_GUNLUK istek, kanallar sırayla.
     def bolum_uclulari(p):
-        return {(p["oyun_id"], b.get("gpu") or p["gpu"], b["ayar"]) for g in p["gruplar"] if g for b in g}
+        return {(bolum_oyunu(p, b), b.get("gpu") or p["gpu"], b["ayar"]) for g in p["gruplar"] if g for b in g}
 
     ref_uclu = {uclu(k) for k in kabul if k.get("kanal") == TK.REFERANS_KANAL}
     ref_bekleyen = set().union(*[bolum_uclulari(p) for p, _, k in adaylar if k == TK.REFERANS_KANAL] or [set()])
