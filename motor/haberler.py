@@ -282,15 +282,24 @@ def _surucu_bilgisi(veri):
 
 
 def _oyunlar_notundan(notlar):
-    """Sürüm notundaki "Game Ready for X, Y and Z" cümlesinden oyun adlarını çıkarmaya çalışır."""
+    """Sürüm notundaki oyun adları (en fazla 5). Önce "... for the latest new games ... including X, Y, and Z."
+    cümlesi, yoksa "Game Ready for X, Y and Z" başlığı. Oyun adı olmayan genel ifadeler ("updates supporting DLSS")
+    alınmaz; ad bulunamazsa [] (özet genel cümleyle yazılır)."""
     if not notlar:
         return []
     duz = temizle(urllib.parse.unquote(notlar), en_fazla=2000)
-    m = re.search(r"Game Ready (?:Driver )?(?:provides the best gaming experience )?for ([^.]{3,160})", duz)
+    son = r"(?=\.\s+[A-Z]|\.\s*$|\s+This new )"          # cümle sonu; "S.T.A.L.K.E.R. 2" içindeki nokta değil
+    m = (re.search(r"Game Ready Driver provides [^.]*?\bincluding (.+?)" + son, duz)
+         or re.search(r"Game Ready (?:Driver )?(?:provides the best gaming experience )?for (.+?)" + son, duz))
     if not m:
         return []
-    parca = re.split(r",\s*|\s+and\s+|\s+ve\s+", m.group(1))
-    return [p.strip(" .") for p in parca if 2 <= len(p.strip()) <= 60][:5]
+    parca = re.split(r",\s*", m.group(1))
+    if parca[-1].startswith("and "):                        # "X, Y, and Z": addaki "and" bölünmez
+        parca[-1] = parca[-1][4:]
+    else:
+        parca[-1:] = re.split(r"\s+and\s+", parca[-1])
+    genel = re.compile(r"^(?:the )?(?:latest|updates?)\b|technolog", re.I)
+    return [p.strip(" .") for p in parca if 2 <= len(p.strip()) <= 60 and not genel.search(p.strip())][:5]
 
 
 def nvidia_haberi(indir=_indir):

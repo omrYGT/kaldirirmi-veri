@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import unittest
+import urllib.parse
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -558,6 +559,44 @@ class DetayDosyalari(unittest.TestCase):
 
 UZUN = "[p]" + "Balance changes and new content for everyone. " * 40 + "[/p]"
 MADDELI = "[list]" + "".join(f"[*]Fixed bug number {i} in the menu" for i in range(30)) + "[/list]"
+
+
+class NvidiaOzeti(unittest.TestCase):
+    """Sürücü notundan oyun adları (2026-12-22: özet "... RTX technologies includi için hazırlanmış" çıkmıştı)."""
+    NOT_621_47 = (
+        "<b>Game Ready for Path of Exile 2</b><br />This new Game Ready Driver provides the best gaming experience for "
+        "the latest new games and updates supporting DLSS and RTX technologies including Path of Exile 2, Rayman Legends "
+        "Retold, and Assetto Corsa EVO.<br />  <br />  <b>Fixed Gaming Bugs</b><br />  <ul><li>Nioh 3: Colors may appear "
+        "incorrect during gameplay after updating to Release 620 drivers [7100570]</li></ul>")
+
+    def haber(self, notlar):
+        bilgi = {"Version": "621.47", "ReleaseDateTime": "Tue Dec 01, 2026", "Name": "GeForce%20Game%20Ready%20Driver",
+                 "ReleaseNotes": urllib.parse.quote(notlar)}
+        with mock.patch.object(H, "_surucu_bilgisi", lambda _: bilgi):
+            return H.nvidia_haberi(lambda _: None)
+
+    def test_gercek_nottan_oyun_adlari_ve_ozet(self):
+        h = self.haber(self.NOT_621_47)
+        self.assertEqual(h["ozet"], "Path of Exile 2, Rayman Legends Retold, Assetto Corsa EVO için hazırlanmış yeni "
+                         "sürücü. GeForce Experience ya da NVIDIA uygulamasından ya da NVIDIA'nın sitesinden indirebilirsin.")
+        for dil, m in h["diller"].items():
+            self.assertIn("Rayman Legends Retold", m["ozet"], dil)
+            self.assertNotRegex(m["ozet"], r"includi|technolog|updates supporting", dil)
+
+    def test_bicimler(self):
+        for notlar, beklenen in (
+                ("Game Ready for DOOM, Portal with RTX and Hades II. Fixed bugs", ["DOOM", "Portal with RTX", "Hades II"]),
+                ("<b>Game Ready for S.T.A.L.K.E.R. 2: Heart of Chornobyl</b><br />This new Game Ready Driver provides "
+                 "support.", ["S.T.A.L.K.E.R. 2: Heart of Chornobyl"]),
+                ("This new Game Ready Driver provides the best gaming experience for the latest new games including "
+                 "Ratchet and Clank, Hades II, and DOOM.", ["Ratchet and Clank", "Hades II", "DOOM"]),
+                ("This new Game Ready Driver provides the best gaming experience for the latest new games and updates "
+                 "supporting DLSS and RTX technologies.", []),
+                ("Fixed bugs only.", []), ("", [])):
+            self.assertEqual(H._oyunlar_notundan(urllib.parse.quote(notlar)), beklenen, notlar)
+
+    def test_oyun_bulunamazsa_genel_cumle(self):
+        self.assertTrue(self.haber("Fixed bugs only.")["ozet"].startswith("Yeni oyunlar için iyileştirmeler"))
 
 
 class HaberFiltresi(unittest.TestCase):
