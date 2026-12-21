@@ -85,7 +85,7 @@ class Yayin(unittest.TestCase):
                 mock.patch.object(H, "cevir", lambda hs, **k: 0), \
                 mock.patch.object(H, "tam_metin_cevir", lambda ds: {k: 0 for k in (
                     "cevrilen", "atlanan", "istek", "tekrar", "hata", "uyusmaz", "kota")}), \
-                mock.patch.object(H, "elle_duyurular", lambda s: []):
+                mock.patch.object(H, "elle_duyurular", lambda: []):
             H.uret(cikti, oyunlar=[{"id": 2807960, "ad": "Battlefield™ 6", "sira": 0}], indir=indir, bekle=0)
         kaynaklar = {h["id"]: h["kaynak"] for h in json.load(open(os.path.join(cikti, "haberler.json"),
                                                                     encoding="utf-8"))["haberler"]}
