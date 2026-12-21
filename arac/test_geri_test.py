@@ -4,6 +4,7 @@ aynı mı, kalibrasyon topluluk_kalibrasyon ile aynı mı, sızıntı var mı, e
 buluyor mu, karar kuralı. Ağa çıkmaz.  Kullanım:  python arac/test_geri_test.py
 """
 import copy
+import functools
 import json
 import math
 import os
@@ -29,6 +30,12 @@ class Ortak(unittest.TestCase):
         cls.gpular.append(next(x for x in g.values() if x.get("laptop") and x.get("watt")))
         cls.cpular = [c["AMD Ryzen 7 9800X3D"], c["Intel Core i5-12600KF"],
                       min(c.values(), key=lambda x: x["puan"])]
+
+
+@functools.lru_cache(maxsize=1)
+def rapor_metni():
+    """Gerçek veriyle rapor (dakikalar sürer): içeriğine bakan testler aynı metni kullanır."""
+    return G.rapor(G.Veri())
 
 
 class MotorAyni(Ortak):
@@ -156,7 +163,7 @@ class KalibrasyonAyni(Ortak):
         self.assertEqual([t["tahmin"] for t in taban], [a["tahmin"] for a in aday])
 
     def test_rapor_kanal_kirilimi(self):
-        metin = G.rapor(self.veri)
+        metin = rapor_metni()
         self.assertIn("## Kanallar", metin)
         self.assertIn("dogrulandi (referans)", metin)
         self.assertIn("| Kanal: ", metin)
@@ -209,24 +216,59 @@ class KalibrasyonAyni(Ortak):
 class Sizinti(Ortak):
     """Bir ölçümün kendi FPS'i (ve modda dışarıda kalanlar) kendi tahminini değiştirmemeli."""
 
-    def tahminler(self, olcumler, mod):
-        v = G.Veri(olcumler, self.oyunlar, {"gpu": list(self.veri.gpu.values()),
-                                           "cpu": list(self.veri.cpu.values())}, self.veri.elle)
-        secilen, _ = G.secim(v)
+    def veri_yap(self, olcumler):
+        return G.Veri(olcumler, self.oyunlar, {"gpu": list(self.veri.gpu.values()),
+                                               "cpu": list(self.veri.cpu.values())}, self.veri.elle)
+
+    def tahminler(self, olcumler, mod, video=None):
+        """{(video, bas): tahmin}; video verilirse yalnız o videonun ölçümleri hesaplanır (kalibrasyon yine bütün
+        ölçümlerden)."""
+        v = self.veri_yap(olcumler)
+        secilen = [s for s in G.secim(v)[0] if video in (None, s["video"])]
         return {(s["video"], s["bas"]): s["tahmin"]
                 for s in G.degerlendir(v, secilen, G.kalibrasyon_kaynagi(v.olcumler), mod)}
 
     def bozulmus(self, video, kat=3.0):
-        return [{**k, "fps": k["fps"] * kat} if k["video"] == video else dict(k) for k in self.veri.olcumler]
+        return [{**k, "fps": k["fps"] * kat} if k["video"] == video else k for k in self.veri.olcumler]
+
+    def sizintilar(self, videolar):
+        """Her videonun FPS'leri 3 katına çıkarılınca o videonun kendi tahmini değişen ölçümler: [(mod, video, bas)].
+        Bütün ölçümlerin tahmini bir kez, sonra her video için yalnız o videonun satırları hesaplanır (bütün geri
+        testi video başına 6 kez yapmak 613 videoda saatler sürüyordu).
+        Onaylı kanal listesi sabit tutulur: bir videoyu bozmak, az çakışmayla onaylı kanalın onayını düşürüp yüzlerce
+        başka ölçümü çıkarabilir. O değişiklik başka ölçümlerden gelir, ölçümün kendi tahminine sızması değildir."""
+        onayli = TK.dogrulanmis_kanallar(self.veri.olcumler, G.kayitli_kanallar())
+        fark = []
+        with mock.patch.object(TK, "dogrulanmis_kanallar", lambda *a, **k: onayli):
+            for mod in ("video", "oyun", "yok"):
+                once = {}
+                for a, t in self.tahminler(self.veri.olcumler, mod).items():
+                    once.setdefault(a[0], {})[a] = t
+                for video in videolar:
+                    sonra = self.tahminler(self.bozulmus(video), mod, video)
+                    self.assertEqual(set(sonra), set(once.get(video, {})), video)
+                    fark += [(mod, *a) for a in sonra if sonra[a] != once[video][a]]
+        return fark
+
+    def kaynak_videolari(self):
+        return sorted({k["video"] for k in G.kalibrasyon_kaynagi(self.veri.olcumler)})
 
     def test_video_ve_oyun_modunda_kendi_olcumu_kullanilmaz(self):
-        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
-        for video in sorted({k["video"] for k in kaynak}):
-            for mod in ("video", "oyun", "yok"):
-                once, sonra = self.tahminler(self.veri.olcumler, mod), self.tahminler(self.bozulmus(video), mod)
-                for a in once:
-                    if a[0] == video:
-                        self.assertEqual(once[a], sonra[a], (mod, a))
+        self.assertEqual(self.sizintilar(self.kaynak_videolari()), [])
+
+    def test_denetim_bilerek_eklenen_sizintiyi_yakalar(self):
+        """Ölçümün kendisi katsayıya katılırsa (dışarıda bırakma çalışmazsa) sizintilar() her modda bulmalı."""
+        def sizdiran(veri, kaynak, s, mod, P, onbellek):
+            if "hepsi" not in onbellek:
+                onbellek["hepsi"] = G.katsayilar_ve_tavanlar(veri, kaynak, P)
+            return tuple(x.get(s["oyun_id"]) for x in onbellek["hepsi"])
+        videolar = self.kaynak_videolari()[::20]
+        self.assertEqual(self.sizintilar(videolar), [])
+        with mock.patch.object(G, "oyun_katsayisi", sizdiran):
+            fark = self.sizintilar(videolar)
+        for mod in ("video", "oyun", "yok"):
+            bulunan = {v for m, v, _ in fark if m == mod}
+            self.assertGreater(len(bulunan), len(videolar) / 2, mod)
 
     def test_video_modunda_ayni_oyunun_baska_videosu_kullanilir(self):
         # COD MW4: 6W4rd158bzQ (GTX 1650) ve jOq6PtpQU3g (RTX 4060) birbirini kalibre eder
@@ -300,7 +342,7 @@ class Olcutler(unittest.TestCase):
 
 class Rapor(Ortak):
     def test_rapor_uretilir(self):
-        r = G.rapor(self.veri)
+        r = rapor_metni()
         for parca in ("## Kalibrasyonsuz (yok)", "## Oyun dışarıda (oyun)", "## Video dışarıda (video)",
                       "GPU sınıfı", "Laptop / masaüstü", "Oyun kalibrasyonu", "a) yumuşak CPU tavanı, p=3",
                       "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar"):
