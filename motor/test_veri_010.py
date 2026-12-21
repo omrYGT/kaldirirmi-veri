@@ -235,7 +235,18 @@ class TemelSurum(unittest.TestCase):
 
 class AralikVeLow(unittest.TestCase):
     def test_aralik(self):
-        self.assertEqual([kanit.aralik(n) for n in (None, 0, 1, 4, 5, 30)], [0.20, 0.20, 0.12, 0.12, 0.08, 0.08])
+        self.assertEqual([kanit.aralik(n) for n in (None, 0, 1, 4, 5, 30)], [0.40, 0.40, 0.25, 0.25, 0.20, 0.20])
+
+    def test_yuksek_guven_kurali(self):
+        """en az 5 ölçüm, 3 video ve geri test medyan hatası en çok %15"""
+        iyi = {"hata": 15.0, "video": 3}
+        self.assertTrue(kanit.yuksek_guven(5, iyi))
+        for olcum_, olcut in ((4, iyi), (None, iyi), (9, {"hata": 15.1, "video": 8}), (9, {"hata": 5, "video": 2}),
+                              (9, None), (9, {}), (9, {"hata": None, "video": 5}), (9, "bozuk")):
+            self.assertFalse(kanit.yuksek_guven(olcum_, olcut), (olcum_, olcut))
+
+    def test_olcutler_dosyasi_yoksa_bos(self):
+        self.assertEqual(kanit.guven_olcutleri(os.path.join("yok", "yok.json")), {})
 
     def test_oyunun_kendi_ortancasi_en_az_3_olcumle(self):
         oyun, genel = kanit.low_oranlari([olcum(low1=70, bas=1), olcum(low1=80, bas=2), olcum(low1=90, bas=3),
@@ -581,10 +592,23 @@ class YayinDosyalari(unittest.TestCase):
 
     def test_her_oyunda_aralik_ve_low(self):
         for o in self.oyunlar:
-            self.assertIn(o["aralik"], (0.08, 0.12, 0.20))
+            self.assertIn(o["aralik"], (0.20, 0.25, 0.40))
             self.assertTrue(0.4 <= o["lowOran"] <= 0.95)
             olcum = (o.get("guven") or {}).get("olcum", 0)
             self.assertEqual(o["aralik"], kanit.aralik(olcum))
+
+    def test_yuksek_guven_alani(self):
+        """guven.yuksek isteğe bağlı: yalnız kuralı geçen oyunda ve yeni sürümün okuduğu guven sözlüğünde (true)"""
+        olcut, sayi = kanit.guven_olcutleri(), 0
+        for o in self.oyunlar:
+            kal = o.get("kalibrasyon") or {}
+            etkin = kal.get("guven") or o.get("guven") or {}
+            bekle = kanit.yuksek_guven(etkin.get("olcum"), olcut.get(str(o["id"])))
+            self.assertEqual(etkin.get("yuksek"), True if bekle else None, o["ad"])
+            if kal.get("guven"):
+                self.assertNotIn("yuksek", o.get("guven") or {}, o["ad"])
+            sayi += bekle
+        self.assertGreater(sayi, 5)
 
     def test_eksi_numarali_oyunda_steam_yok(self):
         self.assertTrue(any(o["id"] < 0 for o in self.oyunlar))

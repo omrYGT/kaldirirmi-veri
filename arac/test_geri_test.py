@@ -278,6 +278,35 @@ class Sizinti(Ortak):
         self.assertEqual(once[("jOq6PtpQU3g", 24)], sonra[("jOq6PtpQU3g", 24)], "oyun modunda aynı oyun kullanılmaz")
 
 
+class GuvenOlcutleri(Ortak):
+    """"Güven: Yüksek" kararının girdileri (data/guven_olcutleri.json): oyunun video dışarıda medyan hatası + video sayısı"""
+
+    def test_raporun_video_moduyla_ayni(self):
+        olcut = G.oyun_olcutleri(self.veri)
+        secilen, _ = G.secim(self.veri)
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
+        for oid in (730, 1091500, 2357570):    # rapordaki (bütün kaynakla, yavaş) hesapla aynı hata
+            satir = G.degerlendir(self.veri, [s for s in secilen if s["oyun_id"] == oid], kaynak, "video")
+            if satir:
+                self.assertEqual(olcut[oid]["hata"], round(G.ozet(satir)["medyan"], 1), oid)
+        self.assertGreater(len(olcut), 100)
+
+    def test_video_sayisi_yalniz_katsayiya_giren_olcumlerden(self):
+        ks = [k for k in G.kalibrasyon_kaynagi(self.veri.olcumler) if k["oyun_id"] == 1091500]
+        videolar = sorted({k["video"] for k in ks})
+        self.assertGreaterEqual(len(videolar), 3)
+        kararlar = {f"{k['video']}@{k['bas']}": "cpu" if k["video"] == videolar[0] else "k" for k in ks}
+        olcut = G.oyun_olcutleri(self.veri, kararlar)
+        self.assertEqual(olcut[1091500]["video"], len(videolar) - 1)
+
+    def test_dosyaya_yazilir(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, "olcut.json")
+            G.olcutleri_yaz(yol, {5: {"hata": 9.5, "video": 3}})
+            with open(yol, encoding="utf-8") as f:
+                self.assertEqual(json.load(f), {"5": {"hata": 9.5, "video": 3}})
+
+
 class Carpanlar(Ortak):
     def sentetik(self, P_gercek, ayarlar, cozler=(1080,), video_sayisi=6, gurultu=0.0):
         rnd = random.Random(1)

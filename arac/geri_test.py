@@ -48,6 +48,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(KOK, "site"))
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import fps_motoru as F  # noqa: E402
+import kanit  # noqa: E402
 import pcgw  # noqa: E402  (oyun motoru bilgisi: motor önseli deneyi)
 import topluluk_kalibrasyon as TK  # noqa: E402
 
@@ -352,6 +353,34 @@ def degerlendir(veri, secilen, kaynak, mod, P=VARSAYILAN):
                           s["coz"], P)
         satirlar.append({**s, "k": k, "kc": kc, "tahmin": t, "sinir": sinir, "hata": 100 * (t - s["fps"]) / s["fps"]})
     return satirlar
+
+
+# ------------------------------------------------------------------ "Güven: Yüksek" ölçütleri
+def oyun_olcutleri(veri=None, kararlar=None):
+    """{appid: {"hata": video dışarıda medyan yüzde hata, "video": katsayıya ölçümü giren video sayısı}}
+    Hata, raporun "video" modundaki satırlarla aynıdır; oyunun katsayısı yalnız kendi ölçümlerinden geldiği için
+    kaynak oyun oyun ayrılır (saniyeler sürer). kararlar: kalibrasyon_kararlari.json; "cpu" / "diger" sayılmaz."""
+    veri = veri or Veri()
+    kararlar = TK.kararlari_oku() if kararlar is None else kararlar
+    kaynak, secilen = {}, {}
+    for k in kalibrasyon_kaynagi(veri.olcumler):
+        kaynak.setdefault(k["oyun_id"], []).append(k)
+    for s in secim(veri)[0]:
+        secilen.setdefault(s["oyun_id"], []).append(s)
+    sonuc = {}
+    for a in sorted(set(kaynak) & set(secilen)):
+        hata = ozet(degerlendir(veri, secilen[a], kaynak[a], "video"))["medyan"]
+        videolar = {k["video"] for k in kaynak[a] if kararlar.get(f"{k['video']}@{k.get('bas') or 0}") in ("k", "kc")}
+        sonuc[a] = {"hata": round(hata, 1), "video": len(videolar)}
+    return sonuc
+
+
+def olcutleri_yaz(yol=None, olcutler=None):
+    """data/guven_olcutleri.json (motor/kanit.yuksek_guven okur; günlük iş kalibrasyondan hemen sonra yazar)."""
+    olcutler = oyun_olcutleri() if olcutler is None else olcutler
+    with open(yol or kanit.GUVEN_OLCUTLERI, "w", encoding="utf-8") as f:
+        json.dump({str(a): v for a, v in olcutler.items()}, f, indent=1, sort_keys=True)
+    return olcutler
 
 
 # ------------------------------------------------------------------ ölçütler

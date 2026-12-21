@@ -10,7 +10,8 @@ Kullanan: motor/uygulama_verisi.py, yayin/oyunlar.json'a isteğe bağlı alanlar
              "diger". Karar data/kalibrasyon_kararlari.json'dan (topluluk_kalibrasyon.calistir yazar); kararı
              bilinmeyen ölçümde alan yazılmaz. Uygulama bu kanıtın altına "Tahmine katılmadı: <neden>" yazar; böylece
              "Tahmini" rozeti ile "Benzer sistemde gerçek test" satırı birbiriyle çelişmez.
-  "aralik":  tahminin ± oranı (0.08 / 0.12 / 0.20, güven.olcum'a göre)
+  "aralik":  tahminin ± oranı (0.20 / 0.25 / 0.40, güven.olcum'a göre)
+  "guven.yuksek" (22.12.2026+): true = "Güven: Yüksek" (yuksek_guven kuralı); geçmeyen oyunda alan yazılmaz
   "lowOran": %1 low / ortalama FPS (0.4–0.95)
 Eski uygulamalar bu alanları okumaz; SEMA değişmez.
 """
@@ -21,11 +22,13 @@ import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
+GUVEN_OLCUTLERI = os.path.join(KOK, "data", "guven_olcutleri.json")   # arac/geri_test.py olcutleri_yaz
 sys.path.insert(0, os.path.join(KOK, "arac"))
 from youtube_fps import KANALLAR  # noqa: E402  (kanal kimliği -> görünen ad)
 
 ONAYLI = ("otomatik", "onayli")
 EN_FAZLA_KANIT = 12
+YUKSEK_OLCUM, YUKSEK_VIDEO, YUKSEK_HATA = 5, 3, 15.0
 VARSAYILAN_LOW = 0.75
 LOW_EN_AZ, LOW_EN_COK = 0.4, 0.95
 LOW_EN_AZ_OLCUM = 3        # oyunun kendi ortancası için gereken ölçüm sayısı
@@ -123,9 +126,28 @@ def kanitlar(olcumler, kararlar=None):
 
 
 def aralik(olcum):
-    """Tahminin ± oranı: 5+ gerçek ölçüm 0.08, 1–4 ölçüm 0.12, ölçüm yok 0.20."""
+    """Tahminin ± oranı: 5+ gerçek ölçüm 0.20, 1–4 ölçüm 0.25, ölçüm yok 0.40. Geri testte (22.12.2026) gerçek
+    FPS'nin üç grupta da %60'tan fazlası bu aralığa düştü; eski 0.08 / 0.12 / 0.20 yalnız %26–36'sını kapsıyordu."""
     olcum = olcum or 0
-    return 0.08 if olcum >= 5 else 0.12 if olcum >= 1 else 0.20
+    return 0.20 if olcum >= 5 else 0.25 if olcum >= 1 else 0.40
+
+
+def guven_olcutleri(yol=GUVEN_OLCUTLERI):
+    """{"appid": {"hata": geri test medyan hatası (%), "video": video sayısı}}; dosya yoksa ya da bozuksa boş."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def yuksek_guven(olcum, olcut):
+    """"Güven: Yüksek" mi: en az 5 ölçüm, en az 3 video ve geri testte medyan hata en çok %15."""
+    if not isinstance(olcut, dict) or (olcum or 0) < YUKSEK_OLCUM:
+        return False
+    hata, video = olcut.get("hata"), olcut.get("video")
+    return _sayi(hata) and _sayi(video) and video >= YUKSEK_VIDEO and hata <= YUKSEK_HATA
 
 
 def _sikistir(x):

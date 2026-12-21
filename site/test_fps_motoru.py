@@ -506,6 +506,20 @@ class EskiSurumUyumu(unittest.TestCase):
         self.assertGreaterEqual(F.guven(o)["youtube"], 2)
 
 
+def uygulama_eski_guven_kurali():
+    """Uygulama 22.12.2026 kuralından önceki sürümde mi (kaynak_durumu.dart: cokOlcumAraligi = 0.08)? 0.11.1'de sabit
+    değişince geçiş kendiliğinden biter ve seviye + aralık yeniden birebir karşılaştırılır."""
+    with open(os.path.join(MOTOR, "kaynak_durumu.dart"), encoding="utf-8") as f:
+        return "const cokOlcumAraligi = 0.08;" in f.read()
+
+
+def eski_seviye_aralik(p):
+    """0.11.0 ve öncesinin seviyesi ve aralığı (diğer alanlar iki kuralda da aynı)"""
+    if p["tur"] == "gereksinim":
+        return {"seviye": "dusuk", "aralik": 0.20}
+    return {"seviye": "yuksek", "aralik": 0.08} if p["toplam"] >= 5 else {"seviye": "orta", "aralik": 0.12}
+
+
 def _icu(metin, n):
     """ARB'deki basit ICU çoğulu: "{n, plural, =1{...} one{...} other{...}}" ya da düz metin; {n} yerine sayı."""
     import re
@@ -554,7 +568,11 @@ class KaynakDurumuAyni(unittest.TestCase):
             ({"k": 1.1, "kanit": [test(1)], "kalibrasyon": {"kanit": "x"}}, "kalibrasyon.kanit liste değil"),
             ({"kalibrasyon": {"k": 1.2, "kc": 0.5, "kanit": [test(1)]}}, "geçersiz kc, liste yine okunur"),
             ({"kalibrasyon": cls.KAL}, "kc, testsiz"),
-            ({"k": 1.1, "guven": {"youtube": 7}}, "yüksek"),
+            ({"k": 1.1, "guven": {"youtube": 7, "yuksek": True}}, "yüksek"),
+            ({"k": 1.1, "guven": {"youtube": 7}}, "çok ölçüm, işaret yok"),
+            ({"k": 1.1, "guven": {"youtube": 7, "yuksek": 1}}, "çok ölçüm, bozuk işaret"),
+            ({"k": 1.1, "guven": {"youtube": 4, "yuksek": True}}, "az ölçüm, işaret var"),
+            ({"guven": {"youtube": 7, "yuksek": True}}, "ölçümsüz, işaret var"),
             ({"k": 1.1, "guven": {"olcum": 28, "youtube": 28}, "kanit": [test(i) for i in range(1, 13)]},
              "kesik liste (12), guven 28"),
             ({"k": 1.1, "guven": {"olcum": 20, "youtube": 20},
@@ -578,6 +596,10 @@ class KaynakDurumuAyni(unittest.TestCase):
         if not os.path.isfile(os.path.join(MOTOR, "kaynak_durumu.dart")):
             self.skipTest("uygulamada kaynak_durumu.dart yok")
         farklar = []
+        eski_kural = uygulama_eski_guven_kurali()
+        if eski_kural:
+            print("\nUYARI: uygulama hâlâ eski güven kuralında (±%8 / ±%12 / ±%20, 5+ ölçüm = Yüksek): seviye ve aralık "
+                  "0.11.1'e kadar eski kurala göre denetleniyor", file=sys.stderr)
         for ad, oyunlar in (("yayin", self.yayin), ("sentetik", self.sentetik)):
             with tempfile.TemporaryDirectory(prefix="kaynak_") as d:
                 yol = os.path.join(d, "oyunlar.json")
@@ -587,6 +609,8 @@ class KaynakDurumuAyni(unittest.TestCase):
             self.assertEqual(len(dart_sonuc), len(oyunlar))
             for o in oyunlar:
                 p = {a: F.kaynak_durumu(o)[a] for a in KAYNAK_ALANLARI}
+                if eski_kural:
+                    p.update(eski_seviye_aralik(p))
                 if p != dart_sonuc[o["id"]]:
                     farklar.append(f"{ad} {o['ad']} ({o['id']}): Dart {dart_sonuc[o['id']]}, Python {p}")
             print(f"\nkaynak durumu ({ad}): {len(oyunlar)} oyun, {len(farklar)} fark", file=sys.stderr)
@@ -609,7 +633,7 @@ class KaynakDurumuAyni(unittest.TestCase):
         self.assertEqual(kd["yarım sayı, negatif, elle 1"]["gelistirici"], 0)    # elle yalnız true
         # Liste 12'de kesildiyse gerçek sayı guven'deki; kesilmediyse liste esas
         k28 = kd["kesik liste (12), guven 28"]
-        self.assertEqual((k28["ytKatilan"], k28["ytBulunan"], k28["toplam"], k28["seviye"]), (28, 28, 28, "yuksek"))
+        self.assertEqual((k28["ytKatilan"], k28["ytBulunan"], k28["toplam"], k28["seviye"]), (28, 28, 28, "orta"))
         k20 = kd["kesik liste, 2 katılmayan"]
         self.assertEqual((k20["ytKatilan"], k20["ytBulunan"], k20["katilmayanKodlar"]), (20, 22, ["cpu", "kanal"]))
         self.assertEqual(kd["tam 12, guven 12"]["toplam"], 12)
@@ -619,7 +643,13 @@ class KaynakDurumuAyni(unittest.TestCase):
         self.assertEqual(kd["kc + tam liste"]["ytKatilan"], 2)
         self.assertTrue(kd["kc + tam liste"]["islemciAyarli"])
         self.assertEqual(kd["kalibrasyon.kanit liste değil"]["ytKatilan"], 1)
+        self.assertEqual((F.COK_OLCUM_ARALIGI, F.AZ_OLCUM_ARALIGI, F.VARSAYILAN_ARALIK), (0.20, 0.25, 0.40))
         self.assertEqual((kd["yüksek"]["seviye"], kd["yüksek"]["aralik"]), ("yuksek", F.COK_OLCUM_ARALIGI))
+        for ad, seviye, aralik in (("çok ölçüm, işaret yok", "orta", F.COK_OLCUM_ARALIGI),
+                                   ("çok ölçüm, bozuk işaret", "orta", F.COK_OLCUM_ARALIGI),
+                                   ("az ölçüm, işaret var", "orta", F.AZ_OLCUM_ARALIGI),
+                                   ("ölçümsüz, işaret var", "dusuk", F.VARSAYILAN_ARALIK)):
+            self.assertEqual((kd[ad]["seviye"], kd[ad]["aralik"]), (seviye, aralik), ad)
         for o in self.yayin:   # ölçümlü oyunda verideki aralık (yeni sürümün okuduğu) aynı kuraldan (motor/kanit.py)
             kd = F.kaynak_durumu(o)
             etkin = (F._kal(o) or o).get("aralik")

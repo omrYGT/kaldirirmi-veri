@@ -61,6 +61,7 @@ import steam_dikey  # noqa: E402
 import surum_duyurusu  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import geri_test  # noqa: E402  ("Güven: Yüksek" ölçütleri)
 import youtube_fps  # noqa: E402  (Lite örneklem kontrolü özeti)
 import steam_veri as S  # noqa: E402
 import igdb_kapak  # noqa: E402
@@ -573,6 +574,11 @@ def main():
                           for a, v in lap.items()) or "laptop kanalı yok"))
     except Exception as e:  # noqa: BLE001 - doğrulama oyun listesini durdurmamalı
         lap_satiri = f"- Laptop kanal doğrulaması: yapılamadı ({e})"
+    try:   # "Güven: Yüksek" ölçütleri yeni katsayılarla (oyun başına geri test hatası + video sayısı)
+        olcutler = geri_test.olcutleri_yaz()
+        kal_satiri += f"\n- Güven ölçütleri: {len(olcutler)} oyunun geri test hatası güncellendi"
+    except Exception as e:  # noqa: BLE001 - ölçütler oyun listesini durdurmamalı; eski dosya kalır
+        kal_satiri += f"\n- Güven ölçütleri: yapılamadı ({e})"
     rapor = oyun_listesini_yaz(kalibrasyon_sonra=True)
     taninmayan_yeni = [x["ad"] for x in rapor["parcalar"] if x["durum"] == "taninmadi" and x["yeni"]]
 

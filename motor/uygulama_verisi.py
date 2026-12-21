@@ -199,7 +199,7 @@ def haric_oyunlar(yol=None):
 
 def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
     """İşlemci tavanı düzeltilen oyunun kc'yi bilen sürümler için kalibrasyonu (yayindaki "kalibrasyon" alanı):
-    {"k", "kc", "guven": {"olcum", "kullanici", "youtube", "elle"}, "aralik", ["haritalar": {"harita_id": c}]}.
+    {"k", "kc", "guven": {"olcum", "kullanici", "youtube", "elle", ["yuksek"]}, "aralik", ["haritalar": {"harita_id": c}]}.
     Bu sürümler (uygulama Oyun.fromJson, site/fps_motoru) nesne geçerliyse k, guven, aralik ve harita katsayılarını
     buradan alır; eski sürümler alanı tanımaz ve üst düzey (kc'siz kuralla hesaplanmış) değerleri kullanır.
     t: topluluk_kalibrasyon.tavanli_kalibrasyonlar() kaydı; elle: oyunun elle ölçülmüş katsayısı var mı."""
@@ -445,6 +445,13 @@ def main(cikti=None):
             out[-1]['cikis'] = cikis
 
     temel_katsayilari(out, temeller)
+
+    # 22.12.2026+: "Güven: Yüksek" kararı, yeni sürümün okuduğu guven sözlüğünde isteğe bağlı "yuksek": true
+    olcutler = kanit.guven_olcutleri()
+    for o in out:
+        gv = (o.get('kalibrasyon') or {}).get('guven') or o.get('guven')
+        if gv and kanit.yuksek_guven(gv['olcum'], olcutler.get(str(o['id']))):
+            gv['yuksek'] = True
 
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
     if ist:

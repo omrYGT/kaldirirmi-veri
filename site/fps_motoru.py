@@ -94,8 +94,10 @@ def kaynak(o):
 
 
 # ---------------------------------------------------------------- tahmin kaynağı (uygulama: lib/motor/kaynak_durumu.dart)
-YUKSEK_GUVEN_OLCUMU = 5          # toplam ölçüm bu sayıya ulaşınca seviye "yuksek" (rozet yeşil)
-VARSAYILAN_ARALIK, COK_OLCUM_ARALIGI, AZ_OLCUM_ARALIGI = 0.20, 0.08, 0.12
+# Seviye "yuksek" (rozet yeşil): veride guven.yuksek true (3+ video, geri test hatası en çok %15; motor/kanit.py) ve
+# toplam ölçüm en az bu kadar. Aralık yalnız ölçüm sayısından.
+YUKSEK_GUVEN_OLCUMU = 5
+VARSAYILAN_ARALIK, COK_OLCUM_ARALIGI, AZ_OLCUM_ARALIGI = 0.40, 0.20, 0.25
 _VIDEO_KIMLIGI = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
 
 
@@ -132,7 +134,7 @@ def _dogrulama(g):
     def sayi(x):
         return _dart_round(x) if _sayi(x) and x > 0 else 0
     return {"olcum": sayi(g.get("olcum")), "kullanici": sayi(g.get("kullanici")),
-            "youtube": sayi(g.get("youtube")), "elle": g.get("elle") is True}
+            "youtube": sayi(g.get("youtube")), "elle": g.get("elle") is True, "yuksek": g.get("yuksek") is True}
 
 
 # Veride oyun başına en fazla bu kadar test listelenir (motor/kanit.py EN_FAZLA_KANIT; uygulamada kanitEnFazla)
@@ -164,9 +166,10 @@ def kaynak_durumu(o):
              "islemciAyarli": _kc_degeri(o) is not None}
     d["toplam"] = d["ytKatilan"] + d["kullanici"] + d["gelistirici"]
     kalibre = d["tur"] != "gereksinim"
-    d["seviye"] = ("dusuk" if not kalibre else "yuksek" if d["toplam"] >= YUKSEK_GUVEN_OLCUMU else "orta")
-    d["aralik"] = (VARSAYILAN_ARALIK if not kalibre else
-                   COK_OLCUM_ARALIGI if d["toplam"] >= YUKSEK_GUVEN_OLCUMU else AZ_OLCUM_ARALIGI)
+    cok = d["toplam"] >= YUKSEK_GUVEN_OLCUMU
+    yuksek = cok and (_dogrulama(guven(o)) or {}).get("yuksek", False)
+    d["seviye"] = "dusuk" if not kalibre else "yuksek" if yuksek else "orta"
+    d["aralik"] = VARSAYILAN_ARALIK if not kalibre else COK_OLCUM_ARALIGI if cok else AZ_OLCUM_ARALIGI
     return d
 
 
