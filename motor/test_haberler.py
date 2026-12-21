@@ -1,5 +1,5 @@
 """
-motor/haberler.py: elle yazılan duyurular ("gun" ile süreli olanlar dahil) ve data/duyurular.json'un kendisi.
+motor/haberler.py: elle yazılan duyurular, haber sınırı ve data/duyurular.json'un kendisi.
 Ağa çıkmaz. Kullanım:  python motor/test_haberler.py
 """
 import datetime
@@ -28,44 +28,81 @@ def _dosya(duyurular):
     return f.name
 
 
-class SureliDuyuru(unittest.TestCase):
+class SuresizDuyuru(unittest.TestCase):
+    """Kaldırır Mı? duyurularında süre sınırı yok: "Kaldırır Mı?" sekmesi sürüm geçmişi gibi çalışır."""
+
     def setUp(self):
         self.yol = _dosya([
-            {"id": "kisa", "tarih": "2026-12-04", "gun": 14, "baslik": "Kısa", "ozet": "o"},
-            {"id": "uzun", "tarih": "2026-12-04", "baslik": "Uzun", "ozet": "o"},
+            {"id": "yeni", "tarih": "2026-12-04", "baslik": "Yeni", "ozet": "o"},
+            {"id": "eski", "tarih": "2024-01-01", "baslik": "Eski", "ozet": "o"},
         ])
         self.addCleanup(os.remove, self.yol)
 
-    def _idler(self, gun_sonra):
-        return {d["id"] for d in H.elle_duyurular(BASLANGIC + gun_sonra * GUN, self.yol)}
+    def test_yillar_sonra_da_kalir(self):
+        simdi = BASLANGIC + 800 * GUN
+        kalan = H.birlestir([], H.elle_duyurular(self.yol), simdi)
+        self.assertEqual([h["id"] for h in kalan], ["duyuru-yeni", "duyuru-eski"])
 
-    def test_14_gun_boyunca_listede(self):
-        self.assertEqual(self._idler(13.9), {"duyuru-kisa", "duyuru-uzun"})
+    def test_dosyadan_silinen_duyuru_kalkar(self):
+        yayinda = H.elle_duyurular(self.yol)
+        kalan = H.birlestir(yayinda, [d for d in yayinda if d["id"] != "duyuru-eski"], BASLANGIC)
+        self.assertEqual([h["id"] for h in kalan], ["duyuru-yeni"])
 
-    def test_14_gunden_sonra_duser(self):
-        self.assertEqual(self._idler(14.1), {"duyuru-uzun"})
-
-    def test_gunsuz_duyuru_45_gun_kalir(self):
-        simdi = BASLANGIC + 40 * GUN
-        kalan = H.birlestir([], H.elle_duyurular(simdi, self.yol), simdi)
-        self.assertEqual([h["id"] for h in kalan], ["duyuru-uzun"])
-
-    def test_yayindaki_suresi_dolan_duyuru_kalkar(self):
-        eski = H.elle_duyurular(BASLANGIC + GUN, self.yol)          # dün yayinda ikisi de vardı
-        simdi = BASLANGIC + 15 * GUN
-        kalan = H.birlestir(eski, H.elle_duyurular(simdi, self.yol), simdi)
-        self.assertEqual([h["id"] for h in kalan], ["duyuru-uzun"])
-
-    def test_gun_alani_yayina_yazilmaz(self):
-        for d in H.elle_duyurular(BASLANGIC, self.yol):
+    def test_yalniz_bilinen_alanlar_yayina_yazilir(self):
+        for d in H.elle_duyurular(self.yol):
             self.assertLessEqual(set(d), DUYURU_ALANLARI)
+
+
+def _oyun_haberi(i, oyun, tarih):
+    return {"id": f"steam-{i}", "tur": "oyun", "baslik": "t", "ozet": "", "tarih": tarih, "oyunId": oyun,
+            "kaynak": f"Oyun {oyun}", "orijinal": "en", "dil": "en"}
+
+
+def _surucu(surum, tarih):
+    return {"id": f"nvidia-{surum}", "tur": "surucu", "baslik": "s", "ozet": "", "tarih": tarih, "kaynak": "NVIDIA"}
+
+
+class HaberSiniri(unittest.TestCase):
+    """2026-12-17..21: 120 haberin hepsi oyun haberiydi; sürücü ve duyurular listeden düşmüştü."""
+
+    def setUp(self):
+        self.simdi = BASLANGIC + 60 * GUN
+        self.oyunlar = [_oyun_haberi(i, i, self.simdi - i) for i in range(200)]       # hepsi bugünden, 200 ayrı oyun
+        self.surucu = _surucu("1", self.simdi - 44 * GUN)
+        self.duyurular = H.elle_duyurular()
+
+    def test_surucu_ve_butun_duyurular_kalir_kalani_en_yeni_oyun_haberleri(self):
+        kalan = H.birlestir([self.surucu], self.oyunlar + self.duyurular, self.simdi)
+        idler = {h["id"] for h in kalan}
+        self.assertEqual(len(kalan), H.EN_FAZLA_HABER)
+        self.assertIn("nvidia-1", idler)
+        self.assertGreaterEqual(len(self.duyurular), 4)
+        self.assertLessEqual({d["id"] for d in self.duyurular}, idler)
+        oyun = [h["id"] for h in kalan if h["tur"] == "oyun"]
+        self.assertEqual(oyun, [f"steam-{i}" for i in range(H.EN_FAZLA_HABER - 1 - len(self.duyurular))])
+        self.assertEqual([h["tarih"] for h in kalan], sorted((h["tarih"] for h in kalan), reverse=True))
+
+    def test_surucu_45_gun_kalir(self):
+        kalan = H.birlestir([self.surucu, _surucu("0", self.simdi - 46 * GUN)], [], self.simdi)
+        self.assertEqual([h["id"] for h in kalan], ["nvidia-1"])
+
+    def test_oyun_basina_sinir_birlestirmeden_sonra_da_gecerli(self):
+        eski = [_oyun_haberi(i, 236390, self.simdi - i * GUN) for i in range(2, 17)]     # War Thunder: günlerin birikmesi
+        yeni = [_oyun_haberi(i, 236390, self.simdi - i * GUN) for i in range(2)] + [_oyun_haberi(99, 730, self.simdi - 9)]
+        kalan = H.birlestir(eski, yeni, self.simdi)
+        self.assertEqual([h["id"] for h in kalan], ["steam-0", "steam-99", "steam-1"])
+
+    def test_ayrilan_haberler_siniri_asarsa_oyun_haberi_kalmaz_hicbiri_dusmez(self):
+        cok = [dict(self.duyurular[0], id=f"duyuru-{i}") for i in range(H.EN_FAZLA_HABER + 5)]
+        kalan = H.birlestir([], cok + self.oyunlar, self.simdi)
+        self.assertEqual({h["id"] for h in kalan}, {d["id"] for d in cok})
 
 
 class GercekDuyurular(unittest.TestCase):
     """data/duyurular.json'daki 0.9.0 duyurusu."""
 
     def setUp(self):
-        self.duyuru = {d["id"]: d for d in H.elle_duyurular(BASLANGIC)}["duyuru-surum-0-9-0"]
+        self.duyuru = {d["id"]: d for d in H.elle_duyurular()}["duyuru-surum-0-9-0"]
 
     def test_yedi_dil_elle_yazili(self):
         self.assertEqual(set(self.duyuru["diller"]), set(H.DILLER))
@@ -84,9 +121,9 @@ class GercekDuyurular(unittest.TestCase):
         self.assertNotIn("ceviri", self.duyuru)
         self.assertEqual(H.eksik_dil_sayisi([self.duyuru]), 0)
 
-    def test_18_aralikta_duser(self):
-        ids = {d["id"] for d in H.elle_duyurular(BASLANGIC + 15 * GUN)}
-        self.assertNotIn("duyuru-surum-0-9-0", ids)
+    def test_hicbir_duyuruda_sure_alani_yok(self):
+        with open(H.DUYURULAR, encoding="utf-8") as f:
+            self.assertFalse([d["id"] for d in json.load(f)["duyurular"] if "gun" in d])
 
 
 # biçim artığı: BBCode/HTML etiketi, yer tutucu, HTML kaçışı ("\[beta\]" gibi kaçırılmış düz köşeli parantez metindir)
@@ -289,7 +326,7 @@ class TamMetinCevirisi(unittest.TestCase):
                 mock.patch.object(H, "cevir", lambda hs, **k: gercek_cevir(
                     hs, onbellek_yolu=os.path.join(self.d.name, "o.json"), **k)), \
                 mock.patch.object(H, "tam_metin_cevir", lambda ds: gercek_tam(ds, butce_yolu=self.butce, bekle=0)), \
-                mock.patch.object(H, "elle_duyurular", lambda s: []):
+                mock.patch.object(H, "elle_duyurular", lambda: []):
             ozet = H.uret(cikti, oyunlar=[{"id": 10, "ad": "Oyun"}], indir=indir, bekle=0)
         self.assertTrue(deepl_giden, "başlık/özet DeepL'e gider")
         self.assertFalse(any(govde.strip() in m for m in deepl_giden), "tam metin DeepL'e gitmez")
@@ -589,7 +626,7 @@ class HaberFiltresi(unittest.TestCase):
         with mock.patch.object(H, "cevir", lambda hs, **k: 0), \
                 mock.patch.object(H, "tam_metin_cevir", lambda ds: {a: 0 for a in ("cevrilen", "atlanan", "istek",
                                                                              "tekrar", "hata", "uyusmaz", "kota")}), \
-                mock.patch.object(H, "elle_duyurular", lambda s: []), mock.patch.object(H, "nvidia_haberi", lambda i: None):
+                mock.patch.object(H, "elle_duyurular", lambda: []), mock.patch.object(H, "nvidia_haberi", lambda i: None):
             ozet = H.uret(d, oyunlar=[], indir=lambda a: {}, bekle=0)
         kalan = json.load(open(os.path.join(d, "haberler.json"), encoding="utf-8"))["haberler"]
         self.assertEqual([h["id"] for h in kalan], ["steam-2"])

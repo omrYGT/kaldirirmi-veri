@@ -1,6 +1,7 @@
 {
  "aciklama": "Sürüm duyurusu metinleri (Türkçe). Günlük iş, yayin/uygulama.json'daki en yeni 'son' sürüm için data/duyurular.json'da 'surum-X-Y-Z' duyurusu yoksa buradaki metinle ekler (motor/surum_duyurusu.py); diğer dilleri DeepL çevirir. Sürüm burada yoksa duyuru eklenmez, Günlük raporunda 'Sürüm notu eksik' uyarısı çıkar. Yeni sürümü yayına almadan önce buraya ekle.",
  "notlar": {
+  "0.11.0": {"baslik": "0.11.0 yayında: Akıllı hedef ve daha doğru tahminler", "ozet": "Hedef FPS'te \"Akıllı\"yı seç: CS2, VALORANT ve LoL gibi rekabetçi oyunlarda 144, diğerlerinde 60 FPS aranır. Tahminler gerçek oyun ölçümleriyle ayarlanıyor. Benzer oyunlar daha isabetli, Haberler'deki hatalar düzeldi. Bilgisayarda yan menüde \"Senin PC'nde\" vitrini var."},
   "0.10.1": {"baslik": "0.10 yayında: Ekip modu, Steam'den içe aktarma ve fazlası", "ozet": "Ekip moduyla arkadaşlarınla hangi oyunları birlikte oynayabileceğinizi gör. \"Hangi kartla oynarım?\" seçtiğin oyunlar için yeterli ekran kartını bulur. Steam kütüphaneni, istek listeni ve aile kütüphaneni tek linkle içe aktar; Windows'ta Epic oyunların da gelir."}
  }
 }

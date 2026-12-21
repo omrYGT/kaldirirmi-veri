@@ -10,8 +10,8 @@ Kaynaklar (hepsi resmî ve herkese açık):
      resmî duyuruları (yamalar, güncellemeler, etkinlikler). Başlık ve kısa bir özet gösterilir,
      tamamı için Steam'deki duyuruya gidilir. Bu duyurular İngilizcedir.
   3. Kaldırır Mı? duyuruları: data/duyurular.json'a elle yazılanlar (ör. "0.7.0 çıktı"). "diller" alanıyla
-     her dilin metni elle verilebilir (verilen diller DeepL'e gitmez); "gun" alanı verilirse duyuru o kadar
-     gün sonra listeden kendiliğinden düşer.
+     her dilin metni elle verilebilir (verilen diller DeepL'e gitmez). Süre sınırı yoktur: "Kaldırır Mı?"
+     sekmesi sürüm geçmişi gibi çalışır; duyuru yalnız dosyadan silinirse kalkar.
 
 Diller (0.8.0+): Her haberde "diller" alanı vardır: {"tr": {"baslik", "ozet"}, "en": {...}, "es": ...}.
 NVIDIA haberini her dilde biz yazıyoruz. Steam duyuruları İngilizcedir, Kaldırır Mı? duyuruları Türkçedir;
@@ -39,7 +39,8 @@ dosyasında durur ("diller" ve kaynak blokların özeti "ceviri_ozet"); bloklar 
 Sürücü ve Kaldırır Mı? duyurularının tam metin kaynağı yok: "detay": false. Listeden düşen haberin dosyası silinir.
 
 Bir kaynak o gün ulaşılamazsa önceki dosyadaki haberleri kaybolmaz: eski ve yeni haberler birleştirilir,
-sadece süresi dolanlar (oyun haberleri 21 gün, diğerleri 45 gün) düşer.
+sadece süresi dolanlar (oyun haberleri 21 gün, sürücüler 45 gün) düşer. Listede en fazla EN_FAZLA_HABER haber
+durur: önce sürücü ve Kaldırır Mı? haberlerine yer ayrılır, kalanı en yeni oyun haberleriyle dolar (birlestir).
 
 Elle denemek için:  python motor/haberler.py yayin
 """
@@ -62,8 +63,8 @@ SEMA = 1  # 0.7.0 uygulaması sema 1 dışını reddeder; "diller"/"orijinal" ek
 USER_AGENT = "KaldirirMi-veri/1.0 (+https://github.com/omrYGT/kaldirirmi-veri)"
 EN_FAZLA_HABER = 120
 OYUN_HABER_GUN = 21  # oyun duyuruları bu kadar gün listede kalır
-DIGER_HABER_GUN = 45  # sürücü ve Kaldırır Mı? duyuruları
-OYUN_BASINA = 2  # bir oyundan en fazla kaç duyuru
+SURUCU_HABER_GUN = 45  # sürücü haberleri (Kaldırır Mı? duyurularında süre sınırı yok)
+OYUN_BASINA = 2  # bir oyundan en fazla kaç duyuru (günlerin birikmesinden sonra da: birlestir)
 POPULER_OYUN = 45  # haberine bakılan en popüler oyun sayısı
 YENI_OYUN = 20  # haberine bakılan yeni çıkan oyun sayısı (son 60 gün)
 BEKLEME = 0.4  # Steam'e iki istek arası saniye
@@ -555,11 +556,8 @@ def oyun_haberleri(oyun, simdi, indir=_indir, elenen=None):
     return sonuc
 
 
-def elle_duyurular(simdi=None, yol=DUYURULAR):
-    """data/duyurular.json'daki Kaldırır Mı? duyuruları. Tarih "2026-12-01" biçiminde yazılır.
-    İsteğe bağlı "gun" alanı duyurunun kaç gün listede kalacağıdır (yoksa DIGER_HABER_GUN); süresi dolan
-    duyuru buradan dönmez, birlestir de onu listeden atar. "gun" haberler.json'a yazılmaz."""
-    simdi = int(time.time()) if simdi is None else simdi
+def elle_duyurular(yol=DUYURULAR):
+    """data/duyurular.json'daki Kaldırır Mı? duyuruları (süre sınırı yok). Tarih "2026-12-01" biçiminde yazılır."""
     sonuc = []
     for d in _oku(yol, {}).get("duyurular", []):
         try:
@@ -567,9 +565,6 @@ def elle_duyurular(simdi=None, yol=DUYURULAR):
         except (KeyError, ValueError):
             continue
         if not d.get("baslik") or not d.get("id"):
-            continue
-        gun = d.get("gun")
-        if isinstance(gun, int) and not isinstance(gun, bool) and tarih.timestamp() + gun * 86400 < simdi:
             continue
         diller = {"tr": {"baslik": d["baslik"], "ozet": d.get("ozet", "")}}
         for dil, metin in (d.get("diller") or {}).items():  # elle yazılmış çeviriler (isteğe bağlı)
@@ -1065,19 +1060,34 @@ def eksik_dil_sayisi(haberler):
 
 # ---------------------------------------------------------------- birleştirme
 
+def _haber_sirasi(h):
+    return -int(h.get("tarih", 0)), h["id"]
+
+
 def birlestir(eski, yeni, simdi):
-    """Eski ve yeni haberleri kimliğe göre birleştirir; süresi dolanları atar, yeniden eskiye sıralar."""
+    """Eski ve yeni haberleri kimliğe göre birleştirir, süresi dolanları atar, yeniden eskiye sıralar. Sürücü ve
+    Kaldırır Mı? haberlerinin hepsi kalır; EN_FAZLA_HABER'in kalanı, oyun başına en fazla OYUN_BASINA olmak üzere
+    en yeni oyun haberleriyle dolar."""
     hepsi = {h["id"]: h for h in eski}
     hepsi.update({h["id"]: h for h in yeni})  # aynı kimlikte yeni bilgi geçerli
-    kalan = []
-    for h in hepsi.values():
-        gun = OYUN_HABER_GUN if h.get("tur") == "oyun" else DIGER_HABER_GUN
-        if h.get("tur") == "duyuru" and h["id"] not in {y["id"] for y in yeni}:
-            continue  # duyurular.json'dan silinen duyuru uygulamadan da kalkar
-        if int(h.get("tarih", 0)) >= simdi - gun * 86400:
-            kalan.append(h)
-    kalan.sort(key=lambda h: (-int(h["tarih"]), h["id"]))
-    return kalan[:EN_FAZLA_HABER]
+    yeni_idler = {h["id"] for h in yeni}
+    ayrilan, oyun, oyun_sayisi = [], [], {}
+    for h in sorted(hepsi.values(), key=_haber_sirasi):
+        if h.get("tur") == "duyuru":
+            if h["id"] in yeni_idler:  # duyurular.json'dan silinen duyuru uygulamadan da kalkar
+                ayrilan.append(h)
+            continue
+        oyun_mu = h.get("tur") == "oyun"
+        if int(h.get("tarih", 0)) < simdi - (OYUN_HABER_GUN if oyun_mu else SURUCU_HABER_GUN) * 86400:
+            continue
+        if not oyun_mu:
+            ayrilan.append(h)
+            continue
+        kimlik = h.get("oyunId") or h.get("kaynak")
+        oyun_sayisi[kimlik] = oyun_sayisi.get(kimlik, 0) + 1
+        if oyun_sayisi[kimlik] <= OYUN_BASINA:
+            oyun.append(h)
+    return sorted(ayrilan + oyun[:max(0, EN_FAZLA_HABER - len(ayrilan))], key=_haber_sirasi)
 
 
 def detay_dosyalari(haberler, klasor, oyunlar=None):
@@ -1146,7 +1156,7 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
     eski = _oku(yol, {}).get("haberler", [])
     eski_metin = json.dumps(eski, ensure_ascii=False, sort_keys=True)   # aşağıda eski haberler yerinde düzeltilir
 
-    yeni = list(elle_duyurular(simdi))
+    yeni = elle_duyurular()
     surucu = nvidia_haberi(indir)
     if surucu:
         yeni.append(surucu)

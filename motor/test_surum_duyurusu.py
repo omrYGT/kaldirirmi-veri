@@ -105,7 +105,7 @@ class Ekleme(Ortam):
         with open(self.duy, "w", encoding="utf-8") as f:
             f.write('{\n "duyurular": [\n ]\n}\n')
         self.assertEqual(self.calistir()["durum"], "eklendi")
-        h = haberler.elle_duyurular(simdi=1765497600 + 86400, yol=self.duy)   # 2026-12-13
+        h = haberler.elle_duyurular(self.duy)
         self.assertEqual([x["id"] for x in h], ["duyuru-surum-0-10-1"])
         self.assertEqual(h[0]["diller"], {"tr": {"baslik": "0.10 yayında", "ozet": "Ekip modu \"x\""}})
 
@@ -115,7 +115,24 @@ class GercekDosyalar(unittest.TestCase):
         u = json.load(open(os.path.join(KOK, "yayin", "uygulama.json"), encoding="utf-8"))
         self.assertEqual(set(u), {"sema", "android", "windows"})
         for p in ("android", "windows"):
-            self.assertEqual(u[p], {"enAz": "0.8.0", "son": "0.10.1"})
+            self.assertEqual(u[p]["enAz"], "0.8.0")
+        notlar = json.load(open(os.path.join(KOK, "data", "surum_notlari.json"), encoding="utf-8"))["notlar"]
+        self.assertIn(S.en_yeni_surum(u), notlar, "yayındaki sürümün notu hazır olmalı")
+
+    def test_0_11_0_notu_hazir_uygulama_json_guncellenince_eklenir(self):
+        gercek = os.path.join(KOK, "data", "surum_notlari.json")
+        notu = json.load(open(gercek, encoding="utf-8"))["notlar"]["0.11.0"]
+        with tempfile.TemporaryDirectory() as d:
+            yol = {a: os.path.join(d, a) for a in ("uygulama", "duyurular", "durum")}
+            with open(yol["duyurular"], "w", encoding="utf-8") as f:
+                f.write(DUYURU_METNI)
+            for son, beklenen in (("0.10.1", "0.10.1"), ("0.11.0", "0.11.0")):
+                with open(yol["uygulama"], "w", encoding="utf-8") as f:
+                    json.dump({"android": {"son": son}, "windows": {"son": "0.10.1"}}, f)
+                r = S.surum_duyurusu_ekle("2026-12-23", yol["uygulama"], yol["duyurular"], gercek, yol["durum"])
+                self.assertEqual(r, {"surum": beklenen, "durum": "eklendi"})
+            ilk = json.load(open(yol["duyurular"], encoding="utf-8"))["duyurular"][0]
+        self.assertEqual((ilk["id"], ilk["baslik"], ilk["ozet"]), ("surum-0-11-0", notu["baslik"], notu["ozet"]))
 
     def test_0_10_1_duyurusu_ve_notu(self):
         d = json.load(open(os.path.join(KOK, "data", "duyurular.json"), encoding="utf-8"))["duyurular"]
