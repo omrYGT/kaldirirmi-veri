@@ -3,6 +3,51 @@
  "tarih": "2026-12-21",
  "haberler": [
   {
+   "id": "steam-1852363463748298",
+   "tur": "oyun",
+   "baslik": "Battlefield 6 - Hile Önleme İstatistikleri - Kasım",
+   "ozet": "Selam Asker, Kasım ayında 5. Sezon devam ediyor ve hile yapanlar yeni zorluklarla karşı karşıya kalıyor. Tespit sistemlerimizi yeni sistemlerimize göre güncelledik ve hile yapanları yakalamak için ilgili tespitleri iç içe yerleştirip bir araya getirebileceğimiz yeni yöntemlerden yararlanmaya başladık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463748298",
+   "tarih": 1797869042,
+   "kaynak": "Battlefield 6",
+   "oyunId": 2807960,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45712411/1e46c5f6c161da2baa556f00ca736058a7d3caac.png",
+   "diller": {
+    "en": {
+     "baslik": "Battlefield 6 - Anticheat Metrics - November",
+     "ozet": "Hey Soldier, In November, Season 5 is ongoing, and cheaters are having new difficulties. We’ve updated our detections to our new systems, and we started to leverage new ways we could nest and build related detections to trip up…"
+    },
+    "tr": {
+     "baslik": "Battlefield 6 - Hile Önleme İstatistikleri - Kasım",
+     "ozet": "Selam Asker, Kasım ayında 5. Sezon devam ediyor ve hile yapanlar yeni zorluklarla karşı karşıya kalıyor. Tespit sistemlerimizi yeni sistemlerimize göre güncelledik ve hile yapanları yakalamak için ilgili tespitleri iç içe yerleştirip bir araya getirebileceğimiz yeni yöntemlerden yararlanmaya başladık…"
+    },
+    "es": {
+     "baslik": "Battlefield 6 - Estadísticas de lucha contra las trampas - Noviembre",
+     "ozet": "Hola, soldado: En noviembre, la temporada 5 sigue en marcha y los tramposos se están encontrando con nuevas dificultades. Hemos actualizado nuestros sistemas de detección e incorporado nuevas formas de combinar y crear detecciones relacionadas para ponerles trabas…"
+    },
+    "pt": {
+     "baslik": "Battlefield 6 - Métricas Antitrapaça - Novembro",
+     "ozet": "E aí, Soldado! Em novembro, a 5ª temporada está em andamento, e os trapaceiros estão enfrentando novas dificuldades. Atualizamos nossos sistemas de detecção e começamos a utilizar novas maneiras de interligar e criar detecções relacionadas para desmascarar…"
+    },
+    "de": {
+     "baslik": "Battlefield 6 – Anti-Cheat-Statistiken – November",
+     "ozet": "Hey Soldier, im November läuft gerade Staffel 5, und Cheater haben es jetzt noch schwerer. Wir haben unsere Erkennungsmechanismen an unsere neuen Systeme angepasst und nutzen nun neue Methoden, um verwandte Erkennungsmechanismen zu verketten und auszubauen, um Cheater zu überführen…"
+    },
+    "fr": {
+     "baslik": "Battlefield 6 - Indicateurs anti-triche - Novembre",
+     "ozet": "Salut, soldat ! En novembre, la saison 5 bat son plein, et les tricheurs rencontrent de nouvelles difficultés. Nous avons mis à jour nos systèmes de détection pour les adapter à nos nouvelles infrastructures, et nous avons commencé à exploiter de nouvelles méthodes permettant d'imbriquer et de développer des détections connexes afin de déjouer…"
+    },
+    "ru": {
+     "baslik": "Battlefield 6 — Показатели античита — ноябрь",
+     "ozet": "Привет, Солдат! В ноябре продолжается 5-й сезон, и у читеров появляются новые сложности. Мы обновили наши системы обнаружения, внедрив новые механизмы, и начали использовать новые способы комбинирования и построения взаимосвязанных механизмов обнаружения, чтобы вывести их из строя…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463746973",
    "tur": "oyun",
    "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
@@ -5353,51 +5398,6 @@
     "ru": {
      "baslik": "Второй день гранд-финала PGC 2026 — ПРЯМАЯ ТРАНСЛЯЦИЯ!!",
      "ozet": "Привет, поклонники PUBG Esports. По итогам напряжённых отборочного и выживательного этапов определились 16 команд, которые примут участие в гранд-финале PGC 2026. Команды гранд-финала PGC 2026: Four Angry Men (4AM), Divine (DN), Geekay Esports…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137119766",
-   "tur": "oyun",
-   "baslik": "Hollow Knight: Silksong - Sea of Sorrow, Şimdi Satışta!",
-   "ozet": "Açık Denizlerde Bir Maceraya Atılın! Hollow Knight: Silksong - Sea of Sorrow, artık tüm oyuncular için mevcut! Bu ücretsiz içerik güncellemesinde, Pharloom’un uzun zamandır unutulmuş denizine doğru yolculuğa çıkın ve yepyeni bir maceraya dalın! Şunları arayın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119766",
-   "tarih": 1797001396,
-   "kaynak": "Hollow Knight: Silksong",
-   "oyunId": 1030300,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/34523478/9cef97c77dfc5e75368562c4c25333922512e37e.png",
-   "diller": {
-    "en": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, Available Now!",
-     "ozet": "Embark on a High-Seas Adventure! Hollow Knight: Silksong - Sea of Sorrow, is available now for all players! In this free content update, journey to Pharloom's long-forgotten sea and plunge into a whole new adventure! Search for…"
-    },
-    "tr": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, Şimdi Satışta!",
-     "ozet": "Açık Denizlerde Bir Maceraya Atılın! Hollow Knight: Silksong - Sea of Sorrow, artık tüm oyuncular için mevcut! Bu ücretsiz içerik güncellemesinde, Pharloom’un uzun zamandır unutulmuş denizine doğru yolculuğa çıkın ve yepyeni bir maceraya dalın! Şunları arayın…"
-    },
-    "es": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, ¡ya a la venta!",
-     "ozet": "¡Embárcate en una aventura en alta mar! «Hollow Knight: Silksong - Sea of Sorrow» ya está disponible para todos los jugadores. En esta actualización de contenido gratuita, viaja al mar olvidado de Pharloom y sumérgete en una aventura totalmente nueva. Busca…"
-    },
-    "pt": {
-     "baslik": "Hollow Knight: Silksong – Sea of Sorrow, já disponível!",
-     "ozet": "Embarque em uma aventura em alto mar! Hollow Knight: Silksong – Sea of Sorrow já está disponível para todos os jogadores! Nesta atualização de conteúdo gratuita, viaje até o mar há muito esquecido de Pharloom e mergulhe em uma aventura totalmente nova! Procure por…"
-    },
-    "de": {
-     "baslik": "Hollow Knight: Silksong – Sea of Sorrow, jetzt erhältlich!",
-     "ozet": "Begeben Sie sich auf ein Abenteuer auf hoher See! „Hollow Knight: Silksong – Sea of Sorrow“ ist ab sofort für alle Spieler verfügbar! Begeben Sie sich in diesem kostenlosen Inhaltsupdate auf eine Reise zu Pharlooms längst vergessenem Meer und tauchen Sie ein in ein ganz neues Abenteuer! Begeben Sie sich auf die Suche nach…"
-    },
-    "fr": {
-     "baslik": "Hollow Knight : Silksong - Sea of Sorrow, disponible dès maintenant !",
-     "ozet": "Lancez-vous dans une aventure en haute mer ! « Hollow Knight : Silksong – Sea of Sorrow » est désormais disponible pour tous les joueurs ! Dans cette mise à jour gratuite, partez à la découverte de la mer depuis longtemps oubliée de Pharloom et plongez dans une toute nouvelle aventure ! Partez à la recherche de…"
-    },
-    "ru": {
-     "baslik": "Hollow Knight: Silksong — «Море скорби» — уже в продаже!",
-     "ozet": "Отправляйтесь в приключение в открытом море! «Hollow Knight: Silksong — Sea of Sorrow» уже доступно для всех игроков! В этом бесплатном обновлении отправляйтесь в давно забытое море Фарлума и окунитесь в совершенно новое приключение! Отправляйтесь на поиски…"
     }
    },
    "ceviri": true
