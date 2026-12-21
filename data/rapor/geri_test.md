@@ -1,6 +1,6 @@
 # FPS motoru geri testi
 
-Değerlendirilen: **970 ölçüm, 131 oyun, 613 video** (olcumler.json'da 1288; "kontrol" işaretliler hariç). Kalibrasyon kaynağı: 969 YouTube ölçümü (kullanıcı bildirimi yok). Karar için en az 30 ölçüm ve 10 oyun gerekir.
+Değerlendirilen: **968 ölçüm, 131 oyun, 613 video** (olcumler.json'da 1286; "kontrol" işaretliler hariç). Kalibrasyon kaynağı: 967 YouTube ölçümü (kullanıcı bildirimi yok). Karar için en az 30 ölçüm ve 10 oyun gerekir.
 
 ## Kanallar
 
@@ -10,73 +10,73 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 |---|---|---|---|---|
 | Benchmark Blitzz | dogrulandi (elle) | 59 | 0 | — |
 | Tech Imperium | dogrulandi | 355 | 3 | %11.6 |
-| zWORMz Gaming | dogrulandi (referans) | 858 | — | — |
+| zWORMz Gaming | dogrulandi (referans) | 856 | — | — |
 | Testing Games | kontrol | 16 | 0 | — |
 
 ## Kalibrasyonsuz (yok)
 
 | | Ölçüm | Medyan %hata | Ortalama %hata (MAPE) | %20 içinde (%) | Eğilim (medyan, + = fazla tahmin) |
 |---|---|---|---|---|---|
-| **Tümü** | 970 | 30.8 | 38.4 | 33.6 | -17.4 |
-| Çözünürlük: 1080p | 969 | 30.8 | 38.3 | 33.6 | -17.4 |
+| **Tümü** | 968 | 30.8 | 38.4 | 33.7 | -17.4 |
+| Çözünürlük: 1080p | 967 | 30.8 | 38.4 | 33.7 | -17.4 |
 | Çözünürlük: 1440p | 1 | 53.5 | 53.5 | 0.0 | +53.5 |
 | Ayar: dusuk | 310 | 33.8 | 34.8 | 32.9 | -20.1 |
 | Ayar: orta | 129 | 23.5 | 33.4 | 39.5 | -2.4 |
-| Ayar: ultra | 290 | 36.0 | 44.5 | 26.9 | -22.4 |
-| Ayar: yuksek | 241 | 28.0 | 38.2 | 39.4 | -16.7 |
-| GPU sınıfı: giriş (puan <100) | 598 | 30.8 | 37.7 | 33.3 | -20.0 |
+| Ayar: ultra | 285 | 35.1 | 44.3 | 27.4 | -20.7 |
+| Ayar: yuksek | 244 | 28.7 | 38.7 | 38.9 | -17.4 |
+| GPU sınıfı: giriş (puan <100) | 597 | 30.8 | 37.8 | 33.3 | -20.0 |
 | GPU sınıfı: orta (100-200) | 282 | 31.4 | 39.9 | 35.5 | -13.0 |
-| GPU sınıfı: üst (≥200) | 90 | 30.1 | 38.0 | 30.0 | -13.0 |
+| GPU sınıfı: üst (≥200) | 89 | 30.0 | 37.8 | 30.3 | -11.8 |
 | Laptop / masaüstü: laptop | 41 | 27.2 | 49.9 | 39.0 | +0.0 |
-| Laptop / masaüstü: masaüstü | 929 | 31.1 | 37.8 | 33.4 | -17.8 |
-| Oyun kalibrasyonu: kalibresiz (k yok) | 970 | 30.8 | 38.4 | 33.6 | -17.4 |
+| Laptop / masaüstü: masaüstü | 927 | 30.8 | 37.9 | 33.4 | -17.7 |
+| Oyun kalibrasyonu: kalibresiz (k yok) | 968 | 30.8 | 38.4 | 33.7 | -17.4 |
 | Kanal: Benchmark Blitzz (dogrulandi) | 34 | 21.1 | 52.4 | 41.2 | +0.0 |
 | Kanal: Tech Imperium (dogrulandi) | 305 | 41.4 | 41.9 | 22.0 | -34.6 |
-| Kanal: zWORMz Gaming (dogrulandi) | 631 | 27.3 | 35.9 | 38.8 | -11.4 |
+| Kanal: zWORMz Gaming (dogrulandi) | 629 | 26.8 | 36.0 | 39.0 | -10.8 |
 
 ## Oyun dışarıda (oyun)
 
 | | Ölçüm | Medyan %hata | Ortalama %hata (MAPE) | %20 içinde (%) | Eğilim (medyan, + = fazla tahmin) |
 |---|---|---|---|---|---|
-| **Tümü** | 970 | 28.0 | 35.8 | 37.5 | -13.2 |
-| Çözünürlük: 1080p | 969 | 28.0 | 35.8 | 37.6 | -13.2 |
+| **Tümü** | 968 | 27.9 | 35.8 | 37.6 | -13.2 |
+| Çözünürlük: 1080p | 967 | 27.9 | 35.8 | 37.6 | -13.2 |
 | Çözünürlük: 1440p | 1 | 53.5 | 53.5 | 0.0 | +53.5 |
 | Ayar: dusuk | 310 | 33.2 | 34.3 | 35.2 | -17.5 |
 | Ayar: orta | 129 | 23.7 | 31.0 | 40.3 | -2.0 |
-| Ayar: ultra | 290 | 27.3 | 39.0 | 39.0 | -10.9 |
-| Ayar: yuksek | 241 | 28.6 | 36.6 | 37.3 | -17.2 |
-| GPU sınıfı: giriş (puan <100) | 598 | 27.3 | 34.1 | 39.1 | -14.2 |
+| Ayar: ultra | 285 | 26.6 | 38.7 | 39.6 | -10.3 |
+| Ayar: yuksek | 244 | 28.7 | 36.8 | 36.9 | -17.4 |
+| GPU sınıfı: giriş (puan <100) | 597 | 27.3 | 34.1 | 39.2 | -14.1 |
 | GPU sınıfı: orta (100-200) | 282 | 29.3 | 38.3 | 36.9 | -10.7 |
-| GPU sınıfı: üst (≥200) | 90 | 32.1 | 39.6 | 28.9 | -12.9 |
+| GPU sınıfı: üst (≥200) | 89 | 31.8 | 39.1 | 29.2 | -11.8 |
 | Laptop / masaüstü: laptop | 41 | 21.3 | 49.7 | 41.5 | +7.1 |
-| Laptop / masaüstü: masaüstü | 929 | 28.3 | 35.2 | 37.4 | -13.8 |
+| Laptop / masaüstü: masaüstü | 927 | 28.1 | 35.2 | 37.4 | -13.8 |
 | Oyun kalibrasyonu: kalibreli (k var) | 448 | 19.3 | 23.0 | 52.7 | -9.4 |
-| Oyun kalibrasyonu: kalibresiz (k yok) | 522 | 38.0 | 46.9 | 24.5 | -19.4 |
+| Oyun kalibrasyonu: kalibresiz (k yok) | 520 | 37.8 | 46.8 | 24.6 | -18.8 |
 | Kanal: Benchmark Blitzz (dogrulandi) | 34 | 24.3 | 53.8 | 38.2 | +7.4 |
 | Kanal: Tech Imperium (dogrulandi) | 305 | 35.0 | 36.4 | 28.9 | -29.2 |
-| Kanal: zWORMz Gaming (dogrulandi) | 631 | 25.0 | 34.6 | 41.7 | -9.2 |
+| Kanal: zWORMz Gaming (dogrulandi) | 629 | 25.0 | 34.5 | 41.8 | -8.9 |
 
 ## Video dışarıda (video)
 
 | | Ölçüm | Medyan %hata | Ortalama %hata (MAPE) | %20 içinde (%) | Eğilim (medyan, + = fazla tahmin) |
 |---|---|---|---|---|---|
-| **Tümü** | 970 | 15.9 | 24.0 | 59.3 | -3.7 |
-| Çözünürlük: 1080p | 969 | 16.0 | 24.0 | 59.2 | -3.6 |
+| **Tümü** | 968 | 15.8 | 23.9 | 59.2 | -3.6 |
+| Çözünürlük: 1080p | 967 | 15.8 | 23.9 | 59.2 | -3.6 |
 | Çözünürlük: 1440p | 1 | 7.9 | 7.9 | 100.0 | -7.9 |
 | Ayar: dusuk | 310 | 15.7 | 22.0 | 60.3 | +1.5 |
 | Ayar: orta | 129 | 12.5 | 21.4 | 72.9 | -3.4 |
-| Ayar: ultra | 290 | 19.5 | 27.4 | 51.0 | -6.8 |
-| Ayar: yuksek | 241 | 16.2 | 23.9 | 60.6 | -4.8 |
-| GPU sınıfı: giriş (puan <100) | 598 | 15.8 | 23.0 | 60.2 | -6.5 |
-| GPU sınıfı: orta (100-200) | 282 | 15.0 | 24.9 | 60.6 | +2.6 |
-| GPU sınıfı: üst (≥200) | 90 | 20.3 | 27.7 | 48.9 | +6.4 |
+| Ayar: ultra | 285 | 19.6 | 27.4 | 50.9 | -6.8 |
+| Ayar: yuksek | 244 | 16.2 | 23.5 | 60.2 | -4.8 |
+| GPU sınıfı: giriş (puan <100) | 597 | 15.7 | 23.0 | 60.0 | -6.5 |
+| GPU sınıfı: orta (100-200) | 282 | 15.0 | 24.8 | 60.6 | +2.6 |
+| GPU sınıfı: üst (≥200) | 89 | 20.2 | 26.9 | 49.4 | +7.5 |
 | Laptop / masaüstü: laptop | 41 | 20.7 | 45.5 | 46.3 | +12.9 |
-| Laptop / masaüstü: masaüstü | 929 | 15.6 | 23.0 | 59.8 | -4.2 |
-| Oyun kalibrasyonu: kalibreli (k var) | 905 | 15.3 | 20.8 | 61.7 | -4.2 |
-| Oyun kalibrasyonu: kalibresiz (k yok) | 65 | 37.5 | 67.9 | 26.2 | +10.7 |
+| Laptop / masaüstü: masaüstü | 927 | 15.6 | 22.9 | 59.8 | -4.2 |
+| Oyun kalibrasyonu: kalibreli (k var) | 904 | 15.3 | 20.8 | 61.5 | -4.1 |
+| Oyun kalibrasyonu: kalibresiz (k yok) | 64 | 36.7 | 67.5 | 26.6 | +13.1 |
 | Kanal: Benchmark Blitzz (dogrulandi) | 34 | 21.1 | 51.5 | 41.2 | +14.2 |
 | Kanal: Tech Imperium (dogrulandi) | 305 | 14.1 | 18.6 | 66.9 | -4.7 |
-| Kanal: zWORMz Gaming (dogrulandi) | 631 | 16.8 | 25.1 | 56.6 | -3.6 |
+| Kanal: zWORMz Gaming (dogrulandi) | 629 | 16.7 | 24.9 | 56.4 | -3.6 |
 
 ## Ölçüm ölçüm
 
@@ -177,8 +177,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | 5QyG-Rjqnbo | A Plague Tale: Requiem | RTX 3050 8GB | 1080 | orta | 39 | 51 | +30.8 | 36 | 0.712 | -7.7 | gpu |
 | 5QyG-Rjqnbo | A Plague Tale: Requiem | RTX 3050 8GB | 1080 | dusuk | 39 | 64 | +64.1 | 45 | 0.712 | +15.4 | gpu |
 | 5T9a-D0mrsg | The Witcher 3: Wild Hunt | GTX 980 Ti | 1080 | yuksek | 47 | 38 | -19.1 | 64 | 1.697 | +36.2 | gpu |
-| 5bJpUNQzVtY | Minecraft: Java Edition | RX 6900 XT | 1080 | yuksek | 442 | 113 | -74.4 | 145 | 1.937 | -67.2 | cpu |
-| 5bJpUNQzVtY | Minecraft: Java Edition | RX 6900 XT | 1080 | ultra | 381 | 113 | -70.3 | 145 | 1.937 | -61.9 | cpu |
+| 5bJpUNQzVtY | Minecraft: Java Edition  | RX 6900 XT | 1080 | yuksek | 442 | 77 | -82.6 | 335 | 1.986 | -24.2 | gpu |
 | 5kjHB7XE-eU | Hogwarts Legacy | RX 6600 XT | 1080 | orta | 119 | 93 | -21.8 | 90 | 0.963 | -24.4 | gpu |
 | 5kjHB7XE-eU | Hogwarts Legacy | RX 6600 XT | 1080 | yuksek | 74 | 77 | +4.1 | 75 | 0.963 | +1.4 | gpu |
 | 5kjHB7XE-eU | Hogwarts Legacy | RX 6600 XT | 1080 | ultra | 67 | 64 | -4.5 | 62 | 0.963 | -7.5 | gpu |
@@ -190,8 +189,8 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | 64Iwovk02Hw | Horizon Forbidden West C | GTX 1080 | 1080 | ultra | 46 | 48 | +4.3 | 36 | 0.76 | -21.7 | gpu |
 | 68XmmZWEyqQ | DOOM Eternal | GTX 1070 | 1080 | dusuk | 176 | 109 | -38.1 | 192 | 1.77 | +9.1 | gpu |
 | 6HAGEIaqjcQ | Hell Let Loose | RTX 4060 | 1080 | ultra | 118 | 98 | -16.9 | 98 | — | -16.9 | gpu |
-| 6JdLONjyeC4 | Minecraft: Java Edition | GTX 1060 6GB | 1080 | yuksek | 683 | 58 | -91.5 | 111 | 1.912 | -83.7 | gpu |
-| 6JdLONjyeC4 | Minecraft: Java Edition | GTX 1060 6GB | 1080 | ultra | 114 | 48 | -57.9 | 92 | 1.912 | -19.3 | gpu |
+| 6JdLONjyeC4 | Minecraft: Java Edition | GTX 1060 6GB | 1080 | yuksek | 683 | 58 | -91.5 | 127 | 2.186 | -81.4 | gpu |
+| 6JdLONjyeC4 | Minecraft: Java Edition  | GTX 1060 6GB | 1080 | yuksek | 114 | 20 | -82.5 | 89 | 1.994 | -21.9 | gpu |
 | 6PpYe3VT2Tw | Resident Evil Village | GTX 1050 Ti | 1080 | ultra | 28 | 25 | -10.7 | 39 | 1.547 | +39.3 | gpu |
 | 6W4rd158bzQ | Call of Duty: Modern War | GTX 1650 | 1080 | dusuk | 61 | 40 | -34.4 | 46 | 1.16 | -24.6 | gpu |
 | 6bf_Fb5lbzk | Halo: Campaign Evolved | RTX 3060 12GB | 1080 | orta | 42 | 41 | -2.4 | 51 | 1.251 | +21.4 | gpu |
@@ -226,7 +225,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | 8hWkLRT4UF0 | Diablo IV | GTX 1050 Ti | 1080 | dusuk | 83 | 67 | -19.3 | 71 | 1.055 | -14.5 | gpu |
 | 8hWkLRT4UF0 | Diablo IV | GTX 1050 Ti | 1080 | orta | 57 | 53 | -7.0 | 56 | 1.055 | -1.8 | gpu |
 | 8hWkLRT4UF0 | Diablo IV | GTX 1050 Ti | 1080 | yuksek | 39 | 45 | +15.4 | 47 | 1.055 | +20.5 | gpu |
-| 8mfs0D1DqiY | Minecraft: Java Edition  | RX 6600 | 1080 | yuksek | 592 | 69 | -88.3 | 69 | — | -88.3 | gpu |
+| 8mfs0D1DqiY | Minecraft: Java Edition | RX 6600 | 1080 | yuksek | 592 | 101 | -82.9 | 220 | 2.186 | -62.8 | gpu |
 | 90X5Id2ekPE | WUCHANG: Fallen Feathers | RTX 3050 Laptop 4GB | 1080 | dusuk | 21 | 56 | +166.7 | 56 | — | +166.7 | gpu |
 | 987HLI7ue6g | Battlefield V | RTX 3060 Ti | 1080 | ultra | 144 | 133 | -7.6 | 146 | 1.098 | +1.4 | gpu |
 | 987HLI7ue6g | Battlefield V | RTX 3060 Ti | 1080 | dusuk | 215 | 234 | +8.8 | 264 | 1.098 | +22.8 | gpu |
@@ -277,7 +276,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | BeyLzEXD_U8 | Forza Horizon 5 | GTX 1650 Super | 1080 | ultra | 54 | 32 | -40.7 | 59 | 1.802 | +9.3 | gpu |
 | BlulKZ6DkXc | Forza Horizon 5 | GTX 1660 Ti | 1080 | yuksek | 129 | 54 | -58.1 | 97 | 1.798 | -24.8 | gpu |
 | BlulKZ6DkXc | Forza Horizon 5 | GTX 1660 Ti | 1080 | ultra | 81 | 42 | -48.1 | 75 | 1.798 | -7.4 | gpu |
-| BmGpc0DmGT0 | Minecraft: Java Edition | GTX 1650 | 1080 | yuksek | 496 | 42 | -91.5 | 83 | 1.963 | -83.3 | gpu |
+| BmGpc0DmGT0 | Minecraft: Java Edition | GTX 1650 | 1080 | yuksek | 496 | 42 | -91.5 | 92 | 2.186 | -81.5 | gpu |
 | C4wWwRACZLU | Palworld | GTX 1060 6GB | 1080 | ultra | 36 | 20 | -44.4 | 20 | — | -44.4 | gpu |
 | C4wWwRACZLU | Palworld | GTX 1060 6GB | 1080 | yuksek | 36 | 26 | -27.8 | 26 | — | -27.8 | gpu |
 | C4wWwRACZLU | Palworld | GTX 1060 6GB | 1080 | orta | 61 | 32 | -47.5 | 32 | — | -47.5 | gpu |
@@ -387,8 +386,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | I_mUQyCexIk | Counter-Strike 2 | GTX 1060 6GB | 1080 | dusuk | 248 | 198 | -20.2 | 210 | 1.061 | -15.3 | gpu |
 | IaVt4MdISJw | VALORANT | RTX 3050 Laptop 4GB | 1080 | dusuk | 217 | 279 | +28.6 | 338 | 0.756 | +55.8 | cpu |
 | IamEZJlce3M | Hogwarts Legacy | GTX 1060 3GB | 1080 | dusuk | 59 | 54 | -8.5 | 53 | 0.971 | -10.2 | gpu |
-| J8YM0oMiF5o | Minecraft: Java Edition | GTX 1050 Ti | 1080 | ultra | 73 | 28 | -61.6 | 49 | 1.774 | -32.9 | gpu |
-| J8YM0oMiF5o | Minecraft: Java Edition | GTX 1050 Ti | 1080 | yuksek | 96 | 36 | -62.5 | 64 | 1.774 | -33.3 | gpu |
+| J8YM0oMiF5o | Minecraft: Java Edition  | GTX 1050 Ti | 1080 | yuksek | 96 | 19 | -80.2 | 51 | 1.874 | -46.9 | gpu |
 | Jl2XLsaUNbE | Far Cry 5 | GTX 1660 Ti | 1080 | ultra | 104 | 72 | -30.8 | 65 | 0.899 | -37.5 | gpu |
 | Jrglnd_FHk0 | Grand Theft Auto V Enhan | RTX 3070 | 1080 | ultra | 188 | 118 | -37.2 | 212 | 2.111 | +12.8 | cpu |
 | K8APSJOh0fI | Need for Speed Heat | RX 5700 | 1080 | ultra | 93 | 85 | -8.6 | 82 | 0.967 | -11.8 | gpu |
@@ -665,7 +663,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | _av6qG6Mn0Y | The Outer Worlds 2 | RTX 3050 Laptop 4GB | 1080 | dusuk | 55 | 33 | -40.0 | 40 | 1.196 | -27.3 | gpu |
 | _av6qG6Mn0Y | The Outer Worlds 2 | RTX 3050 Laptop 4GB | 1080 | orta | 25 | 25 | +0.0 | 29 | 1.196 | +16.0 | gpu |
 | _vVK-T3FYXI | Battlefield 6 | GTX 1070 | 1080 | dusuk | 58 | 49 | -15.5 | 96 | 1.951 | +65.5 | gpu |
-| _z2oH5n43Gw | Minecraft: Java Edition | RTX 4060 | 1080 | yuksek | 783 | 126 | -83.9 | 247 | 1.963 | -68.5 | gpu |
+| _z2oH5n43Gw | Minecraft: Java Edition | RTX 4060 | 1080 | yuksek | 783 | 126 | -83.9 | 275 | 2.186 | -64.9 | gpu |
 | abBZrV39B6Q | Grand Theft Auto V Enhan | RX 550 4GB | 1080 | orta | 105 | 20 | -81.0 | 41 | 2.024 | -61.0 | gpu |
 | abBZrV39B6Q | Grand Theft Auto V Enhan | RX 550 4GB | 1080 | yuksek | 52 | 16 | -69.2 | 32 | 2.024 | -38.5 | gpu |
 | ahcjrN302w0 | Dying Light: The Beast | RTX 4060 | 1080 | yuksek | 54 | 63 | +16.7 | 57 | 0.908 | +5.6 | gpu |
@@ -715,8 +713,8 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | eGyVD605xVA | Tom Clancy's Rainbow Six | RTX 3050 Laptop 4GB | 1080 | dusuk | 142 | 64 | -54.9 | 191 | 3.0 | +34.5 | gpu |
 | eGyVD605xVA | Tom Clancy's Rainbow Six | RTX 3050 Laptop 4GB | 1080 | yuksek | 92 | 40 | -56.5 | 121 | 3.0 | +31.5 | gpu |
 | eGyVD605xVA | Tom Clancy's Rainbow Six | RTX 3050 Laptop 4GB | 1080 | ultra | 68 | 31 | -54.4 | 93 | 3.0 | +36.8 | gpu |
-| eHW2Iru_YjU | Minecraft: Java Edition | RX 570 4GB | 1080 | yuksek | 353 | 48 | -86.4 | 97 | 2.008 | -72.5 | gpu |
-| eHW2Iru_YjU | Minecraft: Java Edition | RX 570 4GB | 1080 | ultra | 62 | 37 | -40.3 | 74 | 2.008 | +19.4 | gpu |
+| eHW2Iru_YjU | Minecraft: Java Edition | RX 570 4GB | 1080 | yuksek | 353 | 48 | -86.4 | 105 | 2.186 | -70.3 | gpu |
+| eHW2Iru_YjU | Minecraft: Java Edition  | RX 570 4GB | 1080 | yuksek | 62 | 19 | -69.4 | 80 | 2.17 | +29.0 | gpu |
 | ebWxwuSuYk0 | Call of Duty: Warzone | RTX 3070 | 1080 | yuksek | 162 | 93 | -42.6 | 171 | 1.828 | +5.6 | gpu |
 | ebWxwuSuYk0 | Call of Duty: Warzone | RTX 3070 | 1080 | dusuk | 193 | 140 | -27.5 | 256 | 1.828 | +32.6 | gpu |
 | edcLMVpfPrs | Overwatch 2 | RTX 3080 Ti | 1080 | ultra | 318 | 215 | -32.4 | 404 | 1.177 | +27.0 | gpu |
@@ -815,7 +813,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | kmRFlWIPCeI | Forza Horizon 5 | GTX 1060 6GB | 1080 | yuksek | 76 | 42 | -44.7 | 77 | 1.814 | +1.3 | gpu |
 | kmRFlWIPCeI | Forza Horizon 5 | GTX 1060 6GB | 1080 | ultra | 57 | 32 | -43.9 | 59 | 1.814 | +3.5 | gpu |
 | kmuBsMs8fsg | ELDEN RING | RTX 3050 8GB | 1080 | ultra | 58 | 46 | -20.7 | 60 | 1.357 | +3.4 | gpu |
-| kpw2ekISKgk | Minecraft: Java Edition | RX 580 8GB | 1080 | yuksek | 841 | 58 | -93.1 | 114 | 1.963 | -86.4 | gpu |
+| kpw2ekISKgk | Minecraft: Java Edition | RX 580 8GB | 1080 | yuksek | 841 | 58 | -93.1 | 127 | 2.186 | -84.9 | gpu |
 | kqV_iGZQFTo | Battlefield 6 | GTX 960 4GB | 1080 | dusuk | 30 | 26 | -13.3 | 50 | 1.952 | +66.7 | gpu |
 | l6uex-HKVBo | Chivalry 2 | RTX 3050 Laptop 4GB | 1080 | dusuk | 129 | 110 | -14.7 | 110 | — | -14.7 | gpu |
 | l6uex-HKVBo | Chivalry 2 | RTX 3050 Laptop 4GB | 1080 | orta | 111 | 88 | -20.7 | 88 | — | -20.7 | gpu |
@@ -1004,7 +1002,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | xLyihOFAzqo | Cyberpunk 2077 | GTX 1660 Super | 1080 | orta | 54 | 52 | -3.7 | 53 | 1.023 | -1.9 | gpu |
 | xLyihOFAzqo | Cyberpunk 2077 | GTX 1660 Super | 1080 | yuksek | 41 | 41 | +0.0 | 42 | 1.023 | +2.4 | gpu |
 | xLyihOFAzqo | Cyberpunk 2077 | GTX 1660 Super | 1080 | ultra | 41 | 31 | -24.4 | 32 | 1.023 | -22.0 | gpu |
-| xMXdS3s3hO8 | Minecraft: Java Edition  | RTX 3070 | 1080 | yuksek | 746 | 108 | -85.5 | 108 | — | -85.5 | gpu |
+| xMXdS3s3hO8 | Minecraft: Java Edition | RTX 3070 | 1080 | yuksek | 746 | 140 | -81.2 | 140 | — | -81.2 | cpu |
 | xOnPUevjep0 | Tom Clancy's Rainbow Six | GTX 1080 Ti | 1080 | dusuk | 315 | 104 | -67.0 | 349 | 2.997 | +10.8 | gpu |
 | xOnPUevjep0 | Tom Clancy's Rainbow Six | GTX 1080 Ti | 1080 | ultra | 204 | 65 | -68.1 | 193 | 2.997 | -5.4 | gpu |
 | xPmmFN5770k | Forza Horizon 5 | GTX 1650 | 1080 | dusuk | 103 | 51 | -50.5 | 92 | 1.806 | -10.7 | gpu |
@@ -1032,7 +1030,7 @@ Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az 3) re
 | ydxlZFJsVUY | Gray Zone Warfare | RTX 2060 6GB | 1080 | dusuk | 32 | 41 | +28.1 | 43 | 1.068 | +34.4 | gpu |
 | yfWezby2l1g | Grand Theft Auto V Enhan | GTX 1080 | 1080 | ultra | 76 | 70 | -7.9 | 151 | 2.159 | +98.7 | gpu |
 | ykMOskaaK6g | PUBG: BATTLEGROUNDS | GTX 1080 Ti | 1080 | ultra | 168 | 105 | -37.5 | 142 | 1.352 | -15.5 | gpu |
-| ynXgLszi8rY | Minecraft: Java Edition | GTX 1080 | 1080 | ultra | 145 | 77 | -46.9 | 152 | 1.974 | +4.8 | gpu |
+| ynXgLszi8rY | Minecraft: Java Edition  | GTX 1080 | 1080 | yuksek | 145 | 32 | -77.9 | 148 | 2.087 | +2.1 | gpu |
 | ysOQh3_PKAI | Hogwarts Legacy | RTX 4060 | 1080 | ultra | 74 | 71 | -4.1 | 69 | 0.971 | -6.8 | gpu |
 | ysOQh3_PKAI | Hogwarts Legacy | RTX 4060 | 1080 | yuksek | 88 | 86 | -2.3 | 84 | 0.971 | -4.5 | gpu |
 | z10gyZelXfs | DOOM: The Dark Ages | RX 9070 | 1080 | ultra | 141 | 74 | -47.5 | 71 | 0.968 | -49.6 | gpu |
@@ -1106,7 +1104,7 @@ Dışlananlar:
 - 86kQ8Dwyiy8 1080p yuksek: durum: kontrol
 - 86kQ8Dwyiy8 1080p ultra: durum: kontrol
 - 8hWkLRT4UF0 1080p ultra: durum: kontrol
-- 8mfs0D1DqiY 1080p ultra: durum: kontrol
+- 8mfs0D1DqiY 1080p yuksek: durum: kontrol
 - 9BhyETu3gU4 1080p dusuk: durum: kontrol
 - 9BhyETu3gU4 1080p orta: durum: kontrol
 - 9BhyETu3gU4 1080p ultra: durum: kontrol
@@ -1265,7 +1263,7 @@ Dışlananlar:
 - i5WZ9sOhG1Q 1080p ultra: durum: kontrol
 - i5WZ9sOhG1Q 1080p orta: durum: kontrol
 - iNoLPCOTbKk 1080p yuksek: durum: kontrol
-- iNoLPCOTbKk 1080p ultra: durum: kontrol
+- iNoLPCOTbKk 1080p yuksek: durum: kontrol
 - ih1HyoqSQ1k 1080p yuksek: durum: kontrol
 - ih1HyoqSQ1k 1080p orta: durum: kontrol
 - inf-ioosA-g 1080p ultra: durum: kontrol
@@ -1355,7 +1353,7 @@ Dışlananlar:
 - wtD95QDj6U0 1080p dusuk: durum: kontrol
 - wyRu4cHdox8 1080p ultra: durum: kontrol
 - x8GZqWrnjkA 1080p ultra: durum: kontrol
-- xMXdS3s3hO8 1080p ultra: durum: kontrol
+- xMXdS3s3hO8 1080p yuksek: durum: kontrol
 - xP1nWoaB2P0 1080p yuksek: durum: kontrol
 - xXdqbQtEu9c 1080p ultra: durum: kontrol
 - xvHk8-ASAjo 1080p dusuk: durum: kontrol
@@ -1380,17 +1378,17 @@ Medyan %hata ve parantez içinde değişimi (puan; eksi = iyileşme). Diğer sü
 
 | Aday | Tahmini değişen ölçüm | Medyan (yok) | Medyan (video) | MAPE farkı | %20 içi farkı | %95 aralık | Karar |
 |---|---|---|---|---|---|---|---|
-| a) yumuşak CPU tavanı, p=3 | 752 | 32.7 (+1.8) | 16.2 (+0.3) | -0.9 | +0.5 | -0.4 … +1.0 | ret |
-| a) yumuşak CPU tavanı, p=4 | 580 | 32.0 (+1.2) | 15.8 (-0.1) | -0.8 | +0.7 | -0.8 … +0.6 | ret |
-| a) yumuşak CPU tavanı, p=5 | 440 | 31.2 (+0.4) | 15.9 (-0.0) | -0.6 | +0.8 | -0.6 … +0.4 | ret |
-| a) yumuşak CPU tavanı, p=6 | 356 | 31.1 (+0.3) | 15.7 (-0.2) | -0.5 | +0.6 | -0.6 … +0.2 | ret |
-| a) yumuşak CPU tavanı, p=7 | 304 | 31.1 (+0.3) | 15.5 (-0.3) | -0.4 | +0.3 | -0.6 … +0.2 | ret |
-| a) yumuşak CPU tavanı, p=8 | 262 | 30.9 (+0.1) | 15.6 (-0.3) | -0.3 | +0.3 | -0.5 … +0.1 | ret |
-| b) kademeli VRAM cezası, ölçek=0.25 | 179 | 31.2 (+0.4) | 16.0 (+0.1) | -0.0 | +0.5 | -0.4 … +0.4 | ret |
-| b) kademeli VRAM cezası, ölçek=0.5 | 240 | 32.1 (+1.3) | 15.9 (-0.0) | +0.2 | -0.5 | -0.6 … +0.6 | ret |
-| b) kademeli VRAM cezası, ölçek=0.75 | 264 | 32.9 (+2.0) | 16.2 (+0.3) | +0.7 | -1.0 | -0.5 … +1.3 | ret |
-| b) kademeli VRAM cezası, ölçek=1.0 | 266 | 33.9 (+3.1) | 17.0 (+1.1) | +1.4 | -2.8 | -0.0 … +2.4 | ret |
-| c) öğrenilen çarpanlar (oyun bazında çapraz doğrulama) | 605 | 31.6 (+0.8) | 16.0 (+0.1) | -0.1 | +0.5 | -0.7 … +0.9 | ret |
+| a) yumuşak CPU tavanı, p=3 | 747 | 32.5 (+1.7) | 16.1 (+0.4) | -0.9 | +0.5 | -0.4 … +1.0 | ret |
+| a) yumuşak CPU tavanı, p=4 | 579 | 31.9 (+1.1) | 15.8 (+0.0) | -0.8 | +0.7 | -0.8 … +0.6 | ret |
+| a) yumuşak CPU tavanı, p=5 | 439 | 31.2 (+0.4) | 15.8 (+0.0) | -0.6 | +0.8 | -0.6 … +0.4 | ret |
+| a) yumuşak CPU tavanı, p=6 | 357 | 31.1 (+0.4) | 15.6 (-0.2) | -0.5 | +0.6 | -0.6 … +0.2 | ret |
+| a) yumuşak CPU tavanı, p=7 | 305 | 30.9 (+0.2) | 15.5 (-0.2) | -0.4 | +0.3 | -0.6 … +0.2 | ret |
+| a) yumuşak CPU tavanı, p=8 | 263 | 30.8 (+0.0) | 15.6 (-0.2) | -0.3 | +0.3 | -0.6 … +0.2 | ret |
+| b) kademeli VRAM cezası, ölçek=0.25 | 177 | 31.1 (+0.3) | 15.8 (+0.1) | -0.0 | +0.7 | -0.5 … +0.4 | ret |
+| b) kademeli VRAM cezası, ölçek=0.5 | 239 | 32.1 (+1.3) | 15.8 (+0.0) | +0.2 | -0.5 | -0.5 … +0.7 | ret |
+| b) kademeli VRAM cezası, ölçek=0.75 | 263 | 32.7 (+1.9) | 16.2 (+0.5) | +0.7 | -0.7 | -0.5 … +1.3 | ret |
+| b) kademeli VRAM cezası, ölçek=1.0 | 265 | 33.9 (+3.1) | 16.9 (+1.2) | +1.3 | -2.5 | -0.1 … +2.3 | ret |
+| c) öğrenilen çarpanlar (oyun bazında çapraz doğrulama) | 531 | 31.2 (+0.5) | 15.6 (-0.1) | -0.1 | +1.0 | -0.7 … +0.7 | ret |
 
 ## Kalibrasyon parametreleri (video dışarıda)
 
@@ -1398,24 +1396,24 @@ Medyan %hata ve parantez içinde değişimi (puan; eksi = iyileşme). Diğer sü
 
 | Aday | k'si değişen ölçüm | Medyan (video) | MAPE | %20 içi (%) | Eğilim | %95 aralık | Karar |
 |---|---|---|---|---|---|---|---|
-| üretimdeki (taban) | — | 15.9 | 24.0 | 59.3 | -3.7 | — | — |
-| işlemci yakınlığı eski kuralla (katsayısız tahmin; 06.12.2026 öncesi) | 412 | 18.1 (+2.2) | 26.5 (+2.5) | 53.5 | -6.2 | -0.3 … +5.5 | ret |
-| ön bilgi ağırlığı 0 | 448 | 15.7 (-0.2) | 24.1 (+0.1) | 59.4 | -3.4 | -0.5 … +0.5 | ret |
-| ön bilgi ağırlığı 1 | 448 | 15.7 (-0.1) | 24.0 (-0.0) | 59.6 | -3.5 | -0.4 … +0.5 | ret |
-| ön bilgi ağırlığı 2 | 446 | 15.8 (-0.1) | 23.9 (-0.0) | 59.3 | -3.6 | -0.4 … +0.2 | ret |
-| ön bilgi ağırlığı 6 | 456 | 16.3 (+0.4) | 24.2 (+0.2) | 59.6 | -3.6 | -0.1 … +0.8 | ret |
-| k sınırları 0.5–2.0 | 82 | 16.7 (+0.8) | 24.7 (+0.7) | 57.1 | -4.3 | -0.4 … +3.4 | ret |
-| k sınırları 0.25–4.0 | 8 | 15.9 (+0.0) | 24.0 (+0.0) | 59.3 | -3.7 | -0.1 … +0.0 | ret |
+| üretimdeki (taban) | — | 15.8 | 23.9 | 59.2 | -3.6 | — | — |
+| işlemci yakınlığı eski kuralla (katsayısız tahmin; 06.12.2026 öncesi) | 413 | 17.8 (+2.1) | 26.6 (+2.7) | 53.5 | -6.2 | -0.2 … +5.6 | ret |
+| ön bilgi ağırlığı 0 | 447 | 15.7 (-0.1) | 23.9 (+0.0) | 59.5 | -3.4 | -0.5 … +0.5 | ret |
+| ön bilgi ağırlığı 1 | 447 | 15.7 (-0.0) | 23.8 (-0.1) | 59.8 | -3.5 | -0.4 … +0.5 | ret |
+| ön bilgi ağırlığı 2 | 445 | 15.7 (-0.0) | 23.8 (-0.1) | 59.5 | -3.5 | -0.4 … +0.2 | ret |
+| ön bilgi ağırlığı 6 | 455 | 16.3 (+0.5) | 24.1 (+0.2) | 59.7 | -3.5 | -0.1 … +0.9 | ret |
+| k sınırları 0.5–2.0 | 91 | 16.4 (+0.6) | 24.6 (+0.8) | 57.1 | -4.3 | -0.4 … +3.2 | ret |
+| k sınırları 0.25–4.0 | 8 | 15.8 (+0.0) | 23.9 (+0.0) | 59.2 | -3.6 | -0.1 … +0.0 | ret |
 
 ## Deney: motor önseli (motor dosyaları değişmedi)
 
 "Oyun dışarıda" modunda k'si olmayan ölçüme oyununun motor ailesinin (PCGamingWiki, data/pcgw.json) medyan k'sı uygulanır. Medyan, en az 3 k'li oyunu olan motorlar için, değerlendirilen oyun hiç görülmeden (onun YouTube ölçümleri çıkarılıp yeniden hesaplanan k'lar + elle ölçülmüş k'lar) bulunur. Karar: en az 30 etkilenen ölçüm ve 10 oyun; tüm ölçümlerde medyan hata en az 2.0 puan düşmeli ve oyunlar yeniden örneklenerek bulunan %95 aralığın üst ucu 0'ın altında olmalı.
 
-Oyun dışarıda modunda k'siz ölçüm: 522; motoru bilinen: 450; motor medyanı uygulanabilen (etkilenen): **298 ölçüm, 40 oyun**.
+Oyun dışarıda modunda k'siz ölçüm: 520; motoru bilinen: 445; motor medyanı uygulanabilen (etkilenen): **298 ölçüm, 40 oyun**.
 
 | | Ölçüm | Medyan %hata (önce) | Medyan %hata (sonra) | Fark (puan) | %20 içi (önce → sonra) |
 |---|---|---|---|---|---|
-| Tümü | 970 | 28.0 | 27.2 | -0.8 | 37.5 → 38.8 |
+| Tümü | 968 | 27.9 | 27.2 | -0.8 | 37.6 → 38.8 |
 | Etkilenenler | 298 | 36.7 | 33.4 | -3.3 | 23.2 → 27.2 |
 
 %95 aralık (tüm ölçümler, oyunlar yeniden örneklenerek): -3.7 … +0.8 · **Karar: ret**
@@ -1727,141 +1725,141 @@ Bütün veriyle motor medyanları (bilgi): Unreal Engine 4 1.08 (19 oyun), Unrea
 
 | Çarpan | Mevcut | Öğrenilen | Destekleyen video (aynı videoda karşılaştırma) |
 |---|---|---|---|
-| ayar dusuk | 1.5 | 1.3837 | 151 |
-| ayar orta | 1.2 | 1.185 | 99 |
-| ayar ultra | 0.83 | 0.7939 | 115 |
+| ayar dusuk | 1.5 | 1.4002 | 151 |
+| ayar orta | 1.2 | 1.1963 | 99 |
+| ayar ultra | 0.83 | 0.8176 | 112 |
 | coz 1440 | 0.71 | 0.738 | 1 |
 
 Oyun bazında çapraz doğrulamada her katman:
 
-- Minecraft: Java Edition + Shad dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
+- Minecraft: Java Edition + Shad dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
 - Minecraft: Java Edition dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
-- Fortnite dışarıda: ayar dusuk = 1.3463, ayar orta = 1.1527, ayar ultra = 0.7932, coz 1440 = 0.738
-- VALORANT dışarıda: ayar dusuk = 1.3864, ayar orta = 1.1861, ayar ultra = 0.7947, coz 1440 = 0.738
-- Counter-Strike 2 dışarıda: ayar dusuk = 1.386, ayar orta = 1.1859, ayar ultra = 0.7945, coz 1440 = 0.738
-- Crysis dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Far Cry 3 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- DayZ dışarıda: ayar dusuk = 1.3849, ayar orta = 1.1852, ayar ultra = 0.793, coz 1440 = 0.738
-- Dying Light dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Thief dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- The Forest dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- 7 Days to Die dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Rust dışarıda: ayar dusuk = 1.3842, ayar orta = 1.1848, ayar ultra = 0.7924, coz 1440 = 0.738
-- Rocket League dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- The Witcher 3: Wild Hunt — Rem dışarıda: ayar dusuk = 1.3831, ayar orta = 1.1858, ayar ultra = 0.7939, coz 1440 = 0.738
-- Resident Evil dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- ARK: Survival Evolved dışarıda: ayar dusuk = 1.3847, ayar orta = 1.1842, ayar ultra = 0.7962, coz 1440 = 0.738
-- Tom Clancy's Rainbow Six Siege dışarıda: ayar dusuk = 1.3891, ayar orta = 1.1855, ayar ultra = 0.7885, coz 1440 = 0.738
-- Fallout 4 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- DOOM dışarıda: ayar dusuk = 1.3856, ayar orta = 1.1853, ayar ultra = 0.7925, coz 1440 = 0.738
-- Dead by Daylight dışarıda: ayar dusuk = 1.3836, ayar orta = 1.1849, ayar ultra = 0.7938, coz 1440 = 0.738
-- Borderlands 3 dışarıda: ayar dusuk = 1.3842, ayar orta = 1.1824, ayar ultra = 0.7938, coz 1440 = 0.738
-- Resident Evil 7 Biohazard dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Far Cry 5 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- HELLDIVERS 2 dışarıda: ayar dusuk = 1.3827, ayar orta = 1.1843, ayar ultra = 0.7925, coz 1440 = 0.738
-- PUBG: BATTLEGROUNDS dışarıda: ayar dusuk = 1.3865, ayar orta = 1.1854, ayar ultra = 0.7918, coz 1440 = 0.738
-- The Crew 2 dışarıda: ayar dusuk = 1.3828, ayar orta = 1.1844, ayar ultra = 0.7927, coz 1440 = 0.738
-- BattleBit Remastered dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Hell Let Loose dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- A Plague Tale: Innocence dışarıda: ayar dusuk = 1.3852, ayar orta = 1.1864, ayar ultra = 0.7919, coz 1440 = 0.738
-- DOOM Eternal dışarıda: ayar dusuk = 1.3912, ayar orta = 1.1862, ayar ultra = 0.7882, coz 1440 = 0.738
-- Valheim dışarıda: ayar dusuk = 1.3759, ayar orta = 1.1867, ayar ultra = 0.7946, coz 1440 = 0.738
-- Dead Island 2 dışarıda: ayar dusuk = 1.3831, ayar orta = 1.1858, ayar ultra = 0.7939, coz 1440 = 0.738
-- Hogwarts Legacy dışarıda: ayar dusuk = 1.3742, ayar orta = 1.1742, ayar ultra = 0.7917, coz 1440 = 0.738
-- Hollow Knight: Silksong dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Mafia: Definitive Edition dışarıda: ayar dusuk = 1.3846, ayar orta = 1.1865, ayar ultra = 0.7943, coz 1440 = 0.738
-- Baldur's Gate 3 dışarıda: ayar dusuk = 1.3854, ayar orta = 1.185, ayar ultra = 0.7928, coz 1440 = 0.738
-- Marvel's Guardians of the Gala dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Cyberpunk 2077 dışarıda: ayar dusuk = 1.3773, ayar orta = 1.1867, ayar ultra = 0.7872, coz 1440 = 0.738
-- Fall Guys dışarıda: ayar dusuk = 1.3894, ayar orta = 1.1905, ayar ultra = 0.7958, coz 1440 = 0.738
-- Fallout 76 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- STAR WARS Jedi: Fallen Order dışarıda: ayar dusuk = 1.3834, ayar orta = 1.1848, ayar ultra = 0.7935, coz 1440 = 0.738
-- Apex Legends dışarıda: ayar dusuk = 1.3766, ayar orta = 1.1821, ayar ultra = 0.792, coz 1440 = 0.738
-- Red Dead Redemption 2 dışarıda: ayar dusuk = 1.3779, ayar orta = 1.1841, ayar ultra = 0.7984, coz 1440 = 0.71
-- A Plague Tale: Requiem dışarıda: ayar dusuk = 1.3846, ayar orta = 1.1838, ayar ultra = 0.794, coz 1440 = 0.738
-- Resident Evil Village dışarıda: ayar dusuk = 1.3846, ayar orta = 1.1839, ayar ultra = 0.794, coz 1440 = 0.738
-- NARAKA: BLADEPOINT dışarıda: ayar dusuk = 1.3851, ayar orta = 1.1883, ayar ultra = 0.7946, coz 1440 = 0.738
-- Detroit: Become Human dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Need for Speed Heat dışarıda: ayar dusuk = 1.3875, ayar orta = 1.1856, ayar ultra = 0.7911, coz 1440 = 0.738
-- STAR WARS Battlefront II dışarıda: ayar dusuk = 1.3823, ayar orta = 1.1868, ayar ultra = 0.7938, coz 1440 = 0.738
-- Battlefield V dışarıda: ayar dusuk = 1.3873, ayar orta = 1.1858, ayar ultra = 0.7887, coz 1440 = 0.738
-- Battlefield 3 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Battlefield 1 dışarıda: ayar dusuk = 1.3799, ayar orta = 1.1845, ayar ultra = 0.7918, coz 1440 = 0.738
-- Battlefield 4 dışarıda: ayar dusuk = 1.3846, ayar orta = 1.1835, ayar ultra = 0.7964, coz 1440 = 0.738
-- Halo Infinite dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- ELDEN RING dışarıda: ayar dusuk = 1.3846, ayar orta = 1.1847, ayar ultra = 0.7897, coz 1440 = 0.738
-- Days Gone dışarıda: ayar dusuk = 1.3849, ayar orta = 1.1872, ayar ultra = 0.7934, coz 1440 = 0.738
-- Need for Speed dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- REMNANT II dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Borderlands 4 dışarıda: ayar dusuk = 1.3833, ayar orta = 1.1855, ayar ultra = 0.7939, coz 1440 = 0.738
-- Sons Of The Forest dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Stray dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Manor Lords dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- The Outer Worlds 2 dışarıda: ayar dusuk = 1.3803, ayar orta = 1.1894, ayar ultra = 0.7936, coz 1440 = 0.738
-- Ghostwire: Tokyo dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Battlefield 2042 dışarıda: ayar dusuk = 1.3839, ayar orta = 1.1837, ayar ultra = 0.7958, coz 1440 = 0.738
-- Forza Horizon 5 dışarıda: ayar dusuk = 1.3933, ayar orta = 1.1948, ayar ultra = 0.8163, coz 1440 = 0.738
-- God of War dışarıda: ayar dusuk = 1.3825, ayar orta = 1.1845, ayar ultra = 0.7936, coz 1440 = 0.738
-- Palworld dışarıda: ayar dusuk = 1.3794, ayar orta = 1.1819, ayar ultra = 0.7919, coz 1440 = 0.738
-- SILENT HILL: Townfall dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- S.T.A.L.K.E.R. 2: Heart of Cho dışarıda: ayar dusuk = 1.385, ayar orta = 1.1846, ayar ultra = 0.7942, coz 1440 = 0.738
-- Starfield dışarıda: ayar dusuk = 1.3872, ayar orta = 1.1887, ayar ultra = 0.7938, coz 1440 = 0.738
-- Kingdom Come: Deliverance II dışarıda: ayar dusuk = 1.3776, ayar orta = 1.1833, ayar ultra = 0.7944, coz 1440 = 0.738
-- DRAGON BALL: Sparking! ZERO dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- ARC Raiders dışarıda: ayar dusuk = 1.3878, ayar orta = 1.1897, ayar ultra = 0.801, coz 1440 = 0.738
-- Marvel’s Spider-Man Remastered dışarıda: ayar dusuk = 1.3829, ayar orta = 1.1837, ayar ultra = 0.7923, coz 1440 = 0.738
-- Chivalry 2 dışarıda: ayar dusuk = 1.3838, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Need for Speed Unbound dışarıda: ayar dusuk = 1.3811, ayar orta = 1.1813, ayar ultra = 0.793, coz 1440 = 0.738
-- ARMORED CORE VI FIRES OF RUBIC dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- The Last of Us Part I dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Clair Obscur: Expedition 33 dışarıda: ayar dusuk = 1.3828, ayar orta = 1.1862, ayar ultra = 0.7938, coz 1440 = 0.738
-- Nightingale dışarıda: ayar dusuk = 1.3852, ayar orta = 1.1861, ayar ultra = 0.7944, coz 1440 = 0.738
-- Call of Duty: Warzone dışarıda: ayar dusuk = 1.4019, ayar orta = 1.1924, ayar ultra = 0.7988, coz 1440 = 0.738
-- Subnautica 2 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Road to Vostok dışarıda: ayar dusuk = 1.3868, ayar orta = 1.1855, ayar ultra = 0.7916, coz 1440 = 0.738
-- Call of Duty: Black Ops Cold W dışarıda: ayar dusuk = 1.3813, ayar orta = 1.184, ayar ultra = 0.7933, coz 1440 = 0.738
-- Call of Duty: Modern Warfare dışarıda: ayar dusuk = 1.3843, ayar orta = 1.1839, ayar ultra = 0.794, coz 1440 = 0.738
-- Enlisted dışarıda: ayar dusuk = 1.3866, ayar orta = 1.1877, ayar ultra = 0.7922, coz 1440 = 0.738
-- High On Life 2 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Arena Breakout: Infinite dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- THE FINALS dışarıda: ayar dusuk = 1.3862, ayar orta = 1.1847, ayar ultra = 0.7945, coz 1440 = 0.738
-- Assassin's Creed Valhalla dışarıda: ayar dusuk = 1.3837, ayar orta = 1.187, ayar ultra = 0.7927, coz 1440 = 0.738
-- Ghost of Tsushima DIRECTOR'S C dışarıda: ayar dusuk = 1.3842, ayar orta = 1.1862, ayar ultra = 0.7942, coz 1440 = 0.738
-- WUCHANG: Fallen Feathers dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- God of War Ragnarök dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Diablo IV dışarıda: ayar dusuk = 1.3788, ayar orta = 1.1831, ayar ultra = 0.7926, coz 1440 = 0.738
-- Overwatch 2 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Black Myth: Wukong dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Far Cry 6 dışarıda: ayar dusuk = 1.382, ayar orta = 1.1869, ayar ultra = 0.7925, coz 1440 = 0.738
-- ARK: Survival Ascended dışarıda: ayar dusuk = 1.3827, ayar orta = 1.1849, ayar ultra = 0.7948, coz 1440 = 0.738
-- Bodycam dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Horizon Forbidden West Complet dışarıda: ayar dusuk = 1.3852, ayar orta = 1.181, ayar ultra = 0.7927, coz 1440 = 0.738
-- Gray Zone Warfare dışarıda: ayar dusuk = 1.3863, ayar orta = 1.187, ayar ultra = 0.7924, coz 1440 = 0.738
-- Forza Horizon 6 dışarıda: ayar dusuk = 1.3855, ayar orta = 1.1863, ayar ultra = 0.7966, coz 1440 = 0.738
-- Delta Force dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- The Last of Us Part II Remaste dışarıda: ayar dusuk = 1.3838, ayar orta = 1.1852, ayar ultra = 0.794, coz 1440 = 0.738
-- ELDEN RING NIGHTREIGN dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Marvel's Spider-Man 2 dışarıda: ayar dusuk = 1.3849, ayar orta = 1.1878, ayar ultra = 0.7945, coz 1440 = 0.738
-- Red Dead Redemption dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Indiana Jones and the Great Ci dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Resonance: A Plague Tale Legac dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Marvel Rivals dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Halo: Campaign Evolved dışarıda: ayar dusuk = 1.3843, ayar orta = 1.1851, ayar ultra = 0.7926, coz 1440 = 0.738
-- Battlefield 6 dışarıda: ayar dusuk = 1.3794, ayar orta = 1.1852, ayar ultra = 0.7863, coz 1440 = 0.738
-- Avatar: Frontiers of Pandora dışarıda: ayar dusuk = 1.3839, ayar orta = 1.1854, ayar ultra = 0.794, coz 1440 = 0.738
-- FINAL FANTASY VII REBIRTH dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Call of Duty: Black Ops 6 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Dying Light: The Beast dışarıda: ayar dusuk = 1.3841, ayar orta = 1.1858, ayar ultra = 0.7941, coz 1440 = 0.738
-- DOOM: The Dark Ages dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Assassin's Creed Shadows dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Grand Theft Auto V Enhanced dışarıda: ayar dusuk = 1.3811, ayar orta = 1.179, ayar ultra = 0.7927, coz 1440 = 0.738
-- Anno 117: Pax Romana dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- DEATH STRANDING 2: ON THE BEAC dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Crimson Desert dışarıda: ayar dusuk = 1.3856, ayar orta = 1.1858, ayar ultra = 0.7944, coz 1440 = 0.738
-- Stellar Blade dışarıda: ayar dusuk = 1.3846, ayar orta = 1.1838, ayar ultra = 0.794, coz 1440 = 0.738
-- Call of Duty: Black Ops 7 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- The Blood of Dawnwalker dışarıda: ayar dusuk = 1.3844, ayar orta = 1.1841, ayar ultra = 0.794, coz 1440 = 0.738
-- Resident Evil Requiem dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- 007 First Light dışarıda: ayar dusuk = 1.3853, ayar orta = 1.1857, ayar ultra = 0.7944, coz 1440 = 0.738
-- Phantom Blade Zero dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
-- Call of Duty: Modern Warfare 4 dışarıda: ayar dusuk = 1.3837, ayar orta = 1.185, ayar ultra = 0.7939, coz 1440 = 0.738
+- Fortnite dışarıda: ayar dusuk = 1.3633, ayar orta = 1.1644, ayar ultra = 0.8179, coz 1440 = 0.738
+- VALORANT dışarıda: ayar dusuk = 1.403, ayar orta = 1.1975, ayar ultra = 0.8184, coz 1440 = 0.738
+- Counter-Strike 2 dışarıda: ayar dusuk = 1.4026, ayar orta = 1.1973, ayar ultra = 0.8184, coz 1440 = 0.738
+- Crysis dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Far Cry 3 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- DayZ dışarıda: ayar dusuk = 1.4013, ayar orta = 1.1964, ayar ultra = 0.8168, coz 1440 = 0.738
+- Dying Light dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Thief dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- The Forest dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- 7 Days to Die dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Rust dışarıda: ayar dusuk = 1.4007, ayar orta = 1.1962, ayar ultra = 0.8163, coz 1440 = 0.738
+- Rocket League dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- The Witcher 3: Wild Hunt — Rem dışarıda: ayar dusuk = 1.3996, ayar orta = 1.197, ayar ultra = 0.8176, coz 1440 = 0.738
+- Resident Evil dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- ARK: Survival Evolved dışarıda: ayar dusuk = 1.4014, ayar orta = 1.1958, ayar ultra = 0.8203, coz 1440 = 0.738
+- Tom Clancy's Rainbow Six Siege dışarıda: ayar dusuk = 1.405, ayar orta = 1.1969, ayar ultra = 0.8132, coz 1440 = 0.738
+- Fallout 4 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- DOOM dışarıda: ayar dusuk = 1.402, ayar orta = 1.1966, ayar ultra = 0.8162, coz 1440 = 0.738
+- Dead by Daylight dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1964, ayar ultra = 0.8177, coz 1440 = 0.738
+- Borderlands 3 dışarıda: ayar dusuk = 1.4008, ayar orta = 1.1938, ayar ultra = 0.8175, coz 1440 = 0.738
+- Resident Evil 7 Biohazard dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Far Cry 5 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- HELLDIVERS 2 dışarıda: ayar dusuk = 1.3995, ayar orta = 1.1958, ayar ultra = 0.8166, coz 1440 = 0.738
+- PUBG: BATTLEGROUNDS dışarıda: ayar dusuk = 1.4026, ayar orta = 1.1967, ayar ultra = 0.8157, coz 1440 = 0.738
+- The Crew 2 dışarıda: ayar dusuk = 1.3994, ayar orta = 1.1958, ayar ultra = 0.8166, coz 1440 = 0.738
+- BattleBit Remastered dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Hell Let Loose dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- A Plague Tale: Innocence dışarıda: ayar dusuk = 1.4018, ayar orta = 1.1977, ayar ultra = 0.8157, coz 1440 = 0.738
+- DOOM Eternal dışarıda: ayar dusuk = 1.4069, ayar orta = 1.1973, ayar ultra = 0.8122, coz 1440 = 0.738
+- Valheim dışarıda: ayar dusuk = 1.3924, ayar orta = 1.198, ayar ultra = 0.8185, coz 1440 = 0.738
+- Dead Island 2 dışarıda: ayar dusuk = 1.3996, ayar orta = 1.1971, ayar ultra = 0.8176, coz 1440 = 0.738
+- Hogwarts Legacy dışarıda: ayar dusuk = 1.3916, ayar orta = 1.1861, ayar ultra = 0.8167, coz 1440 = 0.738
+- Hollow Knight: Silksong dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Mafia: Definitive Edition dışarıda: ayar dusuk = 1.4012, ayar orta = 1.1979, ayar ultra = 0.8181, coz 1440 = 0.738
+- Baldur's Gate 3 dışarıda: ayar dusuk = 1.4018, ayar orta = 1.1962, ayar ultra = 0.8166, coz 1440 = 0.738
+- Marvel's Guardians of the Gala dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Cyberpunk 2077 dışarıda: ayar dusuk = 1.3958, ayar orta = 1.1991, ayar ultra = 0.8138, coz 1440 = 0.738
+- Fall Guys dışarıda: ayar dusuk = 1.4062, ayar orta = 1.2021, ayar ultra = 0.8197, coz 1440 = 0.738
+- Fallout 76 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- STAR WARS Jedi: Fallen Order dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8177, coz 1440 = 0.738
+- Apex Legends dışarıda: ayar dusuk = 1.3933, ayar orta = 1.1936, ayar ultra = 0.8157, coz 1440 = 0.738
+- Red Dead Redemption 2 dışarıda: ayar dusuk = 1.3942, ayar orta = 1.1954, ayar ultra = 0.8225, coz 1440 = 0.71
+- A Plague Tale: Requiem dışarıda: ayar dusuk = 1.4011, ayar orta = 1.1951, ayar ultra = 0.8177, coz 1440 = 0.738
+- Resident Evil Village dışarıda: ayar dusuk = 1.4011, ayar orta = 1.1951, ayar ultra = 0.8177, coz 1440 = 0.738
+- NARAKA: BLADEPOINT dışarıda: ayar dusuk = 1.4017, ayar orta = 1.1998, ayar ultra = 0.8184, coz 1440 = 0.738
+- Detroit: Become Human dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Need for Speed Heat dışarıda: ayar dusuk = 1.4036, ayar orta = 1.1968, ayar ultra = 0.8149, coz 1440 = 0.738
+- STAR WARS Battlefront II dışarıda: ayar dusuk = 1.3987, ayar orta = 1.1981, ayar ultra = 0.8176, coz 1440 = 0.738
+- Battlefield V dışarıda: ayar dusuk = 1.4036, ayar orta = 1.1971, ayar ultra = 0.8129, coz 1440 = 0.738
+- Battlefield 3 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Battlefield 1 dışarıda: ayar dusuk = 1.3964, ayar orta = 1.1959, ayar ultra = 0.8155, coz 1440 = 0.738
+- Battlefield 4 dışarıda: ayar dusuk = 1.4012, ayar orta = 1.1949, ayar ultra = 0.8205, coz 1440 = 0.738
+- Halo Infinite dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- ELDEN RING dışarıda: ayar dusuk = 1.4011, ayar orta = 1.1962, ayar ultra = 0.8135, coz 1440 = 0.738
+- Days Gone dışarıda: ayar dusuk = 1.4017, ayar orta = 1.1987, ayar ultra = 0.8176, coz 1440 = 0.738
+- Need for Speed dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- REMNANT II dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Borderlands 4 dışarıda: ayar dusuk = 1.3998, ayar orta = 1.1968, ayar ultra = 0.8176, coz 1440 = 0.738
+- Sons Of The Forest dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Stray dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Manor Lords dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- The Outer Worlds 2 dışarıda: ayar dusuk = 1.3968, ayar orta = 1.2007, ayar ultra = 0.8173, coz 1440 = 0.738
+- Ghostwire: Tokyo dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Battlefield 2042 dışarıda: ayar dusuk = 1.4016, ayar orta = 1.1956, ayar ultra = 0.8208, coz 1440 = 0.738
+- Forza Horizon 5 dışarıda: ayar dusuk = 1.4129, ayar orta = 1.2082, ayar ultra = 0.8449, coz 1440 = 0.738
+- God of War dışarıda: ayar dusuk = 1.3991, ayar orta = 1.1959, ayar ultra = 0.8173, coz 1440 = 0.738
+- Palworld dışarıda: ayar dusuk = 1.3959, ayar orta = 1.1932, ayar ultra = 0.8158, coz 1440 = 0.738
+- SILENT HILL: Townfall dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- S.T.A.L.K.E.R. 2: Heart of Cho dışarıda: ayar dusuk = 1.4017, ayar orta = 1.1963, ayar ultra = 0.818, coz 1440 = 0.738
+- Starfield dışarıda: ayar dusuk = 1.4041, ayar orta = 1.2003, ayar ultra = 0.8178, coz 1440 = 0.738
+- Kingdom Come: Deliverance II dışarıda: ayar dusuk = 1.3942, ayar orta = 1.1948, ayar ultra = 0.8184, coz 1440 = 0.738
+- DRAGON BALL: Sparking! ZERO dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- ARC Raiders dışarıda: ayar dusuk = 1.4047, ayar orta = 1.2012, ayar ultra = 0.8254, coz 1440 = 0.738
+- Marvel’s Spider-Man Remastered dışarıda: ayar dusuk = 1.3996, ayar orta = 1.1951, ayar ultra = 0.8162, coz 1440 = 0.738
+- Chivalry 2 dışarıda: ayar dusuk = 1.4004, ayar orta = 1.1964, ayar ultra = 0.8177, coz 1440 = 0.738
+- Need for Speed Unbound dışarıda: ayar dusuk = 1.3977, ayar orta = 1.1927, ayar ultra = 0.8167, coz 1440 = 0.738
+- ARMORED CORE VI FIRES OF RUBIC dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- The Last of Us Part I dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Clair Obscur: Expedition 33 dışarıda: ayar dusuk = 1.3993, ayar orta = 1.1975, ayar ultra = 0.8175, coz 1440 = 0.738
+- Nightingale dışarıda: ayar dusuk = 1.4019, ayar orta = 1.1975, ayar ultra = 0.8182, coz 1440 = 0.738
+- Call of Duty: Warzone dışarıda: ayar dusuk = 1.4229, ayar orta = 1.2056, ayar ultra = 0.824, coz 1440 = 0.738
+- Subnautica 2 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Road to Vostok dışarıda: ayar dusuk = 1.4031, ayar orta = 1.1968, ayar ultra = 0.8152, coz 1440 = 0.738
+- Call of Duty: Black Ops Cold W dışarıda: ayar dusuk = 1.398, ayar orta = 1.1954, ayar ultra = 0.817, coz 1440 = 0.738
+- Call of Duty: Modern Warfare dışarıda: ayar dusuk = 1.4011, ayar orta = 1.1953, ayar ultra = 0.8178, coz 1440 = 0.738
+- Enlisted dışarıda: ayar dusuk = 1.4032, ayar orta = 1.1991, ayar ultra = 0.8161, coz 1440 = 0.738
+- High On Life 2 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Arena Breakout: Infinite dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- THE FINALS dışarıda: ayar dusuk = 1.4029, ayar orta = 1.1962, ayar ultra = 0.8183, coz 1440 = 0.738
+- Assassin's Creed Valhalla dışarıda: ayar dusuk = 1.4002, ayar orta = 1.198, ayar ultra = 0.8166, coz 1440 = 0.738
+- Ghost of Tsushima DIRECTOR'S C dışarıda: ayar dusuk = 1.4008, ayar orta = 1.1977, ayar ultra = 0.8179, coz 1440 = 0.738
+- WUCHANG: Fallen Feathers dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- God of War Ragnarök dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Diablo IV dışarıda: ayar dusuk = 1.3953, ayar orta = 1.1944, ayar ultra = 0.8163, coz 1440 = 0.738
+- Overwatch 2 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Black Myth: Wukong dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Far Cry 6 dışarıda: ayar dusuk = 1.3986, ayar orta = 1.1982, ayar ultra = 0.8163, coz 1440 = 0.738
+- ARK: Survival Ascended dışarıda: ayar dusuk = 1.3993, ayar orta = 1.1963, ayar ultra = 0.8188, coz 1440 = 0.738
+- Bodycam dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Horizon Forbidden West Complet dışarıda: ayar dusuk = 1.4019, ayar orta = 1.1924, ayar ultra = 0.8166, coz 1440 = 0.738
+- Gray Zone Warfare dışarıda: ayar dusuk = 1.4029, ayar orta = 1.1984, ayar ultra = 0.8163, coz 1440 = 0.738
+- Forza Horizon 6 dışarıda: ayar dusuk = 1.4026, ayar orta = 1.198, ayar ultra = 0.8212, coz 1440 = 0.738
+- Delta Force dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- The Last of Us Part II Remaste dışarıda: ayar dusuk = 1.4003, ayar orta = 1.1966, ayar ultra = 0.8177, coz 1440 = 0.738
+- ELDEN RING NIGHTREIGN dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Marvel's Spider-Man 2 dışarıda: ayar dusuk = 1.4015, ayar orta = 1.1993, ayar ultra = 0.8183, coz 1440 = 0.738
+- Red Dead Redemption dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Indiana Jones and the Great Ci dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Resonance: A Plague Tale Legac dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Marvel Rivals dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Halo: Campaign Evolved dışarıda: ayar dusuk = 1.4008, ayar orta = 1.1964, ayar ultra = 0.8166, coz 1440 = 0.738
+- Battlefield 6 dışarıda: ayar dusuk = 1.3957, ayar orta = 1.1965, ayar ultra = 0.8101, coz 1440 = 0.738
+- Avatar: Frontiers of Pandora dışarıda: ayar dusuk = 1.4005, ayar orta = 1.197, ayar ultra = 0.8178, coz 1440 = 0.738
+- FINAL FANTASY VII REBIRTH dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Call of Duty: Black Ops 6 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Dying Light: The Beast dışarıda: ayar dusuk = 1.4006, ayar orta = 1.1973, ayar ultra = 0.8178, coz 1440 = 0.738
+- DOOM: The Dark Ages dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Assassin's Creed Shadows dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Grand Theft Auto V Enhanced dışarıda: ayar dusuk = 1.3975, ayar orta = 1.1904, ayar ultra = 0.8164, coz 1440 = 0.738
+- Anno 117: Pax Romana dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- DEATH STRANDING 2: ON THE BEAC dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Crimson Desert dışarıda: ayar dusuk = 1.4022, ayar orta = 1.1973, ayar ultra = 0.8182, coz 1440 = 0.738
+- Stellar Blade dışarıda: ayar dusuk = 1.4011, ayar orta = 1.1951, ayar ultra = 0.8177, coz 1440 = 0.738
+- Call of Duty: Black Ops 7 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- The Blood of Dawnwalker dışarıda: ayar dusuk = 1.4009, ayar orta = 1.1953, ayar ultra = 0.8177, coz 1440 = 0.738
+- Resident Evil Requiem dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- 007 First Light dışarıda: ayar dusuk = 1.402, ayar orta = 1.1971, ayar ultra = 0.8181, coz 1440 = 0.738
+- Phantom Blade Zero dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
+- Call of Duty: Modern Warfare 4 dışarıda: ayar dusuk = 1.4002, ayar orta = 1.1963, ayar ultra = 0.8176, coz 1440 = 0.738
