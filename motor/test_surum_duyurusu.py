@@ -135,6 +135,33 @@ class GercekDosyalar(unittest.TestCase):
             ilk = json.load(open(yol["duyurular"], encoding="utf-8"))["duyurular"][0]
         self.assertEqual((ilk["id"], ilk["baslik"], ilk["ozet"]), ("surum-0-11-0", notu["baslik"], notu["ozet"]))
 
+    def test_yayinlanan_surumlerin_duyurulari_gercek_tarihleriyle(self):
+        d = json.load(open(os.path.join(KOK, "data", "duyurular.json"), encoding="utf-8"))["duyurular"]
+        tarih = {x["id"]: x["tarih"] for x in d}
+        self.assertEqual(len(tarih), len(d), "id'ler benzersiz")
+        self.assertEqual({i: tarih.get(i) for i in ("surum-0-8-0", "surum-0-10-2", "surum-0-11-0")},
+                         {"surum-0-8-0": "2026-12-02", "surum-0-10-2": "2026-12-13", "surum-0-11-0": "2026-12-19"})
+        self.assertNotIn("surum-0-10-3", tarih, "yayınlandığı doğrulanamadı")
+        self.assertEqual([x["tarih"] for x in d], sorted((x["tarih"] for x in d), reverse=True), "yeniden eskiye")
+        for x in d:
+            self.assertTrue(x["baslik"] and x["ozet"], x["id"])
+        notu = json.load(open(os.path.join(KOK, "data", "surum_notlari.json"), encoding="utf-8"))["notlar"]["0.11.0"]
+        k = next(x for x in d if x["id"] == "surum-0-11-0")
+        self.assertEqual((k["baslik"], k["ozet"]), (notu["baslik"], notu["ozet"]))
+
+    def test_gunluk_is_0_11_0_duyurusunu_ikinci_kez_eklemez(self):
+        with tempfile.TemporaryDirectory() as g:
+            duy, durum = os.path.join(g, "duyurular.json"), os.path.join(g, "durum.json")
+            shutil.copy(os.path.join(KOK, "data", "duyurular.json"), duy)
+            shutil.copy(os.path.join(KOK, "data", "surum_duyurusu.json"), durum)
+            once = open(duy, encoding="utf-8").read()
+            for gun in ("2026-12-23", "2026-12-24"):
+                r = S.surum_duyurusu_ekle(gun, os.path.join(KOK, "yayin", "uygulama.json"), duy,
+                                          os.path.join(KOK, "data", "surum_notlari.json"), durum)
+                self.assertEqual(r["durum"], "var")
+            self.assertEqual(open(duy, encoding="utf-8").read(), once)
+            self.assertIn("0.11.0", json.load(open(durum, encoding="utf-8"))["gorulen"])
+
     def test_0_10_1_duyurusu_ve_notu(self):
         d = json.load(open(os.path.join(KOK, "data", "duyurular.json"), encoding="utf-8"))["duyurular"]
         k = next(x for x in d if x["id"] == "surum-0-10-1")
