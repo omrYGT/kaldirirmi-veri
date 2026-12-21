@@ -1,7 +1,142 @@
 {
  "sema": 1,
- "tarih": "2026-12-20",
+ "tarih": "2026-12-21",
  "haberler": [
+  {
+   "id": "steam-1852363463746973",
+   "tur": "oyun",
+   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463746973",
+   "tarih": 1797844824,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/9a757a3d4f5518a0c1e2ca0e2b9cd6adeeb185d1.jpg",
+   "diller": {
+    "en": {
+     "baslik": "G.T.I. Security | Notice of penalties for violations",
+     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
+    },
+    "tr": {
+     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
+    },
+    "es": {
+     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
+     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
+    },
+    "pt": {
+     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
+     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
+    },
+    "de": {
+     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
+     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
+    },
+    "fr": {
+     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
+     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
+    },
+    "ru": {
+     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
+     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463746461",
+   "tur": "oyun",
+   "baslik": "v1.1.1: Hata düzeltmeleri",
+   "ozet": "Palworld v1.1.1 sürümü yayınlandı! ＝＝＝ ▼Hata Düzeltmeleri ・Sakurajima’daki bazı zindanlarda tavanların, zeminlerin ve duvarların eksik olması sorunu giderildi. ・Oyuncuların Sahte Altın Külçeleri, Şemaları veya… yerleştirememesi sorunu giderildi.",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463746461",
+   "tarih": 1797833145,
+   "kaynak": "Palworld",
+   "oyunId": 1623730,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/6912f19c43a95ff5fe514eedd35e68bf12335459/header.jpg?t=1795546914",
+   "diller": {
+    "en": {
+     "baslik": "v1.1.1: Bug fixes",
+     "ozet": "Palworld version v1.1.1 has been released! ＝＝＝ ▼Bug Fixes ・Fixed an issue where ceilings, floors, and walls were missing in some dungeons on Sakurajima. ・Fixed an issue where players could not place Fake Gold Bars, Schematics, or…"
+    },
+    "tr": {
+     "baslik": "v1.1.1: Hata düzeltmeleri",
+     "ozet": "Palworld v1.1.1 sürümü yayınlandı! ＝＝＝ ▼Hata Düzeltmeleri ・Sakurajima’daki bazı zindanlarda tavanların, zeminlerin ve duvarların eksik olması sorunu giderildi. ・Oyuncuların Sahte Altın Külçeleri, Şemaları veya… yerleştirememesi sorunu giderildi."
+    },
+    "es": {
+     "baslik": "v1.1.1: Corrección de errores",
+     "ozet": "¡Ya está disponible la versión v1.1.1 de Palworld! ＝＝＝ ▼Correcciones de errores ・Se ha solucionado un problema por el que faltaban techos, suelos y paredes en algunas mazmorras de Sakurajima. ・Se ha solucionado un problema por el que los jugadores no podían colocar lingotes de oro falsos, planos o…"
+    },
+    "pt": {
+     "baslik": "v1.1.1: Correções de bugs",
+     "ozet": "A versão v1.1.1 do Palworld já foi lançada! ＝＝＝ ▼Correções de bugs ・Corrigimos um problema em que tetos, pisos e paredes estavam faltando em algumas masmorras em Sakurajima. ・Corrigimos um problema em que os jogadores não conseguiam colocar Barras de Ouro Falsas, Esquemas ou…"
+    },
+    "de": {
+     "baslik": "v1.1.1: Fehlerbehebungen",
+     "ozet": "Die Version v1.1.1 von Palworld wurde veröffentlicht! ＝＝＝ ▼Fehlerbehebungen ・Es wurde ein Problem behoben, bei dem in einigen Dungeons auf Sakurajima Decken, Böden und Wände fehlten. ・Es wurde ein Problem behoben, bei dem Spieler keine gefälschten Goldbarren, Baupläne oder… platzieren konnten."
+    },
+    "fr": {
+     "baslik": "v1.1.1 : Corrections de bogues",
+     "ozet": "La version v1.1.1 de Palworld est désormais disponible ! ＝＝＝ ▼Corrections de bugs ・Correction d'un problème qui entraînait l'absence de plafonds, de sols et de murs dans certains donjons de Sakurajima. ・Correction d'un problème qui empêchait les joueurs de placer des lingots d'or factices, des schémas ou…"
+    },
+    "ru": {
+     "baslik": "v1.1.1: Исправления ошибок",
+     "ozet": "Вышла версия Palworld v1.1.1! ＝＝＝ ▼Исправления ошибок ・Исправлена ошибка, из-за которой в некоторых подземельях на Сакурадзиме отсутствовали потолки, полы и стены. ・Исправлена ошибка, из-за которой игроки не могли размещать поддельные золотые слитки, схемы или…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463745401",
+   "tur": "oyun",
+   "baslik": "ExileCon 2026: Perde Arkası",
+   "ozet": "Etkinliğin öne çıkan anlarının çoğunu sizlerle paylaştık; ancak ExileCon’un belki de henüz görmediğiniz bambaşka bir yönü daha var. Kongreye kadar süren hazırlıklardan etkinlik sırasındaki anlara kadar, muazzam miktarda…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463745401",
+   "tarih": 1797797258,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/44770983/413b3fab5f5a13f42347ba648d5e3d5061ec4169.jpg",
+   "diller": {
+    "en": {
+     "baslik": "ExileCon 2026: Behind The Scenes",
+     "ozet": "While we've shared many of the highlights from the event, there's a whole other side to ExileCon that you may not have seen. From the preparations leading up to the convention to the moments in between, a tremendous amount of…"
+    },
+    "tr": {
+     "baslik": "ExileCon 2026: Perde Arkası",
+     "ozet": "Etkinliğin öne çıkan anlarının çoğunu sizlerle paylaştık; ancak ExileCon’un belki de henüz görmediğiniz bambaşka bir yönü daha var. Kongreye kadar süren hazırlıklardan etkinlik sırasındaki anlara kadar, muazzam miktarda…"
+    },
+    "es": {
+     "baslik": "ExileCon 2026: Entre bastidores",
+     "ozet": "Aunque ya hemos compartido muchos de los momentos más destacados del evento, hay toda una faceta de ExileCon que quizá no hayáis visto. Desde los preparativos previos a la convención hasta los momentos entre una actividad y otra, una enorme cantidad de…"
+    },
+    "pt": {
+     "baslik": "ExileCon 2026: Nos bastidores",
+     "ozet": "Embora já tenhamos compartilhado muitos dos destaques do evento, há um lado totalmente diferente da ExileCon que vocês talvez ainda não tenham visto. Desde os preparativos que antecederam a convenção até os momentos entre uma atividade e outra, uma quantidade enorme de…"
+    },
+    "de": {
+     "baslik": "ExileCon 2026: Hinter den Kulissen",
+     "ozet": "Wir haben zwar bereits viele Höhepunkte der Veranstaltung vorgestellt, doch die ExileCon hat noch eine ganz andere Seite, die ihr vielleicht noch nicht gesehen habt. Von den Vorbereitungen im Vorfeld der Convention bis hin zu den Momenten dazwischen – es steckt eine enorme Menge an…"
+    },
+    "fr": {
+     "baslik": "ExileCon 2026 : dans les coulisses",
+     "ozet": "Même si nous vous avons déjà présenté bon nombre des moments forts de l'événement, il existe une toute autre facette d'ExileCon que vous n'avez peut-être pas encore découverte. Des préparatifs qui ont précédé le salon aux moments entre deux activités, il y a une quantité incroyable de…"
+    },
+    "ru": {
+     "baslik": "ExileCon 2026: За кулисами",
+     "ozet": "Хотя мы уже рассказали о многих ярких моментах этого мероприятия, у ExileCon есть и совершенно другая сторона, которую вы, возможно, ещё не видели. Начиная с подготовки к конвенту и заканчивая моментами между мероприятиями, огромное количество…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463744365",
    "tur": "oyun",
@@ -5263,141 +5398,6 @@
     "ru": {
      "baslik": "Hollow Knight: Silksong — «Море скорби» — уже в продаже!",
      "ozet": "Отправляйтесь в приключение в открытом море! «Hollow Knight: Silksong — Sea of Sorrow» уже доступно для всех игроков! В этом бесплатном обновлении отправляйтесь в давно забытое море Фарлума и окунитесь в совершенно новое приключение! Отправляйтесь на поиски…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137119286",
-   "tur": "oyun",
-   "baslik": "Escape from Tarkov x Gray Zone Warfare paketi!",
-   "ozet": "Risklerin yüksek olduğu ve zafer için hesaplı bir yaklaşım gerektiren oyunların yer aldığı bir dizi paket sunuyoruz. İlk sırada, Escape from Tarkov & Gray Zone Warfare paketi var – bu, kendinizi bir…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119286",
-   "tarih": 1796994205,
-   "kaynak": "Escape from Tarkov",
-   "oyunId": 3932890,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45781996/1a753557ea1a63b6bca00d0edd156858de865ee6.png",
-   "diller": {
-    "en": {
-     "baslik": "Escape from Tarkov x Gray Zone Warfare bundle!",
-     "ozet": "We are launching a series of bundles featuring games where the stakes are high and victory requires a calculated approach. First up is the Escape from Tarkov & Gray Zone Warfare bundle - a great opportunity to test yourself in a…"
-    },
-    "tr": {
-     "baslik": "Escape from Tarkov x Gray Zone Warfare paketi!",
-     "ozet": "Risklerin yüksek olduğu ve zafer için hesaplı bir yaklaşım gerektiren oyunların yer aldığı bir dizi paket sunuyoruz. İlk sırada, Escape from Tarkov & Gray Zone Warfare paketi var – bu, kendinizi bir…"
-    },
-    "es": {
-     "baslik": "¡Paquete «Escape from Tarkov x Gray Zone Warfare»!",
-     "ozet": "Vamos a lanzar una serie de paquetes con juegos en los que hay mucho en juego y en los que la victoria requiere una estrategia bien calculada. El primero es el paquete «Escape from Tarkov & Gray Zone Warfare», una gran oportunidad para ponerte a prueba en un…"
-    },
-    "pt": {
-     "baslik": "Pacote “Escape from Tarkov x Gray Zone Warfare”!",
-     "ozet": "Estamos lançando uma série de pacotes com jogos em que os riscos são altos e a vitória exige uma estratégia bem planejada. O primeiro da série é o pacote “Escape from Tarkov & Gray Zone Warfare” — uma ótima oportunidade para testar suas habilidades em um…"
-    },
-    "de": {
-     "baslik": "„Escape from Tarkov“ x „Gray Zone Warfare“-Bundle!",
-     "ozet": "Wir bringen eine Reihe von Bundles auf den Markt, die Spiele enthalten, bei denen viel auf dem Spiel steht und der Sieg eine durchdachte Strategie erfordert. Den Anfang macht das „Escape from Tarkov & Gray Zone Warfare“-Bundle – eine großartige Gelegenheit, sich selbst auf die Probe zu stellen in einem…"
-    },
-    "fr": {
-     "baslik": "Pack « Escape from Tarkov » x « Gray Zone Warfare » !",
-     "ozet": "Nous lançons une série de packs regroupant des jeux où les enjeux sont élevés et où la victoire exige une stratégie mûrement réfléchie. Le premier de la série est le pack « Escape from Tarkov & Gray Zone Warfare » : une excellente occasion de vous mettre à l'épreuve dans un…"
-    },
-    "ru": {
-     "baslik": "Набор «Escape from Tarkov» и «Gray Zone Warfare»!",
-     "ozet": "Мы запускаем серию наборов, в которые вошли игры, где ставки высоки, а для победы требуется продуманный подход. Первым в этой серии станет набор «Escape from Tarkov & Gray Zone Warfare» — отличная возможность проверить себя в…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137119282",
-   "tur": "oyun",
-   "baslik": "Junker Güncellemesi: Stoklar Yenilendi ve Yeniden Hazırlandı",
-   "ozet": "Junker Güncellemesi yayında! Bu, Probably Stolen’ın piyasaya sürülmesinden bu yana yayınladığımız ilk büyük ücretsiz içerik güncellemesidir. Yeni bir başlangıç senaryosu, cephane üretimi, yeni makineler, yeni silahlar, yeni yetenekler, özelleştirilebilir zorluk seviyesi ve daha pek çok şey sizi bekliyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119282",
-   "tarih": 1796994147,
-   "kaynak": "Probably Stolen - Cyberpunk Shopkeeper Sim",
-   "oyunId": 4348910,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46226174/5b5938c2fec029ca27883e927ba6a50252828497.gif",
-   "diller": {
-    "en": {
-     "baslik": "The Junker Update: Restocked & Reloaded",
-     "ozet": "The Junker Update is live! This is our first major free content update since Probably Stolen released. You can expect a new starting scenario, ammo crafting, new machines, new guns, new perks, custom difficulty and a long list of…"
-    },
-    "tr": {
-     "baslik": "Junker Güncellemesi: Stoklar Yenilendi ve Yeniden Hazırlandı",
-     "ozet": "Junker Güncellemesi yayında! Bu, Probably Stolen’ın piyasaya sürülmesinden bu yana yayınladığımız ilk büyük ücretsiz içerik güncellemesidir. Yeni bir başlangıç senaryosu, cephane üretimi, yeni makineler, yeni silahlar, yeni yetenekler, özelleştirilebilir zorluk seviyesi ve daha pek çok şey sizi bekliyor…"
-    },
-    "es": {
-     "baslik": "Novedades de Junker: Reposición y renovaciones",
-     "ozet": "¡Ya está disponible la actualización «Junker»! Se trata de nuestra primera gran actualización de contenido gratuita desde el lanzamiento de «Probably Stolen». Podrás disfrutar de un nuevo escenario inicial, la fabricación de munición, nuevas máquinas, nuevas armas, nuevas ventajas, dificultad personalizable y una larga lista de…"
-    },
-    "pt": {
-     "baslik": "Atualização do Junker: Estoque reabastecido e renovado",
-     "ozet": "A atualização “Junker” já está disponível! Esta é nossa primeira grande atualização de conteúdo gratuita desde o lançamento de “Probably Stolen”. Você pode esperar um novo cenário inicial, criação de munição, novas máquinas, novas armas, novas vantagens, dificuldade personalizável e uma longa lista de…"
-    },
-    "de": {
-     "baslik": "Das „Junker“-Update: Wieder auf Lager und voll aufgeladen",
-     "ozet": "Das „Junker“-Update ist da! Dies ist unser erstes großes kostenloses Inhaltsupdate seit der Veröffentlichung von „Probably Stolen“. Freut euch auf ein neues Startszenario, das Herstellen von Munition, neue Maschinen, neue Waffen, neue Perks, einen anpassbaren Schwierigkeitsgrad und eine lange Liste von…"
-    },
-    "fr": {
-     "baslik": "Le point sur Junker : réapprovisionné et rechargé",
-     "ozet": "La mise à jour « Junker » est disponible ! Il s'agit de notre première mise à jour majeure de contenu gratuite depuis la sortie de « Probably Stolen ». Vous pourrez découvrir un nouveau scénario de départ, la fabrication de munitions, de nouvelles machines, de nouvelles armes, de nouveaux avantages, une difficulté personnalisable et une longue liste de…"
-    },
-    "ru": {
-     "baslik": "Новости от Junker: пополнили запасы и обновили ассортимент",
-     "ozet": "Обновление «Junker» уже доступно! Это наше первое крупное бесплатное обновление контента с момента выхода «Probably Stolen». Вас ждут новый стартовый сценарий, создание боеприпасов, новые машины, новое оружие, новые перки, настраиваемый уровень сложности и длинный список…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137119017",
-   "tur": "oyun",
-   "baslik": "Hata düzeltme yaması",
-   "ozet": "Herkese merhaba! ROB RUN için küçük bir güncelleme hazırladık. İşte güncellemenin içeriği: Şehirdeki eşleştirme kuralları, silme süreleri arasında büyük farklar olan sunuculardaki oyuncular arasındaki karşılaşmaları azaltmak amacıyla düzenlendi. 4’ü geri getirdik…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119017",
-   "tarih": 1796989184,
-   "kaynak": "ROB RUN",
-   "oyunId": 4262460,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46131078/0ff7bdc800fdab8274bdf22eee224b7103d1ee6e.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Hotfix",
-     "ozet": "Hey everyone! We’ve put together a small update for ROB RUN. Here’s what’s included in it: Adjusted matchmaking rules in the city to reduce encounters between players from servers with vastly different wipe ages. Brought back 4…"
-    },
-    "tr": {
-     "baslik": "Hata düzeltme yaması",
-     "ozet": "Herkese merhaba! ROB RUN için küçük bir güncelleme hazırladık. İşte güncellemenin içeriği: Şehirdeki eşleştirme kuralları, silme süreleri arasında büyük farklar olan sunuculardaki oyuncular arasındaki karşılaşmaları azaltmak amacıyla düzenlendi. 4’ü geri getirdik…"
-    },
-    "es": {
-     "baslik": "Corrección de emergencia",
-     "ozet": "¡Hola a todos! Hemos preparado una pequeña actualización para ROB RUN. Esto es lo que incluye: Se han ajustado las reglas de emparejamiento en la ciudad para reducir los encuentros entre jugadores de servidores con edades de reinicio muy diferentes. Se ha vuelto a introducir el 4…"
-    },
-    "pt": {
-     "baslik": "Correção de emergência",
-     "ozet": "Olá, pessoal! Preparamos uma pequena atualização para o ROB RUN. Veja o que ela inclui: Ajustamos as regras de emparelhamento na cidade para reduzir os encontros entre jogadores de servidores com idades de reinício muito diferentes. Trazemos de volta o 4…"
-    },
-    "de": {
-     "baslik": "Hotfix",
-     "ozet": "Hallo zusammen! Wir haben ein kleines Update für ROB RUN zusammengestellt. Das sind die Neuerungen: Die Matchmaking-Regeln in der Stadt wurden angepasst, um Begegnungen zwischen Spielern von Servern mit stark unterschiedlichen Wipe-Altersstufen zu reduzieren. Wir haben 4 wieder eingeführt…"
-    },
-    "fr": {
-     "baslik": "Correctif",
-     "ozet": "Salut à tous ! Nous avons préparé une petite mise à jour pour ROB RUN. Voici ce qu’elle contient : ajustement des règles de matchmaking en ville afin de réduire les rencontres entre joueurs issus de serveurs dont l’âge de réinitialisation diffère considérablement. Réintroduction du 4…"
-    },
-    "ru": {
-     "baslik": "Исправление",
-     "ozet": "Привет всем! Мы подготовили небольшое обновление для ROB RUN. Вот что в него вошло: скорректированы правила подбора игроков в городе, чтобы сократить количество встреч между игроками с серверов, на которых сроки сброса данных значительно различаются. Вернули 4…"
     }
    },
    "ceviri": true
