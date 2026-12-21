@@ -1,5 +1,6 @@
 # Kaldırır Mı? - Web sitesi (GitHub Pages)
-# "Günlük güncelleme" her bittiğinde siteyi güncel verilerle yeniden üretip yayınlar. Elle de çalıştırılabilir:
+# "Günlük güncelleme" her bittiğinde siteyi güncel verilerle yeniden üretip yayınlar (yedek saatte atlanan güncelleme
+# hariç). Elle de çalıştırılabilir:
 # Actions > "Web sitesi" > Run workflow.
 # İlk kurulum (bir kez): Settings > Pages > Build and deployment > Source: "GitHub Actions".
 name: Web sitesi
@@ -18,11 +19,40 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Yedek saatteki güncelleme atlanmış olabilir: süren yayını iptal etmesin
+  cancel-in-progress: ${{ github.event.workflow_run.event != 'schedule' }}
 
 jobs:
+  yedek_kontrol:
+    # Günlük güncellemenin yedek saati işi atladıysa yeni veri yoktur: bu iş de çalışmaz
+    if: >-
+      ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' &&
+          github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      calissin: ${{ steps.bak.outputs.calissin }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: arac/gunluk_yedek.py
+          sparse-checkout-cone-mode: false
+
+      - id: bak
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CALISMA: ${{ github.event.workflow_run.id }}
+        run: python3 arac/gunluk_yedek.py tetik "$CALISMA"
+
   yayinla:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    needs: yedek_kontrol
+    if: >-
+      ${{ !cancelled() && needs.yedek_kontrol.outputs.calissin != 'false' &&
+          (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:

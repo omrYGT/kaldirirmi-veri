@@ -13,7 +13,7 @@ import unittest
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql",
-        "guncelleme_v5_laptop_dogrulama.sql")
+        "guncelleme_v5_laptop_dogrulama.sql", "gunluk_tetik.sql")
 
 
 def _yorumsuz(metin):
@@ -87,6 +87,29 @@ class OnConflict(unittest.TestCase):
         tablolar = benzersizler(eski, onceki)
         (tablo, kume), = cakismalar(eski)
         self.assertNotIn(kume, tablolar[tablo])
+
+
+class GunlukTetik(unittest.TestCase):
+    """gunluk_tetik.sql'in davranışı gerçek Postgres'te sınanır: sunucu/gunluk_tetik_test.ts (deno). Burada metin kuralları."""
+
+    def setUp(self):
+        with open(os.path.join(KLASOR, "gunluk_tetik.sql"), encoding="utf-8") as f:
+            self.metin = _yorumsuz(f.read())
+
+    def test_iki_kalici_is_ve_saatleri(self):
+        isler = re.findall(r"^select cron\.schedule\('([^']+)', '([^']+)'", self.metin, re.M)
+        self.assertEqual([s for _, s in isler], ["1 8 * * *", "0 16 * * *"])
+        self.assertEqual(len({ad for ad, _ in isler}), 2)
+
+    def test_her_fonksiyon_kapali_ve_arama_yolu_bos(self):
+        adlar = re.findall(r"create or replace function public\.(\w+)\(", self.metin)
+        self.assertIn("gunluk_tetikle", adlar)
+        self.assertEqual(self.metin.count("set search_path = ''"), len(adlar))
+        for ad in adlar:
+            self.assertRegex(self.metin, rf"revoke all on function public\.{ad}\([^)]*\) from public, anon, authenticated")
+
+    def test_gizli_anahtar_yok(self):
+        self.assertNotRegex(self.metin, r"ghp_|github_pat_|sb_secret_|eyJ|Bearer|api\.github\.com")
 
 
 if __name__ == "__main__":

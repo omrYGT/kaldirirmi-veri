@@ -1,5 +1,9 @@
 # Kaldırır Mı? - Günlük güncelleme
-# Her gün Türkiye saatiyle 04:17'de çalışır. "Actions" sekmesinden "Run workflow" ile elle de çalıştırılabilir.
+# Her gün Türkiye saatiyle 11:01 ve 19:00'da çalışır. Saati Supabase tutar (sunucu/gunluk_tetik.sql -> Edge Function
+# "gunluk-tetik" -> workflow_dispatch, kaynak=zamanli), çünkü GitHub'ın schedule'ı saatlerce gecikebiliyor.
+# Aşağıdaki schedule yalnız yedektir (12:37 ve 20:37 Türkiye): son 3 saatte başarılı güncelleme varsa iş atlanır,
+# YouTube FPS ve Web sitesi de çalışmaz (arac/gunluk_yedek.py).
+# "Actions" sekmesinden "Run workflow" ile elle de çalıştırılabilir.
 # Yeni Steam oyunlarını ekler, yayin/oyunlar.json ve yayin/surum.json dosyalarını yeniler,
 # Supabase projesinin duraklatılmaması için her gün bir sorgu atar.
 # "YouTube FPS" yeni ölçüm kaydedince bu işi kaynak=youtube ile bir kez başlatır; o çalıştırmanın adında
@@ -9,12 +13,12 @@ run-name: ${{ inputs.kaynak == 'youtube' && 'Günlük güncelleme [youtube]' || 
 
 on:
   schedule:
-    - cron: "1 8 * * *"
-    - cron: "0 16 * * *"
+    - cron: "37 9 * * *"      # 12:37 Türkiye (yedek)
+    - cron: "37 17 * * *"     # 20:37 Türkiye (yedek)
   workflow_dispatch:
     inputs:
       kaynak:
-        description: "Başlatan (youtube: YouTube FPS yeni ölçüm kaydetti; bitince YouTube FPS tekrar başlamaz)"
+        description: "Başlatan (zamanli: Supabase saati; youtube: YouTube FPS yeni ölçüm kaydetti, bitince tekrar başlamaz)"
         default: "elle"
         required: false
 
@@ -26,7 +30,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  yedek_kontrol:
+    # Yalnız yedek saatlerde; Supabase'in, YouTube FPS'in ya da elle başlatılan çalışma hiç beklemez
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      calissin: ${{ steps.bak.outputs.calissin }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: arac/gunluk_yedek.py
+          sparse-checkout-cone-mode: false
+
+      - id: bak
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 arac/gunluk_yedek.py son
+
   guncelle:
+    needs: yedek_kontrol
+    if: ${{ !cancelled() && needs.yedek_kontrol.outputs.calissin != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

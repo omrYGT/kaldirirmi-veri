@@ -10,7 +10,7 @@ Uygulama en fazla 12 saatte bir `yayin/surum.json` dosyasına bakar. Sürüm num
 
 ## Günlük iş
 
-`.github/workflows/gunluk.yml` her gün Türkiye saatiyle 04:17'de `arac/gunluk.py` betiğini çalıştırır:
+`.github/workflows/gunluk.yml` her gün Türkiye saatiyle 11:01 ve 19:00'da `arac/gunluk.py` betiğini çalıştırır. Saati Supabase tutar (`sunucu/gunluk_tetik.sql`); GitHub'ın kendi zamanlaması (12:37 ve 20:37) yalnız yedektir:
 
 1. Supabase'e küçük bir sorgu atar. Böylece ücretsiz plandaki proje duraklatılmaz.
 2. Steam'in "Yeni çıkanlar" ve "Çok satanlar" listelerine, SteamSpy'ın son iki haftanın en çok oynananlar listesine bakar. Listede olmayan ve yeterince ilgi gören oyunları `data/gunluk_oyunlar.json` dosyasına ekler.
