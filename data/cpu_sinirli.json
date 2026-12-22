@@ -177,6 +177,21 @@
   "yakinlik": 0.914
  },
  {
+  "ayar": "dusuk",
+  "bas": 659,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 5600X",
+  "fps": 327.0,
+  "gpu": "RX 6900 XT",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.079,
+  "oyun_id": 2000950,
+  "ram": 16.0,
+  "video": "ESG7Ipzeft4",
+  "yakinlik": 1.079
+ },
+ {
   "ayar": "ultra",
   "bas": 1214,
   "cihaz": 3,
