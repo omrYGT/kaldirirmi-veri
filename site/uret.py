@@ -491,8 +491,7 @@ def olcumsuz_cok_yuksek(o, fps):
     kilit = o.get("fpsKilidi")
     if isinstance(kilit, (int, float)) and kilit > 0 and fps >= kilit:
         return False
-    # gerçek ölçümden k ya da kc (uygulama: FpsMotoru.kaynak); tek ölçümlü oyun ölçümsüz gibi temkinli
-    if F.kaynak(o) == "kalibre" and not F.kaynak_durumu(o)["tekOlcum"]:
+    if F.kaynak(o) == "kalibre":   # gerçek ölçümden k ya da kc (uygulama: FpsMotoru.kaynak); tek ölçüm de
         return False
     if fps >= 200:
         return True

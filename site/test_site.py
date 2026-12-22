@@ -146,11 +146,14 @@ class TekOlcum(unittest.TestCase):
         self.assertIn(uret.M["tr"]["tek_olcum_not"], h)
         self.assertNotIn("youtube.com/watch", h)
 
-    def test_cok_yuksek_fps_olcumsuzdeki_gibi_ve_tahmin_ayni(self):
+    def test_cok_yuksek_fps_sayiyla_yazilir_ve_tahmin_ayni(self):
+        """"144+" yalnız hiç ölçümü olmayan oyunda; tek ölçümlü oyunda sayı yazılır"""
         tek, iki = self.oyun(1), self.oyun(2)
-        self.assertEqual([uret.fps_yazi(f, tek) for f in (90, 150, 250, 400)], ["90", "150", "144+", "144+"])
+        self.assertEqual([uret.fps_yazi(f, tek) for f in (90, 150, 250, 400)], ["90", "150", "250", "300+"])
         self.assertEqual([uret.fps_yazi(f, self.sade) for f in (90, 150, 250, 400)], ["90", "150", "144+", "144+"])
         self.assertEqual([uret.fps_yazi(f, iki) for f in (90, 150, 250, 400)], ["90", "150", "250", "300+"])
+        for dil in ("tr", "en"):
+            self.assertNotIn("144+", self.sayfa(tek, dil)[0])
         for k in self.site.kartlar:
             for a in uret.F.AYAR_SIRA:
                 self.assertEqual(uret.F.tahmin(tek, k["pc"], a), uret.F.tahmin(iki, k["pc"], a))

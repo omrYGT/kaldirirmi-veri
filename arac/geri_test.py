@@ -289,7 +289,8 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
     aşan ve kart tahmininden de yüksek olan girer (oran k için alt sınır).
     Kalibrasyon adayları P'de (yoksa üretimdeki değer): "on" ön bilgi ağırlığı (oyunun elle ölçülmüş k'si
     yokken), "ksinir" k sınırları, "cpu_kural": "tahmin" iken 06.12.2026 öncesi kural (işlemci yakınlığı
-    katsayısız ekran kartı tahminiyle, oran tavanlı tahminle; kc yok). -> ({appid: k}, {appid: kc})"""
+    katsayısız ekran kartı tahminiyle, oran tavanlı tahminle; kc yok). -> ({appid: k}, {appid: kc})
+    Ön bilgi ağırlığı 0 iken k'ya giren ölçümü olmayan (yalnız işlemciye takılan) oyunun k'sı yoktur."""
     on_yok = P.get("on", TK.ON_AGIRLIK_YOK)
     alt, ust = P.get("ksinir", TK.SINIR)
     eski_kural = P.get("cpu_kural") == "tahmin"
@@ -334,7 +335,10 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
     sonuc = {}
     for appid in sorted(set(toplam) | set(kc)):
         k0 = veri.elle.get(str(appid))
-        k = TK._agirlikli(k0 or 1.0, TK.ON_AGIRLIK_ELLE if k0 else on_yok, toplam.get(appid, []))
+        agirlik, liste = TK.ON_AGIRLIK_ELLE if k0 else on_yok, toplam.get(appid, [])
+        if not agirlik and not liste:
+            continue
+        k = TK._agirlikli(k0 or 1.0, agirlik, liste)
         sonuc[appid] = round(min(ust, max(alt, k)), 3)
     return sonuc, {a: round(v, 3) for a, v in kc.items()}
 
@@ -724,7 +728,7 @@ def rapor(veri, kontrol=False):
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for y, v in zip(taban["yok"], taban["video"]):
         r.append(f"| {y['video']} | {y['o']['ad'][:24]} | {y['g']['ad']} | {y['coz']} | {y['ayar']} | {y['fps']:.0f} | "
-                 f"{y['tahmin']} | {_y(y['hata'], True)} | {v['tahmin']} | {v['k'] if v['k'] is not None else '—'} | "
+                 f"{y['tahmin']} | {_y(y['hata'], True)} | {v['tahmin']} | {v['k'] if v['k'] is not None else 'yok'} | "
                  f"{_y(v['hata'], True)} | {v['sinir']} |")
     r += ["", "Dışlananlar:", ""] + [f"- {k['video']} {k.get('cozunurluk')}p {k.get('ayar')}: {n}" for k, n in dislanan]
 

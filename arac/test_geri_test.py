@@ -430,6 +430,31 @@ class Rapor(Ortak):
                       "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar"):
             self.assertIn(parca, r)
 
+    def test_yalniz_islemciye_takilan_olcumu_olan_oyunda_rapor_cokmez(self):
+        """Ölçümleri yalnız işlemci tavanına takılan oyunun kc'si var, k'ya giren ölçümü yok. Ön bilgi ağırlığı 0
+        adayında k'sı hesaplanamaz: sıfıra bölünmez, "yok" sayılır. Üretimdeki ağırlıkta k önceki gibi 1.0."""
+        oyun = {"id": 999, "ad": "Örnek Oyun", "sira": 1, "agirlik": 50, "min": {"gpu": 40, "cpu": 40, "ram": 8},
+                "oner": {"gpu": 90, "cpu": 70, "ram": 16}}
+        islemci = [olcum(999, f"islemci{i}", 0, "RTX 5090", "Intel Core i5-9400F", "dusuk", 150.0) for i in (1, 2)]
+        veri = copy.copy(self.veri)
+        veri.oyun = {**self.veri.oyun, 999: oyun}
+        veri.olcumler = COD + islemci
+        kaynak = G.kalibrasyon_kaynagi(veri.olcumler)
+        ks, kcs = G.katsayilar_ve_tavanlar(veri, kaynak)
+        self.assertEqual(ks[999], 1.0)
+        self.assertGreater(kcs[999], 1.0)
+        ks0, kcs0 = G.katsayilar_ve_tavanlar(veri, kaynak, {**G.VARSAYILAN, "on": 0})
+        self.assertNotIn(999, ks0)
+        self.assertIn(4435490, ks0)                  # k'ya giren ölçümü olan oyun etkilenmez
+        self.assertEqual(kcs0, kcs)
+        veri.olcumler = COD + islemci[:1]            # oyunun tek videosu dışarıda kalınca k'sı yok
+        r = G.rapor(veri)
+        self.assertIn("| ön bilgi ağırlığı 0 |", r)
+        satir = next(s for s in r.splitlines() if s.startswith("| islemci1 |"))
+        self.assertEqual(satir.split(" | ")[9], "yok")
+        veri.olcumler = COD + islemci
+        self.assertIn("| ön bilgi ağırlığı 0 |", G.rapor(veri))
+
     def test_cpu_turu_olcumler_geri_testten_ve_kalibrasyon_kaynagindan_dislanir(self):
         cpu_olcum = {"tur": "cpu", "grup": "v1:30", "video": "v1", "bas": 30, "oyun_id": 1091500,
                      "gpu": "RTX 4090", "cpu": "AMD Ryzen 5 5600", "cozunurluk": 1080, "ayar": "dusuk",
