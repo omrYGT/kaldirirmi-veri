@@ -3946,5 +3946,67 @@
   "pop": 8.797,
   "eklenme": "2026-12-22",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4704690,
+  "ad": "MECCHA CHAMELEON",
+  "ucretsiz": false,
+  "turler": [
+   "Casual"
+  ],
+  "cikis_tarihi": "9 Jun, 2026",
+  "yakinda": false,
+  "inceleme": 104604,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4704690/163e2a742e5fb8e1f5d1e3a890da98f04ab809d4/header.jpg?t=1789464996",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit.\nProcessor: Intel Core i5\nGraphics: DirectX 11 or 12 compatible graphics card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit.",
+     "islemci": "Intel Core i5",
+     "ekran_karti": "DirectX 11 or 12 compatible graphics card"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 16.457,
+  "eklenme": "2026-12-22",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 801800,
+  "ad": "Atomfall",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "27 Mar, 2025",
+  "yakinda": false,
+  "inceleme": 4873,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/801800/header.jpg?t=1776701587",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or later\nProcessor: Intel CPU Core i5-9400f or equivalent\nMemory: 16 GB RAM\nGraphics: Nvidia 2060 6GB or equivalent\nDirectX: Version 12\nStorage: 60 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later",
+     "islemci": "Intel CPU Core i5-9400f or equivalent",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia 2060 6GB or equivalent",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.462,
+  "eklenme": "2026-12-22",
+  "kaynak": "gunluk"
  }
 ]
