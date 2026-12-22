@@ -535,11 +535,6 @@ def eski_seviye_aralik(p):
     return {"seviye": "yuksek", "aralik": 0.08} if p["toplam"] >= 5 else {"seviye": "orta", "aralik": 0.12}
 
 
-def tek_olcumsuz_kural(p):
-    """0.11.1 ve öncesi: tek ölçümlü oyun da "orta" ve ±%25 (diğer alanlar iki kuralda da aynı)"""
-    return {"seviye": "orta", "aralik": F.AZ_OLCUM_ARALIGI} if p["toplam"] == 1 and not p["gelistirici"] else {}
-
-
 def _icu(metin, n):
     """ARB'deki basit ICU çoğulu: "{n, plural, =1{...} one{...} other{...}}" ya da düz metin; {n} yerine sayı."""
     import re
@@ -626,26 +621,17 @@ class KaynakDurumuAyni(unittest.TestCase):
         if eski_kural:
             print("\nUYARI: uygulama hâlâ eski güven kuralında (±%8 / ±%12 / ±%20, 5+ ölçüm = Yüksek): seviye ve aralık "
                   "0.11.1'e kadar eski kurala göre denetleniyor", file=sys.stderr)
-        eski_tek = False   # uygulama tek ölçüm kuralını bilmiyor mu; sentetik "youtube, tekil" örneğinden anlaşılır
-        for ad, oyunlar in (("sentetik", self.sentetik), ("yayin", self.yayin)):
+        for ad, oyunlar in (("yayin", self.yayin), ("sentetik", self.sentetik)):
             with tempfile.TemporaryDirectory(prefix="kaynak_") as d:
                 yol = os.path.join(d, "oyunlar.json")
                 with open(yol, "w", encoding="utf-8") as f:
                     json.dump(oyunlar, f)
                 dart_sonuc = dart_kaynak_calistir(dart, yol)
             self.assertEqual(len(dart_sonuc), len(oyunlar))
-            if ad == "sentetik" and not eski_kural:
-                tekil = dart_sonuc[next(o["id"] for o in oyunlar if o["ad"] == "youtube, tekil")]
-                eski_tek = (tekil["seviye"], tekil["aralik"]) == ("orta", F.AZ_OLCUM_ARALIGI)
-                if eski_tek:
-                    print("\nUYARI: uygulama tek ölçümlü oyunu henüz ölçümsüz gibi göstermiyor (orta, ±%25): bu oyunlarda "
-                          "seviye ve aralık uygulama güncellenene kadar eski kurala göre denetleniyor", file=sys.stderr)
             for o in oyunlar:
                 p = {a: F.kaynak_durumu(o)[a] for a in KAYNAK_ALANLARI}
                 if eski_kural:
                     p.update(eski_seviye_aralik(p))
-                elif eski_tek:
-                    p.update(tek_olcumsuz_kural(p))
                 if p != dart_sonuc[o["id"]]:
                     farklar.append(f"{ad} {o['ad']} ({o['id']}): Dart {dart_sonuc[o['id']]}, Python {p}")
             print(f"\nkaynak durumu ({ad}): {len(oyunlar)} oyun, {len(farklar)} fark", file=sys.stderr)
@@ -716,10 +702,10 @@ class KaynakDurumuAyni(unittest.TestCase):
             for o in self.yayin + self.sentetik:
                 kd = F.kaynak_durumu(o)
                 n = kd[sayi[kd["tur"]]] if kd["tur"] in sayi else 0
-                if kd["tekOlcum"]:   # sitede ölçümsüzdeki gibi "Tahmini" (test_site.py TekOlcum); uygulamada henüz yok
-                    self.assertEqual(uret.rozet_metni(kd, uret.M[dil]), uret.M[dil]["tek_olcum"][kd["tur"]], o["ad"])
-                    continue
-                self.assertEqual(uret.rozet_metni(kd, uret.M[dil]), _icu(arb[anahtar[kd["tur"]]], n),
+                a = anahtar[kd["tur"]]
+                if kd["tekOlcum"]:   # uygulamanın rozetMetni ile aynı seçim
+                    a = "rozetTekTest" if kd["ytKatilan"] > 0 else "rozetTekBildirim"
+                self.assertEqual(uret.rozet_metni(kd, uret.M[dil]), _icu(arb[a], n),
                                  f"{dil} {o['ad']}")
             for tur, kalip in uret.M[dil]["rozet"].items():   # tekil / çoğul: 1 ve 2 ölçüm
                 if isinstance(kalip, tuple):
