@@ -869,8 +869,24 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "Intel Graphics 4400 or better"
+  },
+  {
+   "oyun": "Mud and Blood",
+   "id": 1391530,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "700 GeForce series or equivalent"
+  },
+  {
+   "oyun": "Mud and Blood",
+   "id": 1391530,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "900/10x  Geforce series"
   }
  ],
- "okunamayan_toplam": 231,
+ "okunamayan_toplam": 233,
  "guven_tutarsiz": []
 }

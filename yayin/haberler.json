@@ -1,7 +1,52 @@
 {
  "sema": 1,
- "tarih": "2026-12-21",
+ "tarih": "2026-12-22",
  "haberler": [
+  {
+   "id": "steam-1852363463749711",
+   "tur": "oyun",
+   "baslik": "Sürüm 2.0.1",
+   "ozet": "Sürüm 2.0.1: Yanlışlıkla “kullanılmayan” olarak işaretlenmiş 3 yeni kafe diyaloğu eklendi; “Teşekkürler” bölümüne yeni görseller eklendi; henüz bulunmayan tüm şarkılara sanatçı bağlantıları eklendi, gerekli olan yerlerde mevcut bağlantılar güncellendi; “Hız Değişimi” etkinliği eklendi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463749711",
+   "tarih": 1797900802,
+   "kaynak": "Beatblock",
+   "oyunId": 3045200,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3045200/9b009d43cca0f95cbbcdb77619fa2d47f9a2cee6/header.jpg?t=1797357667",
+   "diller": {
+    "en": {
+     "baslik": "Version 2.0.1",
+     "ozet": "Version 2.0.1 Added 3 new cafe conversations that were incorrectly marked as unused Added new art to Credits Added artist links to all songs that did not have them, updated existing links where necessary Added Speed Change event…"
+    },
+    "tr": {
+     "baslik": "Sürüm 2.0.1",
+     "ozet": "Sürüm 2.0.1: Yanlışlıkla “kullanılmayan” olarak işaretlenmiş 3 yeni kafe diyaloğu eklendi; “Teşekkürler” bölümüne yeni görseller eklendi; henüz bulunmayan tüm şarkılara sanatçı bağlantıları eklendi, gerekli olan yerlerde mevcut bağlantılar güncellendi; “Hız Değişimi” etkinliği eklendi…"
+    },
+    "es": {
+     "baslik": "Versión 2.0.1",
+     "ozet": "Versión 2.0.1: Se han añadido tres nuevas conversaciones de cafetería que estaban marcadas erróneamente como «sin usar». Se han añadido nuevas ilustraciones a los créditos. Se han añadido enlaces a los artistas en todas las canciones que carecían de ellos y se han actualizado los enlaces existentes cuando ha sido necesario. Se ha añadido el evento «Cambio de velocidad»…"
+    },
+    "pt": {
+     "baslik": "Versão 2.0.1",
+     "ozet": "Versão 2.0.1: Adicionadas 3 novas conversas de café que estavam incorretamente marcadas como não utilizadas; Adicionadas novas ilustrações aos Créditos; Adicionados links dos artistas a todas as músicas que não os possuíam e atualizados os links existentes quando necessário; Adicionado o evento “Mudança de Velocidade”…"
+    },
+    "de": {
+     "baslik": "Version 2.0.1",
+     "ozet": "Version 2.0.1: 3 neue Café-Gespräche hinzugefügt, die fälschlicherweise als „unbenutzt“ markiert waren; neue Grafiken im Abspann hinzugefügt; Links zu den Künstlern bei allen Songs hinzugefügt, bei denen diese noch fehlten, und bestehende Links bei Bedarf aktualisiert; das Event „Speed Change“ hinzugefügt…"
+    },
+    "fr": {
+     "baslik": "Version 2.0.1",
+     "ozet": "Version 2.0.1 : Ajout de 3 nouvelles conversations de café qui avaient été marquées à tort comme inutilisées ; ajout de nouvelles illustrations dans la section « Crédits » ; ajout de liens vers les artistes pour toutes les chansons qui n'en disposaient pas, et mise à jour des liens existants lorsque cela était nécessaire ; ajout de l'événement « Changement de vitesse »…"
+    },
+    "ru": {
+     "baslik": "Версия 2.0.1",
+     "ozet": "Версия 2.0.1: Добавлено 3 новых диалога в кафе, которые были ошибочно помечены как неиспользуемые. Добавлены новые иллюстрации в раздел «Благодарности». Добавлены ссылки на авторов ко всем песням, в которых их не было, а существующие ссылки обновлены там, где это было необходимо. Добавлено событие «Изменение скорости»…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463748298",
    "tur": "oyun",
@@ -2700,51 +2745,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1851729137134661",
-   "tur": "oyun",
-   "baslik": "Beatblock - Albümün Tam Sürümü Şimdi Çıktı!",
-   "ozet": "HABERİN TAM METNİ BURADA. YENİ ŞARKILAR Alaska Sargent’ın “VESSEL COMPLEX (ft. Micah Callari)” şarkısı Bounces atomuna eklendi. TÜM SEVGİMLE BEN SADECE BİR KAPIM / ÖYLEYSE BENİ PARÇA PARÇA AYIR! Filtrelerle boğulmuş…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134661",
-   "tarih": 1797357711,
-   "kaynak": "Beatblock",
-   "oyunId": 3045200,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45069954/3a823a2da849007e922aa624eb2cccebfd4e9bac.png",
-   "diller": {
-    "en": {
-     "baslik": "Beatblock - Full Release Out Now!",
-     "ozet": "THE FULL RELEASE IS HERE. NEW SONGS Alaska Sargent's \" VESSEL COMPLEX (ft. Micah Callari) \" has been added to the Bounces atom. WITH ALL THE AFFECTION I'M MERELY A VESSEL / SO PICK ME APART LITTLE BY LITTLE! Filter-drowned…"
-    },
-    "tr": {
-     "baslik": "Beatblock - Albümün Tam Sürümü Şimdi Çıktı!",
-     "ozet": "HABERİN TAM METNİ BURADA. YENİ ŞARKILAR Alaska Sargent’ın “VESSEL COMPLEX (ft. Micah Callari)” şarkısı Bounces atomuna eklendi. TÜM SEVGİMLE BEN SADECE BİR KAPIM / ÖYLEYSE BENİ PARÇA PARÇA AYIR! Filtrelerle boğulmuş…"
-    },
-    "es": {
-     "baslik": "Beatblock: ¡Ya está disponible el álbum completo!",
-     "ozet": "AQUÍ TIENES EL COMUNICADO COMPLETO. NUEVAS CANCIONES: «VESSEL COMPLEX (con Micah Callari)», de Alaska Sargent, se ha añadido al atom de Bounces. CON TODO EL CARIÑO, NO SOY MÁS QUE UN RECIPIENTE / ¡ASÍ QUE DESMONTAME POCO A POCO! Ahogado por los filtros…"
-    },
-    "pt": {
-     "baslik": "Beatblock – Álbum completo já está disponível!",
-     "ozet": "O COMUNICADO COMPLETO ESTÁ AQUI. NOVAS MÚSICAS A faixa “VESSEL COMPLEX (ft. Micah Callari)” de Alaska Sargent foi adicionada ao atom do Bounces. COM TODO O CARINHO, SOU APENAS UM RECIPIENTE / ENTÃO ME DESMEMBRE POUCO A POUCO! Afogada em filtros…"
-    },
-    "de": {
-     "baslik": "Beatblock – Das komplette Album ist jetzt erhältlich!",
-     "ozet": "DIE VOLLSTÄNDIGE PRESSEMITTEILUNG FINDET IHR HIER. NEUE SONGS Alaska Sargents „VESSEL COMPLEX (ft. Micah Callari)“ wurde zum Bounces-Atom hinzugefügt. MIT ALLER ZUNEIGUNG BIN ICH NUR EIN GEFÄSS / Also zerlege mich Stück für Stück! Von Filtern überlagert…"
-    },
-    "fr": {
-     "baslik": "Beatblock - L'album complet est désormais disponible !",
-     "ozet": "LE COMMUNIQUÉ COMPLET EST DISPONIBLE ICI. NOUVELLES CHANSONS Le titre « VESSEL COMPLEX (ft. Micah Callari) » d’Alaska Sargent a été ajouté à l’atome Bounces. AVEC TOUTE MON AFFECTION, JE NE SUIS QU’UN RÉCIPIENT / ALORS DÉMANTELLE-MOI PETIT À PETIT ! Noyé sous les filtres…"
-    },
-    "ru": {
-     "baslik": "Beatblock — полная версия уже в продаже!",
-     "ozet": "ПОЛНЫЙ ТЕКСТ РЕЛИЗА МОЖНО НАЙТИ ЗДЕСЬ. НОВЫЕ ПЕСНИ Песня Аляски Сарджент «VESSEL COMPLEX (при участии Мики Каллари)» добавлена в атом Bounces. СО ВСЕЙ ЛЮБОВЬЮ Я ПРОСТО СОСУД / ТАК ЧТО РАЗБИВАЙ МЕНЯ НА ЧАСТИ ПО МАЛЕНЬКИМ! Заглушенная фильтрами…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1851729137134359",
    "tur": "oyun",
    "baslik": "Rocket League S25 Güncelleme Notları v2.80",
@@ -3507,6 +3507,51 @@
    "ceviri": true
   },
   {
+   "id": "steam-1851729137117814",
+   "tur": "oyun",
+   "baslik": "[STEAM] Steam İstemcisi Başlatma Sorunu Çözüldü",
+   "ozet": "Merhaba Heirs. Ben GM Dominiel. Steam’de bir hata mesajının görünmesi ve oyunun düzgün bir şekilde başlatılmasını engelleyen sorun giderildi. Artık oyunu normal şekilde oynayabilirsiniz. Lütfen Steam istemcinizi yeniden başlatın ve oturum açın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117814",
+   "tarih": 1796967615,
+   "kaynak": "Epic Seven",
+   "oyunId": 5019180,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46265574/2cdd2ea0c014cbde8573223be65f5585740ff9d7.png",
+   "diller": {
+    "en": {
+     "baslik": "[STEAM] Steam Client Launch Issue Resolved",
+     "ozet": "Hello Heirs. This is GM Dominiel. An issue where the error message appeared and prevented the game from launching properly on Steam has been resolved. You can now play the game normally. Please restart your Steam client and log…"
+    },
+    "tr": {
+     "baslik": "[STEAM] Steam İstemcisi Başlatma Sorunu Çözüldü",
+     "ozet": "Merhaba Heirs. Ben GM Dominiel. Steam’de bir hata mesajının görünmesi ve oyunun düzgün bir şekilde başlatılmasını engelleyen sorun giderildi. Artık oyunu normal şekilde oynayabilirsiniz. Lütfen Steam istemcinizi yeniden başlatın ve oturum açın…"
+    },
+    "es": {
+     "baslik": "[STEAM] Se ha resuelto el problema de inicio del cliente de Steam",
+     "ozet": "Hola, herederos. Soy GM Dominiel. Se ha resuelto el problema por el que aparecía un mensaje de error que impedía que el juego se iniciara correctamente en Steam. Ahora podéis jugar con normalidad. Por favor, reiniciad vuestro cliente de Steam e iniciad sesión…"
+    },
+    "pt": {
+     "baslik": "[STEAM] Problema na inicialização do cliente do Steam resolvido",
+     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. O problema que fazia com que uma mensagem de erro aparecesse e impedisse que o jogo fosse iniciado corretamente no Steam já foi resolvido. Agora vocês podem jogar normalmente. Reiniciem o cliente do Steam e façam login…"
+    },
+    "de": {
+     "baslik": "[STEAM] Problem beim Start des Steam-Clients behoben",
+     "ozet": "Hallo, Heirs. Hier spricht GM Dominiel. Das Problem, bei dem eine Fehlermeldung angezeigt wurde und das Spiel auf Steam nicht ordnungsgemäß gestartet werden konnte, wurde behoben. Ihr könnt das Spiel nun wie gewohnt spielen. Bitte startet euren Steam-Client neu und meldet euch an…"
+    },
+    "fr": {
+     "baslik": "[STEAM] Problème de lancement du client Steam résolu",
+     "ozet": "Bonjour à tous, chers héritiers. Ici GM Dominiel. Le problème qui provoquait l'affichage d'un message d'erreur et empêchait le jeu de se lancer correctement sur Steam a été résolu. Vous pouvez désormais jouer normalement. Veuillez redémarrer votre client Steam et vous connecter…"
+    },
+    "ru": {
+     "baslik": "[STEAM] Проблема с запуском клиента Steam устранена",
+     "ozet": "Привет, Наследники. Это GM Dominiel. Проблема, из-за которой появлялось сообщение об ошибке и не позволяла игре нормально запускаться в Steam, устранена. Теперь вы можете играть в игру в обычном режиме. Пожалуйста, перезапустите клиент Steam и войдите…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137117309",
    "tur": "oyun",
    "baslik": "Cyberpunk: Night City Stories’e hoş geldiniz",
@@ -3592,6 +3637,51 @@
     "ru": {
      "baslik": "«Ведьмак 4 — Мир на грани» | Кинематографический трейлер The Game Awards 2026",
      "ozet": "Над миром нависает зловещая перемена… Возвращается «Соединение сфер». По континенту прокатываются мрачные аномалии, принося с собой странных существ. По мере появления этих ужасов Цири решает отправиться в своё собственное…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1851729137114810",
+   "tur": "oyun",
+   "baslik": "12/10 (Perşembe) Güncellemenin Ardından Ortaya Çıkan Bilinen Sorunlar",
+   "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. 10 Aralık (Perşembe) güncellemesinin ardından aşağıdaki sorunlar tespit edilmiştir. 1. World Arena’da oyuncuların diğer sunuculardan gelen oyuncularla eşleştiriliyor gibi görünmesi → Bu rakipler World Arena…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114810",
+   "tarih": 1796913743,
+   "kaynak": "Epic Seven",
+   "oyunId": 5019180,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46265574/c12c5a826c073182fc8b14e638fb475a34ba7320.jpg",
+   "diller": {
+    "en": {
+     "baslik": "12/10 (Thu) Known Issues Following the Update",
+     "ozet": "Hello, Heirs. This is GM Dominiel. The following issues have been identified following the 12/10 (Thu) update. 1. Players appearing to be matched with players from other servers in World Arena → These opponents are World Arena…"
+    },
+    "tr": {
+     "baslik": "12/10 (Perşembe) Güncellemenin Ardından Ortaya Çıkan Bilinen Sorunlar",
+     "ozet": "Merhaba, Mirasçılar. Ben GM Dominiel. 10 Aralık (Perşembe) güncellemesinin ardından aşağıdaki sorunlar tespit edilmiştir. 1. World Arena’da oyuncuların diğer sunuculardan gelen oyuncularla eşleştiriliyor gibi görünmesi → Bu rakipler World Arena…"
+    },
+    "es": {
+     "baslik": "10 de diciembre (jueves) Problemas conocidos tras la actualización",
+     "ozet": "Hola, Herederos. Soy GM Dominiel. Se han detectado los siguientes problemas tras la actualización del jueves 10 de diciembre. 1. Los jugadores parecen estar siendo emparejados con jugadores de otros servidores en la Arena Mundial → Estos oponentes son de la Arena Mundial…"
+    },
+    "pt": {
+     "baslik": "10/12 (qui) Problemas conhecidos após a atualização",
+     "ozet": "Olá, Herdeiros. Aqui é o GM Dominiel. Os seguintes problemas foram identificados após a atualização de 10/12 (qui). 1. Jogadores que parecem estar sendo emparelhados com jogadores de outros servidores na Arena Mundial → Esses adversários são da Arena Mundial…"
+    },
+    "de": {
+     "baslik": "10.12. (Do) Bekannte Probleme nach dem Update",
+     "ozet": "Hallo, Erben. Hier spricht GM Dominiel. Nach dem Update vom 10.12. (Do) wurden die folgenden Probleme festgestellt. 1. Spieler werden in der World Arena scheinbar mit Spielern von anderen Servern zusammengebracht → Diese Gegner sind World Arena…"
+    },
+    "fr": {
+     "baslik": "10/12 (jeu.) Problèmes connus suite à la mise à jour",
+     "ozet": "Bonjour à tous, chers héritiers. Ici GM Dominiel. Les problèmes suivants ont été identifiés à la suite de la mise à jour du jeudi 10 décembre. 1. Des joueurs semblent être appariés à des joueurs d’autres serveurs dans l’Arène mondiale → Ces adversaires proviennent de l’Arène mondiale…"
+    },
+    "ru": {
+     "baslik": "10 декабря (четв.) Известные проблемы после обновления",
+     "ozet": "Здравствуйте, Наследники. Это GM Dominiel. После обновления 10 декабря (четверг) были выявлены следующие проблемы. 1. Игроки, которые, по-видимому, сопоставляются с игроками с других серверов в «Мировой арене» → Эти соперники — участники «Мировой арены»…"
     }
    },
    "ceviri": true

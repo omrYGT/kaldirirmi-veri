@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 3,
-  "tarih": "2026-12-21"
+  "sayi": 7,
+  "tarih": "2026-12-22"
  },
  "oyunlar": {
   "10": {
@@ -5689,6 +5689,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "1391530": {
+   "etiket": [
+    "Early Access",
+    "Action RTS",
+    "Real Time Tactics",
+    "Sandbox",
+    "Difficult",
+    "RTS",
+    "Strategy",
+    "Top-Down",
+    "World War II",
+    "Procedural Generation",
+    "Action",
+    "Tactical",
+    "Military",
+    "Hand-drawn",
+    "Singleplayer",
+    "Class-Based",
+    "Gore",
+    "Indie",
+    "Replay Value",
+    "Adventure"
+   ],
+   "tarih": "2026-12-22"
+  },
   "1392820": {
    "etiket": [
     "Visual Novel",
@@ -7562,8 +7587,29 @@
    "tarih": "2026-12-15"
   },
   "1620730": {
-   "etiket": [],
-   "tarih": "2026-12-15"
+   "etiket": [
+    "Action",
+    "Singleplayer",
+    "Adventure",
+    "Souls-like",
+    "Atmospheric",
+    "Third Person",
+    "Story Rich",
+    "Exploration",
+    "RPG",
+    "Action-Adventure",
+    "Action RPG",
+    "Dark Fantasy",
+    "Violent",
+    "Open World",
+    "Dark",
+    "Supernatural",
+    "Puzzle",
+    "Sci-fi",
+    "Combat",
+    "Lovecraftian"
+   ],
+   "tarih": "2026-12-22"
   },
   "1621690": {
    "etiket": [
@@ -12592,7 +12638,7 @@
   },
   "2277560": {
    "etiket": [],
-   "tarih": "2026-12-15"
+   "tarih": "2026-12-22"
   },
   "2280": {
    "etiket": [
@@ -19985,7 +20031,7 @@
   },
   "3489700": {
    "etiket": [],
-   "tarih": "2026-12-15"
+   "tarih": "2026-12-22"
   },
   "349040": {
    "etiket": [
@@ -20226,7 +20272,7 @@
   },
   "3585490": {
    "etiket": [],
-   "tarih": "2026-12-15"
+   "tarih": "2026-12-22"
   },
   "3590": {
    "etiket": [
@@ -26617,7 +26663,7 @@
   },
   "4893850": {
    "etiket": [],
-   "tarih": "2026-12-15"
+   "tarih": "2026-12-22"
   },
   "489520": {
    "etiket": [
@@ -38220,6 +38266,27 @@
     "Difficult"
    ],
    "tarih": "2026-12-12"
+  },
+  "873270": {
+   "etiket": [
+    "Racing",
+    "Precision Platformer",
+    "3D Platformer",
+    "Puzzle-Platformer",
+    "Casual",
+    "Platformer",
+    "Arcade",
+    "Cute",
+    "3D",
+    "Early Access",
+    "Third Person",
+    "Indie",
+    "Action",
+    "Cartoony",
+    "Colorful",
+    "Singleplayer"
+   ],
+   "tarih": "2026-12-22"
   },
   "880940": {
    "etiket": [

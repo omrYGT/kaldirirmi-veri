@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 1,
-  "tarih": "2026-12-21"
+  "sayi": 2,
+  "tarih": "2026-12-22"
  },
  "oyunlar": {
   "-1": {
@@ -1599,6 +1599,10 @@
    "motor": "GameMaker",
    "sayfa": "Webbed",
    "tarih": "2026-12-07"
+  },
+  "1391530": {
+   "bulundu": false,
+   "tarih": "2026-12-22"
   },
   "1392820": {
    "bulundu": false,
@@ -10045,6 +10049,11 @@
   "870780": {
    "bulundu": false,
    "tarih": "2026-12-08"
+  },
+  "873270": {
+   "bulundu": true,
+   "sayfa": "Rolled Out!",
+   "tarih": "2026-12-22"
   },
   "880940": {
    "bulundu": true,
