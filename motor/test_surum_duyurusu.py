@@ -116,7 +116,7 @@ class GercekDosyalar(unittest.TestCase):
         self.assertEqual(set(u), {"sema", "android", "windows"})
         for p in ("android", "windows"):
             self.assertEqual(u[p]["enAz"], "0.8.0")
-            self.assertGreaterEqual(S.surum_sayisi(u[p]["son"]), (0, 11, 0), "0.11.0 iki mağazada da yayında (2026-12-19)")
+            self.assertGreaterEqual(S.surum_sayisi(u[p]["son"]), (0, 11, 1), "0.11.1 iki mağazada da yayında (2026-12-22)")
         notlar = json.load(open(os.path.join(KOK, "data", "surum_notlari.json"), encoding="utf-8"))["notlar"]
         self.assertIn(S.en_yeni_surum(u), notlar, "yayındaki sürümün notu hazır olmalı")
 
@@ -149,18 +149,28 @@ class GercekDosyalar(unittest.TestCase):
         k = next(x for x in d if x["id"] == "surum-0-11-0")
         self.assertEqual((k["baslik"], k["ozet"]), (notu["baslik"], notu["ozet"]))
 
-    def test_gunluk_is_0_11_0_duyurusunu_ikinci_kez_eklemez(self):
+    def test_gunluk_is_0_11_1_duyurusunu_tam_bir_kez_ekler_0_11_2_yi_eklemez(self):
+        """Gerçek dosyaların kopyasıyla; 0.11.1 yayında, 0.11.2'nin yalnız notu hazır. Günlük iş 0.11.1'i gerçekten
+        ekledikten sonra da geçerli kalsın diye 0.11.1 ve sonrasının kaydı kopyadan çıkarılır."""
+        gercek = os.path.join(KOK, "data", "surum_notlari.json")
+        notlar = json.load(open(gercek, encoding="utf-8"))["notlar"]
+        self.assertIn("0.11.2", notlar)
+        duyurular = json.load(open(os.path.join(KOK, "data", "duyurular.json"), encoding="utf-8"))["duyurular"]
+        gorulen = json.load(open(os.path.join(KOK, "data", "surum_duyurusu.json"), encoding="utf-8"))["gorulen"]
+        gorulen = [s for s in gorulen if S.surum_sayisi(s) < (0, 11, 1)]
+        eski = [x for x in duyurular if not x["id"].startswith("surum-")
+                or S.surum_sayisi(x["id"][6:].replace("-", ".")) < (0, 11, 1)]
         with tempfile.TemporaryDirectory() as g:
-            duy, durum = os.path.join(g, "duyurular.json"), os.path.join(g, "durum.json")
-            shutil.copy(os.path.join(KOK, "data", "duyurular.json"), duy)
-            shutil.copy(os.path.join(KOK, "data", "surum_duyurusu.json"), durum)
-            once = open(duy, encoding="utf-8").read()
-            for gun in ("2026-12-23", "2026-12-24"):
-                r = S.surum_duyurusu_ekle(gun, os.path.join(KOK, "yayin", "uygulama.json"), duy,
-                                          os.path.join(KOK, "data", "surum_notlari.json"), durum)
-                self.assertEqual(r["durum"], "var")
-            self.assertEqual(open(duy, encoding="utf-8").read(), once)
-            self.assertIn("0.11.0", json.load(open(durum, encoding="utf-8"))["gorulen"])
+            uyg, duy, durum = (os.path.join(g, a) for a in ("uygulama.json", "duyurular.json", "durum.json"))
+            for yol, veri in ((uyg, {"android": {"son": "0.11.1"}, "windows": {"son": "0.11.1"}}),
+                              (duy, {"duyurular": eski}), (durum, {"gorulen": gorulen})):
+                with open(yol, "w", encoding="utf-8") as f:
+                    json.dump(veri, f, ensure_ascii=False, indent=1)
+            sonuclar = [S.surum_duyurusu_ekle(gun, uyg, duy, gercek, durum)
+                        for gun in ("2026-12-23", "2026-12-23", "2026-12-24")]
+            yeni = json.load(open(duy, encoding="utf-8"))["duyurular"]
+        self.assertEqual(sonuclar, [{"surum": "0.11.1", "durum": x} for x in ("eklendi", "var", "var")])
+        self.assertEqual(yeni, [{"id": "surum-0-11-1", "tarih": "2026-12-23", "url": "", **notlar["0.11.1"]}] + eski)
 
     def test_0_10_1_duyurusu_ve_notu(self):
         d = json.load(open(os.path.join(KOK, "data", "duyurular.json"), encoding="utf-8"))["duyurular"]
