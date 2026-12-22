@@ -3,6 +3,96 @@
  "tarih": "2026-12-22",
  "haberler": [
   {
+   "id": "steam-1852363463750877",
+   "tur": "oyun",
+   "baslik": "Moon Sweepers 1.1.2 Yaması",
+   "ozet": "Araçlar ve işbirliği modu - Takım arkadaşları, park halindeki bir Leviathan’ı tozunu kaybetmeden devralabilir. - Katalogda, Ay’daki Leviathan’ın ne zaman kullanımda olduğu gösterilir. - Hopper yükseltmeleri artık tüm sürücüler için geçerlidir. Eski kayıtlarda doğru değerler geri kazanılır…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463750877",
+   "tarih": 1797935534,
+   "kaynak": "Moon Sweepers",
+   "oyunId": 5335510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/41e1e802dfc069cc245b91043e451a2f9ffa80e3/header.jpg?t=1795596232",
+   "diller": {
+    "en": {
+     "baslik": "Moon Sweepers 1.1.2 Patch",
+     "ozet": "Vehicles and co-op - Crewmates can take over a parked Leviathan without losing its dust. - The catalogue shows when the Moon’s Leviathan is in use. - Hopper upgrades now apply to every driver. Older saves regain the correct…"
+    },
+    "tr": {
+     "baslik": "Moon Sweepers 1.1.2 Yaması",
+     "ozet": "Araçlar ve işbirliği modu - Takım arkadaşları, park halindeki bir Leviathan’ı tozunu kaybetmeden devralabilir. - Katalogda, Ay’daki Leviathan’ın ne zaman kullanımda olduğu gösterilir. - Hopper yükseltmeleri artık tüm sürücüler için geçerlidir. Eski kayıtlarda doğru değerler geri kazanılır…"
+    },
+    "es": {
+     "baslik": "Parche para Moon Sweepers 1.1.2",
+     "ozet": "Vehículos y modo cooperativo - Los compañeros de tripulación pueden tomar el control de un Leviatán aparcado sin perder su polvo. - El catálogo muestra cuándo está en uso el Leviatán de la Luna. - Las mejoras del Hopper ahora se aplican a todos los conductores. Las partidas guardadas anteriores recuperan el..."
+    },
+    "pt": {
+     "baslik": "Patch 1.1.2 do Moon Sweepers",
+     "ozet": "Veículos e modo cooperativo - Os companheiros de equipe podem assumir o controle de um Leviathan estacionado sem perder o pó dele. - O catálogo mostra quando o Leviathan da Lua está em uso. - As melhorias do Hopper agora se aplicam a todos os motoristas. Os arquivos salvos mais antigos recuperam o..."
+    },
+    "de": {
+     "baslik": "Moon Sweepers 1.1.2 Patch",
+     "ozet": "Fahrzeuge und Koop – Teamkameraden können einen geparkten Leviathan übernehmen, ohne dass dessen Staub verloren geht. – Im Katalog wird angezeigt, wenn der Leviathan des Mondes gerade im Einsatz ist. – Hopper-Upgrades gelten nun für jeden Fahrer. Ältere Spielstände erhalten wieder die korrekten…"
+    },
+    "fr": {
+     "baslik": "Patch Moon Sweepers 1.1.2",
+     "ozet": "Véhicules et mode coopératif - Les coéquipiers peuvent prendre le contrôle d'un Léviathan garé sans perdre sa poussière. - Le catalogue indique quand le Léviathan de la Lune est en cours d'utilisation. - Les améliorations du Hopper s'appliquent désormais à tous les pilotes. Les anciennes parties sauvegardées retrouvent les…"
+    },
+    "ru": {
+     "baslik": "Патч «Moon Sweepers» 1.1.2",
+     "ozet": "Транспорт и кооперативный режим — Члены команды могут сесть за руль припаркованного «Левиафана», не теряя его пыль. — В каталоге отображается, когда «Левиафан» на Луне находится в использовании. — Модификации «Хоппера» теперь действуют на всех водителей. В старых сохраненных играх восстанавливается правильное…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463750811",
+   "tur": "oyun",
+   "baslik": "Mağaza Güncellemesi 2.11.0",
+   "ozet": "Raiders! 2.11.0 sürümündeki mağaza güncellemesi, Anchor Beard ile birlikte şu anda yayına giriyor. Yeniden başlatmaya gerek yok! Hesap güvenliğini artırmak ve cezalandırılmış hile yapanların geri dönmesini engellemek için sistemlerimizi güncellemeye devam ediyoruz. Eğer bizim…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463750811",
+   "tarih": 1797933692,
+   "kaynak": "ARC Raiders",
+   "oyunId": 1808500,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/28261332e481ebd131af413063dbda81f145641b/header_alt_assets_10.jpg?t=1795511323",
+   "diller": {
+    "en": {
+     "baslik": "Store Update 2.11.0",
+     "ozet": "Raiders! Store Update 2.11.0 is going live right now with the Anchor Beard. No restart required! We’re continuing to update our systems to increase account security and keep sanctioned cheaters from returning. If you missed our…"
+    },
+    "tr": {
+     "baslik": "Mağaza Güncellemesi 2.11.0",
+     "ozet": "Raiders! 2.11.0 sürümündeki mağaza güncellemesi, Anchor Beard ile birlikte şu anda yayına giriyor. Yeniden başlatmaya gerek yok! Hesap güvenliğini artırmak ve cezalandırılmış hile yapanların geri dönmesini engellemek için sistemlerimizi güncellemeye devam ediyoruz. Eğer bizim…"
+    },
+    "es": {
+     "baslik": "Actualización de la tienda 2.11.0",
+     "ozet": "¡Raiders! La actualización 2.11.0 de la tienda ya está disponible con la barba «Anchor Beard». ¡No hace falta reiniciar! Seguimos actualizando nuestros sistemas para mejorar la seguridad de las cuentas y evitar que los tramposos sancionados vuelvan a jugar. Si te has perdido nuestro…"
+    },
+    "pt": {
+     "baslik": "Atualização da Loja 2.11.0",
+     "ozet": "Raiders! A atualização 2.11.0 da loja está sendo lançada neste momento com a barba “Anchor Beard”. Não é necessário reiniciar o jogo! Continuamos atualizando nossos sistemas para aumentar a segurança das contas e impedir que trapaceiros punidos voltem a jogar. Se você perdeu nossa…"
+    },
+    "de": {
+     "baslik": "Store-Update 2.11.0",
+     "ozet": "Raiders! Das Store-Update 2.11.0 geht gerade mit dem „Anchor Beard“ live. Ein Neustart ist nicht erforderlich! Wir arbeiten weiterhin daran, unsere Systeme zu aktualisieren, um die Kontosicherheit zu erhöhen und zu verhindern, dass gesperrte Cheater zurückkehren. Falls ihr unser…"
+    },
+    "fr": {
+     "baslik": "Mise à jour de la boutique 2.11.0",
+     "ozet": "Raiders ! La mise à jour 2.11.0 de la boutique est disponible dès maintenant avec la barbe « Anchor Beard ». Aucun redémarrage n'est nécessaire ! Nous continuons à mettre à jour nos systèmes afin de renforcer la sécurité des comptes et d'empêcher les tricheurs sanctionnés de revenir. Si vous avez manqué notre…"
+    },
+    "ru": {
+     "baslik": "Обновление магазина 2.11.0",
+     "ozet": "Обновление магазина «Raiders!» версии 2.11.0 с бородкой «Anchor Beard» выходит прямо сейчас. Перезапуск не требуется! Мы продолжаем обновлять наши системы, чтобы повысить безопасность аккаунтов и не допустить возвращения заблокированных читеров. Если вы пропустили наше…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463749711",
    "tur": "oyun",
    "baslik": "Sürüm 2.0.1",
@@ -1435,51 +1525,6 @@
     "ru": {
      "baslik": "Phasmophobia v0.21.1.0 — Список изменений",
      "ozet": "Добро пожаловать обратно, «Охотники за привидениями»! Вы проделали фантастическую работу, пережив Крампуса и выполнив общественную задачу «Зимняя шутка»! Набор «Удостоверение и значок Крампуса» теперь доступен всем игрокам, которые войдут в игру во время мероприятия. Общие исправления…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463733331",
-   "tur": "oyun",
-   "baslik": "Moon Sweepers 1.1 Güncellemesi",
-   "ozet": "Merhaba Moon Sweepers!🌕 1.1 Güncellemesi, Moon Sweepers’a fabrikalar, araştırma, otomasyon, yeni araçlar, robotlar, Yaratıcı Mod ve sayısız iyileştirme getiren, bugüne kadarki en büyük güncellememiz! Ay tozu artık çok daha fazla…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463733331",
-   "tarih": 1797536977,
-   "kaynak": "Moon Sweepers",
-   "oyunId": 5335510,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46536274/f2da741028a0020b8e7186651f9e9bb349a7f102.gif",
-   "diller": {
-    "en": {
-     "baslik": "Moon Sweepers 1.1 Update",
-     "ozet": "Hello Moon Sweepers!🌕 Update 1.1 is our biggest update yet, bringing factories, research, automation, new vehicles, robots, Creative mode and countless improvements to Moon Sweepers! Moon dust just became a whole lot more…"
-    },
-    "tr": {
-     "baslik": "Moon Sweepers 1.1 Güncellemesi",
-     "ozet": "Merhaba Moon Sweepers!🌕 1.1 Güncellemesi, Moon Sweepers’a fabrikalar, araştırma, otomasyon, yeni araçlar, robotlar, Yaratıcı Mod ve sayısız iyileştirme getiren, bugüne kadarki en büyük güncellememiz! Ay tozu artık çok daha fazla…"
-    },
-    "es": {
-     "baslik": "Actualización 1.1 de Moon Sweepers",
-     "ozet": "¡Hola, Moon Sweepers!🌕 La actualización 1.1 es la más importante hasta la fecha: ¡trae fábricas, investigación, automatización, nuevos vehículos, robots, el modo Creativo y un sinfín de mejoras para Moon Sweepers! El polvo lunar acaba de volverse mucho más…"
-    },
-    "pt": {
-     "baslik": "Atualização 1.1 do Moon Sweepers",
-     "ozet": "Olá, jogadores do Moon Sweepers!🌕 A atualização 1.1 é a nossa maior atualização até agora, trazendo fábricas, pesquisa, automação, novos veículos, robôs, o modo Criativo e inúmeras melhorias para o Moon Sweepers! O pó lunar acaba de se tornar muito mais…"
-    },
-    "de": {
-     "baslik": "Update „Moon Sweepers“ 1.1",
-     "ozet": "Hallo Moon Sweepers!🌕 Update 1.1 ist unser bisher größtes Update und bringt Fabriken, Forschung, Automatisierung, neue Fahrzeuge, Roboter, den Kreativmodus und unzählige Verbesserungen für Moon Sweepers! Mondstaub ist gerade um einiges interessanter geworden…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 1.1 de Moon Sweepers",
-     "ozet": "Bonjour à tous les Moon Sweepers !🌕 La mise à jour 1.1 est notre plus grande mise à jour à ce jour : elle apporte des usines, de la recherche, de l'automatisation, de nouveaux véhicules, des robots, le mode Créatif et d'innombrables améliorations à Moon Sweepers ! La poussière lunaire vient de devenir bien plus…"
-    },
-    "ru": {
-     "baslik": "Обновление Moon Sweepers 1.1",
-     "ozet": "Привет, «Moon Sweepers»!🌕 Обновление 1.1 — наше самое масштабное обновление на сегодняшний день, которое привносит в «Moon Sweepers» фабрики, исследования, автоматизацию, новые транспортные средства, роботов, творческий режим и бесчисленное множество улучшений! Лунная пыль стала гораздо…"
     }
    },
    "ceviri": true
@@ -4039,51 +4084,6 @@
     "ru": {
      "baslik": "Обновление 2.51 вышло для Cyberpunk 2077!",
      "ozet": "Не забывайте поддерживать свой блестящий хром в идеальном состоянии, друзья! Вышел патч 2.51 для Cyberpunk 2077, который приносит целый ряд исправлений и улучшений по всему Найт-Сити. Среди них — изменения, касающиеся культового оружия и двойного…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567590646",
-   "tur": "oyun",
-   "baslik": "Canlı Güncelleme 2.9.0",
-   "ozet": "Raiders! Şu anda tüm platformlarda 2.9.0 güncellemesini yayınlıyoruz. Bu güncelleme, “Flickering Flames” projesinin İkinci Bölümü’nü, iki yeni harita koşulunu, yeni bir ödül kartını ve bir dizi iyileştirme ile düzeltmeyi içeriyor. İndirmek için oyunu yeniden başlatın!…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590646",
-   "tarih": 1796724112,
-   "kaynak": "ARC Raiders",
-   "oyunId": 1808500,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/41624047/ac97ab182c57d53bb774666da34de1706ee58250.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Live Update 2.9.0",
-     "ozet": "Raiders! We are rolling out update 2.9.0 right now on all platforms with Part Two of the Flickering Flames project, two new map conditions, a new reward pass, and a number of improvements and fixes. Restart the game to download!…"
-    },
-    "tr": {
-     "baslik": "Canlı Güncelleme 2.9.0",
-     "ozet": "Raiders! Şu anda tüm platformlarda 2.9.0 güncellemesini yayınlıyoruz. Bu güncelleme, “Flickering Flames” projesinin İkinci Bölümü’nü, iki yeni harita koşulunu, yeni bir ödül kartını ve bir dizi iyileştirme ile düzeltmeyi içeriyor. İndirmek için oyunu yeniden başlatın!…"
-    },
-    "es": {
-     "baslik": "Actualización en directo 2.9.0",
-     "ozet": "¡Raiders! Estamos lanzando ahora mismo la actualización 2.9.0 en todas las plataformas con la segunda parte del proyecto «Flickering Flames», dos nuevas condiciones de mapa, un nuevo pase de recompensas y una serie de mejoras y correcciones. ¡Reinicia el juego para descargarla!…"
-    },
-    "pt": {
-     "baslik": "Atualização ao vivo 2.9.0",
-     "ozet": "Raiders! Estamos lançando agora mesmo a atualização 2.9.0 em todas as plataformas, com a Segunda Parte do projeto “Flickering Flames”, duas novas condições de mapa, um novo passe de recompensas e várias melhorias e correções. Reinicie o jogo para fazer o download!…"
-    },
-    "de": {
-     "baslik": "Live-Update 2.9.0",
-     "ozet": "Raiders! Wir veröffentlichen gerade das Update 2.9.0 auf allen Plattformen – mit dem zweiten Teil des „Flickering Flames“-Projekts, zwei neuen Kartenbedingungen, einem neuen Belohnungspass sowie einer Reihe von Verbesserungen und Fehlerbehebungen. Starte das Spiel neu, um das Update herunterzuladen!…"
-    },
-    "fr": {
-     "baslik": "Mise à jour en direct 2.9.0",
-     "ozet": "Raiders ! Nous déployons dès maintenant la mise à jour 2.9.0 sur toutes les plateformes, avec la deuxième partie du projet « Flickering Flames », deux nouvelles conditions de carte, un nouveau passe de récompenses, ainsi que plusieurs améliorations et corrections. Redémarrez le jeu pour télécharger la mise à jour !…"
-    },
-    "ru": {
-     "baslik": "Обновление в режиме реального времени 2.9.0",
-     "ozet": "Рейдеры! Прямо сейчас мы выпускаем обновление 2.9.0 на всех платформах, в которое вошла вторая часть проекта «Мерцающие пламена», два новых условия карты, новый пропуск с наградами, а также ряд улучшений и исправлений. Перезапустите игру, чтобы загрузить обновление!…"
     }
    },
    "ceviri": true

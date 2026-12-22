@@ -4008,5 +4008,194 @@
   "pop": 12.462,
   "eklenme": "2026-12-22",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 241910,
+  "ad": "Goodbye Deponia",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "17 Oct, 2013",
+  "yakinda": false,
+  "inceleme": 2113,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/241910/header.jpg?t=1793896617",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows Vista/7/8\nProcessor: 2.5 GHz Single Core Processor or 2 GHz Dual Core Processor\nMemory: 2 GB RAM\nGraphics: OpenGL 2.0 compatible with 256 MB RAM (Shared Memory is not recommended)\nStorage: 3 GB available space\nAdditional Notes: Mouse",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7/8",
+     "islemci": "2.5 GHz Single Core Processor or 2 GHz Dual Core Processor",
+     "ram": "2 GB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible with 256 MB RAM (Shared Memory is not recommended)",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows Vista/7/8\nProcessor: 2.5 GHz Single Core Processor or 2 GHz Dual Core Processor\nMemory: 2 GB RAM\nGraphics: OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)\nStorage: 3 GB available space\nAdditional Notes: Mouse",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7/8",
+     "islemci": "2.5 GHz Single Core Processor or 2 GHz Dual Core Processor",
+     "ram": "2 GB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 11.373,
+  "eklenme": "2026-12-22",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 226840,
+  "ad": "Age of Wonders III",
+  "ucretsiz": false,
+  "turler": [
+   "RPG",
+   "Strategy"
+  ],
+  "cikis_tarihi": "31 Mar, 2014",
+  "yakinda": false,
+  "inceleme": 7108,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/226840/header.jpg?t=1726491137",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP, Windows Vista, Windows 7, Windows 8, Windows 8.1\nProcessor: Intel Core 2 Duo E6600 @ 2.4 Ghz or AMD Athlon 64 X2 5000+ @2.6 Ghz\nMemory: 2 GB RAM\nGraphics: nVidia 8800 / ATi Radeon HD 3870 with 512MB or  Laptop integrated Intel HD 3000 with 3GB system ram\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 10 GB available space\nSound Card: DirectX 9 Compatible\nAdditional Notes: Requires a 1024x768 screen resolution.\nRequires an open IPv4 connection for online multiplayer.\nA Triumph Account is required to use the game's online services. The game's single player and Hot Seat modes are fully playable using the guest account.\nPlease note that the Editor is Windows only.",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP, Windows Vista, Windows 7, Windows 8, Windows 8.1",
+     "islemci": "Intel Core 2 Duo E6600 @ 2.4 Ghz or AMD Athlon 64 X2 5000+ @2.6 Ghz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "nVidia 8800 / ATi Radeon HD 3870 with 512MB or  Laptop integrated Intel HD 3000 with 3GB system ram",
+     "directx": "Version 9.0c",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows Vista, Windows 7, Windows 8, Windows 8.1\nProcessor: Intel Core 2 Quad Q6600 @ 2.4 Ghz or AMD Phenom X4 9900 @ 2.6 Ghz\nMemory: 4 GB RAM\nGraphics: nVidia Geforce 460 1GB or AMD Radeon HD 6850 1GB\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 10 GB available space\nSound Card: DirectX 9 Compatible\nAdditional Notes: A 1920x1080 screen resolution.",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista, Windows 7, Windows 8, Windows 8.1",
+     "islemci": "Intel Core 2 Quad Q6600 @ 2.4 Ghz or AMD Phenom X4 9900 @ 2.6 Ghz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "nVidia Geforce 460 1GB or AMD Radeon HD 6850 1GB",
+     "directx": "Version 9.0c",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 12.953,
+  "eklenme": "2026-12-22",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 65980,
+  "ad": "Sid Meier's Civilization®: Beyond Earth™",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "23 Oct, 2014",
+  "yakinda": false,
+  "inceleme": 14114,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/65980/header.jpg?t=1797629884",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows® Vista SP2/ Windows® 7\nProcessor: Intel Core 2 Duo 1.8 GHz or AMD Athlon X2 64 2.0 GHz\nMemory: 2 GB RAM\nGraphics: 256 MB ATI HD3650 or better, 256 MB nVidia 8800 GT or better, or Intel HD 3000 or better integrated graphics\nDirectX: Version 11\nStorage: 8 GB available space\nSound Card: DirectX 9.0c‐compatible sound card\nAdditional Notes: Other Requirements: Initial installation requires one-time Internet connection for Steam authentication; software installations required (included with the game) include Steam Client, Microsoft Visual C++2012 Runtime Libraries and Microsoft DirectX.",
+    "alanlar": {
+     "isletim_sistemi": "Windows® Vista SP2/ Windows® 7",
+     "islemci": "Intel Core 2 Duo 1.8 GHz or AMD Athlon X2 64 2.0 GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "256 MB ATI HD3650 or better, 256 MB nVidia 8800 GT or better, or Intel HD 3000 or better integrated graphics",
+     "directx": "Version 11",
+     "depolama": "8 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows® Vista SP2 / Windows® 7\nProcessor: 1.8 GHz Quad Core CPU\nMemory: 4 GB RAM\nGraphics: AMD HD5000 series or better (or ATI R9 series for Mantle support), nVidia GT400 series or better, or Intel IvyBridge or better integrated graphics\nDirectX: Version 11\nStorage: 8 GB available space\nSound Card: DirectX 9.0c‐compatible sound card\nAdditional Notes: DirectX: DirectX version 11, or Mantle (with supported video card)",
+    "alanlar": {
+     "isletim_sistemi": "Windows® Vista SP2 / Windows® 7",
+     "islemci": "1.8 GHz Quad Core CPU",
+     "ram": "4 GB RAM",
+     "ekran_karti": "AMD HD5000 series or better (or ATI R9 series for Mantle support), nVidia GT400 series or better, or Intel IvyBridge or better integrated graphics",
+     "directx": "Version 11",
+     "depolama": "8 GB available space"
+    }
+   }
+  },
+  "pop": 13.847,
+  "eklenme": "2026-12-22",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 38420,
+  "ad": "Fallout Tactics: Brotherhood of Steel",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "19 Aug, 2009",
+  "yakinda": false,
+  "inceleme": 2395,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/38420/header.jpg?t=1572025647",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS: Windows\nProcessor: Pentium 400Mhz\nMemory: 64 MB\nGraphics: SVGA\nDirectX®: 7\nHard Drive: 1,650 MB\nSound: DirectSound",
+    "alanlar": {
+     "isletim_sistemi": "Windows",
+     "islemci": "Pentium 400Mhz",
+     "ram": "64 MB",
+     "ekran_karti": "SVGA",
+     "depolama": "1,650 MB"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.536,
+  "eklenme": "2026-12-22",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 5659500,
+  "ad": "Cinder Vigil",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "22 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 255,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5659500/0e80db1a9a02669648bd62d5d899b7e87ede4881/header.jpg?t=1797930519",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i3-4130 / AMD FX-6300 or equivalent\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics 620 or any GPU with WebGL 2 support\nDirectX: Version 11\nStorage: 1 GB available space\nAdditional Notes: LAN co-op requires all players on the same local network.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i3-4130 / AMD FX-6300 or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD Graphics 620 or any GPU with WebGL 2 support",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 64-bit\nProcessor: Intel Core i5-8400 / AMD Ryzen 5 2600\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 / AMD Radeon RX 560\nDirectX: Version 11\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 64-bit",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 5 2600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050 / AMD Radeon RX 560",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 8.621,
+  "eklenme": "2026-12-22",
+  "kaynak": "gunluk"
  }
 ]

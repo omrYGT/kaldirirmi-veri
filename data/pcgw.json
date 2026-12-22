@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 2,
+  "sayi": 9,
   "tarih": "2026-12-22"
  },
  "oyunlar": {
@@ -3568,6 +3568,12 @@
    "sayfa": "Infestation: The New Beginning",
    "tarih": "2026-12-07"
   },
+  "226840": {
+   "bulundu": true,
+   "motor": "Creator",
+   "sayfa": "Age of Wonders III",
+   "tarih": "2026-12-22"
+  },
   "2272360": {
    "bulundu": true,
    "motor": "Unity",
@@ -4035,6 +4041,12 @@
    "motor": "XNA",
    "sayfa": "Rogue Legacy",
    "tarih": "2026-12-07"
+  },
+  "241910": {
+   "bulundu": true,
+   "motor": "Visionaire Studio",
+   "sayfa": "Goodbye Deponia",
+   "tarih": "2026-12-22"
   },
   "24200": {
    "bulundu": true,
@@ -6163,6 +6175,12 @@
    "sayfa": "Abzû",
    "tarih": "2026-12-07"
   },
+  "38420": {
+   "bulundu": true,
+   "motor": "Phoenix (Micro Forté)",
+   "sayfa": "Fallout Tactics: Brotherhood of Steel",
+   "tarih": "2026-12-22"
+  },
   "385800": {
    "bulundu": true,
    "motor": "KiriKiri Z",
@@ -6984,6 +7002,12 @@
   "4704530": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4704690": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Meccha Chameleon",
+   "tarih": "2026-12-22"
   },
   "4708030": {
    "bulundu": false,
@@ -8132,6 +8156,10 @@
    "sayfa": "Alien Swarm: Reactive Drop",
    "tarih": "2026-12-07"
   },
+  "5659500": {
+   "bulundu": false,
+   "tarih": "2026-12-22"
+  },
   "567640": {
    "bulundu": true,
    "fpsKilidi": 60,
@@ -8666,6 +8694,12 @@
    "motor": "Unreal Engine 3",
    "sayfa": "Dungeon Defenders",
    "tarih": "2026-12-07"
+  },
+  "65980": {
+   "bulundu": true,
+   "motor": "LORE",
+   "sayfa": "Sid Meier's Civilization: Beyond Earth",
+   "tarih": "2026-12-22"
   },
   "666140": {
    "bulundu": true,
@@ -9853,6 +9887,12 @@
    "motor": "GoldSrc",
    "sayfa": "Counter-Strike: Condition Zero",
    "tarih": "2026-12-07"
+  },
+  "801800": {
+   "bulundu": true,
+   "motor": "Asura",
+   "sayfa": "Atomfall",
+   "tarih": "2026-12-22"
   },
   "805550": {
    "bulundu": true,

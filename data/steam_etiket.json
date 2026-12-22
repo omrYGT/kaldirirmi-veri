@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 7,
+  "sayi": 14,
   "tarih": "2026-12-22"
  },
  "oyunlar": {
@@ -12582,6 +12582,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "226840": {
+   "etiket": [
+    "Strategy",
+    "Turn-Based Strategy",
+    "Fantasy",
+    "RPG",
+    "4X",
+    "Turn-Based",
+    "Multiplayer",
+    "Singleplayer",
+    "Tactical",
+    "Dwarves",
+    "Hex Grid",
+    "Co-op",
+    "Adventure",
+    "Grand Strategy",
+    "Great Soundtrack",
+    "Atmospheric",
+    "Classic",
+    "Moddable",
+    "Female Protagonist",
+    "Action"
+   ],
+   "tarih": "2026-12-22"
+  },
   "2272360": {
    "etiket": [],
    "tarih": "2026-12-19"
@@ -14172,6 +14197,29 @@
     "Difficult"
    ],
    "tarih": "2026-12-15"
+  },
+  "241910": {
+   "etiket": [
+    "Adventure",
+    "Point & Click",
+    "Comedy",
+    "Singleplayer",
+    "Indie",
+    "Puzzle",
+    "Funny",
+    "Story Rich",
+    "Escape Room",
+    "Hand-drawn",
+    "Classic",
+    "2D",
+    "Steampunk",
+    "Retro",
+    "Great Soundtrack",
+    "Sexual Content",
+    "Nudity",
+    "1990's"
+   ],
+   "tarih": "2026-12-22"
   },
   "24200": {
    "etiket": [
@@ -21468,6 +21516,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "38420": {
+   "etiket": [
+    "Post-apocalyptic",
+    "RPG",
+    "Turn-Based",
+    "Strategy",
+    "Tactical",
+    "Isometric",
+    "Classic",
+    "Singleplayer",
+    "Sci-fi",
+    "Turn-Based Strategy",
+    "Tactical RPG",
+    "Open World",
+    "Real-Time with Pause",
+    "Action",
+    "Atmospheric",
+    "Turn-Based Tactics",
+    "Multiplayer",
+    "Story Rich",
+    "CRPG",
+    "Adventure"
+   ],
+   "tarih": "2026-12-22"
+  },
   "385800": {
    "etiket": [
     "Anime",
@@ -24765,6 +24838,10 @@
     "3D"
    ],
    "tarih": "2026-12-17"
+  },
+  "4704690": {
+   "etiket": [],
+   "tarih": "2026-12-22"
   },
   "4708030": {
    "etiket": [
@@ -30386,6 +30463,10 @@
    ],
    "tarih": "2026-12-14"
   },
+  "5659500": {
+   "etiket": [],
+   "tarih": "2026-12-22"
+  },
   "567640": {
    "etiket": [
     "Visual Novel",
@@ -32610,6 +32691,31 @@
     "Team-Based"
    ],
    "tarih": "2026-12-15"
+  },
+  "65980": {
+   "etiket": [
+    "Strategy",
+    "Turn-Based Strategy",
+    "Sci-fi",
+    "Space",
+    "4X",
+    "Turn-Based",
+    "Multiplayer",
+    "Futuristic",
+    "Singleplayer",
+    "Aliens",
+    "Hex Grid",
+    "Tactical",
+    "Grand Strategy",
+    "Replay Value",
+    "Exploration",
+    "Atmospheric",
+    "Moddable",
+    "Simulation",
+    "Adventure",
+    "Action"
+   ],
+   "tarih": "2026-12-22"
   },
   "666140": {
    "etiket": [
@@ -37546,6 +37652,31 @@
     "Simulation"
    ],
    "tarih": "2026-12-13"
+  },
+  "801800": {
+   "etiket": [
+    "Adventure",
+    "Action",
+    "Open World",
+    "Post-apocalyptic",
+    "Singleplayer",
+    "First-Person",
+    "FPS",
+    "Action RPG",
+    "Action-Adventure",
+    "Survival",
+    "Atmospheric",
+    "Violent",
+    "Exploration",
+    "Immersive Sim",
+    "Gore",
+    "Story Rich",
+    "Sci-fi",
+    "Choices Matter",
+    "Survival Horror",
+    "Stealth"
+   ],
+   "tarih": "2026-12-22"
   },
   "805550": {
    "etiket": [
