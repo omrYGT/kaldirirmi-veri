@@ -10,7 +10,7 @@ Kullanan: motor/uygulama_verisi.py, yayin/oyunlar.json'a isteğe bağlı alanlar
              "diger". Karar data/kalibrasyon_kararlari.json'dan (topluluk_kalibrasyon.calistir yazar); kararı
              bilinmeyen ölçümde alan yazılmaz. Uygulama bu kanıtın altına "Tahmine katılmadı: <neden>" yazar; böylece
              "Tahmini" rozeti ile "Benzer sistemde gerçek test" satırı birbiriyle çelişmez.
-  "aralik":  tahminin ± oranı (0.20 / 0.25 / 0.40, güven.olcum'a göre)
+  "aralik":  tahminin ± oranı (0.20 / 0.25 / 0.40, güven.olcum'a göre; geliştiricininki olmayan tek ölçüm 0.40)
   "guven.yuksek" (22.12.2026+): true = "Güven: Yüksek" (yuksek_guven kuralı); geçmeyen oyunda alan yazılmaz
   "lowOran": %1 low / ortalama FPS (0.4–0.95)
 Eski uygulamalar bu alanları okumaz; SEMA değişmez.
@@ -125,10 +125,15 @@ def kanitlar(olcumler, kararlar=None):
     return sonuc
 
 
-def aralik(olcum):
-    """Tahminin ± oranı: 5+ gerçek ölçüm 0.20, 1–4 ölçüm 0.25, ölçüm yok 0.40. Geri testte (22.12.2026) gerçek
-    FPS'nin üç grupta da %60'tan fazlası bu aralığa düştü; eski 0.08 / 0.12 / 0.20 yalnız %26–36'sını kapsıyordu."""
+def aralik(olcum, elle=False):
+    """Tahminin ± oranı: 5+ gerçek ölçüm 0.20, 2–4 ölçüm 0.25, ölçüm yok 0.40. Tek ölçüm de 0.40 (ölçümsüz gibi
+    temkinli), geliştiricinin kendi ölçümüyse (elle) 0.25. Aynı kural: site/fps_motoru.py kaynak_durumu.
+    Geri testte (22.12.2026) gerçek FPS'nin 5+ / 1–4 / ölçümsüz gruplarında %60'tan fazlası bu aralıklara düştü;
+    eski 0.08 / 0.12 / 0.20 yalnız %26–36'sını kapsıyordu. Tek ölçümle ayarlanan oyunda ±%25 yalnız %40'ını, ±%40
+    %52'sini kapsadı (12 oyun, 25 tahmin)."""
     olcum = olcum or 0
+    if olcum == 1 and not elle:
+        return 0.40
     return 0.20 if olcum >= 5 else 0.25 if olcum >= 1 else 0.40
 
 

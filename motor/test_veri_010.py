@@ -315,7 +315,14 @@ class TemelSurum(unittest.TestCase):
 
 class AralikVeLow(unittest.TestCase):
     def test_aralik(self):
-        self.assertEqual([kanit.aralik(n) for n in (None, 0, 1, 4, 5, 30)], [0.40, 0.40, 0.25, 0.25, 0.20, 0.20])
+        """Tek ölçüm ölçümsüz gibi (±%40); geliştiricinin kendi ölçümüyse ±%25"""
+        self.assertEqual([kanit.aralik(n) for n in (None, 0, 1, 2, 4, 5, 30)], [0.40, 0.40, 0.40, 0.25, 0.25, 0.20, 0.20])
+        self.assertEqual([kanit.aralik(n, True) for n in (1, 2, 4, 5)], [0.25, 0.25, 0.25, 0.20])
+
+    def test_kalibrasyon_nesnesinin_araligi(self):
+        for youtube, elle, beklenen in ((1, False, 0.40), (0, True, 0.25), (1, True, 0.25), (2, False, 0.25), (5, False, 0.20)):
+            n = uygulama_verisi.kalibrasyon_nesnesi({"k": 1.2, "kc": 2.0, "youtube": youtube}, elle)
+            self.assertEqual((n["k"], n["kc"], n["aralik"]), (1.2, 2.0, beklenen), (youtube, elle))
 
     def test_yuksek_guven_kurali(self):
         """en az 5 ölçüm, 3 video ve geri test medyan hatası en çok %15"""
@@ -672,8 +679,10 @@ class YayinDosyalari(unittest.TestCase):
         for o in self.oyunlar:
             self.assertIn(o["aralik"], (0.20, 0.25, 0.40))
             self.assertTrue(0.4 <= o["lowOran"] <= 0.95)
-            olcum = (o.get("guven") or {}).get("olcum", 0)
-            self.assertEqual(o["aralik"], kanit.aralik(olcum))
+            for g, aralik in ((o.get("guven"), o["aralik"]),
+                              ((o.get("kalibrasyon") or {}).get("guven"), (o.get("kalibrasyon") or {}).get("aralik"))):
+                if aralik is not None:
+                    self.assertEqual(aralik, kanit.aralik((g or {}).get("olcum", 0), (g or {}).get("elle", False)), o["ad"])
 
     def test_yuksek_guven_alani(self):
         """guven.yuksek isteğe bağlı: yalnız kuralı geçen oyunda ve yeni sürümün okuduğu guven sözlüğünde (true)"""

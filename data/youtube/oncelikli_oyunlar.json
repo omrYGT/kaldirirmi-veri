@@ -1,5 +1,5 @@
 {
- "_aciklama": "Gerçek ölçümü olmayan popüler oyunlar (22.12.2026). YouTube FPS işi bunların videolarını önce arar ve okur; oyunun katsayısı oluşunca ya da 4 ölçümü olunca sıra kendiliğinden normale döner.",
+ "_aciklama": "Gerçek ölçümü olmayan ya da az olan popüler oyunlar (22.12.2026). YouTube FPS işi bunların videolarını önce arar ve okur; oyun kabul edilen 3 YouTube ölçümüne ulaşınca sıra kendiliğinden normale döner.",
  "oyunlar": [
   {
    "id": -2,
@@ -84,6 +84,26 @@
   {
    "id": 1145360,
    "ad": "Hades"
+  },
+  {
+   "id": -4,
+   "ad": "Minecraft: Java Edition"
+  },
+  {
+   "id": 1030300,
+   "ad": "Hollow Knight: Silksong"
+  },
+  {
+   "id": 242760,
+   "ad": "The Forest"
+  },
+  {
+   "id": 239140,
+   "ad": "Dying Light"
+  },
+  {
+   "id": 377160,
+   "ad": "Fallout 4"
   }
  ]
 }

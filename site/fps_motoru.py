@@ -95,7 +95,8 @@ def kaynak(o):
 
 # ---------------------------------------------------------------- tahmin kaynağı (uygulama: lib/motor/kaynak_durumu.dart)
 # Seviye "yuksek" (rozet yeşil): veride guven.yuksek true (3+ video, geri test hatası en çok %15; motor/kanit.py) ve
-# toplam ölçüm en az bu kadar. Aralık yalnız ölçüm sayısından.
+# toplam ölçüm en az bu kadar. Aralık yalnız ölçüm sayısından. Tek ölçümlü oyun (geliştirici ölçümü değilse) ölçümsüz
+# gibi temkinli: seviye "dusuk", aralık ±%40 ("tekOlcum"); k ve FPS tahmini değişmez.
 YUKSEK_GUVEN_OLCUMU = 5
 VARSAYILAN_ARALIK, COK_OLCUM_ARALIGI, AZ_OLCUM_ARALIGI = 0.40, 0.20, 0.25
 _VIDEO_KIMLIGI = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
@@ -145,7 +146,8 @@ def kaynak_durumu(o):
     """Tahminin kaynağı, uygulamadaki kaynakDurumu(o) ile aynı (kullanıcı katmanı yok: site kişisel ölçüm bilmez).
     Rozet, rengi ve sitedeki ölçüm sayıları yalnız buradan gelir. k ve kc yoksa guven sayıları yok sayılır.
     -> {"tur": gereksinim|sayisiz|youtube|gelistirici|kullanici|karisik, "ytBulunan", "ytKatilan", "kullanici",
-        "gelistirici", "katilmayanKodlar" (sıralı), "islemciAyarli", "toplam", "seviye": yuksek|orta|dusuk, "aralik"}"""
+        "gelistirici", "katilmayanKodlar" (sıralı), "islemciAyarli", "toplam", "tekOlcum", "seviye": yuksek|orta|dusuk,
+        "aralik"}"""
     kl = kanitlar(o)
     if kaynak(o) != "kalibre":
         d = {"tur": "gereksinim", "ytBulunan": len(kl), "ytKatilan": 0, "kullanici": 0, "gelistirici": 0,
@@ -168,8 +170,10 @@ def kaynak_durumu(o):
     kalibre = d["tur"] != "gereksinim"
     cok = d["toplam"] >= YUKSEK_GUVEN_OLCUMU
     yuksek = cok and (_dogrulama(guven(o)) or {}).get("yuksek", False)
-    d["seviye"] = "dusuk" if not kalibre else "yuksek" if yuksek else "orta"
-    d["aralik"] = VARSAYILAN_ARALIK if not kalibre else COK_OLCUM_ARALIGI if cok else AZ_OLCUM_ARALIGI
+    d["tekOlcum"] = kalibre and d["toplam"] == 1 and d["gelistirici"] == 0
+    temkinli = not kalibre or d["tekOlcum"]
+    d["seviye"] = "dusuk" if temkinli else "yuksek" if yuksek else "orta"
+    d["aralik"] = VARSAYILAN_ARALIK if temkinli else COK_OLCUM_ARALIGI if cok else AZ_OLCUM_ARALIGI
     return d
 
 

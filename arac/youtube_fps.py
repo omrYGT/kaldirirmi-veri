@@ -160,7 +160,7 @@ EN_FAZLA_GECICI = 1                # devre kesici: bir video bütün modellerde 
 # oyunların videoları okunmaz. Oyunlar ağırlıklı rastgele seçilir (YouTube ölçümü az olan önce), 7 gün tekrar
 # seçilmez; onaylı kanallarda video bulunamayan oyun 14 gün aranmaz (search.list = 100 YouTube kota birimi).
 POPULER = os.path.join(KLASOR, "populer.json")
-ONCELIKLI = os.path.join(KLASOR, "oncelikli_oyunlar.json")   # ölçümsüz popüler oyunlar: hepsinden önce okunur
+ONCELIKLI = os.path.join(KLASOR, "oncelikli_oyunlar.json")   # ölçümü az popüler oyunlar: hepsinden önce okunur
 POPULER_HAVUZ = 100
 POPULER_EN_AZ = 5
 POPULER_EN_FAZLA = 10
@@ -195,6 +195,7 @@ LITE_KORUMA_GUN = 7                # Lite koruması: son bu kadar gündeki örne
 LITE_KORUMA_ORAN = 0.20            # kanalda kontrollerin bundan fazlası >%15 farklıysa Lite o kanalı okumaz
 LITE_KORUMA_EN_AZ = 5              # karar için kanalda en az bu kadar kontrol (tek kötü kontrol kanalı kapatmasın)
 AZ_OLCUM = 4                       # kabul edilen ölçümü bundan az olan oyun "az ölçümlü" (2. öncelik)
+ONCELIK_OLCUM = 3                  # öncelikli oyun bu kadar kabul edilen YouTube ölçümüne ulaşınca listeden düşer
 AZ_TEMSIL = ("RX 6600", "GTX 1660 Super", "RTX 2060 6GB", "RTX 2060 12GB", "RTX 2060 Super", "RTX 3070")
 KANAL_DOGRULAMA_GUNLUK = 4         # "kontrol"deki kanalların okunmasına günde en fazla bu kadar istek
 CAKISMA_HEDEF = 8                  # onaylı kanalın (Tech Imperium) zWORMz çakışması buna ulaşana kadar aynı paydan artırılır
@@ -1649,12 +1650,13 @@ def uclu(k):
     return (k.get("oyun_id"), k.get("gpu"), k.get("ayar"))
 
 
-def oncelikli_oyunlar(olcum_sayisi, kalibreli):
-    """data/youtube/oncelikli_oyunlar.json'daki oyunlardan (dosyadaki sırayla) hâlâ ölçümsüz olanlar: katsayısı
-    oluşan ya da AZ_OLCUM kabul edilen ölçümü olan oyun düşer. Dosya yoksa boş."""
+def oncelikli_oyunlar(olcum_sayisi):
+    """data/youtube/oncelikli_oyunlar.json'daki oyunlardan (dosyadaki sırayla) kabul edilen YouTube ölçümü
+    ONCELIK_OLCUM'un altında olanlar. Katsayısının olması (YouTube'dan ya da kullanıcı bildiriminden) oyunu
+    düşürmez: tek ölçümün tahmini hâlâ kaba. Dosya yoksa boş."""
     d = _oku(ONCELIKLI, {})
     idler = [x.get("id") for x in (d.get("oyunlar") if isinstance(d, dict) else None) or [] if isinstance(x, dict)]
-    return [i for i in idler if isinstance(i, int) and i not in kalibreli and olcum_sayisi.get(i, 0) < AZ_OLCUM]
+    return [i for i in idler if isinstance(i, int) and olcum_sayisi.get(i, 0) < ONCELIK_OLCUM]
 
 
 def laptop_plani_mi(p):
@@ -2523,14 +2525,12 @@ def calistir(adet=3, sure_dk=None):
     # P) Popüler kota: günün en az POPULER_EN_AZ isteği havuz oyunlarına; her pencere önce bunu doldurur.
     # Aday oyun için önce kanalların son 50 videosunda (playlistItems + videos.list, kanal başına 2 birim, pencere
     # başına bir kez) eşleşme aranır; yoksa search.list (100 birim) önce onaylı, sonra kontrol kanallarında.
-    # Öncelikli (ölçümsüz popüler) oyunlar başta gelir ve onlar için kota POPULER_EN_FAZLA'ya kadar sürer.
+    # Öncelikli (ölçümü az popüler) oyunlar başta gelir ve onlar için kota POPULER_EN_FAZLA'ya kadar sürer.
     kabul_sayisi = {}
     for k in olcumler:
         if kabul_edilen(k, set(onayli_kanallar())):
             kabul_sayisi[k["oyun_id"]] = kabul_sayisi.get(k["oyun_id"], 0) + 1
-    katsayili = {o["id"] for o in oyunlar_listesi if "id" in o and (
-        o.get("k") is not None or (isinstance(o.get("kalibrasyon"), dict) and o["kalibrasyon"].get("k") is not None))}
-    oncelikli = oncelikli_oyunlar(kabul_sayisi, katsayili)
+    oncelikli = oncelikli_oyunlar(kabul_sayisi)
     if butce["populer"] < (POPULER_EN_FAZLA if oncelikli else POPULER_EN_AZ):
         olcum_sayisi = {}
         for k in olcumler:
@@ -2887,7 +2887,7 @@ def calistir(adet=3, sure_dk=None):
                   f"{dogrulama_okunan} video (bugün {butce['kanal_dogrulama']}/{KANAL_DOGRULAMA_GUNLUK} istek) · "
                   f"bekleyen okunacak video: {butce['bekleyen']}",
               "", f"Laptop payı: bugün {butce['laptop_saniye'] // 60}/{LAPTOP_GUNLUK_SANIYE // 60} dk · öncelikli "
-                  f"ölçümsüz oyun: {len(oncelikli)}",
+                  f"oyun ({ONCELIK_OLCUM} ölçümün altında): {len(oncelikli)}",
               "", f"Örneklem kontrolü ({', '.join(KONTROL_MODELLERI)}; fark >%{round(ORNEK_FARK * 100)} -> kontrol): "
                   f"bu pencerede {ornek['istek']} istek, tutan {ornek['tuttu']}, tutmayan {ornek['tutmadi']}, "
                   f"okunamayan {ornek['okunamadi']} · bekleyen {sum(k.get('ornek') == 'bekliyor' for k in olcumler)}"

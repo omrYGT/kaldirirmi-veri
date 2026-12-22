@@ -95,6 +95,67 @@ class Uretim(unittest.TestCase):
         self.assertEqual(s.onceki_durum(lambda: ["liste"]), {})
 
 
+class TekOlcum(unittest.TestCase):
+    """Tek ölçümlü oyun ölçümsüz gibi temkinli gösterilir; ölçüm bilgisi ve videosu görünür, FPS tahmini değişmez."""
+    TEST = {"v": "abcDEF12345", "t": 75, "kanal": "K", "gpu": "RTX 4060", "cpu": "Intel Core i5-12400F", "coz": 1080,
+            "ayar": "yuksek", "fps": 90.4}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.site = uret.Site(os.path.join(tempfile.gettempdir(), "kullanilmaz"))
+        temel = next(o for o in cls.site.oyunlar if o["id"] == 1091500)
+        cls.sade = {a: v for a, v in temel.items() if a not in ("k", "guven", "kanit", "kalibrasyon", "fpsKilidi")}
+        cls.sade["_slug"] = "deneme"
+
+    def oyun(self, n, **ek):
+        kanit = [{**self.TEST, "v": f"abcDEF1234{i}"} for i in range(n)]
+        return {**self.sade, "k": 1.4, "guven": {"olcum": n, "youtube": n}, "kanit": kanit, **ek}
+
+    def sayfa(self, o, dil="tr"):
+        h = self.site.oyun_sayfasi(o, dil, [])[2]
+        return h, re.search(r'<div class="cipler"><span class="rozet (\w)">([^<]+)</span>', h).groups()
+
+    def test_rozet_gri_tahmini_ve_video_gorunur(self):
+        disarida = {**self.TEST, "v": "disaridaki1", "dis": "cpu"}
+        o = self.oyun(1)
+        o["kanit"] = [disarida] + o["kanit"]
+        for dil, rozet, test in (("tr", "Tahmini · 1 gerçek test",
+                                  "1 gerçek test: RTX 4060 + Intel Core i5-12400F, 1080p Yüksek ayarda 90 FPS"),
+                                 ("en", "Estimated · 1 real test",
+                                  "1 real test: RTX 4060 + Intel Core i5-12400F, 90 FPS at 1080p High")):
+            h, r = self.sayfa(o, dil)
+            self.assertEqual(r, ("g", rozet))
+            self.assertEqual(self.sayfa({**self.sade}, dil)[1][0], "g", "ölçümsüzle aynı renk")
+            self.assertIn(uret.M[dil]["tek_olcum_not"], h)
+            self.assertIn(test, h)
+            self.assertIn('href="https://www.youtube.com/watch?v=abcDEF12340&amp;t=75s"', h)
+            self.assertNotIn("disaridaki1", h)
+
+    def test_diger_oyunlarin_sayfasi_ayni(self):
+        for o, r in ((self.oyun(2), ("a", "2 YouTube testiyle ayarlandı")),
+                     (self.oyun(0, guven={"olcum": 1, "elle": True}), ("a", "Geliştirici ölçümüyle ayarlandı")),
+                     (self.sade, ("g", "Tahmini · sistem gereksinimlerinden"))):
+            h, rozet = self.sayfa(o)
+            self.assertEqual(rozet, r)
+            self.assertNotIn(uret.M["tr"]["tek_olcum_not"], h)
+            self.assertNotIn("youtube.com/watch", h)
+
+    def test_videosuz_tek_bildirim(self):
+        h, r = self.sayfa(self.oyun(0, guven={"olcum": 1, "kullanici": 1}))
+        self.assertEqual(r, ("g", "Tahmini · 1 oyuncu bildirimi"))
+        self.assertIn(uret.M["tr"]["tek_olcum_not"], h)
+        self.assertNotIn("youtube.com/watch", h)
+
+    def test_cok_yuksek_fps_olcumsuzdeki_gibi_ve_tahmin_ayni(self):
+        tek, iki = self.oyun(1), self.oyun(2)
+        self.assertEqual([uret.fps_yazi(f, tek) for f in (90, 150, 250, 400)], ["90", "150", "144+", "144+"])
+        self.assertEqual([uret.fps_yazi(f, self.sade) for f in (90, 150, 250, 400)], ["90", "150", "144+", "144+"])
+        self.assertEqual([uret.fps_yazi(f, iki) for f in (90, 150, 250, 400)], ["90", "150", "250", "300+"])
+        for k in self.site.kartlar:
+            for a in uret.F.AYAR_SIRA:
+                self.assertEqual(uret.F.tahmin(tek, k["pc"], a), uret.F.tahmin(iki, k["pc"], a))
+
+
 class AnaSayfa(unittest.TestCase):
     """Yeni ana sayfa: bölümler, motorla birebir aynı sayılar, EN metinleri, ortak görünüm."""
 

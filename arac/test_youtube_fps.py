@@ -1141,10 +1141,31 @@ class Akis(unittest.TestCase):
     def test_oncelikli_oyun_olculunce_listeden_duser(self):
         liste = {"oyunlar": [{"id": 730}, {"id": 570}, {"id": 440}, {"id": "bozuk"}, 5]}
         Y._yaz(self.yollar["oncelikli"], liste)
-        self.assertEqual(Y.oncelikli_oyunlar({}, set()), [730, 570, 440])
-        self.assertEqual(Y.oncelikli_oyunlar({730: Y.AZ_OLCUM, 570: 1}, {440}), [570])
+        self.assertEqual(Y.oncelikli_oyunlar({}), [730, 570, 440])
+        self.assertEqual(Y.ONCELIK_OLCUM, 3)
+        self.assertEqual(Y.oncelikli_oyunlar({730: 3, 570: 2, 440: 1}), [570, 440])
+        self.assertEqual(Y.oncelikli_oyunlar({730: 4, 570: 3}), [440])
         os.remove(self.yollar["oncelikli"])
-        self.assertEqual(Y.oncelikli_oyunlar({}, set()), [])
+        self.assertEqual(Y.oncelikli_oyunlar({}), [])
+
+    def test_oncelikli_oyun_katsayisi_olsa_da_3_kabul_edilen_olcume_kadar_kalir(self):
+        """730'un yayında k'sı var (kullanıcı bildiriminden de gelebilir). Yalnız kabul edilen ölçüm sayılır:
+        "kontrol" okuması ve onaysız kanalın ölçümü sayılmaz."""
+        self.assertIn("k", next(o for o in ORNEK_OYUNLAR if o["id"] == 730))
+        kabul = [self.kabul_olcum(730, "RTX 4060", a, video_id="v" + a) for a in ("dusuk", "orta", "yuksek")]
+        sayilmaz = [{**self.kabul_olcum(730, "RTX 5070", "dusuk", video_id="k1"), "durum": "kontrol"},
+                    self.kabul_olcum(730, "RTX 5070", "orta", kanal=self.TI, video_id="k2")]
+        for olcumler, kac in (([], 1), (kabul[:2] + sayilmaz, 1), (kabul, 0)):
+            self.populer_kur()
+            Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": 730}]})
+            Y._yaz(self.yollar["olcumler"], olcumler)
+            Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "populer": 5})   # en az kota dolu
+            for a in ("islenen", "populer"):
+                if os.path.exists(self.yollar[a]):
+                    os.remove(self.yollar[a])
+            _, gem = self.calistir(adet=20)
+            self.assertEqual([v for v, _ in gem.istekler], ["p730_0"] * kac, len(olcumler))
+            self.assertIn(f"öncelikli oyun (3 ölçümün altında): {kac}", self.rapor)
 
     def test_oncelikli_oyun_kapsam_sirasinda_en_onde(self):
         p = {"oyun_id": 5, "gpu": "RTX 3060 12GB"}
@@ -1204,6 +1225,8 @@ class Akis(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in liste}), len(liste))
         for x in liste:
             self.assertEqual(adlar.get(x["id"]), x["ad"])
+        # Minecraft Java, Left 4 Dead 2, Silksong, The Forest, Dying Light, Fallout 4
+        self.assertLessEqual({-4, 550, 1030300, 242760, 239140, 377160}, {x["id"] for x in liste})
 
     def test_okumasi_durdurulan_kanala_hic_istek_gitmez(self):
         """Benchmark Blitzz (2026-12-15): elle kontrol başarısız; popüler kota, kanal doğrulaması ve kapsam sırası

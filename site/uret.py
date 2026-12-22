@@ -83,6 +83,11 @@ M = {
                   "gelistirici": "Geliştirici ölçümüyle ayarlandı",
                   "kullanici": ("{n} oyuncu bildirimiyle ayarlandı", "{n} oyuncu bildirimiyle ayarlandı"),
                   "karisik": ("{n} ölçümle ayarlandı", "{n} ölçümle ayarlandı")},
+        # Tek ölçümlü oyun: ölçümsüzdeki gibi gri ve "Tahmini"; ölçüm bilgisi ve videosu görünür
+        "tek_olcum": {"youtube": "Tahmini · 1 gerçek test", "kullanici": "Tahmini · 1 oyuncu bildirimi"},
+        "tek_olcum_not": "Bu oyunda tek gerçek ölçüm var; tahminleri kaba değer olarak düşün.",
+        "tek_olcum_test": "1 gerçek test: {sistem}, {coz}p {ayar} ayarda {fps} FPS",
+        "videoyu_izle": "Videoyu izle",
         "guven_aciklama": "Tahminler oyunun sistem gereksinimlerinden hesaplanır; gerçek ölçümü olan oyunlarda (YouTube'daki benchmark videoları ve geliştirici ölçümleri) oyuna özel ayarlanır ve yeni ölçümler geldikçe güncellenir. Uygulamada kendi FPS'ini bildirirsen tahminler senin bilgisayarına göre ayarlanır.",
         "cta_baslik": "Kendi bilgisayarın için tam sonuç", "cta_metin": "Kendi ekran kartın, işlemcin, RAM'in ve laptop watt değerinle; DLSS/FSR, 1440p ve yükseltme simülasyonu dahil. Ücretsiz, reklamsız, hesap gerektirmez.",
         "play": "Google Play'den indir", "ms": "Microsoft Store'dan indir (Windows)",
@@ -156,6 +161,10 @@ M = {
                   "gelistirici": "Adjusted with a developer measurement",
                   "kullanici": ("Adjusted with 1 player report", "Adjusted with {n} player reports"),
                   "karisik": ("Adjusted with 1 measurement", "Adjusted with {n} measurements")},
+        "tek_olcum": {"youtube": "Estimated · 1 real test", "kullanici": "Estimated · 1 player report"},
+        "tek_olcum_not": "This game has only one real measurement, so treat the estimates as rough values.",
+        "tek_olcum_test": "1 real test: {sistem}, {fps} FPS at {coz}p {ayar}",
+        "videoyu_izle": "Watch the video",
         "guven_aciklama": "Estimates are calculated from the game's system requirements; for games with real measurements (benchmark videos on YouTube and developer measurements) they are adjusted game by game and updated as new measurements come in. In the app, reporting your own FPS adjusts the estimates to your computer.",
         "cta_baslik": "Exact result for your own PC", "cta_metin": "With your own graphics card, CPU, RAM and laptop power limit; including DLSS/FSR, 1440p and upgrade simulation. Free, no ads, no account.",
         "play": "Get it on Google Play", "ms": "Get it from Microsoft Store (Windows)",
@@ -451,7 +460,10 @@ ROZET_SINIFI = {"yuksek": "y", "orta": "a", "dusuk": "g"}   # rozet rengi = güv
 
 
 def rozet_metni(kd, m):
-    """Güven rozetinin metni: F.kaynak_durumu sonucundan, uygulamanın rozetMetni ile aynı kural. Tek ölçümde tekil."""
+    """Güven rozetinin metni: F.kaynak_durumu sonucundan, uygulamanın rozetMetni ile aynı kural. Tek ölçümde tekil.
+    Tek ölçümlü oyunda (kd "tekOlcum") ölçümsüzdeki gibi "Tahmini"."""
+    if kd.get("tekOlcum"):
+        return m["tek_olcum"][kd["tur"]]
     r = m["rozet"][kd["tur"]]
     if isinstance(r, str):
         return r
@@ -459,11 +471,28 @@ def rozet_metni(kd, m):
     return r[0 if n == 1 else 1].format(n=n)
 
 
+def tek_olcum_notu(o, kd, m):
+    """Tek ölçümlü oyunun temkinli notu: o tek test (sistem, ayar, FPS) ve YouTube bağlantısı. Diğer oyunlarda boş."""
+    if not kd["tekOlcum"]:
+        return ""
+    t = next((k for k in F.kanitlar(o) if k["dis"] is None), None)
+    if t is None:      # kullanıcı bildirimi ya da listesi olmayan test
+        return f'<p>{m["tek_olcum_not"]}</p>'
+    sistem = " + ".join(x for x in (t["gpu"], t.get("cpu")) if x)
+    test = m["tek_olcum_test"].format(sistem=sistem, coz=t.get("coz") or 1080, ayar=m.get(t.get("ayar"), ""),
+                                      fps=round(t["fps"]))
+    bas = f'&t={int(t["t"])}s' if F._sayi(t.get("t")) and t["t"] > 0 else ""
+    link = f'https://www.youtube.com/watch?v={t["v"]}{bas}'
+    return (f'<p>{m["tek_olcum_not"]} {e(test)} · <a href="{e(link)}" rel="nofollow noopener">'
+            f'{m["videoyu_izle"]}</a></p>')
+
+
 def olcumsuz_cok_yuksek(o, fps):
     kilit = o.get("fpsKilidi")
     if isinstance(kilit, (int, float)) and kilit > 0 and fps >= kilit:
         return False
-    if F.kaynak(o) == "kalibre":   # gerçek ölçümden k ya da kc (uygulama: FpsMotoru.kaynak)
+    # gerçek ölçümden k ya da kc (uygulama: FpsMotoru.kaynak); tek ölçümlü oyun ölçümsüz gibi temkinli
+    if F.kaynak(o) == "kalibre" and not F.kaynak_durumu(o)["tekOlcum"]:
         return False
     if fps >= 200:
         return True
@@ -763,6 +792,7 @@ class Site:
         govde = f"""
 <h1>{e(m['oyun_h1'].format(ad=ad))}</h1>
 <div class="cipler">{''.join(cipler)}</div>
+{tek_olcum_notu(o, kd, m)}
 <p>{m['oyun_giris'].format(ad=e(ad), kart=e(ornek[0]), fps=fps_yazi(ornek[1]['yuksek'], o))}</p>
 <div class="kaydir"><table class="tablo"><thead><tr><th>{m['kart']}</th><th>{m['dusuk']}</th><th>{m['orta']}</th>
 <th>{m['yuksek']}</th><th>{m['ultra']}</th><th>{m['q_yuksek']}</th></tr></thead><tbody>{''.join(satirlar)}</tbody></table></div>
@@ -830,7 +860,7 @@ class Site:
     # ---------------------------------------------------------- ana sayfa
     def ana_sayfa_verisi(self):
         """Ana sayfadaki bütün sayılar (dilden bağımsız): veriden ve fps_motoru'ndan. Testler de bunu kullanır."""
-        # Ölçümle ayarlanan oyun (rozeti gri olmayan; uygulamadaki KaynakDurumu.kalibre ile aynı)
+        # Ölçümle ayarlanan oyun (tek ölçümlüler dahil; uygulamadaki KaynakDurumu.kalibre ile aynı)
         olculen = sum(1 for o in self.oyunlar if F.kaynak_durumu(o)["tur"] != "gereksinim")
         # Canlı örnek: her oyun x kart için 4 ayarın FPS'i (F.tahmin, sitenin kart sayfalarıyla aynı sistem)
         oyunlar = [o for o in (self.oyun_bul(i) for i in CANLI_OYUNLAR) if o]

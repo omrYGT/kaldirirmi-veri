@@ -206,7 +206,7 @@ def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
     olcum = t.get('kullanici', 0) + t.get('youtube', 0) + (1 if elle else 0)
     n = {'k': t['k'], 'kc': t['kc'],
          'guven': {'olcum': olcum, 'kullanici': t.get('kullanici', 0), 'youtube': t.get('youtube', 0), 'elle': elle},
-         'aralik': kanit.aralik(olcum)}
+         'aralik': kanit.aralik(olcum, elle)}
     if harita_listesi:
         top = t.get('haritalar') or {}
         n['haritalar'] = {h['id']: top.get(h['id'], h.get('c', 1.0)) for h in harita_listesi}
@@ -408,7 +408,7 @@ def main(cikti=None):
             out[-1]['guven'] = {'olcum': olcum, 'kullanici': gv.get('kullanici', 0),
                                 'youtube': gv.get('youtube', 0), 'elle': str(g['appid']) in elle_olculen}
         # 0.10.0+: FPS aralığı (tahmin ± oran) ve %1 low / ortalama FPS oranı; her oyunda
-        out[-1]['aralik'] = kanit.aralik(olcum)
+        out[-1]['aralik'] = kanit.aralik(olcum, str(g['appid']) in elle_olculen)
         out[-1]['lowOran'] = low_oyun.get(g['appid'], low_genel)
         # 0.10.0+: YouTube'da ölçülmüş FPS'ler (en fazla 12). Üst düzeyde eski sürümler için süzülmüş liste;
         # farklıysa tam liste (katılmayanlar "dis" notuyla) aşağıda "kalibrasyon.kanit"e girer.
