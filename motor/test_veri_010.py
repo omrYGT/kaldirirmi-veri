@@ -638,6 +638,13 @@ class ParcaNo(unittest.TestCase):
         self.assertEqual(p2["gpu"][5]["no"], p["gpu"][5]["no"])
         self.assertEqual([x["no"] for x in p2["cpu"]], [x["no"] for x in p["cpu"]])
 
+    def test_elle_duzeltilen_islemci_puanlari(self):
+        puan = {c["ad"]: c["puan"] for c in parca_uret.cpular()}
+        self.assertEqual(puan["Intel Core i7-8086K"], 83)
+        self.assertGreater(puan["Intel Core i7-8086K"], puan["Intel Core i7-8700K"])   # aynı çip, daha yüksek saat hızı
+        self.assertEqual(puan["AMD Ryzen 7 5800"], 108)
+        self.assertEqual(puan["AMD Ryzen 9 5900XT"], 113)
+
     def test_referans_sistem_site_jsondan(self):
         # Gerçek site.json: referans işlemciler parça listesinde olmalı, parcalar.json'a yazılır
         yol = os.path.join(self.gecici.name, "yayin")

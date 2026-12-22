@@ -251,8 +251,8 @@ EK_CPU = [
  ("AMD Phenom II X6 1090T", 20, False), ("AMD Phenom II X4 965", 16, False), ("AMD Athlon II X4 640", 13, False),
  # AMD masaüstü (formül dışı)
  ("AMD Ryzen 7 9850X3D", 200, False), ("AMD Ryzen 5 7600X3D", 165, False), ("AMD Ryzen 5 7400F", 128, False),
- ("AMD Ryzen 7 8700F", 120, False), ("AMD Ryzen 5 8400F", 110, False), ("AMD Ryzen 9 5900XT", 115, False),
- ("AMD Ryzen 5 5500X3D", 120, False), ("AMD Ryzen 7 5800", 110, False), ("AMD Ryzen 5 5600XT", 104, False),
+ ("AMD Ryzen 7 8700F", 120, False), ("AMD Ryzen 5 8400F", 110, False), ("AMD Ryzen 9 5900XT", 113, False),
+ ("AMD Ryzen 5 5500X3D", 120, False), ("AMD Ryzen 7 5800", 108, False), ("AMD Ryzen 5 5600XT", 104, False),
  ("AMD Ryzen 5 5600T", 102, False), ("AMD Ryzen 3 4100", 60, False), ("AMD Ryzen 5 2500X", 55, False),
  ("AMD Athlon 3000G", 27, False), ("AMD Athlon 200GE", 25, False), ("AMD A10-9700", 18, False),
  ("AMD A10-7850K", 17, False), ("AMD Athlon X4 860K", 17, False), ("AMD A8-7600", 14, False), ("AMD A6-7400K", 10, False),
@@ -277,6 +277,7 @@ EK_CPU = [
 ]
 _I_BAZ = {2: 30, 3: 33, 4: 38, 5: 40, 6: 45, 7: 50, 8: 66, 9: 68, 10: 78, 11: 92, 12: 105, 13: 112, 14: 115}
 _I_TABAN_SKU = {3: 100, 5: 400, 7: 700, 9: 900}
+INTEL_OZEL = {"i7-8086K": 83}  # formülden sapan: model numarası (086) küçük diye 8700K'nın altında kalıyordu
 
 
 def intel_puan(model):
@@ -354,7 +355,7 @@ def cpular():
     # Intel masaüstü (yeniden eskiye)
     for nesil in sorted(INTEL_NESIL, reverse=True):
         for m in INTEL_NESIL[nesil].split():
-            out.append({"ad": f"Intel Core {m}", "marka": "Intel", "puan": intel_puan(m), "laptop": False})
+            out.append({"ad": f"Intel Core {m}", "marka": "Intel", "puan": INTEL_OZEL.get(m, intel_puan(m)), "laptop": False})
     masaustu_ultra = [{"ad": ad, "marka": "Intel", "puan": p, "laptop": False} for ad, p, lap in INTEL_ULTRA if not lap]
     out = masaustu_ultra + out
     out += [{"ad": ad, "marka": "Intel", "puan": p, "laptop": True} for ad, p, lap in INTEL_ULTRA if lap]
