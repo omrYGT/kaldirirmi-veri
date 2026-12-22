@@ -3,6 +3,186 @@
  "tarih": "2026-12-22",
  "haberler": [
   {
+   "id": "steam-1852363463752582",
+   "tur": "oyun",
+   "baslik": "Prime Resurgence 2027 Yeni Yıl Etkinliği",
+   "ozet": "Tenno, yeni yıla cephaneliğini genişleterek başla! “Prime Resurgence” Yeni Yıl Etkinliği, 7 Ocak saat 14:00 (ET) itibarıyla başlıyor! Sekiz olağanüstü Prime Warframe’i, bunlara ait Prime Silahlarla birlikte tekrar aramıza hoş geldiniz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463752582",
+   "tarih": 1797966288,
+   "kaynak": "Warframe",
+   "oyunId": 230410,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4437469/18faa7d394d05bca885b5be7871ff5d4c68cb732.png",
+   "diller": {
+    "en": {
+     "baslik": "Prime Resurgence New Year’s Event 2027",
+     "ozet": "Kick off the new year by expanding your Arsenal, Tenno! The Prime Resurgence New Year’s Event begins on January 7 at 2 p.m. ET! Welcome back eight exceptional Prime Warframes alongside their associated Prime Weapons and…"
+    },
+    "tr": {
+     "baslik": "Prime Resurgence 2027 Yeni Yıl Etkinliği",
+     "ozet": "Tenno, yeni yıla cephaneliğini genişleterek başla! “Prime Resurgence” Yeni Yıl Etkinliği, 7 Ocak saat 14:00 (ET) itibarıyla başlıyor! Sekiz olağanüstü Prime Warframe’i, bunlara ait Prime Silahlarla birlikte tekrar aramıza hoş geldiniz…"
+    },
+    "es": {
+     "baslik": "Evento de Año Nuevo «Prime Resurgence» 2027",
+     "ozet": "¡Empieza el nuevo año ampliando tu arsenal, Tenno! ¡El evento de Año Nuevo «Prime Resurgence» comienza el 7 de enero a las 14:00 h (hora del Este)! Vuelven ocho Warframes Prime excepcionales, junto con sus armas Prime correspondientes y…"
+    },
+    "pt": {
+     "baslik": "Evento de Ano Novo do Prime Resurgence 2027",
+     "ozet": "Comece o ano novo ampliando seu arsenal, Tenno! O evento de Ano Novo “Prime Resurgence” começa no dia 7 de janeiro, às 14h (horário da costa leste dos EUA)! Dê as boas-vindas de volta a oito Warframes Prime excepcionais, juntamente com suas armas Prime associadas e…"
+    },
+    "de": {
+     "baslik": "Prime Resurgence – Neujahrsveranstaltung 2027",
+     "ozet": "Starte ins neue Jahr und erweitere dein Arsenal, Tenno! Das Neujahrs-Event „Prime Resurgence“ beginnt am 7. Januar um 14:00 Uhr ET! Freu dich auf die Rückkehr von acht außergewöhnlichen Prime-Warframes sowie den dazugehörigen Prime-Waffen und…"
+    },
+    "fr": {
+     "baslik": "Événement du Nouvel An « Prime Resurgence » 2027",
+     "ozet": "Commencez la nouvelle année en enrichissant votre arsenal, Tenno ! L'événement du Nouvel An « Prime Resurgence » débute le 7 janvier à 14 h (heure de l'Est) ! Retrouvez huit Warframes Prime exceptionnels, accompagnés de leurs armes Prime associées et…"
+    },
+    "ru": {
+     "baslik": "Новогоднее мероприятие Prime Resurgence 2027",
+     "ozet": "Начните новый год с пополнения своего арсенала, Тенно! Новогоднее событие «Возрождение Прайм» начнется 7 января в 14:00 по восточному времени! Снова с нами восемь исключительных Прайм-Ворфреймов вместе со своим Прайм-оружием и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463752360",
+   "tur": "oyun",
+   "baslik": "2026 ve Sonrası İçin Mutlu Bayramlar!",
+   "ozet": "2026 yılının son iki haftasına hoş geldiniz, Helldivers! Bu yılki üç Büyük Güncelleme boyunca, Automatonların ana gezegeni Cyberstan’a kadar savaşı taşıdık, Illuminate Geçidi’nden geçerek Boşluk’un dehşetiyle yüzleştik ve şimdi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463752360",
+   "tarih": 1797962177,
+   "kaynak": "HELLDIVERS 2",
+   "oyunId": 553850,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/44156989/10506487a1204e26aac7b4212135774117f62527.png",
+   "diller": {
+    "en": {
+     "baslik": "Season’s Greetings for 2026 and Beyond!",
+     "ozet": "Welcome to the last two weeks of 2026, Helldivers! Over this year’s three Major Updates, we’ve taken the fight to the Automaton homeworld of Cyberstan, traversed the Illuminate Gateway to face the horrors of the Void, and are…"
+    },
+    "tr": {
+     "baslik": "2026 ve Sonrası İçin Mutlu Bayramlar!",
+     "ozet": "2026 yılının son iki haftasına hoş geldiniz, Helldivers! Bu yılki üç Büyük Güncelleme boyunca, Automatonların ana gezegeni Cyberstan’a kadar savaşı taşıdık, Illuminate Geçidi’nden geçerek Boşluk’un dehşetiyle yüzleştik ve şimdi…"
+    },
+    "es": {
+     "baslik": "¡Felices fiestas de 2026 y más allá!",
+     "ozet": "¡Bienvenidos a las dos últimas semanas de 2026, Helldivers! A lo largo de las tres actualizaciones principales de este año, hemos llevado la lucha hasta Cyberstan, el planeta natal de los Autómatas; hemos atravesado la Puerta de los Iluminados para enfrentarnos a los horrores del Vacío, y estamos…"
+    },
+    "pt": {
+     "baslik": "Boas Festas de 2026 e dos anos que virão!",
+     "ozet": "Bem-vindos às duas últimas semanas de 2026, Helldivers! Ao longo das três grandes atualizações deste ano, levamos a luta até Cyberstan, o planeta natal dos Autômatos, atravessamos o Portal dos Illuminate para enfrentar os horrores do Vazio e estamos…"
+    },
+    "de": {
+     "baslik": "Frohe Festtage für 2026 und darüber hinaus!",
+     "ozet": "Willkommen in den letzten beiden Wochen des Jahres 2026, Helldivers! Im Rahmen der drei großen Updates dieses Jahres haben wir den Kampf auf die Heimatwelt der Automaten, Cyberstan, getragen, das Tor der Illuminate durchschritten, um uns den Schrecken der Leere zu stellen, und sind nun …"
+    },
+    "fr": {
+     "baslik": "Meilleurs vœux pour 2026 et les années à venir !",
+     "ozet": "Bienvenue dans les deux dernières semaines de 2026, Helldivers ! Au cours des trois mises à jour majeures de cette année, nous avons mené le combat sur Cyberstan, la planète natale des Automatons, franchi la Porte des Illuminés pour affronter les horreurs du Vide, et nous sommes…"
+    },
+    "ru": {
+     "baslik": "С наступающими праздниками 2026 года и далее!",
+     "ozet": "Добро пожаловать в последние две недели 2026 года, «Адские дайверы»! В ходе трёх крупных обновлений этого года мы вторглись на родную планету автоматонов — Киберстан, прошли через Врата Иллюминатов, чтобы столкнуться с ужасами Пустоты, и сейчас…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463752182",
+   "tur": "oyun",
+   "baslik": "2026 yılı da böylece sona erdi! 2027'de yeni kartlar geliyor!",
+   "ozet": "Dikkat, acemi! Yıl sonu değerlendirme raporun geldi. “Rip It! Card Collector”, 100 bin adetlik satış rakamıyla büyük bir başarı elde etti ve Genel Merkez bundan daha fazla sevinemezdi. Masalarımıza gelen her bir geri bildirim okundu ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463752182",
+   "tarih": 1797958831,
+   "kaynak": "Rip It! Card Collector",
+   "oyunId": 5088440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46382464/d2c4ac7a37b024d175ed6c9a379a030a6f6bc791.gif",
+   "diller": {
+    "en": {
+     "baslik": "That's a wrap on 2026! New cards coming in 2027!",
+     "ozet": "Attention, recruit! Your year-end debrief has arrived. Rip It! Card Collector has been a massive success with 100K copies sold, and HQ couldn't be more ecstatic. Every piece of feedback that landed on our desks has been read and…"
+    },
+    "tr": {
+     "baslik": "2026 yılı da böylece sona erdi! 2027'de yeni kartlar geliyor!",
+     "ozet": "Dikkat, acemi! Yıl sonu değerlendirme raporun geldi. “Rip It! Card Collector”, 100 bin adetlik satış rakamıyla büyük bir başarı elde etti ve Genel Merkez bundan daha fazla sevinemezdi. Masalarımıza gelen her bir geri bildirim okundu ve…"
+    },
+    "es": {
+     "baslik": "¡Se acabó el 2026! ¡En 2027 llegarán nuevas cartas!",
+     "ozet": "¡Atención, recluta! Ya tienes tu informe de fin de año. ¡«Rip It! Card Collector» ha sido un éxito rotundo, con 100 000 ejemplares vendidos, y en la sede central no podrían estar más encantados. Hemos leído todos y cada uno de los comentarios que han llegado a nuestras mesas y…"
+    },
+    "pt": {
+     "baslik": "E assim encerra-se o ano de 2026! Novas cartas chegam em 2027!",
+     "ozet": "Atenção, recruta! Seu relatório de fim de ano já chegou. O “Rip It! Card Collector” foi um enorme sucesso, com 100 mil exemplares vendidos, e a sede não poderia estar mais entusiasmada. Cada comentário que chegou às nossas mesas foi lido e…"
+    },
+    "de": {
+     "baslik": "Das war’s für 2026! 2027 gibt es neue Karten!",
+     "ozet": "Achtung, Rekrut! Dein Jahresabschlussbericht ist da. „Rip It! Card Collector“ war mit 100.000 verkauften Exemplaren ein riesiger Erfolg, und die Zentrale könnte nicht begeisterter sein. Jedes einzelne Feedback, das auf unseren Schreibtischen gelandet ist, wurde gelesen und…"
+    },
+    "fr": {
+     "baslik": "C'est fini pour 2026 ! De nouvelles cartes arriveront en 2027 !",
+     "ozet": "Attention, recrue ! Ton bilan de fin d'année est arrivé. « Rip It ! Card Collector » a connu un succès phénoménal avec 100 000 exemplaires vendus, et le QG est aux anges. Chaque commentaire qui est arrivé sur nos bureaux a été lu et…"
+    },
+    "ru": {
+     "baslik": "На этом 2026 год подошёл к концу! В 2027 году появятся новые карты!",
+     "ozet": "Внимание, новобранец! Пришло твоё итоговое отчётное письмо за год. Игра «Rip It! Card Collector» имела оглушительный успех — было продано 100 тысяч экземпляров, и в штаб-квартире просто в восторге. Каждый отзыв, поступивший на наши столы, был прочитан и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463751997",
+   "tur": "oyun",
+   "baslik": "1.1.2 Sürüm Güncelleme Notları",
+   "ozet": "Pusuda Bekleyen üreteçlerden gelen düşman sayısını azalttık (%30 oranında). Pusuda Bekleyen birimler artık ortaya çıktıktan sonra saldırmaya başlamadan önce kısa bir bekleme süresine tabi tutuluyor. Bazı Pusuda Bekleyen üreteci türlerini devre dışı bıraktık (özellikle şu türler…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463751997",
+   "tarih": 1797956332,
+   "kaynak": "SULFUR",
+   "oyunId": 2124120,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/9f9f872ff1f88cb41fc9ca0eb7212d50fa2a1e49/header_alt_assets_10.jpg?t=1795304956",
+   "diller": {
+    "en": {
+     "baslik": "Patch Notes 1.1.2",
+     "ozet": "Tuned down the amount of enemies coming from Ambush spawners (decreased by 30%). Ambush units now have a small cooldown before they start attacking after spawning. Disabled some of the types of Ambush spawners (specifically types…"
+    },
+    "tr": {
+     "baslik": "1.1.2 Sürüm Güncelleme Notları",
+     "ozet": "Pusuda Bekleyen üreteçlerden gelen düşman sayısını azalttık (%30 oranında). Pusuda Bekleyen birimler artık ortaya çıktıktan sonra saldırmaya başlamadan önce kısa bir bekleme süresine tabi tutuluyor. Bazı Pusuda Bekleyen üreteci türlerini devre dışı bıraktık (özellikle şu türler…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización 1.1.2",
+     "ozet": "Se ha reducido el número de enemigos que aparecen desde los generadores de emboscada (se ha reducido en un 30 %). Las unidades de emboscada tienen ahora un breve tiempo de recarga antes de empezar a atacar tras aparecer. Se han desactivado algunos de los tipos de generadores de emboscada (concretamente los tipos…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização 1.1.2",
+     "ozet": "Reduzimos a quantidade de inimigos que surgem dos geradores de emboscada (diminuição de 30%). As unidades de emboscada agora têm um pequeno tempo de recarga antes de começarem a atacar após surgirem. Desativamos alguns dos tipos de geradores de emboscada (especificamente os tipos…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise 1.1.2",
+     "ozet": "Die Anzahl der Gegner, die aus Hinterhalt-Spawnern erscheinen, wurde reduziert (um 30 %). Hinterhalt-Einheiten haben nun eine kurze Abklingzeit, bevor sie nach dem Erscheinen angreifen. Einige Arten von Hinterhalt-Spawnern wurden deaktiviert (insbesondere die Typen…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour 1.1.2",
+     "ozet": "Nous avons réduit le nombre d'ennemis générés par les générateurs d'embuscade (diminution de 30 %). Les unités d'embuscade ont désormais un court temps de recharge avant de commencer à attaquer après leur apparition. Nous avons désactivé certains types de générateurs d'embuscade (notamment les types…"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении 1.1.2",
+     "ozet": "Уменьшено количество врагов, появляющихся из генераторов «Засада» (на 30 %). Теперь у юнитов «Засада» есть небольшая пауза перед началом атаки после появления. Отключены некоторые типы генераторов «Засада» (а именно типы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463751917",
    "tur": "oyun",
    "baslik": "KING Sanat Ekibinden Bir Mesaj",
@@ -316,6 +496,48 @@
     }
    },
    "ceviri": true
+  },
+  {
+   "id": "duyuru-surum-0-11-1",
+   "tur": "duyuru",
+   "baslik": "0.11.1 yayında: Daha dürüst FPS tahminleri",
+   "ozet": "FPS aralıkları gerçek ölçümlere göre yenilendi; ölçümü olmayan oyunlarda sonuç \"kaba tahmin\" olarak görünüyor. \"Güven: Yüksek\" artık yalnız gerçek testlerle iyi tutan oyunlarda yazıyor. Yükselt'te önerilen parçaya dokunup farkı hemen görebilirsin.",
+   "url": "",
+   "tarih": 1797897600,
+   "kaynak": "Kaldırır Mı?",
+   "dil": "tr",
+   "orijinal": "tr",
+   "diller": {
+    "tr": {
+     "baslik": "0.11.1 yayında: Daha dürüst FPS tahminleri",
+     "ozet": "FPS aralıkları gerçek ölçümlere göre yenilendi; ölçümü olmayan oyunlarda sonuç \"kaba tahmin\" olarak görünüyor. \"Güven: Yüksek\" artık yalnız gerçek testlerle iyi tutan oyunlarda yazıyor. Yükselt'te önerilen parçaya dokunup farkı hemen görebilirsin."
+    },
+    "en": {
+     "baslik": "Version 0.11.1 is now available: More accurate FPS estimates",
+     "ozet": "FPS ranges have been updated based on actual measurements; for games without measurements, the result is labeled as a \"rough estimate.\" \"Confidence: High\" now appears only for games that perform well in actual tests. In \"Upgrade,\" you can tap the recommended component to see the difference right away."
+    },
+    "es": {
+     "baslik": "Versión 0.11.1 disponible: estimaciones de FPS más precisas",
+     "ozet": "Los rangos de FPS se han actualizado según mediciones reales; en los juegos para los que no hay mediciones, el resultado aparece como «estimación aproximada». La indicación «Confianza: Alta» ahora solo aparece en los juegos que han dado buenos resultados en pruebas reales. En «Actualizar», puedes tocar el componente recomendado y ver la diferencia al instante."
+    },
+    "pt": {
+     "baslik": "Versão 0.11.1 disponível: Estimativas de FPS mais precisas",
+     "ozet": "Os intervalos de FPS foram atualizados com base em medições reais; nos jogos sem medição, o resultado aparece como “estimativa aproximada”. A indicação “Confiança: Alta” agora aparece apenas nos jogos que apresentam bons resultados em testes reais. No “Atualizar”, basta tocar na peça sugerida para ver a diferença imediatamente."
+    },
+    "de": {
+     "baslik": "Version 0.11.1 ist da: Genauere FPS-Schätzungen",
+     "ozet": "Die FPS-Bereiche wurden anhand tatsächlicher Messwerte aktualisiert; bei Spielen, für die keine Messwerte vorliegen, wird das Ergebnis als „grobe Schätzung“ angezeigt. „Vertrauen: Hoch“ wird nun nur noch bei Spielen angezeigt, die in echten Tests gut abgeschnitten haben. Tippe in „Upgrade“ auf das empfohlene Bauteil, um den Unterschied sofort zu sehen."
+    },
+    "fr": {
+     "baslik": "Version 0.11.1 disponible : des estimations de FPS plus fiables",
+     "ozet": "Les fourchettes de FPS ont été mises à jour en fonction des mesures réelles ; pour les jeux pour lesquels aucune mesure n'est disponible, le résultat apparaît comme une « estimation approximative ». La mention « Confiance : Élevée » n'apparaît désormais que pour les jeux dont les performances correspondent bien aux tests réels. Dans la section « Améliorer », il suffit de cliquer sur le composant recommandé pour constater immédiatement la différence."
+    },
+    "ru": {
+     "baslik": "Выпущена версия 0.11.1: более точные прогнозы FPS",
+     "ozet": "Диапазоны FPS обновлены на основе реальных измерений; в играх, для которых измерения отсутствуют, результат отображается как «приблизительная оценка». Пометка «Надежность: Высокая» теперь отображается только в тех играх, которые хорошо соответствуют результатам реальных тестов. В разделе «Улучшить» можно нажать на рекомендуемый компонент и сразу увидеть разницу."
+    }
+   },
+   "detay": false
   },
   {
    "id": "steam-1852363463748298",
@@ -2610,51 +2832,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463725444",
-   "tur": "oyun",
-   "baslik": "TennoGen Tau Artık Satışta",
-   "ozet": "Topluluk tarafından hazırlanan yepyeni özelleştirme koleksiyonuyla Tau’ya şık bir yolculuğa çıkın! TennoGen Tau artık tüm platformlarda mevcut ve… için çarpıcı yeni tasarımlarla Topluluğumuzun olağanüstü yeteneğini sergiliyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725444",
-   "tarih": 1797439961,
-   "kaynak": "Warframe",
-   "oyunId": 230410,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4437469/87553fd8ba3e16c925ca5db7bdc891a5866897ac.png",
-   "diller": {
-    "en": {
-     "baslik": "TennoGen Tau Available Now",
-     "ozet": "Journey to Tau in style with an all-new collection of Community-made Customizations! TennoGen Tau is now available on all platforms , showcasing the extraordinary talent of our Community through striking new designs for your…"
-    },
-    "tr": {
-     "baslik": "TennoGen Tau Artık Satışta",
-     "ozet": "Topluluk tarafından hazırlanan yepyeni özelleştirme koleksiyonuyla Tau’ya şık bir yolculuğa çıkın! TennoGen Tau artık tüm platformlarda mevcut ve… için çarpıcı yeni tasarımlarla Topluluğumuzun olağanüstü yeteneğini sergiliyor…"
-    },
-    "es": {
-     "baslik": "TennoGen Tau ya está disponible",
-     "ozet": "¡Viaja a Tau con estilo gracias a una colección totalmente nueva de personalizaciones creadas por la comunidad! TennoGen Tau ya está disponible en todas las plataformas, donde se muestra el extraordinario talento de nuestra comunidad a través de nuevos y llamativos diseños para tu…"
-    },
-    "pt": {
-     "baslik": "TennoGen Tau já está disponível",
-     "ozet": "Viaje para Tau com estilo com uma coleção totalmente nova de personalizações criadas pela comunidade! O TennoGen Tau já está disponível em todas as plataformas, mostrando o extraordinário talento da nossa comunidade por meio de novos designs impressionantes para o seu…"
-    },
-    "de": {
-     "baslik": "TennoGen Tau ist ab sofort erhältlich",
-     "ozet": "Begebt euch stilvoll auf eine Reise nach Tau – mit einer brandneuen Kollektion von Anpassungen aus der Community! TennoGen Tau ist ab sofort auf allen Plattformen verfügbar und präsentiert das außergewöhnliche Talent unserer Community durch beeindruckende neue Designs für eure…"
-    },
-    "fr": {
-     "baslik": "TennoGen Tau est désormais disponible",
-     "ozet": "Partez à la découverte de Tau avec style grâce à une toute nouvelle collection de personnalisations créées par la communauté ! TennoGen Tau est désormais disponible sur toutes les plateformes et met en avant l'extraordinaire talent de notre communauté à travers de nouveaux designs saisissants pour votre…"
-    },
-    "ru": {
-     "baslik": "TennoGen Tau уже в продаже",
-     "ozet": "Отправляйтесь в путешествие на Тау со стилем благодаря совершенно новой коллекции кастомизаций, созданных участниками сообщества! TennoGen Tau теперь доступен на всех платформах и демонстрирует необыкновенный талант нашего сообщества через яркие новые дизайны для вашего…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463724733",
    "tur": "oyun",
    "baslik": "1.1.1 Sürüm Güncelleme Notları",
@@ -2970,51 +3147,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1851729137133967",
-   "tur": "oyun",
-   "baslik": "Mutlu Cehennem Bayramı! 1.1.0",
-   "ozet": "Mutlu Noeller, Sulferers! Noel, SULFUR’a geldi! Sezon etkinliklerini, Noel temalı odaları, yeni silahları ve bazı şenlikli sürprizleri keşfedin. Noel ağacınızın altında, bir tanesinin resmedildiği bir parça kömür olup olmadığına mutlaka bakın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133967",
-   "tarih": 1797349085,
-   "kaynak": "SULFUR",
-   "oyunId": 2124120,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/43531514/72925c71debdf03347033945d05880764f6ef64b.png",
-   "diller": {
-    "en": {
-     "baslik": "Happy Helliday! 1.1.0",
-     "ozet": "Merry Christmas, Sulferers! Christmas has come to SULFUR! Discover seasonal events, Christmas-themed rooms, new weapons and some festive treats. Make sure to check under your Christmas tree for a lump of coal, illustrated by one…"
-    },
-    "tr": {
-     "baslik": "Mutlu Cehennem Bayramı! 1.1.0",
-     "ozet": "Mutlu Noeller, Sulferers! Noel, SULFUR’a geldi! Sezon etkinliklerini, Noel temalı odaları, yeni silahları ve bazı şenlikli sürprizleri keşfedin. Noel ağacınızın altında, bir tanesinin resmedildiği bir parça kömür olup olmadığına mutlaka bakın…"
-    },
-    "es": {
-     "baslik": "¡Feliz Helliday! 1.1.0",
-     "ozet": "¡Feliz Navidad, Sulferers! ¡La Navidad ha llegado a SULFUR! Descubre eventos de temporada, salas con temática navideña, nuevas armas y algunas sorpresas festivas. No te olvides de mirar debajo del árbol de Navidad por si hay un trozo de carbón, ilustrado por uno…"
-    },
-    "pt": {
-     "baslik": "Feliz Helliday! 1.1.0",
-     "ozet": "Feliz Natal, Sulferers! O Natal chegou ao SULFUR! Descubra eventos sazonais, salas com tema natalino, novas armas e algumas surpresas festivas. Não se esqueça de dar uma olhada embaixo da sua árvore de Natal para ver se tem um pedaço de carvão, ilustrado por um…"
-    },
-    "de": {
-     "baslik": "Frohe Höllenfeiertage! 1.1.0",
-     "ozet": "Frohe Weihnachten, Sulferer! Weihnachten ist in SULFUR angekommen! Entdeckt weihnachtliche Events, Räume im Weihnachtsstil, neue Waffen und einige festliche Leckereien. Schaut unbedingt unter eurem Weihnachtsbaum nach, ob dort vielleicht ein Stück Kohle liegt, illustriert von einem…"
-    },
-    "fr": {
-     "baslik": "Joyeuses « Hellidays » ! 1.1.0",
-     "ozet": "Joyeux Noël, chers Sulferers ! Noël est arrivé à SULFUR ! Découvrez des événements de saison, des salles sur le thème de Noël, de nouvelles armes et quelques surprises festives. N’oubliez pas de jeter un œil sous votre sapin pour voir s’il n’y a pas un morceau de charbon, illustré par un…"
-    },
-    "ru": {
-     "baslik": "Счастливого Хэллидея! 1.1.0",
-     "ozet": "С Рождеством, жители SULFUR! Рождество пришло в SULFUR! Откройте для себя праздничные мероприятия, комнаты в рождественском стиле, новое оружие и несколько праздничных сюрпризов. Не забудьте заглянуть под свою рождественскую ёлку — там вас может ждать кусок угля, изображённый в виде…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1851729137133652",
    "tur": "oyun",
    "baslik": "FM27 Güncellemesi 27.2.1 Değişiklik Listesi",
@@ -3055,51 +3187,6 @@
     "ru": {
      "baslik": "FM27, обновление 27.2.1: список изменений",
      "ozet": "FM27, обновление 27.2.1: список изменений. Привет всем, надеюсь, у вас всё хорошо. Сейчас происходит развертывание небольшого обновления для FM27. Как всегда, пожалуйста, подождите некоторое время, пока обновление 27.2.1 полностью распространится, и попробуйте выйти из системы и снова войти в платформу…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137133407",
-   "tur": "oyun",
-   "baslik": "Sevgili vatandaşlar, Emeria’nın Özgürlük Ateşi’ni dalgalandırmak için yardımınıza ihtiyacı var!",
-   "ozet": "Tüm sektörlerin dikkatine! Süper Dünya için üzerinize düşeni yapma zamanı geldi! Cyborg Lejyonu, Emeria’yı hedef aldı ve Helldivers’ın görevi, savunma hattını korumak. Ancak yardımınıza ihtiyacımız var. Süper Dünya’nın tüm vatandaşları ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133407",
-   "tarih": 1797339617,
-   "kaynak": "HELLDIVERS 2",
-   "oyunId": 553850,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/850e2f9e5bb15c5706bb9a1edc832f4f782e8be5/header.jpg?t=1793395133",
-   "diller": {
-    "en": {
-     "baslik": "Citizens, Emeria needs your help to fly the Flame of Freedom!",
-     "ozet": "Attention, all sectors! It’s time to do your part for Super Earth! The Cyborg Legion has set its sights on Emeria and the Helldivers are tasked with holding the line. But we need your help. All citizens of Super Earth and…"
-    },
-    "tr": {
-     "baslik": "Sevgili vatandaşlar, Emeria’nın Özgürlük Ateşi’ni dalgalandırmak için yardımınıza ihtiyacı var!",
-     "ozet": "Tüm sektörlerin dikkatine! Süper Dünya için üzerinize düşeni yapma zamanı geldi! Cyborg Lejyonu, Emeria’yı hedef aldı ve Helldivers’ın görevi, savunma hattını korumak. Ancak yardımınıza ihtiyacımız var. Süper Dünya’nın tüm vatandaşları ve…"
-    },
-    "es": {
-     "baslik": "¡Ciudadanos, Emeria necesita vuestra ayuda para hacer ondear la Llama de la Libertad!",
-     "ozet": "¡Atención, todos los sectores! ¡Es hora de aportar vuestro granito de arena por Super Earth! La Legión Cyborg ha puesto sus miras en Emeria y los Helldivers tienen la misión de mantener la línea de defensa. Pero necesitamos vuestra ayuda. Todos los ciudadanos de Super Earth y…"
-    },
-    "pt": {
-     "baslik": "Cidadãos, Emeria precisa da ajuda de vocês para hastear a Chama da Liberdade!",
-     "ozet": "Atenção, todos os setores! É hora de fazer sua parte pela Super Terra! A Legião dos Ciborgues tem Emeria na mira, e os Helldivers foram encarregados de defender a linha de frente. Mas precisamos da sua ajuda. Todos os cidadãos da Super Terra e…"
-    },
-    "de": {
-     "baslik": "Liebe Bürger, Emeria braucht eure Hilfe, um die „Flamme der Freiheit“ in die Höhe zu tragen!",
-     "ozet": "Achtung, alle Sektoren! Es ist an der Zeit, euren Beitrag für Super Earth zu leisten! Die Cyborg-Legion hat es auf Emeria abgesehen, und die Helldivers haben die Aufgabe, die Stellung zu halten. Aber wir brauchen eure Hilfe. Alle Bürger von Super Earth und…"
-    },
-    "fr": {
-     "baslik": "Chers citoyens, Emeria a besoin de votre aide pour faire flotter la Flamme de la Liberté !",
-     "ozet": "Attention, à tous les secteurs ! Il est temps de faire votre part pour Super Earth ! La Légion des Cyborgs a jeté son dévolu sur Emeria et les Helldivers ont pour mission de tenir la ligne. Mais nous avons besoin de votre aide. Tous les citoyens de Super Earth et…"
-    },
-    "ru": {
-     "baslik": "Граждане, Эмерии нужна ваша помощь, чтобы поднять «Пламя свободы»!",
-     "ozet": "Внимание, все сектора! Пришло время внести свой вклад в дело «Супер-Земли»! Легион киборгов нацелился на Эмерию, и «Хеллдайверы» должны удержать оборону. Но нам нужна ваша помощь. Все жители «Супер-Земли» и…"
     }
    },
    "ceviri": true
