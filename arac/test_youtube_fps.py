@@ -26,6 +26,34 @@ GERCEK_DURDURULAN = dict(Y.OKUMASI_DURDURULAN)   # testlerde yamalanmadan öncek
 BASLIK = "RTX 3060 | Cyberpunk 2077 - 1080p Low, Medium, High, Ultra"   # gerçek listede: RTX 3060 12GB, 1091500
 AYARLAR = ["Low", "Medium", "High", "Ultra"]
 
+# Akış testlerinin sabit oyun ve parça listesi (yayin/ okunmaz): gerçek yayında katsayı, ölçüm ve sıra her gün değişir.
+# "k": katsayısı olan (ölçülmüş) oyun; Dota 2, Terraria ve Stardew Valley ölçümsüz. Sıra: popülerlik.
+ORNEK_OYUNLAR = [{**o, "sira": i} for i, o in enumerate([
+    {"id": 730, "ad": "Counter-Strike 2", "takma": ["csgo", "cs go", "cs"], "k": 1.1},
+    {"id": -1, "ad": "VALORANT", "takma": ["valo"], "k": 0.56},
+    {"id": 570, "ad": "Dota 2", "takma": ["dota"]},
+    {"id": 252950, "ad": "Rocket League", "takma": ["rl"], "k": 1.84},
+    {"id": 105600, "ad": "Terraria", "takma": []},
+    {"id": 413150, "ad": "Stardew Valley", "takma": ["sdv"]},
+    {"id": 1091500, "ad": "Cyberpunk 2077", "takma": ["cp2077", "cyberpunk"], "k": 1.03},
+    {"id": 1174180, "ad": "Red Dead Redemption 2", "takma": ["rdr2", "rdr 2", "red dead"], "k": 0.6},
+    {"id": 892970, "ad": "Valheim", "takma": [], "k": 1.25},
+    {"id": 990080, "ad": "Hogwarts Legacy", "takma": [], "k": 0.98},
+])]
+ORNEK_PARCALAR = {
+    "gpu": [{"ad": ad, "vram": vram, "laptop": "Laptop" in ad} for ad, vram in (
+        ("GTX 1050 Ti", 4), ("GTX 1060 3GB", 3), ("GTX 1060 6GB", 6), ("GTX 1080 Ti", 11), ("GTX 1650", 4),
+        ("GTX 1660 Super", 6), ("RTX 2060 6GB", 6), ("RTX 2080 Ti", 11), ("RTX 3050 Laptop 4GB", 4),
+        ("RTX 3060 8GB", 8), ("RTX 3060 12GB", 12), ("RTX 3060 Laptop", 6), ("RTX 3070", 8), ("RTX 3080 Ti", 12),
+        ("RTX 4060", 8), ("RTX 4060 Laptop", 8), ("RTX 4070", 12), ("RTX 5050 Laptop", 8), ("RTX 5060", 8),
+        ("RTX 5070", 12), ("RTX 5070 Ti", 16), ("RTX 5080", 16), ("RTX 5090", 32), ("RX 6600", 8),
+        ("RX 6700 XT", 12), ("RX 7600", 8), ("RX 9070 XT", 16))],
+    "cpu": [{"ad": ad, "laptop": ad.endswith("H")} for ad in (
+        "AMD Ryzen 5 3600", "AMD Ryzen 5 5600", "AMD Ryzen 5 7600", "AMD Ryzen 7 9800X3D", "Intel Core i5-12400",
+        "Intel Core i5-11400H")],
+}
+GERCEK_KOK = Y.KOK
+
 
 def video(vid, bolum_sayisi=4, baslik=BASLIK, aciklama_basi="CPU: AMD Ryzen 5 7600"):
     """bolum_sayisi kadar 1080p ölçeklemesiz bölüm (90 sn arayla) + bir 1440p bölüm (okunmamalı)."""
@@ -148,7 +176,11 @@ class Akis(unittest.TestCase):
         self.yollar = {ad: os.path.join(k, ad + ".json")
                        for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen",
                                   "populer", "oncelikli")}
-        for p in (mock.patch.object(Y, "OLCUMLER", self.yollar["olcumler"]),
+        os.makedirs(os.path.join(k, "yayin"))
+        Y._yaz(os.path.join(k, "yayin", "oyunlar.json"), ORNEK_OYUNLAR)
+        Y._yaz(os.path.join(k, "yayin", "parcalar.json"), ORNEK_PARCALAR)
+        for p in (mock.patch.object(Y, "KOK", k),   # Y.calistir'ın okuduğu yayin/ bu sabit örnek
+                  mock.patch.object(Y, "OLCUMLER", self.yollar["olcumler"]),
                   mock.patch.object(Y, "AYAR_DOSYA", self.yollar["ayar"]),
                   mock.patch.object(Y, "OLCEKLEME", self.yollar["olcekleme"]),
                   mock.patch.object(Y, "ISLENEN", self.yollar["islenen"]),
@@ -1099,7 +1131,7 @@ class Akis(unittest.TestCase):
     # ---- 2026-12-22: öncelikli oyunlar, laptop payı, onaylı kanalın çakışma sayısını artırma
     def test_oncelikli_oyun_populer_kotada_once_ve_10_istege_kadar(self):
         self.populer_kur()
-        sonuncu = [413150, 570]     # ikisinin de yayında katsayısı yok
+        sonuncu = [413150, 570]     # ikisinin de ORNEK_OYUNLAR'da katsayısı yok
         Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": i} for i in sonuncu]})
         Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "populer": 4})
         _, gem = self.calistir(adet=20)
@@ -1167,7 +1199,7 @@ class Akis(unittest.TestCase):
     def test_oncelikli_liste_dosyasi(self):
         with open(os.path.join(Y.KLASOR, "oncelikli_oyunlar.json"), encoding="utf-8") as f:
             liste = json.load(f)["oyunlar"]
-        with open(os.path.join(Y.KOK, "yayin", "oyunlar.json"), encoding="utf-8") as f:
+        with open(os.path.join(GERCEK_KOK, "yayin", "oyunlar.json"), encoding="utf-8") as f:
             adlar = {o["id"]: o["ad"] for o in json.load(f)}
         self.assertEqual(len({x["id"] for x in liste}), len(liste))
         for x in liste:
@@ -1194,7 +1226,7 @@ class Akis(unittest.TestCase):
         self.assertEqual(Y.KANAL_MODELLER[self.BB], ("gemini-4-hydrogen", "gemini-3.8-flash"))
         self.assertEqual(Y.KANAL_GUNLUK_ISTEK[self.BB], 10)
         self.assertNotIn(Y.OKUYUCU_MODEL, Y.KANAL_MODELLER[self.BB])
-        ayar = Y._oku(os.path.join(Y.KOK, "data", "youtube", "ayar.json"), {})
+        ayar = Y._oku(os.path.join(GERCEK_KOK, "data", "youtube", "ayar.json"), {})
         self.assertEqual(ayar["kanallar"][self.BB].get("elle"), "dogrulandi")
 
     def bb_onayli(self):
@@ -2264,13 +2296,14 @@ class MinecraftShader(unittest.TestCase):
         self.assertEqual({x["durum"] for x in ks}, {"otomatik"}, "ayrı sayfaların ayar sırası karşılaştırılmaz")
 
     def test_gercek_olcumler_dogru_sayfada(self):
+        """Elle doğru sayfaya taşınan ölçümler. Sonradan listeden çıkan ölçüm (yeniden okuma, elle silme) denetlenmez."""
         with open(os.path.join(Y.KLASOR, "olcumler.json"), encoding="utf-8") as f:
             d = {(k["video"], k["bas"]): (k["oyun_id"], k["ayar"]) for k in json.load(f)}
         for a in (("J8YM0oMiF5o", 1226), ("6JdLONjyeC4", 1665), ("ynXgLszi8rY", 742), ("iNoLPCOTbKk", 795),
                   ("eHW2Iru_YjU", 1037), ("5bJpUNQzVtY", 199), ("8mfs0D1DqiY", 441), ("xMXdS3s3hO8", 1127)):
-            self.assertEqual(d.get(a), (-13, "yuksek"), a)
+            self.assertEqual(d.get(a, (-13, "yuksek")), (-13, "yuksek"), a)
         for a in (("8mfs0D1DqiY", 28), ("sT9Xoo25d3Q", 44), ("xMXdS3s3hO8", 52), ("6JdLONjyeC4", 426)):
-            self.assertEqual(d.get(a), (-4, "yuksek"), a)
+            self.assertEqual(d.get(a, (-4, "yuksek")), (-4, "yuksek"), a)
 
 
 class KenarYumusatma(unittest.TestCase):

@@ -20,6 +20,25 @@ import geri_test as G  # noqa: E402
 F, TK = G.F, G.TK
 
 
+def olcum(oyun_id, video, bas, gpu, cpu, ayar, fps):
+    """Sabit örnek ölçüm (data/youtube/olcumler.json biçimi): gerçek ölçümler her gün eklenir / yeniden okunur."""
+    return {"video": video, "kanal": TK.REFERANS_KANAL, "bas": bas, "oyun_id": oyun_id, "gpu": gpu, "cpu": cpu,
+            "ram": 32, "cozunurluk": 1080, "ayar": ayar, "olcekleme": "kapali", "olcekleyici": None, "fg": False,
+            "rt": False, "dlss5": False, "kenar": "varsayilan", "fps": fps, "low1": None, "okuma": 7, "yayilim": 0.1,
+            "durum": "otomatik", "tarih": "2026-12-18", "model": "x"}
+
+
+# COD MW4: iki video birbirini kalibre eder
+COD = [olcum(4435490, "6W4rd158bzQ", 68, "GTX 1650", "Intel Core i5-12600KF", "dusuk", 61.0),
+       olcum(4435490, "jOq6PtpQU3g", 24, "RTX 4060", "Intel Core i5-12600KF", "ultra", 84.0)]
+MINECRAFT = [olcum(-4, "xMXdS3s3hO8", 52, "RTX 3070", "AMD Ryzen 7 5800X3D", "yuksek", 746.0),
+             olcum(-13, "ynXgLszi8rY", 742, "GTX 1080", "AMD Ryzen 9 5900X", "yuksek", 145.0),
+             olcum(-13, "eHW2Iru_YjU", 1037, "RX 570 4GB", "AMD Ryzen 9 5900X", "yuksek", 62.0),
+             olcum(-13, "J8YM0oMiF5o", 1226, "GTX 1050 Ti", "AMD Ryzen 9 5900X", "yuksek", 96.0),
+             olcum(-13, "6JdLONjyeC4", 1665, "GTX 1060 6GB", "AMD Ryzen 9 5900X", "yuksek", 114.0),
+             olcum(-13, "5bJpUNQzVtY", 199, "RX 6900 XT", "AMD Ryzen 9 5900X", "yuksek", 442.0)]
+
+
 class Ortak(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -94,18 +113,32 @@ class KalibrasyonAyni(Ortak):
         self.assertEqual(kcs, {int(a): v["kc"] for a, v in uretim.items() if "kc" in v})
         self.assertEqual(G.katsayilar(self.veri, kaynak), ks)
 
-    def test_surum_satirlari_yayindakiyle_ayni(self):
-        """Minecraft sürümleri: geri testin bütün ölçümlerle kurduğu satır (ana oyunun k / kc'si + fark) ve kendi k / kc'si
-        yayındakiyle aynı."""
-        with open(os.path.join(G.KOK, "yayin", "oyunlar.json"), encoding="utf-8") as f:
-            yayin = {o["id"]: o for o in json.load(f)}
-        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler)
-        ks, kcs = G.katsayilar_ve_tavanlar(self.veri, kaynak)
-        satirlar = G.surum_kayitlari(self.veri, kaynak)
+    def test_surum_satirlari_uretimle_ayni(self):
+        """Minecraft sürümleri: geri testin sabit ölçümlerle (MINECRAFT) kurduğu satır (ana oyunun k / kc'si + fark) ve
+        kendi k / kc'si, yayını üreten kodunkiyle (topluluk_kalibrasyon + uygulama_verisi.temel_katsayilari) aynı."""
+        import uygulama_verisi
+        veri = G.Veri(MINECRAFT)
+        kaynak = G.kalibrasyon_kaynagi(veri.olcumler)
+        self.assertEqual(len(kaynak), len(MINECRAFT))
+        ks, kcs = G.katsayilar_ve_tavanlar(veri, kaynak)
+        satirlar = G.surum_kayitlari(veri, kaynak)
         self.assertEqual(sorted(satirlar), [-13, -12, -11])
+        gruplar = [{"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"], "ram": k["ram"],
+                    "ayar": k["ayar"], "harita": "", "fps": k["fps"], "cihaz_sayisi": TK.YT_AGIRLIK,
+                    "kaynak": "youtube", "video": k["video"], "bas": k["bas"]} for k in MINECRAFT]
+        parcalar = {"gpu": list(veri.gpu.values()), "cpu": list(veri.cpu.values()), "eskiAdlar": veri.eski}
+        oyunlar = list(veri.oyun.values())
+        uretim = TK.katsayilari_hesapla(gruplar, TK.surumleri_kur(gruplar, oyunlar, parcalar, veri.elle), parcalar,
+                                        veri.elle)
+        ana = uretim["-4"]
+        self.assertGreater(ana["kc"], 1)
+        yayin = [{"id": -4, "kalibrasyon": {"k": ana["k"], "kc": ana["kc"]}}]
+        yayin += [{"id": i, **({"ek": dict(veri.oyun[i]["ek"])} if veri.oyun[i].get("ek") else {})} for i in satirlar]
+        uygulama_verisi.temel_katsayilari(yayin, veri.temel)
+        yayin = {o["id"]: o for o in yayin}
         for i, o in satirlar.items():
             self.assertEqual(o.get("ek"), yayin[i].get("ek"), i)
-            y = F._kal(yayin[i]) or yayin[i]
+            y = uretim.get(str(i)) or {}
             self.assertEqual((ks.get(i), kcs.get(i)), (y.get("k"), y.get("kc")), i)
         self.assertIn(-13, ks, "shader sayfasının kendi ölçümü var")
 
@@ -221,10 +254,11 @@ class KalibrasyonAyni(Ortak):
 
     def test_yanlis_eslesen_videolar_dislanir(self):
         video = "jOq6PtpQU3g"
-        self.assertTrue([k for k in G.kalibrasyon_kaynagi(self.veri.olcumler) if k["video"] == video])
+        veri = G.Veri(COD)
+        self.assertTrue([k for k in G.kalibrasyon_kaynagi(veri.olcumler) if k["video"] == video])
         with mock.patch.dict(G.HARIC_VIDEO, {video: "yanlış oyun"}):
-            self.assertFalse([k for k in G.kalibrasyon_kaynagi(self.veri.olcumler) if k["video"] == video])
-            secilen, dislanan = G.secim(self.veri, kontrol=True)
+            self.assertFalse([k for k in G.kalibrasyon_kaynagi(veri.olcumler) if k["video"] == video])
+            secilen, dislanan = G.secim(veri, kontrol=True)
             self.assertFalse([s for s in secilen if s["video"] == video])
             self.assertIn("yanlış oyun", [n for _, n in dislanan])
 
@@ -244,8 +278,8 @@ class Sizinti(Ortak):
         return {(s["video"], s["bas"]): s["tahmin"]
                 for s in G.degerlendir(v, secilen, G.kalibrasyon_kaynagi(v.olcumler), mod)}
 
-    def bozulmus(self, video, kat=3.0):
-        return [{**k, "fps": k["fps"] * kat} if k["video"] == video else k for k in self.veri.olcumler]
+    def bozulmus(self, video, kat=3.0, olcumler=None):
+        return [{**k, "fps": k["fps"] * kat} if k["video"] == video else k for k in olcumler or self.veri.olcumler]
 
     def sizintilar(self, videolar):
         """Her videonun FPS'leri 3 katına çıkarılınca o videonun kendi tahmini değişen ölçümler: [(mod, video, bas)].
@@ -288,9 +322,10 @@ class Sizinti(Ortak):
 
     def test_video_modunda_ayni_oyunun_baska_videosu_kullanilir(self):
         # COD MW4: 6W4rd158bzQ (GTX 1650) ve jOq6PtpQU3g (RTX 4060) birbirini kalibre eder
-        once, sonra = self.tahminler(self.veri.olcumler, "video"), self.tahminler(self.bozulmus("6W4rd158bzQ"), "video")
+        bozuk = self.bozulmus("6W4rd158bzQ", olcumler=COD)
+        once, sonra = self.tahminler(COD, "video"), self.tahminler(bozuk, "video")
         self.assertNotEqual(once[("jOq6PtpQU3g", 24)], sonra[("jOq6PtpQU3g", 24)])
-        once, sonra = self.tahminler(self.veri.olcumler, "oyun"), self.tahminler(self.bozulmus("6W4rd158bzQ"), "oyun")
+        once, sonra = self.tahminler(COD, "oyun"), self.tahminler(bozuk, "oyun")
         self.assertEqual(once[("jOq6PtpQU3g", 24)], sonra[("jOq6PtpQU3g", 24)], "oyun modunda aynı oyun kullanılmaz")
 
 
@@ -308,11 +343,13 @@ class GuvenOlcutleri(Ortak):
         self.assertGreater(len(olcut), 100)
 
     def test_video_sayisi_yalniz_katsayiya_giren_olcumlerden(self):
-        ks = [k for k in G.kalibrasyon_kaynagi(self.veri.olcumler) if k["oyun_id"] == 1091500]
+        veri = G.Veri([olcum(1091500, v, b, "RTX 4060", "AMD Ryzen 7 9800X3D", ayar, fps) for v, b, ayar, fps in (
+            ("v1", 10, "ultra", 80.0), ("v1", 90, "dusuk", 130.0), ("v2", 10, "yuksek", 95.0), ("v3", 10, "orta", 110.0))])
+        ks = [k for k in G.kalibrasyon_kaynagi(veri.olcumler) if k["oyun_id"] == 1091500]
         videolar = sorted({k["video"] for k in ks})
-        self.assertGreaterEqual(len(videolar), 3)
+        self.assertEqual(len(videolar), 3)
         kararlar = {f"{k['video']}@{k['bas']}": "cpu" if k["video"] == videolar[0] else "k" for k in ks}
-        olcut = G.oyun_olcutleri(self.veri, kararlar)
+        olcut = G.oyun_olcutleri(veri, kararlar)
         self.assertEqual(olcut[1091500]["video"], len(videolar) - 1)
 
     def test_dosyaya_yazilir(self):

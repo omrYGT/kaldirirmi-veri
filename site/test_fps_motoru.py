@@ -425,11 +425,21 @@ class EskiSurumUyumu(unittest.TestCase):
     gelir. Overwatch 2: eski sürümde eskisi gibi "Tahmini" ve düzeltilmemiş tahmin (Ultra ~123); yeni sürümde
     kalibre (Ultra ~157, ölçüm 151)."""
     OW2 = 2357570
+    OW2_ORNEK = -2357570
+    OW2_KANIT = [{"v": "HHvKIoDgYwA", "t": t, "kanal": "zWORMz Gaming", "gpu": "RTX 3050 8GB",
+                  "cpu": "AMD Ryzen 7 5700G", "coz": 1080, "ayar": ayar, "fps": fps, "low1": low1}
+                 for t, ayar, fps, low1 in ((40, "ultra", 151, 116), (657, "dusuk", 377, 257))]
 
     @classmethod
     def setUpClass(cls):
         cls.dart = dart_hazir()
         cls.yayin = _oku(os.path.join(KOK, "yayin", "oyunlar.json"))
+        # Overwatch 2'nin sabit örneği: gereksinimleri yayından, kalibrasyonu 14.12.2026'daki iki ölçümden (yayındaki
+        # kaydı her yeni ölçümde değişir)
+        cls.ow2 = [{**{a: v for a, v in o.items() if a not in ("k", "kc", "guven", "kanit", "kalibrasyon", "fpsKilidi")},
+                    "id": cls.OW2_ORNEK, "kalibrasyon": {**KalibreKayit.KAL, "kanit": cls.OW2_KANIT}}
+                   for o in cls.yayin if o["id"] == cls.OW2]
+        cls.oyunlar = cls.yayin + cls.ow2
         p = _oku(os.path.join(KOK, "yayin", "parcalar.json"))
         cls.gpu = {g["ad"]: g for g in p["gpu"]}
         cls.cpu = {c["ad"]: c for c in p["cpu"]}
@@ -446,15 +456,20 @@ class EskiSurumUyumu(unittest.TestCase):
         return dosyalar
 
     def test_eski_surumler(self):
-        eski_gorunum = [{a: v for a, v in o.items() if a != "kalibrasyon"} for o in self.yayin]
-        kalibrasyonlu = {o["id"] for o in self.yayin if "kalibrasyon" in o}
+        eski_gorunum = [{a: v for a, v in o.items() if a != "kalibrasyon"} for o in self.oyunlar]
+        kalibrasyonlu = {o["id"] for o in self.oyunlar if "kalibrasyon" in o}
+        gecici = tempfile.TemporaryDirectory(prefix="fps_eski_")
+        self.addCleanup(gecici.cleanup)
+        oyunlar_yol = os.path.join(gecici.name, "oyunlar.json")
+        with open(oyunlar_yol, "w", encoding="utf-8") as f:
+            json.dump(self.oyunlar, f)
         for surum, ref in ESKI_SURUMLER.items():
             with self.subTest(surum=surum):
                 yeni_kc = surum in ESKI_SURUCU
-                sonuc = dart_calistir(self.dart, os.path.join(KOK, "yayin", "oyunlar.json"), self.durumlar,
+                sonuc = dart_calistir(self.dart, oyunlar_yol, self.durumlar,
                                       motor=self.motor(ref), ana=ESKI_SURUCU.get(surum, DART_ESKI))
-                self.assertEqual(len(sonuc), len(self.durumlar) * len(self.yayin))
-                sayi, farklar = karsilastir(sonuc, self.yayin if yeni_kc else eski_gorunum, self.durumlar, self.gpu,
+                self.assertEqual(len(sonuc), len(self.durumlar) * len(self.oyunlar))
+                sayi, farklar = karsilastir(sonuc, self.oyunlar if yeni_kc else eski_gorunum, self.durumlar, self.gpu,
                                             self.cpu, seviye=seviye_eski, ek=False)
                 print(f"\n{surum} ({ref}) yeni yayında: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
                 if farklar:
@@ -469,7 +484,7 @@ class EskiSurumUyumu(unittest.TestCase):
                 self.assertEqual(testli_olcumsuz, [], f"{surum}: ölçümsüz tahminin yanında YouTube testi")
                 fazla_test = sorted({(s[1], s[9], s[10]) for s in sonuc if s[9] > s[10]})
                 self.assertEqual(fazla_test, [], f"{surum}: gösterilen test > YouTube testleri sayısı")
-                ow2 = [s for s in sonuc if s[0] == 0 and s[1] == self.OW2]
+                ow2 = [s for s in sonuc if s[0] == 0 and s[1] == self.OW2_ORNEK]
                 if ow2:
                     _, _, cozler, fps, sinir, _, kaynak, olcum, rozet, kanit_sayisi, _ = ow2[0]
                     self.assertEqual((kaynak, olcum, rozet), ("gereksinim", -1, "tahmini"))
@@ -497,9 +512,9 @@ class EskiSurumUyumu(unittest.TestCase):
                 self.assertIn((x["v"], x.get("t")), {(y["v"], y.get("t")) for y in tam}, o["ad"])
 
     def test_yeni_surum_ow2_kalibre(self):
-        o = next((o for o in self.yayin if o["id"] == self.OW2), None)
-        if o is None or "kalibrasyon" not in o:
-            self.skipTest("Overwatch 2 yayında kalibrasyonlu değil")
+        if not self.ow2:
+            self.skipTest("Overwatch 2 listede yok")
+        o = self.ow2[0]
         pc = F.pc_olustur(self.gpu["RTX 3050 8GB"], self.cpu["AMD Ryzen 7 5700G"], 16)
         self.assertEqual(F.kaynak(o), "kalibre")
         self.assertLess(abs(F.tahmin(o, pc, "ultra")[0] - 151) / 151, 0.10)

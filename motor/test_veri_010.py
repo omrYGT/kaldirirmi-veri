@@ -3,9 +3,11 @@
 Ağa çıkılmaz (Steam yanıtları sahte). Kullanım:  python motor/test_veri_010.py
 """
 import contextlib
+import functools
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -43,6 +45,38 @@ def olcum(**k):
          "rt": False, "fps": 100.0, "low1": 80.0, "durum": "otomatik", "tarih": "2026-12-01", "baslik": "Video adı"}
     o.update(k)
     return o
+
+
+@contextlib.contextmanager
+def gunluk_hat(klasor, olcumler=None):
+    """Günlük işin sırası geçici klasörde: ölçümler -> topluluk_kalibrasyon.calistir -> (blok içinde)
+    uygulama_verisi.main. Üretim, data/'daki son günlük güncellemenin katsayılarını değil bu ölçümlerden hesaplananları
+    okur: YouTube işi yeni ölçüm kaydedip günlük güncelleme henüz çalışmamışken de ölçüm ile katsayı tutarlıdır.
+    olcumler: sabit örnek ölçümler; None ise data/youtube/olcumler.json (kullanıcı grupları son bilinenlerden)."""
+    TK = topluluk_kalibrasyon
+    yol = {ad: os.path.join(klasor, "hat_" + ad + ".json")
+           for ad in ("olcumler", "ayar", "katsayi", "cpu", "kilit", "karar", "son")}
+    yamalar = []
+    if olcumler is None:
+        for ad, asil in (("katsayi", TK.CIKTI), ("son", TK.SON_OZET)):
+            if os.path.exists(asil):
+                shutil.copyfile(asil, yol[ad])
+    else:
+        for ad, veri in (("olcumler", olcumler), ("ayar", {"kalibrasyona_kat": True})):
+            with open(yol[ad], "w", encoding="utf-8") as f:
+                json.dump(veri, f)
+        yamalar += [mock.patch.object(TK, "youtube_gruplari",
+                                      functools.partial(TK.youtube_gruplari, yol["olcumler"], yol["ayar"])),
+                    mock.patch.object(kanit, "olcumleri_oku", lambda: olcumler)]
+    yamalar += [mock.patch.object(TK, ad, functools.partial(getattr(TK, ad), yol["katsayi"]))
+                for ad in ("katsayilar", "tavanli_kalibrasyonlar", "guven_bilgisi", "harita_katsayilari")]
+    yamalar.append(mock.patch.object(TK, "kararlari_oku", functools.partial(TK.kararlari_oku, yol["karar"])))
+    with contextlib.ExitStack() as s:
+        for p in yamalar:
+            s.enter_context(p)
+        TK.calistir(lambda: None if olcumler is None else [], os.path.join(TK.KOK, "yayin"), cikti=yol["katsayi"],
+                    cpu_cikti=yol["cpu"], son_ozet=yol["son"], kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"])
+        yield
 
 
 class FifaTakmaVeSira(unittest.TestCase):
@@ -208,13 +242,26 @@ class TemelSurum(unittest.TestCase):
         elle = oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
         self.assertEqual(sorted(o["appid"] for o in elle if o.get("temel") == -4), [-13, -12, -11])
 
+    # 2026-12-22'de yayında katsayıya giren ölçümler (sabit: yeni ölçüm gelince test değişmesin)
+    MINECRAFT = [olcum(oyun_id=i, video=v, bas=b, gpu=g, cpu=c, ayar="yuksek", fps=f, low1=None) for i, v, b, g, c, f in (
+        (-4, "xMXdS3s3hO8", 52, "RTX 3070", "AMD Ryzen 7 5800X3D", 746.0),
+        (-13, "ynXgLszi8rY", 742, "GTX 1080", "AMD Ryzen 9 5900X", 145.0),
+        (-13, "eHW2Iru_YjU", 1037, "RX 570 4GB", "AMD Ryzen 9 5900X", 62.0),
+        (-13, "J8YM0oMiF5o", 1226, "GTX 1050 Ti", "AMD Ryzen 9 5900X", 96.0),
+        (-13, "6JdLONjyeC4", 1665, "GTX 1060 6GB", "AMD Ryzen 9 5900X", 114.0),
+        (-13, "5bJpUNQzVtY", 199, "RX 6900 XT", "AMD Ryzen 9 5900X", 442.0))]
+
     def test_minecraft_sirasi_ve_rozet(self):
-        """1.8.9 > 1.12-1.17 > güncel > Shader (her PC'de); ana oyunun ölçüm sayısı sürüme taşınmaz"""
+        """1.8.9 > 1.12-1.17 > güncel > Shader (her PC'de); ana oyunun ölçüm sayısı sürüme taşınmaz. Satırlar sabit
+        ölçümlerden (MINECRAFT) günlük işin hattıyla üretilir."""
         F = self._site()
-        yayin = {o["id"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json"))}
+        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), \
+                gunluk_hat(g, self.MINECRAFT):
+            uygulama_verisi.main(g)
+            uretilen = {o["id"]: o for o in oku(os.path.join(g, "oyunlar.json"))}
         elle = {o["appid"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))}
         self.assertEqual({elle[i]["temel"] for i in (-11, -12, -13)}, {-4})
-        o = {i: yayin[i] for i in (-4, -11, -12, -13)}
+        o = {i: uretilen[i] for i in (-4, -11, -12, -13)}
         parcalar = oku(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"))
         gpu = {p["ad"]: p for p in parcalar["gpu"]}
         cpu = {p["ad"]: p for p in parcalar["cpu"]}
@@ -222,10 +269,10 @@ class TemelSurum(unittest.TestCase):
                  F.pc_olustur(gpu["RTX 3060 12GB"], cpu["AMD Ryzen 5 5600"]),
                  F.pc_olustur(gpu["GTX 1650"], cpu["Intel Core i5-9400F"]),
                  F.pc_olustur(gpu["RTX 4070"], cpu["AMD Ryzen 7 7800X3D"])]
-        # Sıra her kart + işlemci birleşiminde, yayındaki satırlarla da korunur (999 FPS sınırında eşit olabilir);
+        # Sıra her kart + işlemci birleşiminde, üretilen satırlarla da korunur (999 FPS sınırında eşit olabilir);
         # "kalibrasyon"u okumayan 0.10.3 ve öncesinde de.
-        eski = {i: {a: v for a, v in yayin[i].items() if a != "kalibrasyon"} for i in (-11, -12, -4, -13)}
-        for surum, satirlar in (("yeni", yayin), ("0.10.3", eski)):
+        eski = {i: {a: v for a, v in o[i].items() if a != "kalibrasyon"} for i in (-11, -12, -4, -13)}
+        for surum, satirlar in (("yeni", o), ("0.10.3", eski)):
             for g in parcalar["gpu"][::9]:
                 for c in parcalar["cpu"][::23]:
                     for coz in (1080, 1440):
@@ -242,15 +289,15 @@ class TemelSurum(unittest.TestCase):
         self.assertNotEqual(F.kaynak_durumu(o[-4])["tur"], "gereksinim")
         for i in (-11, -12, -13):   # kendi ölçümü olan sürüm (2026-12-22: shader'lı testler -13'te) kendi sayısını gösterir
             d = F.kaynak_durumu(o[i])
-            kendi = ((F._kal(yayin[i]) or yayin[i]).get("guven") or {}).get("olcum", 0)
+            kendi = ((F._kal(o[i]) or o[i]).get("guven") or {}).get("olcum", 0)
             self.assertEqual((d["tur"] == "gereksinim", d["toplam"]), (kendi == 0, kendi), i)
-
+        self.assertEqual({i: F.kaynak_durumu(o[i])["toplam"] for i in o}, {-4: 1, -11: 0, -12: 0, -13: 5})
 
     def test_minecraft_sayfalari_yuksek_guven_almaz(self):
         """Sürümlü oyun ailesi (ana oyun + sürümleri) ölçütler geçse de "Güven: Yüksek" almaz: FPS sürüme, moda ve
         shader paketine göre çok değişir."""
         yayin = {o["id"]: o for o in oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json"))}
-        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), \
+        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), gunluk_hat(g), \
                 unittest.mock.patch.object(kanit, "guven_olcutleri", lambda *a: {str(i): {"hata": 1.0, "video": 9}
                                                                                  for i in yayin}), \
                 unittest.mock.patch.object(kanit, "YUKSEK_OLCUM", 1):
@@ -610,14 +657,12 @@ class YayinDosyalari(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.gecici = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.gecici.cleanup)
         parca_uret.yaz(cls.gecici.name, no_yol=os.path.join(cls.gecici.name, "no.json"))
+        cls.enterClassContext(gunluk_hat(cls.gecici.name))
         uygulama_verisi.main(cls.gecici.name)
         cls.oyunlar = oku(os.path.join(cls.gecici.name, "oyunlar.json"))
         cls.surum = oku(os.path.join(cls.gecici.name, "surum.json"))
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.gecici.cleanup()
 
     def test_sema_1(self):
         self.assertEqual(self.surum["sema"], 1)
@@ -685,15 +730,27 @@ class YayinDosyalari(unittest.TestCase):
         eski = {o["id"]: o for o in oku(yayin)}
 
         # Sürüm satırlarının "ek"i ana oyunun k / kc'sini de içerir (temel_katsayilari): ana oyun ölçüldükçe değişir
-        temelli = {o["appid"] for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
-                   if o.get("temel") is not None}
+        temelli = {i for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
+                   if o.get("temel") is not None for i in (o["appid"], o["temel"])}
+
+        # Ölçümden gelen alanlar da her yeni ölçümde değişir: yayındakiyle değil, aşağıda hesaplanan katsayıyla karşılaştırılır
+        olcumden = {"k", "guven", "kalibrasyon"}
 
         def sade(o):
             return {k: v for k, v in o.items()
-                    if k not in YENI_ALANLAR and not (k == "ek" and o["id"] in temelli)}
+                    if k not in YENI_ALANLAR | olcumden and not (k == "ek" and o["id"] in temelli)}
         for o in self.oyunlar:
             if o["id"] in eski:
                 self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])
+        k = {**oku(os.path.join(uygulama_verisi.KOK, "data", "oyun_katsayilari.json")),
+             **topluluk_kalibrasyon.katsayilar()}
+        olculen = topluluk_kalibrasyon.guven_bilgisi()
+        for o in self.oyunlar:
+            if o["id"] == -4:   # sürümlü ana oyun: katsayısı "ek"te (test_kalibrasyon_nesnesi_eski_surumleri_degistirmez)
+                continue
+            self.assertEqual(o.get("k"), k.get(str(o["id"])), o["ad"])
+            g, t = o.get("guven") or {}, olculen.get(str(o["id"])) or {}
+            self.assertEqual((g.get("youtube", 0), g.get("kullanici", 0)), (t.get("youtube", 0), t.get("kullanici", 0)), o["ad"])
 
     def test_youtube_olcumu_tahmine_katilan_oyun_kalibre(self):
         """Hat regresyonu (Overwatch 2, 14.12.2026): kanıtı tahmine katılmış (dis yok) her oyun kc'yi bilen sürümde
@@ -715,15 +772,6 @@ class YayinDosyalari(unittest.TestCase):
         for x in kanit.olcumleri_oku():
             if kararlar.get(f"{x.get('video')}@{x.get('bas') or 0}") in ("k", "kc") and x["oyun_id"] in by_id:
                 self.assertIsNotNone(etkin(by_id[x["oyun_id"]])[0], x)
-        ow2 = by_id.get(2357570)
-        if ow2 is not None:
-            k, guven = etkin(ow2)
-            self.assertGreater(k, 1.1)
-            self.assertGreater(ow2["kalibrasyon"]["kc"], 2.5)
-            self.assertGreaterEqual(guven["youtube"], 2)
-            self.assertTrue(tam_kanit(ow2))
-            self.assertFalse([x for x in tam_kanit(ow2) if "dis" in x])
-            self.assertNotIn("kanit", ow2)   # eski sürümde ölçümsüz: üst düzeyde test yok
 
     def test_kalibrasyon_nesnesi_eski_surumleri_degistirmez(self):
         """İşlemci tavanı düzeltmesi (kc) yalnız isteğe bağlı "kalibrasyon" nesnesinde durur; kc'yi okumayan sürümlerin
@@ -756,10 +804,6 @@ class YayinDosyalari(unittest.TestCase):
                 self.assertEqual(o.get("k"), katsayilar[str(o["id"])], o["ad"])
             for h in kal.get("haritalar", {}):
                 self.assertIn(h, {x["id"] for x in o.get("haritalar", [])}, o["ad"])
-        ow2 = next((o for o in self.oyunlar if o["id"] == 2357570), None)
-        if ow2 is not None:      # iki ölçüm de eski tavanı aşıyor: eski sürümde ölçümsüz ("Tahmini"), eskisi gibi
-            self.assertNotIn("k", ow2)
-            self.assertNotIn("guven", ow2)
 
     def test_fps_kilidi_alani(self):
         by_id = {o["id"]: o for o in self.oyunlar}
@@ -772,6 +816,25 @@ class YayinDosyalari(unittest.TestCase):
                 self.assertIsInstance(o["fpsKilidi"], int)
                 self.assertGreater(o["fpsKilidi"], 0)
 
+
+
+class Overwatch2(unittest.TestCase):
+    def test_overwatch2_sabit_olcumlerle(self):
+        """Hat regresyonunun (14.12.2026) iki gerçek ölçümü sabit örnek olarak: ikisi de eski işlemci tavanını aşıyor."""
+        olcumler = [olcum(oyun_id=2357570, video="HHvKIoDgYwA", bas=bas, gpu="RTX 3050 8GB", cpu="AMD Ryzen 7 5700G",
+                          ram=16, ayar=ayar, fps=fps, low1=low1)
+                    for bas, ayar, fps, low1 in ((40, "ultra", 151.0, 116.0), (657, "dusuk", 377.0, 257.0))]
+        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), gunluk_hat(g, olcumler):
+            uygulama_verisi.main(g)
+            ow2 = next(o for o in oku(os.path.join(g, "oyunlar.json")) if o["id"] == 2357570)
+        self.assertGreater(ow2["kalibrasyon"]["k"], 1.1)
+        self.assertGreater(ow2["kalibrasyon"]["kc"], 2.5)
+        self.assertEqual(ow2["kalibrasyon"]["guven"]["youtube"], 2)
+        self.assertEqual(len(tam_kanit(ow2)), 2)
+        self.assertFalse([x for x in tam_kanit(ow2) if "dis" in x])
+        self.assertNotIn("kanit", ow2)   # eski sürümde ölçümsüz: üst düzeyde test yok
+        self.assertNotIn("k", ow2)       # eski sürümde "Tahmini", eskisi gibi
+        self.assertNotIn("guven", ow2)
 
 
 class GuncelKartlar(unittest.TestCase):

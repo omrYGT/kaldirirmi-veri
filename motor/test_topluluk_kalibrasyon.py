@@ -16,6 +16,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import topluluk_kalibrasyon as TK  # noqa: E402
@@ -28,6 +29,16 @@ OVERWATCH2 = 2357570
 def _yayin_oku(ad):
     with open(os.path.join(YAYIN, ad), encoding="utf-8") as f:
         return json.load(f)
+
+
+def _youtube(oyun_id, gpu, cpu, ayar, fps, video, bas):
+    """youtube_gruplari satırı: sabit örnek ölçüm (gerçek ölçümler her gün değişir)"""
+    return {"oyun_id": oyun_id, "gpu": gpu, "gpu_watt": None, "cpu": cpu, "ram": 32, "ayar": ayar, "harita": "",
+            "fps": fps, "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube", "video": video, "bas": bas}
+
+
+def _sabit_youtube(*gruplar):
+    return mock.patch.object(TK, "youtube_gruplari", lambda *a, **k: [dict(g) for g in gruplar])
 
 
 class SupabaseYoksa(unittest.TestCase):
@@ -70,6 +81,9 @@ class SupabaseYoksa(unittest.TestCase):
     def test_son_bilinen_gruplar_kullanilir(self):
         grup = {"oyun_id": DAWNWALKER, "gpu": "RTX 4060", "gpu_watt": None, "cpu": "Intel Core i5-12600KF",
                 "ram": 16, "ayar": "yuksek", "harita": "", "fps": 40, "cihaz_sayisi": 6, "cihaz_kimligi": "x"}
+        self.enterContext(_sabit_youtube(*(
+            _youtube(DAWNWALKER, "RTX 4060", "Intel Core i5-12600KF", ayar, fps, "VosMPuwcqqU", bas)
+            for ayar, fps, bas in (("orta", 58.0, 542), ("dusuk", 60.0, 1581)))))
         ilk = self.calistir(lambda: [grup])
         self.assertEqual(ilk["durum"], "tamam")
         son = self.oku(self.son)
@@ -437,6 +451,10 @@ class SurumFarki(unittest.TestCase):
     def test_ikinci_gun_ayni_katsayi(self):
         """calistir, yayındaki "ek" ana oyunun katsayısını içerse de içermese de aynı sonucu yazar"""
         oyunlar = _yayin_oku("oyunlar.json")
+        self.enterContext(_sabit_youtube(
+            _youtube(-4, "RTX 3070", "AMD Ryzen 7 5800X3D", "yuksek", 746.0, "xMXdS3s3hO8", 52),
+            _youtube(-13, "GTX 1060 6GB", "AMD Ryzen 9 5900X", "yuksek", 114.0, "6JdLONjyeC4", 1665),
+            _youtube(-13, "GTX 1080", "AMD Ryzen 9 5900X", "yuksek", 145.0, "ynXgLszi8rY", 742)))
         k13 = []
         for ek in ({"gpu": 0.176, "tum": 3.912}, {"gpu": 0.35}):
             with tempfile.TemporaryDirectory() as d:
