@@ -78,13 +78,23 @@ as $$
 $$;
 
 -- 3) Kullanıcının kendi verilerini silmesi (Hakkında > Verilerimi sil)
+--    tahmin_oylari ve oyun_istekleri tablolarını v3 dosyası kurar; varsa onlar da silinir. Böylece bu dosya
+--    yanlışlıkla yeniden çalıştırılırsa v3'teki fps_sil ile çelişmez.
 create or replace function public.fps_sil(p_cihaz uuid)
 returns void
-language sql
+language plpgsql
 security definer
 set search_path = ''
 as $$
+begin
   delete from public.fps_bildirimleri where cihaz = p_cihaz;
+  if to_regclass('public.tahmin_oylari') is not null then
+    delete from public.tahmin_oylari where cihaz = p_cihaz;
+  end if;
+  if to_regclass('public.oyun_istekleri') is not null then
+    delete from public.oyun_istekleri where cihaz = p_cihaz;
+  end if;
+end;
 $$;
 
 -- 4) Kullanıcının bir oyundaki ölçümünü silmesi

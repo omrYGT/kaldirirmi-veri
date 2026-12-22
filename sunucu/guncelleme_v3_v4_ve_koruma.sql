@@ -422,7 +422,7 @@ as $$
   limit 500;
 $$;
 
--- Kullanıcının verilerini silme fonksiyonları oyları da temizlesin
+-- Kullanıcının verilerini silme fonksiyonları oyları da temizlesin (fps_sil oyun isteklerini de)
 create or replace function public.fps_sil(p_cihaz uuid)
 returns void
 language plpgsql
@@ -432,6 +432,7 @@ as $$
 begin
   delete from public.fps_bildirimleri where cihaz = p_cihaz;
   delete from public.tahmin_oylari where cihaz = p_cihaz;
+  delete from public.oyun_istekleri where cihaz = p_cihaz;
 end;
 $$;
 

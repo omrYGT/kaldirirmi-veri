@@ -89,6 +89,19 @@ class OnConflict(unittest.TestCase):
         self.assertNotIn(kume, tablolar[tablo])
 
 
+class VerilerimiSil(unittest.TestCase):
+    def test_her_fps_sil_tanimi_cihazin_butun_tablolarini_siler(self):
+        """fps_sil birden çok dosyada tanımlı; hangisi en son çalışırsa çalışsın aynı tabloları silmeli."""
+        tanimli = []
+        for ad in SIRA:
+            metin = _yorumsuz(open(os.path.join(KLASOR, ad), encoding="utf-8").read())
+            for m in re.finditer(r"function public\.fps_sil\(p_cihaz uuid\).*?\$\$(.*?)\$\$", metin, re.S):
+                tanimli.append(ad)
+                silinen = re.findall(r"delete from public\.(\w+) where cihaz = p_cihaz;", m.group(1))
+                self.assertEqual(sorted(silinen), ["fps_bildirimleri", "oyun_istekleri", "tahmin_oylari"], ad)
+        self.assertEqual(tanimli, ["kurulum.sql", "guncelleme_v3_v4_ve_koruma.sql"])
+
+
 class GunlukTetik(unittest.TestCase):
     """gunluk_tetik.sql'in davranışı gerçek Postgres'te sınanır: sunucu/gunluk_tetik_test.ts (deno). Burada metin kuralları."""
 
