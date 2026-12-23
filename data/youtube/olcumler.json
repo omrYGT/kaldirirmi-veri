@@ -3355,11 +3355,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   193,
-   313
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 138.0,
+  "ornek_fark": 0.043,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "4YBF8nKKn5k",
@@ -5479,7 +5479,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "not": "ayar sırası tutarsız"
+  "not": "ayar sırası tutarsız",
+  "kesit": [
+   217,
+   337
+  ]
  },
  {
   "video": "7G-qMb031tk",
@@ -14549,6 +14553,64 @@
   "durum": "otomatik",
   "tarih": "2026-12-20",
   "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "video": "L5hOFeSlQaE",
+  "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "bas": 720,
+  "oyun_id": 1091500,
+  "gpu": "RTX 4070 Ti",
+  "cpu": "Intel Core i5-13600K",
+  "ram": 32,
+  "cozunurluk": 1080,
+  "ayar": "yuksek",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 140.0,
+  "low1": null,
+  "okuma": 7,
+  "yayilim": 0.08,
+  "durum": "otomatik",
+  "tarih": "2026-12-23",
+  "model": "gemini-3.5-flash-lite",
+  "ornek": "bekliyor",
+  "kesit": [
+   725,
+   755
+  ]
+ },
+ {
+  "video": "L5hOFeSlQaE",
+  "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "bas": 1385,
+  "oyun_id": 1091500,
+  "gpu": "RTX 4070 Ti",
+  "cpu": "Intel Core i5-13600K",
+  "ram": 32,
+  "cozunurluk": 1080,
+  "ayar": "ultra",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 127.0,
+  "low1": 78.0,
+  "okuma": 7,
+  "yayilim": 0.2,
+  "durum": "otomatik",
+  "tarih": "2026-12-23",
+  "model": "gemini-3.5-flash-lite",
+  "ornek": "bekliyor",
+  "kesit": [
+   1390,
+   1429
+  ]
  },
  {
   "video": "L7DqtB-ZOkc",
