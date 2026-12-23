@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 9,
-  "tarih": "2026-12-22"
+  "sayi": 4,
+  "tarih": "2026-12-23"
  },
  "oyunlar": {
   "-1": {
@@ -745,6 +745,22 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "1172710": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Dune: Awakening",
+   "tarih": "2026-12-23"
+  },
   "1173510": {
    "bulundu": false,
    "tarih": "2026-12-08"
@@ -1240,9 +1256,27 @@
    "sayfa": "Outcore: Desktop Adventure",
    "tarih": "2026-12-07"
   },
+  "1276390": {
+   "bulundu": true,
+   "sayfa": "Bloons TD Battles 2",
+   "tarih": "2026-12-23"
+  },
   "1282100": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1282270": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "xess"
+   ],
+   "sayfa": "Strinova",
+   "tarih": "2026-12-23"
   },
   "1282730": {
    "bulundu": true,
@@ -1959,6 +1993,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Six Days in Fallujah",
    "tarih": "2026-12-07"
+  },
+  "1549250": {
+   "bulundu": false,
+   "tarih": "2026-12-23"
   },
   "1549970": {
    "bulundu": true,

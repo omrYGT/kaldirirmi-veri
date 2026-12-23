@@ -1,7 +1,187 @@
 {
  "sema": 1,
- "tarih": "2026-12-22",
+ "tarih": "2026-12-23",
  "haberler": [
+  {
+   "id": "steam-1852363463753796",
+   "tur": "oyun",
+   "baslik": "1.1.33502 Sürümündeki Güncelleme Yayında",
+   "ozet": "Güncelleme Notları: En zayıf iğneyle Dreadclaw ile savaşırken sağlık ölçeği sorunu düzeltildi. Plasmalax arenasının sağ tarafındaki duvara nadiren sıkışılma sorunu düzeltildi. Witch’in yere çarpma etkisinin belirli durumlarda…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753796",
+   "tarih": 1797998215,
+   "kaynak": "Hollow Knight: Silksong",
+   "oyunId": 1030300,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/7983574d464e6559ac7e24275727f73a8bcca1f3/header.jpg?t=1776125736",
+   "diller": {
+    "en": {
+     "baslik": "Patch Version 1.1.33502 Now Live",
+     "ozet": "Patch Notes Fixed health scaling on Dreadclaw when fought with weakest needle. Fixed rare chance of getting stuck in Plasmalax arena’s right-side wall. Fixed Witch down bounce not recoiling as intended against certain…"
+    },
+    "tr": {
+     "baslik": "1.1.33502 Sürümündeki Güncelleme Yayında",
+     "ozet": "Güncelleme Notları: En zayıf iğneyle Dreadclaw ile savaşırken sağlık ölçeği sorunu düzeltildi. Plasmalax arenasının sağ tarafındaki duvara nadiren sıkışılma sorunu düzeltildi. Witch’in yere çarpma etkisinin belirli durumlarda…"
+    },
+    "es": {
+     "baslik": "Ya está disponible la versión 1.1.33502 del parche",
+     "ozet": "Notas del parche: Se ha corregido el escalado de salud de Dreadclaw cuando se lucha contra él con la aguja más débil. Se ha corregido la posibilidad, aunque poco frecuente, de quedarse atascado en la pared del lado derecho de la arena de Plasmalax. Se ha corregido que el rebote hacia abajo de Witch no produjera el retroceso previsto contra ciertos…"
+    },
+    "pt": {
+     "baslik": "A versão 1.1.33502 da atualização já está disponível",
+     "ozet": "Notas da atualização: Corrigimos o escalonamento de vida do Dreadclaw quando enfrentado com a agulha mais fraca. Corrigimos a rara possibilidade de o jogador ficar preso na parede do lado direito da arena do Plasmalax. Corrigimos o problema em que o ricochete para baixo da Witch não recuava como deveria contra certos…"
+    },
+    "de": {
+     "baslik": "Patch-Version 1.1.33502 ist jetzt verfügbar",
+     "ozet": "Patch-Hinweise: Die Gesundheitsskalierung bei „Dreadclaw“ wurde korrigiert, wenn mit der schwächsten Nadel gekämpft wird. Ein seltener Fehler, bei dem man in der rechten Wand der Plasmalax-Arena stecken bleiben konnte, wurde behoben. Der Rückprall von „Witch“ wurde korrigiert, sodass er nun wie vorgesehen gegen bestimmte…"
+    },
+    "fr": {
+     "baslik": "La mise à jour 1.1.33502 est désormais disponible",
+     "ozet": "Notes de mise à jour : correction de l'échelle de santé de Dreadclaw lorsqu'il est combattu avec l'aiguille la plus faible. Correction d'un bug rare pouvant entraîner le blocage du personnage dans le mur droit de l'arène de Plasmalax. Correction du rebond vers le bas de la sorcière qui ne provoquait pas le recul escompté contre certains…"
+    },
+    "ru": {
+     "baslik": "Выпущена версия патча 1.1.33502",
+     "ozet": "Изменения в обновлении: Исправлено масштабирование здоровья Дредклоу при сражении с использованием самой слабой иглы. Исправлена редкая ошибка, из-за которой персонаж мог застрять в правой стене арены Плазмалакс. Исправлена ошибка, из-за которой отскок от «Ведьмы» не давал ожидаемого отталкивания при столкновении с некоторыми…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463753495",
+   "tur": "oyun",
+   "baslik": "Resident Evil Requiem’in ek hikayesini ve Anniversary Edition sürümünü ön sipariş verin!",
+   "ozet": "Resident Evil Requiem’in uzun zamandır beklenen ek hikayesi “Echoes of Spencer” ve zengin içeriğe sahip Anniversary Edition’ın her ikisi de 19 Mart 2027’de piyasaya çıkacak! Ön siparişler başladı! Ana oyuna zaten sahipseniz, ön sipariş verin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753495",
+   "tarih": 1797989908,
+   "kaynak": "Resident Evil Requiem",
+   "oyunId": 3764200,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45649667/f816095e95863cb039451d3d470f3648b5972f9d.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Pre-order Resident Evil Requiem's additional story and Anniversary Edition!",
+     "ozet": "Resident Evil Requiem's long-awaited additional story, Echoes of Spencer, and the content-packed Anniversary Edition are both scheduled to launch on March 19, 2027! Pre-orders are now open! Already own the base game? Pre-order…"
+    },
+    "tr": {
+     "baslik": "Resident Evil Requiem’in ek hikayesini ve Anniversary Edition sürümünü ön sipariş verin!",
+     "ozet": "Resident Evil Requiem’in uzun zamandır beklenen ek hikayesi “Echoes of Spencer” ve zengin içeriğe sahip Anniversary Edition’ın her ikisi de 19 Mart 2027’de piyasaya çıkacak! Ön siparişler başladı! Ana oyuna zaten sahipseniz, ön sipariş verin…"
+    },
+    "es": {
+     "baslik": "¡Reserva ya la historia adicional de Resident Evil Requiem y la Edición Aniversario!",
+     "ozet": "¡La tan esperada historia adicional de Resident Evil Requiem, «Echoes of Spencer», y la «Anniversary Edition», repleta de contenido, saldrán a la venta el 19 de marzo de 2027! ¡Ya se pueden hacer reservas! ¿Ya tienes el juego básico? Reserva…"
+    },
+    "pt": {
+     "baslik": "Faça a pré-venda da história adicional de Resident Evil Requiem e da Edição de Aniversário!",
+     "ozet": "A tão esperada história adicional de Resident Evil Requiem, “Echoes of Spencer”, e a Anniversary Edition, repleta de conteúdo, têm lançamento previsto para 19 de março de 2027! As pré-vendas já estão abertas! Já tem o jogo base? Faça a pré-venda…"
+    },
+    "de": {
+     "baslik": "Sichern Sie sich die Zusatzgeschichte zu „Resident Evil Requiem“ und die Anniversary Edition schon jetzt vor!",
+     "ozet": "Die lang erwartete Zusatzgeschichte zu „Resident Evil Requiem“, „Echoes of Spencer“, sowie die mit zahlreichen Inhalten gespickte Anniversary Edition sollen beide am 19. März 2027 erscheinen! Vorbestellungen sind ab sofort möglich! Besitzt ihr das Basisspiel bereits? Dann bestellt vor…"
+    },
+    "fr": {
+     "baslik": "Précommandez l'histoire supplémentaire de Resident Evil Requiem et l'édition anniversaire !",
+     "ozet": "L'histoire supplémentaire tant attendue de Resident Evil Requiem, « Echoes of Spencer », ainsi que l'Anniversary Edition, riche en contenu, sont toutes deux prévues pour le 19 mars 2027 ! Les précommandes sont désormais ouvertes ! Vous possédez déjà le jeu de base ? Précommandez…"
+    },
+    "ru": {
+     "baslik": "Оформите предзаказ на дополнительную сюжетную линию к игре «Resident Evil: Requiem» и юбилейное издание!",
+     "ozet": "Долгожданное дополнение к игре «Resident Evil Requiem» под названием «Echoes of Spencer», а также насыщенная контентом версия Anniversary Edition выйдут 19 марта 2027 года! Предзаказ уже открыт! У вас уже есть базовая версия игры? Оформите предзаказ…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463753483",
+   "tur": "oyun",
+   "baslik": "1.0.6 Güncellemesi Yama Notları",
+   "ozet": "- Fizik sisteminin kararlılığı iyileştirildi; böylece oyunun duraklatılmasının kaldırılması sonucunda teknenizin rastgele ve büyük bir kuvvetle fırlatılmasına neden olabilen bazı durumlar giderildi - Oyunun kaydetme işleminin başarısız olduğu bazı durumlar giderildi - Bağlama halatlarıyla ilgili bir hata giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753483",
+   "tarih": 1797989549,
+   "kaynak": "Sailwind",
+   "oyunId": 1764530,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
+   "diller": {
+    "en": {
+     "baslik": "Update 1.0.6 Patch Notes",
+     "ozet": "- improved physics stability to fix some cases where unpausing the game could result in your boat being launched randomly with great force - fixed some cases where the game would fail to save - fixed a bug where mooring ropes…"
+    },
+    "tr": {
+     "baslik": "1.0.6 Güncellemesi Yama Notları",
+     "ozet": "- Fizik sisteminin kararlılığı iyileştirildi; böylece oyunun duraklatılmasının kaldırılması sonucunda teknenizin rastgele ve büyük bir kuvvetle fırlatılmasına neden olabilen bazı durumlar giderildi - Oyunun kaydetme işleminin başarısız olduğu bazı durumlar giderildi - Bağlama halatlarıyla ilgili bir hata giderildi…"
+    },
+    "es": {
+     "baslik": "Notas del parche de la actualización 1.0.6",
+     "ozet": "- Se ha mejorado la estabilidad de la física para solucionar algunos casos en los que, al reanudar el juego, el barco podía salir disparado aleatoriamente con gran fuerza. - Se han solucionado algunos casos en los que el juego no guardaba correctamente. - Se ha corregido un error por el que las amarras…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização 1.0.6",
+     "ozet": "- melhoramos a estabilidade da física para corrigir alguns casos em que, ao retomar o jogo, o barco poderia ser lançado aleatoriamente com grande força - corrigimos alguns casos em que o jogo não conseguia salvar - corrigimos um bug em que as cordas de amarração…"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise zum Update 1.0.6",
+     "ozet": "- Die Stabilität der Physik wurde verbessert, um einige Fälle zu beheben, in denen das Spiel nach dem Fortsetzen dazu führen konnte, dass dein Boot willkürlich mit großer Wucht abgeschleudert wurde. - Es wurden einige Fälle behoben, in denen das Spiel nicht gespeichert wurde. - Ein Fehler wurde behoben, bei dem Festmacherleinen…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour 1.0.6",
+     "ozet": "- amélioration de la stabilité des physiques afin de corriger certains cas où la reprise du jeu pouvait entraîner le lancement aléatoire de votre bateau avec une grande force - correction de certains cas où le jeu ne parvenait pas à enregistrer - correction d'un bug concernant les cordes d'amarrage…"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении 1.0.6",
+     "ozet": "- повышена стабильность физики, что позволило устранить некоторые случаи, когда при возобновлении игры лодка могла неожиданно отскочить с большой силой; - устранены некоторые случаи, когда игра не сохраняла прогресс; - исправлена ошибка, из-за которой швартовые тросы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463753330",
+   "tur": "oyun",
+   "baslik": "Apex Legends™ Yıl Sonu İndirimi",
+   "ozet": "22 Aralık – 5 Ocak tarihleri arasında, paketlerde ve daha fazlasında sınırlı süreli indirimlerden yararlanın. Apex Paketleri (tüm bölgelerde mevcut değildir) ve Loba “Foxy Fatale” için Efsanevi görünümlerin de dahil olduğu paketleri içeren Yıl Sonu İndirimi’ne göz atın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753330",
+   "tarih": 1797985499,
+   "kaynak": "Apex Legends",
+   "oyunId": 1172470,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/38098458/d9b69cc672764a5809499b70cf560ec59d1bf5bb.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Apex Legends™ End of Year Sale",
+     "ozet": "From December 22 - January 5, enjoy limited-time discounts on bundles and more. Check out the End of Year Sale for Apex Packs (not available in all territories) and Bundles including Legendary skins for Loba “Foxy Fatale,”…"
+    },
+    "tr": {
+     "baslik": "Apex Legends™ Yıl Sonu İndirimi",
+     "ozet": "22 Aralık – 5 Ocak tarihleri arasında, paketlerde ve daha fazlasında sınırlı süreli indirimlerden yararlanın. Apex Paketleri (tüm bölgelerde mevcut değildir) ve Loba “Foxy Fatale” için Efsanevi görünümlerin de dahil olduğu paketleri içeren Yıl Sonu İndirimi’ne göz atın…"
+    },
+    "es": {
+     "baslik": "Rebajas de fin de año de Apex Legends™",
+     "ozet": "Del 22 de diciembre al 5 de enero, disfruta de descuentos por tiempo limitado en paquetes y mucho más. Echa un vistazo a las rebajas de fin de año para los paquetes de Apex (no disponibles en todos los territorios) y los paquetes que incluyen aspectos legendarios para Loba «Foxy Fatale»,…"
+    },
+    "pt": {
+     "baslik": "Promoção de Fim de Ano do Apex Legends™",
+     "ozet": "De 22 de dezembro a 5 de janeiro, aproveite descontos por tempo limitado em pacotes e muito mais. Confira a Promoção de Fim de Ano dos Pacotes Apex (não disponível em todas as regiões) e dos pacotes que incluem skins lendárias para Loba “Foxy Fatale”,…"
+    },
+    "de": {
+     "baslik": "Apex Legends™ Jahresend-Sale",
+     "ozet": "Vom 22. Dezember bis zum 5. Januar gibt es zeitlich begrenzte Rabatte auf Bundles und mehr. Schaut euch den Jahresend-Sale an, bei dem ihr Apex-Packs (nicht in allen Regionen verfügbar) und Bundles mit legendären Skins für Loba „Foxy Fatale“ …"
+    },
+    "fr": {
+     "baslik": "Soldes de fin d'année Apex Legends™",
+     "ozet": "Du 22 décembre au 5 janvier, profitez de réductions à durée limitée sur les packs et bien plus encore. Découvrez les soldes de fin d'année sur les packs Apex (non disponibles dans tous les pays) et les packs comprenant notamment des skins légendaires pour Loba « Foxy Fatale »,…"
+    },
+    "ru": {
+     "baslik": "Распродажа в честь окончания года в Apex Legends™",
+     "ozet": "С 22 декабря по 5 января воспользуйтесь ограниченными по времени скидками на наборы и многое другое. Не пропустите новогоднюю распродажу наборов «Apex Packs» (доступно не во всех регионах) и наборов, включающих легендарные скины для Лобы «Foxy Fatale»,…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463752582",
    "tur": "oyun",
@@ -1572,6 +1752,51 @@
    "ceviri": true
   },
   {
+   "id": "steam-1852363463736583",
+   "tur": "oyun",
+   "baslik": "V1.1.7 Güncelleme Notları",
+   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.7 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463736583",
+   "tarih": 1797591856,
+   "kaynak": "Legend of Defenders",
+   "oyunId": 4740930,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4740930/4750650c77b00fab7a7393fac34d624e01e0de41/header.jpg?t=1795574269",
+   "diller": {
+    "en": {
+     "baslik": "V1.1.7 Update Notes",
+     "ozet": "Greetings, Castle Lords! Thank you so much for your love and support for Legend of Defenders! The V1.1.7 update is now live, bringing new content, quality-of-life improvements, and bug fixes. Thank you for all your feedback and…"
+    },
+    "tr": {
+     "baslik": "V1.1.7 Güncelleme Notları",
+     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.7 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización V1.1.7",
+     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias por vuestro cariño y apoyo a Legend of Defenders! Ya está disponible la actualización V1.1.7, que incluye nuevo contenido, mejoras en la experiencia de juego y correcciones de errores. Gracias por todos vuestros comentarios y…"
+    },
+    "pt": {
+     "baslik": "Notas de atualização da versão 1.1.7",
+     "ozet": "Saudações, Senhores do Castelo! Muito obrigado pelo carinho e apoio a Legend of Defenders! A atualização V1.1.7 já está disponível, trazendo novos conteúdos, melhorias de usabilidade e correções de bugs. Agradecemos por todos os comentários e…"
+    },
+    "de": {
+     "baslik": "Versionshinweise zu V1.1.7",
+     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.7 ist nun verfügbar und bringt neue Inhalte, Verbesserungen der Benutzerfreundlichkeit sowie Fehlerbehebungen mit sich. Vielen Dank für all euer Feedback und…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de la version 1.1.7",
+     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci pour votre soutien et votre passion pour Legend of Defenders ! La mise à jour V1.1.7 est désormais disponible. Elle apporte du nouveau contenu, des améliorations de confort de jeu et des corrections de bugs. Merci pour tous vos commentaires et…"
+    },
+    "ru": {
+     "baslik": "Примечания к обновлению V1.1.7",
+     "ozet": "Привет, владельцы замков! Огромное спасибо за вашу любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.7 уже доступно — в нем вас ждут новый контент, улучшения удобства игры и исправления ошибок. Спасибо за все ваши отзывы и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463736397",
    "tur": "oyun",
    "baslik": "2026 Steam Ödülleri'nde Phantom Blade Zero'ya oy verin",
@@ -1612,51 +1837,6 @@
     "ru": {
      "baslik": "Проголосуйте за «Phantom Blade Zero» в конкурсе Steam Awards 2026 года",
      "ozet": "Phantom Blade Zero вошла в число финалистов в двух номинациях премии The Steam Awards 2026! 🏆 «Игра года» 🏆 «Лучшая игра, в которую вы не умеете играть» Спасибо за каждую номинацию. Проголосуйте за нас в Steam до 2 января!"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463734707",
-   "tur": "oyun",
-   "baslik": "1.0.4 Güncellemesi Yama Notları",
-   "ozet": "- Düşük kare hızında uyuduktan sonra tekneden düşmenize neden olan bir hata düzeltildi",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734707",
-   "tarih": 1797558992,
-   "kaynak": "Sailwind",
-   "oyunId": 1764530,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
-   "diller": {
-    "en": {
-     "baslik": "Update 1.0.4 Patch Notes",
-     "ozet": "- fixed a bug causing you to fall out of your boat after sleeping with low framerate"
-    },
-    "tr": {
-     "baslik": "1.0.4 Güncellemesi Yama Notları",
-     "ozet": "- Düşük kare hızında uyuduktan sonra tekneden düşmenize neden olan bir hata düzeltildi"
-    },
-    "es": {
-     "baslik": "Notas del parche de la actualización 1.0.4",
-     "ozet": "- Se ha corregido un error que provocaba que te cayeras de la embarcación tras dormir cuando la tasa de fotogramas era baja."
-    },
-    "pt": {
-     "baslik": "Notas da atualização 1.0.4",
-     "ozet": "- corrigimos um bug que fazia com que você caísse do barco depois de dormir quando a taxa de quadros estava baixa"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise zum Update 1.0.4",
-     "ozet": "- Es wurde ein Fehler behoben, der dazu führte, dass man bei niedriger Bildwiederholrate nach dem Schlafen aus dem Boot fiel."
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour 1.0.4",
-     "ozet": "- correction d'un bug qui provoquait votre chute hors du bateau après avoir dormi lorsque le nombre d'images par seconde était faible"
-    },
-    "ru": {
-     "baslik": "Сведения об обновлении 1.0.4",
-     "ozet": "- исправлена ошибка, из-за которой вы выпадали из лодки после сна при низкой частоте смены кадров"
     }
    },
    "ceviri": true
@@ -2922,51 +3102,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463723110",
-   "tur": "oyun",
-   "baslik": "Apex Legends: Son Güncelleme 15 Aralık 2026",
-   "ozet": "✅DÜZELTİLDİ: - Sıralamalı eşleştirmenin geçici olarak kullanılamamasına neden olan bir sorun giderildi. - Yeni Kullanıcı akışındaki oyuncuların maçlara girmesini engelleyen bir sorun giderildi. - Oyuncuların bir… almasına neden olan bir sorun giderildi.",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723110",
-   "tarih": 1797396166,
-   "kaynak": "Apex Legends",
-   "oyunId": 1172470,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/4219c147f1e094297c726d537518babba7f3ae2d/header.jpg?t=1794958367",
-   "diller": {
-    "en": {
-     "baslik": "Apex Legends: Latest Update 12/15/2026",
-     "ozet": "✅FIXED: - Fixed an issue that caused Ranked matchmaking to be temporarily unavailable. - Fixed an issue that blocked players in the New User flow from entering matches. - Resolved an issue resulting in players receiving an…"
-    },
-    "tr": {
-     "baslik": "Apex Legends: Son Güncelleme 15 Aralık 2026",
-     "ozet": "✅DÜZELTİLDİ: - Sıralamalı eşleştirmenin geçici olarak kullanılamamasına neden olan bir sorun giderildi. - Yeni Kullanıcı akışındaki oyuncuların maçlara girmesini engelleyen bir sorun giderildi. - Oyuncuların bir… almasına neden olan bir sorun giderildi."
-    },
-    "es": {
-     "baslik": "Apex Legends: Última actualización, 15 de diciembre de 2026",
-     "ozet": "✅CORREGIDO: - Se ha corregido un problema que provocaba que el emparejamiento en partidas clasificatorias no estuviera disponible temporalmente. - Se ha corregido un problema que impedía a los jugadores del proceso de registro de nuevos usuarios acceder a las partidas. - Se ha resuelto un problema que provocaba que los jugadores recibieran un…"
-    },
-    "pt": {
-     "baslik": "Apex Legends: Última atualização em 15/12/2026",
-     "ozet": "✅CORRIGIDO: - Corrigimos um problema que fazia com que o matchmaking de partidas ranqueadas ficasse temporariamente indisponível. - Corrigimos um problema que impedia os jogadores no fluxo de novos usuários de entrarem nas partidas. - Resolvemos um problema que fazia com que os jogadores recebessem um…"
-    },
-    "de": {
-     "baslik": "Apex Legends: Neuestes Update vom 15.12.2026",
-     "ozet": "✅BEHOBEN: - Ein Problem wurde behoben, durch das das Matchmaking für Ranglistenspiele vorübergehend nicht verfügbar war. - Ein Problem wurde behoben, das Spieler im Ablauf für neue Nutzer daran hinderte, an Matches teilzunehmen. - Ein Problem wurde behoben, das dazu führte, dass Spieler eine…"
-    },
-    "fr": {
-     "baslik": "Apex Legends : dernière mise à jour du 15 décembre 2026",
-     "ozet": "✅CORRIGÉ : - Correction d'un problème qui rendait temporairement indisponible le matchmaking classé. - Correction d'un problème qui empêchait les joueurs suivant le parcours « Nouvel utilisateur » de rejoindre des parties. - Résolution d'un problème qui entraînait l'affichage d'un…"
-    },
-    "ru": {
-     "baslik": "Apex Legends: Последнее обновление от 15.12.2026",
-     "ozet": "✅ИСПРАВЛЕНО: - Исправлена проблема, из-за которой подбор игроков в рейтинговых матчах временно был недоступен. - Исправлена проблема, из-за которой игроки, проходящие процедуру регистрации, не могли присоединяться к матчам. - Устранена проблема, в результате которой игроки получали…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463722683",
    "tur": "oyun",
    "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
@@ -3372,6 +3507,51 @@
    "ceviri": true
   },
   {
+   "id": "steam-1851729137125814",
+   "tur": "oyun",
+   "baslik": "V1.1.6 Güncelleme Notları",
+   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.6 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137125814",
+   "tarih": 1797163644,
+   "kaynak": "Legend of Defenders",
+   "oyunId": 4740930,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4740930/4750650c77b00fab7a7393fac34d624e01e0de41/header.jpg?t=1795574269",
+   "diller": {
+    "en": {
+     "baslik": "V1.1.6 Update Notes",
+     "ozet": "Greetings, Castle Lords! Thank you so much for your love and support for Legend of Defenders! The V1.1.6 update is now live, bringing new content, quality-of-life improvements, and bug fixes. Thank you for all your feedback and…"
+    },
+    "tr": {
+     "baslik": "V1.1.6 Güncelleme Notları",
+     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.6 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización V1.1.6",
+     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias por vuestro cariño y apoyo a Legend of Defenders! Ya está disponible la actualización V1.1.6, que incluye nuevo contenido, mejoras en la experiencia de juego y correcciones de errores. Gracias por todos vuestros comentarios y…"
+    },
+    "pt": {
+     "baslik": "Notas de atualização da versão 1.1.6",
+     "ozet": "Saudações, Senhores do Castelo! Muito obrigado pelo carinho e apoio a Legend of Defenders! A atualização V1.1.6 já está disponível, trazendo novos conteúdos, melhorias de usabilidade e correções de bugs. Agradecemos por todos os seus comentários e…"
+    },
+    "de": {
+     "baslik": "Versionshinweise zu V1.1.6",
+     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.6 ist nun verfügbar und bringt neue Inhalte, Verbesserungen der Benutzerfreundlichkeit sowie Fehlerbehebungen mit sich. Vielen Dank für euer Feedback und…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de la version 1.1.6",
+     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci pour votre soutien et votre passion pour Legend of Defenders ! La mise à jour V1.1.6 est désormais disponible. Elle apporte du nouveau contenu, des améliorations de confort de jeu et des corrections de bugs. Merci pour tous vos commentaires et…"
+    },
+    "ru": {
+     "baslik": "Примечания к обновлению V1.1.6",
+     "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо за вашу любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.6 уже доступно — в нем вас ждут новые материалы, улучшения удобства игры и исправления ошибок. Спасибо за все ваши отзывы и…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137125385",
    "tur": "oyun",
    "baslik": "2027 PUBG Espor: Yeni Müsabakalar, Yeni Hikâyeler",
@@ -3549,51 +3729,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1851729137119766",
-   "tur": "oyun",
-   "baslik": "Hollow Knight: Silksong - Sea of Sorrow, Şimdi Satışta!",
-   "ozet": "Açık Denizlerde Bir Maceraya Atılın! Hollow Knight: Silksong - Sea of Sorrow, artık tüm oyuncular için mevcut! Bu ücretsiz içerik güncellemesinde, Pharloom’un uzun zamandır unutulmuş denizine doğru yolculuğa çıkın ve yepyeni bir maceraya dalın! Şunları arayın…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119766",
-   "tarih": 1797001396,
-   "kaynak": "Hollow Knight: Silksong",
-   "oyunId": 1030300,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/34523478/9cef97c77dfc5e75368562c4c25333922512e37e.png",
-   "diller": {
-    "en": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, Available Now!",
-     "ozet": "Embark on a High-Seas Adventure! Hollow Knight: Silksong - Sea of Sorrow, is available now for all players! In this free content update, journey to Pharloom's long-forgotten sea and plunge into a whole new adventure! Search for…"
-    },
-    "tr": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, Şimdi Satışta!",
-     "ozet": "Açık Denizlerde Bir Maceraya Atılın! Hollow Knight: Silksong - Sea of Sorrow, artık tüm oyuncular için mevcut! Bu ücretsiz içerik güncellemesinde, Pharloom’un uzun zamandır unutulmuş denizine doğru yolculuğa çıkın ve yepyeni bir maceraya dalın! Şunları arayın…"
-    },
-    "es": {
-     "baslik": "Hollow Knight: Silksong - Sea of Sorrow, ¡ya a la venta!",
-     "ozet": "¡Embárcate en una aventura en alta mar! «Hollow Knight: Silksong - Sea of Sorrow» ya está disponible para todos los jugadores. En esta actualización de contenido gratuita, viaja al mar olvidado de Pharloom y sumérgete en una aventura totalmente nueva. Busca…"
-    },
-    "pt": {
-     "baslik": "Hollow Knight: Silksong – Sea of Sorrow, já disponível!",
-     "ozet": "Embarque em uma aventura em alto mar! Hollow Knight: Silksong – Sea of Sorrow já está disponível para todos os jogadores! Nesta atualização de conteúdo gratuita, viaje até o mar há muito esquecido de Pharloom e mergulhe em uma aventura totalmente nova! Procure por…"
-    },
-    "de": {
-     "baslik": "Hollow Knight: Silksong – Sea of Sorrow, jetzt erhältlich!",
-     "ozet": "Begeben Sie sich auf ein Abenteuer auf hoher See! „Hollow Knight: Silksong – Sea of Sorrow“ ist ab sofort für alle Spieler verfügbar! Begeben Sie sich in diesem kostenlosen Inhaltsupdate auf eine Reise zu Pharlooms längst vergessenem Meer und tauchen Sie ein in ein ganz neues Abenteuer! Begeben Sie sich auf die Suche nach…"
-    },
-    "fr": {
-     "baslik": "Hollow Knight : Silksong - Sea of Sorrow, disponible dès maintenant !",
-     "ozet": "Lancez-vous dans une aventure en haute mer ! « Hollow Knight : Silksong – Sea of Sorrow » est désormais disponible pour tous les joueurs ! Dans cette mise à jour gratuite, partez à la découverte de la mer depuis longtemps oubliée de Pharloom et plongez dans une toute nouvelle aventure ! Partez à la recherche de…"
-    },
-    "ru": {
-     "baslik": "Hollow Knight: Silksong — «Море скорби» — уже в продаже!",
-     "ozet": "Отправляйтесь в приключение в открытом море! «Hollow Knight: Silksong — Sea of Sorrow» уже доступно для всех игроков! В этом бесплатном обновлении отправляйтесь в давно забытое море Фарлума и окунитесь в совершенно новое приключение! Отправляйтесь на поиски…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1851729137119282",
    "tur": "oyun",
    "baslik": "Junker Güncellemesi: Stoklar Yenilendi ve Yeniden Hazırlandı",
@@ -3634,51 +3769,6 @@
     "ru": {
      "baslik": "Новости от Junker: товары поступили в продажу и ассортимент пополнился",
      "ozet": "Обновление «Junker» уже доступно! Это наше первое крупное бесплатное обновление контента с момента выхода «Probably Stolen». Вас ждут новый стартовый сценарий, создание боеприпасов, новые машины, новое оружие, новые перки, настраиваемый уровень сложности и длинный список…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137117950",
-   "tur": "oyun",
-   "baslik": "Ek hikâye içeriği ve Yıldönümü Sürümü 19 Mart 2027’de yayınlanacak!",
-   "ozet": "Uzun zamandır beklenen ek hikâye “Echoes of Spencer”, 19 Mart 2027’de Resident Evil Requiem’e geliyor! Hound Wolf Squad’ın genç bir üyesi olan Canine’in hayatta kalma mücadelesini ve ana hikâyeye giden olayları takip edin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137117950",
-   "tarih": 1796970306,
-   "kaynak": "Resident Evil Requiem",
-   "oyunId": 3764200,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45649667/5ef420f43116291bae49a52ab54e443a8aafa5ef.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Additional story content and Anniversary Edition will launch on Mar 19, 2027!",
-     "ozet": "The long-awaited additional story 'Echoes of Spencer' will be coming to Resident Evil Requiem on March 19, 2027! Follow the survival story of Canine, a young member of the Hound Wolf Squad, and the events that lead up to the main…"
-    },
-    "tr": {
-     "baslik": "Ek hikâye içeriği ve Yıldönümü Sürümü 19 Mart 2027’de yayınlanacak!",
-     "ozet": "Uzun zamandır beklenen ek hikâye “Echoes of Spencer”, 19 Mart 2027’de Resident Evil Requiem’e geliyor! Hound Wolf Squad’ın genç bir üyesi olan Canine’in hayatta kalma mücadelesini ve ana hikâyeye giden olayları takip edin…"
-    },
-    "es": {
-     "baslik": "¡El contenido adicional de la historia y la Edición Aniversario saldrán a la venta el 19 de marzo de 2027!",
-     "ozet": "¡La tan esperada historia adicional «Echoes of Spencer» llegará a Resident Evil Requiem el 19 de marzo de 2027! Sigue la historia de supervivencia de Canine, un joven miembro del escuadrón Hound Wolf, y los acontecimientos que conducen a la trama principal…"
-    },
-    "pt": {
-     "baslik": "Conteúdo adicional da história e a Edição de Aniversário serão lançados em 19 de março de 2027!",
-     "ozet": "A tão esperada história adicional “Echoes of Spencer” chegará ao Resident Evil Requiem em 19 de março de 2027! Acompanhe a história de sobrevivência de Canine, um jovem membro do Esquadrão Hound Wolf, e os eventos que antecedem a história principal…"
-    },
-    "de": {
-     "baslik": "Am 19. März 2027 erscheinen zusätzliche Story-Inhalte und die Jubiläumsausgabe!",
-     "ozet": "Die lang erwartete Zusatzgeschichte „Echoes of Spencer“ erscheint am 19. März 2027 in Resident Evil Requiem! Verfolge die Überlebensgeschichte von Canine, einem jungen Mitglied der Hound Wolf Squad, und die Ereignisse, die zum Haupt…"
-    },
-    "fr": {
-     "baslik": "Du contenu supplémentaire pour l'histoire et l'édition anniversaire seront disponibles le 19 mars 2027 !",
-     "ozet": "L'histoire supplémentaire tant attendue, « Echoes of Spencer », sera disponible dans Resident Evil Requiem le 19 mars 2027 ! Suivez l'histoire de survie de Canine, un jeune membre de l'escouade Hound Wolf, et les événements qui ont mené à l'intrigue principale…"
-    },
-    "ru": {
-     "baslik": "Дополнительный сюжетный контент и юбилейное издание появятся 19 марта 2027 года!",
-     "ozet": "Долгожданная дополнительная история «Эхо Спенсера» появится в игре Resident Evil Requiem 19 марта 2027 года! Следите за историей выживания Кайна, молодого члена отряда «Хаунд-Волф», и за событиями, которые привели к основной…"
     }
    },
    "ceviri": true

@@ -4197,5 +4197,171 @@
   "pop": 8.621,
   "eklenme": "2026-12-22",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1276390,
+  "ad": "Bloons TD Battles 2",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "30 Nov, 2021",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1276390/ecac662d1249f677cfd4c947015c276039f24e46/header.jpg?t=1774011972",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 (64bit)\nProcessor: 1.5Ghz or better (x86-64)\nMemory: 2048 MB RAM\nGraphics: OpenGL 3.3 compatible, ATI, Nvidia or Intel HD 4000\nStorage: 1536 MB available space\nSound Card: Windows compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64bit)",
+     "islemci": "1.5Ghz or better (x86-64)",
+     "ram": "2048 MB RAM",
+     "ekran_karti": "OpenGL 3.3 compatible, ATI, Nvidia or Intel HD 4000",
+     "depolama": "1536 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 (64bit)\nProcessor: 2Ghz or better (x86-64)\nMemory: 4096 MB RAM\nGraphics: OpenGL 3.3 compatible, ATI or Nvidia\nStorage: 1536 MB available space\nSound Card: Windows compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64bit)",
+     "islemci": "2Ghz or better (x86-64)",
+     "ram": "4096 MB RAM",
+     "ekran_karti": "OpenGL 3.3 compatible, ATI or Nvidia",
+     "depolama": "1536 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-23",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1282270,
+  "ad": "Strinova",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Massively Multiplayer",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "21 Nov, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282270/e585ce95e0326a6ef1ae8c7e48017fe2b62ad1bf/header.jpg?t=1797842968",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7/8/10/11 64bit\nProcessor: Intel Core i3-4170\nMemory: 4 GB RAM\nGraphics: Nvidia GeForce GT 730, AMD R7 240\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 55 GB available space\nSound Card: DirectX 11 sound device",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10/11 64bit",
+     "islemci": "Intel Core i3-4170",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia GeForce GT 730, AMD R7 240",
+     "directx": "Version 11",
+     "depolama": "55 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7/8/10/11 64bit\nProcessor: Intel Core i5-7400\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 1050Ti,AMD Radeon R7 370\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 55 GB available space\nSound Card: DirectX 11 sound device",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10/11 64bit",
+     "islemci": "Intel Core i5-7400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 1050Ti,AMD Radeon R7 370",
+     "directx": "Version 11",
+     "depolama": "55 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-23",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1549250,
+  "ad": "UNDECEMBER: The Farside",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "11 Oct, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1549250/e11d9acd35ad263506649d9c537a5c62a5b7fa61/header_alt_assets_8.jpg?t=1794385124",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit\nProcessor: intel Core i5-4430 or AMD FX-6300\nMemory: 8 GB RAM\nGraphics: nVidia GeForce GTX 960 2GB or AMD Radeon R7 370 2GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "intel Core i5-4430 or AMD FX-6300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 960 2GB or AMD Radeon R7 370 2GB",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64-bit\nProcessor: intel Core i5-6600k or AMD Ryzen5 1600\nMemory: 16 GB RAM\nGraphics: nVidia GeForce GTX 1060 3GB or AMD Radeon RX 580 4GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "intel Core i5-6600k or AMD Ryzen5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 1060 3GB or AMD Radeon RX 580 4GB",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-23",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1172710,
+  "ad": "Dune: Awakening",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "cikis_tarihi": "10 Jun, 2025",
+  "yakinda": false,
+  "inceleme": 70426,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172710/c74fb3793fe59a5f11f71aeb3776c20875c8f1a5/header.jpg?t=1797868535",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit (or newer)\nProcessor: Intel Core i5-7400 / AMD Ryzen 3 1200\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 (6 GB) / AMD Radeon 5600XT (6 GB)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 60 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit (or newer)",
+     "islemci": "Intel Core i5-7400 / AMD Ryzen 3 1200",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 (6 GB) / AMD Radeon 5600XT (6 GB)",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit (or newer)\nProcessor: Intel Core i7-10700K / AMD Ryzen 5 2600X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 3070 (8 GB) / AMD Radeon 6700XT (12 GB)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 75 GB available space\nAdditional Notes: NVMe required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit (or newer)",
+     "islemci": "Intel Core i7-10700K / AMD Ryzen 5 2600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3070 (8 GB) / AMD Radeon 6700XT (12 GB)",
+     "directx": "Version 12",
+     "depolama": "75 GB available space"
+    }
+   }
+  },
+  "pop": 15.941,
+  "eklenme": "2026-12-23",
+  "kaynak": "gunluk"
  }
 ]
