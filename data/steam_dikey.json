@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 5,
+  "sayi": 6,
   "tarih": "2026-12-23"
  },
  "oyunlar": {
@@ -2328,6 +2328,11 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2142790/382c0b0cca3c106195c81eb9e04097175b7e8af7/library_600x900.jpg?t=1797637383",
    "steam": "farkli",
    "tarih": "2026-12-19"
+  },
+  "2144220": {
+   "dikey": null,
+   "steam": "varsayilan",
+   "tarih": "2026-12-23"
   },
   "214490": {
    "dikey": null,

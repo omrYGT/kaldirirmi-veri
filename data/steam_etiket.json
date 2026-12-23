@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 7,
+  "sayi": 8,
   "tarih": "2026-12-23"
  },
  "oyunlar": {
@@ -11360,6 +11360,31 @@
     "Mining"
    ],
    "tarih": "2026-12-14"
+  },
+  "2144220": {
+   "etiket": [
+    "Early Access",
+    "Card Battler",
+    "Turn-Based Tactics",
+    "Card Game",
+    "Rogue-like",
+    "Roguelike Deckbuilder",
+    "Female Protagonist",
+    "RPG",
+    "Strategy",
+    "2D",
+    "Cute",
+    "Top-Down",
+    "Deckbuilding",
+    "Procedural Generation",
+    "Anime",
+    "Pixel Graphics",
+    "Fantasy",
+    "Adventure",
+    "Grid-Based Movement",
+    "Singleplayer"
+   ],
+   "tarih": "2026-12-23"
   },
   "214490": {
    "etiket": [
