@@ -3528,11 +3528,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   62,
-   182
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 80.0,
+  "ornek_fark": 0.087,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "4dxctkBUOAg",
@@ -3557,11 +3557,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   1324,
-   1369
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 61.0,
+  "ornek_fark": 0.016,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "4eC52E5BGF4",
@@ -4756,11 +4756,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   57,
-   177
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 77.0,
+  "ornek_fark": 0.039,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "6Zmkd-nK2SA",
@@ -6462,11 +6462,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   41,
-   161
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 43.0,
+  "ornek_fark": 0.023,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "8ddy2c5hbq4",
@@ -6491,11 +6491,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   557,
-   677
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 48.0,
+  "ornek_fark": 0.042,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "8ddy2c5hbq4",
@@ -6520,11 +6520,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   1161,
-   1281
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 56.0,
+  "ornek_fark": 0.089,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "8ddy2c5hbq4",
@@ -6549,11 +6549,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   1446,
-   1566
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 60.0,
+  "ornek_fark": 0.017,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "8hWkLRT4UF0",
@@ -7365,11 +7365,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   43,
-   163
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 144.0,
+  "ornek_fark": 0.014,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "9UG7A9gNhS4",
@@ -7810,11 +7810,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   186,
-   267
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 123.0,
+  "ornek_fark": 0.049,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "AJRvqzxIEVA",
@@ -8938,11 +8938,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-23",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   36,
-   143
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 161.0,
+  "ornek_fark": 0.075,
+  "ornek_tarih": "2026-12-23"
  },
  {
   "video": "Bs4p2xnVG0o",
