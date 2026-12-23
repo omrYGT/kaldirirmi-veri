@@ -3,6 +3,96 @@
  "tarih": "2026-12-23",
  "haberler": [
   {
+   "id": "steam-1852363463756992",
+   "tur": "oyun",
+   "baslik": "3.26.3.17 Güncelleme Notları",
+   "ozet": "Server.Disable_ICE ayarıyla sunucunun ICE aktarımından çıkmasına izin verilmesi sorunu düzeltildi. (Teşekkürler RBMKBlaze, Jdance, So_er!) MythicalEffectController bileşenini kullanan potansiyel bir güvenlik açığı. (Teşekkürler SomeAussieGamer!) Hatırlatmak isteriz ki, lütfen…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463756992",
+   "tarih": 1798060384,
+   "kaynak": "Unturned",
+   "oyunId": 304930,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304930/161ec2d6ace8a03afdb7a423510ff8f7d8b301ba/header.jpg?t=1783436894",
+   "diller": {
+    "en": {
+     "baslik": "3.26.3.17 Patch Notes",
+     "ozet": "Fixed Allow server to opt-out of ICE transport with Server.Disable_ICE setting. (Thanks RBMKBlaze, Jdance, So_er!) Potential exploit using MythicalEffectController component. (Thanks SomeAussieGamer!) As a reminder, please use…"
+    },
+    "tr": {
+     "baslik": "3.26.3.17 Güncelleme Notları",
+     "ozet": "Server.Disable_ICE ayarıyla sunucunun ICE aktarımından çıkmasına izin verilmesi sorunu düzeltildi. (Teşekkürler RBMKBlaze, Jdance, So_er!) MythicalEffectController bileşenini kullanan potansiyel bir güvenlik açığı. (Teşekkürler SomeAussieGamer!) Hatırlatmak isteriz ki, lütfen…"
+    },
+    "es": {
+     "baslik": "3.26.3.17 Notas de la actualización",
+     "ozet": "Se ha corregido el error que permitía al servidor desactivar el transporte ICE mediante la configuración Server.Disable_ICE. (¡Gracias, RBMKBlaze, Jdance y So_er!) Se ha detectado un posible fallo de seguridad en el componente MythicalEffectController. (¡Gracias, SomeAussieGamer!) A modo de recordatorio, por favor, utilizad…"
+    },
+    "pt": {
+     "baslik": "3.26.3.17 Notas da atualização",
+     "ozet": "Corrigido: agora é possível desativar o transporte ICE no servidor por meio da configuração Server.Disable_ICE. (Obrigado, RBMKBlaze, Jdance, So_er!) Possível vulnerabilidade envolvendo o componente MythicalEffectController. (Obrigado, SomeAussieGamer!) Lembramos que, por favor, utilizem…"
+    },
+    "de": {
+     "baslik": "3.26.3.17 Patch-Hinweise",
+     "ozet": "Es wurde ein Fehler behoben, durch den der Server den ICE-Transport mit der Einstellung „Server.Disable_ICE“ deaktivieren konnte. (Danke an RBMKBlaze, Jdance und So_er!) Mögliche Sicherheitslücke bei der Komponente „MythicalEffectController“. (Danke an SomeAussieGamer!) Zur Erinnerung: Bitte verwendet…"
+    },
+    "fr": {
+     "baslik": "3.26.3.17 Notes de mise à jour",
+     "ozet": "Correction : possibilité pour le serveur de désactiver le transport ICE via le paramètre Server.Disable_ICE. (Merci à RBMKBlaze, Jdance et So_er !) Vulnérabilité potentielle liée au composant MythicalEffectController. (Merci à SomeAussieGamer !) Pour rappel, veuillez utiliser…"
+    },
+    "ru": {
+     "baslik": "3.26.3.17 Сведения об обновлении",
+     "ozet": "Исправлена ошибка, позволявшая отключить транспорт ICE с помощью настройки Server.Disable_ICE. (Спасибо RBMKBlaze, Jdance, So_er!) Устранена потенциальная уязвимость, связанная с компонентом MythicalEffectController. (Спасибо SomeAussieGamer!) Напоминаем, что следует использовать…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463756878",
+   "tur": "oyun",
+   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Önemli değişiklikler arasında şunlar yer almaktadır: Bazı harita komut dosyalarının belirli oyuncu bilgilerini okuyamaması sorunu giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463756878",
+   "tarih": 1798057342,
+   "kaynak": "Team Fortress 2",
+   "oyunId": 440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
+   "diller": {
+    "en": {
+     "baslik": "Team Fortress 2 Update Released",
+     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: Fixed some map scripts not being able to read certain player information…"
+    },
+    "tr": {
+     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
+     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Önemli değişiklikler arasında şunlar yer almaktadır: Bazı harita komut dosyalarının belirli oyuncu bilgilerini okuyamaması sorunu giderildi…"
+    },
+    "es": {
+     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
+     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: Se ha solucionado un problema por el que algunos scripts de mapas no podían leer cierta información de los jugadores…"
+    },
+    "pt": {
+     "baslik": "Lançamento da atualização do Team Fortress 2",
+     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: Corrigimos um problema em que alguns scripts de mapas não conseguiam ler determinadas informações dos jogadores…"
+    },
+    "de": {
+     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
+     "ozet": "Es wurde ein Update für „Team Fortress 2“ veröffentlicht. Das Update wird automatisch installiert, sobald du „Team Fortress 2“ neu startest. Zu den wichtigsten Änderungen gehören: Es wurde ein Problem behoben, bei dem einige Karten-Skripte bestimmte Spielerinformationen nicht lesen konnten…"
+    },
+    "fr": {
+     "baslik": "Sortie de la mise à jour de Team Fortress 2",
+     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Parmi les principales modifications, on peut citer : correction d'un problème empêchant certains scripts de carte de lire certaines informations sur les joueurs…"
+    },
+    "ru": {
+     "baslik": "Вышло обновление для Team Fortress 2",
+     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения: устранена проблема, из-за которой некоторые скрипты карт не могли считывать определённую информацию об игроках…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463756021",
    "tur": "oyun",
    "baslik": "2026 Yılı Tatilleriniz Kutlu Olsun!",
@@ -3769,51 +3859,6 @@
     "ru": {
      "baslik": "Третий день гранд-финала PGC 2026 — ПРЯМАЯ ТРАНСЛЯЦИЯ!!",
      "ozet": "Привет, поклонники PUBG Esports. По итогам напряжённых отборочного и выживательного этапов определились 16 команд, которые примут участие в гранд-финале PGC 2026. Команды гранд-финала PGC 2026: Four Angry Men (4AM), Divine (DN), Geekay Esports…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137121631",
-   "tur": "oyun",
-   "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-   "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Güvenlik ve kararlılık iyileştirmeleri; Celestial Aegis, Celestial… güncellendi",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137121631",
-   "tarih": 1797031761,
-   "kaynak": "Team Fortress 2",
-   "oyunId": 440,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
-   "diller": {
-    "en": {
-     "baslik": "Team Fortress 2 Update Released",
-     "ozet": "An update to Team Fortress 2 has been released. The update will be applied automatically when you restart Team Fortress 2. The major changes include: Security and stability improvements Updated the Celestial Aegis, Celestial…"
-    },
-    "tr": {
-     "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
-     "ozet": "Team Fortress 2 için bir güncelleme yayınlandı. Team Fortress 2’yi yeniden başlattığınızda güncelleme otomatik olarak uygulanacaktır. Başlıca değişiklikler şunlardır: Güvenlik ve kararlılık iyileştirmeleri; Celestial Aegis, Celestial… güncellendi"
-    },
-    "es": {
-     "baslik": "Se ha lanzado una actualización de Team Fortress 2",
-     "ozet": "Se ha publicado una actualización de Team Fortress 2. La actualización se aplicará automáticamente al reiniciar Team Fortress 2. Los cambios más importantes incluyen: Mejoras en la seguridad y la estabilidad. Se ha actualizado el «Celestial Aegis», «Celestial»…"
-    },
-    "pt": {
-     "baslik": "Lançamento da atualização do Team Fortress 2",
-     "ozet": "Foi lançada uma atualização para o Team Fortress 2. A atualização será aplicada automaticamente quando você reiniciar o Team Fortress 2. As principais mudanças incluem: Melhorias de segurança e estabilidade. Atualização do Celestial Aegis, Celestial…"
-    },
-    "de": {
-     "baslik": "Update für „Team Fortress 2“ veröffentlicht",
-     "ozet": "Ein Update für „Team Fortress 2“ wurde veröffentlicht. Das Update wird automatisch installiert, sobald ihr „Team Fortress 2“ neu startet. Zu den wichtigsten Änderungen gehören: Verbesserungen bei Sicherheit und Stabilität. Die „Celestial Aegis“, „Celestial“… wurden aktualisiert."
-    },
-    "fr": {
-     "baslik": "Sortie de la mise à jour de Team Fortress 2",
-     "ozet": "Une mise à jour de Team Fortress 2 vient d'être publiée. Elle s'appliquera automatiquement lorsque vous redémarrerez Team Fortress 2. Parmi les principales modifications, on peut citer : des améliorations en matière de sécurité et de stabilité ; la mise à jour de l'Égide céleste, de l'Égide céleste…"
-    },
-    "ru": {
-     "baslik": "Вышло обновление для Team Fortress 2",
-     "ozet": "Вышло обновление для Team Fortress 2. Обновление будет установлено автоматически при перезапуске Team Fortress 2. Основные изменения включают: Улучшения безопасности и стабильности. Обновлены «Небесная Эгида», «Небесная…»"
     }
    },
    "ceviri": true

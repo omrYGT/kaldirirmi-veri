@@ -4435,5 +4435,45 @@
   "pop": 7.966,
   "eklenme": "2026-12-23",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 756360,
+  "ad": "LINCH",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "23 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 125,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/756360/737383ac70a3bfda61bc8e49575d3c10031ab26b/header.jpg?t=1798060305",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-4460 / AMD Ryzen 3 1200 (4 cores)\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 560 (2 GB VRAM, DirectX 12)\nDirectX: Version 12\nStorage: 3 GB available space\nAdditional Notes: Lowest graphics settings at 1080p. Online matches and voice chat require an internet connection.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-4460 / AMD Ryzen 3 1200 (4 cores)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 560 (2 GB VRAM, DirectX 12)",
+     "directx": "Version 12",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 / 11 64-bit\nProcessor: Intel Core i5-10400 / AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 / RTX 3050 or better, AMD Radeon RX 6600\nDirectX: Version 12\nStorage: 3 GB available space\nAdditional Notes: Hardware ray tracing (Lumen) is used on GPUs that support it.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 64-bit",
+     "islemci": "Intel Core i5-10400 / AMD Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2060 / RTX 3050 or better, AMD Radeon RX 6600",
+     "directx": "Version 12",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 7.696,
+  "eklenme": "2026-12-23",
+  "kaynak": "gunluk"
  }
 ]

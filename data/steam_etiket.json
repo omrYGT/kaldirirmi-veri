@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 8,
+  "sayi": 9,
   "tarih": "2026-12-23"
  },
  "oyunlar": {
@@ -34891,6 +34891,31 @@
     "Strategy"
    ],
    "tarih": "2026-12-16"
+  },
+  "756360": {
+   "etiket": [
+    "Card Game",
+    "Horror",
+    "First-Person",
+    "Card Battler",
+    "Action",
+    "PvP",
+    "PvE",
+    "Turn-Based Strategy",
+    "Strategy",
+    "3D",
+    "Psychological Horror",
+    "Atmospheric",
+    "Dark",
+    "Multiplayer",
+    "Singleplayer",
+    "Indie",
+    "Gore",
+    "Violent",
+    "Early Access",
+    "Massively Multiplayer"
+   ],
+   "tarih": "2026-12-23"
   },
   "756530": {
    "etiket": [

@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 6,
+  "sayi": 7,
   "tarih": "2026-12-23"
  },
  "oyunlar": {
@@ -9250,6 +9250,11 @@
    "motor": "Unity",
    "sayfa": "Deployment",
    "tarih": "2026-12-07"
+  },
+  "756360": {
+   "bulundu": true,
+   "sayfa": "Linch",
+   "tarih": "2026-12-23"
   },
   "756530": {
    "bulundu": false,
