@@ -893,8 +893,16 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "SVGA"
+  },
+  {
+   "oyun": "Renryuu: Ascension",
+   "id": 1809530,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel Core2 Duo"
   }
  ],
- "okunamayan_toplam": 234,
+ "okunamayan_toplam": 235,
  "guven_tutarsiz": []
 }

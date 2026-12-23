@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 4,
+  "sayi": 5,
   "tarih": "2026-12-23"
  },
  "oyunlar": {
@@ -2494,6 +2494,10 @@
    ],
    "sayfa": "ARC Raiders",
    "tarih": "2026-12-07"
+  },
+  "1809530": {
+   "bulundu": false,
+   "tarih": "2026-12-23"
   },
   "1809540": {
    "bulundu": true,
