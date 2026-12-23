@@ -45,6 +45,36 @@
   "yakinlik": 1.0
  },
  {
+  "ayar": "ultra",
+  "bas": 37,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 7950X3D",
+  "fps": 60.0,
+  "gpu": "RTX 4060",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 1245620,
+  "ram": 32.0,
+  "video": "0Z3DlI_HbPQ",
+  "yakinlik": 1.0
+ },
+ {
+  "ayar": "ultra",
+  "bas": 33,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 7950X3D",
+  "fps": 60.0,
+  "gpu": "RTX 4070 Super",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 1245620,
+  "ram": 32.0,
+  "video": "hI0pxPmxc3E",
+  "yakinlik": 1.0
+ },
+ {
   "ayar": "yuksek",
   "bas": 30,
   "cihaz": 3,
