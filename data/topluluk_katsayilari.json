@@ -89,7 +89,7 @@
   "youtube": 2
  },
  "1091500": {
-  "cihaz": 216,
+  "cihaz": 222,
   "eski": {
    "cihaz": 180,
    "grup": 60,
@@ -97,11 +97,11 @@
    "kullanici": 0,
    "youtube": 60
   },
-  "grup": 71,
-  "k": 1.017,
+  "grup": 73,
+  "k": 1.018,
   "kc": 1.709,
   "kullanici": 0,
-  "youtube": 72
+  "youtube": 74
  },
  "1097150": {
   "cihaz": 15,
