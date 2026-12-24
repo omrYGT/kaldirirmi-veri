@@ -60,6 +60,7 @@ def main():
         f"listede zaten olan: {G.ISTEK_RAPORU['zaten_var']}, bu çalıştırmada aranan: {G.ISTEK_RAPORU['aranan']}",
         f"- Listede olmayan istenen oyun: {len(s['bekleyen'])}",
         f"- Eklenen: {len(s['eklenen'])}" + (f" ({', '.join(s['eklenen'][:20])})" if s["eklenen"] else ""),
+        *G.yetiskin_satirlari(bugun),
         f"- Yeni liste sürümü: {s['surum'] or 'değişmedi'}",
     ]
     if G.ISTEK_RAPORU.get("sure_doldu"):

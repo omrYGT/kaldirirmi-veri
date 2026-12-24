@@ -33,6 +33,7 @@ import rekabetci as R  # noqa: E402
 import gorunen_ad  # noqa: E402
 import steam_dikey  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
+import yetiskin  # noqa: E402
 
 KOK = os.path.join(os.path.dirname(__file__), "..")
 YAZILIM = {'Animation & Modeling', 'Design & Illustration', 'Utilities', 'Photo Editing', 'Video Production',
@@ -189,12 +190,8 @@ def populerlik_puani(ist):
 
 
 def haric_oyunlar(yol=None):
-    """data/haric_oyunlar.json'daki appid'ler (Steam'de "game" görünen ama oyun olmayan uygulamalar)."""
-    yol = yol or os.path.join(KOK, 'data', 'haric_oyunlar.json')
-    try:
-        return {int(a) for a in json.load(open(yol, encoding='utf-8')).get('oyunlar', {})}
-    except (OSError, ValueError):
-        return set()
+    """data/haric_oyunlar.json'daki appid'ler (oyun olmayan uygulamalar ve yetişkin içerikli oyunlar; istisnalar hariç)."""
+    return yetiskin.haric_oyunlar(yol)
 
 
 def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
@@ -296,8 +293,8 @@ def main(cikti=None):
                 if g['appid'] not in gorulen:
                     d.append(g)
                     gorulen.add(g['appid'])
-    # Oyun olmayan Steam uygulamaları (teknoloji demosu vb., data/haric_oyunlar.json) yayına girmez
-    haric = haric_oyunlar()
+    # Oyun olmayan uygulamalar ve yetişkin içerikli oyunlar (data/haric_oyunlar.json) yayına girmez
+    haric, istisna = haric_oyunlar(), yetiskin.istisnalar()
     d = [g for g in d if g['appid'] not in haric]
     # Gerçek ölçümlerden türetilmiş oyun katsayıları (kalibrasyon/oyun_katsayi.py)
     kat_yol = os.path.join(KOK, 'data', 'oyun_katsayilari.json')
@@ -349,7 +346,7 @@ def main(cikti=None):
     for i, g in enumerate(d):
         if set(g['turler']) & YAZILIM or not g['turler']:
             continue
-        if set(g['turler']) & YETISKIN:   # Play Store içerik politikası: yetişkin içerikli oyunlar listelenmez
+        if set(g['turler']) & YETISKIN and g['appid'] not in istisna:   # Play Store içerik politikası: yetişkin içerikli oyunlar listelenmez
             continue
         mn_a = alanlari_ayir(g['gereksinim']['minimum']['ham'])
         on_a = alanlari_ayir(g['gereksinim']['onerilen']['ham'])

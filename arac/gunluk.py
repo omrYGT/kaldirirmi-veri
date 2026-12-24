@@ -11,6 +11,8 @@ Ne yapar?
   2. Steam'in "Yeni çıkanlar" ve "Çok satanlar" listeleriyle SteamSpy'ın son 2 haftanın en çok
      oynananlar listesine bakar. Listemizde olmayan oyunların sistem gereksinimlerini Steam'den çeker,
      yeterince ilgi gören (en az 100 inceleme ya da çok satanlarda) oyunları data/gunluk_oyunlar.json'a ekler.
+     Yetişkin içerikli yeni oyun eklenmez (motor/yetiskin.py), raporda adı ve nedeniyle yazar; listedeki bir
+     oyunun durumu sonradan değişirse silinmez, raporda uyarılır.
   3. DLSS / FSR destek listesini yeni oyunlarla yeniden eşleştirir.
   4. Uygulamanın indirdiği yayin/oyunlar.json, yayin/parcalar.json ve yayin/surum.json dosyalarını üretir.
      Parça listesine data/yeni_parcalar.json'daki parçalar da eklenir.
@@ -59,6 +61,7 @@ import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
 import steam_dikey  # noqa: E402
 import surum_duyurusu  # noqa: E402
+import yetiskin  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geri_test  # noqa: E402  ("Güven: Yüksek" ölçütleri)
@@ -73,6 +76,7 @@ GUNLUK = os.path.join(DATA, "gunluk_oyunlar.json")
 ATLANAN = os.path.join(DATA, "gunluk_atlanan.json")
 
 EN_FAZLA_ISTEK = 80     # bir günde en fazla bu kadar oyunun ayrıntısı çekilir (Steam'i yormamak için)
+RAPOR_GUN = 7           # yetişkin içerik kuralının elediği oyun bu kadar gün raporda yazar
 EN_AZ_INCELEME = 100    # çok satanlarda olmayan yeni bir oyunun listeye girmesi için gereken inceleme sayısı
 BEKLEME = 1.5
 
@@ -217,13 +221,17 @@ def _populerlik_sorucu(bugun, bitis=None):
     return sor
 
 
+def _haric_yolu():
+    return os.path.join(DATA, "haric_oyunlar.json")
+
+
 def liste_adlari():
     """Listedeki oyunlar: {sadeleştirilmiş ad (baştaki "the" atılmış): appid}."""
-    adlar = {}
+    adlar, haric = {}, uygulama_verisi.haric_oyunlar(_haric_yolu())
     for yol in (os.path.join(DATA, "oyunlar.json"), os.path.join(DATA, "ek_steam_oyunlari.json"), GUNLUK):
         for g in oku(yol, []):
             ad = _artikelsiz(_sadele(g.get("ad")))
-            if ad and g.get("appid"):
+            if ad and g.get("appid") and int(g["appid"]) not in haric:
                 adlar.setdefault(ad, int(g["appid"]))
     return adlar
 
@@ -332,9 +340,9 @@ def istenen_oyunlar(bugun, bitis=None):
 def adaylar(istenen=()):
     """Bakılacak oyunlar: {appid: kaynak}. Kaynak "elle" / "cok_satan" / "steamspy" ise inceleme şartı aranmaz.
     data/elle_eklenecek.json'daki ve uygulamadan "Oyun iste" ile istenen oyunlar en başa konur,
-    böylece günlük sınıra takılmaz."""
+    böylece günlük sınıra takılmaz. data/haric_oyunlar.json "istisna"daki oyunlar da (yanlış elenip geri istenenler)."""
     sonuc = {}
-    for appid in list(oku(ELLE, {}).get("oyunlar", [])) + list(istenen):
+    for appid in list(oku(ELLE, {}).get("oyunlar", [])) + sorted(yetiskin.istisnalar(_haric_yolu())) + list(istenen):
         sonuc[int(appid)] = "elle"
     v = S.indir("https://store.steampowered.com/api/featuredcategories/?cc=tr&l=english") or {}
     for anahtar, kaynak in (("top_sellers", "cok_satan"), ("new_releases", "yeni"), ("specials", "indirim")):
@@ -364,7 +372,7 @@ def bilinen_oyunlar():
     bilinen = {int(g["appid"]) for g in oku(os.path.join(DATA, "oyunlar.json"), [])}
     bilinen |= {int(g["appid"]) for g in oku(os.path.join(DATA, "ek_steam_oyunlari.json"), [])}
     bilinen |= {int(g["appid"]) for g in oku(GUNLUK, [])}
-    bilinen |= uygulama_verisi.haric_oyunlar()   # oyun olmayan Steam uygulamaları (data/haric_oyunlar.json)
+    bilinen |= uygulama_verisi.haric_oyunlar(_haric_yolu())   # oyun olmayan ya da yetişkin içerikli (data/haric_oyunlar.json)
     atlanan = {int(k): v for k, v in oku(ATLANAN, {}).items()}
     return bilinen, atlanan
 
@@ -378,9 +386,52 @@ def yeni_oyunlari_topla(bugun):
     return oyunlari_ekle(adaylar(istenen), bugun)
 
 
+# Bu çalıştırmada: "cevapsiz" Steam içerik bilgisi alınamadığı için ertelenen, "supheli" eklenen ama bakılması gereken
+YETISKIN_RAPORU = {"cevapsiz": [], "supheli": []}
+
+
+def _yetiskin_nedeni(o):
+    """Yeni oyun yetişkin içerik kuralına takılıyorsa gerekçe, yoksa None. Steam yanıt vermezse yetiskin.YanitYok,
+    oyunun içerik bilgisi hiçbir mağazada yoksa LookupError."""
+    tur = set(o.get("turler") or []) & uygulama_verisi.YETISKIN
+    if tur:
+        return "Steam türü: " + ", ".join(sorted(tur))
+    b = yetiskin.bilgi(o["appid"], lambda u: S.indir(u, deneme=2))
+    if b is None:
+        raise LookupError
+    neden = yetiskin.neden(b)
+    if not neden and yetiskin.supheli(b):
+        YETISKIN_RAPORU["supheli"].append(f"{o['ad']} ({o['appid']}): {yetiskin.supheli(b)}")
+    return neden
+
+
+def yetiskin_satirlari(bugun):
+    """Yetişkin içerik kuralının rapor satırları: elenen yeni oyunlar (son RAPOR_GUN gün), listede durumu değişenler
+    (karar verilene kadar her gün), Steam yanıt vermediği için ertelenenler ve şüpheliler."""
+    sinir = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=RAPOR_GUN)).isoformat()
+    istisna = yetiskin.istisnalar(_haric_yolu())
+    elenen = [(a, k) for a, k in (oku(_haric_yolu(), {}).get("oyunlar") or {}).items()
+              if k.get("kaynak") == "otomatik" and k.get("tarih", "") >= sinir and int(a) not in istisna]
+    satirlar = [f"- Yetişkin içerik kuralının elediği yeni oyun (son {RAPOR_GUN} gün): {len(elenen)}"
+                + (" — yanlışsa data/haric_oyunlar.json \"istisna\"ya ekle" if elenen else "")]
+    satirlar += [f"  - {k.get('ad')} ({a}), {k.get('tarih')}: {k.get('neden')}" for a, k in elenen]
+    uyari = yetiskin.uyarilar(os.path.join(DATA, "yetiskin_kontrol.json"), _haric_yolu())
+    if uyari:
+        satirlar.append(f"- UYARI: listede olup yetişkin içerik kuralına takılan {len(uyari)} oyun (silinmedi; "
+                        "data/haric_oyunlar.json \"oyunlar\"a ya da \"istisna\"ya ekleyerek karar ver)")
+        satirlar += [f"  - {k.get('ad')} ({a}), {k.get('tarih')}: {k.get('neden')}" for a, k in uyari.items()]
+    if YETISKIN_RAPORU["supheli"]:
+        satirlar.append("- UYARI: eklenen ama cinsellik etiketi önde olan oyun: " + "; ".join(YETISKIN_RAPORU["supheli"]))
+    if YETISKIN_RAPORU["cevapsiz"]:
+        satirlar.append("- Steam içerik bilgisi alınamadığı için sonraki çalıştırmaya kalan oyun: "
+                        + ", ".join(YETISKIN_RAPORU["cevapsiz"][:20]))
+    return satirlar
+
+
 def oyunlari_ekle(aday, bugun, bitis=None):
     """aday: {appid: kaynak}. Listede olmayanların Steam ayrıntısını çeker; uygun olanları data/gunluk_oyunlar.json'a
-    ekler. Sistem gereksinimi olmayanlar data/gunluk_atlanan.json'a yazılır. Dönüş: eklenen oyunların adları.
+    ekler. Sistem gereksinimi olmayanlar data/gunluk_atlanan.json'a, yetişkin içerik kuralına takılanlar
+    (motor/yetiskin.py) data/haric_oyunlar.json'a yazılır. Dönüş: eklenen oyunların adları.
     Günlük iş ve hızlı oyun isteği işi (arac/oyun_istegi.py) aynı kuralları kullanır. bitis: time.monotonic() cinsinden
     süre sınırı; dolunca kalan adaylara bakılmaz (sonraki çalıştırmada yine aday olurlar)."""
     bilinen, atlanan = bilinen_oyunlar()
@@ -388,7 +439,9 @@ def oyunlari_ekle(aday, bugun, bitis=None):
     yeni_aday = [a for a in aday if a not in bilinen and a not in atlanan]
     print(f"Aday: {len(aday)}, listede olmayan: {len(yeni_aday)}")
 
-    eklenen = []
+    istisna = yetiskin.istisnalar(_haric_yolu())
+    YETISKIN_RAPORU.update(cevapsiz=[], supheli=[])
+    eklenen, cevapsiz = [], 0
     for appid in yeni_aday[:EN_FAZLA_ISTEK]:
         if _sure_doldu(bitis):
             ISTEK_RAPORU["sure_doldu"] = True
@@ -403,6 +456,21 @@ def oyunlari_ekle(aday, bugun, bitis=None):
             continue  # henüz çıkmadı; çıkınca yine listelerde görünür
         if aday[appid] not in ("elle", "cok_satan", "steamspy") and (o.get("inceleme") or 0) < EN_AZ_INCELEME:
             continue  # şimdilik az ilgi görüyor; listelerde kalırsa sonraki günlerde tekrar bakılır
+        if appid not in istisna:
+            try:
+                neden = _yetiskin_nedeni(o)
+                cevapsiz = 0
+            except (yetiskin.YanitYok, LookupError) as e:   # bilinmeden eklenmez; sonraki çalıştırmada yine aday
+                YETISKIN_RAPORU["cevapsiz"].append(f"{o['ad']} ({appid})")
+                cevapsiz = cevapsiz + 1 if isinstance(e, yetiskin.YanitYok) else 0
+                if cevapsiz >= yetiskin.EN_FAZLA_HATA:
+                    print("Steam içerik bilgisi alınamıyor; kalan adaylara sonraki çalıştırmada bakılacak")
+                    break
+                continue
+            if neden:
+                yetiskin.elenen_kaydet(appid, o["ad"], neden, bugun, _haric_yolu())
+                print(f"  - yetişkin içerik, eklenmedi: {o['ad']} ({appid}): {neden}")
+                continue
         o["pop"] = round(populerlik(o.get("inceleme")), 3)
         o["eklenme"] = bugun
         o["kaynak"] = "gunluk"
@@ -548,6 +616,15 @@ def main():
     except Exception as e:  # noqa: BLE001 - PCGW bilgisi oyun listesini durdurmamalı
         pcgw_satiri = f"- PCGamingWiki: alınamadı ({e})"
 
+    try:
+        # Listedeki oyunların yetişkin içerik durumu: her gün bir bölümü. Kendiliğinden silinmez, raporda uyarılır
+        yk = yetiskin.listeyi_kontrol_et(oku(os.path.join(YAYIN, "oyunlar.json"), []), bugun,
+                                         lambda u: S.indir(u, deneme=2), os.path.join(DATA, "yetiskin_kontrol.json"))
+        yetiskin_satiri = (f"- Yetişkin içerik kontrolü: listeden {yk['sorulan']} oyuna bakıldı"
+                           + (f", {yk['hata']} yanıtsız (sonra yeniden)" if yk["hata"] else ""))
+    except Exception as e:  # noqa: BLE001 - kontrol oyun listesini durdurmamalı
+        yetiskin_satiri = f"- Yetişkin içerik kontrolü: yapılamadı ({e})"
+
     oyun_listesini_yaz()
     try:
         kal = topluluk_kalibrasyon.calistir(
@@ -622,6 +699,8 @@ def main():
         f"## Günlük güncelleme ({bugun})",
         f"- Supabase: {'yanıt verdi' if supabase else 'ulaşılamadı ya da atlandı'}",
         f"- Yeni eklenen oyun: {len(eklenen)}" + (f" ({', '.join(eklenen[:20])})" if eklenen else ""),
+        *yetiskin_satirlari(bugun),
+        yetiskin_satiri,
         f"- Listedeki oyun: {surum.get('sayi')}, parça: {surum.get('parcaSayi')}, sürüm: {surum.get('surum')}",
         f"- Yeni oyunlarda tanınmayan parça: {len(taninmayan_yeni)}"
         + (f" ({', '.join(taninmayan_yeni[:20])})" if taninmayan_yeni else ""),

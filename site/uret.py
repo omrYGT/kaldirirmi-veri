@@ -10,6 +10,7 @@ Türkçe ve İngilizce sayfalar üretir:
   sitemap.xml, robots.txt, ara.json (arama listesi), 404.html
 Adresler ™ ® © işaretsiz üretilir. İşaretli addan üretilmiş eski adreslere (data/site_eski_adresler.json) yeni
 adrese yönlendiren küçük sayfa konur (meta refresh + canonical); site haritasında yalnız yeni adresler olur.
+Listeden çıkarılan oyunların adresleri (aynı dosyada "kaldirilan") ana sayfaya yönlendirilir (noindex).
 Site haritasındaki lastmod: sayfanın içeriği (alt bilgideki tarih hariç) değişmediyse önceki tarih korunur. Önceki
 tarihler ve içerik özetleri yayındaki sitenin sayfa_durum.json dosyasından okunur (site her seferinde sıfırdan
 üretildiği ve site işi depoya yazamadığı için); okunamazsa bütün sayfalar bugünün tarihini alır.
@@ -576,6 +577,32 @@ class Site:
             return {}
         return {s: i for s, i in (veri.get("oyun") or {}).items() if isinstance(s, str) and isinstance(i, int)}
 
+    def kaldirilan_adresler(self):
+        """data/site_eski_adresler.json "kaldirilan": listeden çıkarılan oyunların son adresleri {"adres": oyun_id}"""
+        try:
+            with open(os.path.join(KOK, "data", "site_eski_adresler.json"), encoding="utf-8") as f:
+                veri = json.load(f)
+        except (OSError, ValueError):
+            return {}
+        return veri.get("kaldirilan") or {}
+
+    def kaldirilanlari_yaz(self):
+        """Listeden çıkarılan oyunun adresi ana sayfaya gider; noindex: arama motoru adresi dizinden düşürür.
+        Oyun listeye geri geldiyse ya da adresi başka oyun kullanıyorsa dokunulmaz. Döndürür: yazılan adres sayısı."""
+        guncel, sayi = {o["_slug"] for o in self.oyunlar}, 0
+        for adres in sorted(self.kaldirilan_adresler()):
+            if adres in guncel:
+                continue
+            for dil in DILLER:
+                h = e(self.tam(self.yol(dil)))
+                self.yaz(self.yol(dil, M[dil]["oyun_yol"], adres),
+                         f'<!DOCTYPE html>\n<html lang="{M[dil]["html_dil"]}"><head><meta charset="utf-8">'
+                         f'<title>{e(M[dil]["ad"])}</title><meta name="robots" content="noindex">'
+                         f'<meta http-equiv="refresh" content="0; url={h}"></head>'
+                         f'<body><a href="{h}">{e(M[dil]["ana_sayfa"])}</a></body></html>')
+            sayi += 1
+        return sayi
+
     def yonlendirme_sayfasi(self, hedef):
         h = e(self.tam(hedef))
         return (f'<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>{h}</title>'
@@ -1079,11 +1106,13 @@ class Site:
             f'<h1>{m["bulunamadi"]} · {M["tr"]["bulunamadi"]}</h1><p><a href="{self.yol("tr")}">Kaldırır Mı?</a> · '
             f'<a href="{self.yol("en")}">Will It Run?</a></p>'))
         self.yonlendirmeleri_yaz()
+        kaldirilan = self.kaldirilanlari_yaz()
         self.site_haritasi(self.lastmod_hesapla(self.onceki_durum(onceki_okuyucu)))
         with open(os.path.join(self.cikti, "robots.txt"), "w", encoding="utf-8") as f:
             f.write(f"User-agent: *\nAllow: /\nSitemap: {self.url}/sitemap.xml\n")
         print(f"Site üretildi: {sayfa_sayisi + 2} sayfa ({len(self.oyunlar)} oyun x 2 dil, "
-              f"{len(self.kartlar)} kart x 2 dil), eski adres yönlendirmesi: {self.yonlendirme} -> {self.cikti}")
+              f"{len(self.kartlar)} kart x 2 dil), eski adres yönlendirmesi: {self.yonlendirme}, "
+              f"kaldırılan oyun adresi: {kaldirilan} -> {self.cikti}")
         return sayfa_sayisi + 2
 
     def site_haritasi(self, lastmod=None):

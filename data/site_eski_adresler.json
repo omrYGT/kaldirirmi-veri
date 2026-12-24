@@ -1,5 +1,5 @@
 {
- "aciklama": "Site adresi değişen oyunların eski adresleri (eski adres -> oyun numarası). site/uret.py bu adreslere yeni adrese yönlendiren sayfa koyar; site haritasına girmezler. 2026-12-12: ™ ® © işaretli addan üretilmiş adresler ('battlefieldtm-6').",
+ "aciklama": "Site adresi değişen oyunların eski adresleri (eski adres -> oyun numarası). site/uret.py bu adreslere yeni adrese yönlendiren sayfa koyar; site haritasına girmezler. 2026-12-12: ™ ® © işaretli addan üretilmiş adresler ('battlefieldtm-6'). \"kaldirilan\": listeden çıkarılan oyunların son adresleri (data/haric_oyunlar.json); ana sayfaya yönlendirilir, dizine girmez (noindex).",
  "oyun": {
   "a-game-about-digging-a-holetm": 3244220,
   "ace-combattm-7-skies-unknown": 502500,
@@ -96,5 +96,23 @@
   "unchartedtm-legacy-of-thieves-collection": 1659420,
   "valiant-hearts-the-great-wartm-soldats-inconnus-memoires-de-la-grande-guerretm": 260230,
   "watch-dogstm": 243470
+ },
+ "kaldirilan": {
+  "a-date-with-death": 2415010,
+  "action-taimanin": 1335200,
+  "blush-blush": 777130,
+  "crush-crush": 459820,
+  "house-party": 611790,
+  "hush-hush-only-your-love-can-save-them": 782250,
+  "living-with-sister-monochrome-fantasy": 2429860,
+  "mosaique-neko-waifus-6": 4873800,
+  "nekopara-vol-0": 385800,
+  "nekopara-vol-1": 333600,
+  "nekopara-vol-2": 420110,
+  "nekopara-vol-3": 602520,
+  "renryuu-ascension": 1809530,
+  "sakura-clicker": 383080,
+  "summer-memories": 1227890,
+  "weed": 760460
  }
 }

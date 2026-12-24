@@ -1,10 +1,97 @@
 {
- "_aciklama": "Steam'de \"game\" türünde görünen ama oyun olmayan uygulamalar (teknoloji demosu, benchmark aracı). yayin/oyunlar.json'a girmez, günlük iş bir daha eklemez.",
+ "_aciklama": "yayin/oyunlar.json'a girmeyecek Steam uygulamaları; günlük iş bir daha eklemez. \"oyunlar\": (1) \"game\" türünde görünen ama oyun olmayanlar (teknoloji demosu, benchmark aracı), (2) yetişkin içerikli oyunlar (Play Store içerik politikası). \"kaynak\": \"otomatik\" olanları günlük iş ekledi: oyunun ya da bir ek içeriğinin Steam içerik numarası 3 veya 4 (motor/yetiskin.py). \"istisna\": kurala takılsa da listede kalacak oyunlar; yanlış elenen oyunu geri getirmek için numarasını buraya aynı biçimde yaz, sonraki günlük işte eklenir. Sitede sayfası olan bir oyun çıkarılınca adresi data/site_eski_adresler.json \"kaldirilan\"a da yazılır.",
  "oyunlar": {
   "4910040": {
    "ad": "GeForce 8800 GTX - 20 Years of a Legend",
    "neden": "yarı etkileşimli teknoloji demosu (Steam açıklaması)",
    "tarih": "2026-12-11"
+  },
+  "1809530": {
+   "ad": "Renryuu: Ascension",
+   "neden": "Steam içerik notu: 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "459820": {
+   "ad": "Crush Crush",
+   "neden": "yetişkin ek içeriği: Crush Crush - 18+ Naughty DLC (948680), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "777130": {
+   "ad": "Blush Blush",
+   "neden": "yetişkin ek içeriği: Blush Blush - 18+ Uncut DLC (1223580), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "333600": {
+   "ad": "NEKOPARA Vol. 1",
+   "neden": "yetişkin ek içeriği: NEKOPARA Vol. 1 - 18+ Adult Only Content (947650), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "420110": {
+   "ad": "NEKOPARA Vol. 2",
+   "neden": "yetişkin ek içeriği: NEKOPARA Vol. 2 - 18+ Adult Only Content (947660), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "602520": {
+   "ad": "NEKOPARA Vol. 3",
+   "neden": "yetişkin ek içeriği: NEKOPARA Vol. 3 - 18+ Adult Only Content (947670), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "385800": {
+   "ad": "NEKOPARA Vol. 0",
+   "neden": "yetişkin ek içeriği: NEKOPARA Vol. 0 - Artbook (1088330), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "782250": {
+   "ad": "Hush Hush - Only Your Love Can Save Them",
+   "neden": "yetişkin ek içeriği: Hush Hush - 18+ Uncensored DLC (2070760), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "611790": {
+   "ad": "House Party",
+   "neden": "yetişkin ek içeriği: House Party - Explicit Content Add-On (944540), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "4873800": {
+   "ad": "Mosaique Neko Waifus 6",
+   "neden": "yetişkin ek içeriği: Mosaique Neko Waifus 6 Free R18 (4964380), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "2415010": {
+   "ad": "A Date with Death",
+   "neden": "yetişkin ek içeriği: A Date with Death - Beyond the Bet Adult Patch (3216270), Steam içerik notu 3 (yalnız yetişkinlere cinsel içerik), 4 (yoğun cinsellik / çıplaklık)",
+   "tarih": "2026-12-24"
+  },
+  "1227890": {
+   "ad": "Summer Memories",
+   "neden": "Steam'de sansürlü; yayıncının sitesinden 18+ yama dağıtılıyor (kullanıcı bildirimi: https://steamcommunity.com/app/1227890/discussions/0/4203615689062639639)",
+   "tarih": "2026-12-24"
+  },
+  "2429860": {
+   "ad": "Living With Sister: Monochrome Fantasy",
+   "neden": "Steam'de sansürlü; yayıncının sitesinden 18+ yama dağıtılıyor (kullanıcı bildirimi: https://steamcommunity.com/app/2429860/discussions/0/4353369145003889065)",
+   "tarih": "2026-12-24"
+  },
+  "383080": {
+   "ad": "Sakura Clicker",
+   "neden": "Steam içerik numarası yok; içerik ağırlıklı olarak cinsel, elle karar",
+   "tarih": "2026-12-24"
+  },
+  "1335200": {
+   "ad": "Action Taimanin",
+   "neden": "Steam içerik numarası yok; içerik ağırlıklı olarak cinsel, elle karar",
+   "tarih": "2026-12-24"
+  },
+  "760460": {
+   "ad": "WEED",
+   "neden": "Steam içerik numarası yok; içerik ağırlıklı olarak cinsel, elle karar",
+   "tarih": "2026-12-24"
+  }
+ },
+ "istisna": {
+  "341940": {
+   "ad": "Hatred",
+   "neden": "3 / 4 yalnız iki çizgi roman ek içeriğinde; oyunun kendisi şiddet içerikli, cinsel değil",
+   "tarih": "2026-12-24"
   }
  }
 }

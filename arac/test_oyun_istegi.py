@@ -44,6 +44,8 @@ class OyunIstegi(unittest.TestCase):
             mock.patch.object(G.steam_ek, "guncelle", side_effect=AssertionError("steam_ek çalıştı")),
             mock.patch.object(G.topluluk_kalibrasyon, "calistir", side_effect=AssertionError("kalibrasyon çalıştı")),
             mock.patch.object(G, "adaylar", side_effect=AssertionError("yeni oyun taraması çalıştı")),
+            # Steam içerik notu: temiz (kuralın testleri test_yetiskin.py'de)
+            mock.patch.object(G.yetiskin, "bilgi", return_value={"numaralar": set(), "etiketler": [], "ekler": []}),
         ]
         for y in self.yamalar:
             y.start()

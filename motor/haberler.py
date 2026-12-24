@@ -58,6 +58,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gorunen_ad  # noqa: E402
+import yetiskin  # noqa: E402
 
 SEMA = 1  # 0.7.0 uygulaması sema 1 dışını reddeder; "diller"/"orijinal" eklemeleri geriye uyumlu, o yüzden 1 kalıyor
 USER_AGENT = "KaldirirMi-veri/1.0 (+https://github.com/omrYGT/kaldirirmi-veri)"
@@ -1122,6 +1123,12 @@ def detaylari_yaz(detaylar, klasor):
     return yazilan, silinen
 
 
+def haricsiz(haberler):
+    """Listeden çıkarılan oyunların (data/haric_oyunlar.json) önceki günlerden kalan haberleri yayından kalkar."""
+    haric = yetiskin.haric_oyunlar()
+    return [h for h in haberler if h.get("oyunId") not in haric]
+
+
 def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
     """yayin/haberler.json'u ve yayin/haber/<id>.json detaylarını üretir. Özet sözlüğü döndürür."""
     simdi = int(time.time())
@@ -1147,7 +1154,7 @@ def uret(cikti, oyunlar=None, indir=_indir, bekle=BEKLEME):
 
     # Önceki günlerden kalan oyun haberlerine de başlık kuralları (ban, bakım) uygulanır: içerikleri elde yok
     yeni_id = {y["id"] for y in yeni}
-    kalan_eski = [h for h in eski if not (h.get("tur") == "oyun" and h["id"] not in yeni_id
+    kalan_eski = [h for h in haricsiz(eski) if not (h.get("tur") == "oyun" and h["id"] not in yeni_id
                                           and elenme_nedeni(orijinal_baslik(h)))]
     eski_elenen = len(eski) - len(kalan_eski)
     haberler = birlestir(kalan_eski, yeni, simdi)
