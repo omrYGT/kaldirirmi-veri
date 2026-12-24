@@ -4586,5 +4586,200 @@
   "pop": 0.0,
   "eklenme": "2026-12-24",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4190960,
+  "ad": "LOST & FOUND",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "9 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4190960/3ed327ef7847b7d44ab9f6331c92d360e7f0d541/header.jpg?t=1795627024",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10; 64-Bit\nProcessor: Dual-core Intel or AMD, 2.0 GHz\nMemory: 4 GB RAM\nGraphics: DirectX 11 compatible, 2 GB VRAM\nDirectX: Version 11\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10; 64-Bit",
+     "islemci": "Dual-core Intel or AMD, 2.0 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DirectX 11 compatible, 2 GB VRAM",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10, Windows 11; 64-Bit\nProcessor: Quad-core Intel or AMD, 2.5 GHz or faster\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 470 or AMD Radeon 6870 HD series card or higher\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10, Windows 11; 64-Bit",
+     "islemci": "Quad-core Intel or AMD, 2.5 GHz or faster",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 470 or AMD Radeon 6870 HD series card or higher",
+     "directx": "Version 12",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-24",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3550490,
+  "ad": "Overcome Your Fears - Caretaker",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "20 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 200,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3550490/cbd34ac4c5465cd866035baad4f75ec11293aea1/header.jpg?t=1785927968",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-2300 | AMD FX-6350\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 650 Ti, 2 GB | AMD Radeon R7 360, 2 GB\nDirectX: Version 11\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-2300 | AMD FX-6350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 650 Ti, 2 GB | AMD Radeon R7 360, 2 GB",
+     "directx": "Version 11",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-4670 | AMD Ryzen5 1600\nMemory: 16 GB RAM\nGraphics: NVIDIA GTX 1660Ti 6GB or AMD Radeon RX 580 8GB\nDirectX: Version 11\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-4670 | AMD Ryzen5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1660Ti 6GB or AMD Radeon RX 580 8GB",
+     "directx": "Version 11",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 8.305,
+  "eklenme": "2026-12-24",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3478870,
+  "ad": "GeoGuessr Steam Edition",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Casual",
+   "Strategy",
+   "Free To Play",
+   "Early Access"
+  ],
+  "cikis_tarihi": "8 May, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3478870/e0c0522dd127b964e0917c613c51a9c9f2da21fb/header.jpg?t=1795688647",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: 1.66 GHz Intel i5 or equivalent\nMemory: 4 GB RAM\nGraphics: Any\nNetwork: Broadband Internet connection\nStorage: 300 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "1.66 GHz Intel i5 or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Any",
+     "depolama": "300 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-24",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 5472150,
+  "ad": "Super Tank Rumble: Unlimited",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "10 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5472150/704b4ad81f2712833e26d388f33daa37280297b3/header.jpg?t=1796893227",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i3-6100 / AMD Ryzen 3 1200\nMemory: 4 GB RAM\nGraphics: NVIDIA GTX 750 Ti 2 GB / AMD Radeon RX 550 2 GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 1 GB available space\nSound Card: Windows Compatible Audio Device",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i3-6100 / AMD Ryzen 3 1200",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GTX 750 Ti 2 GB / AMD Radeon RX 550 2 GB",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64-bit\nProcessor: Intel Core i5-8400 / AMD Ryzen 5 2600\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 1050 / AMD Radeon RX 560\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 1 GB available space\nSound Card: Windows Compatible Audio Device",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-bit",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 5 2600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1050 / AMD Radeon RX 560",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-24",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 5189160,
+  "ad": "We March as One",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "13 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 533,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5189160/52bc72368a29a1a13173db5ec3481a242422a6ca/header.jpg?t=1794596550",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit (21H1 or newer)\nProcessor: Quad-core CPU — Intel Core i5-6400 / AMD Ryzen 3 1200\nMemory: 8192 MB RAM\nGraphics: Any DirectX 11 capable GPU with 1 GB VRAM (GeForce GTX 750 / Radeon R7 260 / Intel UHD 630)\nDirectX: Version 11\nStorage: 2048 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit (21H1 or newer)",
+     "islemci": "Quad-core CPU — Intel Core i5-6400 / AMD Ryzen 3 1200",
+     "ram": "8192 MB RAM",
+     "ekran_karti": "Any DirectX 11 capable GPU with 1 GB VRAM (GeForce GTX 750 / Radeon R7 260 / Intel UHD 630)",
+     "directx": "Version 11",
+     "depolama": "2048 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.58,
+  "eklenme": "2026-12-24",
+  "kaynak": "gunluk"
  }
 ]

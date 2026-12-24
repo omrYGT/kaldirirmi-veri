@@ -902,8 +902,16 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "SVGA"
+  },
+  {
+   "oyun": "GeoGuessr Steam Edition",
+   "id": 3478870,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Any"
   }
  ],
- "okunamayan_toplam": 225,
+ "okunamayan_toplam": 226,
  "guven_tutarsiz": []
 }
