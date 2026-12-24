@@ -294,9 +294,9 @@
   },
   "1549250": {
    "ad": "UNDECEMBER: The Farside",
-   "cikis": "2022-01-13",
-   "kaynak": "https://gamedeveloper.com/press-release/line-games-hack-slash-arpg-undecember-launched-in-south-korea",
-   "not": "Güney Kore çıkışı; dünya ve Steam çıkışı Ekim 2022"
+   "cikis": "2022-10-12",
+   "kaynak": "https://www.gamedeveloper.com/press-release/hack-and-slash-aprg-undecember-is-now-available-worldwide",
+   "not": "Steam ve dünya çıkışı; Güney Kore 13.01.2022"
   },
   "688420": {
    "ad": "Bad North: Jotunn Edition",
@@ -469,12 +469,6 @@
    "kaynak": "https://www.kongregate.com/games/light_bringer777/learn-to-fly-3",
    "not": "Tarayıcı oyunu olarak çıktı; Steam sayfasındaki ilk çıkış alanı da aynı günü veriyor"
   },
-  "622650": {
-   "ad": "Bendy and the Ink Machine",
-   "cikis": "2017-02-10",
-   "kaynak": "https://bendy.wiki.gg/wiki/Bendy_and_the_Ink_Machine",
-   "not": "İlk bölümün çıkışı (Game Jolt); Steam sayfasındaki ilk çıkış alanı da aynı günü veriyor"
-  },
   "225840": {
    "ad": "Sven Co-op",
    "cikis": "1999-01-19",
@@ -630,6 +624,18 @@
    "cikis": "2026-06-17",
    "kaynak": "https://store.steampowered.com/news/app/838350/view/1835871199300277",
    "not": "1.0 çıkışı; erken erişim 21.09.2018"
+  },
+  "1250410": {
+   "ad": "Microsoft Flight Simulator (2020) 40th Anniversary Edition",
+   "cikis": "2020-08-18",
+   "kaynak": "https://www.flightsimulator.com/microsoft-flight-simulator-set-for-launch-on-august-18-for-pc-also-with-xbox-game-pass-for-pc-beta/",
+   "not": "PC çıkışı 18.08.2020 (Xbox Wire aynı gün \"Available Now\" yazdı); 40. Yıl sürümü aynı sayfaya sonradan geldi"
+  },
+  "221680": {
+   "ad": "Rocksmith 2014 Edition REMASTERED LEARN & PLAY",
+   "cikis": "2013-10-22",
+   "kaynak": "https://www.guitarworld.com/artists/ubisoft-introduces-rocksmith-2014-edition-authentic-guitar-lessons",
+   "not": "İlk çıkış (PC dahil, Kuzey Amerika); Ubisoft'un 22.10.2013 PlayStation Blog yazısı da aynı günü veriyor. Remastered aynı oyunun güncellemesi"
   }
  }
 }
