@@ -159,6 +159,31 @@ def cikis_tarihi(metin):
         return None
 
 
+def elle_cikislar(yol=None):
+    """Elle doğrulanmış çıkış tarihleri: {appid: "2023-09-27"} (data/cikis_duzeltme.json). Hiçbir betik bu dosyaya
+    yazmaz. Tarihi bozuk satır atlanır ve UYARI yazılır (günlük iş durmasın)."""
+    yol = yol or os.path.join(KOK, 'data', 'cikis_duzeltme.json')
+    if not os.path.exists(yol):
+        return {}
+    with open(yol, encoding='utf-8') as f:
+        kayitlar = json.load(f).get('oyunlar', {})
+    sonuc = {}
+    for a, k in kayitlar.items():
+        t = str(k.get('cikis'))
+        try:
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', t):
+                raise ValueError(t)
+            sonuc[int(a)] = datetime.date.fromisoformat(t).isoformat()
+        except ValueError:
+            print(f'UYARI: cikis_duzeltme.json: {a} tarihi okunamadı ({t}), atlandı')
+    return sonuc
+
+
+def cikis_sec(g, elle):
+    """Oyunun çıkış tarihi: önce elle doğrulanmış olan (elle_cikislar), yoksa veri dosyasındaki / Steam'deki."""
+    return elle.get(g['appid']) or g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))
+
+
 def paketle(r):
     if not r:
         return None
@@ -337,6 +362,8 @@ def main(cikti=None):
     rekabet_listesi = R.oku()
     # Gerçek dikey kapak adresi, yalnız varsayılan library_600x900.jpg adresinden farklıysa (motor/steam_dikey.py)
     dikey_adresler = steam_dikey.adresler()
+    # Elle doğrulanmış çıkış tarihleri (data/cikis_duzeltme.json) Steam'dekini ezer
+    elle_cikis = elle_cikislar()
 
     out = []
     # Gereksinimlerde tanınmayan ya da formülle tahmin edilen parçalar ve hiç okunamayan gereksinimler (günlük rapor)
@@ -447,7 +474,7 @@ def main(cikti=None):
             out[-1].setdefault('kalibrasyon', {})['kanit'] = tam_kanit
         if olc_destek.get(str(g['appid'])):
             out[-1]['olc'] = olc_destek[str(g['appid'])]
-        cikis = g.get('cikis') or cikis_tarihi(g.get('cikis_tarihi'))
+        cikis = cikis_sec(g, elle_cikis)
         if cikis:  # "Yeni çıkanlar" bölümü için (2026-11-04 biçiminde)
             out[-1]['cikis'] = cikis
 

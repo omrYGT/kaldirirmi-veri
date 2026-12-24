@@ -1,0 +1,64 @@
+{
+ "_aciklama": "Elle doğrulanmış çıkış tarihleri. Steam'in tarihini ezer (motor/uygulama_verisi.py cikis_sec). Hiçbir betik bu dosyaya yazmaz; yalnız elle değişir. Tarih YYYY-AA-GG, \"kaynak\" yapımcının resmî sayfası ya da Steam. Günü doğrulanamayan oyun yazılmaz, boş kalır.",
+ "oyunlar": {
+  "730": {
+   "ad": "Counter-Strike 2",
+   "cikis": "2023-09-27",
+   "kaynak": "https://store.steampowered.com/news/app/730/view/3747614808335282785",
+   "not": "Steam sayfası CS:GO'nun tarihini (2012-08-21) gösteriyor; Valve'ın 27.09.2023 sürüm notu: \"Counter-Strike 2 is now available\""
+  },
+  "-1": {
+   "ad": "VALORANT",
+   "cikis": "2020-06-02",
+   "kaynak": "https://playvalorant.com/en-us/news/announcements/valorant-closed-beta-ends-may-28/",
+   "not": "Dünya çapında çıkış 2 Haziran (PC)"
+  },
+  "-2": {
+   "ad": "League of Legends",
+   "cikis": "2009-10-27",
+   "kaynak": "https://www.riotgames.com/darkroom/original/305877d56661fc59b724a0035f9b7277:2d6eb23488c67393e4d410e47bbf91d8/l10-press-release.pdf",
+   "not": "Riot 10. yıl bülteni: yıl dönümü 27 Ekim; riotgames.com/en/faq: Ekim 2009"
+  },
+  "-3": {
+   "ad": "Fortnite",
+   "cikis": "2017-09-26",
+   "kaynak": "https://www.fortnite.com/news/fortnite-battle-royale-goes-free",
+   "not": "Battle Royale'in herkese ücretsiz açıldığı gün. Ücretli erken erişim (Save the World) 20-21 Temmuz 2017'de başladı"
+  },
+  "-4": {
+   "ad": "Minecraft: Java Edition",
+   "cikis": "2011-11-18",
+   "kaynak": "https://news.xbox.com/en-us/2024/05/17/minecraft-15-years-most-important-moments/",
+   "not": "1.0 tam sürümü"
+  },
+  "2357570": {
+   "ad": "Overwatch 2",
+   "cikis": "2022-10-04",
+   "kaynak": "https://overwatch.blizzard.com/en-us/news/23814216/overwatch-2-launches-october-4-as-a-free-to-play-live-experience/",
+   "not": "Steam'e geliş 10.08.2023, oyunun çıkışı değil"
+  },
+  "1938090": {
+   "ad": "Call of Duty: Warzone",
+   "cikis": "2022-11-16",
+   "kaynak": "https://www.callofduty.com/blog/2022/11/call-of-duty-modern-warfare-II-warzone-2-0-season-01-overview-battle-pass-dmz",
+   "not": "Bugünkü Warzone, 2.0 adıyla çıktı. Steam'deki 28.10.2022 aynı sayfayı kullanan Modern Warfare II'nin tarihi; ilk Warzone 2020'de çıkan ayrı oyundu"
+  },
+  "2933620": {
+   "ad": "Call of Duty: Black Ops 6",
+   "cikis": "2024-10-25",
+   "kaynak": "https://www.activision.com/games/call-of-duty/call-of-duty-black-ops-6"
+  },
+  "3606480": {
+   "ad": "Call of Duty: Black Ops 7",
+   "cikis": "2025-11-14",
+   "kaynak": "https://www.activision.com/games/call-of-duty/call-of-duty-black-ops-7",
+   "not": "Steam 21.11.2025 gösteriyor; resmî sayfa 14 Kasım"
+  },
+  "3405690": {
+   "ad": "EA SPORTS FC 26",
+   "cikis": "2025-09-26",
+   "kaynak": "https://www.ea.com/news/easports-fc26-now-available",
+   "not": "Standart sürüm; Ultimate erken erişimi 19 Eylül"
+  }
+ }
+}

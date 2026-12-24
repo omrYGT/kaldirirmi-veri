@@ -32,6 +32,7 @@ GitHub, 60 gün boyunca hiçbir değişiklik olmayan depolarda zamanlanmış iş
 | --- | --- |
 | `yayin/` | Uygulamanın indirdiği oyun listesi (`oyunlar.json`), parça listesi (`parcalar.json`) ve sürüm bilgisi (`surum.json`) |
 | `data/yeni_parcalar.json` | Sonradan eklenen ekran kartları ve işlemciler |
+| `data/cikis_duzeltme.json` | Elle doğrulanmış çıkış tarihleri; Steam'in tarihini ezer, günlük iş değiştirmez |
 | `data/rapor/eksik_parcalar.json` | Günlük işin raporu: tanınmayan parçalar ve okunamayan gereksinimler |
 | `arac/gunluk.py` | Günlük iş |
 | `motor/uygulama_verisi.py` | Oyun listelerini birleştirir, uygulamanın okuduğu listeyi üretir (`--cikti klasör`) |
