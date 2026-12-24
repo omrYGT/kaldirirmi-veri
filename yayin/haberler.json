@@ -3,6 +3,186 @@
  "tarih": "2026-12-24",
  "haberler": [
   {
+   "id": "steam-1852363463759761",
+   "tur": "oyun",
+   "baslik": "Hooded Horse Kış Yayıncı Satışında 9 Kings Haber Özeti",
+   "ozet": "Herkese merhaba! 9 Kings geliştiricileri, 1.0 güncellemesinden sonra oyuna iyileştirmeler, yeni özellikler ve dengeleme değişiklikleri getirmek için yoğun bir şekilde çalışıyorlar. Kaçırmış olabileceğiniz son gelişmelerle ilgili haberler için aşağıdaki özetin tamamına göz atın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463759761",
+   "tarih": 1798124438,
+   "kaynak": "9 Kings",
+   "oyunId": 2784470,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/44897639/cd8e154e8b645ac2d7f4562c5e15eac724e4c269.png",
+   "diller": {
+    "en": {
+     "baslik": "9 Kings News Roundup at the Hooded Horse Winter Publisher Sale",
+     "ozet": "Hey everybody! The 9 Kings devs have been hard at work bringing improvements, additions, and balance changes to the game after the 1.0 update. Check out the full roundup below for any recent development news you may have missed…"
+    },
+    "tr": {
+     "baslik": "Hooded Horse Kış Yayıncı Satışında 9 Kings Haber Özeti",
+     "ozet": "Herkese merhaba! 9 Kings geliştiricileri, 1.0 güncellemesinden sonra oyuna iyileştirmeler, yeni özellikler ve dengeleme değişiklikleri getirmek için yoğun bir şekilde çalışıyorlar. Kaçırmış olabileceğiniz son gelişmelerle ilgili haberler için aşağıdaki özetin tamamına göz atın…"
+    },
+    "es": {
+     "baslik": "Resumen de noticias de 9 Kings en la venta de invierno de la editorial Hooded Horse",
+     "ozet": "¡Hola a todos! Los desarrolladores de 9 Kings han estado trabajando sin descanso para introducir mejoras, novedades y cambios de equilibrio en el juego tras la actualización 1.0. Echa un vistazo al resumen completo que aparece a continuación para conocer las últimas noticias sobre el desarrollo que te hayas podido perder…"
+    },
+    "pt": {
+     "baslik": "Resumo das notícias do 9 Kings na liquidação de inverno da editora Hooded Horse",
+     "ozet": "Olá, pessoal! A equipe de desenvolvimento do 9 Kings tem trabalhado intensamente para trazer melhorias, novidades e ajustes de equilíbrio ao jogo após a atualização 1.0. Confira abaixo o resumo completo com todas as notícias recentes sobre o desenvolvimento que você talvez tenha perdido…"
+    },
+    "de": {
+     "baslik": "9 Kings – Nachrichtenüberblick beim Winter-Verlagsverkauf von „The Hooded Horse“",
+     "ozet": "Hallo zusammen! Die Entwickler von „9 Kings“ haben nach dem 1.0-Update fleißig daran gearbeitet, Verbesserungen, Neuerungen und Anpassungen am Spielgleichgewicht vorzunehmen. Schaut euch die vollständige Zusammenfassung unten an, um alle aktuellen Neuigkeiten aus der Entwicklung nachzulesen, die ihr vielleicht verpasst habt…"
+    },
+    "fr": {
+     "baslik": "9 Kings : tour d'horizon de l'actualité lors de la vente d'hiver des éditeurs organisée par Hooded Horse",
+     "ozet": "Salut à tous ! Les développeurs de 9 Kings ont travaillé d'arrache-pied pour apporter des améliorations, des ajouts et des ajustements d'équilibrage au jeu après la mise à jour 1.0. Découvrez ci-dessous le récapitulatif complet pour ne rien manquer des dernières actualités concernant le développement…"
+    },
+    "ru": {
+     "baslik": "9 обзоров новостей от Kings на зимней распродаже издательских прав «Hooded Horse»",
+     "ozet": "Привет всем! Разработчики 9 Kings усердно работают над улучшением игры, добавлением новых элементов и корректировкой баланса после выхода обновления 1.0. Ознакомьтесь с полным обзором ниже, чтобы узнать о последних новостях из мира разработки, которые вы, возможно, пропустили…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463759392",
+   "tur": "oyun",
+   "baslik": "İyi Tatiller, Mutlu Noeller ve Yeni Yılınız Kutlu Olsun!",
+   "ozet": "Noel’in yaklaşması ve 2026 yılının sona ermesiyle birlikte, War Thunder’da geçen bir başka hareketli yılı geriye dönüp değerlendirmek istiyoruz! Beş büyük güncelleme ve sayısız yama ile Macar…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463759392",
+   "tarih": 1798117213,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/ae0b755352c9c31144537588f8a2153a6cba4e28.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Happy Holidays, Merry Christmas and a Happy New Year!",
+     "ozet": "With Christmas just around the corner and 2026 drawing to a close, we’d like to take a moment to look back on another eventful year in War Thunder! Across five Major Updates and heaps of patches, we’ve introduced Hungarian…"
+    },
+    "tr": {
+     "baslik": "İyi Tatiller, Mutlu Noeller ve Yeni Yılınız Kutlu Olsun!",
+     "ozet": "Noel’in yaklaşması ve 2026 yılının sona ermesiyle birlikte, War Thunder’da geçen bir başka hareketli yılı geriye dönüp değerlendirmek istiyoruz! Beş büyük güncelleme ve sayısız yama ile Macar…"
+    },
+    "es": {
+     "baslik": "¡Felices fiestas, feliz Navidad y próspero Año Nuevo!",
+     "ozet": "Con la Navidad a la vuelta de la esquina y el año 2026 llegando a su fin, nos gustaría dedicar un momento a repasar otro año lleno de acontecimientos en War Thunder. A lo largo de cinco actualizaciones importantes y un montón de parches, hemos introducido los vehículos húngaros…"
+    },
+    "pt": {
+     "baslik": "Boas Festas, Feliz Natal e Feliz Ano Novo!",
+     "ozet": "Com o Natal se aproximando e 2026 chegando ao fim, gostaríamos de reservar um momento para relembrar mais um ano repleto de acontecimentos no War Thunder! Ao longo de cinco grandes atualizações e inúmeros patches, introduzimos os húngaros…"
+    },
+    "de": {
+     "baslik": "Schöne Feiertage, frohe Weihnachten und ein gutes neues Jahr!",
+     "ozet": "Da Weihnachten vor der Tür steht und das Jahr 2026 sich dem Ende zuneigt, möchten wir einen Moment innehalten und auf ein weiteres ereignisreiches Jahr in War Thunder zurückblicken! Mit fünf großen Updates und unzähligen Patches haben wir ungarische…"
+    },
+    "fr": {
+     "baslik": "Joyeuses fêtes, joyeux Noël et bonne année !",
+     "ozet": "À l'approche de Noël et alors que l'année 2026 touche à sa fin, nous aimerions prendre un moment pour revenir sur une nouvelle année riche en événements dans War Thunder ! Au fil de cinq mises à jour majeures et d'une multitude de correctifs, nous avons introduit des véhicules hongrois…"
+    },
+    "ru": {
+     "baslik": "С праздниками, с Рождеством и с Новым годом!",
+     "ozet": "В преддверии Рождества и в конце 2026 года мы хотели бы уделить немного времени, чтобы оглянуться назад и подвести итоги ещё одного насыщенного событиями года в War Thunder! В рамках пяти крупных обновлений и множества патчей мы представили венгерские…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463759141",
+   "tur": "oyun",
+   "baslik": "2.63.0.42 Güncellemesi",
+   "ozet": "“Hava Araçları Kara Savaşlarında ve Nükleer Tırmanma” bölümünde, ☢F-16A ADF nükleer saldırı uçağı, ☢F-16CM ile değiştirilmiştir. F/A-18E, F/A-18F — “Saldırı amaçlı 20 mm mermi kemerleri” ve “Yeni 20 mm toplar” modifikasyonları taşınmıştır…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463759141",
+   "tarih": 1798112677,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/ae0ab25d09bc0024a0cf74ac45dcc81c763a1f2c.png",
+   "diller": {
+    "en": {
+     "baslik": "Update 2.63.0.42",
+     "ozet": "Aircraft In Ground Battles and Nuclear Escalation, the ☢F-16A ADF nuclear strike aircraft has been replaced with the ☢F-16CM . F/A-18E, F/A-18F — the “Offensive 20 mm belts” and “New 20 mm cannons” modifications have been moved…"
+    },
+    "tr": {
+     "baslik": "2.63.0.42 Güncellemesi",
+     "ozet": "“Hava Araçları Kara Savaşlarında ve Nükleer Tırmanma” bölümünde, ☢F-16A ADF nükleer saldırı uçağı, ☢F-16CM ile değiştirilmiştir. F/A-18E, F/A-18F — “Saldırı amaçlı 20 mm mermi kemerleri” ve “Yeni 20 mm toplar” modifikasyonları taşınmıştır…"
+    },
+    "es": {
+     "baslik": "Actualización 2.63.0.42",
+     "ozet": "En «Aeronaves en combates terrestres y escalada nuclear», el avión de ataque nuclear ☢F-16A ADF ha sido sustituido por el ☢F-16CM. F/A-18E, F/A-18F: las modificaciones «Cinturones ofensivos de 20 mm» y «Nuevos cañones de 20 mm» se han trasladado…"
+    },
+    "pt": {
+     "baslik": "Atualização 2.63.0.42",
+     "ozet": "Em “Aeronaves em batalhas terrestres e escalada nuclear”, a aeronave de ataque nuclear ☢F-16A ADF foi substituída pela ☢F-16CM. F/A-18E, F/A-18F — as modificações “Cintos ofensivos de 20 mm” e “Novos canhões de 20 mm” foram transferidas…"
+    },
+    "de": {
+     "baslik": "Update 2.63.0.42",
+     "ozet": "In „Aircraft In Ground Battles and Nuclear Escalation“ wurde das ☢F-16A ADF-Atomangriffsflugzeug durch die ☢F-16CM ersetzt. F/A-18E, F/A-18F – die Modifikationen „Offensive 20-mm-Gurte“ und „Neue 20-mm-Kanonen“ wurden verschoben…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 2.63.0.42",
+     "ozet": "Dans « Aircraft In Ground Battles and Nuclear Escalation », l'avion de frappe nucléaire ☢F-16A ADF a été remplacé par le ☢F-16CM. F/A-18E, F/A-18F — les modifications « Ceintures offensives de 20 mm » et « Nouveaux canons de 20 mm » ont été déplacées…"
+    },
+    "ru": {
+     "baslik": "Обновление 2.63.0.42",
+     "ozet": "В игре «Aircraft In Ground Battles and Nuclear Escalation» самолёт ☢F-16A ADF, предназначенный для нанесения ядерных ударов, был заменён на ☢F-16CM. F/A-18E, F/A-18F — модификации «Наступательные 20-мм ленты» и «Новые 20-мм пушки» были перенесены…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463758763",
+   "tur": "oyun",
+   "baslik": "12.9.0 Güncellemesi",
+   "ozet": "Nihayet Noel geldi; nerede olursanız olun, hepinize en içten dileklerimizi sunmak istiyoruz. Bu haftaki Mağaza güncellemesine göz atın, Yule Breakers Etkinliği biletlerinizi mutlaka kullanın ve mutlu bayramlar! MAĞAZA |…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463758763",
+   "tarih": 1798106421,
+   "kaynak": "THE FINALS",
+   "oyunId": 2073850,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/6fe47cfcf80d52e34d664352d83be1a6b1d1f7d6.png",
+   "diller": {
+    "en": {
+     "baslik": "Update 12.9.0",
+     "ozet": "Christmas is finally here, and we’d like to extend our best wishes to all of you , wherever you are. Check out this week’s Store update, make sure to redeem your tickets for the Yule Breakers Event and Happy Holidays! STORE |…"
+    },
+    "tr": {
+     "baslik": "12.9.0 Güncellemesi",
+     "ozet": "Nihayet Noel geldi; nerede olursanız olun, hepinize en içten dileklerimizi sunmak istiyoruz. Bu haftaki Mağaza güncellemesine göz atın, Yule Breakers Etkinliği biletlerinizi mutlaka kullanın ve mutlu bayramlar! MAĞAZA |…"
+    },
+    "es": {
+     "baslik": "Actualización 12.9.0",
+     "ozet": "Por fin ha llegado la Navidad y nos gustaría enviaros nuestros mejores deseos a todos, estéis donde estéis. Echad un vistazo a las novedades de la tienda de esta semana, no olvidéis canjear vuestras entradas para el evento «Yule Breakers» y ¡felices fiestas! TIENDA |…"
+    },
+    "pt": {
+     "baslik": "Atualização 12.9.0",
+     "ozet": "O Natal finalmente chegou, e gostaríamos de enviar nossos melhores votos a todos vocês, onde quer que estejam. Confiram as novidades da Loja desta semana, não se esqueçam de resgatar seus ingressos para o evento Yule Breakers e tenham boas festas! LOJA |…"
+    },
+    "de": {
+     "baslik": "Update 12.9.0",
+     "ozet": "Endlich ist Weihnachten da, und wir möchten euch allen, wo auch immer ihr seid, unsere besten Wünsche übermitteln. Schaut euch das Store-Update dieser Woche an, löst unbedingt eure Tickets für das „Yule Breakers“-Event ein und frohe Feiertage! STORE |…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 12.9.0",
+     "ozet": "Noël est enfin là, et nous tenons à vous adresser nos meilleurs vœux à tous, où que vous soyez. Découvrez les nouveautés de la boutique de cette semaine, n’oubliez pas d’échanger vos tickets pour l’événement « Yule Breakers » et passez de joyeuses fêtes ! BOUTIQUE |…"
+    },
+    "ru": {
+     "baslik": "Обновление 12.9.0",
+     "ozet": "Наконец-то наступило Рождество, и мы хотели бы поздравить всех вас, где бы вы ни находились. Ознакомьтесь с обновлениями магазина на этой неделе, не забудьте обменять свои билеты на участие в событии «Yule Breakers» и счастливых праздников! МАГАЗИН |…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463758542",
    "tur": "oyun",
    "baslik": "Marvel Rivals Sürüm 20261224 Güncelleme Notları",
@@ -318,51 +498,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463755807",
-   "tur": "oyun",
-   "baslik": "Spectre 35 Trophy’de 40 yeni kullanıcı tarafından oluşturulan kamuflaj!",
-   "ozet": "F-35, Su-35S ve J-35, kar fırtınasının içinden yükselirken gerçekten muhteşem bir manzara oluşturuyor! Spectre 35 büyük güncellemesinin yıldızlarına Yeni Yıl için yepyeni bir boya katı versek nasıl olur? Spectre 35 ödülünde neredeyse…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463755807",
-   "tarih": 1798038263,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/e4c11d80155e5d12e7d937d70dafd2af97564eaf.jpg",
-   "diller": {
-    "en": {
-     "baslik": "40 New User-Created Camouflages in the Spectre 35 Trophy!",
-     "ozet": "The F-35, Su-35S and J-35 are quite a sight as they climb through a snowstorm! Why not give the stars of the Spectre 35 major update a fresh coat of paint for the New Year? The Spectre 35 trophy features camouflages for almost…"
-    },
-    "tr": {
-     "baslik": "Spectre 35 Trophy’de 40 yeni kullanıcı tarafından oluşturulan kamuflaj!",
-     "ozet": "F-35, Su-35S ve J-35, kar fırtınasının içinden yükselirken gerçekten muhteşem bir manzara oluşturuyor! Spectre 35 büyük güncellemesinin yıldızlarına Yeni Yıl için yepyeni bir boya katı versek nasıl olur? Spectre 35 ödülünde neredeyse…"
-    },
-    "es": {
-     "baslik": "¡40 nuevos camuflajes creados por los usuarios en el Spectre 35 Trophy!",
-     "ozet": "¡El F-35, el Su-35S y el J-35 ofrecen un espectáculo impresionante mientras ascienden en medio de una tormenta de nieve! ¿Por qué no darles a las estrellas de la gran actualización del Spectre 35 una nueva capa de pintura para el Año Nuevo? El trofeo del Spectre 35 incluye camuflajes para casi…"
-    },
-    "pt": {
-     "baslik": "40 novas camuflagens criadas por usuários no Spectre 35 Trophy!",
-     "ozet": "O F-35, o Su-35S e o J-35 são um espetáculo à parte ao subirem em meio a uma tempestade de neve! Que tal dar uma nova camada de tinta nas estrelas da grande atualização do Spectre 35 para o Ano Novo? O troféu do Spectre 35 traz camuflagens para quase…"
-    },
-    "de": {
-     "baslik": "40 neue, von Nutzern erstellte Tarnmuster im „Spectre 35 Trophy“!",
-     "ozet": "Die F-35, die Su-35S und die J-35 bieten einen beeindruckenden Anblick, wenn sie durch einen Schneesturm aufsteigen! Warum verpasst ihr den Stars des großen „Spectre 35“-Updates zum neuen Jahr nicht einen neuen Anstrich? Die „Spectre 35“-Trophäe enthält Tarnmuster für fast…"
-    },
-    "fr": {
-     "baslik": "40 nouveaux camouflages créés par les utilisateurs dans le Spectre 35 Trophy !",
-     "ozet": "Le F-35, le Su-35S et le J-35 offrent un spectacle impressionnant alors qu’ils s’élèvent dans une tempête de neige ! Pourquoi ne pas offrir aux vedettes de la mise à jour majeure « Spectre 35 » une nouvelle couche de peinture pour la nouvelle année ? Le trophée « Spectre 35 » propose des camouflages pour presque…"
-    },
-    "ru": {
-     "baslik": "40 новых камуфляжей, созданных пользователями, в трофее «Spectre 35»!",
-     "ozet": "F-35, Су-35С и J-35 выглядят просто потрясающе, когда набирают высоту в снежной буре! Почему бы не обновить окраску звезд крупного обновления Spectre 35 к Новому году? В наборе трофеев Spectre 35 представлены камуфляжи практически для всех…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463755242",
    "tur": "oyun",
    "baslik": "Noel Güncellemesi geldi!",
@@ -448,51 +583,6 @@
     "ru": {
      "baslik": "Идут приготовления к новогодним фейерверкам, прямая трансляция розыгрыша призов от Ahsarah Essence Skin!",
      "ozet": "Здравствуйте, игроки! 24 декабря мы проведем обновление без остановки серверов. Обновление не повлияет на игровой процесс и подбор игроков. Если после обновления у вас возникнут какие-либо проблемы, пожалуйста, перезапустите игру, чтобы завершить…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463754883",
-   "tur": "oyun",
-   "baslik": "Steam Kış İndirimi sırasında çok çeşitli paketlerde %50 indirimden yararlanın!",
-   "ozet": "Bu Kış İndirimi, öncekilerden çok daha özel! Geçmiş indirimlerde yer alan her ulus için hazırlanan başlangıç paketlerinin yanı sıra, artık yüksek seviyeli araçların yer aldığı üç yeni paket de mevcut! Ne zaman: 23 Aralık’tan itibaren (11:00…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463754883",
-   "tarih": 1798024123,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/d6420bdc6d408f35e9ea9ef7e25f94f13ed2051b.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Get 50% Off a Wide Range of Packs during the Steam Winter Sale!",
-     "ozet": "This Winter Sale is even more special than before! In addition to the starter packs for every nation, which have appeared in past sales, there are now three new packs featuring high-rank vehicles! When: From December 23rd (11:00…"
-    },
-    "tr": {
-     "baslik": "Steam Kış İndirimi sırasında çok çeşitli paketlerde %50 indirimden yararlanın!",
-     "ozet": "Bu Kış İndirimi, öncekilerden çok daha özel! Geçmiş indirimlerde yer alan her ulus için hazırlanan başlangıç paketlerinin yanı sıra, artık yüksek seviyeli araçların yer aldığı üç yeni paket de mevcut! Ne zaman: 23 Aralık’tan itibaren (11:00…"
-    },
-    "es": {
-     "baslik": "¡Consigue un 50 % de descuento en una amplia selección de paquetes durante las rebajas de invierno de Steam!",
-     "ozet": "¡Esta oferta de invierno es aún más especial que antes! Además de los paquetes de inicio para cada nación, que ya han aparecido en ofertas anteriores, ¡ahora hay tres nuevos paquetes con vehículos de alto rango! Cuándo: A partir del 23 de diciembre (11:00…"
-    },
-    "pt": {
-     "baslik": "Ganhe 50% de desconto em uma ampla variedade de pacotes durante a Promoção de Inverno do Steam!",
-     "ozet": "Esta Promoção de Inverno está ainda mais especial do que antes! Além dos pacotes iniciais para cada nação, que já apareceram em promoções anteriores, agora há três novos pacotes com veículos de alto nível! Quando: A partir de 23 de dezembro (11h…"
-    },
-    "de": {
-     "baslik": "Sichern Sie sich während des Steam-Winter-Sales 50 % Rabatt auf eine große Auswahl an Paketen!",
-     "ozet": "Dieser Winter-Sale ist noch besonderer als zuvor! Zusätzlich zu den Starter-Paketen für jede Nation, die bereits bei früheren Sales erhältlich waren, gibt es nun drei neue Pakete mit Fahrzeugen hoher Stufen! Wann: Ab dem 23. Dezember (11:00 Uhr…"
-    },
-    "fr": {
-     "baslik": "Profitez de 50 % de réduction sur une large sélection de packs pendant les soldes d'hiver de Steam !",
-     "ozet": "Cette promotion d'hiver est encore plus exceptionnelle que les précédentes ! En plus des packs de démarrage pour chaque nation, déjà proposés lors des promotions précédentes, trois nouveaux packs contenant des véhicules de haut rang font désormais leur apparition ! Quand : À partir du 23 décembre (11 h…"
-    },
-    "ru": {
-     "baslik": "Воспользуйтесь скидкой 50 % на широкий ассортимент наборов во время зимней распродажи в Steam!",
-     "ozet": "Эта зимняя распродажа стала ещё более особенной, чем раньше! Помимо стартовых наборов для каждой нации, которые появлялись в предыдущих распродажах, теперь доступны три новых набора с высокоуровневыми машинами! Когда: с 23 декабря (11:00…"
     }
    },
    "ceviri": true
@@ -3327,51 +3417,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463723721",
-   "tur": "oyun",
-   "baslik": "Hızlı Düzeltme 12.7.1",
-   "ozet": "Merhaba Yarışmacılar, 12.7 Güncellemesi’nde ortaya çıkan bazı sorunları gidermek için bir Hotfix yayınladık. Bildirimleriniz için teşekkürler, Arena’da görüşmek üzere! OYUN GÜNCELLEMESİ | İÇERİK VE HATA DÜZELTMELERİ PERFORMANS İstemcinin çökmesine neden olan sorunlar giderildi; bunlardan bazıları…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723721",
-   "tarih": 1797411561,
-   "kaynak": "THE FINALS",
-   "oyunId": 2073850,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/5c60886e037b309d98d4cbc9c2b368522a3ba3b9.png",
-   "diller": {
-    "en": {
-     "baslik": "Hotfix 12.7.1",
-     "ozet": "Hey Contestants, We have deployed a Hotfix to fix some issues introduced in Update 12.7. Thanks for your reports, see you in the Arena! GAME UPDATE | CONTENT & BUG FIXES PERFORMANCE Fixed issues causing client crashes, including…"
-    },
-    "tr": {
-     "baslik": "Hızlı Düzeltme 12.7.1",
-     "ozet": "Merhaba Yarışmacılar, 12.7 Güncellemesi’nde ortaya çıkan bazı sorunları gidermek için bir Hotfix yayınladık. Bildirimleriniz için teşekkürler, Arena’da görüşmek üzere! OYUN GÜNCELLEMESİ | İÇERİK VE HATA DÜZELTMELERİ PERFORMANS İstemcinin çökmesine neden olan sorunlar giderildi; bunlardan bazıları…"
-    },
-    "es": {
-     "baslik": "Parche 12.7.1",
-     "ozet": "Hola, participantes: Hemos implementado una corrección de emergencia para solucionar algunos problemas que surgieron con la actualización 12.7. Gracias por vuestros informes. ¡Nos vemos en la Arena! ACTUALIZACIÓN DEL JUEGO | CONTENIDO Y CORRECCIONES DE ERRORES RENDIMIENTO Se han solucionado problemas que provocaban fallos en el cliente, entre ellos…"
-    },
-    "pt": {
-     "baslik": "Correção 12.7.1",
-     "ozet": "Olá, participantes! Lançamos uma correção de emergência para resolver alguns problemas introduzidos na Atualização 12.7. Obrigado pelos relatos de vocês. Nos vemos na Arena! ATUALIZAÇÃO DO JOGO | CONTEÚDO E CORREÇÕES DE BUG DESEMPENHO Problemas que causavam travamentos do cliente foram corrigidos, incluindo…"
-    },
-    "de": {
-     "baslik": "Hotfix 12.7.1",
-     "ozet": "Hallo Teilnehmer, wir haben einen Hotfix bereitgestellt, um einige Probleme zu beheben, die mit Update 12.7 aufgetreten sind. Vielen Dank für eure Meldungen, wir sehen uns in der Arena! SPIEL-UPDATE | INHALTE & FEHLERBEHEBUNGEN LEISTUNG Es wurden Probleme behoben, die zu Client-Abstürzen führten, darunter…"
-    },
-    "fr": {
-     "baslik": "Correctif 12.7.1",
-     "ozet": "Salut à tous les joueurs ! Nous avons déployé un correctif pour résoudre certains problèmes apparus avec la mise à jour 12.7. Merci pour vos signalements, rendez-vous dans l’Arène ! MISE À JOUR DU JEU | CONTENU ET CORRECTIONS DE BOGUES PERFORMANCES Problèmes résolus provoquant des plantages du client, notamment…"
-    },
-    "ru": {
-     "baslik": "Исправление 12.7.1",
-     "ozet": "Привет, участники! Мы выпустили исправление, устраняющее некоторые проблемы, возникшие в обновлении 12.7. Спасибо за ваши сообщения, до встречи на Арене! ОБНОВЛЕНИЕ ИГРЫ | НОВЫЙ КОНТЕНТ И ИСПРАВЛЕНИЯ ОШИБОК ПРОИЗВОДИТЕЛЬНОСТЬ Исправлены проблемы, приводившие к сбоям клиента, в том числе…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463722683",
    "tur": "oyun",
    "baslik": "Team Fortress 2 Güncellemesi Yayınlandı",
@@ -4573,51 +4618,6 @@
     "ru": {
      "baslik": "«На поверхности»",
      "ozet": "ТРИНАДЦАТЬ ЛЕТ «RUST» Тринадцать лет назад игра «Rust» на ПК была всего лишь скромным экспериментом — минималистичной песочницей в жанре выживания (со зомби!), где камень, факел и чистая упорство — вот и всё, что стояло между вами и потенциально очень…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567573506",
-   "tur": "oyun",
-   "baslik": "Call of Duty: Modern Warfare 4 1. Sezon Reloaded Güncelleme Notları",
-   "ozet": "Sezon 1 Reloaded, yeni içerikler, güncellemeler ve daha fazlasıyla tatil kaosunu getiriyor. DMZ PVE SEÇENEĞİ: Yakın zamanda oyun içinde yaptığımız ankete dayanarak, DMZ’ye özel bir PvE seçeneği ekliyoruz. Ankete katılanların %70’e yakını şuna ilgi gösterdi…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573506",
-   "tarih": 1796310893,
-   "kaynak": "Call of Duty: Warzone",
-   "oyunId": 1938090,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/42501705/72557d51fa56d6f869fc7d9512314ca4ffaf1a8f.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Call of Duty: Modern Warfare 4 Season 1 Reloaded Patch Notes",
-     "ozet": "Season 1 Reloaded is bringing holiday chaos with new content, updates, and more. DMZ PVE OPTION Based on our recent in-game survey, we’re adding a dedicated PvE option to DMZ. Up to 70% of those surveyed were interested in having…"
-    },
-    "tr": {
-     "baslik": "Call of Duty: Modern Warfare 4 1. Sezon Reloaded Güncelleme Notları",
-     "ozet": "Sezon 1 Reloaded, yeni içerikler, güncellemeler ve daha fazlasıyla tatil kaosunu getiriyor. DMZ PVE SEÇENEĞİ: Yakın zamanda oyun içinde yaptığımız ankete dayanarak, DMZ’ye özel bir PvE seçeneği ekliyoruz. Ankete katılanların %70’e yakını şuna ilgi gösterdi…"
-    },
-    "es": {
-     "baslik": "Notas del parche «Reloaded» de la temporada 1 de Call of Duty: Modern Warfare 4",
-     "ozet": "La temporada 1 Reloaded trae consigo el caos navideño con nuevo contenido, actualizaciones y mucho más. OPCIÓN PVE EN LA DMZ: según nuestra reciente encuesta en el juego, vamos a añadir una opción PVE específica a la DMZ. Hasta un 70 % de los encuestados se mostraron interesados en tener…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização “Reloaded” da 1ª temporada de Call of Duty: Modern Warfare 4",
-     "ozet": "A 1ª Temporada Reloaded traz o caos das festas de fim de ano com novos conteúdos, atualizações e muito mais. OPÇÃO DE PvE NA DMZ Com base em nossa recente pesquisa no jogo, estamos adicionando uma opção dedicada de PvE à DMZ. Até 70% dos entrevistados demonstraram interesse em ter…"
-    },
-    "de": {
-     "baslik": "Call of Duty: Modern Warfare 4 – Saison 1 „Reloaded“ – Patch-Hinweise",
-     "ozet": "„Season 1 Reloaded“ sorgt mit neuen Inhalten, Updates und vielem mehr für weihnachtliches Chaos. DMZ-PvE-OPTION: Basierend auf unserer kürzlich durchgeführten Umfrage im Spiel fügen wir der DMZ eine eigene PvE-Option hinzu. Bis zu 70 % der Befragten zeigten Interesse an…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de « Call of Duty : Modern Warfare 4 – Saison 1 : Reloaded »",
-     "ozet": "La saison 1 Reloaded s'apprête à semer le chaos pendant les fêtes avec du nouveau contenu, des mises à jour et bien plus encore. OPTION PVE DANS LA DMZ : suite à notre récente enquête en jeu, nous ajoutons une option PvE dédiée à la DMZ. Jusqu’à 70 % des personnes interrogées ont exprimé leur intérêt pour…"
-    },
-    "ru": {
-     "baslik": "Call of Duty: Modern Warfare 4 — Сезон 1: Reloaded. Список изменений",
-     "ozet": "«Season 1 Reloaded» принесет праздничный хаос с новым контентом, обновлениями и многим другим. РЕЖИМ PvE В DMZ. По результатам недавнего опроса в игре мы добавляем в DMZ специальный режим PvE. До 70 % опрошенных выразили заинтересованность в…"
     }
    },
    "ceviri": true

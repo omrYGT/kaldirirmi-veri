@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 1,
   "tarih": "2026-12-24"
  },
  "oyunlar": {
@@ -5717,6 +5717,10 @@
    "motor": "RPG Maker",
    "sayfa": "Finding Paradise",
    "tarih": "2026-12-07"
+  },
+  "3382070": {
+   "bulundu": false,
+   "tarih": "2026-12-24"
   },
   "33930": {
    "bulundu": true,
