@@ -266,6 +266,7 @@ def normal(s):
 
 
 ROMA = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9", "x": "10"}
+RAKAM_ROMA = {v: k for k, v in ROMA.items()}
 # Oyun adından hemen sonra gelince başka (devam / yeniden yapım) oyunu gösteren sözcük: "Kingdom Come Deliverance 2",
 # "Rayman Legends Retold". O tam ad listede yoksa video listedeki oyuna eşleştirilmez.
 DEVAM = re.compile(r"[2-9]|ii|iii|iv|vi|vii|viii|ix|remake|retold|reforged|reborn|rebirth")
@@ -277,8 +278,27 @@ EK = re.compile(
     r"|game of the year|director s cut|directors cut|anniversary|edition|update|patch|version|v ?\d+|\d+ \d+"
     r"|ray ?tracing|rt|path ?tracing|dlss|fsr|xess|benchmark|tested|test|gameplay|performance|fps|pc|beta|demo"
     r"|(?:on|at|in|with) (?:the |a |an )?(?:rtx|gtx|gt|rx|arc|radeon|geforce|intel|amd|nvidia|pc|\d)"
-    r"|max(?:ed)?|ultra|low|medium|high|epic|settings|vs|\d{3,4}p|4k|rtx|gtx|rx|arc|is it|can)"
+    r"|max(?:ed)?|ultra|low|medium|high|epic|settings|vs|\d{3,4}p|4k|rtx|gtx|rx|arc|is it|can"
+    # test sistemi: "Battlefield V : i7 10700K + RX VEGA 64" (alt başlık sanılırsa tam ad reddedilir, kısa ad seçilir)
+    r"|i[3579]|r[3579]|ryzen|core i[3579]|core ultra|xeon|threadripper|pentium|celeron|athlon|fx \d+|apu|uhd|iris"
+    r"|vega \d+|nvidia|geforce|amd|radeon|intel)"
     r"(?: |$)")
+# Oyun adından hemen sonraki devam numarası ("Battlefield 5", "FIFA 17", "Halo VI"); ondalık sürüm ("Minecraft 1.21"),
+# "4K", "1080p" ve sayılan şeyler ("60 FPS", "5 GPUs") değildir.
+NUMARA = re.compile(r"(?:\s+|-)(\d{1,4}|ii|iii|iv|v|vi|vii|viii|ix)(?![\w%]|[.,]\d)"
+                    r"(?!\s*(?:fps|hz|gb|gpus?|cpus?|cards?|games?|settings|presets?|years?|players?|maps?|tests?)\b)")
+# Bir serinin genel adı olan takma adlar: uygulamadaki aramada en yeni oyunu bulur ("battlefield" -> Battlefield 6),
+# video başlığında ise arkasından serinin başka oyununun adı gelebilir ("Call of Duty Black Ops 4").
+# 4 harften kısa adlar ("gta", "cod", "f1") başlıkta zaten aranmaz.
+SERI_ADLARI = {"battlefield", "fifa", "ea fc", "eafc", "call of duty", "red dead", "borderlands",
+               "assassins creed", "formula 1", "kingdom come", "outer worlds", "euro truck"}
+REMAKE = {883710, 952060, 2050650}      # sayfanın kendisi remake (Resident Evil 2, 3, 4): "... Remake" aynı oyundur
+# Adında numara olmayan ama numarayla da anılan oyunlar ("Warzone 2.0", "Warzone 3": aynı oyunun yeni sezonları)
+EK_NUMARA = {1938090: {2, 3}}
+# {oyun: (çıkış günü, önceki oyunun kimliği ya da None, iki oyunun ortak adları)}: çıkıştan önce yayımlanan videoda
+# ortak ad önceki oyundur.
+ESKI_SURUM = {2357570: ("2022-10-04", None, {"overwatch"}),          # Overwatch (listede yok)
+              730: ("2023-09-27", 4465480, {"csgo", "cs go"})}   # Counter-Strike: Global Offensive
 
 
 def roma_rakam(n):
@@ -599,9 +619,12 @@ class Eslestirici:
 
     @staticmethod
     def _sonrasi(baslik, anahtar):
-        """Başlıkta anahtarın (normal() adı) her geçişinden sonraki ham metin (küçük harf, noktasız kısaltma)."""
+        """Başlıkta anahtarın (normal() adı) her geçişinden sonraki ham metin (küçük harf, noktasız kısaltma).
+        Roma rakamı ve rakam aynıdır: "battlefield 5" "Battlefield V"de de bulunur."""
         metin = _kucuk(baslik)
-        desen = r"(?<![a-z0-9])" + r"[^a-z0-9]+".join(map(re.escape, anahtar.split())) + r"(?![a-z0-9])"
+        parcalar = [f"(?:{x}|{RAKAM_ROMA[x]})" if i and x in RAKAM_ROMA else re.escape(x)
+                    for i, x in enumerate(anahtar.split())]
+        desen = r"(?<![a-z0-9])" + r"[^a-z0-9]+".join(parcalar) + r"(?![a-z0-9])"
         return [metin[m.end():] for m in re.finditer(desen, metin)]
 
     @staticmethod
@@ -663,9 +686,62 @@ class Eslestirici:
             return False
         for son in gecis:
             sonraki = t[son:].split(" ", 1)[0]
+            if (ROMA.get(sonraki, sonraki) == ROMA.get(k.split()[-1], k.split()[-1])      # "Battlefield V / 5"
+                    or (sonraki == "remake" and self.oyun.get(k) in REMAKE)):
+                return False
             if not DEVAM.fullmatch(sonraki) or k + " " + sonraki in self.oyun:
                 return False
         return True
+
+    def numara_celisir(self, baslik, k, oyun_id):
+        """Başlıkta k'nin her geçişinden sonra, oyunun kendi adlarındaki numaralarla çelişen bir devam numarası mı
+        geliyor? "Battlefield 5" -> "battlefield" (Battlefield 6'nın takma adı) ve "FIFA 17" -> "fifa" için True;
+        "Kingdom Come 2" -> "Kingdom Come: Deliverance II" için False. Yıl ("Fortnite 2024") yalnız adı yıl numaralı
+        oyunda (FC 27, F1 25) sayılır; "1" adında numara olmayan oyunun kendisidir."""
+        if k.split()[-1].isdigit() or k.split()[-1] in ROMA:
+            return False
+        kendi = {int(x) for a in self.tam.get(oyun_id, ()) for x in roma_rakam(a).split() if x.isdigit()}
+        kendi |= EK_NUMARA.get(oyun_id, set())
+        gecis = self._sonrasi(baslik, k)
+        for geri in gecis:
+            m = NUMARA.match(geri)
+            n = int(ROMA.get(m.group(1), m.group(1))) if m else None
+            if n is None or n in kendi or (n == 1 and not kendi):
+                return False
+            if 1990 <= n <= 2035 and (n % 100 in kendi or not any(10 <= x < 100 for x in kendi)):
+                return False
+        return bool(gecis)
+
+    def seri_baska_oyun(self, baslik, k, oyun_id):
+        """k bir seri adıysa (SERI_ADLARI): başlıkta her geçişinden sonra bu oyunun adında olmayan sözcük mü geliyor?
+        "Call of Duty Black Ops 4" True; "Call of Duty: Warzone", "Battlefield - RTX 4060" False."""
+        if k not in SERI_ADLARI:
+            return False
+        kendi = {x for a in self.tam.get(oyun_id, ()) for x in a.split()} | {"online"} | set(
+            map(str, EK_NUMARA.get(oyun_id, ())))
+        gecis = self._sonrasi(baslik, k)
+        for geri in gecis:
+            if re.match(r"\s*(?:$|[-–—|(\[/,!?+])", geri):
+                return False
+            s = self._bolum(re.sub(r"^\s*:", "", geri)).split()
+            n = 0
+            while n < len(s) and s[n] in kendi:
+                n += 1
+            if any(x.isdigit() or x in ROMA for x in s[:n]):      # "Battlefield 6 : The ..." numarası tutuyor
+                return False
+            s = s[n:]
+            if not s or EK.match(" ".join(s)):
+                return False
+        return bool(gecis)
+
+    def baska_oyun(self, baslik, oyun_id, yayin=None):
+        """Başlıkta oyunun bir adı geçiyor ama video kesin olarak başka oyunun mu (çelişen numara, serinin başka
+        oyunu, oyun çıkmadan önceki ortak ad)? Eski kayıtların denetimi içindir; ad hiç geçmiyorsa False."""
+        t = " " + normal(baslik) + " "
+        tarih, _, ortak = ESKI_SURUM.get(oyun_id, ("", None, ()))
+        return any(self.numara_celisir(baslik, k, oyun_id) or self.seri_baska_oyun(baslik, k, oyun_id)
+                   or (k in ortak and (yayin or tarih)[:10] < tarih)
+                   for k in self.tam.get(oyun_id, ()) if " " + k + " " in t)
 
     @staticmethod
     def bolum_basinda(baslik, k):
@@ -674,35 +750,51 @@ class Eslestirici:
         return any((normal(p) + " ").startswith(k + " ")
                    for p in re.split(r"\s+[-–—|]\s+|[:!?(\[\]/|]|\s+vs\.?\s+", baslik or ""))
 
-    def oyun_basliktan(self, baslik):
+    def oyun_basliktan(self, baslik, yayin=None):
         """Başlığın herhangi bir yerinde geçen en uzun oyun adı (kelime sınırlarıyla). Sayılmayanlar: adından sonra
         ":" ve ek sözcük gelen ("Hell Let Loose: Vietnam" listedeki "Hell Let Loose" değildir), adından sonra devam
         numarası ya da "Remake / Retold" gelen ("Kingdom Come Deliverance 2" listedeki 1. oyun değildir; Roma rakamı
         ve rakam aynı sayılır) ve başlık bölümünün başında olmayan tek sözcüklü takma ad ("Dark Knight").
         ":" sonrası sürüm/güncelleme eki aynı oyundur ("STALKER 2: Update 2.0"). Tam ad geçmiyorsa tek oyuna ait
-        ana ad da kabul edilir, arkasından başka sözcük gelmiyorsa ("The Witcher 3 Remastered", bkz. ana_uygun)."""
-        t = " " + normal(baslik) + " "
+        ana ad da kabul edilir, arkasından başka sözcük gelmiyorsa ("The Witcher 3 Remastered", bkz. ana_uygun).
+        Kısa ad ya da takma ad, numarası çelişiyorsa ("FIFA 17") ya da serinin başka oyunuysa sayılmaz.
+        yayin: videonun yayın tarihi (ISO); eski sürümle ortak ad ("Overwatch", "CS:GO") buna göre ayrılır."""
+        oyun_id = self._basliktan(baslik)
+        tarih, onceki, ortak = ESKI_SURUM.get(oyun_id and oyun_id[1], ("", None, ()))
+        if oyun_id and yayin and yayin[:10] < tarih and oyun_id[0] in ortak:
+            return onceki if onceki in self.tam else None
+        return oyun_id[1] if oyun_id else None
+
+    def _basliktan(self, baslik):
+        """oyun_basliktan'ın eşleştirmesi: (eşleşen ad, oyun kimliği) ya da None."""
+        ham_t = " " + normal(baslik) + " "
+        roma_t = " " + roma_rakam(normal(baslik)) + " "
         en = None
+
+        def uygun(metin, tt, k, v):
+            return not (self.alt_baslikli(metin, k, self.tam.get(v, ())) or self.devamli(tt, k)
+                        or self.numara_celisir(metin, k, v) or self.seri_baska_oyun(metin, k, v))
         for k, v in self.oyun.items():
-            if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0])
-                    and not self.alt_baslikli(baslik, k, self.tam.get(v, ())) and not self.devamli(t, k)
-                    and (k not in self.tek_takma or self.bolum_basinda(baslik, k))):
-                en = (len(k), v)
+            t = ham_t if " " + k + " " in ham_t else roma_t
+            if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > len(en[0]))
+                    and uygun(baslik, t, k, v) and (k not in self.tek_takma or self.bolum_basinda(baslik, k))):
+                en = (k, v)
         for k, v in self.ana.items():
             # Oyunun tam adı başlıkta geçiyorsa karar tam adın kurallarınındır (ana ad devam kuralını aşmasın:
             # "Kingdom Come: Deliverance 2", "Call of Duty: Warzone Rebirth")
-            if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > en[0])
-                    and not any(" " + a + " " in t for a in self.tam.get(v, ())) and self.ana_uygun(baslik, k)):
-                en = (len(k), v)
+            if (len(k) >= 4 and " " + k + " " in ham_t and (en is None or len(k) > len(en[0]))
+                    and not any(" " + a + " " in ham_t for a in self.tam.get(v, ())) and self.ana_uygun(baslik, k)
+                    and not self.numara_celisir(baslik, k, v)):
+                en = (k, v)
         if en:
-            return en[1]
+            return en
         # "The Witcher 3: Wild Hunt" gibi listedeki adın başı geçiyorsa (tek aday)
         for parca in re.split(r"\s+[-–—|]\s+|[!?(]", baslik):
             v = self.oyun_bul(parca) if len(normal(parca)) >= 8 else None
             tp = " " + normal(parca) + " "
-            if v and not any(self.alt_baslikli(parca, k, self.tam.get(v, ())) or self.devamli(tp, k)
-                             for k, i in self.oyun.items() if i == v and tp.startswith(" " + k + " ")):
-                return v
+            if v and all(uygun(parca, tp, k, v)
+                         for k, i in self.oyun.items() if i == v and tp.startswith(" " + k + " ")):
+                return normal(parca), v
         return None
 
     def gpu_basliktan(self, baslik):
@@ -1370,7 +1462,7 @@ def video_plani(v, kanal_id, esl, olculen):
     vid, sn = v["id"], v["snippet"]
     sure = sure_saniye(v["contentDetails"]["duration"])
     aciklama = sn.get("description")
-    gpu, oyun_id = esl.gpu_basliktan(sn["title"]), esl.oyun_basliktan(sn["title"])
+    gpu, oyun_id = esl.gpu_basliktan(sn["title"]), esl.oyun_basliktan(sn["title"], sn.get("publishedAt"))
     cpu_ham, ram = sistem_bilgisi(aciklama)
     if cpu_ham:
         cpu = esl.cpu_bul(cpu_ham)   # yazıyor ama tanınmıyorsa boş kalır: yanlış işlemci yazılmasın
@@ -1575,24 +1667,31 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
                         sayac["okunamadi"] = sayac.get("okunamadi", 0) + 1
 
 
+YANLIS_OYUN = "yanlış oyun"   # not: video başka oyunun (bkz. oyun_ram_duzelt); kayıt durur ama hiç yeniden okunmaz
+
+
+def yanlis_oyun_mu(k):
+    return YANLIS_OYUN in (k.get("not") or "").split("; ")
+
+
 def yalniz_kontrol_kayitlari(olcumler):
     """Hiç kabul edilen ölçümü olmayıp yalnız "kontrol" okuması olan oyunların onaylı kanallardaki 1080p "kontrol"
     kayıtlarının id()'leri (hangi model okumuş olursa olsun; tutarsa oyun ilk ölçümünü kazanır)."""
     onayli = set(onayli_kanallar())
     kabul = {k["oyun_id"] for k in olcumler if kabul_edilen(k, onayli)}
-    return {id(k) for k in olcumler if k.get("durum") == "kontrol" and k.get("oyun_id") not in kabul
+    return {id(k) for k in olcumler if k.get("durum") == "kontrol" and k.get("oyun_id") not in kabul and not yanlis_oyun_mu(k)
             and kabul_edilen({**k, "durum": "otomatik"}, onayli)}
 
 
 def yeniden_okunacaklar(olcumler):
     """"kontrol" okumaları (yayılım / tutarsızlık), kontrol modelleriyle yeniden okunacaklar: önce hiç kabul edilen
     ölçümü olmayan oyunlarınkiler (yalniz_kontrol_kayitlari), sonra Lite'ın öteki okumaları; ikisinde de en yeniler
-    önce. Örneklem kontrolünde tutmayan, birden fazla kartlı ve deneme hakkı bitenler hariç."""
+    önce. Örneklem kontrolünde tutmayan, birden fazla kartlı, yanlış oyuna yazılmış ve deneme hakkı bitenler hariç."""
     yalniz = yalniz_kontrol_kayitlari(olcumler)
     sirali = sorted(sorted(olcumler, key=lambda k: k.get("tarih") or "", reverse=True), key=lambda k: id(k) not in yalniz)
     return [k for k in sirali
             if (k.get("model") == OKUYUCU_MODEL or id(k) in yalniz) and k.get("durum") == "kontrol" and k.get("tur") != "cpu"
-            and k.get("ornek") != "tutmadi" and "birden fazla kart" not in (k.get("not") or "")
+            and k.get("ornek") != "tutmadi" and "birden fazla kart" not in (k.get("not") or "") and not yanlis_oyun_mu(k)
             and k.get("yeniden") != "tuttu" and k.get("yeniden_deneme", 0) < YENIDEN_EN_FAZLA_DENEME]
 
 
@@ -2052,7 +2151,7 @@ def cpu_video_mu(baslik):
     return bool(re.search(r"\bvs\.?\b", baslik or "", re.I))
 
 
-def cpu_bolumleri_ayir(aciklama, sure, esl, baslik=""):
+def cpu_bolumleri_ayir(aciklama, sure, esl, baslik="", yayin=None):
     """CPU karşılaştırma videosundaki oyun bölümlerini çıkarır (1080p, ölçeklemesiz, FG/RT/DLSS 5 kapalı)."""
     satirlar = bolum_satirlari(aciklama)
     if not satirlar:
@@ -2070,7 +2169,7 @@ def cpu_bolumleri_ayir(aciklama, sure, esl, baslik=""):
         son = satirlar[i + 1][0] if i + 1 < len(satirlar) else sure
         if son - bas < EN_KISA_BOLUM:
             continue
-        oyun_id = esl.oyun_basliktan(ad)
+        oyun_id = esl.oyun_basliktan(ad, yayin)
         if not oyun_id:
             continue
         m = ad.lower()
@@ -2106,7 +2205,7 @@ def cpu_video_plani(v, kanal_id, esl, olculen_cpu):
     gpu = esl.gpu_aciklamadan(aciklama)
     _, ram = sistem_bilgisi(aciklama)
     tum = bolum_satirlari(aciklama)
-    uygun = cpu_bolumleri_ayir(aciklama, sure, esl, baslik)
+    uygun = cpu_bolumleri_ayir(aciklama, sure, esl, baslik, sn.get("publishedAt"))
     p = {"vid": vid, "baslik": baslik, "sure": sure, "tur": "cpu", "cpular": cpular, "gpu": gpu,
          "oyun_id": None, "cpu": None, "cpu_ham": None, "ram": ram, "tum": tum, "uygun": uygun,
          "gruplar": [], "tahmini": 0, "neden": "", "teknik": set()}
@@ -3207,6 +3306,83 @@ def tek_seferlik_calistir():
     print("\n".join(tek_seferlik_satirlari(s)))
 
 
+def oyun_ram_duzelt(olcumler, yt, esl):
+    """Kayıtların videolarını yeniden eşleştirir ve RAM'lerini açıklamadan okur (yerinde). Başlık, açıklama ve yayın
+    tarihi yalnız bellekte kalır.
+    - Oyun (GPU ölçümleri): başlık listedeki başka oyunu gösteriyorsa oyun_id düzelir; orada aynı video + bölüm + kart
+      + ayar zaten varsa ya da video listede olmayan başka oyununsa (Eslestirici.baska_oyun) kayıt silinmez: "kontrol"
+      olur, notuna YANLIS_OYUN yazılır, bekleyen yeniden okumaları kalkar. Emin olunmayan kayda dokunulmaz. Minecraft
+      sayfaları bölüme göre seçildiği için birbirinin yerine sayılır.
+    - RAM (bütün ölçümler): ram_bul'un okuduğu değer yazılır; None ise kayıttaki değer kalır.
+    Dönüş: {"tasinan": [(ölçüm, eski, yeni oyun)], "kontrol": [ölçüm], "emin_degil": [ölçüm], "ram_dolan": [ölçüm],
+    "ram_duzelen": [(ölçüm, eski değer)], "ram_yok": [ölçüm], "kota": birim}."""
+    birim, bilgi = yt.birim, {}
+    ids = sorted({k["video"] for k in olcumler if k.get("video")})
+    for i in range(0, len(ids), 50):
+        for v in yt.detaylar(ids[i:i + 50]):
+            sn = v["snippet"]
+            bilgi[v["id"]] = (sn["title"], sn.get("publishedAt"), ram_bul(sn.get("description")))
+
+    def anahtar(k, oyun):
+        return k["video"], k.get("bas"), oyun, k.get("gpu"), k.get("ayar")
+    var = {anahtar(k, k.get("oyun_id")) for k in olcumler if k.get("tur") != "cpu"}
+    s = {a: [] for a in ("tasinan", "kontrol", "emin_degil", "ram_dolan", "ram_duzelen", "ram_yok")}
+    for k in olcumler:
+        if k.get("video") not in bilgi:
+            continue
+        baslik, yayin, ram = bilgi[k["video"]]
+        if ram is None:
+            s["ram_yok"].append(k)
+        elif not k.get("ram"):
+            k["ram"] = ram
+            s["ram_dolan"].append(k)
+        elif k["ram"] != ram:
+            s["ram_duzelen"].append((k, k["ram"]))
+            k["ram"] = ram
+        eski = k.get("oyun_id")
+        yeni = esl.oyun_basliktan(baslik, yayin)
+        if k.get("tur") == "cpu" or yeni == eski or (yeni in MINECRAFT_JAVA and eski in MINECRAFT_JAVA) or yanlis_oyun_mu(k):
+            continue
+        if yeni and anahtar(k, yeni) not in var:
+            k["oyun_id"] = yeni
+            var.add(anahtar(k, yeni))
+            s["tasinan"].append((k, eski, yeni))
+        elif yeni or esl.baska_oyun(baslik, eski, yayin):
+            k["durum"] = "kontrol"
+            not_ekle(k, YANLIS_OYUN)
+            for alan in ("ornek", "dogrulama", "kesit"):
+                if alan == "kesit" or k.get(alan) == "bekliyor":
+                    k.pop(alan, None)
+            s["kontrol"].append(k)
+        else:
+            s["emin_degil"].append(k)
+    return {**s, "kota": yt.birim - birim}
+
+
+def oyun_ram_calistir():
+    """Komut satırı: oyun_ram_duzelt'i data/youtube/olcumler.json'a uygular (yeniden çalıştırmak zararsızdır)."""
+    yt_anahtar = os.environ.get("YT_API_KEY")
+    if not yt_anahtar:
+        sys.exit("YT_API_KEY gerekli.")
+    oyunlar = _oku(os.path.join(KOK, "yayin", "oyunlar.json"), [])
+    ad = {o["id"]: o["ad"] for o in oyunlar}
+    olcumler = _oku(OLCUMLER, [])
+    s = oyun_ram_duzelt(olcumler, YouTube(yt_anahtar),
+                        Eslestirici(oyunlar, _oku(os.path.join(KOK, "yayin", "parcalar.json"), {"gpu": [], "cpu": []})))
+    _yaz(OLCUMLER, olcumler)
+
+    def yer(k):
+        return f"{k['video']}@{k.get('bas')} ({k.get('gpu')}, {k.get('ayar')})"
+    print(f"YouTube kota: {s['kota']} birim")
+    for k, eski, yeni in s["tasinan"]:
+        print(f"taşındı: {ad.get(eski, eski)} -> {ad.get(yeni, yeni)}: {yer(k)}")
+    for baslik, a in (("kontrole alındı", "kontrol"), ("emin değil", "emin_degil")):
+        for k in s[a]:
+            print(f"{baslik}: {ad.get(k['oyun_id'], k['oyun_id'])}: {yer(k)}")
+    print(f"RAM: dolan {len(s['ram_dolan'])}, düzelen {len(s['ram_duzelen'])}, açıklamada okunamayan (dokunulmadı) "
+          f"{len(s['ram_yok'])}")
+
+
 def cpu_geri_doldur():
     """Komut satırı: data/youtube/olcumler.json'daki işlemcisi boş ölçümleri cpu_tamamla ile doldurur."""
     yt_anahtar = os.environ.get("YT_API_KEY")
@@ -3237,7 +3413,7 @@ def olcekleme_geri_doldur():
     eklenen = []
     for i in range(0, len(ids), 50):
         for v in yt.detaylar(ids[i:i + 50]):
-            oyun_id = oyun.get(v["id"]) or esl.oyun_basliktan(v["snippet"]["title"])
+            oyun_id = oyun.get(v["id"]) or esl.oyun_basliktan(v["snippet"]["title"], v["snippet"].get("publishedAt"))
             once = set(depo.get(str(oyun_id), {}))
             if olcekleme_kaydet(depo, oyun_id, v["id"], olcekleme_teknikleri(v["snippet"].get("description"))):
                 eklenen.append((oyun_id, sorted(set(depo[str(oyun_id)]) - once), v["id"]))
@@ -3254,6 +3430,8 @@ if __name__ == "__main__":
         cpu_geri_doldur()
     elif sys.argv[1:] == ["--ram-islemci-duzelt"]:
         tek_seferlik_calistir()
+    elif sys.argv[1:] == ["--oyun-ram-duzelt"]:
+        oyun_ram_calistir()
     else:
         argumanlar = [a for a in sys.argv[1:] if not a.startswith("--sure")]
         sure = next((int(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--sure=")), None)

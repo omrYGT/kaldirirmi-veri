@@ -2283,6 +2283,172 @@ class Low1(unittest.TestCase):
         self.assertEqual(k["not"], "a; b")
 
 
+class YanlisOyun(unittest.TestCase):
+    """Başka oyunun videosu seri adı, takma ad ya da kısa ad yüzünden listedeki oyuna yazılmaz."""
+
+    @classmethod
+    def setUpClass(cls):
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        cls.esl = Y.Eslestirici(json.load(open(os.path.join(kok, "yayin", "oyunlar.json"), encoding="utf-8")),
+                                {"gpu": [], "cpu": []})
+
+    def bak(self, beklenen, yayin=None):
+        for baslik, oyun in beklenen.items():
+            with self.subTest(baslik):
+                self.assertEqual(self.esl.oyun_basliktan(baslik, *([yayin] if yayin else [])), oyun)
+
+    def test_addan_sonra_iki_nokta_ve_islemci(self):
+        """"Battlefield V : i7 10700K + ..." alt başlık değildir (hatanın kaynağı buydu)."""
+        self.bak({
+            "Battlefield V : i7 10700K + RX VEGA 64 | 1080p & 1440p | Low & Ultra Settings": 1238810,
+            "Battlefield V : R5 3600XT + RTX 2060 | 1080p & 1440p": 1238810,
+            "Battlefield V : Ryzen 5 3600 + GTX 1660 Super | 1080p": 1238810,
+            "Red Dead Redemption 2 :  i9 10900K + RTX 2080 | 1080p": 1174180})
+
+    def test_devam_numarasi_celisiyorsa_kisa_ada_dusmez(self):
+        self.bak({
+            "Battlefield 5 - RTX 2060 Super": 1238810, "Red Dead Redemption II - RTX 2080 Ti": 1174180,
+            "Battlefield 5: Firestorm - RTX 2060": None, "Red Dead Redemption 3 - RTX 6090": None,
+            "FIFA 17 - GTX 1060": None, "GTX 760 | FIFA 16 [FX 6350]": None, "FIFA 2019 - GTX 1060": None,
+            "GTA 4 - GTX 1060": None, "F1 2020 - RTX 2060": None, "F1 24 - RTX 4060": None,
+            "Battlefield 2042: Season 4 - RTX 3060": None, "Overwatch 1 - GTX 1060": None})
+
+    def test_dogru_eslesenler_ayni_kalir(self):
+        self.bak({
+            "Battlefield V - RTX 2060": 1238810, "Battlefield 6 - RTX 4060": 2807960,
+            "RDR2 - RTX 3060": 1174180, "Counter-Strike 2 - RTX 3060": 730, "Overwatch 2 - RTX 3060": 2357570,
+            "Red Dead Redemption - RTX 4060": 2668510, "FC 26 - RTX 4060": 3405690, "F1 25 - RTX 4060": 3059520,
+            "RTX 4060 - EA SPORTS FC 27 - 1080p": 4080220, "GTX 480 | GTA 5 - 1080p High Settings!": 3240220,
+            "GTX 1650 - Resident Evil 9 Requiem - Playable?": 3764200, "Cyberpunk 2077 - RTX 3060": 1091500,
+            "COD: Warzone - RTX 2060 Super + R5 3600XT - 1080p": 1938090, "RTX 3060 - Minecraft 1.21 - 1080p": -4,
+            "Rainbow Six Siege : i7 10700K + RX 5700 XT | 1080p": 359550, "GTX 780 | PUBG - S12 - 1080p": 578080,
+            "RTX 4060 - Fortnite 60 FPS - 1080p": -3})
+
+    def test_ayni_numara_iki_bicimde_yazilmis(self):
+        self.bak({"GT 1030 | Battlefield V / 5 - 1080p, 900p, 720p": 1238810,
+                  "RX 580 | Red Dead Redemption 2 / II - 1080p All Settings": 1174180})
+
+    def test_listedeki_sayfa_remake_ise(self):
+        """Resident Evil 4 (2050650) 2023 remake'idir; eskisi listede "Resident Evil 4 (2005)"."""
+        self.bak({"Resident Evil 4 Remake NO DRM Performance Test | RTX 3050 4GB Laptop | 1080P": 2050650,
+                  "Resident Evil 4 Remake : GTX 1650 + i3 10100F": 2050650, "Resident Evil 4 - RTX 3060": 2050650,
+                  "Resident Evil Requiem : Ryzen 7 9800X3D vs Core i9 14900K | 1080p": 3764200})
+
+    def test_genel_kural_liste_disindaki_numara(self):
+        """Liste değişse de kural geçerli: numara takma adın, kısa adın ya da tam adın numarasıyla çelişemez."""
+        esl = Y.Eslestirici([{"id": 1, "ad": "Halo"}, {"id": 6, "ad": "Halo 6", "takma": ["master chief"]},
+                             {"id": 3, "ad": "Doom Eternal III", "takma": ["doom"]}], {"gpu": [], "cpu": []})
+        for baslik, oyun in {"Halo 5 - RTX 3060": None, "Halo V - RTX 3060": None, "Halo VI - RTX 3060": 6,
+                             "Halo 6 : i7 10700K": 6, "Halo - RTX 3060": 1, "Halo 6: Firefight - RTX 3060": None,
+                             "Master Chief 5 - RTX 3060": None, "Master Chief V - RTX 3060": None,
+                             "Doom 17 - RTX 3060": None, "Doom 60 FPS - RTX 3060": 3, "Doom - RTX 3060": 3}.items():
+            with self.subTest(baslik):
+                self.assertEqual(esl.oyun_basliktan(baslik), oyun)
+
+    def test_seri_adi_baska_oyunun_adiyla_devam_ediyorsa(self):
+        self.bak({
+            "Call of Duty Black Ops 4 : RADEON VII + Ryzen 9 3900X | 1080P": None,
+            "RTX 3060 Ti | Call Of Duty Modern Warfare 2 BETA - MAX & Competitive Settings": None,
+            # numarası tutan oyunda ":" sonrası serbest sözdür; "Warzone 3" aynı oyunun halk arasındaki adıdır
+            "GTX 750 Ti 2GB - Battlefield 6 : The Brokenfield Experience": 2807960,
+            "RTX 4060 - Borderlands 4 : The Most Popular GPU is Struggling": 1285190,
+            "RTX 4070 - Call of Duty Warzone 3 - EXTREME Settings": 1938090,
+            "Battlefield Hardline - GTX 1060": None, "GTA San Andreas - GTX 1060": None,
+            "Call of Duty: Warzone - RTX 3060": 1938090, "Call of Duty - RTX 3060": 1938090})
+
+    def test_eski_surum_yayin_tarihine_gore(self):
+        eski_ow, eski_cs = "2022-10-03T23:00:00Z", "2023-09-26T10:00:00Z"
+        self.bak({"Overwatch : GTX 1660 SUPER + R7 2700X | 1080P": None, "Overwatch 2 - RTX 3060": 2357570}, eski_ow)
+        self.bak({"Overwatch - RTX 3060": 2357570}, "2022-10-04T00:00:00Z")
+        # CS:GO'nun kendisi listede (4465480)
+        self.bak({"CS:GO : RX 5500 XT | 1080P & 1440P": 4465480, "Intel HD 4000 | CSGO - 1080p, 900p": 4465480,
+                  "Counter-Strike 2 - RTX 3060": 730, "CS2 - RTX 3060": self.esl.oyun_basliktan("CS2 - RTX 3060")}, eski_cs)
+        self.bak({"CS:GO - RTX 3060": 730}, "2023-09-27T00:00:00Z")
+        esl = Y.Eslestirici([{"id": 730, "ad": "Counter-Strike 2", "takma": ["csgo", "cs go"]}], {"gpu": [], "cpu": []})
+        self.assertIsNone(esl.oyun_basliktan("CS:GO - RTX 3060", eski_cs), "CS:GO listede yoksa eşleşme yok")
+
+    def test_video_plani_yayin_tarihini_kullanir(self):
+        for yayin, oyun in (("2020-10-10T00:00:00Z", None), ("2024-10-10T00:00:00Z", 2357570)):
+            v = {"id": "x", "snippet": {"title": "Overwatch - RTX 3080", "description": "", "publishedAt": yayin},
+                 "contentDetails": {"duration": "PT10M"}}
+            self.assertEqual(Y.video_plani(v, "UCx", self.esl, set())["oyun_id"], oyun)
+
+
+class EskiKayitDuzeltme(unittest.TestCase):
+    """Yanlış oyuna yazılmış eski kayıtlar ve RAM: oyun_ram_duzelt."""
+    OYUNLAR = [{"id": 1, "ad": "Battlefield V"}, {"id": 6, "ad": "Battlefield 6", "takma": ["battlefield"]},
+               {"id": 2357570, "ad": "Overwatch 2", "takma": ["overwatch"]},
+               {"id": -4, "ad": "Minecraft: Java Edition", "takma": ["minecraft"]},
+               {"id": -13, "ad": "Minecraft: Java Edition + Shader", "takma": ["minecraft shaders"]}]
+
+    def duzelt(self, kayitlar, videolar):
+        """videolar: {id: (başlık, açıklama, yayın)}."""
+        class YT:
+            birim = 0
+            def detaylar(self, ids):
+                self.birim += 1
+                return [{"id": i, "snippet": dict(zip(("title", "description", "publishedAt"), videolar[i]))}
+                        for i in ids if i in videolar]
+        return Y.oyun_ram_duzelt(kayitlar, YT(), Y.Eslestirici(self.OYUNLAR, {"gpu": [], "cpu": []}))
+
+    @staticmethod
+    def k(video_id="v", oyun=6, **ek):
+        return {"video": video_id, "kanal": Y.TK.REFERANS_KANAL, "bas": 10, "oyun_id": oyun, "gpu": "RTX 2060",
+                "ayar": "ultra", "cozunurluk": 1080, "olcekleme": "kapali", "fg": False, "rt": False, "fps": 100.0,
+                "ram": 16, "durum": "otomatik", "model": Y.OKUYUCU_MODEL, **ek}
+
+    def test_dogru_oyuna_tasinir(self):
+        a = self.k()
+        s = self.duzelt([a], {"v": ("Battlefield V : i7 10700K + RTX 2060", "RAM: 16GB", "2020-06-29T00:00:00Z")})
+        self.assertEqual((a["oyun_id"], a["durum"]), (1, "otomatik"))
+        self.assertEqual([(x["video"], e, y) for x, e, y in s["tasinan"]], [("v", 6, 1)])
+
+    def test_dogru_oyunda_ayni_bolum_varsa_cift_kayit_olmaz(self):
+        a, b = self.k(), self.k(oyun=1)
+        self.duzelt([a, b], {"v": ("Battlefield V - RTX 2060", "", "2020-06-29T00:00:00Z")})
+        self.assertEqual((a["oyun_id"], a["durum"], b["durum"]), (6, "kontrol", "otomatik"))
+        self.assertIn(Y.YANLIS_OYUN, a["not"])
+
+    def test_listede_olmayan_oyun_kontrole_alinir_ve_yeniden_kabul_edilmez(self):
+        a = self.k(oyun=2357570, ornek="bekliyor", dogrulama="bekliyor", kesit=[10, 90])
+        s = self.duzelt([a], {"v": ("Overwatch - RTX 2060", "RAM: 16GB", "2020-10-10T00:00:00Z")})
+        self.assertEqual((a["oyun_id"], a["durum"], len(s["kontrol"])), (2357570, "kontrol", 1))
+        self.assertIn(Y.YANLIS_OYUN, a["not"])
+        self.assertEqual(Y.yeniden_okunacaklar([a]), [])
+        self.assertEqual(Y.yalniz_kontrol_kayitlari([a]), set())
+        for alan in ("ornek", "dogrulama", "kesit"):
+            self.assertNotIn(alan, a, "bekleyen kontrol de kaydı geri açamaz, istek harcamaz")
+        # aynı durumda ama notsuz kayıt listelere girer (testin gerçekten notu denediği)
+        b = self.k(durum="kontrol")
+        self.assertEqual(Y.yeniden_okunacaklar([b]), [b])
+        self.assertEqual(Y.yalniz_kontrol_kayitlari([b]), {id(b)})
+
+    def test_emin_olunmayan_ve_dokunulmayacak_kayitlar(self):
+        a, b, c, d = self.k("a"), self.k("b", oyun=-13), self.k("c", tur="cpu"), self.k("silinmis")
+        eski = [dict(x) for x in (a, b, c, d)]
+        s = self.duzelt([a, b, c, d], {"a": ("Some unknown title", "", "2024-01-01T00:00:00Z"),
+                                       "b": ("RTX 2060 | Minecraft - 1080p", "", "2024-01-01T00:00:00Z"),
+                                       "c": ("Battlefield V - RTX 2060", "", "2024-01-01T00:00:00Z")})
+        self.assertEqual([a, b, c, d], eski)
+        self.assertEqual([x["video"] for x in s["emin_degil"]], ["a"])
+
+    def test_ram_doldurulur_duzeltilir_none_ise_dokunulmaz(self):
+        a, b, c, d = self.k("a", ram=None), self.k("b", ram=32), self.k("c", ram=8), self.k("d")
+        bf = "Battlefield 6 - RTX 2060"
+        s = self.duzelt([a, b, c, d], {v: (bf, m, "2026-01-01T00:00:00Z") for v, m in
+                                       (("a", "RAM: 32GB DDR5"), ("b", "RAM: 16GB DDR4"), ("c", ""), ("d", "RAM: 16GB"))})
+        self.assertEqual([x["ram"] for x in (a, b, c, d)], [32, 16, 8, 16])
+        self.assertEqual((len(s["ram_dolan"]), len(s["ram_duzelen"]), len(s["ram_yok"])), (1, 1, 1))
+
+    def test_baslik_aciklama_tarih_kayda_yazilmaz(self):
+        a, b = self.k("a"), self.k("b", oyun=2357570)
+        self.duzelt([a, b], {"a": ("Battlefield V - GIZLI", "RAM: 16GB GIZLI", "2020-06-29T00:00:00Z"),
+                             "b": ("Overwatch - GIZLI", "GIZLI", "2020-06-29T00:00:00Z")})
+        metin = json.dumps([a, b])
+        self.assertNotIn("GIZLI", metin)
+        self.assertNotIn("2020-06-29", metin)
+
+
 class AltBaslik(unittest.TestCase):
     """"Hell Let Loose: Vietnam" listedeki "Hell Let Loose" değildir."""
 
