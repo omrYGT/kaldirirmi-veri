@@ -27,6 +27,9 @@ Adaylar (motor dosyaları DEĞİŞMEZ; parametreli kopya `ham` üzerinde denenir
      oyun bazında çapraz doğrulama: her oyun, kendisi hiç görülmeden öğrenilen çarpanlarla tahmin edilir.
 Kalibrasyon parametreleri (motor değil, k hesabı; sadece "video dışarıda" modunu etkiler): ön bilgi ağırlığı,
 k sınırları ve 06.12.2026 öncesi işlemci yakınlığı kuralı. Karar yalnızca video modundaki farkla verilir.
+Karma model (motor/karma_model.py; uygulama 0.12.0+): kart düzeltmesi (fk) ve oyuna özel ayar çarpanları. Videolar KAT kata
+bölünür; her katın ölçümleri, o kattaki videolar hiç görülmeden yeniden öğrenilen katsayılarla tahmin edilir ("Bugünkü"
+sütunu da aynı katlarla). Oyun başına hatası data/guven_olcutleri.json "karma_hata" olur (karma.yuksek kararı).
 Karar kuralı: en az EN_AZ_OLCUM ölçüm ve EN_AZ_OYUN oyun; medyan yüzde hata hem "yok" hem "video" modunda
 en az KABUL_PUAN puan düşmeli ve oyunlar yeniden örneklenerek (bootstrap) bulunan %95 aralığın üst ucu 0'ın
 altında olmalı.
@@ -36,6 +39,7 @@ Kullanım:  python arac/geri_test.py [--kontrol] [--yaz]
 """
 import argparse
 import copy
+import hashlib
 import json
 import math
 import os
@@ -49,6 +53,7 @@ sys.path.insert(0, os.path.join(KOK, "site"))
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import fps_motoru as F  # noqa: E402
 import kanit  # noqa: E402
+import karma_model  # noqa: E402
 import pcgw  # noqa: E402  (oyun motoru bilgisi: motor önseli deneyi)
 import topluluk_kalibrasyon as TK  # noqa: E402
 
@@ -91,8 +96,10 @@ def ham(o, pc, ayar, coz, P=VARSAYILAN):
         gpu_fps = F._K_MIN * (g / min_gpu) ** F._US
     else:
         gpu_fps = F._K_MIN * (g / F._BILGISIZ_GPU) ** F._US
-    k = F._k_degeri(o)
+    k = F.etkin_k(o)
     gpu_fps *= (k if k is not None else 1.0) * ek_gpu * P["coz"].get(coz, 1.0)
+    if F.fk_uygulanir(o):
+        gpu_fps *= pc["fk"]
 
     cpu_tavan = None
     if rec and rec["cpu"] is not None and rec["cpu"] > 0:
@@ -102,7 +109,7 @@ def ham(o, pc, ayar, coz, P=VARSAYILAN):
     if cpu_tavan is not None:   # oyunun işlemci tavanı katsayısı (site/fps_motoru ile aynı)
         cpu_tavan *= F._kc_degeri(o) or 1.0
 
-    fps = gpu_fps * P["ayar"][ayar]
+    fps = gpu_fps * F.ayar_carpani(o, ayar, P["ayar"])
     sinir = "gpu"
     if cpu_tavan is not None:
         if P["p"]:                       # a) yumuşak minimum
@@ -166,9 +173,9 @@ class Veri:
         parcalar = parcalar if parcalar is not None else oku(os.path.join(KOK, "yayin", "parcalar.json"))
         self.elle = elle if elle is not None else (oku(TK.ELLE) if os.path.exists(TK.ELLE) else {})
         # yayindaki "kalibrasyon" (kc'li oyunun k / kc'si) bu ölçümlerle hesaplandı: sızıntı olmasın diye atılır
-        # (üst düzey k ise her ölçümde üzerine yazılır)
-        self.oyun = {o["id"]: {a: v for a, v in o.items() if a not in ("kc", "kalibrasyon")} for o in oyunlar}
-        self.gpu = {g["ad"]: g for g in parcalar.get("gpu", [])}
+        # (üst düzey k ise her ölçümde üzerine yazılır). "karma" ve "fk" da öyle: karma_degerlendir yeniden öğrenir
+        self.oyun = {o["id"]: {a: v for a, v in o.items() if a not in ("kc", "kalibrasyon", "karma")} for o in oyunlar}
+        self.gpu = {g["ad"]: {a: v for a, v in g.items() if a != "fk"} for g in parcalar.get("gpu", [])}
         self.cpu = {c["ad"]: c for c in parcalar.get("cpu", [])}
         self.eski = parcalar.get("eskiAdlar") or {}
 
@@ -282,7 +289,7 @@ def surum_kayitlari(veri, kaynak, P=VARSAYILAN):
     return sonuc
 
 
-def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
+def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN, karma_satirlari=None):
     """topluluk_kalibrasyon.katsayilari_hesapla'nın (sadece YouTube grupları) parametreli motorla aynısı, iki geçiş:
     1) oyun başına işlemci tavanı katsayısı kc (ölçüm katsayısız tavanı aşıyor ve oranı makulse en büyük
     ölçülen / tavan), 2) k: kc ile düzeltilmiş tavanın CPU_YAKIN katına ulaşan ölçüm k'ya girmez; ancak ham tavanı
@@ -290,6 +297,7 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
     Kalibrasyon adayları P'de (yoksa üretimdeki değer): "on" ön bilgi ağırlığı (oyunun elle ölçülmüş k'si
     yokken), "ksinir" k sınırları, "cpu_kural": "tahmin" iken 06.12.2026 öncesi kural (işlemci yakınlığı
     katsayısız ekran kartı tahminiyle, oran tavanlı tahminle; kc yok). -> ({appid: k}, {appid: kc})
+    karma_satirlari: liste verilirse k'ya giren her ölçüm karma eğitim satırı olarak eklenir (üretimdeki gibi).
     Ön bilgi ağırlığı 0 iken k'ya giren ölçümü olmayan (yalnız işlemciye takılan) oyunun k'sı yoktur."""
     on_yok = P.get("on", TK.ON_AGIRLIK_YOK)
     alt, ust = P.get("ksinir", TK.SINIR)
@@ -320,9 +328,9 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
         makul = sin == "gpu" and f > 0 and TK.ORAN_SINIRI[0] <= fps / f <= TK.ORAN_SINIRI[1]
         if tavan and fps > tavan and makul:
             kc_ham[o["id"]] = max(kc_ham.get(o["id"], 1.0), fps / tavan)
-        adaylar.append((o, fps, tavan, f, makul))
+        adaylar.append((o, fps, tavan, f, makul, g["ad"], k["ayar"]))
     kc = {a: min(TK.KC_SINIR[1], max(TK.KC_SINIR[0], v)) for a, v in kc_ham.items() if v > TK.KC_SINIR[0]}
-    for o, fps, tavan, f, makul in adaylar:
+    for o, fps, tavan, f, makul, kart, ayar in adaylar:
         if tavan and fps >= TK.CPU_YAKIN * tavan * kc.get(o["id"], 1.0):   # düzeltilmiş tavana yakın
             asti = fps > tavan
             if asti and not makul:                 # uç oran
@@ -332,6 +340,8 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN):
         if not makul:
             continue
         toplam.setdefault(o["id"], []).append((math.log(fps / f), TK.YT_AGIRLIK))
+        if karma_satirlari is not None:
+            karma_satirlari.append({"oyun": o["id"], "kart": kart, "ayar": ayar, "y": math.log(fps / f), "agirlik": 1.0})
     sonuc = {}
     for appid in sorted(set(toplam) | set(kc)):
         k0 = veri.elle.get(str(appid))
@@ -388,23 +398,99 @@ def degerlendir(veri, secilen, kaynak, mod, P=VARSAYILAN):
     return satirlar
 
 
+# ------------------------------------------------------------------ karma model
+KAT = 10
+
+
+def video_kati(video):
+    """Videonun katı (0..KAT-1): kimliğinden, kalıcı; aynı videonun bütün ölçümleri aynı katta."""
+    return int(hashlib.sha1(video.encode("utf-8")).hexdigest(), 16) % KAT
+
+
+def karma_ogren(veri, kaynak):
+    """Yalnız bu ölçümlerden -> ({appid: k}, {appid: kc}, karma_model.ogren sonucu); üretimdeki hesabın aynısı."""
+    satirlar = []
+    ks, kcs = katsayilar_ve_tavanlar(veri, kaynak, karma_satirlari=satirlar)
+    return ks, kcs, karma_model.ogren(TK.karma_egitimi(satirlar, veri.elle, veri.temel), list(veri.gpu.values()), TK.AYAR)
+
+
+def karma_degerlendir(veri, secilen, kaynak):
+    """Video bazında KAT kat: her katın ölçümleri o kattaki videolar olmadan öğrenilen katsayılarla. -> (bugünkü
+    motorun satırları, karma modelin satırları), secilen ile aynı sırada. Karma yalnız yayında yazılacağı oyuna
+    (uygulama_verisi.karma_ekle: k ya da kc var, "ek" yok) uygulanır; fk'nin yerini motor belirler."""
+    model = {}
+    bugun, karma = [], []
+    for s in secilen:
+        kat = video_kati(s["video"])
+        if kat not in model:
+            kalan = [k for k in kaynak if video_kati(k["video"]) != kat]
+            model[kat] = (*karma_ogren(veri, kalan), surum_kayitlari(veri, kalan))
+        ks, kcs, m, surumler = model[kat]
+        a = s["oyun_id"]
+        k = ks.get(a, veri.elle.get(str(a)))
+        kc = kcs.get(a)
+        o = kayit(surumler.get(a, s["o"]), k, kc)
+        ozel = m["oyun"].get(a) if (k is not None or kc is not None) and not o.get("ek") else None
+        for liste, oyun, fk in ((bugun, o, 1.0), (karma, {**o, "karma": ozel}, m["kart"].get(s["g"]["ad"], 1.0))):
+            t, sinir = tahmin(oyun, F.pc_olustur({**s["g"], "fk": fk}, s["c"], float(s["ram"])), s["ayar"], s["coz"])
+            liste.append({**s, "k": k, "kc": kc, "tahmin": t, "sinir": sinir, "hata": 100 * (t - s["fps"]) / s["fps"]})
+    return bugun, karma
+
+
+def karma_raporu(bugun, karma):
+    """Raporun "Bugünkü / Karma" tablosu: tümü, ayar, kart sınıfı, laptop / masaüstü"""
+    tb, tk = ozet(bugun), ozet(karma)
+    aralik = bootstrap(bugun, karma)
+    oyun_sayisi = len({s["oyun_id"] for s in bugun})
+    r = [f"## Karma model (video bazında {KAT} kat)", "",
+         "Kart düzeltmesi (fk) ve oyuna özel ayar çarpanları her katta yeniden öğrenilir; \"Bugünkü\" aynı katlarda bugünkü "
+         "k / kc hesabıdır. Medyan ve ortalama yüzde hata, eksi fark = iyileşme.", "",
+         "| | Ölçüm | Bugünkü medyan | Karma medyan | Fark (puan) | Bugünkü ortalama | Karma ortalama | "
+         "%20 içinde (bugünkü → karma) |", "|---|---|---|---|---|---|---|---|"]
+    def satir(ad, b, k):
+        return (f"| {ad} | {b['n']} | {_y(b['medyan'])} | {_y(k['medyan'])} | {_y(k['medyan'] - b['medyan'], True)} | "
+                f"{_y(b['ort'])} | {_y(k['ort'])} | {_y(b['yirmi'])} → {_y(k['yirmi'])} |")
+    r.append(satir("**Tümü**", tb, tk))
+    for baslik, anahtar in KIRILIM:
+        if baslik not in ("Ayar", "GPU sınıfı", "Laptop / masaüstü"):
+            continue
+        gruplar = {}
+        for b, k in zip(bugun, karma):
+            gruplar.setdefault(anahtar(b), ([], []))
+            gruplar[anahtar(b)][0].append(b)
+            gruplar[anahtar(b)][1].append(k)
+        r += [satir(f"{baslik}: {ad}", ozet(b), ozet(k)) for ad, (b, k) in sorted(gruplar.items())]
+    r += ["", f"%95 aralık (oyunlar yeniden örneklenerek): {'—' if not aralik else f'{aralik[0]:+.1f} … {aralik[1]:+.1f}'} · "
+              f"**Karar: {kalibrasyon_karari(tb['n'], oyun_sayisi, tk['medyan'] - tb['medyan'], aralik)}** (medyan en az "
+              f"{KABUL_PUAN} puan düşmeli, aralığın üst ucu 0'ın altında olmalı)"]
+    return r
+
+
 # ------------------------------------------------------------------ "Güven: Yüksek" ölçütleri
 def oyun_olcutleri(veri=None, kararlar=None):
-    """{appid: {"hata": video dışarıda medyan yüzde hata, "video": katsayıya ölçümü giren video sayısı}}
+    """{appid: {"hata": video dışarıda medyan yüzde hata, "video": katsayıya ölçümü giren video sayısı, "karma_hata":
+    karma modelin video bazında KAT katlı medyan yüzde hatası (karma almayan Minecraft ailesinde yok)}}
     Hata, raporun "video" modundaki satırlarla aynıdır; oyunun katsayısı yalnız kendi (sürümse ana oyunun da)
     ölçümlerinden geldiği için kaynak oyun oyun ayrılır (saniyeler sürer). kararlar: kalibrasyon_kararlari.json; "cpu" / "diger" sayılmaz."""
     veri = veri or Veri()
     kararlar = TK.kararlari_oku() if kararlar is None else kararlar
     kaynak, secilen = {}, {}
-    for k in kalibrasyon_kaynagi(veri.olcumler):
+    tum_kaynak, tum_secilen = kalibrasyon_kaynagi(veri.olcumler), secim(veri)[0]
+    for k in tum_kaynak:
         kaynak.setdefault(k["oyun_id"], []).append(k)
-    for s in secim(veri)[0]:
+    for s in tum_secilen:
         secilen.setdefault(s["oyun_id"], []).append(s)
+    aile, karma = set(veri.temel) | set(veri.temel.values()), {}
+    for s in karma_degerlendir(veri, tum_secilen, tum_kaynak)[1]:
+        if s["oyun_id"] not in aile:
+            karma.setdefault(s["oyun_id"], []).append(abs(s["hata"]))
     sonuc = {}
     for a in sorted(set(kaynak) & set(secilen)):
         hata = ozet(degerlendir(veri, secilen[a], kaynak[a] + kaynak.get(veri.temel.get(a), []), "video"))["medyan"]
         videolar = {k["video"] for k in kaynak[a] if kararlar.get(f"{k['video']}@{k.get('bas') or 0}") in ("k", "kc")}
         sonuc[a] = {"hata": round(hata, 1), "video": len(videolar)}
+        if a in karma:
+            sonuc[a]["karma_hata"] = round(statistics.median(karma[a]), 1)
     return sonuc
 
 
@@ -723,6 +809,8 @@ def rapor(veri, kontrol=False):
     r.append("")
     for m, ad in MODLAR.items():
         r += [f"## {ad.capitalize()} ({m})", ""] + kirilim_tablosu(taban[m]) + [""]
+
+    r += karma_raporu(*karma_degerlendir(veri, secilen, kaynak)) + [""]
 
     r += ["## Ölçüm ölçüm", "", "| Video | Oyun | Kart | Çöz. | Ayar | Ölçüm | Tahmin (yok) | Hata | Tahmin (video) | k | Hata | Sınır |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]

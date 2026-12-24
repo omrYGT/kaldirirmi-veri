@@ -78,6 +78,18 @@ class MotorAyni(Ortak):
         if farklar:
             self.fail(f"{len(farklar)} fark, ilk 10: {farklar[:10]}")
 
+    def test_karma_ve_fk_site_motoruyla_birebir(self):
+        """Karma (oyuna özel k + ayar çarpanları) ve kart düzeltmesi (fk) iki motorda da aynı uygulanır"""
+        karma = {"k": 1.083, "ayar": {"dusuk": 1.325, "orta": 1.097, "yuksek": 1.05, "ultra": 0.839}}
+        for gpu in self.gpular[:4]:
+            pc = F.pc_olustur({**gpu, "fk": 1.13}, self.cpular[1], 16)
+            for o in self.oyunlar[::7]:
+                for ek in ({}, {"karma": karma}, {"k": 1.4, "karma": karma}, {"k": 1.4},
+                           {"kalibrasyon": {"k": 1.2, "kc": 1.6}, "karma": karma}, {"karma": {**karma, "k": 0}}):
+                    for ayar in F.AYAR_SIRA:
+                        self.assertEqual(F._ham({**o, **ek}, pc, ayar, 1080), G.ham({**o, **ek}, pc, ayar, 1080), (o["id"], ek))
+                        self.assertEqual(F.tahmin({**o, **ek}, pc, ayar), G.tahmin({**o, **ek}, pc, ayar), (o["id"], ek))
+
     def test_yumusak_minimum(self):
         """Yumuşak minimum hiçbir zaman sert minimumdan büyük değil; p büyüdükçe ona yaklaşır."""
         pc = F.pc_olustur(self.gpular[3], self.cpular[2], 16)
@@ -329,6 +341,86 @@ class Sizinti(Ortak):
         self.assertEqual(once[("jOq6PtpQU3g", 24)], sonra[("jOq6PtpQU3g", 24)], "oyun modunda aynı oyun kullanılmaz")
 
 
+class Karma(Ortak):
+    """Karma model (motor/karma_model.py) geri testte: video bazında 10 kat, her katta karma yeniden öğrenilir; bugünkü
+    motor da aynı katlarda (adil karşılaştırma)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.secilen, _ = G.secim(cls.veri)
+        cls.kaynak = G.kalibrasyon_kaynagi(cls.veri.olcumler)
+        cls.bugun, cls.karma = G.karma_degerlendir(cls.veri, cls.secilen, cls.kaynak)
+
+    def test_yayindaki_karma_ve_fk_kullanilmaz(self):
+        """Yayındaki alanlar bu ölçümlerle öğrenildi: sızıntı olmasın diye Veri atar"""
+        veri = G.Veri([], [{"id": 1, "ad": "x", "karma": {"k": 1}}], {"gpu": [{"ad": "G", "puan": 1, "fk": 1.2}]}, {})
+        self.assertEqual((veri.oyun, veri.gpu), ({1: {"id": 1, "ad": "x"}}, {"G": {"ad": "G", "puan": 1}}))
+
+    def test_egitim_satirlari_ve_model_uretimle_ayni(self):
+        kanallar = G.kayitli_kanallar()
+        gruplar = [{"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"], "ram": k.get("ram") or 16,
+                    "ayar": k["ayar"], "harita": "", "fps": k["fps"], "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube",
+                    "video": k["video"], "bas": k["bas"]}
+                   for k in G.kalibrasyon_kaynagi(self.veri.olcumler, kanallar=kanallar)]
+        parcalar = {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()), "eskiAdlar": self.veri.eski}
+        uretim = []
+        sonuc = TK.katsayilari_hesapla(gruplar, TK.surumleri_kur(gruplar, self.oyunlar, parcalar, self.veri.elle), parcalar,
+                                       self.veri.elle, karma_satirlari=uretim)
+        geri = []
+        G.katsayilar_ve_tavanlar(self.veri, self.kaynak, karma_satirlari=geri)
+        self.assertGreater(len(geri), 500)
+        self.assertEqual([{**s, "y": round(s["y"], 9)} for s in geri], [{**s, "y": round(s["y"], 9)} for s in uretim])
+        m = G.karma_ogren(self.veri, self.kaynak)[2]
+        u = TK.karma_hesapla(uretim, sonuc, parcalar, self.veri.elle, self.veri.temel)
+        self.assertEqual((m["kart"], {str(a): v for a, v in m["oyun"].items()}), (u["kart"], u["oyun"]))
+
+    def test_katlar_video_bazinda_ve_kalici(self):
+        katlar = {}
+        for s in self.secilen:
+            katlar.setdefault(s["video"], set()).add(G.video_kati(s["video"]))
+        self.assertTrue(all(len(k) == 1 for k in katlar.values()))
+        self.assertEqual(set.union(*katlar.values()), set(range(G.KAT)))
+        self.assertEqual([G.video_kati(v) for v in ("HHvKIoDgYwA", "xMXdS3s3hO8")],
+                         [G.video_kati(v) for v in ("HHvKIoDgYwA", "xMXdS3s3hO8")])
+
+    def test_kendi_videosu_tahmini_etkilemez(self):
+        """Bir videonun bütün ölçümleri 1,3 katına çıkarılınca o videonun iki tahmini de değişmez, hatası değişir"""
+        video = max({s["video"] for s in self.secilen}, key=lambda v: sum(s["video"] == v for s in self.secilen))
+        kaynak = [{**k, "fps": k["fps"] * 1.3} if k["video"] == video else k for k in self.kaynak]
+        self.assertNotEqual(kaynak, self.kaynak)
+        parca = [s for s in self.secilen if s["video"] == video]
+        for yeni, eski in zip(G.karma_degerlendir(self.veri, parca, kaynak), (self.bugun, self.karma)):
+            self.assertEqual([s["tahmin"] for s in yeni], [s["tahmin"] for s in eski if s["video"] == video])
+
+    def test_satirlar_ayni_sirada_ve_kurallar(self):
+        for liste in (self.bugun, self.karma):
+            self.assertEqual([(s["video"], s["bas"], s["ayar"]) for s in liste],
+                             [(s["video"], s["bas"], s["ayar"]) for s in self.secilen])
+        aile = set(self.veri.temel) | set(self.veri.temel.values())
+        fark = 0
+        for b, m in zip(self.bugun, self.karma):
+            if m["oyun_id"] in aile:       # Minecraft ailesi: karma ve fk uygulanmaz
+                self.assertEqual(b["tahmin"], m["tahmin"])
+            fark += b["tahmin"] != m["tahmin"]
+        self.assertGreater(fark, len(self.bugun) / 2)
+
+    def test_rapor_bolumu(self):
+        metin = "\n".join(G.karma_raporu(self.bugun, self.karma))
+        for parca in ("Karma model", "| Bugünkü", "| Karma", "**Tümü**", "Ayar: ultra", "GPU sınıfı: ", ": laptop", "%95 aralık",
+                      "Karar: "):
+            self.assertIn(parca, metin)
+        self.assertNotIn("Kanal:", metin)
+
+    def test_karma_hata_olcutlerde(self):
+        olcut = G.oyun_olcutleri(self.veri)
+        for oid in (730, 1091500):
+            hata = [abs(s["hata"]) for s in self.karma if s["oyun_id"] == oid]
+            self.assertEqual(olcut[oid]["karma_hata"], round(G.statistics.median(hata), 1), oid)
+        self.assertGreater(sum("karma_hata" in v for v in olcut.values()), 100)
+        self.assertFalse([a for a in (-4, -13) if "karma_hata" in olcut.get(a, {})])
+
+
 class GuvenOlcutleri(Ortak):
     """"Güven: Yüksek" kararının girdileri (data/guven_olcutleri.json): oyunun video dışarıda medyan hatası + video sayısı"""
 
@@ -427,7 +519,7 @@ class Rapor(Ortak):
         r = rapor_metni()
         for parca in ("## Kalibrasyonsuz (yok)", "## Oyun dışarıda (oyun)", "## Video dışarıda (video)",
                       "GPU sınıfı", "Laptop / masaüstü", "Oyun kalibrasyonu", "a) yumuşak CPU tavanı, p=3",
-                      "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar"):
+                      "Karma model", "a) yumuşak CPU tavanı, p=8", "b) kademeli VRAM", "c) öğrenilen çarpanlar"):
             self.assertIn(parca, r)
 
     def test_yalniz_islemciye_takilan_olcumu_olan_oyunda_rapor_cokmez(self):

@@ -4,6 +4,7 @@ Ağa çıkılmaz (Steam yanıtları sahte). Kullanım:  python motor/test_veri_0
 """
 import contextlib
 import functools
+import hashlib
 import io
 import json
 import os
@@ -23,9 +24,10 @@ import parcalar  # noqa: E402
 import steam_ek  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 import uygulama_verisi  # noqa: E402
+import gunluk  # noqa: E402  (arac/; kanit yolu ekler)
 
 ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
-YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi", "rekabetci"}
+YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi", "rekabetci", "karma"}
 
 
 def tam_kanit(o):
@@ -55,7 +57,7 @@ def gunluk_hat(klasor, olcumler=None):
     olcumler: sabit örnek ölçümler; None ise data/youtube/olcumler.json (kullanıcı grupları son bilinenlerden)."""
     TK = topluluk_kalibrasyon
     yol = {ad: os.path.join(klasor, "hat_" + ad + ".json")
-           for ad in ("olcumler", "ayar", "katsayi", "cpu", "kilit", "karar", "son")}
+           for ad in ("olcumler", "ayar", "katsayi", "cpu", "kilit", "karar", "son", "karma")}
     yamalar = []
     if olcumler is None:
         for ad, asil in (("katsayi", TK.CIKTI), ("son", TK.SON_OZET)):
@@ -71,11 +73,13 @@ def gunluk_hat(klasor, olcumler=None):
     yamalar += [mock.patch.object(TK, ad, functools.partial(getattr(TK, ad), yol["katsayi"]))
                 for ad in ("katsayilar", "tavanli_kalibrasyonlar", "guven_bilgisi", "harita_katsayilari")]
     yamalar.append(mock.patch.object(TK, "kararlari_oku", functools.partial(TK.kararlari_oku, yol["karar"])))
+    yamalar.append(mock.patch.object(TK, "karma_oku", functools.partial(TK.karma_oku, yol["karma"])))
     with contextlib.ExitStack() as s:
         for p in yamalar:
             s.enter_context(p)
         TK.calistir(lambda: None if olcumler is None else [], os.path.join(TK.KOK, "yayin"), cikti=yol["katsayi"],
-                    cpu_cikti=yol["cpu"], son_ozet=yol["son"], kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"])
+                    cpu_cikti=yol["cpu"], son_ozet=yol["son"], kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"],
+                    karma_cikti=yol["karma"])
         yield
 
 
@@ -851,6 +855,137 @@ class Overwatch2(unittest.TestCase):
         self.assertNotIn("kanit", ow2)   # eski sürümde ölçümsüz: üst düzeyde test yok
         self.assertNotIn("k", ow2)       # eski sürümde "Tahmini", eskisi gibi
         self.assertNotIn("guven", ow2)
+
+
+class KarmaAlani(unittest.TestCase):
+    """25.12.2026+: isteğe bağlı oyunlar.json "karma" ve parcalar.json "fk" (data/karma_katsayilari.json)."""
+    AYAR = {"dusuk": 1.6, "orta": 1.2, "yuksek": 1.0, "ultra": 0.8}
+    M = {"k": 1.2, "ayar": AYAR}
+    G5 = {"olcum": 5, "kullanici": 0, "youtube": 5, "elle": False}
+    IYI = {"hata": 40.0, "karma_hata": 15.0, "video": 3}
+
+    def ekle(self, o, karma=None, olcut=None):
+        oyunlar = [{"id": 1, "ad": "A", **o}]
+        uygulama_verisi.karma_ekle(oyunlar, {"1": self.M} if karma is None else karma, {"1": olcut or self.IYI})
+        return oyunlar[0].get("karma")
+
+    def test_yalniz_k_ya_da_kc_li_ve_eksiz_oyuna(self):
+        self.assertEqual(self.ekle({"k": 1.1, "guven": self.G5}), {**self.M, "yuksek": True})
+        self.assertEqual(self.ekle({"kalibrasyon": {"k": 1.1, "kc": 1.5, "guven": self.G5}}), {**self.M, "yuksek": True})
+        self.assertIsNone(self.ekle({}))                                           # ölçümsüz
+        self.assertIsNone(self.ekle({"kalibrasyon": {"kanit": []}}))               # yalnız test listesi
+        self.assertIsNone(self.ekle({"k": 1.1, "guven": self.G5, "ek": {"tum": 1.4}}))
+        self.assertIsNone(self.ekle({"k": 1.1, "guven": self.G5}, karma={}))       # karma öğrenilmemiş
+
+    def test_yuksek_kurali(self):
+        """en az 5 ölçüm, en az 3 video, karma_hata en çok %15; bugünkü modelin "hata"sına bakılmaz"""
+        for guven, olcut, bekle in ((self.G5, self.IYI, True), ({**self.G5, "olcum": 4}, self.IYI, False),
+                                    (self.G5, {**self.IYI, "video": 2}, False),
+                                    (self.G5, {**self.IYI, "karma_hata": 15.1}, False),
+                                    (self.G5, {"hata": 1.0, "video": 9}, False)):
+            self.assertIs(self.ekle({"k": 1.1, "guven": guven}, olcut=olcut)["yuksek"], bekle, (guven, olcut))
+        # işlemci tavanı düzeltilen oyunda yeni sürümün okuduğu guven (kalibrasyon.guven) sayılır
+        o = {"k": 1.1, "guven": {**self.G5, "olcum": 2}, "kalibrasyon": {"k": 1.1, "kc": 1.5, "guven": self.G5}}
+        self.assertIs(self.ekle(o)["yuksek"], True)
+
+
+class KarmaGunluk(unittest.TestCase):
+    """Günlük işin iki turu (ve oyun isteği işi) gerçek veriyle: alanlar her üretimde yeniden yazılır, var olan alanlar
+    aynen kalır, sha256 iki dosyanın son halinden."""
+
+    def setUp(self):
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.d = gecici.name
+        self.yayin = os.path.join(self.d, "yayin")
+        for y in (mock.patch.multiple(gunluk, YAYIN=self.yayin, DATA=self.d),
+                  mock.patch.object(gunluk.olcekleme_eslestir, "main"),
+                  contextlib.redirect_stdout(io.StringIO())):
+            self.enterContext(y)
+        self.enterContext(gunluk_hat(self.d))
+        self.karma = topluluk_kalibrasyon.karma_oku()
+
+    def uret(self, karma=None):
+        """İki tur -> (oyunlar {id: kayıt}, gpu {ad: kayıt}, surum)"""
+        with mock.patch.object(topluluk_kalibrasyon, "karma_oku", lambda *a: self.karma if karma is None else karma):
+            gunluk.oyun_listesini_yaz()
+            gunluk.oyun_listesini_yaz(kalibrasyon_sonra=True)
+        return self.oku()
+
+    def oku(self):
+        return ({o["id"]: o for o in oku(os.path.join(self.yayin, "oyunlar.json"))},
+                {g["ad"]: g for g in oku(os.path.join(self.yayin, "parcalar.json"))["gpu"]},
+                oku(os.path.join(self.yayin, "surum.json")))
+
+    def ozet_dogru(self):
+        with open(os.path.join(self.yayin, "oyunlar.json"), "rb") as a, \
+                open(os.path.join(self.yayin, "parcalar.json"), "rb") as b:
+            ozet = hashlib.sha256(a.read() + b"\n" + b.read()).hexdigest()
+        self.assertEqual(oku(os.path.join(self.yayin, "surum.json"))["sha256"], ozet)
+
+    def test_alanlar_yazilir_var_olanlar_degismez(self):
+        oyunlar, gpu, surum = self.uret()
+        self.ozet_dogru()
+        self.assertEqual(surum["sema"], 1)
+        self.assertEqual({a: g.get("fk") for a, g in gpu.items()}, self.karma["kart"])
+        karmali = {i: o["karma"] for i, o in oyunlar.items() if "karma" in o}
+        self.assertGreater(len(karmali), 100)
+        for i, o in oyunlar.items():
+            kalibre = "k" in o or "kc" in (o.get("kalibrasyon") or {})
+            bekle = kalibre and "ek" not in o and str(i) in self.karma["oyun"]
+            self.assertEqual("karma" in o, bekle, o["ad"])
+            if bekle:
+                self.assertEqual({a: o["karma"][a] for a in ("k", "ayar")}, self.karma["oyun"][str(i)], o["ad"])
+                self.assertIsInstance(o["karma"]["yuksek"], bool)
+        self.assertFalse({-4, -11, -12, -13} & set(karmali))
+        # karmasız üretim: karma / fk dışında her alan birebir aynı (eski sürümler onları okur)
+        oyunlar0, gpu0, _ = self.uret({"kart": {}, "oyun": {}})
+        self.ozet_dogru()
+        self.assertFalse([o for o in oyunlar0.values() if "karma" in o] + [g for g in gpu0.values() if "fk" in g])
+        self.assertEqual(oyunlar0, {i: {a: v for a, v in o.items() if a != "karma"} for i, o in oyunlar.items()})
+        self.assertEqual(gpu0, {i: {a: v for a, v in g.items() if a != "fk"} for i, g in gpu.items()})
+
+    def test_her_gun_yeniden_yazilir(self):
+        _, _, s1 = self.uret()
+        kart = {**self.karma["kart"], "GTX 1650": 1.111}
+        oyun = {a: v for a, v in self.karma["oyun"].items() if a != "1091500"}
+        self.assertIn("1091500", self.karma["oyun"])
+        oyunlar, gpu, s2 = self.uret({"kart": kart, "oyun": oyun})
+        self.assertNotIn("karma", oyunlar[1091500])          # ölçümü kalmayan oyundan silindi
+        self.assertEqual(gpu["GTX 1650"]["fk"], 1.111)
+        self.assertGreater(s2["surum"], s1["surum"])
+        self.ozet_dogru()
+        _, _, s3 = self.uret({"kart": kart, "oyun": oyun})    # değişmediyse sürüm aynı
+        self.assertEqual(s3, s2)
+
+    def test_liste_yazilmazsa_parcalar_da_eski_kalir(self):
+        """Güven tutarsızlığında oyunlar.json / surum.json yazılmaz: parcalar.json da yayındaki hale döner, yoksa sha256
+        tutmaz (uygulama listeyi indirmez) ve yeni fk eski karma ile karışırdı."""
+        self.uret()
+        with open(os.path.join(self.yayin, "parcalar.json"), "rb") as f:
+            once = f.read()
+        yeni = {"kart": {**self.karma["kart"], "GTX 1650": 1.111}, "oyun": self.karma["oyun"]}
+        hata = [(1, "x", 2, 1)]
+        for turlar in ([hata, hata], [[], hata]):
+            with self.subTest(turlar=turlar), \
+                    mock.patch.object(uygulama_verisi, "guven_kanit_tutarsizliklari", side_effect=turlar):
+                if not turlar[0]:      # ilk tur yazdı: yayındaki hal artık onunki
+                    with mock.patch.object(topluluk_kalibrasyon, "karma_oku", lambda *a: self.karma):
+                        gunluk.oyun_listesini_yaz()
+                    with mock.patch.object(topluluk_kalibrasyon, "karma_oku", lambda *a: yeni):
+                        gunluk.oyun_listesini_yaz(kalibrasyon_sonra=True)
+                else:
+                    self.uret(yeni)
+                with open(os.path.join(self.yayin, "parcalar.json"), "rb") as f:
+                    self.assertEqual(f.read(), once)
+                self.ozet_dogru()
+
+    def test_rapor_satiri(self):
+        self.assertEqual(gunluk.karma_satiri({"karma": 160, "karma_kullanici": []}), "\n- Karma model: 160 oyun")
+        s = gunluk.karma_satiri({"karma": 159, "karma_kullanici": ["1091500"]})
+        self.assertIn("UYARI", s)
+        self.assertIn("1091500", s)
+        self.assertEqual(gunluk.karma_satiri({"durum": "eski katsayılar korundu", "oyun": None}), "")
 
 
 class GuncelKartlar(unittest.TestCase):

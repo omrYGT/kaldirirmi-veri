@@ -138,7 +138,8 @@ def aralik(olcum, elle=False):
 
 
 def guven_olcutleri(yol=GUVEN_OLCUTLERI):
-    """{"appid": {"hata": geri test medyan hatası (%), "video": video sayısı}}; dosya yoksa ya da bozuksa boş."""
+    """{"appid": {"hata": geri test medyan hatası (%), "video": video sayısı, "karma_hata": karma modelin video bazında
+    10 katlı geri test medyan hatası (%)}}; dosya yoksa ya da bozuksa boş."""
     try:
         with open(yol, encoding="utf-8") as f:
             d = json.load(f)
@@ -147,11 +148,12 @@ def guven_olcutleri(yol=GUVEN_OLCUTLERI):
         return {}
 
 
-def yuksek_guven(olcum, olcut):
-    """"Güven: Yüksek" mi: en az 5 ölçüm, en az 3 video ve geri testte medyan hata en çok %15."""
+def yuksek_guven(olcum, olcut, alan="hata"):
+    """"Güven: Yüksek" mi: en az 5 ölçüm, en az 3 video ve geri testte medyan hata en çok %15.
+    alan="karma_hata": aynı kural karma modelin hatasıyla (oyunlar.json "karma.yuksek")."""
     if not isinstance(olcut, dict) or (olcum or 0) < YUKSEK_OLCUM:
         return False
-    hata, video = olcut.get("hata"), olcut.get("video")
+    hata, video = olcut.get(alan), olcut.get("video")
     return _sayi(hata) and _sayi(video) and video >= YUKSEK_VIDEO and hata <= YUKSEK_HATA
 
 

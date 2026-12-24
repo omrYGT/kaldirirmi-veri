@@ -37,6 +37,7 @@ import fps_motoru as F  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "motor"))
 import gorunen_ad  # noqa: E402
+from surum_duyurusu import surum_sayisi  # noqa: E402
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POPULER_OYUN = 150      # kart sayfalarında listelenen oyun sayısı
@@ -517,14 +518,44 @@ def hucre(fps, sinir, o=None):
     return f'<td class="f {renk(fps)}">{fps_yazi(fps, o)}{isaret}</td>'
 
 
+KARMA_SURUMU = (0, 12, 0)   # oyunlar.json "karma" ve parcalar.json "fk" alanlarını okuyan ilk uygulama sürümü
+
+
+def karma_acik(uygulama):
+    """Site karma / fk'li sayıları gösterebilir mi: yayin/uygulama.json'da android ve windows "son" sürümlerinin ikisi
+    de 0.12.0 ya da üstü. Eksik ya da bozuk bilgide hayır (site uygulamadan farklı sayı göstermesin)."""
+    def uygun(platform):
+        bilgi = uygulama.get(platform) if isinstance(uygulama, dict) else None
+        son = surum_sayisi(bilgi.get("son")) if isinstance(bilgi, dict) else None
+        return son is not None and (son + (0, 0, 0))[:3] >= KARMA_SURUMU
+    return uygun("android") and uygun("windows")
+
+
+def yayin_verisi(klasor=os.path.join(KOK, "yayin")):
+    """(oyunlar, parcalar). Karma'yı okuyan uygulama iki mağazada da yayında değilse "karma" ve "fk" atılır: site o
+    güne kadar bugünkü motorun sayılarını gösterir; uygulama.json güncellenince kendiliğinden geçer."""
+    def oku(ad):
+        with open(os.path.join(klasor, ad), encoding="utf-8") as f:
+            return json.load(f)
+    oyunlar, parcalar = oku("oyunlar.json"), oku("parcalar.json")
+    try:
+        acik = karma_acik(oku("uygulama.json"))
+    except (OSError, ValueError):
+        acik = False
+    if not acik:
+        for kayitlar, alan in ((oyunlar, "karma"), (parcalar["gpu"], "fk")):
+            for x in kayitlar:
+                x.pop(alan, None)
+    return oyunlar, parcalar
+
+
 class Site:
-    def __init__(self, cikti):
+    def __init__(self, cikti, yayin=os.path.join(KOK, "yayin")):
         self.cikti = cikti
         self.ayar = json.load(open(os.path.join(KOK, "data", "site.json"), encoding="utf-8"))
         self.url = self.ayar["site_url"].rstrip("/")
         self.taban = urlparse(self.url).path.rstrip("/")          # ör. /kaldirirmi-veri
-        self.oyunlar = json.load(open(os.path.join(KOK, "yayin", "oyunlar.json"), encoding="utf-8"))
-        p = json.load(open(os.path.join(KOK, "yayin", "parcalar.json"), encoding="utf-8"))
+        self.oyunlar, p = yayin_verisi(yayin)
         self.gpu = {g["ad"]: g for g in p["gpu"]}
         self.cpu = {c["ad"]: c for c in p["cpu"]}
         self.oyunlar.sort(key=lambda o: (o.get("sira") if o.get("sira") is not None else 10 ** 9, o["ad"]))

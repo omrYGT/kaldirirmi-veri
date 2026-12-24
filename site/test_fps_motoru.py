@@ -27,6 +27,9 @@ Karşılaştırılanlar, her oyun ve her PC için:
 PC'ler: sitedeki bütün kartlar, sitenin kullandığı işlemci ve RAM'le (data/site.json) + kenar durumlar
 (işlemci sınırı, RAM ve VRAM cezası, laptop watt'ı, dahili grafik).
 
+Karma model (oyunlar.json "karma", parcalar.json "fk"): 1 ve 5, günlük işin yazacağı alanlarla (karmali_yayin); elle
+doldurulmuş karma / fk (bozukları dahil) kayıtları 3 ve 5'te; 4'te eski sürümlerin bu alanları yok saydığı görülür.
+
 Kullanım:  python site/test_fps_motoru.py
 Uygulama reposu: KALDIRIRMI_UYGULAMA ortam değişkeni, yoksa bu reponun yanındaki ../kaldirirmi.
 Uygulama reposu ya da `dart` (Flutter ile gelir) bulunamazsa Dart testi atlanır (başarısız sayılmaz);
@@ -46,7 +49,10 @@ KOK = os.path.dirname(BURASI)
 sys.path.insert(0, BURASI)
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import fps_motoru as F  # noqa: E402
+import kanit  # noqa: E402
+import parca_uret  # noqa: E402
 import topluluk_kalibrasyon as TK  # noqa: E402
+import uygulama_verisi  # noqa: E402
 
 UYGULAMA = os.environ.get("KALDIRIRMI_UYGULAMA") or os.path.join(os.path.dirname(KOK), "kaldirirmi")
 MOTOR = os.path.join(UYGULAMA, "lib", "motor")
@@ -167,6 +173,23 @@ def _oku(yol):
         return json.load(f)
 
 
+def karmasiz(oyunlar, parcalar):
+    """Karma / fk alanlarını bilmeyen sürümün gördüğü (oyunlar, parcalar)"""
+    return ([{a: v for a, v in o.items() if a != "karma"} for o in oyunlar],
+            {**parcalar, "gpu": [{a: v for a, v in g.items() if a != "fk"} for g in parcalar["gpu"]]})
+
+
+def karmali_yayin():
+    """yayin/ (oyunlar, parcalar), günlük işin data/karma_katsayilari.json'dan yazacağı "karma" ve "fk" ile (aynı
+    işlevler). Böylece eşitlik, alanlar yayına henüz yazılmamışken de gerçek karma verisiyle denetlenir."""
+    oyunlar, p = karmasiz(_oku(os.path.join(KOK, "yayin", "oyunlar.json")),
+                          _oku(os.path.join(KOK, "yayin", "parcalar.json")))
+    karma = TK.karma_oku()
+    parca_uret.fk_ekle(p["gpu"], karma["kart"])
+    uygulama_verisi.karma_ekle(oyunlar, karma["oyun"], kanit.guven_olcutleri())
+    return oyunlar, p
+
+
 def durumlar(hedefler=HEDEFLER):
     """[{gpu, cpu, ram, watt, hedefler}] — önce sitedeki kartlar (uret.py'deki işlemci seçimiyle), sonra kenar durumlar."""
     import uret  # site/uret.py; sitenin hangi kartı hangi işlemciyle hesapladığı orada
@@ -189,9 +212,9 @@ def dart_hazir():
     return dart
 
 
-def dart_calistir(dart, oyunlar_yol, durum_listesi, motor=None, ana=DART_ANA):
-    """Uygulamanın Dart motorunu oyunlar_yol'daki kayıtlarla, her durum (PC) için çalıştırır. motor: {dosya adı:
-    içerik} (eski sürümün motoru; yoksa uygulama deposundaki güncel dosyalar).
+def dart_calistir(dart, oyunlar, parcalar, durum_listesi, motor=None, ana=DART_ANA):
+    """Uygulamanın Dart motorunu verilen kayıtlarla, her durum (PC) için çalıştırır. motor: {dosya adı: içerik}
+    (eski sürümün motoru; yoksa uygulama deposundaki güncel dosyalar).
     -> [[durum no, oyun id, çözünürlükler, fps'ler, sınırlayanlar, seviyeler, kaynak, guven.olcum, ...], ...]"""
     with tempfile.TemporaryDirectory(prefix="fps_esitlik_") as gecici:
         lib = os.path.join(gecici, "lib")
@@ -206,11 +229,12 @@ def dart_calistir(dart, oyunlar_yol, durum_listesi, motor=None, ana=DART_ANA):
             f.write(DART_DIL)
         with open(os.path.join(lib, "ana.dart"), "w", encoding="utf-8") as f:
             f.write(ana)
-        with open(os.path.join(gecici, "durumlar.json"), "w", encoding="utf-8") as f:
-            json.dump(durum_listesi, f)
+        for ad, veri in (("durumlar", durum_listesi), ("oyunlar", oyunlar), ("parcalar", parcalar)):
+            with open(os.path.join(gecici, ad + ".json"), "w", encoding="utf-8") as f:
+                json.dump(veri, f)
         cikti = os.path.join(gecici, "dart_sonuc.json")
         r = subprocess.run([dart, "run", os.path.join(lib, "ana.dart"),
-                            oyunlar_yol, os.path.join(KOK, "yayin", "parcalar.json"),
+                            os.path.join(gecici, "oyunlar.json"), os.path.join(gecici, "parcalar.json"),
                             os.path.join(gecici, "durumlar.json"), cikti],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         if r.returncode != 0:
@@ -313,12 +337,20 @@ class DartIleAyni(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         dart = dart_hazir()
-        cls.oyunlar = _oku(os.path.join(KOK, "yayin", "oyunlar.json"))
-        p = _oku(os.path.join(KOK, "yayin", "parcalar.json"))
+        cls.oyunlar, p = karmali_yayin()
         cls.gpu = {g["ad"]: g for g in p["gpu"]}
         cls.cpu = {c["ad"]: c for c in p["cpu"]}
         cls.durumlar = durumlar()
-        cls.dart_sonuc = dart_calistir(dart, os.path.join(KOK, "yayin", "oyunlar.json"), cls.durumlar)
+        cls.dart_sonuc = dart_calistir(dart, cls.oyunlar, p, cls.durumlar)
+
+    def test_gercek_karma_verisi_var(self):
+        """Eşitlik karma alanlarını gerçekten deniyor: oyunların ve kartların anlamlı bir bölümünde tahmin değişiyor"""
+        karmali = [o for o in self.oyunlar if "karma" in o]
+        self.assertGreater(len(karmali), 100)
+        self.assertGreater(sum(1 for g in self.gpu.values() if g["fk"] != 1.0), 50)
+        pc = F.pc_olustur(self.gpu["GTX 1650"], self.cpu["AMD Ryzen 5 5600"], 16)
+        degisen = sum(1 for o in karmali if F.tahmin(o, pc, "dusuk") != F.tahmin({**o, "karma": None}, pc, "dusuk"))
+        self.assertGreater(degisen, len(karmali) / 2)
 
     def test_her_oyun_her_pc(self):
         self.assertEqual(len(self.dart_sonuc), len(self.durumlar) * len(self.oyunlar))
@@ -337,6 +369,7 @@ class KalibreKayit(unittest.TestCase):
     OW2_PC = {"gpu": "RTX 3050 8GB", "cpu": "AMD Ryzen 7 5700G", "ram": 16, "watt": None}
     KAL = {"k": 1.276, "kc": 2.607, "guven": {"olcum": 2, "kullanici": 0, "youtube": 2, "elle": False},
            "aralik": 0.12}
+    KARMA = {"k": 1.083, "ayar": {"dusuk": 1.325, "orta": 1.097, "yuksek": 1.05, "ultra": 0.839}, "yuksek": True}
     # (eklenen alanlar, beklenen kaynak)
     TURLER = [
         ({}, "gereksinim"),                                                         # 0
@@ -355,12 +388,36 @@ class KalibreKayit(unittest.TestCase):
         ({"kalibrasyon": {"k": True, "kc": 2}}, "gereksinim"),                      # 13
         ({"kc": 2.607}, "gereksinim"),                                              # 14 üst düzey kc okunmaz
         ({"guven": {"olcum": 1}, "kalibrasyon": {"k": 1.276, "kc": 2.607, "guven": "bozuk"}}, "kalibre"),  # 15
+        # Karma model (motor/karma_model.py): 16-22 geçerli, sonrası bozuk (nesnenin tamamı yok sayılır)
+        ({"k": 1.276, "karma": KARMA}, "kalibre"),                                  # 16 karma.k üst düzey k'yi ezer
+        ({"kalibrasyon": KAL, "karma": KARMA}, "kalibre"),                          # 17 kc kalibrasyondan, k karmadan
+        ({"karma": KARMA}, "kalibre"),                                              # 18 k yokken de kalibre
+        ({"k": 1.1, "karma": {"k": 1, "ayar": {"dusuk": 4, "orta": 1, "yuksek": 1, "ultra": 0.3}}}, "kalibre"),  # 19
+        ({"k": 1.1, "ek": {"gpu": 0.8, "tum": 1.3}, "karma": KARMA}, "kalibre"),     # 20 karma varsa ek'li oyunda da fk
+        ({"ek": {"gpu": 0.8}}, "gereksinim"),                                       # 21 ek varsa fk uygulanmaz
+        ({"ek": {"tum": 1.3}}, "gereksinim"),                                       # 22
+        ({"karma": {**KARMA, "k": 0}}, "gereksinim"),                               # 23
+        ({"karma": {**KARMA, "k": "1.1"}}, "gereksinim"),                           # 24
+        ({"karma": {**KARMA, "k": True}}, "gereksinim"),                            # 25
+        ({"karma": {"k": 1.083}}, "gereksinim"),                                    # 26 ayar yok
+        ({"karma": {"k": 1.083, "ayar": [1.3, 1.1, 1.0, 0.8]}}, "gereksinim"),       # 27
+        ({"karma": {"k": 1.083, "ayar": {"dusuk": 1.3, "orta": 1.1, "yuksek": 1.0}}}, "gereksinim"),      # 28
+        ({"k": 1.1, "karma": {"k": 1.083, "ayar": {**KARMA["ayar"], "orta": 1.4}}}, "kalibre"),           # 29 sıra bozuk
+        ({"k": 1.1, "karma": {"k": 1.083, "ayar": {**KARMA["ayar"], "ultra": 0.29}}}, "kalibre"),         # 30
+        ({"k": 1.1, "karma": {"k": 1.083, "ayar": {**KARMA["ayar"], "dusuk": 4.01}}}, "kalibre"),         # 31
+        ({"k": 1.1, "karma": {"k": 1.083, "ayar": {**KARMA["ayar"], "yuksek": True}}}, "kalibre"),        # 32
+        ({"karma": "x"}, "gereksinim"),                                             # 33
     ]
+    # Bozuk ya da sınır dışı fk 1 sayılır (Dart: 0,7-1,4 arası sayı)
+    FKLER = [(0.7, 0.7), (1.4, 1.4), (1, 1.0), (0.69, 1.0), (1.41, 1.0), ("1.1", 1.0), (True, 1.0), (None, 1.0)]
 
     @classmethod
     def setUpClass(cls):
         yayin = _oku(os.path.join(KOK, "yayin", "oyunlar.json"))
-        p = _oku(os.path.join(KOK, "yayin", "parcalar.json"))
+        _, p = karmali_yayin()
+        p["gpu"] += [{**next(g for g in p["gpu"] if g["ad"] == "RTX 4060"), "ad": f"FK {i}", "fk": fk}
+                     for i, (fk, _) in enumerate(cls.FKLER)]
+        cls.parcalar = p
         cls.gpu = {g["ad"]: g for g in p["gpu"]}
         cls.cpu = {c["ad"]: c for c in p["cpu"]}
         temel = [o for o in yayin if o["id"] == cls.OW2]
@@ -368,12 +425,37 @@ class KalibreKayit(unittest.TestCase):
         cls.oyunlar = []
         for o in temel:
             for i, (ek, _) in enumerate(cls.TURLER):
-                kayit = {a: v for a, v in o.items() if a not in ("k", "kc", "guven", "kalibrasyon", "fpsKilidi")}
+                kayit = {a: v for a, v in o.items() if a not in ("k", "kc", "guven", "kalibrasyon", "karma", "ek", "fpsKilidi")}
                 kayit.update(ek)
                 kayit["id"] = o["id"] * 100 + i
                 cls.oyunlar.append(kayit)
         cls.durumlar = [{**cls.OW2_PC, "hedefler": list(HEDEFLER)}] + \
-            [{"gpu": g, "cpu": c, "ram": r, "watt": w, "hedefler": list(HEDEFLER)} for g, c, r, w in KENAR_DURUMLAR]
+            [{"gpu": g, "cpu": c, "ram": r, "watt": w, "hedefler": list(HEDEFLER)} for g, c, r, w in KENAR_DURUMLAR
+             + [(f"FK {i}", "AMD Ryzen 7 9800X3D", 16, None) for i in range(len(cls.FKLER))]]
+
+    def test_fk_ve_karma_kurallari(self):
+        """Uygulamadaki kurallar (4fd9e9b), Dart'sız: fk yalnız karma varken ya da hiçbir katsayı yokken; yalnız kart
+        tarafında; karma.k ve oyuna özel ayar çarpanları k'nin ve genel çarpanların yerine."""
+        o = {"id": 1, "ad": "x", "min": {}, "oner": {"gpu": 100}}
+        kart = {"puan": 100, "vram": 0}
+        def fps(ek, ayar="yuksek", fk=1.2, oyun=o):
+            return F._ham({**oyun, **ek}, F.pc_olustur({**kart, "fk": fk}, {"puan": 100}), ayar, 1080)[0]
+        self.assertEqual([F.pc_olustur({**kart, "fk": a}, {"puan": 1})["fk"] for a, _ in self.FKLER], [b for _, b in self.FKLER])
+        self.assertEqual(F.pc_olustur(kart, {"puan": 1})["fk"], 1.0)
+        taban = fps({}, fk=1.0)
+        self.assertEqual(fps({}), taban * 1.2)
+        for ek in ({"k": 1.1}, {"kalibrasyon": {"k": 1.1, "kc": 2}}, {"ek": {"gpu": 0.8}}, {"ek": {"tum": 1.3}}):
+            self.assertEqual(fps(ek), fps(ek, fk=1.0), ek)
+        self.assertEqual(fps({"ek": {"gpu": 1.0, "tum": 1.0}}), taban * 1.2)
+        for ayar, c in self.KARMA["ayar"].items():
+            self.assertAlmostEqual(fps({"k": 3.0, "karma": self.KARMA}, ayar), taban * 1.083 * 1.2 * c)
+        # işlemci sınırında fk'nin etkisi yok
+        cpulu = {**o, "oner": {"gpu": 10, "cpu": 200}}
+        self.assertEqual(fps({}, oyun=cpulu), fps({}, fk=1.0, oyun=cpulu))
+        # puan ve gereksinim karşılaştırması fk'den etkilenmez
+        zayif = F.pc_olustur({**kart, "fk": 1.4}, {"puan": 100})
+        self.assertEqual(zayif["gpu"], 100)
+        self.assertEqual(F.minimum_alti({"min": {"gpu": 130}}, zayif), (True, False))
 
     def ow2(self, i):
         return next(o for o in self.oyunlar if o["id"] == self.OW2 * 100 + i)
@@ -401,11 +483,7 @@ class KalibreKayit(unittest.TestCase):
 
     def test_dart_ile_ayni(self):
         dart = dart_hazir()
-        with tempfile.TemporaryDirectory(prefix="fps_kalibre_") as d:
-            yol = os.path.join(d, "oyunlar.json")
-            with open(yol, "w", encoding="utf-8") as f:
-                json.dump(self.oyunlar, f)
-            sonuc = dart_calistir(dart, yol, self.durumlar)
+        sonuc = dart_calistir(dart, self.oyunlar, self.parcalar, self.durumlar)
         self.assertEqual(len(sonuc), len(self.oyunlar) * len(self.durumlar))
         sayi, farklar = karsilastir(sonuc, self.oyunlar, self.durumlar, self.gpu, self.cpu)
         print(f"\nkalibre kayıtlar: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
@@ -433,16 +511,16 @@ class EskiSurumUyumu(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.dart = dart_hazir()
-        cls.yayin = _oku(os.path.join(KOK, "yayin", "oyunlar.json"))
+        cls.yayin, cls.parcalar = karmali_yayin()
         # Overwatch 2'nin sabit örneği: gereksinimleri yayından, kalibrasyonu 14.12.2026'daki iki ölçümden (yayındaki
         # kaydı her yeni ölçümde değişir)
-        cls.ow2 = [{**{a: v for a, v in o.items() if a not in ("k", "kc", "guven", "kanit", "kalibrasyon", "fpsKilidi")},
+        cls.ow2 = [{**{a: v for a, v in o.items() if a not in ("k", "kc", "guven", "kanit", "kalibrasyon", "karma",
+                                                                "fpsKilidi")},
                     "id": cls.OW2_ORNEK, "kalibrasyon": {**KalibreKayit.KAL, "kanit": cls.OW2_KANIT}}
                    for o in cls.yayin if o["id"] == cls.OW2]
         cls.oyunlar = cls.yayin + cls.ow2
-        p = _oku(os.path.join(KOK, "yayin", "parcalar.json"))
-        cls.gpu = {g["ad"]: g for g in p["gpu"]}
-        cls.cpu = {c["ad"]: c for c in p["cpu"]}
+        cls.gpu = {g["ad"]: g for g in cls.parcalar["gpu"]}
+        cls.cpu = {c["ad"]: c for c in cls.parcalar["cpu"]}
         cls.durumlar = [{**KalibreKayit.OW2_PC, "hedefler": list(ESKI_HEDEFLER)}] + durumlar(ESKI_HEDEFLER)
 
     def motor(self, ref):
@@ -456,21 +534,19 @@ class EskiSurumUyumu(unittest.TestCase):
         return dosyalar
 
     def test_eski_surumler(self):
-        eski_gorunum = [{a: v for a, v in o.items() if a != "kalibrasyon"} for o in self.oyunlar]
+        # Eski sürümler "karma" ve "fk" alanlarını okumaz: Python tarafı alansız kayıtla hesaplar
+        yayin_gorunumu, p = karmasiz(self.oyunlar, self.parcalar)
+        gpu = {g["ad"]: g for g in p["gpu"]}
+        eski_gorunum = [{a: v for a, v in o.items() if a != "kalibrasyon"} for o in yayin_gorunumu]
         kalibrasyonlu = {o["id"] for o in self.oyunlar if "kalibrasyon" in o}
-        gecici = tempfile.TemporaryDirectory(prefix="fps_eski_")
-        self.addCleanup(gecici.cleanup)
-        oyunlar_yol = os.path.join(gecici.name, "oyunlar.json")
-        with open(oyunlar_yol, "w", encoding="utf-8") as f:
-            json.dump(self.oyunlar, f)
         for surum, ref in ESKI_SURUMLER.items():
             with self.subTest(surum=surum):
                 yeni_kc = surum in ESKI_SURUCU
-                sonuc = dart_calistir(self.dart, oyunlar_yol, self.durumlar,
+                sonuc = dart_calistir(self.dart, self.oyunlar, self.parcalar, self.durumlar,
                                       motor=self.motor(ref), ana=ESKI_SURUCU.get(surum, DART_ESKI))
                 self.assertEqual(len(sonuc), len(self.durumlar) * len(self.oyunlar))
-                sayi, farklar = karsilastir(sonuc, self.oyunlar if yeni_kc else eski_gorunum, self.durumlar, self.gpu,
-                                            self.cpu, seviye=seviye_eski, ek=False)
+                sayi, farklar = karsilastir(sonuc, yayin_gorunumu if yeni_kc else eski_gorunum, self.durumlar,
+                                            gpu, self.cpu, seviye=seviye_eski, ek=False)
                 print(f"\n{surum} ({ref}) yeni yayında: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
                 if farklar:
                     self.fail(f"{surum}: {len(farklar)} fark (ilk 25):\n" + "\n".join(farklar[:25]))
@@ -557,7 +633,7 @@ class KaynakDurumuAyni(unittest.TestCase):
 
     @classmethod
     def ornekler(cls):
-        t = cls.TEST
+        t, karma = cls.TEST, KalibreKayit.KARMA
         def test(i, **ek):
             return {**t, "v": f"vid{i:08d}", **ek}
         return [
@@ -603,13 +679,20 @@ class KaynakDurumuAyni(unittest.TestCase):
              "tam 12, guven 12"),
             ({"k": 1.1, "guven": {"olcum": 9, "youtube": 9}, "kanit": [test(i) for i in range(1, 6)]},
              "kısa liste < guven: liste esas"),
+            ({"k": 1.1, "guven": {"youtube": 7}, "karma": {**karma, "yuksek": True}}, "karma yüksek"),
+            ({"k": 1.1, "guven": {"youtube": 7, "yuksek": True}, "karma": {**karma, "yuksek": False}},
+             "karma yüksek değil, guven yüksek"),
+            ({"k": 1.1, "guven": {"youtube": 7, "yuksek": True}, "karma": {**karma, "k": 0}}, "bozuk karma, guven yüksek"),
+            ({"k": 1.1, "guven": {"youtube": 7, "yuksek": True}, "karma": {**karma, "yuksek": 1}}, "karma yüksek 1"),
+            ({"k": 1.1, "guven": {"youtube": 4}, "karma": {**karma, "yuksek": True}}, "karma yüksek, az ölçüm"),
+            ({"karma": {**karma, "yuksek": True}}, "yalnız karma"),
         ]
 
     @classmethod
     def setUpClass(cls):
-        cls.yayin = _oku(os.path.join(KOK, "yayin", "oyunlar.json"))
+        cls.yayin = karmali_yayin()[0]
         temel = next(o for o in cls.yayin if (o.get("oner") or {}).get("cpu"))
-        sade = {a: v for a, v in temel.items() if a not in ("k", "guven", "kanit", "kalibrasyon", "aralik")}
+        sade = {a: v for a, v in temel.items() if a not in ("k", "guven", "kanit", "kalibrasyon", "karma", "aralik")}
         cls.sentetik = [{**sade, **ek, "id": -900000 - i, "ad": ad} for i, (ek, ad) in enumerate(cls.ornekler())]
 
     def test_dart_ile_ayni(self):
@@ -669,7 +752,13 @@ class KaynakDurumuAyni(unittest.TestCase):
         for ad, seviye, aralik in (("çok ölçüm, işaret yok", "orta", F.COK_OLCUM_ARALIGI),
                                    ("çok ölçüm, bozuk işaret", "orta", F.COK_OLCUM_ARALIGI),
                                    ("az ölçüm, işaret var", "orta", F.AZ_OLCUM_ARALIGI),
-                                   ("ölçümsüz, işaret var", "dusuk", F.VARSAYILAN_ARALIK)):
+                                   ("ölçümsüz, işaret var", "dusuk", F.VARSAYILAN_ARALIK),
+                                   ("karma yüksek", "yuksek", F.COK_OLCUM_ARALIGI),
+                                   ("karma yüksek değil, guven yüksek", "orta", F.COK_OLCUM_ARALIGI),
+                                   ("bozuk karma, guven yüksek", "yuksek", F.COK_OLCUM_ARALIGI),
+                                   ("karma yüksek 1", "orta", F.COK_OLCUM_ARALIGI),
+                                   ("karma yüksek, az ölçüm", "orta", F.AZ_OLCUM_ARALIGI),
+                                   ("yalnız karma", "orta", F.AZ_OLCUM_ARALIGI)):
             self.assertEqual((kd[ad]["seviye"], kd[ad]["aralik"]), (seviye, aralik), ad)
         # Tek ölçüm (geliştiricininki değilse) ölçümsüz gibi temkinli; k ve kaynak türü aynı kalır
         for ad, tek, seviye, aralik in (("youtube, tekil", True, "dusuk", F.VARSAYILAN_ARALIK),
@@ -718,8 +807,7 @@ class KalibrasyonIleAyni(unittest.TestCase):
     """topluluk_kalibrasyon.ham_tahmin == site/fps_motoru._ham (oyun katsayısı k olmadan, 1080p, taban yok)."""
 
     def test_ham_tahmin(self):
-        oyunlar = _oku(os.path.join(KOK, "yayin", "oyunlar.json"))
-        p = _oku(os.path.join(KOK, "yayin", "parcalar.json"))
+        oyunlar, p = karmasiz(*karmali_yayin())   # kart düzeltmesi ve karma da katsayıdır; kalibrasyon katsayısız hesaplar
         gpu = {g["ad"]: g for g in p["gpu"]}
         cpu = {c["ad"]: c for c in p["cpu"]}
         farklar, sayi = [], 0

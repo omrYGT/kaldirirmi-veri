@@ -305,6 +305,20 @@ def temel_katsayilari(out, temeller):
             t['ek'] = ek
 
 
+def karma_ekle(out, karma, olcutler):
+    """25.12.2026+: isteğe bağlı "karma": {"k", "ayar", "yuksek"} (motor/karma_model.py; data/karma_katsayilari.json
+    "oyun"). Yalnız k'si ya da kc'si olan ve sürüm farkı ("ek") olmayan oyuna. Eski sürümler okumaz: k, kc, guven ve
+    aralik aynen kalır. "yuksek": bugünkü kural, karma modelin geri test hatasıyla."""
+    for o in out:
+        kal = o.get('kalibrasyon') or {}
+        m = karma.get(str(o['id']))
+        if not m or o.get('ek') or not ('k' in o or 'kc' in kal):
+            continue
+        gv = kal.get('guven') or o.get('guven') or {}
+        o['karma'] = {'k': m['k'], 'ayar': dict(m['ayar']),
+                      'yuksek': kanit.yuksek_guven(gv.get('olcum'), olcutler.get(str(o['id'])), 'karma_hata')}
+
+
 def main(cikti=None):
     d = json.load(open(os.path.join(KOK, 'data', 'oyunlar.json'), encoding='utf-8'))
     # Ek kaynaklar: SteamSpy listesinde görünmeyen Steam oyunları ve Steam dışı oyunlar (elle girilmiş,
@@ -490,6 +504,7 @@ def main(cikti=None):
         gv = (o.get('kalibrasyon') or {}).get('guven') or o.get('guven')
         if gv and kanit.yuksek_guven(gv['olcum'], olcutler.get(str(o['id']))):
             gv['yuksek'] = True
+    karma_ekle(out, topluluk_kalibrasyon.karma_oku()['oyun'], olcutler)
 
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
     if ist:

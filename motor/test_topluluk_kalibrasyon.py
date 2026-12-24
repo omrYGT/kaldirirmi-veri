@@ -11,6 +11,7 @@ motor/topluluk_kalibrasyon.py:
 Kullanım:  python motor/test_topluluk_kalibrasyon.py
 """
 import json
+import math
 import os
 import shutil
 import sys
@@ -51,10 +52,12 @@ class SupabaseYoksa(unittest.TestCase):
         self.son = os.path.join(d, "kalibrasyon_ozeti_son.json")
         self.kararlar = os.path.join(d, "kalibrasyon_kararlari.json")
         self.kilit = os.path.join(d, "kilit_sinirli.json")   # gerçek data/kilit_sinirli.json'a yazılmasın
+        self.karma = os.path.join(d, "karma_katsayilari.json")
 
     def calistir(self, getir):
         return TK.calistir(getir, YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
-                           bugun="2026-12-06", kararlar_cikti=self.kararlar, kilit_cikti=self.kilit)
+                           bugun="2026-12-06", kararlar_cikti=self.kararlar, kilit_cikti=self.kilit,
+                           karma_cikti=self.karma)
 
     def oku(self, yol):
         with open(yol, encoding="utf-8") as f:
@@ -100,7 +103,7 @@ class SupabaseYoksa(unittest.TestCase):
         self.calistir(lambda: [])
         once = open(self.son, "rb").read()
         TK.calistir(lambda: [], YAYIN, cikti=self.cikti, cpu_cikti=self.cpu_cikti, son_ozet=self.son,
-                    bugun="2026-12-09", kararlar_cikti=self.kararlar, kilit_cikti=self.kilit)
+                    bugun="2026-12-09", kararlar_cikti=self.kararlar, kilit_cikti=self.kilit, karma_cikti=self.karma)
         self.assertEqual(open(self.son, "rb").read(), once)
 
     def test_ulasilirsa_hesaplanir(self):
@@ -352,7 +355,7 @@ class CpuSinirli(unittest.TestCase):
             kararlar = os.path.join(d, "kararlar.json")
             sonuc = TK.calistir(lambda: [], YAYIN, cikti=cikti, cpu_cikti=cpu_cikti,
                                 son_ozet=os.path.join(d, "son.json"), kararlar_cikti=kararlar,
-                                kilit_cikti=os.path.join(d, "kilit.json"))
+                                kilit_cikti=os.path.join(d, "kilit.json"), karma_cikti=os.path.join(d, "karma.json"))
             self.assertIn("cpu_sinirli", sonuc)
             self.assertEqual(len(json.load(open(cpu_cikti, encoding="utf-8"))), sonuc["cpu_sinirli"])
             k = json.load(open(cikti, encoding="utf-8"))
@@ -462,9 +465,9 @@ class SurumFarki(unittest.TestCase):
                 for ad, veri in (("oyunlar.json", yeni), ("parcalar.json", _yayin_oku("parcalar.json"))):
                     with open(os.path.join(d, ad), "w", encoding="utf-8") as f:
                         json.dump(veri, f)
-                yol = {a: os.path.join(d, a) for a in ("k", "cpu", "son", "kilit", "karar")}
+                yol = {a: os.path.join(d, a) for a in ("k", "cpu", "son", "kilit", "karar", "karma")}
                 TK.calistir(lambda: [], d, cikti=yol["k"], cpu_cikti=yol["cpu"], son_ozet=yol["son"],
-                            kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"])
+                            kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"], karma_cikti=yol["karma"])
                 with open(yol["k"], encoding="utf-8") as f:
                     k13.append(json.load(f).get("-13"))
         self.assertTrue(k13[0], "shader sayfasının kendi ölçümleri var")
@@ -686,7 +689,8 @@ class KilitSinirli(unittest.TestCase):
             yollar = {a: os.path.join(d, a + ".json") for a in ("k", "cpu", "kilit", "son")}
             sonuc = TK.calistir(lambda: [], YAYIN, cikti=yollar["k"], cpu_cikti=yollar["cpu"],
                                 son_ozet=yollar["son"], kilit_cikti=yollar["kilit"],
-                                kararlar_cikti=os.path.join(d, "kararlar.json"))
+                                kararlar_cikti=os.path.join(d, "kararlar.json"),
+                                karma_cikti=os.path.join(d, "karma.json"))
             self.assertEqual(len(json.load(open(yollar["kilit"], encoding="utf-8"))), sonuc["kilit_sinirli"])
 
 
@@ -714,6 +718,111 @@ class SybilKorumasi(unittest.TestCase):
         ikinci = TK.katsayilari_hesapla(saldiri, [self.OYUN], self.PARCA, {},
                                         onceki={"1": {"k": 0.9, "youtube": 0}})
         self.assertAlmostEqual(ikinci["1"]["k"], round(0.9 * TK.MAKS_SICRAMA, 3), places=3)
+
+
+class Karma(unittest.TestCase):
+    """Karma model (motor/karma_model.py): eğitim satırları k'ya giren YouTube ölçümleriyle aynı süzgeçten geçer; kullanıcı
+    grupları ve Minecraft ailesi girmez; sonuç her hesapta data/karma_katsayilari.json'a baştan yazılır."""
+    OYUNLAR = [{"id": i, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}} for i in (1, 2, 3)] + \
+        [{"id": i, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}} for i in (-4, -13)]
+    PARCALAR = {"gpu": [{"ad": "GTX 1650", "puan": 40.0}, {"ad": "RTX 4060", "puan": 118.0},
+                        {"ad": TK.ELLE_KART, "puan": 45.0, "laptop": True}],
+                "cpu": [{"ad": "C", "puan": 400.0}]}            # tavan 400 FPS
+
+    def yt(self, oyun, gpu, ayar, fps, video="v", bas=1):
+        return {**_youtube(oyun, gpu, "C", ayar, fps, video, bas), "ram": 16}
+
+    def kullanici(self, oyun, gpu, ayar, fps, cihaz=TK.EN_AZ_CIHAZ):
+        return {"oyun_id": oyun, "gpu": gpu, "gpu_watt": None, "cpu": "C", "ram": 16, "ayar": ayar, "harita": "",
+                "fps": fps, "cihaz_sayisi": cihaz}
+
+    def hesapla(self, gruplar, elle=None):
+        satirlar = []
+        sonuc = TK.katsayilari_hesapla(gruplar, self.OYUNLAR, self.PARCALAR, elle or {}, karma_satirlari=satirlar)
+        return satirlar, sonuc, TK.karma_hesapla(satirlar, sonuc, self.PARCALAR, elle or {}, {-13: -4})
+
+    def tahmin(self, gpu, ayar):
+        g = next(x for x in self.PARCALAR["gpu"] if x["ad"] == gpu)
+        return TK.gpu_tahmini(self.OYUNLAR[0], TK.pc_olustur(g, self.PARCALAR["cpu"][0], 16, None), ayar)[0]
+
+    def test_satir_yalniz_k_ya_giren_youtube_olcumunden(self):
+        kararlar = {}
+        gruplar = [self.yt(1, "GTX 1650", "yuksek", 60.0, "k"),
+                   self.yt(1, "GTX 1650", "yuksek", 375.0, "cpu"),       # işlemci tavanına yakın
+                   self.yt(1, "GTX 1650", "yuksek", 2.0, "diger"),       # uç oran
+                   self.kullanici(1, "GTX 1650", "orta", 70.0)]
+        satirlar = []
+        TK.katsayilari_hesapla(gruplar, self.OYUNLAR, self.PARCALAR, {}, kararlar=kararlar, karma_satirlari=satirlar)
+        self.assertEqual({a: k for a, k in kararlar.items()}, {"k@1": "k", "cpu@1": "cpu", "diger@1": "diger"})
+        self.assertEqual([(s["oyun"], s["kart"], s["ayar"], s["agirlik"]) for s in satirlar],
+                         [(1, "GTX 1650", "yuksek", 1.0)])
+        self.assertAlmostEqual(satirlar[0]["y"], math.log(60.0 / self.tahmin("GTX 1650", "yuksek")))
+
+    def test_elle_olculmus_k_ayarsiz_ve_iki_agirlikta(self):
+        s = TK.karma_egitimi([], {"1": 1.3, "-4": 5.0, "-13": 2.0}, {-13: -4})
+        self.assertEqual(s, [{"oyun": 1, "kart": "RTX 3050 Laptop 4GB", "ayar": None, "y": math.log(1.3), "agirlik": 2.0}])
+
+    def test_minecraft_ailesi_girmez(self):
+        gruplar = [self.yt(i, "RTX 4060", "yuksek", 100.0, f"v{i}") for i in (1, -4, -13)]
+        satirlar, sonuc, karma = self.hesapla(gruplar)
+        self.assertEqual(set(sonuc), {"1", "-4", "-13"})                  # bugünkü k yine hesaplanır
+        self.assertEqual(set(karma["oyun"]), {"1"})
+        self.assertEqual({s["oyun"] for s in TK.karma_egitimi(satirlar, {}, {-13: -4})}, {1})
+
+    def test_kullanici_grubu_carpanlari_etkilemez_ve_oyunu_karma_almaz(self):
+        gruplar = [self.yt(o, g, a, f, f"{o}{g}{a}") for o in (1, 2) for g, f in (("GTX 1650", 60.0), ("RTX 4060", 120.0))
+                   for a in ("dusuk", "ultra")]
+        _, _, once = self.hesapla(gruplar)
+        _, sonuc, sonra = self.hesapla(gruplar + [self.kullanici(2, "RTX 4060", "dusuk", 330.0),
+                                                  self.kullanici(3, "GTX 1650", "dusuk", 50.0)])
+        self.assertEqual({a for a, v in sonuc.items() if v.get("kullanici")}, {"2", "3"})
+        self.assertEqual(sonra["kart"], once["kart"])
+        self.assertEqual(sonra["oyun"], {"1": once["oyun"]["1"]})
+        self.assertEqual((once["kullanici"], sonra["kullanici"]), ([], ["2", "3"]))
+
+    def test_5_cihazdan_az_kullanici_grubu_karmayi_engellemez(self):
+        gruplar = [self.yt(1, "RTX 4060", "yuksek", 100.0)]
+        _, _, karma = self.hesapla(gruplar + [self.kullanici(1, "RTX 4060", "yuksek", 100.0, cihaz=4)])
+        self.assertEqual((set(karma["oyun"]), karma["kullanici"]), ({"1"}, []))
+
+    def calistir(self, d, *gruplar, kullanici=()):
+        yol = {a: os.path.join(d, a + ".json") for a in ("k", "cpu", "son", "kilit", "karar", "karma")}
+        with _sabit_youtube(*gruplar):
+            ozet = TK.calistir(lambda: list(kullanici), YAYIN, cikti=yol["k"], cpu_cikti=yol["cpu"], son_ozet=yol["son"],
+                               kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"], karma_cikti=yol["karma"])
+        return ozet, TK.karma_oku(yol["karma"])
+
+    def test_calistir_her_gun_bastan_yazar(self):
+        """Ölçümü kalmayan oyun ertesi gün dosyadan çıkar; bütün kartlar yazılır."""
+        cp = _youtube(1091500, "RTX 4060", "AMD Ryzen 7 9800X3D", "ultra", 80.0, "cp", 1)
+        dw = _youtube(DAWNWALKER, "RTX 4060", "AMD Ryzen 7 9800X3D", "ultra", 60.0, "dw", 1)
+        elle = {a for a in json.load(open(TK.ELLE, encoding="utf-8"))}
+        self.assertNotIn(str(DAWNWALKER), elle)
+        with tempfile.TemporaryDirectory() as d:
+            ozet, ilk = self.calistir(d, cp, dw)
+            self.assertIn(str(DAWNWALKER), ilk["oyun"])
+            self.assertEqual(set(ilk["oyun"][str(DAWNWALKER)]), {"k", "ayar"})
+            self.assertEqual(set(ilk["kart"]), {g["ad"] for g in _yayin_oku("parcalar.json")["gpu"]})
+            self.assertEqual((ozet["karma"], ozet["karma_kullanici"]), (len(ilk["oyun"]), []))
+            _, ikinci = self.calistir(d, cp)
+            self.assertNotIn(str(DAWNWALKER), ikinci["oyun"])
+            self.assertEqual(set(ikinci["oyun"]), set(ilk["oyun"]) - {str(DAWNWALKER)})
+            kullanici = {**dw, "cihaz_sayisi": TK.EN_AZ_CIHAZ}
+            for a in ("kaynak", "video", "bas"):
+                del kullanici[a]
+            ozet, ucuncu = self.calistir(d, cp, dw, kullanici=[kullanici])
+            self.assertEqual(ozet["karma_kullanici"], [str(DAWNWALKER)])
+            self.assertNotIn(str(DAWNWALKER), ucuncu["oyun"])
+
+    def test_bozuk_ya_da_olmayan_dosya_bos(self):
+        bos = {"kart": {}, "oyun": {}}
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, "x.json")
+            self.assertEqual(TK.karma_oku(yol), bos)
+            for icerik in ("{bozuk", "[]", '{"kart": [], "oyun": 5}'):
+                with open(yol, "w", encoding="utf-8") as f:
+                    f.write(icerik)
+                self.assertEqual(TK.karma_oku(yol), bos, icerik)
 
 
 if __name__ == "__main__":

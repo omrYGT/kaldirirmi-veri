@@ -58,6 +58,10 @@ uygulama_verisi.py bu dosyadaki katsayıyı elle ölçülmüş olanın yerine ku
   data/kilit_sinirli.json: aynı biçim + "kilit"; yakinlik = ölçülen FPS / oyunun FPS kilidi (>= 0.95). Ölçülen FPS'i
   oyunun kilidi belirlediği için k'ya girmez (kilit önce bakılır; kilitteki ölçüm işlemci sınırlı sayılmaz).
   (yakinlik = ölçülen FPS / işlemci tavanı; >= 0.9. Kullanıcı grupları zaten toplu: en az 3 cihazın ortancası.)
+  data/karma_katsayilari.json: {"kart": {kart adı: fk}, "oyun": {"appid": {"k", "ayar": {dusuk, orta, yuksek, ultra}}}}
+  (25.12.2026, motor/karma_model.py): kart düzeltmesi ve oyuna özel ayar çarpanları, k'ya giren YouTube ölçümlerinden
+  (karar "k") ve elle ölçülmüş k'lardan. Kullanıcı grupları girmez; k'sına kullanıcı grubu giren oyuna karma yazılmaz.
+  Minecraft ailesi ("temel" ilişkisi) girmez. Mevcut k / kc değişmez: karmayı yalnız onu bilen sürümler okur.
   data/kalibrasyon_ozeti_son.json: {"degisti": "2026-12-06", "gruplar": [...]}  Supabase'in son cevabı (aynı
   toplu alanlar; cpu_sinirli.json'daki kullanıcı grupları gibi en az 3 cihazın ortancası, cihaz kimliği yok).
 YouTube kanal doğrulaması: referans kanal (zWORMz Gaming) dışındaki kanalların ölçümleri, aynı oyun + ekran
@@ -75,6 +79,10 @@ import datetime
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import karma_model  # noqa: E402
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "data", "topluluk_katsayilari.json")
@@ -86,7 +94,9 @@ HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 YT_AYAR = os.path.join(KOK, "data", "youtube", "ayar.json")
 KARARLAR = os.path.join(KOK, "data", "kalibrasyon_kararlari.json")
+KARMA = os.path.join(KOK, "data", "karma_katsayilari.json")
 ELLE_OYUNLAR = os.path.join(KOK, "data", "elle_oyunlar.json")
+ELLE_KART, ELLE_AGIRLIK = "RTX 3050 Laptop 4GB", 2.0   # data/oyun_katsayilari.json bu kartla ölçüldü (karma eğitimi)
 YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
 EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
 MAKS_GRUP_AGIRLIK = 10       # tek bir anonim kullanıcı grubunun alabileceği en yüksek ağırlık
@@ -250,12 +260,13 @@ def _karar(kararlar, s, karar):
 
 
 def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_sinirli=None, onceki=None,
-                        kilit_sinirli=None, kararlar=None, tavan_duzeltmesi=True):
+                        kilit_sinirli=None, kararlar=None, tavan_duzeltmesi=True, karma_satirlari=None):
     """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", ["kc"], "cihaz", "grup", ["haritalar"]}}
     cpu_sinirli: liste verilirse işlemci sınırlı (k'ya girmeyen) gruplar buna eklenir.
     kilit_sinirli: liste verilirse oyunun FPS kilidine dayanmış (k'ya girmeyen) gruplar buna eklenir.
     onceki: bir önceki topluluk_katsayilari.json sözlüğü verilirse kullanıcı kaynaklı ani sıçramalar sınırlanır.
     kararlar: sözlük verilirse her YouTube grubunun kararı ("k", "kc", "cpu", "diger") "video@bas" anahtarıyla yazılır.
+    karma_satirlari: liste verilirse k'ya giren her YouTube ölçümü karma eğitim satırı olarak eklenir (karma_model.ogren).
     İki geçiş: 1) oyun başına işlemci tavanı katsayısı kc = en büyük (ölçülen / motorun tavanı), sadece tavanı aşan
     ve oranı makul (ORAN_SINIRI) ölçümlerden; 2) k, tavanı kc ile düzeltilmiş motora göre (modül açıklaması).
     tavan_duzeltmesi=False: kc'siz (14.12.2026 öncesi) kural; kc'yi okumayan uygulama sürümleri için "eski" kayıt."""
@@ -356,6 +367,8 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
             oran /= tablo[h]        # oyun katsayısı için harita etkisini çıkar
         toplam.setdefault(o["id"], []).append((math.log(oran), agirlik))
         say_ekle(o, n, yt_mi)
+        if karma_satirlari is not None and yt_mi:
+            karma_satirlari.append({"oyun": o["id"], "kart": g["ad"], "ayar": ayar, "y": math.log(oran), "agirlik": 1.0})
         _karar(kararlar, s, "k")
     sonuc = {}
     for appid in sorted(set(toplam) | set(kc)):
@@ -389,6 +402,25 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
             kayit["haritalar"] = hs
         sonuc[str(appid)] = kayit
     return sonuc
+
+
+def karma_egitimi(satirlar, elle, temeller):
+    """Karma modelin eğitim satırları: katsayilari_hesapla'nın karma_satirlari'ndan ve elle ölçülmüş k'lardan
+    (ayarsız), Minecraft ailesi (temeller: {sürüm id: ana oyun id}) hariç."""
+    aile = set(temeller) | set(temeller.values())
+    return [s for s in satirlar if s["oyun"] not in aile] + [
+        {"oyun": int(a), "kart": ELLE_KART, "ayar": None, "y": math.log(k), "agirlik": ELLE_AGIRLIK}
+        for a, k in elle.items() if int(a) not in aile]
+
+
+def karma_hesapla(satirlar, sonuc, parcalar, elle, temeller=None):
+    """{"kart": {ad: fk}, "oyun": {"appid": {"k", "ayar"}}, "kullanici": [appid, ...]}. sonuc: katsayilari_hesapla'nın
+    çıktısı. "kullanici": k'sına kullanıcı grubu girdiği için karma almayan oyunlar (karma o bildirimleri bilmez)."""
+    m = karma_model.ogren(karma_egitimi(satirlar, elle, surum_temelleri() if temeller is None else temeller),
+                          parcalar.get("gpu", []), AYAR)
+    kullanici = sorted(a for a, v in sonuc.items() if v.get("kullanici", 0) > 0)
+    return {"kart": m["kart"], "oyun": {str(a): v for a, v in m["oyun"].items() if str(a) not in kullanici},
+            "kullanici": kullanici}
 
 
 REFERANS_KANAL = "UCYcVUqtQ0Bjl_h9qyWu969Q"   # zWORMz Gaming: okumaları videolarla elle doğrulanmış referans
@@ -658,7 +690,7 @@ def surum_farklari(oyunlar, elle_oyunlar=None):
 
 
 def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_ozet=SON_OZET, bugun=None,
-             kilit_cikti=KILIT_SINIRLI, kararlar_cikti=KARARLAR):
+             kilit_cikti=KILIT_SINIRLI, kararlar_cikti=KARARLAR, karma_cikti=KARMA):
     """ozet_getir(): Supabase'den grupları döndürür (olmazsa None). Özet sözlüğü döndürür.
     Kullanıcı bildirimlerine ek olarak YouTube benchmark ölçümleri de kullanılır (anahtar açıksa).
     Supabase cevap verirse gruplar son_ozet'e yazılır (sadece toplu alanlar; değişmediyse dosyaya dokunulmaz).
@@ -695,12 +727,15 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
     except (OSError, ValueError):
         onceki_katsayilar = {}
     oyunlar = surumleri_kur(gruplar, oyunlar, parcalar, elle, onceki=onceki_katsayilar)
-    cpu_sinirli, kilit_sinirli = [], []
+    cpu_sinirli, kilit_sinirli, karma_satirlari = [], [], []
     sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), cpu_sinirli,
-                                onceki=onceki_katsayilar, kilit_sinirli=kilit_sinirli, kararlar=kararlar)
+                                onceki=onceki_katsayilar, kilit_sinirli=kilit_sinirli, kararlar=kararlar,
+                                karma_satirlari=karma_satirlari)
+    karma = karma_hesapla(karma_satirlari, sonuc, parcalar, elle)
     eski_kayitlari_ekle(sonuc, gruplar, oyunlar, parcalar, elle, onceki_katsayilar)
     _yaz_degistiyse(cikti, sonuc)
     _yaz_degistiyse(kararlar_cikti, kararlar)
+    _yaz_degistiyse(karma_cikti, {"kart": karma["kart"], "oyun": karma["oyun"]})
     for liste, yol in ((cpu_sinirli, cpu_cikti), (kilit_sinirli, kilit_cikti)):
         liste.sort(key=lambda x: (x["oyun_id"], x["kaynak"], x["gpu"], x["cpu"], x["ayar"], x.get("video", ""),
                                   x.get("bas") or 0, x["harita"]))
@@ -708,7 +743,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
     return {"durum": durum, "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
             "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values()), "cpu_sinirli": len(cpu_sinirli),
             "kilit_sinirli": len(kilit_sinirli), "tavan": sum(1 for v in sonuc.values() if "kc" in v),
-            "cpu_taninmayan": cpu_taninmayan}
+            "cpu_taninmayan": cpu_taninmayan, "karma": len(karma["oyun"]), "karma_kullanici": karma["kullanici"]}
 
 
 def _eski_anlam(v):
@@ -783,6 +818,13 @@ def kararlari_oku(yol=KARARLAR):
         return d if isinstance(d, dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+def karma_oku(yol=KARMA):
+    """parca_uret.py ("fk") ve uygulama_verisi.py ("karma") için: {"kart": {ad: fk}, "oyun": {"appid": {"k", "ayar"}}}.
+    Dosya yoksa ya da bozuksa ikisi de boş."""
+    d = _oku_cikti(yol)
+    return {a: d[a] if isinstance(d.get(a), dict) else {} for a in ("kart", "oyun")}
 
 
 def harita_katsayilari(yol=CIKTI):

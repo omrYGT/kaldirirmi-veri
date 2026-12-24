@@ -159,6 +159,68 @@ class TekOlcum(unittest.TestCase):
                 self.assertEqual(uret.F.tahmin(tek, k["pc"], a), uret.F.tahmin(iki, k["pc"], a))
 
 
+class KarmaSurumSarti(unittest.TestCase):
+    """Karma / fk'li sayılar ancak ikisini okuyan uygulama (0.12.0) iki mağazada da yayındayken gösterilir: kaynak
+    yayin/uygulama.json'daki android.son ve windows.son; o güne kadar bugünkü motor. Kendiliğinden açılır."""
+    KARMA = {"k": 2.5, "ayar": {"dusuk": 1.3, "orta": 1.1, "yuksek": 1.0, "ultra": 0.8}, "yuksek": True}
+
+    @staticmethod
+    def uygulama(android, windows):
+        return {"sema": 1, "android": {"enAz": "0.8.0", "son": android}, "windows": {"enAz": "0.8.0", "son": windows}}
+
+    def test_ikisi_de_0_12_0_ya_da_ustu(self):
+        for a, w, bekle in (("0.11.1", "0.11.1", False), ("0.12.0", "0.11.3", False), ("0.11.9", "0.12.0", False),
+                            ("0.12.0", "0.12.0", True), ("0.12.1", "0.13.0", True), ("1.0.0", "0.12.0", True),
+                            ("0.12", "0.12.0", True), ("0.9.0", "0.9.0", False), ("0.100.0", "0.12.0", True)):
+            self.assertIs(uret.karma_acik(self.uygulama(a, w)), bekle, (a, w))
+
+    def test_bozuk_ya_da_eksik_bilgi_kapali(self):
+        iyi = {"son": "0.12.0"}
+        for u in (None, {}, [], "x", {"android": iyi}, {"windows": iyi}, {"android": iyi, "windows": "0.12.0"},
+                  self.uygulama("0.12.0", None), self.uygulama("0.12.0", "x"), self.uygulama(0.12, "0.12.0")):
+            self.assertIs(uret.karma_acik(u), False, u)
+
+    def klasor(self, uygulama):
+        """yayin/ kopyası: ilk oyunda karma, her kartta fk"""
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        oku = lambda ad: json.load(open(os.path.join(KOK, "yayin", ad), encoding="utf-8"))   # noqa: E731
+        oyunlar, p = oku("oyunlar.json"), oku("parcalar.json")
+        for o in oyunlar:
+            if o["id"] == 1091500:
+                o["karma"] = self.KARMA
+        for g in p["gpu"]:
+            g["fk"] = 1.15
+        for ad, veri in (("oyunlar.json", oyunlar), ("parcalar.json", p), ("uygulama.json", uygulama)):
+            with open(os.path.join(d, ad), "w", encoding="utf-8") as f:
+                json.dump(veri, f)
+        return d
+
+    def fps(self, uygulama):
+        """Sitenin Cyberpunk 2077 (karma) ve karmasız, katsayısız bir oyundaki sayıları"""
+        s = uret.Site(os.path.join(tempfile.gettempdir(), "kaldirirmi_site_test_kullanilmaz"), self.klasor(uygulama))
+        pc = s.kart_bul("GTX 1650")["pc"]
+        cp = next(o for o in s.oyunlar if o["id"] == 1091500)
+        sade = next(o for o in s.oyunlar if not {"k", "kalibrasyon", "ek", "fpsKilidi"} & set(o) and
+                    40 < uret.F.tahmin(o, {**pc, "fk": 1.0})[0] < 90 and uret.F.tahmin(o, pc)[1] == "gpu")
+        return uret.F.tahmin(cp, pc, "dusuk")[0], uret.F.tahmin(sade, pc)[0], pc["fk"], \
+            [("karma" in o) for o in s.oyunlar].count(True)
+
+    def test_site_kendiliginden_gecer(self):
+        kapali = self.fps(self.uygulama("0.12.0", "0.11.3"))
+        acik = self.fps(self.uygulama("0.12.0", "0.12.0"))
+        self.assertEqual((kapali[2:], acik[2:]), ((1.0, 0), (1.15, 1)))
+        self.assertNotEqual(kapali[0], acik[0])
+        self.assertNotEqual(kapali[1], acik[1])
+
+    def test_site_bugunku_uygulama_json_ile_calisir(self):
+        with open(os.path.join(KOK, "yayin", "uygulama.json"), encoding="utf-8") as f:
+            acik = uret.karma_acik(json.load(f))
+        oyunlar, p = uret.yayin_verisi()
+        if not acik:
+            self.assertFalse([o["id"] for o in oyunlar if "karma" in o] + [g["ad"] for g in p["gpu"] if "fk" in g])
+
+
 class AnaSayfa(unittest.TestCase):
     """Yeni ana sayfa: bölümler, motorla birebir aynı sayılar, EN metinleri, ortak görünüm."""
 
@@ -167,8 +229,8 @@ class AnaSayfa(unittest.TestCase):
         cls.d = tempfile.mkdtemp()
         cls.site = uret.Site(os.path.join(cls.d, "x"))
         cls.sayfa = {dil: cls.site.ana_sayfa(dil)[2] for dil in uret.DILLER}
-        cls.oyunlar = {o["id"]: o for o in json.load(open(os.path.join(KOK, "yayin", "oyunlar.json"), encoding="utf-8"))}
-        p = json.load(open(os.path.join(KOK, "yayin", "parcalar.json"), encoding="utf-8"))
+        oyunlar, p = uret.yayin_verisi()
+        cls.oyunlar = {o["id"]: o for o in oyunlar}
         cls.gpu, cls.cpu = {g["ad"]: g for g in p["gpu"]}, {c["ad"]: c for c in p["cpu"]}
         cls.p = p
         cls.ayar = json.load(open(os.path.join(KOK, "data", "site.json"), encoding="utf-8"))

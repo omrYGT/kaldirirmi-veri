@@ -8,6 +8,11 @@ tavanını aştığında (motor/topluluk_kalibrasyon.py "kc") oyunda ayrıca "ka
 ["haritalar"]} nesnesi olur; geçerliyse k, kc (işlemci tavanı çarpanı), güven, aralık ve harita katsayıları
 ondan alınır (uygulama: Oyun.fromJson). Üst düzey k / guven bu oyunlarda kc'yi okumayan eski sürümler içindir.
 k ya da kc varsa tahmin "kalibre" sayılır ve minimum gereksinim tabanı uygulanmaz (FpsMotoru.kaynak).
+
+Karma model (uygulama 0.12.0+, isteğe bağlı; motor/karma_model.py): oyunlar.json "karma": {"k", "ayar", "yuksek"} varsa
+k yerine karma.k ve oyuna özel ayar çarpanları kullanılır, kc yine "kalibrasyon"dan gelir. parcalar.json "fk" (kart
+düzeltmesi) yalnız ekran kartı tarafını çarpar: karma varsa ya da oyunun hiçbir katsayısı (k, kc, ek) yoksa.
+Site bu alanları ancak uygulama yayındayken kullanır (site/uret.py karma_acik).
 """
 import math
 import re
@@ -32,7 +37,9 @@ def pc_olustur(gpu, cpu, ram=16, watt=None):
     puan = gpu["puan"]
     if gpu.get("laptop") and watt and gpu.get("watt"):
         puan = puan * (watt / gpu["watt"]) ** 0.33
-    return {"gpu": puan, "cpu": cpu["puan"], "ram": float(ram), "vram": float(gpu.get("vram") or 0)}
+    fk = gpu.get("fk")   # kart düzeltmesi (uygulama Parca.fk): 0,7-1,4 arası sayı, yoksa ya da bozuksa 1; puana girmez
+    return {"gpu": puan, "cpu": cpu["puan"], "ram": float(ram), "vram": float(gpu.get("vram") or 0),
+            "fk": float(fk) if _sayi(fk) and 0.7 <= fk <= 1.4 else 1.0}
 
 
 def _gereksinim(d):
@@ -80,6 +87,43 @@ def _kc_degeri(o):
     return float(kal["kc"]) if kal else None
 
 
+def karma(o):
+    """Geçerli "karma" nesnesi ya da None (uygulama: Karma.coz): k > 0 sayı; dört ayar da 0,3-4 arası sayı ve
+    dusuk >= orta >= yuksek >= ultra. Biri bozuksa nesnenin tamamı yok sayılır."""
+    m = o.get("karma")
+    if not isinstance(m, dict) or not _sayi(m.get("k")) or m["k"] <= 0 or not isinstance(m.get("ayar"), dict):
+        return None
+    onceki = 4.0
+    for ayar in AYAR_SIRA:
+        c = m["ayar"].get(ayar)
+        if not _sayi(c) or not 0.3 <= c <= onceki:
+            return None
+        onceki = c
+    return m
+
+
+def etkin_k(o):
+    """Motorun kullandığı oyun katsayısı: karma varsa karma.k, yoksa k (uygulama: Oyun.etkinK)"""
+    m = karma(o)
+    return float(m["k"]) if m else _k_degeri(o)
+
+
+def fk_uygulanir(o):
+    """Kart düzeltmesi (fk) bu oyunda uygulanır mı (uygulama: Oyun.fkUygulanir): karma varsa ya da oyunun hiçbir
+    katsayısı (k, kc, ek) yoksa. Karmasız k'lar ve "ek"ler fk'siz öğrenildi; fk onlarda iki kez sayılırdı."""
+    if karma(o):
+        return True
+    ek = o.get("ek") or {}
+    return (_k_degeri(o) is None and _kc_degeri(o) is None
+            and float(ek.get("gpu", 1.0)) == 1.0 and float(ek.get("tum", 1.0)) == 1.0)
+
+
+def ayar_carpani(o, ayar, genel=AYAR):
+    """Grafik ayarının FPS çarpanı: karma varsa oyuna özel, yoksa genel (uygulama: FpsMotoru.ayarCarpani)"""
+    m = karma(o)
+    return float(m["ayar"][ayar]) if m else genel[ayar]
+
+
 def guven(o):
     """Rozetin okuduğu güven sözlüğü (uygulama: Oyun.dogrulama): geçerli kalibrasyon nesnesindeki, yoksa üst düzey."""
     kal = _kal(o)
@@ -89,12 +133,12 @@ def guven(o):
 
 
 def kaynak(o):
-    """'kalibre' (gerçek ölçümden k ya da kc var) | 'gereksinim' (yalnızca sistem gereksinimlerinden)."""
-    return "kalibre" if _k_degeri(o) is not None or _kc_degeri(o) is not None else "gereksinim"
+    """'kalibre' (gerçek ölçümden karma, k ya da kc var) | 'gereksinim' (yalnızca sistem gereksinimlerinden)."""
+    return "kalibre" if karma(o) or _k_degeri(o) is not None or _kc_degeri(o) is not None else "gereksinim"
 
 
 # ---------------------------------------------------------------- tahmin kaynağı (uygulama: lib/motor/kaynak_durumu.dart)
-# Seviye "yuksek" (rozet yeşil): veride guven.yuksek true (3+ video, geri test hatası en çok %15; motor/kanit.py) ve
+# Seviye "yuksek" (rozet yeşil): veride guven.yuksek (karma varsa karma.yuksek) true (3+ video, geri test hatası en çok %15; motor/kanit.py) ve
 # toplam ölçüm en az bu kadar. Aralık yalnız ölçüm sayısından. Tek ölçümlü oyun (geliştirici ölçümü değilse) ölçümsüz
 # gibi temkinli: seviye "dusuk", aralık ±%40 ("tekOlcum"); k ve FPS tahmini değişmez.
 YUKSEK_GUVEN_OLCUMU = 5
@@ -169,7 +213,8 @@ def kaynak_durumu(o):
     d["toplam"] = d["ytKatilan"] + d["kullanici"] + d["gelistirici"]
     kalibre = d["tur"] != "gereksinim"
     cok = d["toplam"] >= YUKSEK_GUVEN_OLCUMU
-    yuksek = cok and (_dogrulama(guven(o)) or {}).get("yuksek", False)
+    m = karma(o)
+    yuksek = cok and (m.get("yuksek") is True if m else (_dogrulama(guven(o)) or {}).get("yuksek", False))
     d["tekOlcum"] = kalibre and d["toplam"] == 1 and d["gelistirici"] == 0
     temkinli = not kalibre or d["tekOlcum"]
     d["seviye"] = "dusuk" if temkinli else "yuksek" if yuksek else "orta"
@@ -195,8 +240,10 @@ def _ham(o, pc, ayar, coz):
         gpu_fps = _K_MIN * (g / min_gpu) ** _US
     else:
         gpu_fps = _K_MIN * (g / _BILGISIZ_GPU) ** _US
-    k = _k_degeri(o)
+    k = etkin_k(o)
     gpu_fps *= (k if k is not None else 1.0) * ek_gpu * _coz_carpani(coz)
+    if fk_uygulanir(o):
+        gpu_fps *= pc["fk"]
 
     cpu_tavan = None
     if rec and rec["cpu"] is not None and rec["cpu"] > 0:
@@ -206,7 +253,7 @@ def _ham(o, pc, ayar, coz):
     if cpu_tavan is not None:   # oyunun işlemci tavanı katsayısı (gerçek ölçüm tavanı aştıysa)
         cpu_tavan *= _kc_degeri(o) or 1.0
 
-    fps = gpu_fps * AYAR[ayar]   # ölçekleme kapalı
+    fps = gpu_fps * ayar_carpani(o, ayar)   # ölçekleme kapalı
     sinir = "gpu"
     if cpu_tavan is not None and fps > cpu_tavan:
         fps, sinir = cpu_tavan, "cpu"

@@ -509,6 +509,33 @@ def guven_uyari_satiri(liste):
             + ", ".join(f"{x['ad']} ({x['id']}): guven.youtube {x['guven']}, katılan {x['katilan']}" for x in liste[:20]))
 
 
+def karma_satiri(kal):
+    """Günlük raporun karma model satırı; k'sına kullanıcı grubu giren (karma almayan) oyun varsa UYARI."""
+    if "karma" not in kal:
+        return ""
+    k = kal.get("karma_kullanici") or []
+    return (f"\n- Karma model: {kal['karma']} oyun"
+            + (f"\n- UYARI: k'sına kullanıcı grubu girdiği için karma yazılmayan {len(k)} oyun: " + ", ".join(k[:20])
+               if k else ""))
+
+
+def _liste_ve_parcalar():
+    """parcalar.json (karma "fk" her turda yeniden) ve ardından oyunlar.json + surum.json. Liste yazılmazsa (güven
+    tutarsızlığı) parcalar.json da önceki haline döner: sha256 ikisini birlikte denetler."""
+    yol = os.path.join(YAYIN, "parcalar.json")
+    onceki = None
+    if os.path.exists(yol):
+        with open(yol, "rb") as f:
+            onceki = f.read()
+    parca_uret.yaz(YAYIN)
+    rapor = uygulama_verisi.main(YAYIN)
+    GUVEN_TUTARSIZ[:] = rapor.get("guven_tutarsiz") or []
+    if GUVEN_TUTARSIZ and onceki is not None:
+        with open(yol, "wb") as f:
+            f.write(onceki)
+    return rapor
+
+
 def oyun_listesini_yaz(kalibrasyon_sonra=False):
     """yayin/parcalar.json, yayin/oyunlar.json ve yayin/surum.json'u üretir (liste değişmediyse sürüm değişmez).
     Yeni oyunların DLSS / FSR desteği eşleştirilir. kalibrasyon_sonra=False: ilk tur (günlük işte ardından topluluk
@@ -516,13 +543,10 @@ def oyun_listesini_yaz(kalibrasyon_sonra=False):
     raporu data/rapor/eksik_parcalar.json'a yazılır ve döndürülür."""
     os.makedirs(YAYIN, exist_ok=True)
     if not kalibrasyon_sonra:
-        parca_uret.yaz(YAYIN)
-        ilk = uygulama_verisi.main(YAYIN)
-        GUVEN_TUTARSIZ[:] = ilk.get("guven_tutarsiz") or []
+        _liste_ve_parcalar()
         olcekleme_eslestir.main(os.path.join(YAYIN, "oyunlar.json"), ayrinti=False)
         return None
-    rapor = uygulama_verisi.main(YAYIN)  # yeni oyunların DLSS / FSR bilgisiyle tekrar
-    GUVEN_TUTARSIZ[:] = rapor.get("guven_tutarsiz") or []
+    rapor = _liste_ve_parcalar()  # yeni oyunların DLSS / FSR bilgisi, yeni katsayılar ve karma ile tekrar
     os.makedirs(os.path.join(DATA, "rapor"), exist_ok=True)
     yaz(os.path.join(DATA, "rapor", "eksik_parcalar.json"), rapor)
     return rapor
@@ -637,6 +661,7 @@ def main():
                       + (f" — {kal['durum']}" if kal["durum"] != "tamam" else "")
                       if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
         kal_satiri += cpu_uyari_satiri(kal.get("cpu_taninmayan") or [])
+        kal_satiri += karma_satiri(kal)
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     try:

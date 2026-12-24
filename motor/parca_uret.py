@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import parca_no  # noqa: E402
+import topluluk_kalibrasyon  # noqa: E402
 
 # =====================================================================  EKRAN KARTLARI
 # (ad, puan, vram) — yeniden eskiye
@@ -463,6 +464,14 @@ def referans_sistem(cpu_adlari, yol=None):
     return r
 
 
+def fk_ekle(gpular, fk):
+    """25.12.2026+: isteğe bağlı "fk" (karma modelin kart düzeltmesi; motor/karma_model.py). Eski sürümler okumaz;
+    puan ve gereksinim karşılaştırması değişmez. fk: {kart adı: çarpan} (data/karma_katsayilari.json "kart")."""
+    for g in gpular:
+        if g["ad"] in fk:
+            g["fk"] = fk[g["ad"]]
+
+
 def yaz(klasor=None, no_yol=None):
     """parcalar.json'u yazar (varsayılan: flutter/assets/data). Yazılan dosyanın yolunu döndürür.
     0.10.0+: her parçaya data/parca_no.json'dan kalıcı "no" eklenir (motor/parca_no.py)."""
@@ -478,6 +487,7 @@ def yaz(klasor=None, no_yol=None):
     os.makedirs(klasor, exist_ok=True)
     hedef = os.path.join(klasor, "parcalar.json")
     dlss5_ekle(g)
+    fk_ekle(g, topluluk_kalibrasyon.karma_oku()["kart"])
     yeni_no = parca_no.numarala(g, c, ESKI_ADLAR, no_yol or parca_no.DOSYA)
     if yeni_no:
         print(f"{yeni_no} parçaya yeni kalıcı numara verildi")
