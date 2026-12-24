@@ -32,6 +32,16 @@
    "yeni": true
   },
   {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "R5 240",
+   "sayi": 1,
+   "oyunlar": [
+    "Easy Red 2"
+   ],
+   "yeni": true
+  },
+  {
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",

@@ -4506,5 +4506,45 @@
   "pop": 7.553,
   "eklenme": "2026-12-24",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1324780,
+  "ad": "Easy Red 2",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "6 Jan, 2022",
+  "yakinda": false,
+  "inceleme": 16162,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1324780/3363888c8b58063e10a996b289611042c587ec7c/header.jpg?t=1798032478",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64bit\nProcessor: Intel Celeron G530 / AMD Athlon II X2 250\nMemory: 1500 MB RAM\nGraphics: NVIDIA GeForce GT710 / AMD Radeon R5 240\nStorage: 10 GB available space\nAdditional Notes: 1 GB of VRAM required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64bit",
+     "islemci": "Intel Celeron G530 / AMD Athlon II X2 250",
+     "ram": "1500 MB RAM",
+     "ekran_karti": "NVIDIA GeForce GT710 / AMD Radeon R5 240",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64bit\nProcessor: Intel Core i3-2100\nMemory: 4 GB RAM\nGraphics: NVDIA GeForce GTX 750 Ti / AMD Radeon R7 360\nStorage: 10 GB available space\nAdditional Notes: 2 GB of VRAM required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64bit",
+     "islemci": "Intel Core i3-2100",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVDIA GeForce GTX 750 Ti / AMD Radeon R7 360",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 14.023,
+  "eklenme": "2026-12-24",
+  "kaynak": "gunluk"
  }
 ]
