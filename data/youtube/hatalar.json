@@ -1,11 +1,12 @@
 {
  "1BsuXpbmY_4": {
-  "sayi": 1,
-  "son": "2026-12-23",
+  "sayi": 2,
+  "son": "2026-12-24",
   "neden": "Gemini videoda bölüm bulamadı"
  },
- "b6u2Z4bIp7I": {
-  "sayi": 0,
-  "gecici": "2026-12-23"
+ "6j0fZd9bVd0": {
+  "sayi": 1,
+  "son": "2026-12-24",
+  "neden": "bölüm numaraları 0..1 değil: [0]"
  }
 }
