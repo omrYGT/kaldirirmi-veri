@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 3,
+  "sayi": 10,
   "tarih": "2026-12-24"
  },
  "oyunlar": {
@@ -5041,6 +5041,31 @@
    ],
    "tarih": "2026-12-16"
   },
+  "1324780": {
+   "etiket": [
+    "World War II",
+    "FPS",
+    "First-Person",
+    "Sandbox",
+    "Singleplayer",
+    "Moddable",
+    "Military",
+    "Team-Based",
+    "Shooter",
+    "Tactical",
+    "War",
+    "Historical",
+    "Multiplayer",
+    "Realistic",
+    "Open World",
+    "Simulation",
+    "Third Person",
+    "Vehicular Combat",
+    "Action",
+    "Gore"
+   ],
+   "tarih": "2026-12-24"
+  },
   "1325200": {
    "etiket": [
     "Action",
@@ -9286,6 +9311,10 @@
     "Realistic"
    ],
    "tarih": "2026-12-12"
+  },
+  "1905180": {
+   "etiket": [],
+   "tarih": "2026-12-24"
   },
   "1922560": {
    "etiket": [
@@ -20160,6 +20189,10 @@
    ],
    "tarih": "2026-12-13"
   },
+  "3478870": {
+   "etiket": [],
+   "tarih": "2026-12-24"
+  },
   "3480": {
    "etiket": [
     "Casual",
@@ -20321,6 +20354,10 @@
     "Tanks"
    ],
    "tarih": "2026-12-14"
+  },
+  "3550490": {
+   "etiket": [],
+   "tarih": "2026-12-24"
   },
   "355180": {
    "etiket": [
@@ -23131,6 +23168,10 @@
     "Rogue-lite"
    ],
    "tarih": "2026-12-15"
+  },
+  "4190960": {
+   "etiket": [],
+   "tarih": "2026-12-24"
   },
   "420110": {
    "etiket": [
@@ -29601,6 +29642,10 @@
    ],
    "tarih": "2026-12-12"
   },
+  "5189160": {
+   "etiket": [],
+   "tarih": "2026-12-24"
+  },
   "519860": {
    "etiket": [
     "Boomer Shooter",
@@ -30041,6 +30086,10 @@
     "Gore"
    ],
    "tarih": "2026-12-13"
+  },
+  "5472150": {
+   "etiket": [],
+   "tarih": "2026-12-24"
   },
   "548430": {
    "etiket": [
