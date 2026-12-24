@@ -15,6 +15,20 @@
   "yakinlik": 1.214
  },
  {
+  "ayar": "dusuk",
+  "bas": 804,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 5800X3D",
+  "fps": 444.0,
+  "gpu": "RTX 3060 12GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 730,
+  "ram": 32.0,
+  "video": "nNJ7woEhmN8",
+  "yakinlik": 0.951
+ },
+ {
   "ayar": "orta",
   "bas": 202,
   "cihaz": 3,
@@ -25,7 +39,7 @@
   "kaynak": "youtube",
   "kc": 1.709,
   "oyun_id": 1091500,
-  "ram": 16.0,
+  "ram": 32.0,
   "video": "M4P9kuC9qmA",
   "yakinlik": 1.709
  },
@@ -40,7 +54,7 @@
   "kaynak": "youtube",
   "kc": 1.859,
   "oyun_id": 1172470,
-  "ram": 16.0,
+  "ram": 32.0,
   "video": "N3M6RDl9ApM",
   "yakinlik": 1.727
  },
@@ -55,7 +69,7 @@
   "kaynak": "youtube",
   "kc": 1.859,
   "oyun_id": 1172470,
-  "ram": 16.0,
+  "ram": 32.0,
   "video": "iAJ6FusCwGE",
   "yakinlik": 1.715
  },
@@ -113,7 +127,7 @@
   "kaynak": "youtube",
   "kc": 1.195,
   "oyun_id": 1238810,
-  "ram": 16.0,
+  "ram": 32.0,
   "video": "DIqdXkjMUMU",
   "yakinlik": 1.195
  },
@@ -127,7 +141,7 @@
   "harita": "",
   "kaynak": "youtube",
   "oyun_id": 1238860,
-  "ram": 16.0,
+  "ram": 32.0,
   "video": "NijJ5KdPtSQ",
   "yakinlik": 0.96
  },
@@ -187,7 +201,7 @@
   "kaynak": "youtube",
   "kc": 1.079,
   "oyun_id": 2000950,
-  "ram": 16.0,
+  "ram": 32.0,
   "video": "ESG7Ipzeft4",
   "yakinlik": 1.079
  },
@@ -232,5 +246,50 @@
   "ram": 32.0,
   "video": "PqkO-dDVKFY",
   "yakinlik": 0.909
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 125,
+  "cihaz": 3,
+  "cpu": "Intel Core i9-9900KS",
+  "fps": 424.0,
+  "gpu": "GTX 1660 Super",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.55,
+  "oyun_id": 4465480,
+  "ram": 16.0,
+  "video": "wtCkx2uWPlU",
+  "yakinlik": 1.488
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 15,
+  "cihaz": 3,
+  "cpu": "Intel Core i7-10700K",
+  "fps": 451.0,
+  "gpu": "RTX 2080 Super",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.55,
+  "oyun_id": 4465480,
+  "ram": 16.0,
+  "video": "2VOou0jiw0U",
+  "yakinlik": 1.55
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 2,
+  "cihaz": 3,
+  "cpu": "Intel Core i9-9900KS",
+  "fps": 422.0,
+  "gpu": "RX 5500 XT 8GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.55,
+  "oyun_id": 4465480,
+  "ram": 16.0,
+  "video": "s2SzwJ_C4xA",
+  "yakinlik": 1.481
  }
 ]
