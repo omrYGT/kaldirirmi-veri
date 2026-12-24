@@ -1,5 +1,5 @@
 {
- "_aciklama": "Gerçek ölçümü olmayan ya da az olan popüler oyunlar (22.12.2026). YouTube FPS işi bunların videolarını önce arar ve okur; oyun kabul edilen 3 YouTube ölçümüne ulaşınca sıra kendiliğinden normale döner.",
+ "_aciklama": "Gerçek ölçümü olmayan ya da az olan popüler oyunlar (22.12.2026). YouTube FPS işi bunların videolarını önce arar ve okur; oyunun kabul edilen ölçümleri 2 farklı videodan gelince sıra kendiliğinden normale döner.",
  "oyunlar": [
   {
    "id": -2,
