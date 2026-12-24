@@ -1,7 +1,142 @@
 {
  "sema": 1,
- "tarih": "2026-12-23",
+ "tarih": "2026-12-24",
  "haberler": [
+  {
+   "id": "steam-1852363463757614",
+   "tur": "oyun",
+   "baslik": "2026 Kış Sezonu Mikro İşlemleri",
+   "ozet": "Tatil sezonunu karşılamanın, şenlikli kıyafetler giymekten… ya da bir iki evcil hayvanınızı yanınızda getirmekten daha iyi bir yolu olabilir mi? Mağazada… karşılığında satın alabileceğiniz sekiz kış temalı kozmetik öğesiyle Wraeclast’a biraz tatil neşesi saçın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463757614",
+   "tarih": 1798076246,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797012584",
+   "diller": {
+    "en": {
+     "baslik": "Seasonal Winter Microtransactions 2026",
+     "ozet": "What better way to usher in the holiday season than to deck yourself out in festive gear… or bring along a pet or two? Spread some holiday cheer across Wraeclast with eight winter-themed cosmetics, available in the store for a…"
+    },
+    "tr": {
+     "baslik": "2026 Kış Sezonu Mikro İşlemleri",
+     "ozet": "Tatil sezonunu karşılamanın, şenlikli kıyafetler giymekten… ya da bir iki evcil hayvanınızı yanınızda getirmekten daha iyi bir yolu olabilir mi? Mağazada… karşılığında satın alabileceğiniz sekiz kış temalı kozmetik öğesiyle Wraeclast’a biraz tatil neşesi saçın…"
+    },
+    "es": {
+     "baslik": "Microtransacciones de temporada de invierno de 2026",
+     "ozet": "¿Qué mejor manera de dar la bienvenida a la temporada navideña que ataviarse con ropa festiva… o traer contigo una mascota o dos? Difunde el espíritu navideño por todo Wraeclast con ocho objetos cosméticos de temática invernal, disponibles en la tienda por…"
+    },
+    "pt": {
+     "baslik": "Microtransações sazonais de inverno de 2026",
+     "ozet": "Que maneira melhor de dar início à época das festas do que se enfeitar com acessórios festivos… ou trazer um ou dois bichinhos de estimação? Espalhe um pouco da alegria das festas por toda Wraeclast com oito itens cosméticos com tema de inverno, disponíveis na loja por um…"
+    },
+    "de": {
+     "baslik": "Saisonale Winter-Mikrotransaktionen 2026",
+     "ozet": "Gibt es eine schönere Art, die Weihnachtszeit einzuläuten, als sich festlich zu schmücken … oder ein oder zwei Haustiere mitzubringen? Verbreitet Weihnachtsstimmung in ganz Wraeclast mit acht Kosmetikartikeln zum Thema Winter, die im Shop für … erhältlich sind."
+    },
+    "fr": {
+     "baslik": "Microtransactions saisonnières d'hiver 2026",
+     "ozet": "Quoi de mieux pour fêter l'arrivée des fêtes de fin d'année que de vous parer de tenues festives… ou d'emmener un ou deux animaux de compagnie avec vous ? Répandez la joie des fêtes à travers Wraeclast grâce à huit objets cosmétiques sur le thème de l'hiver, disponibles dans la boutique pour…"
+    },
+    "ru": {
+     "baslik": "Сезонные зимние микротранзакции 2026 года",
+     "ozet": "Что может быть лучше, чем встретить праздничный сезон, нарядившись в праздничную одежду… или взяв с собой одного-двух питомцев? Поделитесь праздничным настроением со всем Врейкластом с помощью восьми косметических предметов в зимней тематике, доступных в магазине за…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463757607",
+   "tur": "oyun",
+   "baslik": "[Güncelleme Notları] Ruh Zindanı ve Ticaret Yeri Genişletmesi - v1.0.12",
+   "ozet": "Herkese merhaba! Bu güncellemeyle, Ruh toplamak için yepyeni bir yol olan Ruh Zindanı'nı sunuyoruz! Ayrıca Takas yuvalarını genişlettik, yeni bir DLC ve iki Noel görünümü ekledik; ayrıca çeşitli kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri yaptık…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463757607",
+   "tarih": 1798076129,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46286709/c3c3cf4e17b972058d3fb1a1d6d56d9411111260.png",
+   "diller": {
+    "en": {
+     "baslik": "[Patch Notes] Soul Dungeon & Trade Slot Expansion - v1.0.12",
+     "ozet": "Hey everyone! This update introduces the Soul Dungeon, a brand-new way to collect Souls! We've also expanded Trade slots, added a new DLC and two Christmas skins, and made a variety of quality-of-life improvements and bug fixes…"
+    },
+    "tr": {
+     "baslik": "[Güncelleme Notları] Ruh Zindanı ve Ticaret Yeri Genişletmesi - v1.0.12",
+     "ozet": "Herkese merhaba! Bu güncellemeyle, Ruh toplamak için yepyeni bir yol olan Ruh Zindanı'nı sunuyoruz! Ayrıca Takas yuvalarını genişlettik, yeni bir DLC ve iki Noel görünümü ekledik; ayrıca çeşitli kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri yaptık…"
+    },
+    "es": {
+     "baslik": "[Notas del parche] Mazmorra de las Almas y ampliación de las ranuras de intercambio - v1.0.12",
+     "ozet": "¡Hola a todos! ¡Esta actualización presenta la Mazmorra de las Almas, una forma totalmente nueva de conseguir almas! También hemos ampliado las ranuras de intercambio, hemos añadido un nuevo DLC y dos aspectos navideños, y hemos realizado diversas mejoras de usabilidad y correcciones de errores…"
+    },
+    "pt": {
+     "baslik": "[Notas da atualização] Masmorra das Almas e expansão dos espaços de troca - v1.0.12",
+     "ozet": "Olá, pessoal! Esta atualização traz a Masmorra das Almas, uma maneira totalmente nova de coletar Almas! Também aumentamos o número de espaços na Bolsa de Trocas, adicionamos um novo DLC e duas skins de Natal, além de termos feito várias melhorias de usabilidade e correções de bugs…"
+    },
+    "de": {
+     "baslik": "[Patch-Hinweise] Seelen-Dungeon & Erweiterung der Handelsplätze – v1.0.12",
+     "ozet": "Hallo zusammen! Mit diesem Update führen wir den „Seelen-Dungeon“ ein – eine brandneue Möglichkeit, Seelen zu sammeln! Außerdem haben wir die Handelsplätze erweitert, einen neuen DLC und zwei Weihnachts-Skins hinzugefügt sowie verschiedene Verbesserungen der Benutzerfreundlichkeit und Fehlerbehebungen vorgenommen…"
+    },
+    "fr": {
+     "baslik": "[Notes de mise à jour] Donjon des âmes et extension des emplacements d'échange - v1.0.12",
+     "ozet": "Salut à tous ! Cette mise à jour introduit le « Soul Dungeon », une toute nouvelle façon de collecter des âmes ! Nous avons également augmenté le nombre d'emplacements d'échange, ajouté un nouveau DLC et deux skins de Noël, et apporté diverses améliorations de confort ainsi que des corrections de bugs…"
+    },
+    "ru": {
+     "baslik": "[Информация об обновлении] «Подземелье душ» и расширение торговых слотов — версия 1.0.12",
+     "ozet": "Привет всем! В этом обновлении представлено «Подземелье душ» — совершенно новый способ собирать души! Мы также увеличили количество ячеек в системе обмена, добавили новый DLC и два рождественских скина, а также внесли ряд улучшений, повышающих удобство игры, и исправили ошибки…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463757373",
+   "tur": "oyun",
+   "baslik": "Kitlesel Yolsuzluk Silahları",
+   "ozet": "İstihbarat raporları, Karui’lerin savaşı kaybetme korkusuyla çaresiz kalarak zafer elde etmek için başka yollara başvurduğunu doğruladı. Tahkimatlarından birinin derinliklerinde, yeni bir silah türü geliştirmeye çalışıyorlar…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463757373",
+   "tarih": 1798069783,
+   "kaynak": "Path of Exile 2",
+   "oyunId": 2694490,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/44770983/1da1162b9fa6a2a2e87f467b5860d2279673d61d.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Weapons of Mass Corruption",
+     "ozet": "Intelligence reports have confirmed that the Karui, in their desperation at losing the war, have turned to other means of victory. Deep underneath one of their fortifications, they are attempting to develop a new type of weapon…"
+    },
+    "tr": {
+     "baslik": "Kitlesel Yolsuzluk Silahları",
+     "ozet": "İstihbarat raporları, Karui’lerin savaşı kaybetme korkusuyla çaresiz kalarak zafer elde etmek için başka yollara başvurduğunu doğruladı. Tahkimatlarından birinin derinliklerinde, yeni bir silah türü geliştirmeye çalışıyorlar…"
+    },
+    "es": {
+     "baslik": "Armas de corrupción masiva",
+     "ozet": "Los informes de los servicios de inteligencia han confirmado que los Karui, desesperados por estar perdiendo la guerra, han recurrido a otros medios para alcanzar la victoria. En las profundidades de una de sus fortificaciones, están intentando desarrollar un nuevo tipo de arma…"
+    },
+    "pt": {
+     "baslik": "Armas de Corrupção em Massa",
+     "ozet": "Relatórios de inteligência confirmaram que os Karui, em seu desespero por estarem perdendo a guerra, recorreram a outros meios para alcançar a vitória. Nas profundezas de uma de suas fortificações, eles estão tentando desenvolver um novo tipo de arma…"
+    },
+    "de": {
+     "baslik": "Massenvernichtungswaffen der Korruption",
+     "ozet": "Geheimdienstberichte haben bestätigt, dass die Karui in ihrer Verzweiflung angesichts des drohenden Kriegsverlusts zu anderen Mitteln gegriffen haben, um den Sieg zu erringen. Tief unter einer ihrer Festungen versuchen sie, eine neue Art von Waffe zu entwickeln …"
+    },
+    "fr": {
+     "baslik": "Les armes de corruption massive",
+     "ozet": "Des rapports des services de renseignement ont confirmé que les Karui, désespérés d'avoir perdu la guerre, ont recours à d'autres moyens pour remporter la victoire. Dans les profondeurs de l'une de leurs fortifications, ils tentent de mettre au point un nouveau type d'arme…"
+    },
+    "ru": {
+     "baslik": "Оружие массовой коррупции",
+     "ozet": "Разведывательные данные подтвердили, что каруи, в отчаянии от проигрыша в войне, прибегли к другим способам добиться победы. Глубоко под одним из своих укреплений они пытаются создать новый тип оружия…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463756992",
    "tur": "oyun",
@@ -1170,51 +1305,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463745401",
-   "tur": "oyun",
-   "baslik": "ExileCon 2026: Perde Arkası",
-   "ozet": "Etkinliğin öne çıkan anlarının çoğunu sizlerle paylaştık; ancak ExileCon’un belki de henüz görmediğiniz bambaşka bir yönü daha var. Kongreye kadar süren hazırlıklardan etkinlik sırasındaki anlara kadar, muazzam miktarda…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463745401",
-   "tarih": 1797797258,
-   "kaynak": "Path of Exile 2",
-   "oyunId": 2694490,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/44770983/ad6d5b6174f6d12a18930c8f3b710892cd1b3e8b.jpg",
-   "diller": {
-    "en": {
-     "baslik": "ExileCon 2026: Behind The Scenes",
-     "ozet": "While we've shared many of the highlights from the event, there's a whole other side to ExileCon that you may not have seen. From the preparations leading up to the convention to the moments in between, a tremendous amount of…"
-    },
-    "tr": {
-     "baslik": "ExileCon 2026: Perde Arkası",
-     "ozet": "Etkinliğin öne çıkan anlarının çoğunu sizlerle paylaştık; ancak ExileCon’un belki de henüz görmediğiniz bambaşka bir yönü daha var. Kongreye kadar süren hazırlıklardan etkinlik sırasındaki anlara kadar, muazzam miktarda…"
-    },
-    "es": {
-     "baslik": "ExileCon 2026: Entre bastidores",
-     "ozet": "Aunque ya hemos compartido muchos de los momentos más destacados del evento, hay toda una faceta de ExileCon que quizá no hayáis visto. Desde los preparativos previos a la convención hasta los momentos entre una actividad y otra, una enorme cantidad de…"
-    },
-    "pt": {
-     "baslik": "ExileCon 2026: Nos bastidores",
-     "ozet": "Embora já tenhamos compartilhado muitos dos destaques do evento, há um lado totalmente diferente da ExileCon que vocês talvez ainda não tenham visto. Desde os preparativos que antecederam a convenção até os momentos entre uma atividade e outra, uma quantidade enorme de…"
-    },
-    "de": {
-     "baslik": "ExileCon 2026: Hinter den Kulissen",
-     "ozet": "Wir haben zwar bereits viele Höhepunkte der Veranstaltung vorgestellt, doch die ExileCon hat noch eine ganz andere Seite, die ihr vielleicht noch nicht gesehen habt. Von den Vorbereitungen im Vorfeld der Convention bis hin zu den Momenten dazwischen – es steckt eine enorme Menge an…"
-    },
-    "fr": {
-     "baslik": "ExileCon 2026 : dans les coulisses",
-     "ozet": "Même si nous vous avons déjà présenté bon nombre des moments forts de l'événement, il existe une toute autre facette d'ExileCon que vous n'avez peut-être pas encore découverte. Des préparatifs qui ont précédé le salon aux moments entre deux activités, il y a une quantité incroyable de…"
-    },
-    "ru": {
-     "baslik": "ExileCon 2026: За кулисами",
-     "ozet": "Хотя мы уже рассказали о многих ярких моментах этого мероприятия, у ExileCon есть и совершенно другая сторона, которую вы, возможно, ещё не видели. Начиная с подготовки к конвенту и заканчивая моментами между мероприятиями, огромное количество…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463744365",
    "tur": "oyun",
    "baslik": "Bu yılki Steam Ödülleri'nde The Witcher 3: Wild Hunt'a oy verin!",
@@ -2157,51 +2247,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463734180",
-   "tur": "oyun",
-   "baslik": "1.0 Yükleme Ekranları",
-   "ozet": "Path of Exile 2’nin yükleme ekranlarında, ekibimizdeki olağanüstü ve yetenekli sanatçılar tarafından yaratılan ve yönetilen görseller yer alıyor. Sizin için Birinci’den Altıncı’ya kadar olan bölümlerden yeni, yüksek çözünürlüklü yükleme ekranı görsellerinden oluşan bir koleksiyon hazırladık…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734180",
-   "tarih": 1797548409,
-   "kaynak": "Path of Exile 2",
-   "oyunId": 2694490,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/44770983/d833974e668bb1fce5f49fbe552754d8a5fc343e.jpg",
-   "diller": {
-    "en": {
-     "baslik": "1.0 Loading Screens",
-     "ozet": "Path of Exile 2's loading screens feature artwork created and directed by the fantastic and talented artists on our team. We've gathered a collection of new high-resolution loading screen artwork from Acts One through Six for you…"
-    },
-    "tr": {
-     "baslik": "1.0 Yükleme Ekranları",
-     "ozet": "Path of Exile 2’nin yükleme ekranlarında, ekibimizdeki olağanüstü ve yetenekli sanatçılar tarafından yaratılan ve yönetilen görseller yer alıyor. Sizin için Birinci’den Altıncı’ya kadar olan bölümlerden yeni, yüksek çözünürlüklü yükleme ekranı görsellerinden oluşan bir koleksiyon hazırladık…"
-    },
-    "es": {
-     "baslik": "1.0 Pantallas de carga",
-     "ozet": "Las pantallas de carga de Path of Exile 2 incluyen ilustraciones creadas y dirigidas por los fantásticos y talentosos artistas de nuestro equipo. Hemos recopilado para vosotros una colección de nuevas ilustraciones en alta resolución de las pantallas de carga de los actos I a VI…"
-    },
-    "pt": {
-     "baslik": "1.0 Telas de carregamento",
-     "ozet": "As telas de carregamento do Path of Exile 2 apresentam ilustrações criadas e supervisionadas pelos fantásticos e talentosos artistas da nossa equipe. Reunimos para vocês uma coleção de novas ilustrações em alta resolução das telas de carregamento dos Atos Um a Seis…"
-    },
-    "de": {
-     "baslik": "1.0 Ladebildschirme",
-     "ozet": "Die Ladebildschirme von „Path of Exile 2“ zeigen Grafiken, die von den fantastischen und talentierten Künstlern unseres Teams entworfen und gestaltet wurden. Wir haben für euch eine Sammlung neuer, hochauflösender Ladebildschirm-Grafiken aus den Akten eins bis sechs zusammengestellt …"
-    },
-    "fr": {
-     "baslik": "1.0 Écrans de chargement",
-     "ozet": "Les écrans de chargement de Path of Exile 2 présentent des illustrations créées et mises en scène par les artistes exceptionnels et talentueux de notre équipe. Nous avons rassemblé pour vous une sélection de nouvelles illustrations en haute résolution issues des écrans de chargement des Actes I à VI…"
-    },
-    "ru": {
-     "baslik": "1.0 Экраны загрузки",
-     "ozet": "На экранах загрузки в игре Path of Exile 2 представлены иллюстрации, созданные и разработанные под руководством наших замечательных и талантливых художников. Мы собрали для вас подборку новых иллюстраций для экранов загрузки в высоком разрешении из первых шести актов…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463733869",
    "tur": "oyun",
    "baslik": "Sayenizde aday gösterildik! “This Is My Job Now” için oylar muhtemelen çalındı",
@@ -3007,51 +3052,6 @@
     "ru": {
      "baslik": "[Примечание разработчика] Обновление плана развития на конец года",
      "ozet": "Привет всем! Мы хотели бы рассказать о некоторых изменениях в планах на конец года, о которых мы объявляли ранее. О некоторых из этих изменений мы уже упоминали в предыдущих объявлениях, но хотели бы собрать всю информацию в одном месте и…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463727708",
-   "tur": "oyun",
-   "baslik": "[Güncelleme Notları] Ekipman Yuvası İyileştirme Güncellemesi - v1.0.11",
-   "ozet": "Herkese merhaba! Karakterlerinizi güçlendirmek için yepyeni bir yol sunuyoruz: Ekipman Yuvası Geliştirme! Ruhlarınızı harcayarak ekipman yuvalarınızı yükseltin ve ekibinizi daha da güçlendirin! Ayrıca üç adet ücretsiz Noel görünümü ekledik, bazı…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463727708",
-   "tarih": 1797484311,
-   "kaynak": "DPS: Desktop Pension Squad",
-   "oyunId": 5135440,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46286709/ff4021167320e36b461a289a014c30b6efee0bfb.png",
-   "diller": {
-    "en": {
-     "baslik": "[Patch Notes] Equipment Slot Enhancement Update - v1.0.11",
-     "ozet": "Hey everyone! We've got a new way to power up your characters: Equipment Slot Enhancement! Spend Souls to upgrade your equipment slots and make your squad even stronger! We've also added three free Christmas skins, made some…"
-    },
-    "tr": {
-     "baslik": "[Güncelleme Notları] Ekipman Yuvası İyileştirme Güncellemesi - v1.0.11",
-     "ozet": "Herkese merhaba! Karakterlerinizi güçlendirmek için yepyeni bir yol sunuyoruz: Ekipman Yuvası Geliştirme! Ruhlarınızı harcayarak ekipman yuvalarınızı yükseltin ve ekibinizi daha da güçlendirin! Ayrıca üç adet ücretsiz Noel görünümü ekledik, bazı…"
-    },
-    "es": {
-     "baslik": "[Notas del parche] Actualización de la mejora de las ranuras de equipamiento - v1.0.11",
-     "ozet": "¡Hola a todos! Tenemos una nueva forma de potenciar a vuestros personajes: ¡la mejora de las ranuras de equipamiento! ¡Gastad almas para mejorar vuestras ranuras de equipamiento y hacer que vuestro equipo sea aún más fuerte! También hemos añadido tres aspectos navideños gratuitos y hemos hecho algunos…"
-    },
-    "pt": {
-     "baslik": "[Notas da atualização] Atualização do aprimoramento dos slots de equipamento - v1.0.11",
-     "ozet": "Olá, pessoal! Temos uma nova maneira de fortalecer seus personagens: o Aprimoramento de Espaços de Equipamento! Gaste Almas para melhorar seus espaços de equipamento e tornar seu esquadrão ainda mais forte! Também adicionamos três skins natalinas gratuitas, fizemos algumas…"
-    },
-    "de": {
-     "baslik": "[Patch-Hinweise] Update zur Verbesserung der Ausrüstungsplätze – v1.0.11",
-     "ozet": "Hallo zusammen! Wir haben eine neue Möglichkeit, eure Charaktere zu verstärken: die Verbesserung der Ausrüstungsplätze! Gebt Seelen aus, um eure Ausrüstungsplätze zu verbessern und euer Team noch stärker zu machen! Außerdem haben wir drei kostenlose Weihnachts-Skins hinzugefügt und einige…"
-    },
-    "fr": {
-     "baslik": "[Notes de mise à jour] Mise à jour concernant l'amélioration des emplacements d'équipement - v1.0.11",
-     "ozet": "Salut à tous ! On vous propose une nouvelle façon de renforcer vos personnages : l'amélioration des emplacements d'équipement ! Dépensez des âmes pour améliorer vos emplacements d'équipement et rendre votre équipe encore plus forte ! On a également ajouté trois skins de Noël gratuits, et on a apporté quelques…"
-    },
-    "ru": {
-     "baslik": "[Информация об обновлении] Обновление, касающееся улучшения слотов для снаряжения — версия 1.0.11",
-     "ozet": "Привет всем! У нас появился новый способ усилить ваших персонажей: улучшение слотов для снаряжения! Тратьте души, чтобы улучшить слоты для снаряжения и сделать свой отряд ещё сильнее! Мы также добавили три бесплатных рождественских скина, внесли некоторые…"
     }
    },
    "ceviri": true

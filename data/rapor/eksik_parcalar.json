@@ -286,17 +286,6 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
-   "ad": "I5-2520M",
-   "sayi": 2,
-   "oyunlar": [
-    "Action Taimanin",
-    "BLEACH Brave Souls"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
    "ad": "I5-6300U",
    "sayi": 2,
    "oyunlar": [
@@ -527,6 +516,16 @@
    "sayi": 1,
    "oyunlar": [
     "FINAL FANTASY IX"
+   ],
+   "yeni": false
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I5-2520M",
+   "sayi": 1,
+   "oyunlar": [
+    "BLEACH Brave Souls"
    ],
    "yeni": false
   },
@@ -893,16 +892,8 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "SVGA"
-  },
-  {
-   "oyun": "Renryuu: Ascension",
-   "id": 1809530,
-   "yeni": true,
-   "gereksinim": "minimum",
-   "alan": "cpu",
-   "metin": "Intel Core2 Duo"
   }
  ],
- "okunamayan_toplam": 235,
+ "okunamayan_toplam": 225,
  "guven_tutarsiz": []
 }
