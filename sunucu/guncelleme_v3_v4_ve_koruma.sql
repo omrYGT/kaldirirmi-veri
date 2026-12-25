@@ -3,7 +3,7 @@
 --   1. kurulum.sql
 --   2. guncelleme_v2_cozunurluk.sql
 --   3. guncelleme_v3_v4_ve_koruma.sql  (bu dosya)
---   4. oyun_istegi_tetik.sql
+--   4. oyun_istegi_tetik.sql, sonra parca_istegi.sql
 -- Mevcut canlı veritabanında doğrudan çalıştırmak güvenlidir (var olan tabloları ve verileri silmez).
 
 -- ================================================================================================
@@ -433,6 +433,9 @@ begin
   delete from public.fps_bildirimleri where cihaz = p_cihaz;
   delete from public.tahmin_oylari where cihaz = p_cihaz;
   delete from public.oyun_istekleri where cihaz = p_cihaz;
+  if to_regclass('public.parca_istekleri') is not null then   -- parca_istegi.sql ile gelir
+    delete from public.parca_istekleri where cihaz = p_cihaz;
+  end if;
 end;
 $$;
 

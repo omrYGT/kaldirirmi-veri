@@ -22,24 +22,30 @@ insert into public.tetikler (ad) values ('oyun_istegi') on conflict (ad) do noth
 -- 30 dakika dolduysa VE son tetiklemeden bu yana gerçekten yeni bir oyun isteği geldiyse sırayı alır
 -- (son = şimdi) ve true döner; aksi halde false. Tek UPDATE: aynı anda gelen iki çağrıdan sadece biri true alır
 -- ve veritabanına yeni istek düşmeden dışarıdan yapılan çağrılar GitHub Actions'ı tetikleyemez.
+-- Parça istekleri de sayılır (tablo sunucu/parca_istegi.sql ile gelir; o dosyadaki tanımın aynısı).
 -- Sadece Edge Function (gizli anahtar, service_role) çağırabilir.
 create or replace function public.oyun_istegi_tetik_al()
 returns boolean
-language sql
+language plpgsql
 security definer
 set search_path = ''
 as $$
-  with alinan as (
+begin
+  if to_regclass('public.parca_istekleri') is null then
     update public.tetikler t set son = now()
-    where t.ad = 'oyun_istegi'
-      and t.son <= now() - interval '30 minutes'
-      and exists (
-        select 1 from public.oyun_istekleri i
-        where i.olusturma > greatest(t.son, now() - interval '24 hours')
-      )
-    returning 1
-  )
-  select exists (select 1 from alinan);
+    where t.ad = 'oyun_istegi' and t.son <= now() - interval '30 minutes'
+      and exists (select 1 from public.oyun_istekleri i
+                  where i.olusturma > greatest(t.son, now() - interval '24 hours'));
+  else
+    update public.tetikler t set son = now()
+    where t.ad = 'oyun_istegi' and t.son <= now() - interval '30 minutes'
+      and (exists (select 1 from public.oyun_istekleri i
+                   where i.olusturma > greatest(t.son, now() - interval '24 hours'))
+           or exists (select 1 from public.parca_istekleri p
+                      where p.olusturma > greatest(t.son, now() - interval '24 hours')));
+  end if;
+  return found;
+end;
 $$;
 
 -- GitHub'a gönderilemediyse sırayı 31 dakika geriye alır (son 24 saatteki gerçek istek hâlâ beklediği için

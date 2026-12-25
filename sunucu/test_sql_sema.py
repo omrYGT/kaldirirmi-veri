@@ -13,7 +13,7 @@ import unittest
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql",
-        "guncelleme_v5_laptop_dogrulama.sql", "gunluk_tetik.sql")
+        "guncelleme_v5_laptop_dogrulama.sql", "gunluk_tetik.sql", "parca_istegi.sql")
 
 
 def _yorumsuz(metin):
@@ -98,8 +98,34 @@ class VerilerimiSil(unittest.TestCase):
             for m in re.finditer(r"function public\.fps_sil\(p_cihaz uuid\).*?\$\$(.*?)\$\$", metin, re.S):
                 tanimli.append(ad)
                 silinen = re.findall(r"delete from public\.(\w+) where cihaz = p_cihaz;", m.group(1))
-                self.assertEqual(sorted(silinen), ["fps_bildirimleri", "oyun_istekleri", "tahmin_oylari"], ad)
-        self.assertEqual(tanimli, ["kurulum.sql", "guncelleme_v3_v4_ve_koruma.sql"])
+                self.assertEqual(sorted(silinen), ["fps_bildirimleri", "oyun_istekleri", "parca_istekleri", "tahmin_oylari"], ad)
+        self.assertEqual(tanimli, ["kurulum.sql", "guncelleme_v3_v4_ve_koruma.sql", "parca_istegi.sql"])
+
+
+class ParcaIstegi(unittest.TestCase):
+    """Davranışı gerçek Postgres'te sınanır: sunucu/parca_istegi_test.ts (deno). Burada metin kuralları."""
+
+    def setUp(self):
+        with open(os.path.join(KLASOR, "parca_istegi.sql"), encoding="utf-8") as f:
+            self.metin = _yorumsuz(f.read())
+
+    def test_her_fonksiyonun_izni_kapatilip_yalniz_gerekenler_acilir(self):
+        adlar = re.findall(r"create or replace function public\.(\w+)\(", self.metin)
+        self.assertEqual(self.metin.count("set search_path = ''"), len(adlar))
+        for ad in adlar:
+            self.assertRegex(self.metin, rf"revoke all on function public\.{ad}\([^)]*\) from public")
+        acik = re.findall(r"grant execute on function public\.(\w+)\([^)]*\) to anon", self.metin)
+        self.assertEqual(sorted(acik), ["fps_sil", "parca_iste", "parca_istekleri_ozeti", "parca_sonuc_yaz"])
+
+    def test_gizli_anahtar_yeni_tablo_silme_yok(self):
+        self.assertNotRegex(self.metin, r"ghp_|github_pat_|sb_secret_|eyJ|Bearer|api\.github\.com|functions/v1")
+        self.assertNotRegex(self.metin.lower(), r"drop table|truncate|drop column")
+
+    def test_tetik_islevi_iki_dosyada_ayni(self):
+        def al(metin):
+            return re.search(r"function public\.oyun_istegi_tetik_al\(\).*?\$\$;", metin, re.S).group(0)
+        with open(os.path.join(KLASOR, "oyun_istegi_tetik.sql"), encoding="utf-8") as f:
+            self.assertEqual(al(_yorumsuz(f.read())), al(self.metin))
 
 
 class GunlukTetik(unittest.TestCase):

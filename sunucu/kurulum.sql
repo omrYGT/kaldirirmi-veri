@@ -94,6 +94,9 @@ begin
   if to_regclass('public.oyun_istekleri') is not null then
     delete from public.oyun_istekleri where cihaz = p_cihaz;
   end if;
+  if to_regclass('public.parca_istekleri') is not null then
+    delete from public.parca_istekleri where cihaz = p_cihaz;
+  end if;
 end;
 $$;
 
