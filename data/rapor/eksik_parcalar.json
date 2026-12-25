@@ -173,6 +173,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I5-5257U",
+   "sayi": 1,
+   "oyunlar": [
+    "How to Fish"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "RYZEN 3 4300G",
    "sayi": 1,
    "oyunlar": [
