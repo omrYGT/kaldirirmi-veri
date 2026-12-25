@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 20,
+  "sayi": 43,
   "tarih": "2026-12-25"
  },
  "oyunlar": {
@@ -900,6 +900,12 @@
    "sayfa": "Enshrouded",
    "tarih": "2026-12-07"
   },
+  "1205040": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Granny: Chapter Two",
+   "tarih": "2026-12-25"
+  },
   "1206560": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -1227,6 +1233,12 @@
    ],
    "sayfa": "Starship Troopers: Extermination",
    "tarih": "2026-12-07"
+  },
+  "1269950": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Buddy Simulator 1984",
+   "tarih": "2026-12-25"
   },
   "1272080": {
    "bulundu": true,
@@ -2351,6 +2363,12 @@
    "sayfa": "The Stanley Parable: Ultra Deluxe",
    "tarih": "2026-12-07"
   },
+  "1707550": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Granny 3",
+   "tarih": "2026-12-25"
+  },
   "1716740": {
    "bulundu": true,
    "fg": [
@@ -2558,6 +2576,10 @@
    ],
    "sayfa": "Chivalry 2",
    "tarih": "2026-12-07"
+  },
+  "1831900": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
   },
   "1832640": {
    "bulundu": true,
@@ -3147,6 +3169,12 @@
    "sayfa": "Batman: Arkham Knight",
    "tarih": "2026-12-07"
   },
+  "2087540": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Escape from Playtime",
+   "tarih": "2026-12-25"
+  },
   "20900": {
    "bulundu": true,
    "motor": "Aurora",
@@ -3204,6 +3232,11 @@
    "bulundu": true,
    "sayfa": "The Witness",
    "tarih": "2026-12-07"
+  },
+  "211260": {
+   "bulundu": true,
+   "sayfa": "They Bleed Pixels",
+   "tarih": "2026-12-25"
   },
   "2113850": {
    "bulundu": true,
@@ -3314,6 +3347,12 @@
    "sayfa": "Fields of Mistria",
    "tarih": "2026-12-07"
   },
+  "214340": {
+   "bulundu": true,
+   "motor": "Visionaire Studio",
+   "sayfa": "Deponia",
+   "tarih": "2026-12-25"
+  },
   "2144220": {
    "bulundu": false,
    "tarih": "2026-12-23"
@@ -3327,6 +3366,11 @@
   "214950": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "215080": {
+   "bulundu": true,
+   "sayfa": "WAKFU",
+   "tarih": "2026-12-25"
   },
   "2161700": {
    "bulundu": true,
@@ -3426,6 +3470,12 @@
    "sayfa": "Antichamber",
    "tarih": "2026-12-07"
   },
+  "219910": {
+   "bulundu": true,
+   "motor": "Visionaire Studio",
+   "sayfa": "Edna & Harvey: Harvey's New Eyes",
+   "tarih": "2026-12-25"
+  },
   "219990": {
    "bulundu": true,
    "sayfa": "Grim Dawn",
@@ -3454,6 +3504,12 @@
    "motor": "Unreal Engine 3",
    "sayfa": "DmC: Devil May Cry",
    "tarih": "2026-12-07"
+  },
+  "220740": {
+   "bulundu": true,
+   "motor": "Visionaire Studio",
+   "sayfa": "Chaos on Deponia",
+   "tarih": "2026-12-25"
   },
   "2208920": {
    "bulundu": true,
@@ -3522,6 +3578,10 @@
    "motor": "Source",
    "sayfa": "Insurgency",
    "tarih": "2026-12-07"
+  },
+  "2229870": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
   },
   "22300": {
    "bulundu": true,
@@ -3779,6 +3839,13 @@
   "2315020": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "2315690": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Game is locked to 60 FPS",
+   "sayfa": "WWE 2K24",
+   "tarih": "2026-12-25"
   },
   "232090": {
    "bulundu": true,
@@ -4469,6 +4536,11 @@
    "sayfa": "One-armed robber",
    "tarih": "2026-12-07"
   },
+  "255320": {
+   "bulundu": true,
+   "sayfa": "Edna & Harvey: The Breakout",
+   "tarih": "2026-12-25"
+  },
   "255710": {
    "bulundu": true,
    "motor": "Unity",
@@ -4812,6 +4884,12 @@
    "sayfa": "Resonance: A Plague Tale Legacy",
    "tarih": "2026-12-08"
   },
+  "271590": {
+   "bulundu": true,
+   "motor": "RAGE",
+   "sayfa": "Grand Theft Auto V",
+   "tarih": "2026-12-25"
+  },
   "2725260": {
    "bulundu": true,
    "motor": "Unreal Engine 5",
@@ -5103,6 +5181,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2890830": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
+  },
   "289130": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -5172,6 +5254,12 @@
    "motor": "Unity",
    "sayfa": "RimWorld",
    "tarih": "2026-12-07"
+  },
+  "2968420": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "PowerWash Simulator 2",
+   "tarih": "2026-12-25"
   },
   "297000": {
    "bulundu": false,
@@ -5542,6 +5630,12 @@
    "motor": "Unity",
    "sayfa": "Car Mechanic Simulator 2015",
    "tarih": "2026-12-07"
+  },
+  "3219630": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Halloween: The Game",
+   "tarih": "2026-12-25"
   },
   "322170": {
    "bulundu": true,
@@ -6000,6 +6094,17 @@
    "sayfa": "Elite Dangerous",
    "tarih": "2026-12-07"
   },
+  "3595230": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Call of Duty: Modern Warfare II",
+   "tarih": "2026-12-25"
+  },
   "359550": {
    "bulundu": true,
    "motor": "AnvilNext",
@@ -6157,6 +6262,11 @@
    "motor": "Dunia 2",
    "sayfa": "Far Cry Primal",
    "tarih": "2026-12-07"
+  },
+  "3717070": {
+   "bulundu": true,
+   "sayfa": "WWE 2K26",
+   "tarih": "2026-12-25"
   },
   "3717330": {
    "bulundu": false,
@@ -6493,6 +6603,10 @@
   "39510": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "39540": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
   },
   "397540": {
    "bulundu": true,
@@ -8333,6 +8447,11 @@
    "sayfa": "Pillars of Eternity II: Deadfire",
    "tarih": "2026-12-07"
   },
+  "561450": {
+   "bulundu": true,
+   "sayfa": "Mutant Fighting Cup 2",
+   "tarih": "2026-12-25"
+  },
   "563560": {
    "bulundu": true,
    "motor": "Source",
@@ -8784,6 +8903,12 @@
   "637090": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "63710": {
+   "bulundu": true,
+   "motor": "Atrophy",
+   "sayfa": "Bit.Trip Runner",
+   "tarih": "2026-12-25"
   },
   "637650": {
    "bulundu": false,
@@ -10413,6 +10538,12 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Grounded",
    "tarih": "2026-12-07"
+  },
+  "962400": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Granny",
+   "tarih": "2026-12-25"
   },
   "976730": {
    "bulundu": true,
