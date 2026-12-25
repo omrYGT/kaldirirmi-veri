@@ -474,7 +474,7 @@ def kanal_dogrulamasi(olcumler, kanallar=None, adlar=None):
             fpsler.setdefault(k["kanal"], {}).setdefault(a, []).append(float(k["fps"]))
     ref = {a: _medyan(v) for a, v in fpsler.get(REFERANS_KANAL, {}).items()}
     sonuc = {}
-    gorulen = {k["kanal"] for k in olcumler if k.get("kanal")}
+    gorulen = {k["kanal"] for k in olcumler if k.get("kanal") and not k.get("onaysiz")}   # aramayla bulunan kanal kaydedilmez
     for kanal in sorted(gorulen | set(kanallar) | set(adlar) | {REFERANS_KANAL}):
         eski = kanallar.get(kanal) if isinstance(kanallar.get(kanal), dict) else {}
         kayit = {}

@@ -1,0 +1,10 @@
+{
+ "aciklama": "Yeni eklenen ekran kartları: YouTube FPS işi bunların videolarını arar. data/yeni_parcalar.json'daki yeni kart buraya kendiliğinden girer; bu dosyayı yalnız arac/youtube_fps.py yazar. deneme: video bulunamayan arama sayısı, bulunamadi: son boş aramanın günü, biten: listeden çıkanlar ve nedeni.",
+ "kartlar": {
+  "GT 210": {
+   "eklenme": "2026-12-25",
+   "deneme": 0
+  }
+ },
+ "biten": {}
+}

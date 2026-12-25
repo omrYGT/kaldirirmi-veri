@@ -111,8 +111,8 @@ class SahteYT(Y.YouTube):
     def _get(self, yol, **p):
         self.birim += 1
         if yol == "search":
-            self.arama_istekleri.append((p["channelId"], p["q"]))
-            ids = self.aramalar.get((p["channelId"], p["q"]), self.aramalar.get(p["q"], []))
+            self.arama_istekleri.append((p.get("channelId"), p["q"]))
+            ids = self.aramalar.get((p.get("channelId"), p["q"]), self.aramalar.get(p["q"], []))
             return {"items": [{"id": {"kind": "youtube#video", "videoId": v}} for v in ids]}
         if yol == "playlistItems":
             i = int(p.get("pageToken") or 0)
@@ -178,7 +178,7 @@ class Akis(unittest.TestCase):
         k = self.gecici.name
         self.yollar = {ad: os.path.join(k, ad + ".json")
                        for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen",
-                                  "populer", "oncelikli")}
+                                  "populer", "oncelikli", "kartlar", "yeni_parcalar")}
         os.makedirs(os.path.join(k, "yayin"))
         Y._yaz(os.path.join(k, "yayin", "oyunlar.json"), ORNEK_OYUNLAR)
         Y._yaz(os.path.join(k, "yayin", "parcalar.json"), ORNEK_PARCALAR)
@@ -192,6 +192,8 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "ISTENEN", self.yollar["istenen"]),
                   mock.patch.object(Y, "POPULER", self.yollar["populer"]),
                   mock.patch.object(Y, "ONCELIKLI", self.yollar["oncelikli"]),
+                  mock.patch.object(Y, "ONCELIKLI_KARTLAR", self.yollar["kartlar"]),
+                  mock.patch.object(Y, "YENI_PARCALAR", self.yollar["yeni_parcalar"]),
                   mock.patch.object(Y, "POPULER_EN_AZ", 0),
                   mock.patch.object(Y, "OKUMASI_DURDURULAN", {}),   # laptop kanalı testleri okuma mekaniğini sınar
                   mock.patch.object(Y, "bekle_503", lambda: None),
@@ -704,6 +706,182 @@ class Akis(unittest.TestCase):
         self.assertEqual(k["eski"]["dogrulama"], "bekliyor")
         self.assertEqual(self.oku("islenen", []), ["v"])
         self.assertEqual(self.oku("hatalar", {}), {}, "doğrulamadaki 503 videoyu geçici işaretlemez")
+
+    # ---- öncelikli (yeni eklenen) ekran kartları
+    YABANCI = "UCyabanciKanalKimligi00a"
+
+    def kart_kur(self, *kartlar, arama=None, kanal=(), eklenme="2026-12-20"):
+        """kartlar: data/yeni_parcalar.json'daki kartlar; arama: {kart: [video]} (bütün YouTube'da arama sonucu);
+        kanal: zWORMz'un arşivindeki videolar."""
+        Y._yaz(self.yollar["yeni_parcalar"], {"gpu": [{"ad": k, "puan": 1, "eklenme": eklenme} for k in kartlar], "cpu": []})
+        SahteYT.sayfalar = [[v["id"] for v in kanal]]
+        SahteYT.videolar = {v["id"]: v for v in kanal}
+        for k, videolar in (arama or {}).items():
+            SahteYT.aramalar[(None, Y.kart_sorgusu(k))] = [v["id"] for v in videolar]
+            SahteYT.videolar.update({v["id"]: v for v in videolar})
+
+    def yabanci_video(self, vid, kart="GTX 1650", oyun="Cyberpunk 2077", **k):
+        v = video(vid, baslik=f"{kart} | {oyun} - 1080p Low, Medium, High, Ultra", **k)
+        v["snippet"]["channelId"] = self.YABANCI
+        return v
+
+    def test_yeni_kart_listeye_girer_ve_youtube_genelinde_aranir(self):
+        self.kart_kur("GTX 1650", arama={"GTX 1650": [self.yabanci_video("y1")]})
+        yt, gem = self.calistir(adet=20)
+        self.assertEqual(yt.arama_istekleri, [(None, "GTX 1650 FPS test 1080p")])
+        self.assertEqual([v for v, _ in gem.istekler], ["y1"])
+        self.assertEqual(self.oku("kartlar", {})["kartlar"], {"GTX 1650": {"eklenme": "2026-12-20", "deneme": 0}})
+        self.assertIn("Öncelikli kartlar", self.rapor)
+
+    def test_onaysiz_kanal_olcumu_kontrol_kalir_kalibrasyona_girmez(self):
+        """Kontrol modelleri açıkken bile: örneklem / yeniden okuma onaysız kanalın ölçümünü "otomatik" yapamaz, kanal
+        zWORMz'la 3+ çakışsa da kendiliğinden onaylanmaz ve ayar.json'a yazılmaz."""
+        self.kart_kur("GTX 1650", arama={"GTX 1650": [self.yabanci_video("y1")]})
+        SahteGemini.model_ayar, SahteGemini.kontrolcular_ayar = Y.OKUYUCU_MODEL, ["k1", "k2"]
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {KANAL: {"durum": "dogrulandi"}}})
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "GTX 1650", a, video_id="zw", bas=i) | {"fps": f}
+                                         for i, (a, f) in enumerate((("dusuk", 120), ("orta", 110), ("yuksek", 100), ("ultra", 90)))])
+        self.calistir(adet=20)
+        self.calistir(adet=20)
+        k = [x for x in self.oku("olcumler", []) if x["video"] == "y1"]
+        self.assertEqual(len(k), 4)
+        self.assertEqual({(x["durum"], x["onaysiz"], x["kanal"]) for x in k}, {("kontrol", True, self.YABANCI)})
+        self.assertFalse(any("ornek" in x or "yeniden" in x or "dogrulama" in x for x in k))
+        self.assertNotIn(self.YABANCI, self.oku("ayar", {})["kanallar"])
+        gruplar = Y.TK.youtube_gruplari(self.yollar["olcumler"], self.yollar["ayar"])
+        self.assertEqual({g["video"] for g in gruplar}, {"zw"})
+
+    def test_mevcut_kanalda_videosu_varsa_arama_yapilmaz_once_o_okunur(self):
+        kanal = [video("baska", baslik=BASLIK), video("zw1", baslik=BASLIK.replace("RTX 3060", "GTX 1650"))]
+        self.kart_kur("GTX 1650", arama={"GTX 1650": [self.yabanci_video("y1")]}, kanal=kanal)
+        yt, gem = self.calistir(adet=1)
+        self.assertEqual(yt.arama_istekleri, [])
+        self.assertEqual([v for v, _ in gem.istekler], ["zw1"], "kartın videosu sıranın başında")
+        self.assertEqual({x["durum"] for x in self.oku("olcumler", [])}, {"otomatik"}, "onaylı kanal: mevcut kurallar")
+
+    def test_bulunamayan_kart_14_gun_aranmaz_3_denemede_duser(self):
+        self.kart_kur("GTX 1650")
+        bugun = Y.datetime.date.today()
+        yt, _ = self.calistir()
+        self.assertEqual(len(yt.arama_istekleri), 1)
+        self.assertEqual(self.oku("kartlar", {})["kartlar"]["GTX 1650"],
+                         {"eklenme": "2026-12-20", "deneme": 1, "bulunamadi": bugun.isoformat()})
+        for gun, deneme, aranir in ((13, 1, False), (14, 1, True), (14, 2, True)):
+            onceki = (bugun - Y.datetime.timedelta(days=gun)).isoformat()
+            Y._yaz(self.yollar["kartlar"], {"kartlar": {"GTX 1650": {"eklenme": "2026-12-20", "deneme": deneme,
+                                                                     "bulunamadi": onceki}}})
+            Y._yaz(self.yollar["butce"], {})
+            yt, _ = self.calistir()
+            self.assertEqual(len(yt.arama_istekleri), int(aranir), (gun, deneme))
+        d = self.oku("kartlar", {})
+        self.assertEqual(d["kartlar"], {})
+        self.assertEqual(d["biten"], {"GTX 1650": {"neden": "video bulunamadı", "tarih": bugun.isoformat()}})
+        # Düşen kart yeni_parcalar.json'da dursa da bir daha listeye girmez
+        Y._yaz(self.yollar["butce"], {})
+        yt, _ = self.calistir()
+        self.assertEqual((yt.arama_istekleri, self.oku("kartlar", {})["kartlar"]), ([], {}))
+
+    def test_gunde_en_fazla_5_kart_kart_basina_1_arama(self):
+        kartlar = ["GTX 1050 Ti", "GTX 1650", "GTX 1660 Super", "RTX 3070", "RTX 4060", "RTX 4070", "RX 6600"]
+        self.kart_kur(*kartlar, arama={"GTX 1050 Ti": [self.yabanci_video("y1", "GTX 1050 Ti")]})
+        yt, _ = self.calistir(adet=20)
+        self.assertEqual([q for _, q in yt.arama_istekleri], [Y.kart_sorgusu(k) for k in kartlar[:5]])
+        yt, _ = self.calistir(adet=20)
+        self.assertEqual(yt.arama_istekleri, [], "aynı gün ikinci çalıştırmada aranmaz (videosu bulunan kart da)")
+        self.assertIn("bugün 5/5 arama", self.rapor)
+
+    def test_kart_aramasi_populer_kotayi_ve_sinirlari_bozmaz(self):
+        """Popüler kota önce dolar; kart videosu havuzdaki bir oyunun olsa da popüler sayaca ve 7 günlük seçilme
+        yasağına yazılmaz; popüler aramanın 20'lik hakkından harcanmaz."""
+        self.populer_kur(videolu={730: 1})
+        SahteYT.videolar["y1"] = self.yabanci_video("y1", oyun="Dota 2")
+        SahteYT.aramalar[(None, Y.kart_sorgusu("GTX 1650"))] = ["y1"]
+        Y._yaz(self.yollar["yeni_parcalar"], {"gpu": [{"ad": "GTX 1650", "eklenme": "2026-12-20"}]})
+        _, gem = self.calistir(adet=20)
+        self.assertEqual([v for v, _ in gem.istekler], ["p730_0", "y1"], "önce popüler kota")
+        b = self.oku("butce", {})
+        self.assertEqual((b["populer"], b["populer_oyunlar"], b["kart_aranan"]), (1, [730], ["GTX 1650"]))
+        self.assertEqual(b["arama"], len(self.HAVUZ), "kart araması ayrı sayılır")
+        self.assertNotIn("570", self.oku("populer", {})["secilen"])
+
+    def test_youtube_birim_siniri_dolarsa_kart_aranmaz_deneme_sayilmaz(self):
+        self.kart_kur("GTX 1650")
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "arama": Y.GUNLUK_ARAMA,
+                                      "yt_birim": Y.YT_GUNLUK_BIRIM - Y.ARAMA_BIRIM + 1})
+        yt, _ = self.calistir()
+        self.assertEqual(yt.arama_istekleri, [])
+        self.assertEqual(self.oku("kartlar", {})["kartlar"]["GTX 1650"]["deneme"], 0)
+        # Popüler aramanın kalan hakkı kart araması için harcanmaz
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "arama": Y.GUNLUK_ARAMA - 5,
+                                      "yt_birim": Y.YT_GUNLUK_BIRIM - 6 * Y.ARAMA_BIRIM + 1})
+        yt, _ = self.calistir()
+        self.assertEqual(yt.arama_istekleri, [])
+
+    def test_gemini_siniri_ya_da_gecici_hata_deneme_sayilmaz(self):
+        for hata in (Y.LimitDoldu("sınır"), Y.GeciciHata("503")):
+            self.kart_kur("GTX 1650", arama={"GTX 1650": [self.yabanci_video("y1")]})
+            Y._yaz(self.yollar["butce"], {})
+            SahteGemini.cevaplar = [hata]
+            self.calistir(adet=20)
+            self.assertEqual(self.oku("kartlar", {})["kartlar"]["GTX 1650"]["deneme"], 0, hata)
+            self.assertNotIn("y1", self.oku("hatalar", {}), "onaysız kanalın videosu geçici listede birikmez")
+
+    def test_kart_aramasi_hata_verirse_calistirma_dusmez(self):
+        """search.list 403 (kota) ya da ağ hatası: deneme sayılmaz, o ana kadarki ve sonraki okumalar kaybolmaz."""
+        self.kart_kur("GTX 1650", kanal=[video("zw1")])
+        for hata in (urllib.error.HTTPError("u", 403, "quota key=GIZLI", {}, io.BytesIO(b"")), TimeoutError("GIZLI")):
+            Y._yaz(self.yollar["islenen"], [])
+            Y._yaz(self.yollar["olcumler"], [])
+            Y._yaz(self.yollar["butce"], {})
+            with mock.patch.object(SahteYT, "ara", side_effect=hata):
+                _, gem = self.calistir(adet=20)
+            self.assertEqual([v for v, _ in gem.istekler], ["zw1"])
+            self.assertEqual(len(self.oku("olcumler", [])), 4)
+            self.assertEqual(self.oku("kartlar", {})["kartlar"]["GTX 1650"]["deneme"], 0)
+            self.assertIn("Öncelikli kart araması yapılamadı", self.rapor)
+            self.assertNotIn("GIZLI", self.rapor)
+
+    def test_sayacsiz_video_bulunmus_sayilmaz(self):
+        self.kart_kur("GTX 1650", arama={"GTX 1650": [self.yabanci_video("y1")]})
+        SahteGemini.cevaplar = [lambda kesitler: {"bolumler": [{"bolum": i, "okumalar": [{"t": 1, "fps": None}] * 5}
+                                                               for i in range(len(kesitler))]}]
+        self.calistir(adet=20)
+        self.assertEqual(self.oku("olcumler", []), [])
+        self.assertEqual(self.oku("kartlar", {})["kartlar"]["GTX 1650"]["deneme"], 1)
+
+    def test_kart_aramasinda_okunmayacaklar(self):
+        """Başka kart, listede olmayan oyun, 1080p bölümü olmayan, 20 dakikadan uzun, oyunun çıkışından eski video ve
+        mevcut kanalın videosu (arşivden zaten bakıldı) okunmaz."""
+        oyunlar = [{**o, "cikis": "2020-12-10"} if o["id"] == 1091500 else o for o in ORNEK_OYUNLAR]
+        Y._yaz(os.path.join(self.gecici.name, "yayin", "oyunlar.json"), oyunlar)
+        uzun = self.yabanci_video("uzun")
+        uzun["contentDetails"]["duration"] = "PT25M"
+        kucuk = self.yabanci_video("720p")
+        kucuk["snippet"]["description"] = kucuk["snippet"]["description"].replace("1080p", "720p")
+        self.kart_kur("GTX 1650", arama={"GTX 1650": [
+            self.yabanci_video("baska", "GTX 1660 Super"), self.yabanci_video("oyunsuz", oyun="Bilinmeyen Oyun 9"), kucuk, uzun,
+            self.yabanci_video("eski", yayin="2019-01-01T00:00:00Z"),
+            video("zw", baslik=BASLIK.replace("RTX 3060", "GTX 1650"))]})
+        _, gem = self.calistir(adet=20)
+        self.assertEqual(gem.istekler, [])
+
+    def test_kabul_edilen_3_farkli_video_birikince_listeden_cikar(self):
+        self.kart_kur("GTX 1650", kanal=[video("zw3", baslik=BASLIK.replace("RTX 3060", "GTX 1650"))])
+        Y._yaz(self.yollar["olcumler"],
+               [self.kabul_olcum(1091500, "GTX 1650", "orta", video_id="zw1", bas=b) for b in (1, 2, 3)]
+               + [{**self.kabul_olcum(730, "GTX 1650", "orta", kanal=self.YABANCI, video_id=f"y{i}"), "durum": "kontrol",
+                   "onaysiz": True} for i in range(4)])
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": Y.GUNLUK_ISTEK - 1})
+        with mock.patch.object(Y, "KART_HEDEF_VIDEO", 3):
+            self.calistir(adet=1)       # zw1 + zw3: 2 farklı kabul edilen video, onaysızlar sayılmaz
+        self.assertIn("GTX 1650", self.oku("kartlar", {})["kartlar"])
+        olc = self.oku("olcumler", [])
+        Y._yaz(self.yollar["olcumler"], olc + [self.kabul_olcum(570, "GTX 1650", "orta", video_id="zw2")])
+        Y._yaz(self.yollar["butce"], {})
+        yt, _ = self.calistir(adet=1)
+        self.assertEqual(yt.arama_istekleri, [])
+        d = self.oku("kartlar", {})
+        self.assertEqual((d["kartlar"], d["biten"]["GTX 1650"]["neden"]), ({}, "3 video"))
 
     # ---- popüler oyun kotası
     HAVUZ = {730: "Counter-Strike 2", 570: "Dota 2", 105600: "Terraria", 892970: "Valheim", 252950: "Rocket League",
@@ -2067,6 +2245,69 @@ class ModelSecimi(unittest.TestCase):
         self.assertEqual(g.zincir, ["gemini-flash-latest", "gemini-flash-lite-latest"], "aynı model iki kez denenmez")
 
 
+class OncelikliKartlar(unittest.TestCase):
+    def test_liste_yeni_parcalardan_dahili_grafik_haric(self):
+        yeni = [{"ad": "GT 210", "eklenme": "2026-12-25"}, {"ad": "HD 630", "dahili": True, "eklenme": "2026-12-26"},
+                {"ad": "GT 420", "eklenme": "2026-12-26"}, {"ad": "GT 430"}]
+        d = Y.kart_listesi({"kartlar": {"GT 210": {"eklenme": "2026-12-25", "deneme": 2}},
+                            "biten": {"GT 420": {"neden": "3 video", "tarih": "2026-12-27"}}}, yeni, "2026-12-28")
+        self.assertEqual(d["kartlar"], {"GT 210": {"eklenme": "2026-12-25", "deneme": 2},
+                                        "GT 430": {"eklenme": "2026-12-28", "deneme": 0}})
+        for bozuk in ({}, None, [], {"kartlar": None}):
+            self.assertEqual(Y.kart_listesi(bozuk, None, "2026-12-28")["kartlar"], {})
+
+    def test_gercek_dosya(self):
+        d = Y._oku(os.path.join(GERCEK_KOK, "data", "youtube", "oncelikli_kartlar.json"), None)
+        self.assertTrue(d["aciklama"])
+        adlar = {g["ad"] for g in Y._oku(os.path.join(GERCEK_KOK, "yayin", "parcalar.json"), {})["gpu"]}
+        self.assertLessEqual(set(d["kartlar"]) | set(d.get("biten", {})), adlar)
+        self.assertIn("GT 210", set(d["kartlar"]) | set(d.get("biten", {})))
+
+    def test_onaysiz_olcum_yeniden_okumaya_girmez(self):
+        k = {"video": "v", "kanal": "UCx", "oyun_id": 1, "gpu": "GT 210", "model": Y.OKUYUCU_MODEL, "durum": "kontrol", "fps": 9.0}
+        self.assertEqual(Y.yeniden_okunacaklar([k]), [k])
+        Y.onaysiz_isaretle([k])
+        self.assertEqual(Y.yeniden_okunacaklar([k]), [])
+
+    def test_laptop_karti_basliktan(self):
+        """Yalnız laptopta olan kartın (M / MX) videosunda "laptop" yazmayabilir; masaüstü adaşı olan kartta yazmalı."""
+        esl = Y.Eslestirici(ORNEK_OYUNLAR, {"gpu": [{"ad": "MX450 Laptop", "vram": 2, "laptop": True}, {"ad": "R5 M330 Laptop", "vram": 2, "laptop": True},
+                                                    {"ad": "GTX 1650", "vram": 4}, {"ad": "GTX 1650 Laptop", "vram": 4, "laptop": True}], "cpu": []})
+        for kart, baslik, uyar in (("MX450 Laptop", "MX450 | Cyberpunk 2077", True), ("R5 M330 Laptop", "Radeon R5 M330 - Dota 2", True),
+                                   ("GTX 1650 Laptop", "GTX 1650 | Cyberpunk 2077", False),
+                                   ("GTX 1650 Laptop", "GTX 1650 Laptop | Cyberpunk 2077", True),
+                                   ("MX450 Laptop", "MX350 | Cyberpunk 2077", False)):
+            p = Y.kart_video_plani(video("v", baslik=baslik), "UCx", kart, esl, set())
+            self.assertEqual((p["gpu"] == kart and p["durum"] == "oku", p["baslik"]), (uyar, baslik), (kart, baslik))
+
+    def test_puan_onerisi(self):
+        """En az 8 kabul edilen, ekran kartının sınırladığı ölçüm tahminden %20'den fazla sapıyorsa öneri; puan değişmez."""
+        oyunlar = [{"id": i, "ad": f"O{i}", "min": {"gpu": 5, "cpu": 5, "ram": 4, "vram": 0}, "k": 1.0} for i in range(1, 5)]
+        kart = {"ad": "GT 210", "puan": 0.5, "vram": 1}
+        parcalar = {"gpu": [kart], "cpu": [{"ad": "C", "puan": 100}]}
+
+        def olcum(i, carpan, **ek):
+            t = Y.kart_tahmini(oyunlar[i % 4], kart, parcalar["cpu"][0], 16, "orta")
+            return {"video": f"v{i}", "bas": i, "kanal": KANAL, "oyun_id": i % 4 + 1, "gpu": "GT 210", "cpu": "C", "ram": 16,
+                    "cozunurluk": 1080, "ayar": "orta", "olcekleme": "kapali", "fps": t * carpan, "durum": "otomatik", **ek}
+
+        def oner(olcumler):
+            return Y.puan_onerileri(olcumler, {KANAL}, ["GT 210"], oyunlar, parcalar)
+
+        self.assertEqual(oner([olcum(i, 1.5) for i in range(7)]), [], "7 ölçüm yetmez")
+        self.assertEqual(oner([olcum(i, 1.15) for i in range(9)]), [], "%15 sapma önerilmez")
+        for ek in ({"durum": "kontrol"}, {"kanal": "UCx"}, {"cozunurluk": 1440}, {"olcekleme": "kalite"}, {"sinirli": True}):
+            self.assertEqual(oner([olcum(i, 1.5) for i in range(7)] + [olcum(i, 1.5, **ek) for i in range(7, 12)]), [], ek)
+        o, = oner([olcum(i, 1.5) for i in range(8)])
+        self.assertEqual((o["ad"], o["puan"], o["olcum"], o["video"], o["sapma"]), ("GT 210", 0.5, 8, 8, 50))
+        self.assertAlmostEqual(o["oneri"], 0.5 * 1.5 ** (1 / 0.9), delta=0.01)
+        self.assertEqual(kart["puan"], 0.5)
+        o, = oner([olcum(i, 0.5) for i in range(8)])
+        self.assertEqual(o["sapma"], -50)
+        self.assertIn("GT 210", " ".join(Y.kart_satirlari({"kartlar": {}, "biten": {}}, {}, {}, [], [o])))
+        self.assertIn("uan önerisi", " ".join(Y.kart_satirlari({"kartlar": {}, "biten": {}}, {}, {}, [], [o])))
+
+
 class PopulerSecim(unittest.TestCase):
     def havuz(self, *ids):
         return [{"id": i, "ad": str(i), "sira": n} for n, i in enumerate(ids)]
@@ -2862,6 +3103,8 @@ class CpuVideolari(unittest.TestCase):
                  mock.patch.object(Y, "HATALAR", yollar["hatalar"]), \
                  mock.patch.object(Y, "ISTENEN", os.path.join(td, "istenen.json")), \
                  mock.patch.object(Y, "POPULER", os.path.join(td, "populer.json")), \
+                 mock.patch.object(Y, "ONCELIKLI_KARTLAR", os.path.join(td, "kartlar.json")), \
+                 mock.patch.object(Y, "YENI_PARCALAR", os.path.join(td, "yeni_parcalar.json")), \
                  mock.patch.object(Y, "POPULER_EN_AZ", 0), \
                  mock.patch.object(Y, "YouTube", SahteYT), \
                  mock.patch.object(Y, "Gemini", SahteGemini), \
