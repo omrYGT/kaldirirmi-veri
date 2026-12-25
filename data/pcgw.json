@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 8,
+  "sayi": 20,
   "tarih": "2026-12-25"
  },
  "oyunlar": {
@@ -4128,6 +4128,16 @@
    "sayfa": "Rogue Legacy",
    "tarih": "2026-12-07"
   },
+  "2417610": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Metal Gear Solid Δ: Snake Eater",
+   "tarih": "2026-12-25"
+  },
   "241910": {
    "bulundu": true,
    "motor": "Visionaire Studio",
@@ -4239,6 +4249,10 @@
    "motor": "Z-Engine",
    "sayfa": "Skullgirls 2nd Encore",
    "tarih": "2026-12-07"
+  },
+  "2453200": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
   },
   "2453660": {
    "bulundu": false,
@@ -4492,6 +4506,12 @@
    "motor": "GameMaker",
    "sayfa": "Hyper Light Drifter",
    "tarih": "2026-12-07"
+  },
+  "25890": {
+   "bulundu": true,
+   "motor": "Clausewitz",
+   "sayfa": "Hearts of Iron III",
+   "tarih": "2026-12-25"
   },
   "259080": {
    "bulundu": false,
@@ -4883,6 +4903,10 @@
    "sayfa": "9 Kings",
    "tarih": "2026-12-07"
   },
+  "2794590": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
+  },
   "2795000": {
    "bulundu": true,
    "motor": "Unity",
@@ -4938,6 +4962,12 @@
    "motor": "HPL Engine",
    "sayfa": "SOMA",
    "tarih": "2026-12-07"
+  },
+  "2827200": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "MIMESIS",
+   "tarih": "2026-12-25"
   },
   "282800": {
    "bulundu": true,
@@ -5167,6 +5197,12 @@
    "sayfa": "FlatOut 2",
    "tarih": "2026-12-07"
   },
+  "29900": {
+   "bulundu": true,
+   "motor": "Evolution (Digital Extremes)",
+   "sayfa": "Dark Sector",
+   "tarih": "2026-12-25"
+  },
   "299740": {
    "bulundu": true,
    "motor": "CryEngine (4th generation)",
@@ -5210,6 +5246,12 @@
   "3017860": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "302080": {
+   "bulundu": true,
+   "motor": "Prism3D",
+   "sayfa": "Bus Driver",
+   "tarih": "2026-12-25"
   },
   "302510": {
    "bulundu": true,
@@ -5978,6 +6020,10 @@
    "sayfa": "Half-Life Deathmatch: Source",
    "tarih": "2026-12-08"
   },
+  "3602570": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
+  },
   "360430": {
    "bulundu": true,
    "motor": "Fusion Engine",
@@ -6464,6 +6510,10 @@
    "sayfa": "Clustertruck",
    "tarih": "2026-12-07"
   },
+  "3997240": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
+  },
   "400": {
    "bulundu": true,
    "fg": [
@@ -6481,6 +6531,12 @@
    "motor": "Source",
    "sayfa": "Garry's Mod",
    "tarih": "2026-12-07"
+  },
+  "4001890": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "How to Fish",
+   "tarih": "2026-12-25"
   },
   "4004820": {
    "bulundu": true,
@@ -7181,6 +7237,12 @@
   "4747360": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "474750": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Reigns",
+   "tarih": "2026-12-25"
   },
   "474960": {
    "bulundu": true,
@@ -8297,6 +8359,11 @@
    "motor": "Unity",
    "sayfa": "Kingdoms and Castles",
    "tarih": "2026-12-07"
+  },
+  "569610": {
+   "bulundu": true,
+   "sayfa": "Distant Space",
+   "tarih": "2026-12-25"
   },
   "570": {
    "bulundu": true,

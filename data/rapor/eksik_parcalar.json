@@ -34,6 +34,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "R5 200",
+   "sayi": 1,
+   "oyunlar": [
+    "Metalstorm"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "R5 240",
    "sayi": 1,
    "oyunlar": [
@@ -90,6 +100,18 @@
     "Nioh: Complete Edition",
     "Cooking Simulator",
     "Bus Terminal Simulator: Prologue"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I3-3250",
+   "sayi": 3,
+   "oyunlar": [
+    "Destiny 2",
+    "Mirror's Edge™ Catalyst",
+    "Metalstorm"
    ],
    "yeni": true
   },
@@ -311,17 +333,6 @@
     "Finals Week ✍🏻",
     "Scawy Game",
     "Monster Girl Tactics: Oubliette"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I3-3250",
-   "sayi": 2,
-   "oyunlar": [
-    "Destiny 2",
-    "Mirror's Edge™ Catalyst"
    ],
    "yeni": false
   },
@@ -940,8 +951,32 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "2.5 GHz Quad-core Intel or AMD processor"
+  },
+  {
+   "oyun": "Horsey Game",
+   "id": 3602570,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "pretty minimal"
+  },
+  {
+   "oyun": "Horsey Game",
+   "id": 3602570,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "anything should do"
+  },
+  {
+   "oyun": "Horsey Game",
+   "id": 3602570,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "any"
   }
  ],
- "okunamayan_toplam": 225,
+ "okunamayan_toplam": 228,
  "guven_tutarsiz": []
 }

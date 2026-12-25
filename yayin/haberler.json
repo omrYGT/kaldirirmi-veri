@@ -3,6 +3,51 @@
  "tarih": "2026-12-25",
  "haberler": [
   {
+   "id": "steam-1852363463762609",
+   "tur": "oyun",
+   "baslik": "2.63.0.47 Güncellemesi",
+   "ozet": "F-35 uçağı (tüm varyantları) — yetersiz yaw kararlılığı sorunu giderildi; bu sorun, keskin manevralarda akış ayrılmasına ve stall’a yol açıyordu. ☢F-16CM — karşı önlem yüklemesinde sadece flarelerin bulunmasına ve…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463762609",
+   "tarih": 1798203336,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/a289ff88ba7c7167c0fc15bca123edd708117c48.png",
+   "diller": {
+    "en": {
+     "baslik": "Update 2.63.0.47",
+     "ozet": "Aircraft F-35 (all variants) — insufficient yaw stability has been corrected, it used to lead to flow separation and stalls in sharp maneuvers. ☢F-16CM — a bug that caused the countermeasure loadout to have only flares and no…"
+    },
+    "tr": {
+     "baslik": "2.63.0.47 Güncellemesi",
+     "ozet": "F-35 uçağı (tüm varyantları) — yetersiz yaw kararlılığı sorunu giderildi; bu sorun, keskin manevralarda akış ayrılmasına ve stall’a yol açıyordu. ☢F-16CM — karşı önlem yüklemesinde sadece flarelerin bulunmasına ve…"
+    },
+    "es": {
+     "baslik": "Actualización 2.63.0.47",
+     "ozet": "Avión F-35 (todas las variantes): se ha corregido la estabilidad de guiñada insuficiente, que solía provocar la separación del flujo y pérdidas en maniobras bruscas. ☢F-16CM: se ha corregido un error que hacía que la carga de contramedidas solo incluyera bengalas y no…"
+    },
+    "pt": {
+     "baslik": "Atualização 2.63.0.47",
+     "ozet": "Aeronave F-35 (todas as variantes) — a estabilidade de guinada insuficiente foi corrigida; isso costumava causar separação do fluxo e estolagens em manobras bruscas. ☢F-16CM — um bug que fazia com que o conjunto de contramedidas contivesse apenas flares e nenhum…"
+    },
+    "de": {
+     "baslik": "Update 2.63.0.47",
+     "ozet": "Flugzeug F-35 (alle Varianten) – Die unzureichende Gierstabilität wurde behoben; diese führte zuvor bei scharfen Manövern zu Strömungsablösungen und Strömungsabrissen. ☢F-16CM – Ein Fehler, der dazu führte, dass die Gegenmaßnahmenausrüstung nur Leuchtraketen und keine…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 2.63.0.47",
+     "ozet": "Avion F-35 (toutes versions) — la stabilité en lacet insuffisante a été corrigée ; elle entraînait auparavant une séparation du flux et des décrochages lors de manœuvres brusques. ☢F-16CM — un bug qui faisait que l'armement de contre-mesures ne comprenait que des leurres et pas…"
+    },
+    "ru": {
+     "baslik": "Обновление 2.63.0.47",
+     "ozet": "Самолет F-35 (все модификации) — устранена проблема с недостаточной устойчивостью по курсу, которая ранее приводила к отрыву потока и сваливанию при резких маневрах. ☢F-16CM — исправлена ошибка, из-за которой в комплекте средств противодействия присутствовали только тепловые ловушки, а не…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463761735",
    "tur": "oyun",
    "baslik": "V1.1.8 Güncelleme Notları | Mutlu Noeller! 🎄",
@@ -268,51 +313,6 @@
     "ru": {
      "baslik": "С праздниками, с Рождеством и с Новым годом!",
      "ozet": "В преддверии Рождества и в конце 2026 года мы хотели бы уделить немного времени, чтобы оглянуться назад и подвести итоги ещё одного насыщенного событиями года в War Thunder! В рамках пяти крупных обновлений и множества патчей мы представили венгерские…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463759141",
-   "tur": "oyun",
-   "baslik": "2.63.0.42 Güncellemesi",
-   "ozet": "“Hava Araçları Kara Savaşlarında ve Nükleer Tırmanma” bölümünde, ☢F-16A ADF nükleer saldırı uçağı, ☢F-16CM ile değiştirilmiştir. F/A-18E, F/A-18F — “Saldırı amaçlı 20 mm mermi kemerleri” ve “Yeni 20 mm toplar” modifikasyonları taşınmıştır…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463759141",
-   "tarih": 1798112677,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/ae0ab25d09bc0024a0cf74ac45dcc81c763a1f2c.png",
-   "diller": {
-    "en": {
-     "baslik": "Update 2.63.0.42",
-     "ozet": "Aircraft In Ground Battles and Nuclear Escalation, the ☢F-16A ADF nuclear strike aircraft has been replaced with the ☢F-16CM . F/A-18E, F/A-18F — the “Offensive 20 mm belts” and “New 20 mm cannons” modifications have been moved…"
-    },
-    "tr": {
-     "baslik": "2.63.0.42 Güncellemesi",
-     "ozet": "“Hava Araçları Kara Savaşlarında ve Nükleer Tırmanma” bölümünde, ☢F-16A ADF nükleer saldırı uçağı, ☢F-16CM ile değiştirilmiştir. F/A-18E, F/A-18F — “Saldırı amaçlı 20 mm mermi kemerleri” ve “Yeni 20 mm toplar” modifikasyonları taşınmıştır…"
-    },
-    "es": {
-     "baslik": "Actualización 2.63.0.42",
-     "ozet": "En «Aeronaves en combates terrestres y escalada nuclear», el avión de ataque nuclear ☢F-16A ADF ha sido sustituido por el ☢F-16CM. F/A-18E, F/A-18F: las modificaciones «Cinturones ofensivos de 20 mm» y «Nuevos cañones de 20 mm» se han trasladado…"
-    },
-    "pt": {
-     "baslik": "Atualização 2.63.0.42",
-     "ozet": "Em “Aeronaves em batalhas terrestres e escalada nuclear”, a aeronave de ataque nuclear ☢F-16A ADF foi substituída pela ☢F-16CM. F/A-18E, F/A-18F — as modificações “Cintos ofensivos de 20 mm” e “Novos canhões de 20 mm” foram transferidas…"
-    },
-    "de": {
-     "baslik": "Update 2.63.0.42",
-     "ozet": "In „Aircraft In Ground Battles and Nuclear Escalation“ wurde das ☢F-16A ADF-Atomangriffsflugzeug durch die ☢F-16CM ersetzt. F/A-18E, F/A-18F – die Modifikationen „Offensive 20-mm-Gurte“ und „Neue 20-mm-Kanonen“ wurden verschoben…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 2.63.0.42",
-     "ozet": "Dans « Aircraft In Ground Battles and Nuclear Escalation », l'avion de frappe nucléaire ☢F-16A ADF a été remplacé par le ☢F-16CM. F/A-18E, F/A-18F — les modifications « Ceintures offensives de 20 mm » et « Nouveaux canons de 20 mm » ont été déplacées…"
-    },
-    "ru": {
-     "baslik": "Обновление 2.63.0.42",
-     "ozet": "В игре «Aircraft In Ground Battles and Nuclear Escalation» самолёт ☢F-16A ADF, предназначенный для нанесения ядерных ударов, был заменён на ☢F-16CM. F/A-18E, F/A-18F — модификации «Наступательные 20-мм ленты» и «Новые 20-мм пушки» были перенесены…"
     }
    },
    "ceviri": true
