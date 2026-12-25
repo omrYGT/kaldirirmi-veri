@@ -1116,7 +1116,12 @@ class Gt210(unittest.TestCase):
         türdeki kartlarının sonuna"""
         ad = [g["ad"] for g in self.uretilen["gpu"]]
         self.assertEqual(ad[0], "RTX 5090")
-        self.assertEqual(ad[ad.index("GTS 450") + 1], "GT 210")
+        nv = [(g["ad"], g["puan"]) for g in self.uretilen["gpu"] if g["marka"] == "NVIDIA" and not g["laptop"]]
+        self.assertEqual(nv[-1][0], "GT 210")
+        self.assertEqual(ad[ad.index("GTS 450"):ad.index("GT 210") + 1], [a for a, _ in nv[-(ad.index("GT 210") - ad.index("GTS 450") + 1):]])
+        # Aradaki kartlar (parça isteğiyle gelenler) güçlüden zayıfa
+        son = [p for _, p in nv[[a for a, _ in nv].index("GTS 450"):]]
+        self.assertEqual(son, sorted(son, reverse=True))
         temel = [{"ad": "A", "marka": "NVIDIA", "puan": 100, "laptop": False}]
         yeni = parca_uret._yenileri_ekle(temel, [{"ad": "Y", "marka": "NVIDIA", "puan": 150}], True)
         self.assertEqual([x["ad"] for x in yeni], ["Y", "A"])
