@@ -1,10 +1,12 @@
 -- Kaldırır Mı? - Parça isteği (ekran kartı / işlemci): "listede yok" diyen kullanıcının isteği
 -- Supabase > SQL Editor'de bir kez çalıştırılır. Tekrar çalıştırmak zararsızdır; var olan veriyi silmez.
--- Önce kurulum.sql, guncelleme_v3_v4_ve_koruma.sql ve oyun_istegi_tetik.sql çalışmış olmalı (canlıda çalıştı).
+-- Önce kurulum.sql, guncelleme_v3_v4_ve_koruma.sql, oyun_istegi_tetik.sql ve gunluk_tetik.sql (pg_cron'u kurar)
+-- çalışmış olmalı (canlıda çalıştı).
 --
 -- Akış: uygulama parca_iste() ile public.parca_istekleri'ne satır yazar -> oyun isteğiyle AYNI 30 dakikalık sıra ve
 -- aynı Edge Function -> oyun_istegi.yml -> arac/parca_istegi.py parca_istekleri_ozeti()'ni okur, parça katalogda kesin
 -- varsa listeye ekler ve sonucu parca_sonuc_yaz() ile buraya bildirir. Onay bekleyenler: parca_onay_kuyrugu.sql.
+-- 30 dakikalık bekleme sırasında gelen istekleri (oyun ve parça) 5 dakikalık "istek-kontrol" işi süre dolunca başlatır.
 --
 -- GİZLİLİK: yazılan metin ve cihaz kimliği yalnız bu tabloda durur. Dışarı (özet) yalnız sadeleştirilmiş parça adı ve
 -- kişi sayısı çıkar; parça adına benzemeyen metin hiç çıkmaz.
@@ -263,6 +265,36 @@ create trigger oyun_istegi_bildir
   after insert on public.parca_istekleri
   for each row execute function public.oyun_istegi_bildir();
 
+-- Bekleyen istek kontrolü (pg_cron, 5 dakikada bir). oyun_istegi_bildir 30 dakika dolmadan gelen isteği çağırmaz; o istek
+-- yeni bir istek gelene kadar beklemesin diye süre dolunca Edge Function buradan çağrılır. Koşul oyun_istegi_tetik_al ile
+-- aynıdır ama sıra burada ALINMAZ ("son" değişmez): onu Edge Function alır.
+create or replace function public.istek_bekleyen_tetikle()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if exists (
+    select 1 from public.tetikler t
+    where t.ad = 'oyun_istegi' and t.son <= now() - interval '30 minutes'
+      and (exists (select 1 from public.oyun_istekleri i
+                   where i.olusturma > greatest(t.son, now() - interval '24 hours'))
+           or exists (select 1 from public.parca_istekleri p
+                      where p.olusturma > greatest(t.son, now() - interval '24 hours')))
+  ) then
+    perform net.http_post(
+      url := 'https://esripzpafrwdqnhotfaq.supabase.co/functions/v1/oyun-istegi',
+      body := '{}'::jsonb,
+      headers := jsonb_build_object('Content-Type', 'application/json'),
+      timeout_milliseconds := 5000
+    );
+  end if;
+exception when others then
+  raise warning 'oyun-istegi çağrılamadı: %', sqlerrm;
+end;
+$$;
+
 -- ------------------------------------------------------------------------------------------------
 -- "Verilerimi sil" parça isteklerini de siler (aynı tablolar kurulum.sql ve guncelleme_v3_v4_ve_koruma.sql'de de)
 -- ------------------------------------------------------------------------------------------------
@@ -288,6 +320,7 @@ revoke all on function public.parca_sade(text, text) from public, anon, authenti
 revoke all on function public.parca_laptop_mu(text) from public, anon, authenticated;
 revoke all on function public.parca_adi(text) from public, anon, authenticated;
 revoke all on function public.oyun_istegi_tetik_al() from public, anon, authenticated;
+revoke all on function public.istek_bekleyen_tetikle() from public, anon, authenticated, service_role;
 revoke all on function public.parca_iste(text, text, text, text) from public;
 revoke all on function public.parca_istekleri_ozeti(integer) from public;
 revoke all on function public.parca_sonuc_yaz(jsonb) from public;
@@ -298,5 +331,8 @@ grant execute on function public.parca_iste(text, text, text, text) to anon, aut
 grant execute on function public.parca_istekleri_ozeti(integer) to anon, authenticated;
 grant execute on function public.parca_sonuc_yaz(jsonb) to anon, authenticated;
 grant execute on function public.fps_sil(uuid) to anon, authenticated;
+
+-- 5 dakikada bir. Aynı adla yeniden kurulan iş güncellenir, çoğalmaz. Günlük işlere dokunulmaz.
+select cron.schedule('istek-kontrol', '*/5 * * * *', 'select public.istek_bekleyen_tetikle()');
 
 notify pgrst, 'reload schema';

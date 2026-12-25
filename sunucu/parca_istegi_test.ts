@@ -172,6 +172,101 @@ Deno.test("Parça isteği de 30 dakikalık sıraya girer ve aynı Edge Function'
   esit(await t.bir("select public.oyun_istegi_tetik_al()"), true);
 });
 
+const ADRES = "https://esripzpafrwdqnhotfaq.supabase.co/functions/v1/oyun-istegi";
+
+/** Bekleyen istek kontrolü: kontrol = pg_cron'daki komutun kendisi; al = Edge Function'ın sırayı alması; gecsin = zaman */
+async function kontrolKur() {
+  const t = await kur();
+  await t.db.exec("delete from public.oyun_istekleri; delete from net.istek");
+  const komut = String(await t.bir("select command from cron.job where jobname = 'istek-kontrol'"));
+  return {
+    ...t,
+    kontrol: () => t.db.exec(komut),
+    al: () => t.bir("select public.oyun_istegi_tetik_al()"),
+    cagri: async () => (await t.satir("select url from net.istek order by id")).map((x) => x.url),
+    gecsin: (dk: number) => t.db.exec(`update public.tetikler set son = son - interval '${dk} minutes' where ad = 'oyun_istegi';
+      update public.oyun_istekleri set olusturma = olusturma - interval '${dk} minutes';
+      update public.parca_istekleri set olusturma = olusturma - interval '${dk} minutes'`),
+  };
+}
+
+for (const [ad, iste] of [
+  ["oyun", (t) => t.bir("select public.oyun_iste($1, 'bekleyen oyun')", [B])],
+  ["parça", (t) => t.iste(B, "gpu", "gt 430")],
+] as [string, (t: Awaited<ReturnType<typeof kontrolKur>>) => Promise<unknown>][]) {
+  Deno.test(`Bekleyen istek kontrolü: bekleme sırasında gelen ${ad} isteği 30 dakika dolunca bir kez tetiklenir`, async () => {
+    const t = await kontrolKur();
+    await t.db.exec("update public.tetikler set son = now() where ad = 'oyun_istegi'");   // az önce başka istek işlendi
+    await t.gecsin(1);
+    esit([await iste(t), await t.cagri()], [true, []], "bekleme sırasında çağrı yok");
+    await t.kontrol();
+    await t.gecsin(28);
+    await t.kontrol();
+    esit(await t.cagri(), [], "29. dakika");
+    await t.gecsin(1);
+    const son = await t.bir("select son from public.tetikler where ad = 'oyun_istegi'");
+    await t.kontrol();
+    esit(await t.cagri(), [ADRES], "30. dakika");
+    esit(await t.bir("select son from public.tetikler where ad = 'oyun_istegi'"), son, "sırayı kontrol almaz");
+    esit(await t.al(), true, "sıra Edge Function'a kalır");
+    for (const dk of [0, 5, 31, 60, 24 * 60]) {
+      await t.gecsin(dk);
+      await t.kontrol();
+    }
+    esit((await t.cagri()).length, 1, "işlenmiş istek yeniden tetiklemez");
+  });
+}
+
+Deno.test("Bekleyen istek kontrolü: istek yoksa ya da 24 saatten eskiyse hiç çağrı yapılmaz", async () => {
+  const t = await kontrolKur();
+  for (const dk of [0, 31, 3000]) {
+    await t.gecsin(dk);
+    await t.kontrol();
+  }
+  await t.db.exec(`update public.tetikler set son = '-infinity' where ad = 'oyun_istegi'`);
+  await t.kontrol();
+  esit(await t.cagri(), [], "hiç istek yok");
+  await t.db.exec(`insert into public.oyun_istekleri (cihaz, metin) values ('${A}', 'eski oyun');
+    insert into public.parca_istekleri (cihaz, tur, metin) values ('${A}', 'gpu', 'gt 430'); delete from net.istek`);
+  await t.gecsin(24 * 60 + 1);
+  await t.kontrol();
+  esit(await t.cagri(), [], "24 saatten eski");
+});
+
+Deno.test("Bekleyen istek kontrolü: GitHub'a gönderilemezse sonraki kontrolde yeniden denenir", async () => {
+  const t = await kontrolKur();
+  await t.iste(A, "gpu", "gt 420");   // tetikleyici hemen çağırır (1)
+  esit(await t.al(), true);
+  await t.db.exec("select public.oyun_istegi_tetik_birak()");
+  await t.gecsin(5);
+  await t.kontrol();
+  esit([(await t.cagri()).length, await t.al()], [2, true]);
+});
+
+Deno.test("Bekleyen istek kontrolü: tek cron işi, günlük işler aynı; dışarıdan çağrılamaz, hata işi düşürmez", async () => {
+  const t = await kontrolKur();
+  const isler = () => t.satir("select jobname, schedule, command from cron.job order by jobname");
+  const beklenen = [
+    { jobname: "gunluk-aksam", schedule: "0 16 * * *", command: "select public.gunluk_tetikle()" },
+    { jobname: "gunluk-ogle", schedule: "1 8 * * *", command: "select public.gunluk_tetikle()" },
+    { jobname: "istek-kontrol", schedule: "*/5 * * * *", command: "select public.istek_bekleyen_tetikle()" },
+  ];
+  esit(await isler(), beklenen);
+  await t.db.exec(SQL);
+  await t.db.exec(SQL);
+  esit(await isler(), beklenen, "yeniden çalışınca");
+  for (const rol of ["anon", "authenticated", "service_role"]) {
+    await t.db.exec(`set role ${rol}`);
+    if (!(await t.hata("select public.istek_bekleyen_tetikle()")).includes("permission denied")) throw new Error("izin verildi: " + rol);
+    await t.db.exec("reset role");
+  }
+  esit(await t.satir(`select prosecdef, proconfig from pg_proc where proname = 'istek_bekleyen_tetikle'`),
+    [{ prosecdef: true, proconfig: ['search_path=""'] }]);
+  await t.iste(A, "gpu", "gt 420");
+  await t.db.exec("drop function net.http_post");
+  await t.kontrol();
+});
+
 Deno.test("Verilerimi sil; betikler yeniden çalıştırılınca da silme, sıra ve veriler bozulmaz", async () => {
   const t = await kur();
   await t.iste(A, "gpu", "gt 420"); await t.iste(B, "gpu", "gt 430");

@@ -117,8 +117,16 @@ class ParcaIstegi(unittest.TestCase):
         acik = re.findall(r"grant execute on function public\.(\w+)\([^)]*\) to anon", self.metin)
         self.assertEqual(sorted(acik), ["fps_sil", "parca_iste", "parca_istekleri_ozeti", "parca_sonuc_yaz"])
 
+    def test_bekleyen_istek_isi(self):
+        """Tek cron işi; işlevi kimse dışarıdan çağıramaz; yeni Edge Function yok (yalnız mevcut "oyun-istegi")"""
+        self.assertEqual(re.findall(r"cron\.\w+\([^)]*", self.metin),
+                         ["cron.schedule('istek-kontrol', '*/5 * * * *', 'select public.istek_bekleyen_tetikle("])
+        self.assertIn("revoke all on function public.istek_bekleyen_tetikle() from public, anon, authenticated, service_role;",
+                      self.metin)
+        self.assertEqual(re.findall(r"functions/v1/([\w-]+)", self.metin), ["oyun-istegi"])
+
     def test_gizli_anahtar_yeni_tablo_silme_yok(self):
-        self.assertNotRegex(self.metin, r"ghp_|github_pat_|sb_secret_|eyJ|Bearer|api\.github\.com|functions/v1")
+        self.assertNotRegex(self.metin, r"ghp_|github_pat_|sb_secret_|eyJ|Bearer|api\.github\.com")
         self.assertNotRegex(self.metin.lower(), r"drop table|truncate|drop column")
 
     def test_tetik_islevi_iki_dosyada_ayni(self):
