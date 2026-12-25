@@ -125,7 +125,7 @@ class Eslestirici:
                 if sade(yeni, tur) in m:
                     takma.setdefault(sade(eski, tur), sade(yeni, tur))
             for p in katalog[tur]:
-                for ad in p.get("diger_adlar", []):
+                for ad in (*p.get("diger_adlar", []), *G.parca_uret.amd_adlari(p["ad"])):
                     takma.setdefault(sade(ad, tur), sade(p["ad"], tur))
             for a in m:
                 if a.endswith("super"):
@@ -137,7 +137,9 @@ class Eslestirici:
                     kisa.setdefault(k, set()).add(a)
             self.model[tur], self.kisa[tur] = m, kisa
             self.takma[tur] = {a: b for a, b in takma.items() if a not in m}
-            self.ekler[tur] = {e for a in (*m, *self.takma[tur]) for e in re.findall("[a-z]+", a)}
+            # Üretilen AMD adındaki "w/" artığı ("ryzen78745hsw") seri eki değildir; yazım hatası kuralını değiştirmesin
+            amd = {sade(ad, tur) for l in G.parca_uret.AMD_ADLARI.values() for ad in l}
+            self.ekler[tur] = {e for a in (*m, *(self.takma[tur].keys() - amd)) for e in re.findall("[a-z]+", a)}
 
     def _sec(self, tur, anahtar, laptop):
         """Modelin listedeki / katalogdaki uygun sürümü"""

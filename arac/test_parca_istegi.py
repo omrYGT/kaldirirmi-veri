@@ -132,6 +132,75 @@ class EslestirmeKurallari(unittest.TestCase):
         self.assertEqual(self.bul("cpu", "ryzen 5 9900"), ("kuyruk", None))
 
 
+class AmdAdlari(unittest.TestCase):
+    """AMD işlemcinin Windows adı (data/amd_adlari.json): "w/ Radeon 780M Graphics", "Eight-Core Processor" ..."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.parcalar, cls.katalog = oku("yayin", "parcalar.json"), oku("data", "parca_katalogu.json")
+
+    def test_amd_adlari_uretilir(self):
+        """Uygulamanın atamadığı ek, doğrulanmış tablodan (data/amd_adlari.json) üretilir; tabloda olmayana ad uydurulmaz"""
+        A = G.parca_uret.amd_adlari
+        self.assertEqual(A("AMD Ryzen 7 7840HS"),
+                         ["AMD Ryzen 7 7840HS w/ Radeon 780M", "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics"])
+        self.assertEqual(A("AMD Ryzen AI 9 HX 370"),
+                         ["AMD Ryzen AI 9 HX 370 w/ Radeon 890M", "AMD Ryzen AI 9 HX 370 w/ Radeon 890M Graphics"])
+        self.assertEqual(A("AMD FX-8350"), ["AMD FX-8350 Eight-Core Processor"])
+        self.assertEqual(A("AMD A8-7600"), ["AMD A8-7600 Radeon R7, 10 Compute Cores 4C+6G"])
+        for ad in ("AMD Ryzen 5 5600", "AMD Ryzen 7 7840HX", "AMD Ryzen 99 9999U", "Intel Core i5-9500"):
+            self.assertEqual(A(ad), [])
+
+    def test_sonradan_eklenen_amd_islemcinin_adi_kendiliginden_uretilir(self):
+        """Katalogdan listeye giren işlemcide elle iş yok: Windows adları eskiAdlar'a kendiliğinden girer"""
+        katalogda = [p["ad"] for p in self.katalog["cpu"] if p["ad"] in ("AMD Ryzen 7 8745HS", "AMD FX-8300", "AMD A10-5800K")]
+        self.assertEqual(len(katalogda), 3)
+        with mock.patch.object(G.parca_uret, "yeni_parcalar", return_value={"gpu": [], "cpu": []}):
+            once = G.parca_uret.eski_adlar([], [cpu("AMD Ryzen 5 5600"), cpu("Intel Core i5-9500")])
+            sonra = G.parca_uret.eski_adlar([], [cpu("AMD Ryzen 5 5600"), cpu("Intel Core i5-9500"), *map(cpu, katalogda)])
+        self.assertEqual(once, G.parca_uret.ESKI_ADLAR)
+        self.assertEqual({a: b for a, b in sonra.items() if a not in once},
+                         {"AMD Ryzen 7 8745HS w/ Radeon 780M Graphics": "AMD Ryzen 7 8745HS",
+                          "AMD Ryzen 7 8745HS w/ Radeon 780M": "AMD Ryzen 7 8745HS",
+                          "AMD FX-8300 Eight-Core Processor": "AMD FX-8300",
+                          "AMD A10-5800K APU with Radeon HD Graphics": "AMD A10-5800K"})
+
+    def test_ekli_ad_bildiren_her_islemcinin_adi_var(self):
+        """Ekli ad bildiren ailelerden listeye giren işlemcinin adı tabloda olmalı; yoksa uygulama onu tanımaz"""
+        aile = re.compile(r"Ryzen AI |Ryzen \d (7\d4\d(U|HS?)|8[5-9]\d\dG|8\d4\d(U|HS?)|2\d\d|[12]\d00X?)$|AMD (FX|A\d+)-|Athlon X4")
+        eksik = [c["ad"] for c in self.parcalar["cpu"] if aile.search(c["ad"]) and not G.parca_uret.amd_adlari(c["ad"])]
+        self.assertEqual(eksik, [])
+        self.assertGreater(sum(1 for c in self.parcalar["cpu"] if aile.search(c["ad"])), 50)
+
+    def test_istekte_algilanan_amd_adi_taninir(self):
+        """Uygulamanın bildirdiği "w/ Radeon 780M Graphics" ekli ad, listede de katalogda da doğru işlemciyi bulur"""
+        e = PI.Eslestirici(self.parcalar, self.katalog)
+        for ad, dogru in (("AMD Ryzen 7 7840HS w/ Radeon 780M Graphics", "AMD Ryzen 7 7840HS"),
+                          ("AMD Ryzen 7 8745HS w/ Radeon 780M Graphics", "AMD Ryzen 7 8745HS"),
+                          ("AMD Ryzen 7 260 w/ Radeon 780M Graphics", "AMD Ryzen 7 260"),
+                          ("AMD FX(tm)-8350 Eight-Core Processor", "AMD FX-8350"),
+                          ("AMD A10-7850K Radeon R7, 12 Compute Cores 4C+8G", "AMD A10-7850K")):
+            bulunan = e.kesin("cpu", PI.sade(ad, "cpu"))
+            self.assertEqual(bulunan, {PI.sade(dogru, "cpu")}, ad)
+
+    def test_uretilen_ad_yazim_hatasi_kuralini_degistirmez(self):
+        """Tabloda adı olmayan işlemcinin "w/" ekli adı eskisi gibi en yakın modele gider"""
+        k = {"gpu": [], "cpu": [katalog_kaydi(cpu("AMD Ryzen 7 8745HS")), katalog_kaydi(cpu("AMD Ryzen 7 9999HS"))]}
+        e = PI.Eslestirici({"gpu": [], "cpu": []}, k)
+        self.assertEqual(e.bul("cpu", PI.sade("AMD Ryzen 7 9999HS w/ Radeon 780M Graphics", "cpu"), False)[1]["ad"],
+                         "AMD Ryzen 7 9999HS")
+
+    def test_tablo_tutarli(self):
+        """Her ad tek işlemciye gider ve işlemci listede ya da katalogda vardır"""
+        t = oku("data", "amd_adlari.json")
+        adlar = [a for l in G.parca_uret.AMD_ADLARI.values() for a in l]
+        self.assertEqual(len(adlar), len(set(adlar)))
+        var = {p["ad"] for p in (*self.parcalar["cpu"], *self.katalog["cpu"])}
+        self.assertEqual(set(G.parca_uret.AMD_ADLARI) - var, set())
+        self.assertFalse(var & set(adlar))
+        self.assertTrue(t["aciklama"] and all(k.startswith("https://") for k in t["kaynaklar"]))
+
+
 class GercekVeri(unittest.TestCase):
     """Yayındaki liste ve gerçek katalog"""
 
@@ -275,6 +344,7 @@ class ListeyeEkleme(unittest.TestCase):
         for ad in oku("yayin", "parcalar.json")["eskiAdlar"]:
             if ad.startswith(("NVIDIA ", "AMD ", "Intel(R) ")):
                 self.assertNotIn(ad.upper(), P.GPU)
+                self.assertNotIn(ad.upper(), P.CPU)
 
     def test_laptop_kartinin_windows_adi_uretilir(self):
         g = [gpu("MX450", 20, laptop=True), gpu("RX 6600M", 80, marka="AMD", laptop=True),

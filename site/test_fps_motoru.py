@@ -371,6 +371,7 @@ void main(List<String> a) {
     'siralama': [for (final s in YukseltSiralamasi.values) yukseltListesi(yukselt, siralama: s).length],
     'medyan': populerMedyan(oyunlar, (o) => fps(o, kart)),
     'cpu': {for (final x in (p['cpuAdlari'] as List).cast<String>()) x: cpuEslestir(x, cpu, eskiAdlar: eski)?.ad},
+    'cpuOnce': {for (final x in (p['cpuAdlari'] as List).cast<String>()) x: cpuEslestir(x, cpu, eskiAdlar: elle)?.ad},
     'ad': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: eski)?.ad},
     'once': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: elle)?.ad},
     'puan': kart.puan, 'tekrar': enIyiGpu(['NVIDIA GeForce 210'], gpu, eskiAdlar: eski)?.ad, 'bul': bul}));
@@ -387,15 +388,49 @@ class Gt210Uygulama(unittest.TestCase):
     # düzelince doğru sonuç ("840M") da geçer; bu ad için başka sonuç, başka kart için hiçbir hata kabul edilmez
     UYGULAMA_BEKLEYEN = {"NVIDIA GeForce 840M": "Radeon 840M"}
 
-    # Katalogdan eklenen işlemciler: ad -> listedeki ad. Uygulama 0.12.1 "w/ Radeon 780M Graphics" ve "Radeon R7, 10
-    # Compute Cores 4C+6G" eklerini atmaz (cpuAnahtari); bu eklerle gelen Windows adları burada denenmez
+    # Bilgisayarların bildirdiği işlemci adı -> listedeki ad. Uygulama 0.12.1'in atamadığı ekler ("w/ Radeon 780M
+    # Graphics", "Eight-Core Processor", "Radeon R7, 10 Compute Cores 4C+6G") eskiAdlar'dan bulunur
     ISLEMCILER = {"AMD Ryzen 5 7500X3D 6-Core Processor": "AMD Ryzen 5 7500X3D",
+                  "AMD A8-7650K Radeon R7, 10 Compute Cores 4C+6G": "AMD A8-7650K",
+                  "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics": "AMD Ryzen 7 7445HS",
                   "AMD A8-7650K": "AMD A8-7650K",
                   "AMD Ryzen 7 170 with Radeon Graphics": "AMD Ryzen 7 170",
                   "AMD Ryzen 7 1700": "AMD Ryzen 7 1700",
                   "AMD Ryzen 7 7445HS with Radeon Graphics": "AMD Ryzen 7 7445HS",
                   "Intel(R) Core(TM) i5-3337U CPU @ 1.80GHz": "Intel Core i5-3337U",
                   "Intel(R) Core(TM) i3-5005U CPU @ 2.00GHz": "Intel Core i3-5005U"}
+    # Listedeki öteki AMD işlemcilerin gerçek adları (kaynaklar: data/amd_adlari.json)
+    AMD_ADLARI = """
+        AMD FX(tm)-9590 Eight-Core Processor | AMD FX(tm)-9370 Eight-Core Processor | AMD FX(tm)-8370 Eight-Core Processor
+        AMD FX(tm)-8350 Eight-Core Processor | AMD FX(tm)-8320 Eight-Core Processor | AMD FX(tm)-8320E Eight-Core Processor
+        AMD FX(tm)-8150 Eight-Core Processor | AMD FX(tm)-8120 Eight-Core Processor | AMD FX(tm)-6350 Six-Core Processor
+        AMD FX(tm)-6300 Six-Core Processor | AMD FX(tm)-6100 Six-Core Processor | AMD FX(tm)-4350 Quad-Core Processor
+        AMD FX(tm)-4300 Quad-Core Processor | AMD FX(tm)-4100 Quad-Core Processor
+        AMD Athlon(tm) X4 860K Quad Core Processor
+        AMD Ryzen 3 1200 Quad-Core Processor | AMD Ryzen 3 1300X Quad-Core Processor | AMD Ryzen 5 1400 Quad-Core Processor
+        AMD Ryzen 5 1500X Quad-Core Processor | AMD Ryzen 5 1600 Six-Core Processor | AMD Ryzen 5 1600X Six-Core Processor
+        AMD Ryzen 7 1700 Eight-Core Processor | AMD Ryzen 7 1700X Eight-Core Processor | AMD Ryzen 7 1800X Eight-Core Processor
+        AMD Ryzen 5 2500X Quad-Core Processor | AMD Ryzen 5 2600 Six-Core Processor | AMD Ryzen 5 2600X Six-Core Processor
+        AMD Ryzen 7 2700 Eight-Core Processor | AMD Ryzen 7 2700X Eight-Core Processor
+        AMD A10-9700 RADEON R7, 10 COMPUTE CORES 4C+6G | AMD A10-7850K Radeon R7, 12 Compute Cores 4C+8G
+        AMD A10-7850K APU with Radeon(TM) R7 Graphics | AMD A8-7600 Radeon R7, 10 Compute Cores 4C+6G
+        AMD A6-7400K Radeon R5, 6 Compute Cores 2C+4G
+        AMD Ryzen 5 8500G w/ Radeon 740M Graphics | AMD Ryzen 5 8600G w/ Radeon 760M Graphics
+        AMD Ryzen 7 8700G w/ Radeon 780M Graphics | AMD Ryzen 5 7640U w/ Radeon 760M Graphics
+        AMD Ryzen 7 7840U w/ Radeon 780M Graphics | AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+        AMD Ryzen 7 7840HS w/ Radeon 780M Graphics | AMD Ryzen 9 7940HS w/ Radeon 780M Graphics
+        AMD Ryzen 5 8540U w/ Radeon 740M Graphics | AMD Ryzen 5 8640U w/ Radeon 760M Graphics
+        AMD Ryzen 7 8840U w/ Radeon 780M Graphics | AMD Ryzen 5 8640HS w/ Radeon 760M Graphics
+        AMD Ryzen 5 8645HS w/ Radeon 760M Graphics | AMD Ryzen 7 8845HS w/ Radeon 780M Graphics
+        AMD Ryzen 9 8945HS w/ Radeon 780M Graphics | AMD Ryzen AI 5 330 w/ Radeon 820M | AMD Ryzen AI 5 340 w/ Radeon 840M
+        AMD Ryzen AI 7 350 w/ Radeon 860M | AMD Ryzen AI 9 365 w/ Radeon 880M | AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+        AMD Ryzen AI 9 HX 375 w/ Radeon 890M | AMD RYZEN AI MAX 385 w/ Radeon 8050S | AMD RYZEN AI MAX 390 w/ Radeon 8050S
+        AMD RYZEN AI MAX+ 395 w/ Radeon 8060S"""
+    ISLEMCILER.update({a.strip(): a.strip() for a in re.split(r"\||\n", AMD_ADLARI) if a.strip()})
+    # Beklenen ad: ekten önceki bölüm ("AMD FX(tm)-8350 Eight-Core Processor" -> "AMD FX-8350")
+    ISLEMCILER = {a: re.sub(r" (w/ |APU with|Radeon R|(Quad|Six|Eight)[- ]Core).*", "", b.replace("(tm)", ""), flags=re.I)
+                  .replace("RYZEN AI MAX", "Ryzen AI Max") for a, b in ISLEMCILER.items()}
+    ISLEMCILER.update({"AMD Custom APU 0405": "Steam Deck APU", "AMD Custom APU 0932": "Steam Deck APU"})
 
     @staticmethod
     def windows_adi(g):
@@ -413,7 +448,16 @@ class Gt210Uygulama(unittest.TestCase):
             raise AssertionError("GT 210 yayin/parcalar.json'da yok")
         cls.cpu = {c["ad"]: c for c in p["cpu"]}
         cls.laptop = [g for g in p["gpu"] if g["laptop"] and not g.get("dahili") and "laptop" not in g["ad"].lower()]
-        p = {**p, "elleEskiAdlar": parca_uret.ESKI_ADLAR, "cpuAdlari": list(cls.ISLEMCILER)}
+        # Listedeki işlemcilerin adı ve uygulamanın kendisinin tanıdığı Windows biçimleri
+        cls.cpu_adlari = sorted({a for c in p["cpu"] for a in (
+            (c["ad"], c["ad"].replace("Core ", "Core(TM) ").replace("Intel ", "Intel(R) ") + " CPU @ 2.00GHz",
+             "13th Gen " + c["ad"].replace("Core ", "Core(TM) ").replace("Intel ", "Intel(R) ")) if c["marka"] == "Intel" else
+            (c["ad"], c["ad"] + " with Radeon Graphics", c["ad"] + " with Radeon Vega Mobile Gfx", c["ad"] + " 6-Core Processor",
+             c["ad"] + " Processor", c["ad"] + " 16-Core Processor"))}
+            | {"AMD Ryzen 7", "AMD Radeon", "Intel(R) N100", "AMD Ryzen 7 7840", "Intel(R) Xeon(R) CPU E3-1230 v3 @ 3.30GHz"})
+        cls.uretilen = {a: b for a, b in p["eskiAdlar"].items() if b in cls.cpu}
+        p = {**p, "elleEskiAdlar": {a: b for a, b in p["eskiAdlar"].items() if a in parca_uret.ESKI_ADLAR},
+             "cpuAdlari": [*cls.ISLEMCILER, *cls.cpu_adlari, *cls.uretilen]}
         butun = sorted({a for g in p["gpu"] for a in (g["ad"], cls.windows_adi(g), cls.windows_adi(g) + " Laptop GPU")}
                        | set(p["eskiAdlar"]))
         with tempfile.TemporaryDirectory(prefix="gt210_") as d:
@@ -482,8 +526,24 @@ class Gt210Uygulama(unittest.TestCase):
             self.assertIn((yon, geri), (("artis", "dusus"), ("notr", "notr")), o["ad"])
         self.assertGreaterEqual(self.sonuc["medyan"], 1)
 
-    def test_katalogdan_eklenen_islemci_windows_adiyla_taninir(self):
-        self.assertEqual(self.sonuc["cpu"], self.ISLEMCILER)
+    def test_islemci_windows_adiyla_taninir(self):
+        self.assertGreater(len(self.ISLEMCILER), 60)
+        self.assertEqual({a: self.sonuc["cpu"][a] for a in self.ISLEMCILER}, self.ISLEMCILER)
+
+    def test_uretilen_islemci_adlari(self):
+        """eskiAdlar'daki her işlemci adı kendi işlemcisini bulur; "Graphics" yazmayan "w/" adı da var"""
+        self.assertEqual({a: self.sonuc["cpu"][a] for a in self.uretilen}, self.uretilen)
+        for a in self.uretilen:
+            if re.search(r" w/ Radeon \d", a):
+                self.assertIn(a.removesuffix(" Graphics"), self.uretilen)
+                self.assertIn(a.removesuffix(" Graphics") + " Graphics", self.uretilen)
+
+    def test_bulunan_islemcinin_sonucu_degismedi(self):
+        """Üretilen adlar yalnız bulunamayanları bulur; Intel'de hiçbir sonuç değişmez"""
+        once, simdi = self.sonuc["cpuOnce"], self.sonuc["cpu"]
+        self.assertEqual({a: (x, simdi[a]) for a, x in once.items() if x and simdi[a] != x}, {})
+        self.assertEqual({a: (once[a], simdi[a]) for a in self.cpu_adlari if once[a] != simdi[a]}, {})
+        self.assertGreater(sum(1 for a in self.cpu_adlari if a.startswith(("Intel", "13th")) and simdi[a]), 500)
 
 
 class DartIleAyni(unittest.TestCase):

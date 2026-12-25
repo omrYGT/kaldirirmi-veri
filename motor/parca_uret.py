@@ -142,9 +142,35 @@ def _windows_adi(g):
     return f"NVIDIA GeForce {ad}" if g["marka"] == "NVIDIA" else f"AMD Radeon {ad.removeprefix('Radeon ')}"
 
 
-def eski_adlar(gpular):
+def _amd_adlari_oku():
+    """data/amd_adlari.json -> {işlemci: [Windows adı]}"""
+    yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "amd_adlari.json")
+    with open(yol, encoding="utf-8") as f:
+        t = json.load(f)
+    adlar = {ad: list(l) for ad, l in t["tam_ad"].items()}
+    for bolum in ("gorulen", "turetilen"):
+        for ek, islemciler in t[bolum].items():
+            # "w/ Radeon 780M Graphics" ile "w/ Radeon 890M": Windows ikisini de yazabiliyor
+            kisa = ek.removesuffix(" Graphics")
+            ekler = [ek] if not re.fullmatch(r"w/ Radeon \d+[MS]", kisa) else [kisa, f"{kisa} Graphics"]
+            for ad in islemciler:
+                adlar.setdefault(ad, []).extend(f"{ad} {e}" for e in ekler)
+    return adlar
+
+
+AMD_ADLARI = _amd_adlari_oku()
+
+
+def amd_adlari(ad):
+    """AMD işlemcinin, uygulamanın kendiliğinden tanıyamadığı Windows adları ("AMD FX-8350 Eight-Core Processor"). Yalnız
+    doğrulanmış tablodan (data/amd_adlari.json); tabloda olmayan işlemciye ad uydurulmaz."""
+    return AMD_ADLARI.get(ad, [])
+
+
+def eski_adlar(gpular, cpular=()):
     """Uygulamaya giden "eskiAdlar": ESKI_ADLAR + yeni parçaların "diger_adlar"ı + adında "Laptop" geçmeyen laptop
-    kartlarının Windows adı. Uygulama "Laptop" yazmayan adı masaüstü sayar; bu kartları yalnız buradan bulur."""
+    kartlarının Windows adı + AMD işlemcilerin Windows adları. Uygulama "Laptop" yazmayan adı masaüstü sayar; bu kartları
+    ve "w/ Radeon 780M Graphics", "Eight-Core Processor" gibi ekli işlemcileri yalnız buradan bulur."""
     y = yeni_parcalar()
     eski = {**ESKI_ADLAR, **{d if d != p["ad"] else f"{p['marka']} {d}": p["ad"]
                              for t in ("gpu", "cpu") for p in y.get(t, []) for d in p.get("diger_adlar", [])}}
@@ -156,6 +182,9 @@ def eski_adlar(gpular):
     for ad, l in surumler.items():
         if not hedefler & {g["ad"] for g in l}:      # elle ya da "diger_adlar" ile zaten bağlı
             eski[ad] = next((g for g in l if g.get("yaygin")), l[0])["ad"]
+    for c in cpular:
+        for ad in amd_adlari(c["ad"]):
+            eski.setdefault(ad, c["ad"])
     return eski
 
 
@@ -519,7 +548,7 @@ def yaz(klasor=None, no_yol=None):
         adlar = [x["ad"] for x in liste]
         tekrar = {a for a in adlar if adlar.count(a) > 1}
         assert not tekrar, f"Tekrarlanan {tur}: {tekrar}"
-    eski = eski_adlar(g)
+    eski = eski_adlar(g, c)
     adlar = {x["ad"] for x in g + c}
     assert all(v in adlar for v in eski.values()), [v for v in eski.values() if v not in adlar]
     klasor = klasor or os.path.join(os.path.dirname(__file__), "..", "flutter", "assets", "data")
