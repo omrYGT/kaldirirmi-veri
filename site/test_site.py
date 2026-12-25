@@ -181,12 +181,13 @@ class KarmaSurumSarti(unittest.TestCase):
             self.assertIs(uret.karma_acik(u), False, u)
 
     def klasor(self, uygulama):
-        """yayin/ kopyası: ilk oyunda karma, her kartta fk"""
+        """yayin/ kopyası: yalnız Cyberpunk 2077'de karma, her kartta fk (yayındaki karma alanları atılır)"""
         d = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, d)
         oku = lambda ad: json.load(open(os.path.join(KOK, "yayin", ad), encoding="utf-8"))   # noqa: E731
         oyunlar, p = oku("oyunlar.json"), oku("parcalar.json")
         for o in oyunlar:
+            o.pop("karma", None)
             if o["id"] == 1091500:
                 o["karma"] = self.KARMA
         for g in p["gpu"]:
