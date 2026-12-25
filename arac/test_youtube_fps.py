@@ -1511,6 +1511,32 @@ class Akis(unittest.TestCase):
         self.assertTrue(self.oku("ayar", {})["ram_islemci_duzeltme"])
         self.assertIsNone(self.oku("olcumler", [])[0]["ram"])
 
+    def test_gta5_surum_duzeltmesi_bir_kez_calisir_gemini_kullanmaz(self):
+        SahteYT.sayfalar = [[]]
+        SahteYT.videolar = {"g": video("g", baslik="GTX 1060 | GTA 5", yayin="2024-01-01T00:00:00Z")}
+        k = self.kabul_olcum(3240220, "GTX 1060 6GB", "ultra", video_id="g")
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "ram_islemci_duzeltme": "2026-12-25"})
+        Y._yaz(self.yollar["olcumler"], [k])
+        yt, gem = self.calistir()
+        self.assertEqual((self.oku("olcumler", []), yt.detay_istekleri, gem.istekler), ([{**k, "oyun_id": 271590}], [["g"]], []))
+        self.assertIn("1 ölçüm Legacy'ye taşındı", self.rapor)
+        ayar = self.oku("ayar", {})
+        self.assertTrue(ayar["gta5_surum_duzeltme"] and ayar["kalibrasyona_kat"])
+        self.assertEqual(ayar["ram_islemci_duzeltme"], "2026-12-25")
+        Y._yaz(self.yollar["olcumler"], [k])       # işaret konduktan sonra yeniden bakılmaz
+        yt, _ = self.calistir()
+        self.assertEqual((self.oku("olcumler", []), yt.detay_istekleri), ([k], []))
+
+    def test_gta5_surum_duzeltmesi_yapilamazsa_isaret_konmaz(self):
+        SahteYT.sayfalar, SahteYT.videolar = [[]], {}
+        k = self.kabul_olcum(3240220, "GTX 1060 6GB", "ultra", video_id="g")
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "ram_islemci_duzeltme": "2026-12-25"})
+        Y._yaz(self.yollar["olcumler"], [k])
+        self.calistir()       # sahte YouTube "g"yi bulamayıp hata verir
+        self.assertEqual(self.oku("olcumler", []), [k])
+        self.assertNotIn("gta5_surum_duzeltme", self.oku("ayar", {}))
+        self.assertIn("GTA V sürüm ayrımı yapılamadı", self.rapor)
+
     def test_kapsam_tablosu_ozete_yazilir(self):
         SahteYT.sayfalar = [["t", "c"]]
         SahteYT.videolar = {"t": self.kartli("t", "RTX 4060", "Terraria"), "c": self.kartli("c", "RTX 4060")}
@@ -2631,6 +2657,20 @@ class YanlisOyun(unittest.TestCase):
         esl = Y.Eslestirici([{"id": 730, "ad": "Counter-Strike 2", "takma": ["csgo", "cs go"]}], {"gpu": [], "cpu": []})
         self.assertIsNone(esl.oyun_basliktan("CS:GO - RTX 3060", eski_cs), "CS:GO listede yoksa eşleşme yok")
 
+    def test_gta5_enhanced_cikmadan_onceki_video_legacy(self):
+        """Enhanced 2025-03-04'te çıktı: başlığında "Enhanced" yazmayan daha eski video Legacy'dir (271590)"""
+        yalin = ("GTX 480 | GTA 5 - 1080p High Settings!", "GTA V - RTX 3060", "Grand Theft Auto V : GTX 1660",
+                 "Grand Theft Auto 5 - RTX 3060", "GTA 5 Online RTX 3060")
+        enhanced = ("GTA 5 Enhanced - RTX 3060", "GTA V (Enhanced) | RTX 4060", "RTX 3060 | GTA 5 PC Enhanced",
+                    "Grand Theft Auto V Enhanced - GTX 1060")
+        legacy = ("GTA 5 Legacy - RTX 3060", "GTA V Legacy vs Enhanced - RTX 3060")
+        self.bak({**dict.fromkeys(yalin + legacy, 271590), **dict.fromkeys(enhanced, 3240220),
+                  "Hogwarts Legacy - RTX 3060": 990080, "GTA 4 - GTX 1060": None}, "2025-03-03T23:59:59Z")
+        for yayin in ("2025-03-04T00:00:00Z", None):
+            self.bak({**dict.fromkeys(yalin + enhanced, 3240220), **dict.fromkeys(legacy, 271590)}, yayin)
+        for baslik, baska in (("GTA 5 - RTX 3060", True), ("GTA 5 Enhanced - RTX 3060", False)):
+            self.assertEqual(self.esl.baska_oyun(baslik, 3240220, "2024-01-01T00:00:00Z"), baska, baslik)
+
     def test_video_plani_yayin_tarihini_kullanir(self):
         for yayin, oyun in (("2020-10-10T00:00:00Z", None), ("2024-10-10T00:00:00Z", 2357570)):
             v = {"id": "x", "snippet": {"title": "Overwatch - RTX 3080", "description": "", "publishedAt": yayin},
@@ -2711,6 +2751,122 @@ class EskiKayitDuzeltme(unittest.TestCase):
         metin = json.dumps([a, b])
         self.assertNotIn("GIZLI", metin)
         self.assertNotIn("2020-06-29", metin)
+
+
+class Gta5SurumDuzeltme(unittest.TestCase):
+    """Enhanced'a yazılmış eski "GTA 5" ölçümlerinin sürüm ayrımı: gta5_surum_duzelt."""
+    ENH, LEG = 3240220, 271590
+    ONCE, SONRA = "2025-03-03T23:59:59Z", "2025-03-04T00:00:00Z"
+    k = staticmethod(EskiKayitDuzeltme.k)
+
+    class YT:
+        """videolar: {id: (başlık, açıklama, yayın)}; listede olmayan video silinmiştir."""
+        def __init__(self, videolar):
+            self.videolar, self.birim, self.istenen = videolar, 0, []
+
+        def detaylar(self, ids):
+            self.birim += 1
+            self.istenen.append(list(ids))
+            return [{"id": i, "snippet": dict(zip(("title", "description", "publishedAt"), self.videolar[i]))}
+                    for i in ids if i in self.videolar]
+
+    def duzelt(self, videolar, kartlar=None, **ek):
+        """Her video için bir Enhanced kaydı (kart: varsayılan RTX 2060) -> ({video: kayıt}, sonuç)."""
+        kayit = {v: self.k(v, oyun=self.ENH, gpu=(kartlar or {}).get(v, "RTX 2060"), **ek) for v in videolar}
+        s = Y.gta5_surum_duzelt(list(kayit.values()), self.YT({v: d for v, d in videolar.items() if d}))
+        return kayit, s
+
+    def test_a_baslik_ya_da_aciklama_surumu_soyluyorsa_tarihe_ve_karta_bakilmaz(self):
+        kayit, s = self.duzelt({
+            "baslik_leg": ("GTA 5 Legacy - RTX 2060", "", self.SONRA),
+            "baslik_enh": ("GTA V Enhanced - GTX 480", "", self.SONRA),
+            "acik_leg": ("GTA 5 - RTX 2060", "Test\nGame: Grand Theft Auto V Legacy\nRAM: 16GB", self.SONRA),
+            "acik_enh": ("GTA 5 - RTX 2060", "GTA V: Enhanced Edition", self.SONRA),
+            "acik_enh_eski_kart": ("GTA 5 - GTX 480", "GTA 5 Enhanced", self.SONRA)},
+            {"baslik_enh": "GTX 480", "acik_enh_eski_kart": "GTX 480"})
+        self.assertEqual({v: (a["oyun_id"], a["durum"]) for v, a in kayit.items()},
+                         {"baslik_leg": (self.LEG, "otomatik"), "baslik_enh": (self.ENH, "otomatik"),
+                          "acik_leg": (self.LEG, "otomatik"), "acik_enh": (self.ENH, "otomatik"),
+                          "acik_enh_eski_kart": (self.ENH, "otomatik")})
+        self.assertEqual(({a: len(v) for a, v in s["legacy"].items()}, len(s["enhanced"]), len(s["belirsiz"])),
+                         ({"yazı": 2, "tarih": 0, "kart": 0}, 3, 0))
+
+    def test_a_aciklamadaki_belirsiz_yazi_surum_sayilmaz(self):
+        """İki sürüm birden, başka oyunun adı, başka videonun bağlantısı ya da alt alta satırlar sürümü söylemez."""
+        kayit, _ = self.duzelt({i: ("GTA 5 - RTX 2060", a, self.SONRA) for i, a in enumerate((
+            "GTA V Enhanced and GTA V Legacy", "Hogwarts Legacy", "The Witcher 3 Enhanced Edition",
+            "GTA V Enhanced: https://youtu.be/xxxxxxxxxxx", "GTA V\nLegacy hardware test", ""))})
+        self.assertEqual({(a["oyun_id"], a["durum"]) for a in kayit.values()}, {(self.ENH, "kontrol")})
+
+    def test_b_enhanced_cikmadan_onceki_video_legacy(self):
+        kayit, s = self.duzelt({"once": ("GTA 5 - RTX 2060", "", self.ONCE), "sonra": ("GTA 5 - RTX 2060", "", self.SONRA)})
+        self.assertEqual([(a["oyun_id"], a["durum"]) for a in kayit.values()], [(self.LEG, "otomatik"), (self.ENH, "kontrol")])
+        self.assertEqual(s["legacy"]["tarih"], [kayit["once"]])
+
+    def test_c_directx_12_duzeyi_yetmeyen_kart_legacy(self):
+        """Enhanced DirectX 12 düzey 12_0 ister; tarih bilinmese (silinmiş video) bile bu kart Enhanced'ı açamaz."""
+        yok = ("GT 210", "9500 GT", "GT 420", "GTS 450", "GTX 480", "GTX 560", "GTX 590", "GT 710", "GT 730 4GB",
+               "GTX 650 Ti", "GTX 680 2GB", "GTX 750", "GTX 750 Ti 4GB", "GTX 780 Ti", "HD 5770", "HD 6950", "HD 7770",
+               "HD 7970 3GB", "R5 230", "R7 250", "R7 265", "R9 270X 2GB", "R9 280X", "R7 370 4GB", "HD 4000", "HD 4600", "HD 5500")
+        var = ("HD 7790", "R7 260X", "R9 285", "R7 360", "R9 290", "R9 380 4GB", "GTX 970", "GTX 980 Ti", "GTX Titan X",
+               "GT 1030", "GTX 1050 3GB", "GTX 1650", "RTX 3060 Laptop", "RX 550 4GB", "RX 570 4GB", "HD 530", "HD 630",
+               "UHD 630", "Iris Xe", "Radeon Vega 8", "Radeon 780M", "Arc A770 16GB")
+        kayit, s = self.duzelt({**{g: ("GTA 5", "", self.SONRA) for g in yok[1:] + var}, yok[0]: None},
+                               {g: g for g in yok + var})
+        self.assertEqual({g for g, a in kayit.items() if a["oyun_id"] == self.LEG}, set(yok))
+        self.assertEqual({g for g, a in kayit.items() if a["durum"] == "kontrol"}, set(var))
+        self.assertEqual((len(s["legacy"]["kart"]), len(s["belirsiz"])), (len(yok), len(var)))
+
+    def test_d_belirsiz_kayit_kalibrasyona_girmez_ve_yeniden_okunmaz(self):
+        kayit, _ = self.duzelt({"v": ("GTA 5 - RTX 2060", "", self.SONRA)}, ornek="bekliyor", dogrulama="bekliyor",
+                               kesit=[10, 90], cpu="AMD Ryzen 5 3600", tarih="2026-12-20")
+        a = kayit["v"]
+        self.assertEqual((a["oyun_id"], a["durum"], a["not"], a["fps"]), (self.ENH, "kontrol", Y.SURUM_BELIRSIZ, 100.0))
+        self.assertEqual((Y.yeniden_okunacaklar([a]), Y.yalniz_kontrol_kayitlari([a])), ([], set()))
+        for alan in ("ornek", "dogrulama", "kesit"):
+            self.assertNotIn(alan, a, "bekleyen kontrol de kaydı geri açamaz, istek harcamaz")
+        with tempfile.TemporaryDirectory() as d:
+            o, ay = os.path.join(d, "o.json"), os.path.join(d, "a.json")
+            Y._yaz(ay, {"kalibrasyona_kat": True})
+            for kayitlar, beklenen in (([a], 0), ([{**a, "durum": "otomatik"}], 1)):
+                Y._yaz(o, kayitlar)
+                self.assertEqual(len(Y.TK.youtube_gruplari(o, ay)), beklenen)
+
+    def test_tasinan_kaydin_olcumu_ve_baska_oyunlar_degismez(self):
+        a, leg, baska = self.k("v", oyun=self.ENH, durum="kontrol", kesit=[5, 65]), self.k("l", oyun=self.LEG), self.k("b", oyun=6)
+        once = [dict(x) for x in (a, leg, baska)]
+        yt = self.YT({v: ("GTA 5 - GIZLI", "GIZLI", "2020-06-29T00:00:00Z") for v in "vlb"})
+        Y.gta5_surum_duzelt([a, leg, baska], yt)
+        self.assertEqual([a, leg, baska], [{**once[0], "oyun_id": self.LEG}, once[1], once[2]])
+        self.assertEqual(yt.istenen, [["v"]], "yalnız Enhanced kayıtlarının videoları sorulur")
+
+    def test_videolar_ellili_sorulur_cogu_gelmezse_hicbir_kayit_degismez(self):
+        videolar = {f"v{i:02}": ("GTA 5", "", self.ONCE) for i in range(64)}
+        kayitlar = [self.k(v, oyun=self.ENH, bas=b) for v in videolar for b in (1, 2)]
+        yt = self.YT(videolar)
+        self.assertEqual(Y.gta5_surum_duzelt(kayitlar, yt)["kota"], 2)
+        self.assertEqual([len(x) for x in yt.istenen], [50, 14])
+        kayitlar = [self.k(v, oyun=self.ENH) for v in videolar]
+        with self.assertRaises(RuntimeError):       # videoların çoğu gelmedi: karar verilmez, sonraki çalıştırmada denenir
+            Y.gta5_surum_duzelt(kayitlar, self.YT({v: d for v, d in videolar.items() if v < "v31"}))
+        self.assertEqual({(k["oyun_id"], k["durum"]) for k in kayitlar}, {(self.ENH, "otomatik")})
+
+    def test_rapor_satirlari_baslik_aciklama_tarih_icermez(self):
+        kayit, s = self.duzelt({"a": ("GTA 5 - GIZLI", "GIZLI", "2020-06-29T00:00:00Z"),
+                                "b": ("GTA 5 - GIZLI", "GIZLI", "2025-06-29T00:00:00Z")})
+        satir = "\n".join(Y.gta5_surum_satirlari(s))
+        self.assertIn("1 ölçüm Legacy'ye taşındı (yazı 0, tarih 1, kart 0)", satir)
+        self.assertIn("b@10 (RTX 2060, ultra)", satir)
+        for yasak in ("GIZLI", "2020", "2025"):
+            self.assertNotIn(yasak, satir + json.dumps(list(kayit.values())))
+
+    def test_elle_duzeltme_komutu_iki_surumu_birbirine_tasimaz(self):
+        """Kartına göre Legacy'ye taşınan kaydın başlığı yalın "GTA 5"tir: oyun_ram_duzelt onu Enhanced'a geri almaz."""
+        a = self.k("v", oyun=self.LEG, gpu="GTX 480")
+        gta = [{"id": self.LEG, "ad": "Grand Theft Auto V Legacy", "takma": ["gta 5"]},
+               {"id": self.ENH, "ad": "Grand Theft Auto V Enhanced", "takma": ["gta 5"]}]
+        Y.oyun_ram_duzelt([a], self.YT({"v": ("GTX 480 | GTA 5", "", self.SONRA)}), Y.Eslestirici(gta, {"gpu": [], "cpu": []}))
+        self.assertEqual((a["oyun_id"], a["durum"]), (self.LEG, "otomatik"))
 
 
 class AltBaslik(unittest.TestCase):

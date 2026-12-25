@@ -311,10 +311,15 @@ SERI_ADLARI = {"battlefield", "fifa", "ea fc", "eafc", "call of duty", "red dead
 REMAKE = {883710, 952060, 2050650}      # sayfanın kendisi remake (Resident Evil 2, 3, 4): "... Remake" aynı oyundur
 # Adında numara olmayan ama numarayla da anılan oyunlar ("Warzone 2.0", "Warzone 3": aynı oyunun yeni sezonları)
 EK_NUMARA = {1938090: {2, 3}}
+# Listede iki GTA V var ve takma adları ortak: "GTA 5" Enhanced'dır, ancak adın ardından "Legacy" gelirse ya da video
+# Enhanced çıkmadan yayımlandıysa (ESKI_SURUM; başlıkta "Enhanced" yazmıyorsa) Legacy'dir
+GTA5_ENHANCED, GTA5_LEGACY = 3240220, 271590
+GTA5_ADLARI = ("gta 5", "gta v", "grand theft auto 5", "grand theft auto v")
 # {oyun: (çıkış günü, önceki oyunun kimliği ya da None, iki oyunun ortak adları)}: çıkıştan önce yayımlanan videoda
 # ortak ad önceki oyundur.
 ESKI_SURUM = {2357570: ("2022-10-04", None, {"overwatch"}),          # Overwatch (listede yok)
-              730: ("2023-09-27", 4465480, {"csgo", "cs go"})}   # Counter-Strike: Global Offensive
+              730: ("2023-09-27", 4465480, {"csgo", "cs go"}),   # Counter-Strike: Global Offensive
+              GTA5_ENHANCED: ("2025-03-04", GTA5_LEGACY, set(GTA5_ADLARI))}
 
 
 def roma_rakam(n):
@@ -608,11 +613,6 @@ YAYGIN_BELLEK = {"rtx 2060": 6, "rtx 3050": 8, "rtx 3060": 12, "rtx 4060 ti": 8,
                  "a770": 16}
 
 
-# Listede iki GTA V var ve takma adları ortak: "GTA 5" Enhanced'dır, ancak adın ardından "Legacy" gelirse Legacy'dir
-GTA5_ENHANCED, GTA5_LEGACY = 3240220, 271590
-GTA5_ADLARI = ("gta 5", "gta v", "grand theft auto 5", "grand theft auto v")
-
-
 class Eslestirici:
     def __init__(self, oyunlar, parcalar):
         self.oyun = {}
@@ -760,13 +760,19 @@ class Eslestirici:
                 return False
         return bool(gecis)
 
+    @staticmethod
+    def _onceki_surum(baslik, ad, oyun_id, yayin):
+        """Başlıktaki ortak ad (ESKI_SURUM), oyun çıkmadan yayımlanan videoda önceki sürümü mü gösteriyor?"""
+        tarih, _, ortak = ESKI_SURUM.get(oyun_id, ("", None, ()))
+        return (ad in ortak and (yayin or tarih)[:10] < tarih
+                and not (oyun_id == GTA5_ENHANCED and "enhanced" in normal(baslik).split()))
+
     def baska_oyun(self, baslik, oyun_id, yayin=None):
         """Başlıkta oyunun bir adı geçiyor ama video kesin olarak başka oyunun mu (çelişen numara, serinin başka
         oyunu, oyun çıkmadan önceki ortak ad)? Eski kayıtların denetimi içindir; ad hiç geçmiyorsa False."""
         t = " " + normal(baslik) + " "
-        tarih, _, ortak = ESKI_SURUM.get(oyun_id, ("", None, ()))
         return any(self.numara_celisir(baslik, k, oyun_id) or self.seri_baska_oyun(baslik, k, oyun_id)
-                   or (k in ortak and (yayin or tarih)[:10] < tarih)
+                   or self._onceki_surum(baslik, k, oyun_id, yayin)
                    for k in self.tam.get(oyun_id, ()) if " " + k + " " in t)
 
     @staticmethod
@@ -784,12 +790,12 @@ class Eslestirici:
         ":" sonrası sürüm/güncelleme eki aynı oyundur ("STALKER 2: Update 2.0"). Tam ad geçmiyorsa tek oyuna ait
         ana ad da kabul edilir, arkasından başka sözcük gelmiyorsa ("The Witcher 3 Remastered", bkz. ana_uygun).
         Kısa ad ya da takma ad, numarası çelişiyorsa ("FIFA 17") ya da serinin başka oyunuysa sayılmaz.
-        yayin: videonun yayın tarihi (ISO); eski sürümle ortak ad ("Overwatch", "CS:GO") buna göre ayrılır."""
-        oyun_id = self._basliktan(baslik)
-        tarih, onceki, ortak = ESKI_SURUM.get(oyun_id and oyun_id[1], ("", None, ()))
-        if oyun_id and yayin and yayin[:10] < tarih and oyun_id[0] in ortak:
+        yayin: videonun yayın tarihi (ISO); eski sürümle ortak ad ("Overwatch", "CS:GO", "GTA 5") buna göre ayrılır."""
+        ad, oyun_id = self._basliktan(baslik) or (None, None)
+        if self._onceki_surum(baslik, ad, oyun_id, yayin):
+            onceki = ESKI_SURUM[oyun_id][1]
             return onceki if onceki in self.tam else None
-        return oyun_id[1] if oyun_id else None
+        return oyun_id
 
     def _basliktan(self, baslik):
         """oyun_basliktan'ın eşleştirmesi: (eşleşen ad, oyun kimliği) ya da None."""
@@ -1695,10 +1701,22 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
 
 
 YANLIS_OYUN = "yanlış oyun"   # not: video başka oyunun (bkz. oyun_ram_duzelt); kayıt durur ama hiç yeniden okunmaz
+SURUM_BELIRSIZ = "sürüm belirsiz"   # not: GTA V'in hangi sürümü bilinmiyor (bkz. gta5_surum_duzelt); hiç yeniden okunmaz
 
 
 def yanlis_oyun_mu(k):
-    return YANLIS_OYUN in (k.get("not") or "").split("; ")
+    """Kaydın oyunu yanlış ya da belirsiz mi? FPS okuması doğru olsa da "kontrol" kalır, yeniden okunmaz."""
+    return bool({YANLIS_OYUN, SURUM_BELIRSIZ} & set((k.get("not") or "").split("; ")))
+
+
+def oyun_yuzunden_kontrol(k, neden):
+    """Kaydı oyunu yüzünden "kontrol"e alır: notuna neden (YANLIS_OYUN / SURUM_BELIRSIZ) yazılır, bekleyen yeniden
+    okumaları kalkar (kaydı geri açamasın, istek harcamasın)."""
+    k["durum"] = "kontrol"
+    not_ekle(k, neden)
+    for alan in ("ornek", "dogrulama", "kesit"):
+        if alan == "kesit" or k.get(alan) == "bekliyor":
+            k.pop(alan, None)
 
 
 def yalniz_kontrol_kayitlari(olcumler):
@@ -2738,6 +2756,15 @@ def calistir(adet=3, sure_dk=None):
             rapor += tek_seferlik_satirlari(s) + [""]
         except Exception as e:  # noqa: BLE001 - tek seferlik kontrol okumayı durdurmamalı; sonraki çalıştırmada denenir
             rapor += [f"- Tek seferlik RAM / işlemci kontrolü yapılamadı ({type(e).__name__})", ""]
+    if isinstance(ayar, dict) and not ayar.get("gta5_surum_duzeltme"):
+        try:
+            s = gta5_surum_duzelt(olcumler, yt)
+            _yaz(OLCUMLER, olcumler)
+            ayar["gta5_surum_duzeltme"] = bugun
+            _yaz(AYAR_DOSYA, ayar)
+            rapor += gta5_surum_satirlari(s) + [""]
+        except Exception as e:  # noqa: BLE001 - yukarıdaki gibi: okuma sürer, sonraki çalıştırmada denenir
+            rapor += [f"- GTA V sürüm ayrımı yapılamadı ({type(e).__name__})", ""]
     try:
         # İşlemcisi boş eski ölçümler düzeltilmiş eşleştirmeyle yeniden işlenir (kalibrasyona girebilsinler)
         cpu_satiri = cpu_tamamla_satiri(cpu_tamamla(olcumler, esl, yt))
@@ -3532,13 +3559,76 @@ def tek_seferlik_calistir():
     print("\n".join(tek_seferlik_satirlari(s)))
 
 
+# GTA V Enhanced DirectX 12 "feature level 12_0" ister (oyunun hata iletisi). En yüksek düzeyi bunun altında olan
+# kartlar (en.wikipedia.org/wiki/Feature_levels_in_Direct3D): NVIDIA Fermi, Kepler ve ilk Maxwell (GTX 745 / 750),
+# AMD HD 5000 / 6000 ve ilk GCN (HD 7790, R7 260 / 360 ve R9 285 / 290 yeterlidir), Intel HD 2500 - 6000. Burada
+# yazmayan kart "yetmez" sayılmaz.
+DX12_0_YOK = re.compile(r"9500 GT\b|GT[SX]? [2-7]\d\d(?!\d)|HD [2-6]\d{3}\b|HD 7(?!790)\d{3}\b"
+                        r"|R[579] (?:2[345]0|265|2[78]0X?|350|370)\b")
+GTA5_SURUM_YAZISI = re.compile(rf"\b(?:{'|'.join(GTA5_ADLARI)}) (?:pc )?(legacy|enhanced)\b")
+
+
+def gta5_yazan_surum(baslik, aciklama):
+    """Başlığın, o söylemiyorsa açıklamanın açıkça yazdığı GTA V sürümü ("GTA V Legacy", "GTA 5 Enhanced") ya da None.
+    Açıklama satır satır bakılır; başka videoya bağlantı veren satır ve iki sürümü birden anan açıklama sayılmaz."""
+    satirlar = [normal(s) for s in (aciklama or "").splitlines() if "http" not in s.lower()]
+    for metinler in ([normal(baslik)], satirlar):
+        surum = {s for m in metinler for s in GTA5_SURUM_YAZISI.findall(m)}
+        if len(surum) == 1:
+            return {"legacy": GTA5_LEGACY, "enhanced": GTA5_ENHANCED}[surum.pop()]
+    return None
+
+
+def gta5_surum_duzelt(olcumler, yt):
+    """Enhanced'a yazılmış GTA V ölçümlerini sürümüne ayırır (yerinde; ayar.json "gta5_surum_duzeltme" ile bir kez
+    çalışır). Sırayla: başlık / açıklama sürümü yazıyorsa o; video Enhanced çıkmadan yayımlandıysa Legacy; kart
+    Enhanced'ı açamıyorsa (DX12_0_YOK) Legacy; hiçbiri değilse kayıt Enhanced'da "kontrol" olur, notuna SURUM_BELIRSIZ
+    yazılır. Ölçüm yeniden okunmaz; başlık, açıklama ve yayın tarihi yalnız bellekte kalır. Silinmiş videoda yalnız
+    karta bakılır; videoların yarısından azı gelirse hiçbir kayda dokunulmaz (RuntimeError).
+    Dönüş: {"legacy": {"yazı" | "tarih" | "kart": [ölçüm]}, "enhanced": [ölçüm], "belirsiz": [ölçüm], "kota": birim}."""
+    birim, bilgi = yt.birim, {}
+    kayitlar = [k for k in olcumler if k.get("oyun_id") == GTA5_ENHANCED]
+    ids = sorted({k["video"] for k in kayitlar})
+    for i in range(0, len(ids), 50):
+        for v in yt.detaylar(ids[i:i + 50]):
+            sn = v["snippet"]
+            bilgi[v["id"]] = gta5_yazan_surum(sn["title"], sn.get("description")), sn.get("publishedAt")
+    if 2 * len(bilgi) < len(ids):
+        raise RuntimeError("videoların çoğunun bilgisi alınamadı")
+    s = {"legacy": {"yazı": [], "tarih": [], "kart": []}, "enhanced": [], "belirsiz": []}
+    for k in kayitlar:
+        yazan, yayin = bilgi.get(k["video"], (None, None))
+        if yazan == GTA5_ENHANCED:
+            s["enhanced"].append(k)
+            continue
+        neden = ("yazı" if yazan else "tarih" if yayin and yayin[:10] < ESKI_SURUM[GTA5_ENHANCED][0] else
+                 "kart" if DX12_0_YOK.match(k.get("gpu") or "") else None)
+        if neden:
+            k["oyun_id"] = GTA5_LEGACY
+            s["legacy"][neden].append(k)
+        else:
+            oyun_yuzunden_kontrol(k, SURUM_BELIRSIZ)
+            s["belirsiz"].append(k)
+    return {**s, "kota": yt.birim - birim}
+
+
+def gta5_surum_satirlari(s):
+    """gta5_surum_duzelt sonucunun rapor satırları."""
+    return [f"- GTA V sürüm ayrımı: {sum(map(len, s['legacy'].values()))} ölçüm Legacy'ye taşındı ("
+            + ", ".join(f"{a} {len(v)}" for a, v in s["legacy"].items())
+            + f"), {len(s['enhanced'])} ölçüm Enhanced'da kaldı, {len(s['belirsiz'])} ölçümün sürümü belirsiz "
+            f"(YouTube kota: {s['kota']} birim)"] + \
+           [f"  - belirsiz: {k['video']}@{k.get('bas')} ({k.get('gpu')}, {k.get('ayar')})" for k in s["belirsiz"]]
+
+
 def oyun_ram_duzelt(olcumler, yt, esl):
     """Kayıtların videolarını yeniden eşleştirir ve RAM'lerini açıklamadan okur (yerinde). Başlık, açıklama ve yayın
     tarihi yalnız bellekte kalır.
     - Oyun (GPU ölçümleri): başlık listedeki başka oyunu gösteriyorsa oyun_id düzelir; orada aynı video + bölüm + kart
       + ayar zaten varsa ya da video listede olmayan başka oyununsa (Eslestirici.baska_oyun) kayıt silinmez: "kontrol"
       olur, notuna YANLIS_OYUN yazılır, bekleyen yeniden okumaları kalkar. Emin olunmayan kayda dokunulmaz. Minecraft
-      sayfaları bölüme göre seçildiği için birbirinin yerine sayılır.
+      sayfaları bölüme göre, GTA V'in sürümleri açıklama ve karta göre de (gta5_surum_duzelt) seçildiği için
+      birbirinin yerine sayılır.
     - RAM (bütün ölçümler): ram_bul'un okuduğu değer yazılır; None ise kayıttaki değer kalır.
     Dönüş: {"tasinan": [(ölçüm, eski, yeni oyun)], "kontrol": [ölçüm], "emin_degil": [ölçüm], "ram_dolan": [ölçüm],
     "ram_duzelen": [(ölçüm, eski değer)], "ram_yok": [ölçüm], "kota": birim}."""
@@ -3567,18 +3657,15 @@ def oyun_ram_duzelt(olcumler, yt, esl):
             k["ram"] = ram
         eski = k.get("oyun_id")
         yeni = esl.oyun_basliktan(baslik, yayin)
-        if k.get("tur") == "cpu" or yeni == eski or (yeni in MINECRAFT_JAVA and eski in MINECRAFT_JAVA) or yanlis_oyun_mu(k):
+        if (k.get("tur") == "cpu" or yeni == eski or (yeni in MINECRAFT_JAVA and eski in MINECRAFT_JAVA)
+                or {yeni, eski} == {GTA5_ENHANCED, GTA5_LEGACY} or yanlis_oyun_mu(k)):
             continue
         if yeni and anahtar(k, yeni) not in var:
             k["oyun_id"] = yeni
             var.add(anahtar(k, yeni))
             s["tasinan"].append((k, eski, yeni))
         elif yeni or esl.baska_oyun(baslik, eski, yayin):
-            k["durum"] = "kontrol"
-            not_ekle(k, YANLIS_OYUN)
-            for alan in ("ornek", "dogrulama", "kesit"):
-                if alan == "kesit" or k.get(alan) == "bekliyor":
-                    k.pop(alan, None)
+            oyun_yuzunden_kontrol(k, YANLIS_OYUN)
             s["kontrol"].append(k)
         else:
             s["emin_degil"].append(k)
