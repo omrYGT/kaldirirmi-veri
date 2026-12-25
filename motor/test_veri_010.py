@@ -1079,5 +1079,68 @@ class ParcaVeGereksinimDuzeltmeleri(unittest.TestCase):
         self.assertEqual(oyun, {})
 
 
+class Gt210(unittest.TestCase):
+    """GeForce 210 (GT 210): 1'in altında puanlı ilk kart. Windows "NVIDIA GeForce 210" bildirir (eskiAdlar; uygulamanın
+    eşleştirmesi: site/test_fps_motoru.py Gt210Uygulama)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gecici = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.gecici.cleanup)
+        with contextlib.redirect_stdout(io.StringIO()):
+            cls.uretilen = oku(parca_uret.yaz(cls.gecici.name, no_yol=os.path.join(cls.gecici.name, "no.json")))
+
+    def adlar(self, metin):
+        parcalar.OLAYLAR.clear()
+        return [a for a, _ in parcalar.gpu_bul(metin)]
+
+    def test_kayit_ve_eski_ad(self):
+        yayin = oku(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"))
+        for p in (self.uretilen, yayin):
+            g = [x for x in p["gpu"] if x["ad"] == "GT 210"]
+            self.assertEqual(len(g), 1)
+            self.assertEqual({a: g[0][a] for a in ("marka", "puan", "vram", "laptop")},
+                             {"marka": "NVIDIA", "puan": 0.5, "vram": 1, "laptop": False})
+            self.assertEqual(p["eskiAdlar"].get("GeForce 210"), "GT 210")
+
+    def test_yayindaki_numara(self):
+        """Yeni kart en büyük + 1 (363) aldı; öbür kartların 1-362 numaraları yerinde"""
+        no = oku(parca_no.DOSYA)["gpu"]
+        self.assertEqual(no["GT 210"], 363)
+        self.assertEqual(sorted(v for a, v in no.items() if v <= 362), list(range(1, 363)))
+        yayin = {g["ad"]: g["no"] for g in oku(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"))["gpu"]}
+        self.assertEqual(yayin, {a: no[a] for a in yayin})
+
+    def test_zayif_kart_listenin_basina_gelmez(self):
+        """Yeni kartlar listenin başına eklenir (en güncel üstte); markasının en zayıfı olan eski kart, o markanın aynı
+        türdeki kartlarının sonuna"""
+        ad = [g["ad"] for g in self.uretilen["gpu"]]
+        self.assertEqual(ad[0], "RTX 5090")
+        self.assertEqual(ad[ad.index("GTS 450") + 1], "GT 210")
+        temel = [{"ad": "A", "marka": "NVIDIA", "puan": 100, "laptop": False}]
+        yeni = parca_uret._yenileri_ekle(temel, [{"ad": "Y", "marka": "NVIDIA", "puan": 150}], True)
+        self.assertEqual([x["ad"] for x in yeni], ["Y", "A"])
+
+    def test_gereksinim_metninde_taninir(self):
+        for m in ("GeForce 210", "NVIDIA GeForce 210 1GB", "GeForce 210 590Mhz", "GT 210", "nVidia GT210"):
+            self.assertEqual(self.adlar(m), ["GT 210"], m)
+
+    def test_baska_210_bu_karta_eslesmez(self):
+        for m in ("R9 210", "AMD Radeon R9 210", "Radeon R5 210", "AMD Radeon 210", "RX 210", "HD 210", "MX210",
+                  "GeForce MX210", "NVIDIA GeForce MX 210", "GeForce 210M", "GeForce 210 M", "GT 210M", "Radeon 210M",
+                  "Intel UHD Graphics 210", "Arc A210", "210 MB", "210 GB available space", "NVIDIA 210 MB VRAM",
+                  "GeForce 210 MB", "NVIDIA 210.40 driver", "GeForce driver 210", "NVIDIA 210 W", "NVIDIA 210W",
+                  "GTX 1060/210 W", "GeForce 2100", "GeForce GTX 1210", "DirectX 11, 210 FPS"):
+            self.assertNotIn("GT 210", self.adlar(m), m)
+
+    def test_gercek_metinlerde_yalniz_geforce_210(self):
+        """Listedeki bütün oyunların gereksinim yazılarında kart yalnız açıkça yazıldığında bulunur"""
+        for o in oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json")):
+            for a in ("minYazi", "onerYazi"):
+                m = (o.get(a) or {}).get("ekran_karti") or ""
+                if "GT 210" in self.adlar(m):
+                    self.assertRegex(m.upper(), r"(GEFORCE|GT)\s?210\b", o["ad"])
+
+
 if __name__ == "__main__":
     unittest.main()

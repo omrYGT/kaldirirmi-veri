@@ -266,6 +266,8 @@ def _gpu_norm(metin):
     """Ekran kartı metnine özel ön düzeltmeler (üretici adları silinmeden önce yapılmalı)."""
     t = metin.upper().replace("–", "-")
     t = re.sub(r"[®™]|\(R\)|\(TM\)", " ", t)
+    # GT 210 kartı eklendi (25.12.2026): "NVIDIA 210 MB", "NVIDIA 210.40 driver", "210 W" kart adı değildir
+    t = re.sub(r"\b210(?=\s?(?:MB|GB|MHZ|W|WATT|FPS)\b|\.\d)", " ", t)
     t = re.sub(r"\bHD\s+GRAPHICS\b", "HD", t)
     t = re.sub(r"\b(R[579])-(\d)", r"\1 \2", t)
     t = re.sub(r"\bGEFORCE\s+([678])\s+SERIES\b", r" GF\1 ", t)                      # GeForce 6 series

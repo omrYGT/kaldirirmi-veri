@@ -129,6 +129,7 @@ ESKI_ADLAR = {
  "RX 560": "RX 560 4GB", "RX 550": "RX 550 2GB", "RX 480": "RX 480 8GB", "RX 470": "RX 470 4GB", "RX 460": "RX 460 2GB",
  "R9 380": "R9 380 4GB", "R9 290X": "R9 290X 4GB", "R9 270X": "R9 270X 2GB", "R7 370": "R7 370 2GB", "HD 7970": "HD 7970 3GB",
  "HD 7850": "HD 7850 2GB", "Arc A770": "Arc A770 16GB",
+ "GeForce 210": "GT 210",  # Windows bu kartı "NVIDIA GeForce 210" diye bildirir
 }
 
 
@@ -161,7 +162,13 @@ def _yenileri_ekle(out, kayitlar, gpu):
         if k["ad"] in sira:
             out[sira[k["ad"]]].update(k)
         else:
-            out.insert(0, k)  # yeniler listenin başına (en güncel parçalar üstte)
+            # Yeniler listenin başına (en güncel parçalar üstte); markasının en zayıfı olan eski parça (ör. GT 210) o
+            # markanın aynı türdeki parçalarının sonuna
+            ayni = [i for i, x in enumerate(out) if (x["marka"], x["laptop"]) == (k["marka"], k["laptop"])
+                    and not x.get("dahili")]
+            zayif = ayni and k["puan"] < min(out[i]["puan"] for i in ayni)
+            out.insert(ayni[-1] + 1 if zayif else 0, k)
+            sira = {x["ad"]: i for i, x in enumerate(out)}
     return out
 
 

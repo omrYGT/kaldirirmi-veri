@@ -222,6 +222,22 @@ class KarmaSurumSarti(unittest.TestCase):
             self.assertFalse([o["id"] for o in oyunlar if "karma" in o] + [g["ad"] for g in p["gpu"] if "fk" in g])
 
 
+class DusukPuanliKart(unittest.TestCase):
+    """Puanı 1'in altındaki kartın (GT 210) sayfası: bütün oyunlar listelenir, 0 FPS ve boş tablo yok"""
+
+    def test_kart_sayfasi(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = kucuk_site(d)
+            s.kartlar = [s.kart_kaydi("GT 210")]
+            self.assertEqual(s.kartlar[0]["pc"]["gpu"], 0.5)
+            s.uret(onceki_okuyucu=lambda: {})
+            for yol in (("ekran-karti", "gt-210"), ("en", "gpu", "gt-210")):
+                with open(os.path.join(d, *yol, "index.html"), encoding="utf-8") as f:
+                    sayfa = f.read()
+                self.assertIn("Battlefield", sayfa)
+                self.assertIsNone(re.search(r"(?<![\d.,])0 FPS|\bnan\b|\binf\b", sayfa, re.I))
+
+
 class AnaSayfa(unittest.TestCase):
     """Yeni ana sayfa: bölümler, motorla birebir aynı sayılar, EN metinleri, ortak görünüm."""
 

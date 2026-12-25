@@ -69,6 +69,7 @@ KENAR_DURUMLAR = [
     ("RTX 3050 Laptop 4GB", "AMD Ryzen 5 5600H", 16, 95),  # laptop kartı tipik watt'ın üstünde
     ("Iris Xe", "Intel Core i5-1235U", 8, None),           # dahili grafik (VRAM 0)
     ("RTX 5090", "AMD Ryzen 7 9800X3D", 64, None),         # çok güçlü: 999 sınırı ve işlemci tavanı
+    ("GT 210", "Intel Core 2 Duo E8400", 4, None),         # puanı 1'in altında (0,5)
 ]
 
 DART_ANA = r"""
@@ -329,6 +330,88 @@ def karsilastir(dart_sonuc, oyunlar, durum_listesi, gpu, cpu, seviye=F.seviye, e
                                f"Python {p_min}")
             sayi += 1
     return sayi, farklar
+
+
+# Uygulamanın kart tanıma (donanim_eslestir.dart) ve "Hangi kartla oynarım?" (kart_bul.dart) kodu
+DART_KART = r"""
+import 'dart:convert';
+import 'dart:io';
+
+import 'motor/donanim_eslestir.dart';
+import 'motor/fps_motoru.dart';
+import 'motor/kart_bul.dart';
+import 'motor/modeller.dart';
+
+void main(List<String> a) {
+  final p = jsonDecode(File(a[0]).readAsStringSync()) as Map<String, dynamic>;
+  List<Parca> liste(String t) => [for (final j in p[t] as List) Parca.fromJson(j as Map<String, dynamic>)];
+  final gpu = liste('gpu'), cpu = liste('cpu');
+  final eski = (p['eskiAdlar'] as Map<String, dynamic>).map((k, v) => MapEntry(k, v as String));
+  final oyunlar = [for (final j in jsonDecode(File(a[1]).readAsStringSync()) as List) Oyun.fromJson(j as Map<String, dynamic>)];
+  final adlar = (jsonDecode(File(a[2]).readAsStringSync()) as List).cast<String>();
+  final kart = gpu.firstWhere((g) => g.ad == 'GT 210'), c = cpu.firstWhere((c) => c.ad == 'AMD Ryzen 5 5600');
+  final bul = [];
+  for (final o in oyunlar) {
+    final s = kartBul(oyunlar: [o], kartlar: gpu, laptop: false, ayar: Ayar.dusuk, cozunurluk: Cozunurluk.fhd, hedef: 60,
+        cpuSec: (_) => c, ram: 8, mevcut: Pc(gpu: kart, cpu: c, ram: 8), kendiSistemi: true);
+    bul.add([o.id, s.mevcut!.enDusuk, s.mevcut!.enDusukOran.isFinite, s.mevcutYetiyor, s.yeterli?.kart.ad]);
+  }
+  File(a[3]).writeAsStringSync(jsonEncode({
+    'ad': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: eski)?.ad},
+    'puan': kart.puan, 'tekrar': enIyiGpu(['NVIDIA GeForce 210'], gpu, eskiAdlar: eski)?.ad, 'bul': bul}));
+}
+"""
+
+
+class Gt210Uygulama(unittest.TestCase):
+    """0,5 puanlı GT 210, uygulamanın kendi koduyla: okunuyor, Windows adıyla tanınıyor, "Hangi kart?" hesabı çalışıyor"""
+    TANINAN = ("NVIDIA GeForce 210", "NVIDIA GeForce 210 ", "GeForce 210", "GT 210", "NVIDIA GeForce GT 210")
+    BASKA = ("AMD Radeon R9 210", "AMD Radeon R5 210", "NVIDIA GeForce MX210", "NVIDIA GeForce 210M", "AMD Radeon 210M",
+             "NVIDIA GeForce GT 210M", "NVIDIA GeForce 2100", "NVIDIA GeForce GTX 1210", "Intel(R) UHD Graphics 210")
+
+    @classmethod
+    def setUpClass(cls):
+        dart = dart_hazir()
+        cls.oyunlar, p = _oku(os.path.join(KOK, "yayin", "oyunlar.json")), _oku(os.path.join(KOK, "yayin", "parcalar.json"))
+        cls.gpu = {g["ad"]: g for g in p["gpu"]}
+        if "GT 210" not in cls.gpu:
+            raise AssertionError("GT 210 yayin/parcalar.json'da yok")
+        cls.cpu = {c["ad"]: c for c in p["cpu"]}
+        with tempfile.TemporaryDirectory(prefix="gt210_") as d:
+            lib = os.path.join(d, "lib")
+            os.makedirs(os.path.join(lib, "motor"))
+            for ad in ("fps_motoru.dart", "modeller.dart", "donanim_eslestir.dart", "kart_bul.dart"):
+                shutil.copyfile(os.path.join(MOTOR, ad), os.path.join(lib, "motor", ad))
+            yol = [os.path.join(d, x) for x in ("p.json", "o.json", "a.json", "sonuc.json")]
+            for y, v in ((os.path.join(lib, "dil.dart"), DART_DIL), (os.path.join(lib, "ana.dart"), DART_KART),
+                         (yol[0], json.dumps(p)), (yol[1], json.dumps(cls.oyunlar)),
+                         (yol[2], json.dumps(cls.TANINAN + cls.BASKA))):
+                with open(y, "w", encoding="utf-8") as f:
+                    f.write(v)
+            r = subprocess.run([dart, "run", os.path.join(lib, "ana.dart"), *yol], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=600)
+            if r.returncode != 0:
+                raise AssertionError(f"Dart kart kodu çalışmadı (kod {r.returncode}).\n{r.stdout}\n{r.stderr}")
+            cls.sonuc = _oku(yol[3])
+
+    def test_okunur_ve_taninir(self):
+        self.assertEqual((self.sonuc["puan"], self.sonuc["tekrar"]), (0.5, "GT 210"))
+        for ad in self.TANINAN:
+            self.assertEqual(self.sonuc["ad"][ad], "GT 210", ad)
+
+    def test_baska_210_taninmaz(self):
+        for ad in self.BASKA:
+            self.assertNotEqual(self.sonuc["ad"][ad], "GT 210", ad)
+
+    def test_hangi_kart(self):
+        """Her oyunda sonuç sonlu, en az 1 FPS ve site motoruyla aynı"""
+        self.assertEqual(len(self.sonuc["bul"]), len(self.oyunlar))
+        pc = F.pc_olustur(self.gpu["GT 210"], self.cpu["AMD Ryzen 5 5600"], 8)
+        for o, (oyun_id, fps, sonlu, yetiyor, _) in zip(self.oyunlar, self.sonuc["bul"]):
+            self.assertEqual((oyun_id, sonlu), (o["id"], True))
+            self.assertGreaterEqual(fps, 1, o["ad"])
+            self.assertEqual(fps, F.tahmin(o, pc, "dusuk")[0], o["ad"])
+            self.assertEqual(yetiyor, fps >= F.rahat_esigi(F.etkin_hedef(o, 60)), o["ad"])
 
 
 class DartIleAyni(unittest.TestCase):
