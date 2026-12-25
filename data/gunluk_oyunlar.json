@@ -5131,5 +5131,46 @@
   "pop": 11.073,
   "eklenme": "2026-12-25",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2827200,
+  "ad": "MIMESIS",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "27 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 8993,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2827200/8a2a6edc97fbf23ea6941974bdf4ed9a6ab34eb4/header.jpg?t=1795077939",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or newer, 64-bit\nProcessor: Intel Core i3-8100 / AMD Ryzen 3 2200G\nMemory: 8 GB RAM\nGraphics: GTX 1050 Ti 4GB / AMD RX 570 4GB\nNetwork: Broadband Internet connection\nStorage: 4 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system. Requirements to run on 1080p resolution",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or newer, 64-bit",
+     "islemci": "Intel Core i3-8100 / AMD Ryzen 3 2200G",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 1050 Ti 4GB / AMD RX 570 4GB",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or newer, 64-bit\nProcessor: Intel Core i5-9400F / AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: GTX 1660 Super 6GB / AMD RX590 8GB\nNetwork: Broadband Internet connection\nStorage: 4 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system. Requirements to run on 1080p resolution",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or newer, 64-bit",
+     "islemci": "Intel Core i5-9400F / AMD Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GTX 1660 Super 6GB / AMD RX590 8GB",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 13.26,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
  }
 ]
