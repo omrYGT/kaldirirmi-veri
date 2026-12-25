@@ -366,7 +366,8 @@
   "GT 420": 364,
   "9500 GT": 365,
   "R5 M330": 366,
-  "GT 440": 367
+  "GT 440": 367,
+  "HD 7670M": 368
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -887,6 +888,11 @@
   "AMD Ryzen Z2 Go": 516,
   "Steam Deck APU": 517,
   "AMD Ryzen 5 7500X3D": 518,
-  "AMD 3020e": 519
+  "AMD 3020e": 519,
+  "Intel Core i5-3337U": 520,
+  "Intel Core i3-5005U": 521,
+  "AMD A8-7650K": 522,
+  "AMD Ryzen 7 170": 523,
+  "AMD Ryzen 7 7445HS": 524
  }
 }

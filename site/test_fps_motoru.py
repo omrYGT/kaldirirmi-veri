@@ -370,7 +370,7 @@ void main(List<String> a) {
     'dusur': [for (final d in dusur) [d.oran.isFinite && d.oran >= -1, d.yon.name]],
     'siralama': [for (final s in YukseltSiralamasi.values) yukseltListesi(yukselt, siralama: s).length],
     'medyan': populerMedyan(oyunlar, (o) => fps(o, kart)),
-    'x3d': cpuEslestir('AMD Ryzen 5 7500X3D 6-Core Processor', cpu, eskiAdlar: eski)?.ad,
+    'cpu': {for (final x in (p['cpuAdlari'] as List).cast<String>()) x: cpuEslestir(x, cpu, eskiAdlar: eski)?.ad},
     'ad': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: eski)?.ad},
     'once': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: elle)?.ad},
     'puan': kart.puan, 'tekrar': enIyiGpu(['NVIDIA GeForce 210'], gpu, eskiAdlar: eski)?.ad, 'bul': bul}));
@@ -386,6 +386,15 @@ class Gt210Uygulama(unittest.TestCase):
     # Veriyle düzelmez: gpuEslestir markayı atıp dahili "Radeon 840M"i birebir bulur, eskiAdlar'a hiç bakmaz. Uygulama
     # düzelince doğru sonuç ("840M") da geçer; bu ad için başka sonuç, başka kart için hiçbir hata kabul edilmez
     UYGULAMA_BEKLEYEN = {"NVIDIA GeForce 840M": "Radeon 840M"}
+
+    # Katalogdan eklenen işlemcilerin Windows'taki adı -> listedeki ad
+    ISLEMCILER = {"AMD Ryzen 5 7500X3D 6-Core Processor": "AMD Ryzen 5 7500X3D",
+                  "AMD A8-7650K Radeon R7, 10 Compute Cores 4C+6G": "AMD A8-7650K",
+                  "AMD Ryzen 7 170 w/ Radeon Graphics": "AMD Ryzen 7 170",
+                  "AMD Ryzen 7 1700 Eight-Core Processor": "AMD Ryzen 7 1700",
+                  "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics": "AMD Ryzen 7 7445HS",
+                  "Intel(R) Core(TM) i5-3337U CPU @ 1.80GHz": "Intel Core i5-3337U",
+                  "Intel(R) Core(TM) i3-5005U CPU @ 2.00GHz": "Intel Core i3-5005U"}
 
     @staticmethod
     def windows_adi(g):
@@ -403,7 +412,7 @@ class Gt210Uygulama(unittest.TestCase):
             raise AssertionError("GT 210 yayin/parcalar.json'da yok")
         cls.cpu = {c["ad"]: c for c in p["cpu"]}
         cls.laptop = [g for g in p["gpu"] if g["laptop"] and not g.get("dahili") and "laptop" not in g["ad"].lower()]
-        p = {**p, "elleEskiAdlar": parca_uret.ESKI_ADLAR}
+        p = {**p, "elleEskiAdlar": parca_uret.ESKI_ADLAR, "cpuAdlari": list(cls.ISLEMCILER)}
         butun = sorted({a for g in p["gpu"] for a in (g["ad"], cls.windows_adi(g), cls.windows_adi(g) + " Laptop GPU")}
                        | set(p["eskiAdlar"]))
         with tempfile.TemporaryDirectory(prefix="gt210_") as d:
@@ -473,7 +482,7 @@ class Gt210Uygulama(unittest.TestCase):
         self.assertGreaterEqual(self.sonuc["medyan"], 1)
 
     def test_katalogdan_eklenen_islemci_windows_adiyla_taninir(self):
-        self.assertEqual(self.sonuc["x3d"], "AMD Ryzen 5 7500X3D")
+        self.assertEqual(self.sonuc["cpu"], self.ISLEMCILER)
 
 
 class DartIleAyni(unittest.TestCase):

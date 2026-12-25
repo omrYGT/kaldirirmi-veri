@@ -155,6 +155,21 @@ class GercekVeri(unittest.TestCase):
             self.assertEqual(self.bul(tur, metin), ("kuyruk", None) if ad in onay else ("listede", ad), metin)
         self.assertFalse(onay & {"GT 210", "AMD Ryzen 5 7500X3D"})
 
+    def test_eposta_ile_istenen_alti_parca(self):
+        """26.12.2026'da onaylanan parçalar katalogdaki puanlarıyla listede, laptop kartının Windows adı eskiAdlar'da"""
+        for tur, metin, ad, puan, laptop in (
+                ("cpu", "AMD A8-7650K Radeon R7, 10 Compute Cores 4C+6G", "AMD A8-7650K", 16, False),
+                ("cpu", "AMD Ryzen 7 170 w/ Radeon Graphics", "AMD Ryzen 7 170", 81, True),
+                ("cpu", "AMD Ryzen 7 7445HS", "AMD Ryzen 7 7445HS", 81, True),
+                ("cpu", "Intel(R) Core(TM) i5-3337U CPU @ 1.80GHz", "Intel Core i5-3337U", 21, True),
+                ("cpu", "Intel(R) Core(TM) i3-5005U CPU @ 2.00GHz", "Intel Core i3-5005U", 18, True),
+                ("gpu", "AMD Radeon HD 7670M", "HD 7670M", 3.5, True)):
+            self.assertEqual(self.bul(tur, metin), ("listede", ad), metin)
+            p = next(p for p in self.parcalar[tur] if p["ad"] == ad)
+            self.assertEqual((p["puan"], p["laptop"]), (puan, laptop), ad)
+            self.assertNotIn(ad, [k["ad"] for k in self.katalog[tur]])
+        self.assertEqual(self.parcalar["eskiAdlar"]["Radeon HD 7670M"], "HD 7670M")
+
     def test_yazim_hatalari(self):
         for tur, metin, model in (("gpu", "rtx 3006", "RTX 3060"), ("gpu", "rx 58o", "RX 580"),
                                   ("cpu", "ryzn 5 5600", "AMD Ryzen 5 5600")):
