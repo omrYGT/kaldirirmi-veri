@@ -765,7 +765,7 @@ class Eslestirici:
         """Başlıktaki ortak ad (ESKI_SURUM), oyun çıkmadan yayımlanan videoda önceki sürümü mü gösteriyor?"""
         tarih, _, ortak = ESKI_SURUM.get(oyun_id, ("", None, ()))
         return (ad in ortak and (yayin or tarih)[:10] < tarih
-                and not (oyun_id == GTA5_ENHANCED and "enhanced" in normal(baslik).split()))
+                and not (oyun_id == GTA5_ENHANCED and gta5_yazan_surum(baslik) == GTA5_ENHANCED))
 
     def baska_oyun(self, baslik, oyun_id, yayin=None):
         """Başlıkta oyunun bir adı geçiyor ama video kesin olarak başka oyunun mu (çelişen numara, serinin başka
@@ -1530,6 +1530,9 @@ def video_plani(v, kanal_id, esl, olculen):
                     "cpu_ham": cpu_ham, "ram": ram, "tum": [], "uygun": [], "gruplar": [], "tahmini": 0,
                     "teknik": olcekleme_teknikleri(aciklama), **ek, "durum": "atla",
                     "neden": "ekran kartı bulunamadı (başlıkta ve açıklamada test sistemi yok)"}
+    surum_nedeni = None
+    if oyun_id in (GTA5_ENHANCED, GTA5_LEGACY):
+        oyun_id, surum_nedeni = gta5_surumu(sn["title"], aciklama, sn.get("publishedAt"), gpu)
     uygun = [b for b in tum if gonderilir(b)]
     p = {"vid": vid, "baslik": sn["title"], "sure": sure, "gpu": gpu, "oyun_id": oyun_id, "cpu": cpu,
          "cpu_ham": cpu_ham, "ram": ram, "tum": tum, "uygun": uygun, "gruplar": [], "tahmini": 0, "neden": "",
@@ -1543,6 +1546,8 @@ def video_plani(v, kanal_id, esl, olculen):
              if not var]
     if sorun:
         return {**p, "durum": "atla", "neden": "; ".join(sorun)}
+    if oyun_id == GTA5_ENHANCED and not surum_nedeni:      # ölçümü kullanılamayacak: istek harcanmaz
+        return {**p, "durum": "bitti", "neden": SURUM_BELIRSIZ}
     if not uygun:           # açıklamada bölüm listesi yok: Gemini bölümleri kendisi bulur
         return {**p, "durum": "oku", "gruplar": [None], "tahmini": sure}
     # Önceki bir çalıştırmada ölçülmüş bölümler tekrar okunmaz (yarım kalan video kaldığı yerden devam eder)
@@ -1701,7 +1706,7 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
 
 
 YANLIS_OYUN = "yanlış oyun"   # not: video başka oyunun (bkz. oyun_ram_duzelt); kayıt durur ama hiç yeniden okunmaz
-SURUM_BELIRSIZ = "sürüm belirsiz"   # not: GTA V'in hangi sürümü bilinmiyor (bkz. gta5_surum_duzelt); hiç yeniden okunmaz
+SURUM_BELIRSIZ = "sürüm belirsiz"   # not: GTA V'in hangi sürümü bilinmiyor (bkz. gta5_surumu); hiç yeniden okunmaz
 
 
 def yanlis_oyun_mu(k):
@@ -2199,8 +2204,9 @@ def cpu_video_mu(baslik):
     return bool(re.search(r"\bvs\.?\b", baslik or "", re.I))
 
 
-def cpu_bolumleri_ayir(aciklama, sure, esl, baslik="", yayin=None):
-    """CPU karşılaştırma videosundaki oyun bölümlerini çıkarır (1080p, ölçeklemesiz, FG/RT/DLSS 5 kapalı)."""
+def cpu_bolumleri_ayir(aciklama, sure, esl, baslik="", yayin=None, gpu=None):
+    """CPU karşılaştırma videosundaki oyun bölümlerini çıkarır (1080p, ölçeklemesiz, FG/RT/DLSS 5 kapalı). Sürümü
+    belirsiz GTA V bölümü (gta5_surumu; gpu: videonun kartı) alınmaz."""
     satirlar = bolum_satirlari(aciklama)
     if not satirlar:
         return []
@@ -2218,6 +2224,10 @@ def cpu_bolumleri_ayir(aciklama, sure, esl, baslik="", yayin=None):
         if son - bas < EN_KISA_BOLUM:
             continue
         oyun_id = esl.oyun_basliktan(ad, yayin)
+        if oyun_id in (GTA5_ENHANCED, GTA5_LEGACY):
+            oyun_id, surum_nedeni = gta5_surumu(ad, aciklama, yayin, gpu)
+            if not surum_nedeni:
+                continue
         if not oyun_id:
             continue
         m = ad.lower()
@@ -2253,7 +2263,7 @@ def cpu_video_plani(v, kanal_id, esl, olculen_cpu):
     gpu = esl.gpu_aciklamadan(aciklama)
     _, ram = sistem_bilgisi(aciklama)
     tum = bolum_satirlari(aciklama)
-    uygun = cpu_bolumleri_ayir(aciklama, sure, esl, baslik, sn.get("publishedAt"))
+    uygun = cpu_bolumleri_ayir(aciklama, sure, esl, baslik, sn.get("publishedAt"), gpu)
     p = {"vid": vid, "baslik": baslik, "sure": sure, "tur": "cpu", "cpular": cpular, "gpu": gpu,
          "oyun_id": None, "cpu": None, "cpu_ham": None, "ram": ram, "tum": tum, "uygun": uygun,
          "gruplar": [], "tahmini": 0, "neden": "", "teknik": set()}
@@ -2817,7 +2827,8 @@ def calistir(adet=3, sure_dk=None):
             if kanal_id in onayli and bekletme(p) != "cikis":
                 videosu_olan.update(plan_oyunlari(p))
             return p, link
-        atlanan.append(f"- atlandı: [{p['baslik'][:80]}]({link}) — {p['neden']}")
+        ad = vid if p["neden"] == SURUM_BELIRSIZ else p["baslik"][:80]      # sürüm kararında başlık loga yazılmaz
+        atlanan.append(f"- atlandı: [{ad}]({link}) — {p['neden']}")
         if p["durum"] == "bitti":
             islenen.add(vid)
             hatalar.pop(vid, None)
@@ -3568,22 +3579,39 @@ DX12_0_YOK = re.compile(r"9500 GT\b|GT[SX]? [2-7]\d\d(?!\d)|HD [2-6]\d{3}\b|HD 7
 GTA5_SURUM_YAZISI = re.compile(rf"\b(?:{'|'.join(GTA5_ADLARI)}) (?:pc )?(legacy|enhanced)\b")
 
 
-def gta5_yazan_surum(baslik, aciklama):
+def gta5_yazan_surum(baslik, aciklama=None):
     """Başlığın, o söylemiyorsa açıklamanın açıkça yazdığı GTA V sürümü ("GTA V Legacy", "GTA 5 Enhanced") ya da None.
-    Açıklama satır satır bakılır; başka videoya bağlantı veren satır ve iki sürümü birden anan açıklama sayılmaz."""
-    satirlar = [normal(s) for s in (aciklama or "").splitlines() if "http" not in s.lower()]
-    for metinler in ([normal(baslik)], satirlar):
-        surum = {s for m in metinler for s in GTA5_SURUM_YAZISI.findall(m)}
-        if len(surum) == 1:
-            return {"legacy": GTA5_LEGACY, "enhanced": GTA5_ENHANCED}[surum.pop()]
-    return None
+    Başlıkta "GTA 5 Legacy" öncedir, "Enhanced" ise herhangi bir yerde olabilir. Açıklama satır satır bakılır; başka
+    videoya bağlantı veren satır ve iki sürümü birden anan açıklama sayılmaz."""
+    b = normal(baslik)
+    if "legacy" in GTA5_SURUM_YAZISI.findall(b):
+        return GTA5_LEGACY
+    if "enhanced" in b.split():
+        return GTA5_ENHANCED
+    surum = {s for m in (aciklama or "").splitlines() if "http" not in m.lower()
+             for s in GTA5_SURUM_YAZISI.findall(normal(m))}
+    return {"legacy": GTA5_LEGACY, "enhanced": GTA5_ENHANCED}[surum.pop()] if len(surum) == 1 else None
+
+
+def gta5_surumu(baslik, aciklama, yayin, gpu):
+    """"GTA 5" videosunun sürümü: (oyun kimliği, neden). Yeni videonun planı da kayıtlı ölçümlerin düzeltmesi de
+    bununla karar verir. Sırayla: başlık / açıklama sürümü yazıyorsa o ("yazı"); video Enhanced çıkmadan yayımlandıysa
+    Legacy ("tarih"); kart Enhanced'ı açamıyorsa (DX12_0_YOK) Legacy ("kart"); hiçbiri değilse sürüm belirsizdir:
+    (Enhanced, None)."""
+    yazan = gta5_yazan_surum(baslik, aciklama)
+    if yazan:
+        return yazan, "yazı"
+    if yayin and yayin[:10] < ESKI_SURUM[GTA5_ENHANCED][0]:
+        return GTA5_LEGACY, "tarih"
+    if DX12_0_YOK.match(gpu or ""):
+        return GTA5_LEGACY, "kart"
+    return GTA5_ENHANCED, None
 
 
 def gta5_surum_duzelt(olcumler, yt):
     """Enhanced'a yazılmış GTA V ölçümlerini sürümüne ayırır (yerinde; ayar.json "gta5_surum_duzeltme" ile bir kez
-    çalışır). Sırayla: başlık / açıklama sürümü yazıyorsa o; video Enhanced çıkmadan yayımlandıysa Legacy; kart
-    Enhanced'ı açamıyorsa (DX12_0_YOK) Legacy; hiçbiri değilse kayıt Enhanced'da "kontrol" olur, notuna SURUM_BELIRSIZ
-    yazılır. Ölçüm yeniden okunmaz; başlık, açıklama ve yayın tarihi yalnız bellekte kalır. Silinmiş videoda yalnız
+    çalışır; karar: gta5_surumu). Sürümü belirsiz kayıt Enhanced'da "kontrol" olur, notuna SURUM_BELIRSIZ yazılır.
+    Ölçüm yeniden okunmaz; başlık, açıklama ve yayın tarihi yalnız bellekte kalır. Silinmiş videoda yalnız
     karta bakılır; videoların yarısından azı gelirse hiçbir kayda dokunulmaz (RuntimeError).
     Dönüş: {"legacy": {"yazı" | "tarih" | "kart": [ölçüm]}, "enhanced": [ölçüm], "belirsiz": [ölçüm], "kota": birim}."""
     birim, bilgi = yt.birim, {}
@@ -3592,20 +3620,14 @@ def gta5_surum_duzelt(olcumler, yt):
     for i in range(0, len(ids), 50):
         for v in yt.detaylar(ids[i:i + 50]):
             sn = v["snippet"]
-            bilgi[v["id"]] = gta5_yazan_surum(sn["title"], sn.get("description")), sn.get("publishedAt")
+            bilgi[v["id"]] = sn["title"], sn.get("description"), sn.get("publishedAt")
     if 2 * len(bilgi) < len(ids):
         raise RuntimeError("videoların çoğunun bilgisi alınamadı")
     s = {"legacy": {"yazı": [], "tarih": [], "kart": []}, "enhanced": [], "belirsiz": []}
     for k in kayitlar:
-        yazan, yayin = bilgi.get(k["video"], (None, None))
-        if yazan == GTA5_ENHANCED:
-            s["enhanced"].append(k)
-            continue
-        neden = ("yazı" if yazan else "tarih" if yayin and yayin[:10] < ESKI_SURUM[GTA5_ENHANCED][0] else
-                 "kart" if DX12_0_YOK.match(k.get("gpu") or "") else None)
+        k["oyun_id"], neden = gta5_surumu(*bilgi.get(k["video"], ("", None, None)), k.get("gpu"))
         if neden:
-            k["oyun_id"] = GTA5_LEGACY
-            s["legacy"][neden].append(k)
+            (s["legacy"][neden] if k["oyun_id"] == GTA5_LEGACY else s["enhanced"]).append(k)
         else:
             oyun_yuzunden_kontrol(k, SURUM_BELIRSIZ)
             s["belirsiz"].append(k)
