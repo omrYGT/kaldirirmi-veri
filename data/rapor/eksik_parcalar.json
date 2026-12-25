@@ -42,6 +42,16 @@
    "yeni": true
   },
   {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "R7 265X",
+   "sayi": 1,
+   "oyunlar": [
+    "Retail Company Simulator: Prologue"
+   ],
+   "yeni": true
+  },
+  {
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
@@ -98,11 +108,34 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "RYZEN 3 3300U",
+   "sayi": 3,
+   "oyunlar": [
+    "Brick Rigs",
+    "Asphalt Legends ",
+    "Fortnite"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-2125",
    "sayi": 2,
    "oyunlar": [
     "What Remains of Edith Finch",
     "Jujutsu Kaisen Cursed Clash"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I3-3110M",
+   "sayi": 2,
+   "oyunlar": [
+    "PITH",
+    "Asphalt Legends "
    ],
    "yeni": true
   },
@@ -340,17 +373,6 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
-   "ad": "RYZEN 3 3300U",
-   "sayi": 2,
-   "oyunlar": [
-    "Brick Rigs",
-    "Fortnite"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
    "ad": "RYZEN 9 3900XT",
    "sayi": 2,
    "oyunlar": [
@@ -386,16 +408,6 @@
    "sayi": 1,
    "oyunlar": [
     "Will To Live Online"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I3-3110M",
-   "sayi": 1,
-   "oyunlar": [
-    "PITH"
    ],
    "yeni": false
   },
@@ -910,8 +922,16 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "Any"
+  },
+  {
+   "oyun": "Garten of Banban 0",
+   "id": 3300410,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "2.5 GHz Quad-core Intel or AMD processor"
   }
  ],
- "okunamayan_toplam": 226,
+ "okunamayan_toplam": 227,
  "guven_tutarsiz": []
 }

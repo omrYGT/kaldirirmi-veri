@@ -4821,5 +4821,276 @@
   "pop": 0.0,
   "eklenme": "2026-12-25",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3300410,
+  "ad": "Garten of Banban 0",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "21 Feb, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3300410/eaae75fc0bafe1972f4a81b6825b159bb4fba96d/header.jpg?t=1750914496",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 64-bit\nGraphics: 2.5 GHz Quad-core Intel or AMD processor\nAdditional Notes: There are settings to change the graphics setting for lower end devices",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit",
+     "ekran_karti": "2.5 GHz Quad-core Intel or AMD processor"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3089150,
+  "ad": "Retail Company Simulator: Prologue",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "19 Jul, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3089150/header.jpg?t=1777366396",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit\nProcessor: Intel Core i3-6100T | AMD FX-6100\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 650 | AMD Radeon R7-250X\nStorage: 1300 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit",
+     "islemci": "Intel Core i3-6100T | AMD FX-6100",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 650 | AMD Radeon R7-250X",
+     "depolama": "1300 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit\nProcessor: Intel Core i5-4460 | AMD FX-6350\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 750 | AMD Radeon R7-265X\nStorage: 1300 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit",
+     "islemci": "Intel Core i5-4460 | AMD FX-6350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 750 | AMD Radeon R7-265X",
+     "depolama": "1300 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2232840,
+  "ad": "Garten of Banban",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "6 Jan, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2232840/2801bf370ff16d2995a1e015159837a9d3cfaa13/header.jpg?t=1784296804",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit\nProcessor: 2.5 GHz Quad-core Intel or AMD processor\nMemory: 4 GB RAM\nGraphics: DirectX 11 or 12 compatible graphics card\nVR Support: SteamVR or OculusVR via Meta Quest Link, Requires motion controls\nAdditional Notes: There are settings to change the graphics setting for lower end devices",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit",
+     "islemci": "2.5 GHz Quad-core Intel or AMD processor",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DirectX 11 or 12 compatible graphics card"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nVR Support: SteamVR or OculusVR via Meta Quest Link, Requires motion controls",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1961460,
+  "ad": "PROJECT: PLAYTIME",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Free To Play",
+   "Early Access"
+  ],
+  "cikis_tarihi": "12 Dec, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1961460/header.jpg?t=1793100831",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 1050 / Radeon RX 580\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 1050 / Radeon RX 580",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5\nMemory: 12 GB RAM\nGraphics: Nvidia GeForce RTX 2060 Super / Radeon RX 5700 XT\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5",
+     "ram": "12 GB RAM",
+     "ekran_karti": "Nvidia GeForce RTX 2060 Super / Radeon RX 5700 XT",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1815780,
+  "ad": "Asphalt Legends ",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Racing",
+   "Sports",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "2 Aug, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1815780/62d97fdca8328c041820e8dfa3cf4997d68881ab/header.jpg?t=1797347796",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or later\nProcessor: Core i3-3110M | AMD Ryzen 3 3300U or better\nMemory: 8 GB RAM\nGraphics: Intel HD Graphics 4600 | NVIDIA GeForce GT 630 | Radeon HD 6570 or better\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later",
+     "islemci": "Core i3-3110M | AMD Ryzen 3 3300U or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Intel HD Graphics 4600 | NVIDIA GeForce GT 630 | Radeon HD 6570 or better",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or later\nProcessor: Core i5-4460 | AMD Ryzen 5 3400G or better\nMemory: 12 GB RAM\nGraphics: Intel Iris | NVIDIA GeForce GT 1030 | ATI Radeon HD 5850 or better\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later",
+     "islemci": "Core i5-4460 | AMD Ryzen 5 3400G or better",
+     "ram": "12 GB RAM",
+     "ekran_karti": "Intel Iris | NVIDIA GeForce GT 1030 | ATI Radeon HD 5850 or better",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1657090,
+  "ad": "Mini Royale",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Free To Play",
+   "Early Access"
+  ],
+  "cikis_tarihi": "27 Mar, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1657090/header.jpg?t=1748336130",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Quad Core Processor (2 Ghz or more)\nMemory: 8 GB RAM\nGraphics: GTX 760 / RX 460\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: -",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Quad Core Processor (2 Ghz or more)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 760 / RX 460",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: I7 7700 / Ryzen 2600\nMemory: 16 GB RAM\nGraphics: GTX 1070 / RX 5600\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: 5.1 Stereo",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "I7 7700 / Ryzen 2600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GTX 1070 / RX 5600",
+     "directx": "Version 12",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 871720,
+  "ad": "Ultimate Custom Night",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Free To Play",
+   "Indie"
+  ],
+  "cikis_tarihi": "27 Jun, 2018",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/871720/header.jpg?t=1568143255",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Win XP, 7, 8, Vista, 10\nProcessor: 2 GHz Intel Pentium 4 or AMD Athlon or equivalent\nMemory: 2 GB RAM\nGraphics: 1 GB\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win XP, 7, 8, Vista, 10",
+     "islemci": "2 GHz Intel Pentium 4 or AMD Athlon or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "1 GB",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Win XP, 7, 8, Vista, 10\nProcessor: 2 GHz Intel Pentium 4 or AMD Athlon or equivalent\nMemory: 2 GB RAM\nGraphics: 1 GB\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win XP, 7, 8, Vista, 10",
+     "islemci": "2 GHz Intel Pentium 4 or AMD Athlon or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "1 GB",
+     "depolama": "500 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
  }
 ]
