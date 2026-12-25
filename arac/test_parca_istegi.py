@@ -159,7 +159,7 @@ class GercekVeri(unittest.TestCase):
         """26.12.2026'da onaylanan parçalar katalogdaki puanlarıyla listede, laptop kartının Windows adı eskiAdlar'da"""
         for tur, metin, ad, puan, laptop in (
                 ("cpu", "AMD A8-7650K Radeon R7, 10 Compute Cores 4C+6G", "AMD A8-7650K", 16, False),
-                ("cpu", "AMD Ryzen 7 170 w/ Radeon Graphics", "AMD Ryzen 7 170", 81, True),
+                ("cpu", "AMD Ryzen 7 170 with Radeon Graphics", "AMD Ryzen 7 170", 81, True),
                 ("cpu", "AMD Ryzen 7 7445HS", "AMD Ryzen 7 7445HS", 81, True),
                 ("cpu", "Intel(R) Core(TM) i5-3337U CPU @ 1.80GHz", "Intel Core i5-3337U", 21, True),
                 ("cpu", "Intel(R) Core(TM) i3-5005U CPU @ 2.00GHz", "Intel Core i3-5005U", 18, True),

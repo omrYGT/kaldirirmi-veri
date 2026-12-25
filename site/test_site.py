@@ -104,7 +104,7 @@ class TekOlcum(unittest.TestCase):
     def setUpClass(cls):
         cls.site = uret.Site(os.path.join(tempfile.gettempdir(), "kullanilmaz"))
         temel = next(o for o in cls.site.oyunlar if o["id"] == 1091500)
-        cls.sade = {a: v for a, v in temel.items() if a not in ("k", "guven", "kanit", "kalibrasyon", "fpsKilidi")}
+        cls.sade = {a: v for a, v in temel.items() if a not in ("k", "guven", "kanit", "kalibrasyon", "fpsKilidi", "karma")}
         cls.sade["_slug"] = "deneme"
 
     def oyun(self, n, **ek):

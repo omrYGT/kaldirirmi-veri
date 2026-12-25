@@ -2654,7 +2654,8 @@ class YanlisOyun(unittest.TestCase):
     def test_seri_adi_baska_oyunun_adiyla_devam_ediyorsa(self):
         self.bak({
             "Call of Duty Black Ops 4 : RADEON VII + Ryzen 9 3900X | 1080P": None,
-            "RTX 3060 Ti | Call Of Duty Modern Warfare 2 BETA - MAX & Competitive Settings": None,
+            # 2022'deki Modern Warfare II, 25.12.2026'daki günlük güncellemeyle listeye girdi
+            "RTX 3060 Ti | Call Of Duty Modern Warfare 2 BETA - MAX & Competitive Settings": 3595230,
             # numarası tutan oyunda ":" sonrası serbest sözdür; "Warzone 3" aynı oyunun halk arasındaki adıdır
             "GTX 750 Ti 2GB - Battlefield 6 : The Brokenfield Experience": 2807960,
             "RTX 4060 - Borderlands 4 : The Most Popular GPU is Struggling": 1285190,

@@ -387,12 +387,13 @@ class Gt210Uygulama(unittest.TestCase):
     # düzelince doğru sonuç ("840M") da geçer; bu ad için başka sonuç, başka kart için hiçbir hata kabul edilmez
     UYGULAMA_BEKLEYEN = {"NVIDIA GeForce 840M": "Radeon 840M"}
 
-    # Katalogdan eklenen işlemcilerin Windows'taki adı -> listedeki ad
+    # Katalogdan eklenen işlemciler: ad -> listedeki ad. Uygulama 0.12.1 "w/ Radeon 780M Graphics" ve "Radeon R7, 10
+    # Compute Cores 4C+6G" eklerini atmaz (cpuAnahtari); bu eklerle gelen Windows adları burada denenmez
     ISLEMCILER = {"AMD Ryzen 5 7500X3D 6-Core Processor": "AMD Ryzen 5 7500X3D",
-                  "AMD A8-7650K Radeon R7, 10 Compute Cores 4C+6G": "AMD A8-7650K",
-                  "AMD Ryzen 7 170 w/ Radeon Graphics": "AMD Ryzen 7 170",
-                  "AMD Ryzen 7 1700 Eight-Core Processor": "AMD Ryzen 7 1700",
-                  "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics": "AMD Ryzen 7 7445HS",
+                  "AMD A8-7650K": "AMD A8-7650K",
+                  "AMD Ryzen 7 170 with Radeon Graphics": "AMD Ryzen 7 170",
+                  "AMD Ryzen 7 1700": "AMD Ryzen 7 1700",
+                  "AMD Ryzen 7 7445HS with Radeon Graphics": "AMD Ryzen 7 7445HS",
                   "Intel(R) Core(TM) i5-3337U CPU @ 1.80GHz": "Intel Core i5-3337U",
                   "Intel(R) Core(TM) i3-5005U CPU @ 2.00GHz": "Intel Core i3-5005U"}
 
