@@ -220,6 +220,14 @@ class KarmaSurumSarti(unittest.TestCase):
         oyunlar, p = uret.yayin_verisi()
         if not acik:
             self.assertFalse([o["id"] for o in oyunlar if "karma" in o] + [g["ad"] for g in p["gpu"] if "fk" in g])
+        else:
+            self.assertGreater(sum("karma" in o for o in oyunlar), 100)
+            self.assertTrue(all("fk" in g for g in p["gpu"]))
+
+    def test_0_12_1_ile_site_karma_motorda(self):
+        """0.12.1 iki mağazada da yayında (2026-12-26): site bugünkü uygulama.json ile karma sayıları gösterir"""
+        with open(os.path.join(KOK, "yayin", "uygulama.json"), encoding="utf-8") as f:
+            self.assertIs(uret.karma_acik(json.load(f)), True)
 
 
 class DusukPuanliKart(unittest.TestCase):

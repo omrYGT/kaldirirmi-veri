@@ -116,7 +116,7 @@ class GercekDosyalar(unittest.TestCase):
         self.assertEqual(set(u), {"sema", "android", "windows"})
         for p in ("android", "windows"):
             self.assertEqual(u[p]["enAz"], "0.8.0")
-            self.assertGreaterEqual(S.surum_sayisi(u[p]["son"]), (0, 11, 1), "0.11.1 iki mağazada da yayında (2026-12-22)")
+            self.assertGreaterEqual(S.surum_sayisi(u[p]["son"]), (0, 12, 1), "0.12.1 iki mağazada da yayında (2026-12-26)")
         notlar = json.load(open(os.path.join(KOK, "data", "surum_notlari.json"), encoding="utf-8"))["notlar"]
         self.assertIn(S.en_yeni_surum(u), notlar, "yayındaki sürümün notu hazır olmalı")
 
@@ -171,6 +171,14 @@ class GercekDosyalar(unittest.TestCase):
             yeni = json.load(open(duy, encoding="utf-8"))["duyurular"]
         self.assertEqual(sonuclar, [{"surum": "0.11.1", "durum": x} for x in ("eklendi", "var", "var")])
         self.assertEqual(yeni, [{"id": "surum-0-11-1", "tarih": "2026-12-23", "url": "", **notlar["0.11.1"]}] + eski)
+
+    def test_0_12_1_notu(self):
+        n = json.load(open(os.path.join(KOK, "data", "surum_notlari.json"), encoding="utf-8"))["notlar"]["0.12.1"]
+        self.assertEqual(n, {
+            "baslik": "0.12.1 yayında: Yılbaşı teması ve daha doğru FPS",
+            "ozet": "FPS artık ekran kartına ve ayara göre her oyunda ayrı hesaplanıyor. Parça araması yazım hatasını da "
+                    "anlıyor; listede olmayan ekran kartını ya da işlemciyi tek dokunuşla isteyebiliyorsun. 3 Ocak'a "
+                    "kadar ana sayfada kar ve yeni yıla geri sayım var."})
 
     def test_0_10_1_duyurusu_ve_notu(self):
         d = json.load(open(os.path.join(KOK, "data", "duyurular.json"), encoding="utf-8"))["duyurular"]
