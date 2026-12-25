@@ -2565,6 +2565,29 @@ class YanlisOyun(unittest.TestCase):
             "Rainbow Six Siege : i7 10700K + RX 5700 XT | 1080p": 359550, "GTX 780 | PUBG - S12 - 1080p": 578080,
             "RTX 4060 - Fortnite 60 FPS - 1080p": -3})
 
+    def test_gta5_legacy_ve_enhanced(self):
+        """İki GTA V'in takma adları ortak: adın hemen ardından "Legacy" gelirse 271590, gelmezse 3240220"""
+        legacy = ("GTA 5 Legacy - RTX 3060", "GTA V: Legacy | GTX 1060 1080p", "GTX 1060 | GTA V (Legacy)",
+                  "Grand Theft Auto V Legacy - GTX 1060", "Grand Theft Auto 5 Legacy - GTX 1060",
+                  "GTA V Legacy vs Enhanced - RTX 3060")
+        yalin = ("GTX 480 | GTA 5 - 1080p High Settings!", "GTA V - RTX 3060", "RTX 3060 - Grand Theft Auto V",
+                 "Grand Theft Auto 5 - RTX 3060", "GTA 5 Online RTX 3060")
+        enhanced = ("GTA 5 Enhanced - RTX 3060", "GTA V Enhanced Edition | RTX 4060", "GTA 5 Enhanced vs Legacy - RTX 3060",
+                    "Grand Theft Auto V Enhanced - GTX 1060")
+        beklenen = {**dict.fromkeys(legacy, 271590), **dict.fromkeys(yalin + enhanced, 3240220),
+                    "Hogwarts Legacy - RTX 3060": 990080, "GTA 5 vs Hogwarts Legacy - RTX 3060": 990080,
+                    "Rogue Legacy 2 - GTX 1060": 1253920, "GTA 4 - GTX 1060": None, "GTA 6 - RTX 5090": None}
+        self.bak(beklenen)
+        # Listedeki sıradan bağımsız; oyun adıyla arama da aynı kurala uyar
+        gta = [{"id": 271590, "ad": "Grand Theft Auto V Legacy", "takma": ["gta 5", "gta v", "gta"]},
+               {"id": 3240220, "ad": "Grand Theft Auto V Enhanced", "takma": ["gta 5", "gta v", "gta"]}]
+        for liste in (gta, gta[::-1]):
+            e = Y.Eslestirici(liste, {"gpu": [], "cpu": []})
+            for baslik in legacy + yalin + enhanced:
+                self.assertEqual(e.oyun_basliktan(baslik), beklenen[baslik], baslik)
+            self.assertEqual([e.oyun_bul(a) for a in ("GTA 5", "GTA", "Grand Theft Auto V", "GTA V Legacy")],
+                             [3240220, 3240220, 3240220, 271590])
+
     def test_ayni_numara_iki_bicimde_yazilmis(self):
         self.bak({"GT 1030 | Battlefield V / 5 - 1080p, 900p, 720p": 1238810,
                   "RX 580 | Red Dead Redemption 2 / II - 1080p All Settings": 1174180})

@@ -608,6 +608,11 @@ YAYGIN_BELLEK = {"rtx 2060": 6, "rtx 3050": 8, "rtx 3060": 12, "rtx 4060 ti": 8,
                  "a770": 16}
 
 
+# Listede iki GTA V var ve takma adları ortak: "GTA 5" Enhanced'dır, ancak adın ardından "Legacy" gelirse Legacy'dir
+GTA5_ENHANCED, GTA5_LEGACY = 3240220, 271590
+GTA5_ADLARI = ("gta 5", "gta v", "grand theft auto 5", "grand theft auto v")
+
+
 class Eslestirici:
     def __init__(self, oyunlar, parcalar):
         self.oyun = {}
@@ -628,6 +633,11 @@ class Eslestirici:
                 if ana and ana != normal(ad) and (" " in ana or re.search(r"\d", ana)):
                     for k in dict.fromkeys((ana, roma_rakam(ana))):
                         ana_aday.setdefault(k, set()).add(o["id"])
+        if GTA5_ENHANCED in self.tam and GTA5_LEGACY in self.tam:
+            for k in (*GTA5_ADLARI, "gta"):
+                self.oyun[k] = GTA5_ENHANCED
+            for k in GTA5_ADLARI:
+                self.oyun[k + " legacy"] = GTA5_LEGACY
         # Ana ad sadece tek oyuna aitse ve başka bir oyunun tam adı değilse ("stalker" 3 oyunun ana adı: kullanılmaz)
         self.ana = {k: next(iter(v)) for k, v in ana_aday.items() if len(v) == 1 and k not in self.oyun}
         self.gpu = sorted(((_parca_normal(g["ad"]), g) for g in parcalar["gpu"]), key=lambda x: -len(x[0]))
