@@ -22,6 +22,10 @@ Uygulama en fazla 12 saatte bir `yayin/surum.json` dosyasına bakar. Sürüm num
 
 Yeni çıkan bir ekran kartı ya da işlemci `data/yeni_parcalar.json` dosyasına eklenir. Ertesi günkü iş onu hem oyun gereksinimlerinin eşleştirmesine hem de uygulamanın parça listesine (PC'm ekranı) ekler. Dosyanın başındaki açıklama alanları anlatıyor. Bilerek eklenmeyen eski ya da hatalı adlar `yoksay` listesine yazılır, raporda bir daha görünmez.
 
+Uygulamadan istenen parça da kendiliğinden eklenebilir: istek Supabase'e yazılır (`sunucu/parca_istegi.sql`), oyun istekleriyle aynı iş (`oyun_istegi.yml`) içinde `arac/parca_istegi.py` onu işler. Parça `data/parca_katalogu.json`'da kesin eşleşirse listeye geçer. Kaynakları uyuşmayan (`"onay": true`) ya da tanınmayan parça eklenmez, Supabase'de bekler; sırayı `sunucu/parca_onay_kuyrugu.sql` gösterir. Kullanıcının yazdığı metin depoya ve loglara yazılmaz. Böyle eklenen parça oyunların gereksinim puanlarını değiştirmez.
+
+Onay bekleyen bir parçayı eklemek için katalogdaki kaydı `"onay": false` yap: sonraki istekte listeye geçer. Yeni ekran kartının FPS videolarını YouTube işi arar (`data/youtube/oncelikli_kartlar.json`).
+
 İşin sonucunu görmek için **Actions** sekmesine gir. Elle çalıştırmak için de oradan **Günlük güncelleme > Run workflow**'a bas.
 
 GitHub, 60 gün boyunca hiçbir değişiklik olmayan depolarda zamanlanmış işleri durdurur. Günlük iş yeni oyun buldukça depoya yazdığı için bu normalde olmaz. Olursa Actions sekmesinden işi yeniden açman yeterli.
@@ -32,9 +36,12 @@ GitHub, 60 gün boyunca hiçbir değişiklik olmayan depolarda zamanlanmış iş
 | --- | --- |
 | `yayin/` | Uygulamanın indirdiği oyun listesi (`oyunlar.json`), parça listesi (`parcalar.json`) ve sürüm bilgisi (`surum.json`) |
 | `data/yeni_parcalar.json` | Sonradan eklenen ekran kartları ve işlemciler |
+| `data/parca_katalogu.json` | Listemizde olmayan parçalar: istenince kendiliğinden eklenir ya da onay bekler |
 | `data/cikis_duzeltme.json` | Elle doğrulanmış çıkış tarihleri; Steam'in tarihini ezer, günlük iş değiştirmez |
 | `data/rapor/eksik_parcalar.json` | Günlük işin raporu: tanınmayan parçalar ve okunamayan gereksinimler |
 | `arac/gunluk.py` | Günlük iş |
+| `arac/oyun_istegi.py`, `arac/parca_istegi.py` | Uygulamadan gelen oyun ve parça istekleri |
+| `arac/youtube_fps.py` | YouTube videolarından FPS ölçümü |
 | `motor/uygulama_verisi.py` | Oyun listelerini birleştirir, uygulamanın okuduğu listeyi üretir (`--cikti klasör`) |
 | `motor/parcalar.py`, `motor/parca_uret.py` | Gereksinimlerdeki donanım adlarını eşleştirir, parça listesini üretir |
 | `motor/olcekleme_eslestir.py` | DLSS / FSR / XeSS destek listelerini oyunlarla eşleştirir |

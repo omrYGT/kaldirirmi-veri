@@ -3,6 +3,8 @@
  "gpu": [
   {"ad": "GT 210", "marka": "NVIDIA", "puan": 0.5, "vram": 1, "laptop": false, "eslesme": ["GEFORCE 210", "GT 210"], "kaynak": "TechPowerUp göreli performans (HD 5450 bu kartın yaklaşık 2 katı, bizde 1 puan)", "eklenme": "2026-12-25"}
  ],
- "cpu": [],
+ "cpu": [
+  {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true}
+ ],
  "yoksay": ["RTX 200"]
 }

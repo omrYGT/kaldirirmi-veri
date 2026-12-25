@@ -133,8 +133,16 @@ ESKI_ADLAR = {
 }
 
 
+def eski_adlar():
+    """Uygulamaya giden "eskiAdlar": ESKI_ADLAR + yeni parçaların "diger_adlar"ı (Windows'un bildirdiği ad; ör. laptop
+    kartı "AMD Radeon R5 M330": adında "Laptop" geçmediği için uygulama onu buradan bulur)."""
+    y = yeni_parcalar()
+    return {**ESKI_ADLAR, **{d if d != p["ad"] else f"{p['marka']} {d}": p["ad"]
+                             for t in ("gpu", "cpu") for p in y.get(t, []) for d in p.get("diger_adlar", [])}}
+
+
 def yeni_parcalar():
-    """data/yeni_parcalar.json (haftalık kontrolün ya da elle eklenen parçalar). Yoksa boş."""
+    """data/yeni_parcalar.json (haftalık kontrolün, elle ya da parça isteğiyle eklenenler). Yoksa boş."""
     yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "yeni_parcalar.json")
     if not os.path.exists(yol):
         return {"gpu": [], "cpu": []}
@@ -163,11 +171,16 @@ def _yenileri_ekle(out, kayitlar, gpu):
             out[sira[k["ad"]]].update(k)
         else:
             # Yeniler listenin başına (en güncel parçalar üstte); markasının en zayıfı olan eski parça (ör. GT 210) o
-            # markanın aynı türdeki parçalarının sonuna
+            # markanın aynı türdeki parçalarının sonuna. Parça isteğiyle katalogdan gelen (çoğu eski) parça, aynı türde
+            # ondan zayıf olmayan son parçanın arkasına
             ayni = [i for i, x in enumerate(out) if (x["marka"], x["laptop"]) == (k["marka"], k["laptop"])
-                    and not x.get("dahili")]
-            zayif = ayni and k["puan"] < min(out[i]["puan"] for i in ayni)
-            out.insert(ayni[-1] + 1 if zayif else 0, k)
+                    and bool(x.get("dahili")) == bool(p.get("katalog") and k.get("dahili"))]
+            if p.get("katalog") and ayni:
+                guclu = [i for i in ayni if out[i]["puan"] >= k["puan"]]
+                yer = guclu[-1] + 1 if guclu else ayni[0]
+            else:
+                yer = ayni[-1] + 1 if ayni and k["puan"] < min(out[i]["puan"] for i in ayni) else 0
+            out.insert(yer, k)
             sira = {x["ad"]: i for i, x in enumerate(out)}
     return out
 
@@ -488,18 +501,19 @@ def yaz(klasor=None, no_yol=None):
         adlar = [x["ad"] for x in liste]
         tekrar = {a for a in adlar if adlar.count(a) > 1}
         assert not tekrar, f"Tekrarlanan {tur}: {tekrar}"
-    gadlar = {x["ad"] for x in g}
-    assert all(v in gadlar for v in ESKI_ADLAR.values()), [v for v in ESKI_ADLAR.values() if v not in gadlar]
+    eski = eski_adlar()
+    adlar = {x["ad"] for x in g + c}
+    assert all(v in adlar for v in eski.values()), [v for v in eski.values() if v not in adlar]
     klasor = klasor or os.path.join(os.path.dirname(__file__), "..", "flutter", "assets", "data")
     os.makedirs(klasor, exist_ok=True)
     hedef = os.path.join(klasor, "parcalar.json")
     dlss5_ekle(g)
     fk_ekle(g, topluluk_kalibrasyon.karma_oku()["kart"])
-    yeni_no = parca_no.numarala(g, c, ESKI_ADLAR, no_yol or parca_no.DOSYA)
+    yeni_no = parca_no.numarala(g, c, eski, no_yol or parca_no.DOSYA)
     if yeni_no:
         print(f"{yeni_no} parçaya yeni kalıcı numara verildi")
     with open(hedef, "w", encoding="utf-8") as f:
-        veri = {"gpu": g, "cpu": c, "eskiAdlar": ESKI_ADLAR}
+        veri = {"gpu": g, "cpu": c, "eskiAdlar": eski}
         ref = referans_sistem({x["ad"] for x in c})
         if ref:
             veri["referans"] = ref  # uygulama 0.10.0+ (eski sürümler bu alanı yok sayar)

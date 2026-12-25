@@ -332,7 +332,8 @@ def karsilastir(dart_sonuc, oyunlar, durum_listesi, gpu, cpu, seviye=F.seviye, e
     return sayi, farklar
 
 
-# Uygulamanın kart tanıma (donanim_eslestir.dart) ve "Hangi kartla oynarım?" (kart_bul.dart) kodu
+# Uygulamanın kart tanıma (donanim_eslestir.dart), "Hangi kartla oynarım?" (kart_bul.dart) ve Yükselt
+# (yukseltme_listesi.dart) kodu
 DART_KART = r"""
 import 'dart:convert';
 import 'dart:io';
@@ -341,6 +342,7 @@ import 'motor/donanim_eslestir.dart';
 import 'motor/fps_motoru.dart';
 import 'motor/kart_bul.dart';
 import 'motor/modeller.dart';
+import 'motor/yukseltme_listesi.dart';
 
 void main(List<String> a) {
   final p = jsonDecode(File(a[0]).readAsStringSync()) as Map<String, dynamic>;
@@ -356,7 +358,17 @@ void main(List<String> a) {
         cpuSec: (_) => c, ram: 8, mevcut: Pc(gpu: kart, cpu: c, ram: 8), kendiSistemi: true);
     bul.add([o.id, s.mevcut!.enDusuk, s.mevcut!.enDusukOran.isFinite, s.mevcutYetiyor, s.yeterli?.kart.ad]);
   }
+  // Yükselt: GT 210 -> daha güçlü kart ve tersi; üç sıralama ve özet
+  int fps(Oyun o, Parca g) => FpsMotoru.tahmin(o, Pc(gpu: g, cpu: c, ram: 8), ayar: Ayar.dusuk).fps;
+  final yeni = gpu.firstWhere((g) => g.ad == 'GTX 1650');
+  final yukselt = [for (final o in oyunlar) FpsDegisimi(o, fps(o, kart), fps(o, yeni))];
+  final dusur = [for (final d in yukselt) FpsDegisimi(d.oyun, d.sonra, d.once)];
   File(a[3]).writeAsStringSync(jsonEncode({
+    'yukselt': [for (final d in yukselt) [d.once, d.sonra, d.oran.isFinite, d.yon.name]],
+    'dusur': [for (final d in dusur) [d.oran.isFinite && d.oran >= -1, d.yon.name]],
+    'siralama': [for (final s in YukseltSiralamasi.values) yukseltListesi(yukselt, siralama: s).length],
+    'medyan': populerMedyan(oyunlar, (o) => fps(o, kart)),
+    'x3d': cpuEslestir('AMD Ryzen 5 7500X3D 6-Core Processor', cpu, eskiAdlar: eski)?.ad,
     'ad': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: eski)?.ad},
     'puan': kart.puan, 'tekrar': enIyiGpu(['NVIDIA GeForce 210'], gpu, eskiAdlar: eski)?.ad, 'bul': bul}));
 }
@@ -380,7 +392,7 @@ class Gt210Uygulama(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="gt210_") as d:
             lib = os.path.join(d, "lib")
             os.makedirs(os.path.join(lib, "motor"))
-            for ad in ("fps_motoru.dart", "modeller.dart", "donanim_eslestir.dart", "kart_bul.dart"):
+            for ad in ("fps_motoru.dart", "modeller.dart", "donanim_eslestir.dart", "kart_bul.dart", "yukseltme_listesi.dart"):
                 shutil.copyfile(os.path.join(MOTOR, ad), os.path.join(lib, "motor", ad))
             yol = [os.path.join(d, x) for x in ("p.json", "o.json", "a.json", "sonuc.json")]
             for y, v in ((os.path.join(lib, "dil.dart"), DART_DIL), (os.path.join(lib, "ana.dart"), DART_KART),
@@ -412,6 +424,19 @@ class Gt210Uygulama(unittest.TestCase):
             self.assertGreaterEqual(fps, 1, o["ad"])
             self.assertEqual(fps, F.tahmin(o, pc, "dusuk")[0], o["ad"])
             self.assertEqual(yetiyor, fps >= F.rahat_esigi(F.etkin_hedef(o, 60)), o["ad"])
+
+    def test_yukselt(self):
+        """Yükselt: 0 FPS'ten başlayan ("sonsuz artış") satır yok, daha güçlü kartta hiçbir oyun düşmüyor"""
+        self.assertEqual(self.sonuc["siralama"], [len(self.oyunlar)] * 3)
+        for o, (once, sonra, sonlu, yon), (geri_sonlu, geri) in zip(self.oyunlar, self.sonuc["yukselt"], self.sonuc["dusur"]):
+            self.assertGreaterEqual(once, 1, o["ad"])
+            self.assertGreaterEqual(sonra, once, o["ad"])
+            self.assertTrue(sonlu and geri_sonlu, o["ad"])
+            self.assertIn((yon, geri), (("artis", "dusus"), ("notr", "notr")), o["ad"])
+        self.assertGreaterEqual(self.sonuc["medyan"], 1)
+
+    def test_katalogdan_eklenen_islemci_windows_adiyla_taninir(self):
+        self.assertEqual(self.sonuc["x3d"], "AMD Ryzen 5 7500X3D")
 
 
 class DartIleAyni(unittest.TestCase):

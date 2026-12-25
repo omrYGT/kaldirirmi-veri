@@ -5,8 +5,6 @@ PUANLAR: Göreli oyun performansı. Ekran kartında masaüstü RTX 3060 = 100,
 işlemcide Ryzen 5 5600 = 100. Değerler, bağımsız testlerin genel eğilimine
 göre elle verilmiş YAKLAŞIK değerlerdir; kullanıcı FPS verisiyle düzeltilecek.
 """
-import json
-import os
 import re
 
 # Eşleştirme sırasında tanınmayan ya da formülle tahmin edilen parça adları: [(tür, durum, ad)].
@@ -170,8 +168,11 @@ def _uygulama_tablosunu_ekle():
         import parca_uret
     except ImportError:
         return
+    istekle = {c["ad"] for c in parca_uret.yeni_parcalar().get("cpu", []) if c.get("katalog")}   # bkz. _yeni_parcalari_ekle
     for c in parca_uret.cpular():
         ad = c["ad"]
+        if ad in istekle:
+            continue
         if ad.startswith("Intel Core i"):
             CPU[ad.replace("Intel Core ", "").upper()] = c["puan"]
         elif ad.startswith("Intel Core Ultra"):
@@ -194,12 +195,14 @@ _uygulama_tablosunu_ekle()
 
 def _yeni_parcalari_ekle():
     """data/yeni_parcalar.json: sonradan eklenen parçalar (haftalık kontrol ya da elle).
-    Her parçanın "eslesme" listesi, gereksinim metinlerinde nasıl geçtiğidir (büyük harfle, ör. "RTX 5050")."""
-    yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "yeni_parcalar.json")
-    if not os.path.exists(yol):
+    Her parçanın "eslesme" listesi, gereksinim metinlerinde nasıl geçtiğidir (büyük harfle, ör. "RTX 5050").
+    Parça isteğiyle kendiliğinden eklenenler ("katalog": true) burada kullanılmaz: tek bir istek, o parçayı gereksiniminde
+    anan oyunların tahminini herkes için değiştirmesin."""
+    try:
+        from parca_uret import yeni_parcalar
+    except ImportError:
         return
-    with open(yol, encoding="utf-8") as f:
-        veri = json.load(f)
+    veri = {t: [p for p in liste if not p.get("katalog")] for t, liste in yeni_parcalar().items() if t in ("gpu", "cpu")}
     for g in veri.get("gpu", []):
         for e in g.get("eslesme") or [g["ad"].upper()]:
             GPU[e.upper()] = (g["puan"], g.get("vram", 0))

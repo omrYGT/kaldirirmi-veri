@@ -3,6 +3,7 @@
 # bunu workflow_dispatch API'siyle tetikler (token'da sadece "Actions: write" yeter); en fazla 30 dakikada bir.
 # repository_dispatch ("oyun_istegi") ile de çalışır. Elle de çalıştırılabilir: Actions > "Oyun istekleri" > Run workflow.
 # Sadece bekleyen istekleri Steam'de arar, bulunanları ekler, yayin/oyunlar.json + surum.json'u yeniler (arac/oyun_istegi.py).
+# Parça (ekran kartı / işlemci) istekleri aynı sırada, ayrı adımda işlenir (arac/parca_istegi.py).
 # Haberler, kalibrasyon, Steam ek bilgisi gibi uzun adımlar günlük işte kalır.
 # Günlük işle aynı concurrency grubundadır: ikisi aynı anda çalışıp aynı dosyaları yazmaz, biri diğerini bekler.
 name: Oyun istekleri
@@ -39,7 +40,17 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: python arac/oyun_istegi.py
 
+      # Ayrı adım: oyun adımı hata verse de çalışır; bu adımın hatası da oyunların kaydedilmesini durdurmaz.
+      # Kullanıcının yazdığı metin loga ve dosyalara yazılmaz (arac/parca_istegi.py).
+      - name: Parça isteklerini işle
+        if: ${{ !cancelled() }}
+        env:
+          SUPABASE_URL: https://esripzpafrwdqnhotfaq.supabase.co
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python arac/parca_istegi.py
+
       - name: Değişiklik varsa kaydet
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
