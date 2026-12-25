@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 1,
+  "sayi": 8,
   "tarih": "2026-12-25"
  },
  "oyunlar": {
@@ -2242,6 +2242,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "1657090": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Mini Royale",
+   "tarih": "2026-12-25"
+  },
   "1657630": {
    "bulundu": true,
    "motor": "Unity",
@@ -2514,6 +2520,12 @@
    "sayfa": "Nine Sols",
    "tarih": "2026-12-07"
   },
+  "1815780": {
+   "bulundu": true,
+   "motor": "Jet Engine",
+   "sayfa": "Asphalt Legends",
+   "tarih": "2026-12-25"
+  },
   "1817070": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -2767,6 +2779,10 @@
    ],
    "sayfa": "Kena: Bridge of Spirits",
    "tarih": "2026-12-07"
+  },
+  "1961460": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
   },
   "1962700": {
    "bulundu": true,
@@ -3530,6 +3546,12 @@
   "22320": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "2232840": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Garten of Banban",
+   "tarih": "2026-12-25"
   },
   "22330": {
    "bulundu": false,
@@ -5307,6 +5329,10 @@
    "sayfa": "Mortal Kombat X",
    "tarih": "2026-12-07"
   },
+  "3089150": {
+   "bulundu": false,
+   "tarih": "2026-12-25"
+  },
   "3097560": {
    "bulundu": true,
    "motor": "Unity",
@@ -5609,6 +5635,12 @@
    "motor": "Unity",
    "sayfa": "Children of Morta",
    "tarih": "2026-12-07"
+  },
+  "3300410": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Garten of Banban 0",
+   "tarih": "2026-12-25"
   },
   "330830": {
    "bulundu": true,
@@ -10183,6 +10215,12 @@
   "870780": {
    "bulundu": false,
    "tarih": "2026-12-08"
+  },
+  "871720": {
+   "bulundu": true,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Ultimate Custom Night",
+   "tarih": "2026-12-25"
   },
   "873270": {
    "bulundu": true,
