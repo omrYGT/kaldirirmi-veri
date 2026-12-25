@@ -86,6 +86,8 @@ OLCUM = {
  "Metro Exodus": (None, 63, 46, 37),
  "Far Cry® 5": (None, 72, 67, 63),
  "Dota 2": (None, 128, 120, 112),
- "Grand Theft Auto V": (None, 160, 114, 60),
+ # Notebookcheck'te "GTA V 2015": eski oyun (Legacy, 271590), Enhanced değil. Orta (160) 1366x768'de ölçüldüğü için
+ # alınmaz; Yüksek 2x, Ultra 4x MSAA iledir. Legacy'ye göre k = 0,33, alt sınır 0,35 yazılır (data/oyun_katsayilari.json).
+ "Grand Theft Auto V": (None, None, 114, 60),
  "DOOM Eternal": (None, 133, 107, None),
 }

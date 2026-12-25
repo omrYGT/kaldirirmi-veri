@@ -825,5 +825,17 @@ class Karma(unittest.TestCase):
                 self.assertEqual(TK.karma_oku(yol), bos, icerik)
 
 
+class ElleOlcumSurumu(unittest.TestCase):
+    def test_gta5_elle_olcumu_legacy_nin(self):
+        """Notebookcheck'in "GTA V 2015" ölçümü Enhanced'dan (4 Mart 2025) önceki oyunundur: 3240220'ye yazılmaz."""
+        with open(TK.ELLE, encoding="utf-8") as f:
+            elle = json.load(f)
+        with open(os.path.join(TK.KOK, "kalibrasyon", "eslesme.json"), encoding="utf-8") as f:
+            eslesme = json.load(f)
+        self.assertEqual(eslesme["Grand Theft Auto V"], 271590)
+        self.assertIn("271590", elle)
+        self.assertNotIn("3240220", elle)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
