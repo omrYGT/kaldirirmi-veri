@@ -1,7 +1,7 @@
 {
  "aciklama": "Parça istekleri (arac/parca_istegi.py). arama_bulamadi: parça listede olduğu halde istenmiş (son 30 gün, kişi sayısı). Yalnız bizim parça adlarımız ve sayılar; kullanıcı metni yazılmaz.",
  "arama_bulamadi": [],
- "kuyrukta": 0,
+ "kuyrukta": 1,
  "eklenen": [
   {
    "tur": "gpu",
