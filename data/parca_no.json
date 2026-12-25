@@ -362,7 +362,10 @@
   "HD 4000": 360,
   "HD 3000": 361,
   "HD 2500": 362,
-  "GT 210": 363
+  "GT 210": 363,
+  "GT 420": 364,
+  "9500 GT": 365,
+  "R5 M330": 366
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -882,6 +885,7 @@
   "AMD Ryzen Z1": 515,
   "AMD Ryzen Z2 Go": 516,
   "Steam Deck APU": 517,
-  "AMD Ryzen 5 7500X3D": 518
+  "AMD Ryzen 5 7500X3D": 518,
+  "AMD 3020e": 519
  }
 }

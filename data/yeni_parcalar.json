@@ -1,10 +1,14 @@
 {
  "aciklama": "Sonradan eklenen parçalar. Haftalık kontrol (ya da elle düzenleme) buraya ekler; motor/parcalar.py gereksinim eşleştirmesinde, motor/parca_uret.py uygulamanın parça listesinde kullanır. gpu kaydı: ad, marka (NVIDIA/AMD/Intel), puan (masaüstü RTX 3060 = 100), vram (GB), laptop, watt (laptop ise tipik watt), eslesme (gereksinim metinlerinde geçen adlar, BÜYÜK HARFLE, ör. RTX 5050), kaynak, eklenme. cpu kaydı: ad (Intel Core ... / AMD Ryzen ...), marka, puan (Ryzen 5 5600 = 100), laptop, eslesme (ör. RYZEN 5 9600X, I5-14400F, ULTRA 5 245K), kaynak, eklenme. Aynı adda parça zaten varsa puanı güncellenir. yoksay: incelenip bilerek eklenmeyen adlar (raporda görünmez).",
  "gpu": [
-  {"ad": "GT 210", "marka": "NVIDIA", "puan": 0.5, "vram": 1, "laptop": false, "eslesme": ["GEFORCE 210", "GT 210"], "kaynak": "TechPowerUp göreli performans (HD 5450 bu kartın yaklaşık 2 katı, bizde 1 puan)", "eklenme": "2026-12-25"}
+  {"ad": "GT 210", "marka": "NVIDIA", "puan": 0.5, "vram": 1, "laptop": false, "eslesme": ["GEFORCE 210", "GT 210"], "kaynak": "TechPowerUp göreli performans (HD 5450 bu kartın yaklaşık 2 katı, bizde 1 puan)", "eklenme": "2026-12-25"},
+  {"ad": "GT 420", "marka": "NVIDIA", "puan": 2.5, "vram": 1, "laptop": false, "eslesme": ["GT 420"], "kaynak": "Parça kataloğu: Wikipedia (hız, çekirdek, bellek) 3.1, PassMark G3D (424) 2.3, TechPowerUp göreli performans (GT 630'un %43'ü, GT 640'ın %32'si) 2.2 (kıyas: GT 630, GT 730 4GB, GT 730 2GB)", "eklenme": "2026-12-25", "katalog": true},
+  {"ad": "9500 GT", "marka": "NVIDIA", "puan": 1.0, "vram": 0.5, "laptop": false, "eslesme": ["9500 GT"], "kaynak": "Parça kataloğu: Technical City 1.5, PassMark G3D (172) 0.6 (kıyas: HD 6450, R5 230, HD 3000)", "eklenme": "2026-12-25", "katalog": true},
+  {"ad": "R5 M330", "marka": "AMD", "puan": 3.5, "vram": 4, "laptop": true, "watt": 18, "diger_adlar": ["Radeon R5 M330"], "eslesme": ["R5 M330"], "kaynak": "Parça kataloğu: Technical City 4.1, Notebookcheck 2.7, PassMark G3D (596) 3.3 (kıyas: HD 6570, HD 6670, R7 240)", "eklenme": "2026-12-25", "katalog": true}
  ],
  "cpu": [
-  {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true}
+  {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true},
+  {"ad": "AMD 3020e", "marka": "AMD", "puan": 19, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 15, PassMark CPU (tek çekirdek 1400, toplam 2420) 19 (kıyas: Celeron G4900, Celeron G5905, Pentium G4400)", "eklenme": "2026-12-25", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

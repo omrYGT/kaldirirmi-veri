@@ -247,6 +247,34 @@ class ListeyeEkleme(unittest.TestCase):
                 P._yeni_parcalari_ekle()
                 self.assertEqual((P.CPU["I5-750"], P.GPU["GT 440"]), beklenen)
 
+    def test_eski_adlar_oyun_gereksinimlerini_etkilemez(self):
+        """Uygulama için üretilen Windows adları gereksinim eşleştirmesine hiç girmez"""
+        import parca_uret
+        import parcalar as P
+        with mock.patch.dict(P.CPU), mock.patch.dict(P.GPU), \
+                mock.patch.object(parca_uret, "eski_adlar", side_effect=AssertionError("eskiAdlar okundu")):
+            once = dict(P.GPU), dict(P.CPU)
+            P._uygulama_tablosunu_ekle()
+            P._yeni_parcalari_ekle()
+            self.assertEqual((P.GPU, P.CPU), once)
+        for ad in oku("yayin", "parcalar.json")["eskiAdlar"]:
+            if ad.startswith(("NVIDIA ", "AMD ", "Intel(R) ")):
+                self.assertNotIn(ad.upper(), P.GPU)
+
+    def test_laptop_kartinin_windows_adi_uretilir(self):
+        g = [gpu("MX450", 20, laptop=True), gpu("RX 6600M", 80, marka="AMD", laptop=True),
+             gpu("Arc A370M", 30, marka="Intel", laptop=True), gpu("Radeon 625", 4, marka="AMD", laptop=True),
+             gpu("GTX 960M 4GB", 20, laptop=True), gpu("GTX 960M 2GB", 19, laptop=True),
+             gpu("GTX 555M 3GB", 7, laptop=True), {**gpu("GTX 555M 1GB", 6, laptop=True), "yaygin": True},
+             gpu("RTX 4060 Laptop", 100, laptop=True), gpu("GTX 1650", 37), gpu("Radeon 840M", 20, marka="AMD", dahili=True)]
+        with mock.patch.object(G.parca_uret, "yeni_parcalar", return_value={"gpu": [], "cpu": []}):
+            eski = G.parca_uret.eski_adlar(g)
+        self.assertEqual({a: b for a, b in eski.items() if a not in G.parca_uret.ESKI_ADLAR},
+                         {"NVIDIA GeForce MX450": "MX450", "AMD Radeon RX 6600M": "RX 6600M",
+                          "Intel(R) Arc(TM) A370M Graphics": "Arc A370M", "AMD Radeon 625": "Radeon 625",
+                          "NVIDIA GeForce GTX 555M": "GTX 555M 1GB"})
+        self.assertEqual(eski["GTX 960M"], "GTX 960M 2GB")
+
     def test_windows_adi_eski_adlara_girer(self):
         """Laptop kartının Windows adında "Laptop" geçmez; uygulama onu eskiAdlar üzerinden bulur"""
         yeni = {"gpu": [gpu("GT 210", 0.5), gpu("R5 M330", 3, laptop=True, marka="AMD", watt=18, diger_adlar=["Radeon R5 M330"], eslesme=[]),

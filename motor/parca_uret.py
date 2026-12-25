@@ -133,12 +133,30 @@ ESKI_ADLAR = {
 }
 
 
-def eski_adlar():
-    """Uygulamaya giden "eskiAdlar": ESKI_ADLAR + yeni parçaların "diger_adlar"ı (Windows'un bildirdiği ad; ör. laptop
-    kartı "AMD Radeon R5 M330": adında "Laptop" geçmediği için uygulama onu buradan bulur)."""
+def _windows_adi(g):
+    """Windows'un bildirdiği ad: "NVIDIA GeForce MX450", "AMD Radeon RX 6600M", "Intel(R) Arc(TM) A370M Graphics".
+    Bellek sürümü ("2GB") adda geçmez."""
+    ad = re.sub(r" [\d.]+GB$", "", g["ad"])
+    if g["marka"] == "Intel":
+        return f"Intel(R) {ad.replace('Arc ', 'Arc(TM) ')} Graphics"
+    return f"NVIDIA GeForce {ad}" if g["marka"] == "NVIDIA" else f"AMD Radeon {ad.removeprefix('Radeon ')}"
+
+
+def eski_adlar(gpular):
+    """Uygulamaya giden "eskiAdlar": ESKI_ADLAR + yeni parçaların "diger_adlar"ı + adında "Laptop" geçmeyen laptop
+    kartlarının Windows adı. Uygulama "Laptop" yazmayan adı masaüstü sayar; bu kartları yalnız buradan bulur."""
     y = yeni_parcalar()
-    return {**ESKI_ADLAR, **{d if d != p["ad"] else f"{p['marka']} {d}": p["ad"]
+    eski = {**ESKI_ADLAR, **{d if d != p["ad"] else f"{p['marka']} {d}": p["ad"]
                              for t in ("gpu", "cpu") for p in y.get(t, []) for d in p.get("diger_adlar", [])}}
+    surumler = {}
+    for g in gpular:
+        if g["laptop"] and not g.get("dahili") and "laptop" not in g["ad"].lower():
+            surumler.setdefault(_windows_adi(g), []).append(g)
+    hedefler = set(eski.values())
+    for ad, l in surumler.items():
+        if not hedefler & {g["ad"] for g in l}:      # elle ya da "diger_adlar" ile zaten bağlı
+            eski[ad] = next((g for g in l if g.get("yaygin")), l[0])["ad"]
+    return eski
 
 
 def yeni_parcalar():
@@ -501,7 +519,7 @@ def yaz(klasor=None, no_yol=None):
         adlar = [x["ad"] for x in liste]
         tekrar = {a for a in adlar if adlar.count(a) > 1}
         assert not tekrar, f"Tekrarlanan {tur}: {tekrar}"
-    eski = eski_adlar()
+    eski = eski_adlar(g)
     adlar = {x["ad"] for x in g + c}
     assert all(v in adlar for v in eski.values()), [v for v in eski.values() if v not in adlar]
     klasor = klasor or os.path.join(os.path.dirname(__file__), "..", "flutter", "assets", "data")

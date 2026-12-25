@@ -38,6 +38,7 @@ kalibrasyon testi her yerde çalışır.
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -349,6 +350,7 @@ void main(List<String> a) {
   List<Parca> liste(String t) => [for (final j in p[t] as List) Parca.fromJson(j as Map<String, dynamic>)];
   final gpu = liste('gpu'), cpu = liste('cpu');
   final eski = (p['eskiAdlar'] as Map<String, dynamic>).map((k, v) => MapEntry(k, v as String));
+  final elle = (p['elleEskiAdlar'] as Map<String, dynamic>).map((k, v) => MapEntry(k, v as String));
   final oyunlar = [for (final j in jsonDecode(File(a[1]).readAsStringSync()) as List) Oyun.fromJson(j as Map<String, dynamic>)];
   final adlar = (jsonDecode(File(a[2]).readAsStringSync()) as List).cast<String>();
   final kart = gpu.firstWhere((g) => g.ad == 'GT 210'), c = cpu.firstWhere((c) => c.ad == 'AMD Ryzen 5 5600');
@@ -370,6 +372,7 @@ void main(List<String> a) {
     'medyan': populerMedyan(oyunlar, (o) => fps(o, kart)),
     'x3d': cpuEslestir('AMD Ryzen 5 7500X3D 6-Core Processor', cpu, eskiAdlar: eski)?.ad,
     'ad': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: eski)?.ad},
+    'once': {for (final x in adlar) x: gpuEslestir(x, gpu, eskiAdlar: elle)?.ad},
     'puan': kart.puan, 'tekrar': enIyiGpu(['NVIDIA GeForce 210'], gpu, eskiAdlar: eski)?.ad, 'bul': bul}));
 }
 """
@@ -380,7 +383,16 @@ class Gt210Uygulama(unittest.TestCase):
     TANINAN = ("NVIDIA GeForce 210", "NVIDIA GeForce 210 ", "GeForce 210", "GT 210", "NVIDIA GeForce GT 210")
     BASKA = ("AMD Radeon R9 210", "AMD Radeon R5 210", "NVIDIA GeForce MX210", "NVIDIA GeForce 210M", "AMD Radeon 210M",
              "NVIDIA GeForce GT 210M", "NVIDIA GeForce 2100", "NVIDIA GeForce GTX 1210", "Intel(R) UHD Graphics 210")
+    # Veriyle düzelmez: gpuEslestir markayı atıp dahili "Radeon 840M"i birebir bulur, eskiAdlar'a hiç bakmaz
+    UYGULAMA_BEKLEYEN = {"NVIDIA GeForce 840M": "Radeon 840M"}
 
+    @staticmethod
+    def windows_adi(g):
+        """Windows'un bildirdiği ad: marka eklenir, bellek ("2GB") yazılmaz"""
+        ad = re.sub(r" [\d.]+GB$", "", g["ad"])
+        if g["marka"] == "Intel":
+            return "Intel(R) " + ad.replace("Arc ", "Arc(TM) ") + " Graphics"
+        return {"NVIDIA": "NVIDIA GeForce ", "AMD": "AMD Radeon "}[g["marka"]] + re.sub("^Radeon ", "", ad)
     @classmethod
     def setUpClass(cls):
         dart = dart_hazir()
@@ -389,6 +401,10 @@ class Gt210Uygulama(unittest.TestCase):
         if "GT 210" not in cls.gpu:
             raise AssertionError("GT 210 yayin/parcalar.json'da yok")
         cls.cpu = {c["ad"]: c for c in p["cpu"]}
+        cls.laptop = [g for g in p["gpu"] if g["laptop"] and not g.get("dahili") and "laptop" not in g["ad"].lower()]
+        p = {**p, "elleEskiAdlar": parca_uret.ESKI_ADLAR}
+        butun = sorted({a for g in p["gpu"] for a in (g["ad"], cls.windows_adi(g), cls.windows_adi(g) + " Laptop GPU")}
+                       | set(p["eskiAdlar"]))
         with tempfile.TemporaryDirectory(prefix="gt210_") as d:
             lib = os.path.join(d, "lib")
             os.makedirs(os.path.join(lib, "motor"))
@@ -397,7 +413,7 @@ class Gt210Uygulama(unittest.TestCase):
             yol = [os.path.join(d, x) for x in ("p.json", "o.json", "a.json", "sonuc.json")]
             for y, v in ((os.path.join(lib, "dil.dart"), DART_DIL), (os.path.join(lib, "ana.dart"), DART_KART),
                          (yol[0], json.dumps(p)), (yol[1], json.dumps(cls.oyunlar)),
-                         (yol[2], json.dumps(cls.TANINAN + cls.BASKA))):
+                         (yol[2], json.dumps([*cls.TANINAN, *cls.BASKA, *butun]))):
                 with open(y, "w", encoding="utf-8") as f:
                     f.write(v)
             r = subprocess.run([dart, "run", os.path.join(lib, "ana.dart"), *yol], capture_output=True, text=True,
@@ -414,6 +430,26 @@ class Gt210Uygulama(unittest.TestCase):
     def test_baska_210_taninmaz(self):
         for ad in self.BASKA:
             self.assertNotEqual(self.sonuc["ad"][ad], "GT 210", ad)
+
+    def test_laptop_karti_windows_adiyla_taninir(self):
+        """Windows bu kartlara "Laptop" demez ("NVIDIA GeForce MX450"). Sonradan eklenen laptop kartları da denenir"""
+        self.assertGreaterEqual(len(self.laptop), 61)
+        modeller, yanlis = {}, {}
+        for g in self.laptop:
+            modeller.setdefault(self.windows_adi(g), []).append(g)
+        for ad, surumler in modeller.items():
+            # Bellek sürümü birden çoksa yaygın olan (işaretlisi yoksa elle seçilen, o da yoksa listedeki ilki)
+            elle = parca_uret.ESKI_ADLAR.get(re.sub(r" [\d.]+GB$", "", surumler[0]["ad"]))
+            dogru = next((g["ad"] for g in surumler if g.get("yaygin")), elle or surumler[0]["ad"])
+            if self.sonuc["ad"][ad] != dogru:
+                yanlis[ad] = self.sonuc["ad"][ad]
+        self.assertEqual(yanlis, self.UYGULAMA_BEKLEYEN)
+
+    def test_bulunan_kartin_sonucu_degismedi(self):
+        """Kendiliğinden üretilen adlar yalnız bulunamayanları bulur; elle yazılan tabloyla bulunan kart aynı kalır"""
+        degisen = {a: (x, self.sonuc["ad"][a]) for a, x in self.sonuc["once"].items() if x and self.sonuc["ad"][a] != x}
+        self.assertEqual(degisen, {})
+        self.assertGreater(sum(1 for x in self.sonuc["once"].values() if x), 300)
 
     def test_hangi_kart(self):
         """Her oyunda sonuç sonlu, en az 1 FPS ve site motoruyla aynı"""
