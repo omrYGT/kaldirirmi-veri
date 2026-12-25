@@ -383,7 +383,8 @@ class Gt210Uygulama(unittest.TestCase):
     TANINAN = ("NVIDIA GeForce 210", "NVIDIA GeForce 210 ", "GeForce 210", "GT 210", "NVIDIA GeForce GT 210")
     BASKA = ("AMD Radeon R9 210", "AMD Radeon R5 210", "NVIDIA GeForce MX210", "NVIDIA GeForce 210M", "AMD Radeon 210M",
              "NVIDIA GeForce GT 210M", "NVIDIA GeForce 2100", "NVIDIA GeForce GTX 1210", "Intel(R) UHD Graphics 210")
-    # Veriyle düzelmez: gpuEslestir markayı atıp dahili "Radeon 840M"i birebir bulur, eskiAdlar'a hiç bakmaz
+    # Veriyle düzelmez: gpuEslestir markayı atıp dahili "Radeon 840M"i birebir bulur, eskiAdlar'a hiç bakmaz. Uygulama
+    # düzelince doğru sonuç ("840M") da geçer; bu ad için başka sonuç, başka kart için hiçbir hata kabul edilmez
     UYGULAMA_BEKLEYEN = {"NVIDIA GeForce 840M": "Radeon 840M"}
 
     @staticmethod
@@ -441,9 +442,9 @@ class Gt210Uygulama(unittest.TestCase):
             # Bellek sürümü birden çoksa yaygın olan (işaretlisi yoksa elle seçilen, o da yoksa listedeki ilki)
             elle = parca_uret.ESKI_ADLAR.get(re.sub(r" [\d.]+GB$", "", surumler[0]["ad"]))
             dogru = next((g["ad"] for g in surumler if g.get("yaygin")), elle or surumler[0]["ad"])
-            if self.sonuc["ad"][ad] != dogru:
+            if self.sonuc["ad"][ad] not in (dogru, self.UYGULAMA_BEKLEYEN.get(ad, dogru)):
                 yanlis[ad] = self.sonuc["ad"][ad]
-        self.assertEqual(yanlis, self.UYGULAMA_BEKLEYEN)
+        self.assertEqual(yanlis, {})
 
     def test_bulunan_kartin_sonucu_degismedi(self):
         """Kendiliğinden üretilen adlar yalnız bulunamayanları bulur; elle yazılan tabloyla bulunan kart aynı kalır"""
