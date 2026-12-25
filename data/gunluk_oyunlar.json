@@ -4781,5 +4781,45 @@
   "pop": 9.58,
   "eklenme": "2026-12-24",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1818450,
+  "ad": "STALZONE",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "9 Dec, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1818450/03ac3c6b881ac2c344fb465bfec8a707d24f33a9/header.jpg?t=1797021203",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit / Windows 11 64-bit\nProcessor: Intel Core i3-6100 / AMD Ryzen 3 1200\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 950 / AMD Radeon RX 560\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nAdditional Notes: SSD recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit / Windows 11 64-bit",
+     "islemci": "Intel Core i3-6100 / AMD Ryzen 3 1200",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 950 / AMD Radeon RX 560",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit / Windows 11 64-bit\nProcessor: Intel Core i5-7400 / AMD Ryzen 5 1600\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 / AMD Radeon RX 580\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nAdditional Notes: SSD recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit / Windows 11 64-bit",
+     "islemci": "Intel Core i5-7400 / AMD Ryzen 5 1600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
  }
 ]

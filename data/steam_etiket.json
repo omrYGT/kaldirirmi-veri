@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 10,
-  "tarih": "2026-12-24"
+  "sayi": 2,
+  "tarih": "2026-12-25"
  },
  "oyunlar": {
   "10": {
@@ -8890,6 +8890,31 @@
     "Adventure"
    ],
    "tarih": "2026-12-15"
+  },
+  "1818450": {
+   "etiket": [
+    "FPS",
+    "MMORPG",
+    "PvP",
+    "Extraction Shooter",
+    "Open World",
+    "Online Co-Op",
+    "Post-apocalyptic",
+    "PvE",
+    "Free to Play",
+    "Tactical",
+    "Sci-fi",
+    "Gun Customization",
+    "Atmospheric",
+    "Action",
+    "Shooter",
+    "Multiplayer",
+    "Survival",
+    "First-Person",
+    "Massively Multiplayer",
+    "Adventure"
+   ],
+   "tarih": "2026-12-25"
   },
   "1824220": {
    "etiket": [
@@ -21122,7 +21147,7 @@
   },
   "3717330": {
    "etiket": [],
-   "tarih": "2026-12-18"
+   "tarih": "2026-12-25"
   },
   "371970": {
    "etiket": [

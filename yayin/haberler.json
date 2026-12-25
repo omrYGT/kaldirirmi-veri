@@ -1,7 +1,97 @@
 {
  "sema": 1,
- "tarih": "2026-12-24",
+ "tarih": "2026-12-25",
  "haberler": [
+  {
+   "id": "steam-1852363463761735",
+   "tur": "oyun",
+   "baslik": "V1.1.8 Güncelleme Notları | Mutlu Noeller! 🎄",
+   "ozet": "Jingle bells, jingle bells! Noel geldi — merhaba, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve desteğiniz için çok teşekkür ederiz! Yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri içeren V1.1.8 güncellemesi artık yayında…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463761735",
+   "tarih": 1798181337,
+   "kaynak": "Legend of Defenders",
+   "oyunId": 4740930,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4740930/4750650c77b00fab7a7393fac34d624e01e0de41/header.jpg?t=1795574269",
+   "diller": {
+    "en": {
+     "baslik": "V1.1.8 Update Notes | Merry Christmas! 🎄",
+     "ozet": "Jingle bells, jingle bells! Christmas is here—hello, Castle Lords! Thank you so much for your love and support for Legend of Defenders! The V1.1.8 update is now live, featuring new content, quality-of-life improvements, and bug…"
+    },
+    "tr": {
+     "baslik": "V1.1.8 Güncelleme Notları | Mutlu Noeller! 🎄",
+     "ozet": "Jingle bells, jingle bells! Noel geldi — merhaba, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve desteğiniz için çok teşekkür ederiz! Yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri içeren V1.1.8 güncellemesi artık yayında…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización V1.1.8 | ¡Feliz Navidad! 🎄",
+     "ozet": "¡Jingle bells, jingle bells! Ya está aquí la Navidad. ¡Hola, señores del castillo! ¡Muchísimas gracias por vuestro cariño y apoyo a Legend of Defenders! Ya está disponible la actualización V1.1.8, que incluye nuevo contenido, mejoras en la experiencia de juego y corrección de errores…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização V1.1.8 | Feliz Natal! 🎄",
+     "ozet": "Jingle bells, jingle bells! O Natal chegou — olá, Senhores do Castelo! Muito obrigado pelo carinho e apoio a Legend of Defenders! A atualização V1.1.8 já está disponível, trazendo novos conteúdos, melhorias de usabilidade e correções de bugs…"
+    },
+    "de": {
+     "baslik": "Versionshinweise zu V1.1.8 | Frohe Weihnachten! 🎄",
+     "ozet": "Jingle Bells, Jingle Bells! Weihnachten steht vor der Tür – hallo, Burgherren! Vielen Dank für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.8 ist jetzt verfügbar und bietet neue Inhalte, Verbesserungen der Benutzerfreundlichkeit sowie Fehlerbehebungen…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour V1.1.8 | Joyeux Noël ! 🎄",
+     "ozet": "Jingle bells, jingle bells ! Noël est là — bonjour à tous, seigneurs des châteaux ! Un grand merci pour votre soutien et votre passion pour Legend of Defenders ! La mise à jour V1.1.8 est désormais disponible, avec du nouveau contenu, des améliorations de confort de jeu et des corrections de bugs…"
+    },
+    "ru": {
+     "baslik": "Примечания к обновлению V1.1.8 | С Рождеством! 🎄",
+     "ozet": "Дзинь-дзинь, дзинь-дзинь! Рождество наступило — привет, владельцы замков! Огромное спасибо за вашу любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.8 уже доступно — в нём вас ждут новый контент, улучшения удобства игры и исправления ошибок…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463761003",
+   "tur": "oyun",
+   "baslik": "1.0.7 Güncellemesi Yama Notları",
+   "ozet": "- Oyunu birkaç dakika duraklattıktan sonra duraklatmayı kaldırdığınızda, teknenizin rastgele ve büyük bir kuvvetle fırlatılmasına neden olabilen hata düzeltildi",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463761003",
+   "tarih": 1798152990,
+   "kaynak": "Sailwind",
+   "oyunId": 1764530,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
+   "diller": {
+    "en": {
+     "baslik": "Update 1.0.7 Patch Notes",
+     "ozet": "- fixed the bug where unpausing the game after pausing for several minutes could result in your boat being launched randomly with great force"
+    },
+    "tr": {
+     "baslik": "1.0.7 Güncellemesi Yama Notları",
+     "ozet": "- Oyunu birkaç dakika duraklattıktan sonra duraklatmayı kaldırdığınızda, teknenizin rastgele ve büyük bir kuvvetle fırlatılmasına neden olabilen hata düzeltildi"
+    },
+    "es": {
+     "baslik": "Notas del parche de la actualización 1.0.7",
+     "ozet": "- Se ha corregido el error por el que, al reanudar el juego tras haberlo pausado durante varios minutos, el barco podía salir disparado de forma aleatoria con gran fuerza."
+    },
+    "pt": {
+     "baslik": "Notas da atualização 1.0.7",
+     "ozet": "- corrigimos o erro em que, ao retomar o jogo após uma pausa de vários minutos, o barco podia ser lançado aleatoriamente com grande força"
+    },
+    "de": {
+     "baslik": "Patch-Hinweise zum Update 1.0.7",
+     "ozet": "- Es wurde ein Fehler behoben, durch den es beim Fortsetzen des Spiels nach einer mehrminütigen Pause vorkommen konnte, dass dein Boot zufällig mit großer Wucht ins Wasser geschleudert wurde."
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour 1.0.7",
+     "ozet": "- correction d'un bug qui, lorsque l'on reprenait le jeu après l'avoir mis en pause pendant plusieurs minutes, pouvait entraîner le lancement aléatoire de votre bateau avec une grande force"
+    },
+    "ru": {
+     "baslik": "Сведения об обновлении 1.0.7",
+     "ozet": "- устранена ошибка, из-за которой при возобновлении игры после паузы продолжительностью в несколько минут лодка могла неожиданно отправляться в путь с большой силой"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463760818",
    "tur": "oyun",
@@ -1570,51 +1660,6 @@
     "ru": {
      "baslik": "Оперативное уведомление 1.0.9: Проверка запасов",
      "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.9 Уважаемый сотрудник отдела инвентаризации! Отдел управления объектами проверил запасы и успокоил ночную смену. Просьба принять к сведению. Зимние мероприятия в торговом центре вызывают меньше опасений…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463742957",
-   "tur": "oyun",
-   "baslik": "1.0.5 Güncellemesi Yama Notları",
-   "ozet": "- Uzak teknelerdeki bağlama halatlarının bazen iskeleden kopmasına neden olan bir hata (tekrar) düzeltildi",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463742957",
-   "tarih": 1797724776,
-   "kaynak": "Sailwind",
-   "oyunId": 1764530,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764530/header.jpg?t=1796537004",
-   "diller": {
-    "en": {
-     "baslik": "Update 1.0.5 Patch Notes",
-     "ozet": "- fixed a bug where mooring ropes would sometimes detach from the dock on distant boats (again)"
-    },
-    "tr": {
-     "baslik": "1.0.5 Güncellemesi Yama Notları",
-     "ozet": "- Uzak teknelerdeki bağlama halatlarının bazen iskeleden kopmasına neden olan bir hata (tekrar) düzeltildi"
-    },
-    "es": {
-     "baslik": "Notas del parche de la actualización 1.0.5",
-     "ozet": "- Se ha corregido un error por el que, en ocasiones, las amarras se soltaban del muelle en barcos lejanos (otra vez)"
-    },
-    "pt": {
-     "baslik": "Notas da atualização 1.0.5",
-     "ozet": "- corrigimos um bug em que as cordas de amarração às vezes se soltavam do cais em barcos distantes (novamente)"
-    },
-    "de": {
-     "baslik": "Patch-Hinweise zum Update 1.0.5",
-     "ozet": "- Es wurde ein Fehler behoben, durch den sich bei weiter entfernten Booten die Festmacherleinen manchmal (erneut) vom Steg lösten."
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour 1.0.5",
-     "ozet": "- correction d'un bug qui faisait que les amarres se détachaient parfois du quai sur les bateaux éloignés (encore une fois)"
-    },
-    "ru": {
-     "baslik": "Сведения об обновлении 1.0.5",
-     "ozet": "- исправлена ошибка, из-за которой швартовые тросы иногда отсоединялись от причала на удаленных лодках (снова)"
     }
    },
    "ceviri": true
@@ -3772,51 +3817,6 @@
     "ru": {
      "baslik": "Выпущена версия патча 1.1.33404",
      "ozet": "Список изменений: Исправлены проблемы с ножом «Моряк» при вступлении в бой с некоторыми боссами. Исправлена ошибка, из-за которой механизмы дверей Гаморги переставали работать, если сохранять игру и выходить из неё сразу после их активации. Исправлена проблема, возникавшая при попадании «какашки» гролла…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137125814",
-   "tur": "oyun",
-   "baslik": "V1.1.6 Güncelleme Notları",
-   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.6 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137125814",
-   "tarih": 1797163644,
-   "kaynak": "Legend of Defenders",
-   "oyunId": 4740930,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4740930/4750650c77b00fab7a7393fac34d624e01e0de41/header.jpg?t=1795574269",
-   "diller": {
-    "en": {
-     "baslik": "V1.1.6 Update Notes",
-     "ozet": "Greetings, Castle Lords! Thank you so much for your love and support for Legend of Defenders! The V1.1.6 update is now live, bringing new content, quality-of-life improvements, and bug fixes. Thank you for all your feedback and…"
-    },
-    "tr": {
-     "baslik": "V1.1.6 Güncelleme Notları",
-     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.6 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…"
-    },
-    "es": {
-     "baslik": "Notas de la actualización V1.1.6",
-     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias por vuestro cariño y apoyo a Legend of Defenders! Ya está disponible la actualización V1.1.6, que incluye nuevo contenido, mejoras en la experiencia de juego y correcciones de errores. Gracias por todos vuestros comentarios y…"
-    },
-    "pt": {
-     "baslik": "Notas de atualização da versão 1.1.6",
-     "ozet": "Saudações, Senhores do Castelo! Muito obrigado pelo carinho e apoio a Legend of Defenders! A atualização V1.1.6 já está disponível, trazendo novos conteúdos, melhorias de usabilidade e correções de bugs. Agradecemos por todos os seus comentários e…"
-    },
-    "de": {
-     "baslik": "Versionshinweise zu V1.1.6",
-     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.6 ist nun verfügbar und bringt neue Inhalte, Verbesserungen der Benutzerfreundlichkeit sowie Fehlerbehebungen mit sich. Vielen Dank für euer Feedback und…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 1.1.6",
-     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci pour votre soutien et votre passion pour Legend of Defenders ! La mise à jour V1.1.6 est désormais disponible. Elle apporte du nouveau contenu, des améliorations de confort de jeu et des corrections de bugs. Merci pour tous vos commentaires et…"
-    },
-    "ru": {
-     "baslik": "Примечания к обновлению V1.1.6",
-     "ozet": "Приветствуем вас, владельцы замков! Огромное спасибо за вашу любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.6 уже доступно — в нем вас ждут новые материалы, улучшения удобства игры и исправления ошибок. Спасибо за все ваши отзывы и…"
     }
    },
    "ceviri": true
