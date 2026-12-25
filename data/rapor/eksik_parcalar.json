@@ -82,6 +82,16 @@
    "yeni": true
   },
   {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "RX 5600M",
+   "sayi": 1,
+   "oyunlar": [
+    "PowerWash Simulator 2"
+   ],
+   "yeni": true
+  },
+  {
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
@@ -219,6 +229,16 @@
    "sayi": 1,
    "oyunlar": [
     "How to Fish"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I7-8650U",
+   "sayi": 1,
+   "oyunlar": [
+    "PowerWash Simulator 2"
    ],
    "yeni": true
   },

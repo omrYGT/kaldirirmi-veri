@@ -6047,5 +6047,297 @@
   "pop": 12.142,
   "eklenme": "2026-12-25",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3595230,
+  "ad": "Call of Duty®: Modern Warfare® II",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "22 Oct, 2022",
+  "yakinda": false,
+  "inceleme": 29054,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/ce4d5e53b36cb9d3c4309d1df72bf8663bbbc7ef/header.jpg?t=1778886532",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows® 10 64 Bit (latest update)\nProcessor: Intel® Core™ i3-6100 / Core™ i5-2500K or AMD Ryzen™ 3 1200\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 or AMD Radeon™ RX 470 - DirectX 12.0 compatible system\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 125 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10 64 Bit (latest update)",
+     "islemci": "Intel® Core™ i3-6100 / Core™ i5-2500K or AMD Ryzen™ 3 1200",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 960 or AMD Radeon™ RX 470 - DirectX 12.0 compatible system",
+     "directx": "Version 12",
+     "depolama": "125 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows® 10 64 Bit (latest update) or Windows® 11 64 Bit (latest update)\nProcessor: Intel® Core™ i5-6600K / Core™ i7-4770 or AMD Ryzen™ 5 1400\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 1060 or AMD Radeon™ RX 580 - DirectX 12.0 compatible system or Intel® Arc™ A770\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 125 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10 64 Bit (latest update) or Windows® 11 64 Bit (latest update)",
+     "islemci": "Intel® Core™ i5-6600K / Core™ i7-4770 or AMD Ryzen™ 5 1400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 1060 or AMD Radeon™ RX 580 - DirectX 12.0 compatible system or Intel® Arc™ A770",
+     "directx": "Version 12",
+     "depolama": "125 GB available space"
+    }
+   }
+  },
+  "pop": 14.788,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2968420,
+  "ad": "PowerWash Simulator 2",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "23 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 11450,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2968420/91fea40a711c5a74cce1bb1a9e05c48a379f6aa0/header.jpg?t=1796312896",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Win 10 (64 Bit)\nProcessor: Intel Core i3 10100TE (Q2 2020), Intel Core i5 7400 (Q1 2017), AMD Ryzen™ 3 1300X (Q3 2017) AMD Ryzen™ 5 PRO 2500U (Q1 2019),  Intel Core i7 8650U (Q3 2017),\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1060 6GB, NVIDIA GeForce RTX 2060 Mobile 6GB, AMD Radeon RX 5600M 6GB\nDirectX: Version 12\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win 10 (64 Bit)",
+     "islemci": "Intel Core i3 10100TE (Q2 2020), Intel Core i5 7400 (Q1 2017), AMD Ryzen™ 3 1300X (Q3 2017) AMD Ryzen™ 5 PRO 2500U (Q1 2019),  Intel Core i7 8650U (Q3 2017),",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 1060 6GB, NVIDIA GeForce RTX 2060 Mobile 6GB, AMD Radeon RX 5600M 6GB",
+     "directx": "Version 12",
+     "depolama": "8 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Win 11 (64 Bit)\nProcessor: Intel Core i5-13600K, AMD Ryzen 7 7700X\nMemory: 16 GB RAM\nGraphics: Geforce RTX 4060 Ti 8GB, Radeon RX 6700 XT 8GB\nDirectX: Version 12\nStorage: 16 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win 11 (64 Bit)",
+     "islemci": "Intel Core i5-13600K, AMD Ryzen 7 7700X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Geforce RTX 4060 Ti 8GB, Radeon RX 6700 XT 8GB",
+     "directx": "Version 12",
+     "depolama": "16 GB available space"
+    }
+   }
+  },
+  "pop": 13.574,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2890830,
+  "ad": "Streamer Life Simulator 2",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "5 Feb, 2026",
+  "yakinda": false,
+  "inceleme": 7007,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2890830/header.jpg?t=1794413454",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: Intel Core i5-4430 / AMD FX-6300\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 1050Ti / AMD Radeon RX 570\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-4430 / AMD FX-6300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1050Ti / AMD Radeon RX 570",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel Core i5-10600 / AMD Ryzen 5 3600\nMemory: 8 GB RAM\nGraphics: NVIDIA RTX 2060 / AMD Radeon RX 5700\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-10600 / AMD Ryzen 5 3600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA RTX 2060 / AMD Radeon RX 5700",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 12.935,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2087540,
+  "ad": "Escape from Playtime",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "21 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 3214,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2087540/390ee46ae2a3317dbebaa802c66b0944127b0c50/header_alt_assets_1.jpg?t=1797534738",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: Intel Core i3 9100 / AMD Ryzen 5 3500\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 1650 / Radeon RX 470\nDirectX: Version 12",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "Intel Core i3 9100 / AMD Ryzen 5 3500",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 1650 / Radeon RX 470",
+     "directx": "Version 12"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: Intel Core i9-11900k / AMD Ryzen 9 5900x\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce RTX 3070 / Radeon RX 6800XT\nDirectX: Version 12",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "Intel Core i9-11900k / AMD Ryzen 9 5900x",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GeForce RTX 3070 / Radeon RX 6800XT",
+     "directx": "Version 12"
+    }
+   }
+  },
+  "pop": 11.919,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1707550,
+  "ad": "Granny 3",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "22 Aug, 2021",
+  "yakinda": false,
+  "inceleme": 1458,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1707550/header.jpg?t=1707487045",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7,8,10\nProcessor: Intel Core TM i5 750\nMemory: 4 GB RAM\nGraphics: Sapphire Radeon HD 5770 1GB\nStorage: 800 MB available space\nAdditional Notes: With these requirements, it is recommended that the game is played on Low quality settings.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7,8,10",
+     "islemci": "Intel Core TM i5 750",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Sapphire Radeon HD 5770 1GB",
+     "depolama": "800 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.89,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1205040,
+  "ad": "Granny: Chapter Two",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "30 Dec, 2019",
+  "yakinda": false,
+  "inceleme": 2226,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1205040/header.jpg?t=1687544039",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7,8,10\nProcessor: Intel Core TM i5 750\nMemory: 4 GB RAM\nGraphics: Sapphire Radeon HD 5770 1GB\nStorage: 870 MB available space\nAdditional Notes: With these requirements, it is recommended that the game is played on Low quality settings.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7,8,10",
+     "islemci": "Intel Core TM i5 750",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Sapphire Radeon HD 5770 1GB",
+     "depolama": "870 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.441,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 962400,
+  "ad": "Granny",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "20 Nov, 2018",
+  "yakinda": false,
+  "inceleme": 11753,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/962400/header.jpg?t=1687541775",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7,8,10 64bit\nProcessor: Intel Core TM i5 750\nMemory: 4 GB RAM\nGraphics: Sapphire Radeon HD 5770 1GB\nDirectX: Version 11\nStorage: 1400 MB available space\nAdditional Notes: With these requirements, it is recommended that the game is played on Low quality settings.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7,8,10 64bit",
+     "islemci": "Intel Core TM i5 750",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Sapphire Radeon HD 5770 1GB",
+     "directx": "Version 11",
+     "depolama": "1400 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.608,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 561450,
+  "ad": "Mutant Fighting Cup 2",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "15 Feb, 2017",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/561450/header.jpg?t=1572367839",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Microsoft® Windows 7, Windows 8.1 Classic or Windows 10\nProcessor: 2.33GHz or faster x86-compatible processor, or Intel Atom™ 1.6GHz or faster processor for netbook class devices\nMemory: 512 MB RAM\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Microsoft® Windows 7, Windows 8.1 Classic or Windows 10",
+     "islemci": "2.33GHz or faster x86-compatible processor, or Intel Atom™ 1.6GHz or faster processor for netbook class devices",
+     "ram": "512 MB RAM",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Microsoft® Windows 7, Windows 8.1 Classic or Windows 10\nProcessor: Intel® Core™ Duo 1.83GHz or faster processor\nMemory: 1 GB RAM\nNetwork: Broadband Internet connection\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Microsoft® Windows 7, Windows 8.1 Classic or Windows 10",
+     "islemci": "Intel® Core™ Duo 1.83GHz or faster processor",
+     "ram": "1 GB RAM",
+     "depolama": "500 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
  }
 ]
