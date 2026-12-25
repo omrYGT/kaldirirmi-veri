@@ -153,8 +153,7 @@ class AmdAdlari(unittest.TestCase):
 
     def test_sonradan_eklenen_amd_islemcinin_adi_kendiliginden_uretilir(self):
         """Katalogdan listeye giren işlemcide elle iş yok: Windows adları eskiAdlar'a kendiliğinden girer"""
-        katalogda = [p["ad"] for p in self.katalog["cpu"] if p["ad"] in ("AMD Ryzen 7 8745HS", "AMD FX-8300", "AMD A10-5800K")]
-        self.assertEqual(len(katalogda), 3)
+        katalogda = ["AMD Ryzen 7 8745HS", "AMD FX-8300", "AMD A10-5800K"]
         with mock.patch.object(G.parca_uret, "yeni_parcalar", return_value={"gpu": [], "cpu": []}):
             once = G.parca_uret.eski_adlar([], [cpu("AMD Ryzen 5 5600"), cpu("Intel Core i5-9500")])
             sonra = G.parca_uret.eski_adlar([], [cpu("AMD Ryzen 5 5600"), cpu("Intel Core i5-9500"), *map(cpu, katalogda)])
@@ -171,6 +170,12 @@ class AmdAdlari(unittest.TestCase):
         eksik = [c["ad"] for c in self.parcalar["cpu"] if aile.search(c["ad"]) and not G.parca_uret.amd_adlari(c["ad"])]
         self.assertEqual(eksik, [])
         self.assertGreater(sum(1 for c in self.parcalar["cpu"] if aile.search(c["ad"])), 50)
+
+    def test_kendiliginden_eklenebilen_ryzenin_adi_var(self):
+        """Aynı kural katalogda: istenince listeye girecek Ryzen'in ekli adı da şimdiden tabloda olmalı"""
+        aile = re.compile(r"Ryzen AI |Ryzen \d (PRO )?(7\d4\d(U|HS?)|8[2-9]\d\dGE?|8\d4\d(U|HS?)|(H )?2\d\d|[12]\d00X?)$")
+        adlar = [c["ad"] for c in self.katalog["cpu"] if aile.search(c["ad"]) and not c.get("onay")]
+        self.assertEqual([ad for ad in adlar if not G.parca_uret.amd_adlari(ad)], [])
 
     def test_istekte_algilanan_amd_adi_taninir(self):
         """Uygulamanın bildirdiği "w/ Radeon 780M Graphics" ekli ad, listede de katalogda da doğru işlemciyi bulur"""
@@ -280,7 +285,8 @@ class Katalog(unittest.TestCase):
                     # Puan, kaynakların tahmin aralığında (yuvarlama payıyla)
                     self.assertTrue(min(v) * 0.9 - 0.5 <= p["puan"] <= max(v) * 1.1 + 0.5, (p["puan"], v))
                     if not p.get("onay"):   # kendiliğinden eklenebilir: en az iki kaynak, en fazla %25 fark
-                        self.assertGreaterEqual(len(v), 2)
+                        # Aynı sitenin iki verisi ("Notebookcheck", "Notebookcheck (hız, çekirdek)") tek kaynak sayılır
+                        self.assertGreaterEqual(len({a.split(" (")[0] for a in p["hesap"]["kaynaklar"]}), 2)
                         pay = [0.05 if x < 10 else 0.5 for x in (min(v), max(v))]   # (yazılan değerler yuvarlanmış)
                         self.assertLessEqual((max(v) - pay[1]) / (min(v) + pay[0]), 1.25)
                         self.assertNotIn("onay_nedeni", p)
@@ -288,6 +294,20 @@ class Katalog(unittest.TestCase):
                         self.assertTrue(p["onay_nedeni"])
                     if tur == "gpu" and not p.get("dahili") and not p.get("onay"):
                         self.assertGreater(p["vram"], 0)
+
+    def test_islemcinin_laptop_isareti_adiyla_uyusur(self):
+        """Soneki kesin olan işlemciler: "HQ/HK/HX/U" laptop, Ryzen "G/GE" masaüstü"""
+        for p in self.k["cpu"]:
+            if re.search(r"Core i\d-\d{4,5}(H|HQ|HK|HX|U|UL|HL|EQ|UE|LE)$|Core \d \d{3}(U|UL|H|HL|HX)$|Ryzen \d (PRO )?\d{4}(U|H|HS|HX)$", p["ad"]):
+                self.assertTrue(p["laptop"], p["ad"])
+            elif re.search(r"Ryzen \d (PRO )?\d{4}(G|GE|X|XT)$|Core i\d-\d{4,5}(K|KF|KS|F|T|TE)$", p["ad"]):
+                self.assertFalse(p["laptop"], p["ad"])
+
+    def test_listedekinin_ayni_parcasi_kendiliginden_eklenmez(self):
+        """Listedeki parçanın başka yazılışı ("Arc 140V" = "Arc 140V (Lunar Lake)") ikinci kez listeye girmesin"""
+        for p in self.k["gpu"]:
+            if p["ad"] in ("Arc 130V", "Arc 140V", "RX 8050S", "RX 8060S"):
+                self.assertTrue(p.get("onay"), p["ad"])
 
     def test_listede_olan_parca_katalogda_yok_adlar_tekil(self):
         for tur in ("gpu", "cpu"):
