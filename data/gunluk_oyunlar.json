@@ -5524,5 +5524,370 @@
   "pop": 12.579,
   "eklenme": "2026-12-25",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3219630,
+  "ad": "Halloween: The Game",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "8 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 15919,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3219630/153ed105c4b409fe689783e4f9b6aad72c152646/header.jpg?t=1793124536",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64-bit\nProcessor: Intel LGA 1200+ / AMD AM4+ (Zen 2+)\nMemory: 16 GB RAM\nGraphics: GTX 1660+ / RX 590+ / Arc A770+ (1080p@30fps)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 45 GB available space\nAdditional Notes: SSD/NVME Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-bit",
+     "islemci": "Intel LGA 1200+ / AMD AM4+ (Zen 2+)",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GTX 1660+ / RX 590+ / Arc A770+ (1080p@30fps)",
+     "directx": "Version 12",
+     "depolama": "45 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64-bit\nProcessor: Intel LGA 1700+ / AMD AM5+\nMemory: 32 GB RAM\nGraphics: RTX 3000 series / RX 7000 series (4k@30fps)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 45 GB available space\nAdditional Notes: SSD/NVME Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-bit",
+     "islemci": "Intel LGA 1700+ / AMD AM5+",
+     "ram": "32 GB RAM",
+     "ekran_karti": "RTX 3000 series / RX 7000 series (4k@30fps)",
+     "directx": "Version 12",
+     "depolama": "45 GB available space"
+    }
+   }
+  },
+  "pop": 14.004,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 271590,
+  "ad": "Grand Theft Auto V Legacy",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "13 Apr, 2015",
+  "yakinda": false,
+  "inceleme": 1909969,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg?t=1765387725",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64 Bit\nProcessor: Intel Core 2 Quad CPU Q6600 @ 2.40GHz (4 CPUs) / AMD Phenom 9850 Quad-Core Processor (4 CPUs) @ 2.5GHz\nMemory: 4 GB RAM\nGraphics: NVIDIA 9800 GT 1GB / AMD HD 4870 1GB (DX 10, 10.1, 11)\nStorage: 125 GB available space\nSound Card: 100% DirectX 10 compatible\nAdditional Notes: Over time downloadable content and programming changes will change the system requirements for this game.  Please refer to your hardware manufacturer and  for current compatibility information. Some system components such as mobile chipsets, integrated, and AGP graphics cards may be incompatible. Unlisted specifications may not be supported by publisher.     Other requirements:  Installation and online play requires log-in to Rockstar Games Social Club (13+) network; internet connection required for activation, online play, and periodic entitlement verification; software installations required including Rockstar Games Social Club platform, DirectX , Chromium, and Microsoft Visual C++ 2008 sp1 Redistributable Package, and authentication software that recognizes certain hardware attributes for entitlement, digital rights management, system, and other support purposes.     SINGLE USE SERIAL CODE REGISTRATION VIA INTERNET REQUIRED; REGISTRATION IS LIMITED TO ONE ROCKSTAR GAMES SOCIAL CLUB ACCOUNT (13+) PER SERIAL CODE; ONLY ONE PC LOG-IN ALLOWED PER SOCIAL CLUB ACCOUNT AT ANY TIME; SERIAL CODE(S) ARE NON-TRANSFERABLE ONCE USED; SOCIAL CLUB ACCOUNTS ARE NON-TRANSFERABLE.  Partner Requirements:  Please check the terms of service of this site before purchasing this software.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit",
+     "islemci": "Intel Core 2 Quad CPU Q6600 @ 2.40GHz (4 CPUs) / AMD Phenom 9850 Quad-Core Processor (4 CPUs) @ 2.5GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA 9800 GT 1GB / AMD HD 4870 1GB (DX 10, 10.1, 11)",
+     "depolama": "125 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64 Bit\nProcessor: Intel Core i5 3470 @ 3.2GHz (4 CPUs) / AMD X8 FX-8350 @ 4GHz (8 CPUs)\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 660 2GB / AMD HD 7870 2GB\nStorage: 125 GB available space\nSound Card: 100% DirectX 10 compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit",
+     "islemci": "Intel Core i5 3470 @ 3.2GHz (4 CPUs) / AMD X8 FX-8350 @ 4GHz (8 CPUs)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 660 2GB / AMD HD 7870 2GB",
+     "depolama": "125 GB available space"
+    }
+   }
+  },
+  "pop": 20.241,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 255320,
+  "ad": "Edna & Harvey: The Breakout",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "25 Oct, 2013",
+  "yakinda": false,
+  "inceleme": 1611,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255320/header.jpg?t=1793976105",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows Vista/7\nProcessor: Pentium 1 GHz or equal\nMemory: 1 GB RAM\nGraphics: DirectX-compatible, min. 64 MB video memory\nStorage: 2 GB available space\nSound Card: DirectX-compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7",
+     "islemci": "Pentium 1 GHz or equal",
+     "ram": "1 GB RAM",
+     "ekran_karti": "DirectX-compatible, min. 64 MB video memory",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.02,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 220740,
+  "ad": "Chaos on Deponia",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "6 Nov, 2012",
+  "yakinda": false,
+  "inceleme": 2610,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220740/header.jpg?t=1793896532",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *:Windows Vista/7\nProcessor:2.5 GHz (Single Core) or 2 GHz (Dual Core)\nMemory:2 GB RAM\nGraphics:OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)\nDirectX®:9.0c\nHard Drive:5 GB HD space\nSound:DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7",
+     "islemci": "2.5 GHz (Single Core) or 2 GHz (Dual Core)",
+     "ram": "2 GB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)",
+     "depolama": "5 GB HD space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *:Windows Vista/7/8\nProcessor:2.5 GHz (Single Core) or 2 GHz (Dual Core)\nMemory:4 GB RAM\nGraphics:OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)\nDirectX®:9.0c\nHard Drive:5 GB HD space\nSound:DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7/8",
+     "islemci": "2.5 GHz (Single Core) or 2 GHz (Dual Core)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)",
+     "depolama": "5 GB HD space"
+    }
+   }
+  },
+  "pop": 11.648,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 219910,
+  "ad": "Edna & Harvey: Harvey's New Eyes",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "16 Oct, 2012",
+  "yakinda": false,
+  "inceleme": 2796,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219910/header.jpg?t=1793970305",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *:Windows Vista/7\nProcessor:2GHz (Single Core) or 1,8GHz (Dual Core)\nMemory:1536 MB RAM\nGraphics:ATI Radeon HD 3400 Series, Geforce 9400 Series with at least 256 MB VRAM\nHard Drive:1100 MB HD space\nSound:DirectX 9.0c compatible sound card with latest drivers",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7",
+     "islemci": "2GHz (Single Core) or 1,8GHz (Dual Core)",
+     "ram": "1536 MB RAM",
+     "ekran_karti": "ATI Radeon HD 3400 Series, Geforce 9400 Series with at least 256 MB VRAM",
+     "depolama": "1100 MB HD space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *:Windows Vista/7/8\nProcessor:2.6 GHz Dual Core CPU\nMemory:2 GB RAM\nGraphics:ATI Radeon HD 4500 Series, Geforce 9400 GT or higher\nHard Drive:1100 MB HD space\nSound:DirectX 9.0c compatible sound card with latest drivers",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7/8",
+     "islemci": "2.6 GHz Dual Core CPU",
+     "ram": "2 GB RAM",
+     "ekran_karti": "ATI Radeon HD 4500 Series, Geforce 9400 GT or higher",
+     "depolama": "1100 MB HD space"
+    }
+   }
+  },
+  "pop": 11.738,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 215080,
+  "ad": "WAKFU",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Massively Multiplayer",
+   "RPG",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "18 Sep, 2014",
+  "yakinda": false,
+  "inceleme": 149,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/215080/c5666cee846cb072f15ec481f0659dc74b795411/header.jpg?t=1795699837",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 or higher\nProcessor: Pentium IV 2.8 GHz or equivalent\nMemory: 2 GB RAM\nGraphics: GeForce 4Ti or equivalent\nNetwork: Broadband Internet connection\nStorage: 3 GB available space\nAdditional Notes: OpenGL 2.1 and Java 11",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or higher",
+     "islemci": "Pentium IV 2.8 GHz or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "GeForce 4Ti or equivalent",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or higher\nProcessor: Intel® Core i3 or higher\nMemory: 4 GB RAM\nGraphics: GeForce 6 series or higher\nNetwork: Broadband Internet connection\nStorage: 4 GB available space\nAdditional Notes: OpenGL 2.1 and Java 11",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or higher",
+     "islemci": "Intel® Core i3 or higher",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce 6 series or higher",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 7.923,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 214340,
+  "ad": "Deponia",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "6 Aug, 2012",
+  "yakinda": false,
+  "inceleme": 10548,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214340/header.jpg?t=1793896446",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *:Windows Vista/7\nProcessor:2.5 GHz (Single Core) or 2 GHz (Dual Core)\nMemory:2 GB RAM\nGraphics:OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)\nDirectX®:9.0c\nHard Drive:5 GB HDD space\nSound:DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7",
+     "islemci": "2.5 GHz (Single Core) or 2 GHz (Dual Core)",
+     "ram": "2 GB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)",
+     "depolama": "5 GB HDD space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *:Windows Vista/7\nProcessor:2.5 GHz (Single Core) or 2 GHz (Dual Core)\nMemory:4 GB RAM\nGraphics:OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)\nDirectX®:9.0c\nHard Drive:5 GB HDD space\nSound:DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista/7",
+     "islemci": "2.5 GHz (Single Core) or 2 GHz (Dual Core)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible with 512 MB RAM (Shared Memory is not recommended)",
+     "depolama": "5 GB HDD space"
+    }
+   }
+  },
+  "pop": 13.468,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 211260,
+  "ad": "They Bleed Pixels",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "29 Aug, 2012",
+  "yakinda": false,
+  "inceleme": 2047,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/211260/header.jpg?t=1667928617",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP sp 3 or later.\nProcessor:CPU 1.2GHz or Faster\nMemory: 512 MB RAM\nGraphics: OpenGL 3.0+, 2.1 with ARB extensions acceptable\nHard Drive: 250 MB\nController Support: Any SDL 2.0 compatible controller (DirectInput/Xinput) including the Xbox 360 Controller.",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP sp 3 or later.",
+     "islemci": "CPU 1.2GHz or Faster",
+     "ram": "512 MB RAM",
+     "ekran_karti": "OpenGL 3.0+, 2.1 with ARB extensions acceptable",
+     "depolama": "250 MB"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nProcessor:CPU 1.73Gz or Faster\nGraphics: Recent Intel HD Graphics or better.\nGamepad highly recommended for best experience.",
+    "alanlar": {
+     "islemci": "CPU 1.73Gz or Faster",
+     "ekran_karti": "Recent Intel HD Graphics or better."
+    }
+   }
+  },
+  "pop": 11.332,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 63710,
+  "ad": "BIT.TRIP RUNNER",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "28 Feb, 2011",
+  "yakinda": false,
+  "inceleme": 1829,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/63710/header.jpg?t=1700025629",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP SP3\nProcessor: 2.0+ GHz\nMemory: 512 MB\nDirectX®: DirectX® 9.0c and shader model 3 with 128 MB of memory\nHard Drive: 100 MB\nSound: Any sound card capable of stereo output",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP SP3",
+     "islemci": "2.0+ GHz",
+     "ram": "512 MB",
+     "depolama": "100 MB"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.185,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 39540,
+  "ad": "SpellForce - Platinum Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "cikis_tarihi": "3 Nov, 2009",
+  "yakinda": false,
+  "inceleme": 2451,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/39540/header.jpg?t=1618008861",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS *: Windows XP/2000/Vista 32 Bit\nProcessor: Intel Pentium 4 1.5 Ghz or higher\nMemory: 512 MB Ram or higher (1024 recommended)\nGraphics: 3D graphics card with 128 MB Ram (GeForce 4Ti or higher) (256 MB Recommended)\nDirectX®: 9.0c\nHard Drive: 4 GB\nSound: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/2000/Vista 32 Bit",
+     "islemci": "Intel Pentium 4 1.5 Ghz or higher",
+     "ram": "512 MB Ram or higher (1024 recommended)",
+     "ekran_karti": "3D graphics card with 128 MB Ram (GeForce 4Ti or higher) (256 MB Recommended)",
+     "depolama": "4 GB"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.566,
+  "eklenme": "2026-12-25",
+  "kaynak": "gunluk"
  }
 ]

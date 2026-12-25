@@ -34,6 +34,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "HD 4500",
+   "sayi": 1,
+   "oyunlar": [
+    "Edna & Harvey: Harvey's New Eyes"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "R5 200",
    "sayi": 1,
    "oyunlar": [
@@ -58,6 +68,16 @@
    "sayi": 1,
    "oyunlar": [
     "Retail Company Simulator: Prologue"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "RTX 3000",
+   "sayi": 1,
+   "oyunlar": [
+    "Halloween: The Game"
    ],
    "yeni": true
   },
@@ -975,8 +995,56 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "any"
+  },
+  {
+   "oyun": "Halloween: The Game",
+   "id": 3219630,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel LGA 1200+ / AMD AM4+ (Zen 2+)"
+  },
+  {
+   "oyun": "Halloween: The Game",
+   "id": 3219630,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Intel LGA 1700+ / AMD AM5+"
+  },
+  {
+   "oyun": "WAKFU",
+   "id": 215080,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "GeForce 4Ti or equivalent"
+  },
+  {
+   "oyun": "They Bleed Pixels",
+   "id": 211260,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "Recent Intel HD Graphics or better."
+  },
+  {
+   "oyun": "They Bleed Pixels",
+   "id": 211260,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "CPU 1.73Gz or Faster"
+  },
+  {
+   "oyun": "BIT.TRIP RUNNER",
+   "id": 63710,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "2.0+ GHz"
   }
  ],
- "okunamayan_toplam": 228,
+ "okunamayan_toplam": 234,
  "guven_tutarsiz": []
 }
