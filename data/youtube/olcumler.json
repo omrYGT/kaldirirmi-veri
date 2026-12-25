@@ -848,11 +848,12 @@
   "durum": "kontrol",
   "tarih": "2026-12-24",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   69,
-   189
-  ]
+  "ornek": "tutmadi",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 8.0,
+  "ornek_fark": 2.5,
+  "ornek_tarih": "2026-12-25",
+  "not": "örneklem kontrolünde gemini-4-hydrogen 8 okudu (fark %250)"
  },
  {
   "video": "0SxSuWSjnIU",
@@ -877,11 +878,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-24",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   20,
-   140
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 60.0,
+  "ornek_fark": 0.0,
+  "ornek_tarih": "2026-12-25"
  },
  {
   "video": "0VLiOeaqd54",
@@ -1396,11 +1397,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-24",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   67,
-   187
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 31.0,
+  "ornek_fark": 0.097,
+  "ornek_tarih": "2026-12-25"
  },
  {
   "video": "1D3JkMZ2gxg",
@@ -1425,11 +1426,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-24",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   205,
-   239
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 36.0,
+  "ornek_fark": 0.028,
+  "ornek_tarih": "2026-12-25"
  },
  {
   "video": "1D3JkMZ2gxg",
@@ -1454,7 +1455,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-24",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 92.0,
+  "ornek_fark": 0.011,
+  "ornek_tarih": "2026-12-25",
   "kesit": [
    244,
    364
@@ -2716,7 +2721,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-24",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 16.0,
+  "ornek_fark": 0.062,
+  "ornek_tarih": "2026-12-25",
   "kesit": [
    59,
    131
@@ -4216,11 +4225,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-25",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   29,
-   149
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 50.0,
+  "ornek_fark": 0.12,
+  "ornek_tarih": "2026-12-25"
  },
  {
   "video": "4uOW12_jfB8",
@@ -13450,7 +13459,8 @@
   "kesit": [
    107,
    227
-  ]
+  ],
+  "ornek_deneme": 1
  },
  {
   "video": "GLKBP-UYKJ4",
@@ -13481,7 +13491,8 @@
   "kesit": [
    354,
    430
-  ]
+  ],
+  "ornek_deneme": 1
  },
  {
   "video": "GTnV_libL9Q",
@@ -14534,11 +14545,11 @@
   "durum": "kontrol",
   "tarih": "2026-12-25",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   5,
-   125
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-4-hydrogen",
+  "ornek_fps": 60.0,
+  "ornek_fark": 0.01,
+  "ornek_tarih": "2026-12-25"
  },
  {
   "video": "Hwf3jELj34U",
@@ -20479,11 +20490,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-25",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   19,
-   139
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 99.9,
+  "ornek_fark": 0.009,
+  "ornek_tarih": "2026-12-25"
  },
  {
   "video": "PUqOYlNndmI",
@@ -35716,7 +35727,8 @@
   "kesit": [
    19,
    139
-  ]
+  ],
+  "ornek_deneme": 1
  },
  {
   "video": "jFl51H3TUu4",
@@ -35745,7 +35757,8 @@
   "kesit": [
    239,
    359
-  ]
+  ],
+  "ornek_deneme": 1
  },
  {
   "video": "jFl51H3TUu4",
@@ -35774,7 +35787,8 @@
   "kesit": [
    509,
    629
-  ]
+  ],
+  "ornek_deneme": 1
  },
  {
   "video": "jFl51H3TUu4",
@@ -35803,7 +35817,8 @@
   "kesit": [
    739,
    859
-  ]
+  ],
+  "ornek_deneme": 1
  },
  {
   "video": "jJZNWuHhPMQ",
@@ -39393,11 +39408,11 @@
   "durum": "otomatik",
   "tarih": "2026-12-25",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   5,
-   125
-  ]
+  "ornek": "tuttu",
+  "ornek_model": "gemini-3.8-flash",
+  "ornek_fps": 48.0,
+  "ornek_fark": 0.042,
+  "ornek_tarih": "2026-12-25"
  },
  {
   "video": "o5vDLoMNE8Y",
