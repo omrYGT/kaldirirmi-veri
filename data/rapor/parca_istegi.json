@@ -38,7 +38,17 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-12400F",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-12450H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-920",
    "kisi": 1
   },
   {
@@ -87,7 +97,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 59,
+ "kuyrukta": 61,
  "eklenen": [
   {
    "tur": "gpu",
@@ -255,6 +265,18 @@
    "tur": "gpu",
    "ad": "Radeon 620",
    "puan": 5.0,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-12600H",
+   "puan": 96,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-12600HX",
+   "puan": 106,
    "tarih": "2026-12-26"
   }
  ]

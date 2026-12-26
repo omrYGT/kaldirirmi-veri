@@ -920,6 +920,8 @@
   "Intel Core i5-1145G7": 540,
   "Intel Core i5-4210U": 541,
   "Intel Core i7-13700HX": 542,
-  "Intel Core i5-5200U": 543
+  "Intel Core i5-5200U": 543,
+  "Intel Core i5-12600HX": 544,
+  "Intel Core i5-12600H": 545
  }
 }
