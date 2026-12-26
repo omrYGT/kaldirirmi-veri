@@ -1,7 +1,94 @@
 {
  "sema": 1,
- "tarih": "2026-12-25",
+ "tarih": "2026-12-26",
  "haberler": [
+  {
+   "id": "steam-1852363463764738",
+   "tur": "oyun",
+   "baslik": "Ekran Görüntüsü Yarışması – Cepheden!",
+   "ozet": "256. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçtiğimiz hafta gönderdiğiniz tüm harika ekran görüntülerini görmekten büyük keyif aldık! Bu haftaki ekran görüntüsü yarışması, seçtiğiniz herhangi bir araca açıktır. Pek çok etkinlik var ki…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463764738",
+   "tarih": 1798267226,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/d66fbf64694823ff8108572f51a5f97fb097c0db.png",
+   "diller": {
+    "en": {
+     "baslik": "Screenshot Competition – From the Frontlines!",
+     "ozet": "Welcome to the 256th War Thunder Steam Screenshot Competition! We loved seeing all of your great screenshots this past week! This week's screenshot competition is open to any vehicle of your choice. There are many events that…"
+    },
+    "tr": {
+     "baslik": "Ekran Görüntüsü Yarışması – Cepheden!",
+     "ozet": "256. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçtiğimiz hafta gönderdiğiniz tüm harika ekran görüntülerini görmekten büyük keyif aldık! Bu haftaki ekran görüntüsü yarışması, seçtiğiniz herhangi bir araca açıktır. Pek çok etkinlik var ki…"
+    },
+    "es": {
+     "baslik": "Concurso de capturas de pantalla: ¡Desde el frente!",
+     "ozet": "¡Bienvenidos al 256.º Concurso de capturas de pantalla de War Thunder en Steam! ¡Nos ha encantado ver todas vuestras fantásticas capturas de pantalla de la semana pasada! El concurso de capturas de pantalla de esta semana está abierto a cualquier vehículo que elijáis. Hay muchos eventos que…"
+    },
+    "pt": {
+     "baslik": "Concurso de Capturas de Tela – Direto da linha de frente!",
+     "ozet": "Bem-vindos ao 256º Concurso de Capturas de Tela do War Thunder no Steam! Adoramos ver todas as suas incríveis capturas de tela na semana passada! O concurso de capturas de tela desta semana está aberto a qualquer veículo de sua escolha. Há muitos eventos que…"
+    },
+    "de": {
+     "baslik": "Screenshot-Wettbewerb – Direkt von der Front!",
+     "ozet": "Willkommen zum 256. War Thunder-Steam-Screenshot-Wettbewerb! Wir haben uns sehr über all eure tollen Screenshots in der vergangenen Woche gefreut! Der Screenshot-Wettbewerb dieser Woche steht allen Fahrzeugen eurer Wahl offen. Es gibt viele Events, die…"
+    },
+    "fr": {
+     "baslik": "Concours de captures d'écran – En direct du front !",
+     "ozet": "Bienvenue au 256e concours de captures d'écran War Thunder sur Steam ! Nous avons adoré découvrir toutes vos superbes captures d'écran cette semaine ! Le concours de cette semaine est ouvert à tous les véhicules de votre choix. Il y a de nombreux événements qui…"
+    },
+    "ru": {
+     "baslik": "Конкурс скриншотов — с передовой!",
+     "ozet": "Добро пожаловать на 256-й конкурс скриншотов War Thunder в Steam! Нам было очень приятно посмотреть все ваши замечательные скриншоты за прошедшую неделю! В конкурсе скриншотов на этой неделе можно участвовать с любой техникой на ваш выбор. Есть много событий, которые…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "duyuru-surum-0-12-1",
+   "tur": "duyuru",
+   "baslik": "0.12.1 yayında: Yılbaşı teması ve daha doğru FPS",
+   "ozet": "FPS artık ekran kartına ve ayara göre her oyunda ayrı hesaplanıyor. Parça araması yazım hatasını da anlıyor; listede olmayan ekran kartını ya da işlemciyi tek dokunuşla isteyebiliyorsun. 3 Ocak'a kadar ana sayfada kar ve yeni yıla geri sayım var.",
+   "url": "",
+   "tarih": 1798243200,
+   "kaynak": "Kaldırır Mı?",
+   "dil": "tr",
+   "orijinal": "tr",
+   "diller": {
+    "tr": {
+     "baslik": "0.12.1 yayında: Yılbaşı teması ve daha doğru FPS",
+     "ozet": "FPS artık ekran kartına ve ayara göre her oyunda ayrı hesaplanıyor. Parça araması yazım hatasını da anlıyor; listede olmayan ekran kartını ya da işlemciyi tek dokunuşla isteyebiliyorsun. 3 Ocak'a kadar ana sayfada kar ve yeni yıla geri sayım var."
+    },
+    "en": {
+     "baslik": "Version 0.12.1 is now live: New Year's theme and more accurate FPS",
+     "ozet": "FPS is now calculated separately for each game based on the graphics card and settings. The component search also recognizes typos; you can request a graphics card or processor not listed with a single tap. The homepage features snow and a New Year’s countdown through January 3."
+    },
+    "es": {
+     "baslik": "Versión 0.12.1 ya está disponible: tema de Año Nuevo y mayor precisión en los FPS",
+     "ozet": "Los FPS ahora se calculan por separado en cada juego, en función de la tarjeta gráfica y la configuración. La búsqueda de componentes también detecta los errores ortográficos; puedes solicitar una tarjeta gráfica o un procesador que no aparezca en la lista con un solo toque. Hasta el 3 de enero, en la página de inicio hay nieve y una cuenta atrás para el Año Nuevo."
+    },
+    "pt": {
+     "baslik": "Versão 0.12.1 disponível: Tema de Ano Novo e FPS mais preciso",
+     "ozet": "O FPS agora é calculado separadamente para cada jogo, dependendo da placa de vídeo e das configurações. A função de busca por peças também reconhece erros de digitação; você pode solicitar uma placa de vídeo ou um processador que não esteja na lista com apenas um toque. Até 3 de janeiro, a página inicial exibe neve e uma contagem regressiva para o Ano Novo."
+    },
+    "de": {
+     "baslik": "Version 0.12.1 ist da: Neujahrs-Design und verbesserte FPS",
+     "ozet": "Die FPS werden nun je nach Grafikkarte und Einstellungen für jedes Spiel separat berechnet. Die Suchfunktion erkennt auch Tippfehler; du kannst Grafikkarten oder Prozessoren, die nicht in der Liste aufgeführt sind, mit einem einzigen Fingertipp anfordern. Bis zum 3. Januar gibt es auf der Startseite Schnee und einen Countdown zum neuen Jahr."
+    },
+    "fr": {
+     "baslik": "Version 0.12.1 disponible : thème du Nouvel An et un FPS plus précis",
+     "ozet": "Le FPS est désormais calculé séparément pour chaque jeu, en fonction de la carte graphique et des paramètres. La recherche par composant détecte également les fautes de frappe ; tu peux demander une carte graphique ou un processeur qui ne figure pas dans la liste d'un simple clic. Jusqu'au 3 janvier, la page d'accueil affiche de la neige et un compte à rebours pour la nouvelle année."
+    },
+    "ru": {
+     "baslik": "Вышла версия 0.12.1: новогодняя тема и более стабильная частота кадров",
+     "ozet": "Теперь FPS рассчитывается отдельно для каждой игры в зависимости от видеокарты и настроек. Поиск компонентов распознает даже опечатки; вы можете заказать видеокарту или процессор, которых нет в списке, одним касанием. До 3 января на главной странице отображается снег и идет обратный отсчет до Нового года."
+    }
+   },
+   "detay": false
+  },
   {
    "id": "steam-1852363463762609",
    "tur": "oyun",
@@ -268,51 +355,6 @@
     "ru": {
      "baslik": "9 обзоров новостей от Kings на зимней распродаже издательских прав «Hooded Horse»",
      "ozet": "Привет всем! Разработчики 9 Kings усердно работают над улучшением игры, добавлением новых элементов и корректировкой баланса после выхода обновления 1.0. Ознакомьтесь с полным обзором ниже, чтобы узнать о последних новостях из мира разработки, которые вы, возможно, пропустили…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463759392",
-   "tur": "oyun",
-   "baslik": "İyi Tatiller, Mutlu Noeller ve Yeni Yılınız Kutlu Olsun!",
-   "ozet": "Noel’in yaklaşması ve 2026 yılının sona ermesiyle birlikte, War Thunder’da geçen bir başka hareketli yılı geriye dönüp değerlendirmek istiyoruz! Beş büyük güncelleme ve sayısız yama ile Macar…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463759392",
-   "tarih": 1798117213,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/ae0b755352c9c31144537588f8a2153a6cba4e28.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Happy Holidays, Merry Christmas and a Happy New Year!",
-     "ozet": "With Christmas just around the corner and 2026 drawing to a close, we’d like to take a moment to look back on another eventful year in War Thunder! Across five Major Updates and heaps of patches, we’ve introduced Hungarian…"
-    },
-    "tr": {
-     "baslik": "İyi Tatiller, Mutlu Noeller ve Yeni Yılınız Kutlu Olsun!",
-     "ozet": "Noel’in yaklaşması ve 2026 yılının sona ermesiyle birlikte, War Thunder’da geçen bir başka hareketli yılı geriye dönüp değerlendirmek istiyoruz! Beş büyük güncelleme ve sayısız yama ile Macar…"
-    },
-    "es": {
-     "baslik": "¡Felices fiestas, feliz Navidad y próspero Año Nuevo!",
-     "ozet": "Con la Navidad a la vuelta de la esquina y el año 2026 llegando a su fin, nos gustaría dedicar un momento a repasar otro año lleno de acontecimientos en War Thunder. A lo largo de cinco actualizaciones importantes y un montón de parches, hemos introducido los vehículos húngaros…"
-    },
-    "pt": {
-     "baslik": "Boas Festas, Feliz Natal e Feliz Ano Novo!",
-     "ozet": "Com o Natal se aproximando e 2026 chegando ao fim, gostaríamos de reservar um momento para relembrar mais um ano repleto de acontecimentos no War Thunder! Ao longo de cinco grandes atualizações e inúmeros patches, introduzimos os húngaros…"
-    },
-    "de": {
-     "baslik": "Schöne Feiertage, frohe Weihnachten und ein gutes neues Jahr!",
-     "ozet": "Da Weihnachten vor der Tür steht und das Jahr 2026 sich dem Ende zuneigt, möchten wir einen Moment innehalten und auf ein weiteres ereignisreiches Jahr in War Thunder zurückblicken! Mit fünf großen Updates und unzähligen Patches haben wir ungarische…"
-    },
-    "fr": {
-     "baslik": "Joyeuses fêtes, joyeux Noël et bonne année !",
-     "ozet": "À l'approche de Noël et alors que l'année 2026 touche à sa fin, nous aimerions prendre un moment pour revenir sur une nouvelle année riche en événements dans War Thunder ! Au fil de cinq mises à jour majeures et d'une multitude de correctifs, nous avons introduit des véhicules hongrois…"
-    },
-    "ru": {
-     "baslik": "С праздниками, с Рождеством и с Новым годом!",
-     "ozet": "В преддверии Рождества и в конце 2026 года мы хотели бы уделить немного времени, чтобы оглянуться назад и подвести итоги ещё одного насыщенного событиями года в War Thunder! В рамках пяти крупных обновлений и множества патчей мы представили венгерские…"
     }
    },
    "ceviri": true

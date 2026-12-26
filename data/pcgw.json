@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 43,
-  "tarih": "2026-12-25"
+  "sayi": 6,
+  "tarih": "2026-12-26"
  },
  "oyunlar": {
   "-1": {
@@ -1448,6 +1448,12 @@
    "sayfa": "Shapez",
    "tarih": "2026-12-07"
   },
+  "1321680": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Hello Neighbor 2",
+   "tarih": "2026-12-26"
+  },
   "1324780": {
    "bulundu": true,
    "motor": "Unity",
@@ -1606,6 +1612,10 @@
   "1372110": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1373880": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "1374490": {
    "bulundu": true,
@@ -2008,6 +2018,15 @@
    ],
    "sayfa": "The Callisto Protocol",
    "tarih": "2026-12-07"
+  },
+  "1547000": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Grand Theft Auto: San Andreas – The Definitive Edition",
+   "tarih": "2026-12-26"
   },
   "1548850": {
    "bulundu": true,
@@ -2628,6 +2647,20 @@
   "1859910": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1867240": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Wardogs",
+   "tarih": "2026-12-26"
   },
   "1868140": {
    "bulundu": false,
@@ -4652,6 +4685,10 @@
    "motor": "Unity",
    "sayfa": "World of Guns: Gun Disassembly",
    "tarih": "2026-12-07"
+  },
+  "2625420": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "2634950": {
    "bulundu": true,
@@ -10526,6 +10563,10 @@
    ],
    "sayfa": "Cities: Skylines II",
    "tarih": "2026-12-07"
+  },
+  "952060": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "960090": {
    "bulundu": true,

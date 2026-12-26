@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 44,
-  "tarih": "2026-12-25"
+  "sayi": 54,
+  "tarih": "2026-12-26"
  },
  "oyunlar": {
   "10": {
@@ -5088,6 +5088,31 @@
    ],
    "tarih": "2026-12-16"
   },
+  "1321680": {
+   "etiket": [
+    "Adventure",
+    "Puzzle",
+    "Horror",
+    "First-Person",
+    "Action-Adventure",
+    "Singleplayer",
+    "Parkour",
+    "Atmospheric",
+    "Colorful",
+    "Psychological Horror",
+    "Stealth",
+    "Survival Horror",
+    "Action",
+    "Family Friendly",
+    "Story Rich",
+    "Dark",
+    "Artificial Intelligence",
+    "Sandbox",
+    "Thriller",
+    "Funny"
+   ],
+   "tarih": "2026-12-26"
+  },
   "1324780": {
    "etiket": [
     "World War II",
@@ -5685,6 +5710,31 @@
     "Sexual Content"
    ],
    "tarih": "2026-12-16"
+  },
+  "1373880": {
+   "etiket": [
+    "Adventure",
+    "Strategy",
+    "Puzzle",
+    "Stealth",
+    "Horror",
+    "Survival",
+    "Investigation",
+    "Puzzle-Platformer",
+    "Survival Horror",
+    "3D",
+    "Cartoony",
+    "Colorful",
+    "First-Person",
+    "Psychedelic",
+    "Atmospheric",
+    "Conspiracy",
+    "Detective",
+    "Mystery",
+    "Psychological",
+    "Multiplayer"
+   ],
+   "tarih": "2026-12-26"
   },
   "1374490": {
    "etiket": [
@@ -7161,6 +7211,31 @@
    ],
    "tarih": "2026-12-14"
   },
+  "1547000": {
+   "etiket": [
+    "Sexual Content",
+    "Open World",
+    "Action",
+    "Crime",
+    "Nudity",
+    "Third-Person Shooter",
+    "Violent",
+    "Adventure",
+    "Singleplayer",
+    "Action-Adventure",
+    "1990's",
+    "Third Person",
+    "Story Rich",
+    "Gore",
+    "Combat",
+    "Classic",
+    "Sandbox",
+    "Multiplayer",
+    "Memes",
+    "Psychological Horror"
+   ],
+   "tarih": "2026-12-26"
+  },
   "1548850": {
    "etiket": [
     "Early Access",
@@ -7884,8 +7959,29 @@
    "tarih": "2026-12-16"
   },
   "1636440": {
-   "etiket": [],
-   "tarih": "2026-12-19"
+   "etiket": [
+    "Horror",
+    "Adventure",
+    "First-Person",
+    "Action",
+    "Psychological Horror",
+    "Survival Horror",
+    "Exploration",
+    "Action-Adventure",
+    "3D",
+    "Atmospheric",
+    "Singleplayer",
+    "Psychological",
+    "1990's",
+    "Violent",
+    "Cinematic",
+    "LGBTQ+",
+    "Stealth",
+    "Story Rich",
+    "Multiple Endings",
+    "Puzzle"
+   ],
+   "tarih": "2026-12-26"
   },
   "1637320": {
    "etiket": [
@@ -8600,7 +8696,7 @@
   },
   "1752080": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "1761390": {
    "etiket": [
@@ -8878,8 +8974,29 @@
    "tarih": "2026-12-12"
   },
   "1808500": {
-   "etiket": [],
-   "tarih": "2026-12-19"
+   "etiket": [
+    "Extraction Shooter",
+    "PvE",
+    "Multiplayer",
+    "PvP",
+    "Third-Person Shooter",
+    "Shooter",
+    "Online Co-Op",
+    "Post-apocalyptic",
+    "Survival",
+    "Sci-fi",
+    "Third Person",
+    "Atmospheric",
+    "Crafting",
+    "Open World",
+    "Inventory Management",
+    "Action",
+    "Combat",
+    "Futuristic",
+    "Character Customization",
+    "Realistic"
+   ],
+   "tarih": "2026-12-26"
   },
   "1809530": {
    "etiket": [],
@@ -9228,6 +9345,31 @@
     "Action"
    ],
    "tarih": "2026-12-14"
+  },
+  "1867240": {
+   "etiket": [
+    "Early Access",
+    "FPS",
+    "Military",
+    "Multiplayer",
+    "Action",
+    "Tactical",
+    "PvP",
+    "Realistic",
+    "Shooter",
+    "Combat",
+    "Wargame",
+    "Simulation",
+    "Massively Multiplayer",
+    "Team-Based",
+    "Modern",
+    "Destruction",
+    "Vehicular Combat",
+    "Class-Based",
+    "Open World",
+    "Sniper"
+   ],
+   "tarih": "2026-12-26"
   },
   "1868140": {
    "etiket": [
@@ -9760,11 +9902,11 @@
   },
   "1962700": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "1963610": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "1966720": {
    "etiket": [
@@ -10847,11 +10989,11 @@
   },
   "2073620": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2073850": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2075070": {
    "etiket": [
@@ -11084,7 +11226,7 @@
   },
   "2101960": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2103140": {
    "etiket": [
@@ -13092,7 +13234,7 @@
   },
   "2272360": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "227300": {
    "etiket": [
@@ -13250,7 +13392,7 @@
   },
   "2288340": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2290180": {
    "etiket": [
@@ -13928,7 +14070,7 @@
   },
   "2357570": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2358720": {
    "etiket": [
@@ -15163,7 +15305,7 @@
   },
   "2453660": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2456740": {
    "etiket": [
@@ -15342,7 +15484,7 @@
   },
   "2483190": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "248390": {
    "etiket": [
@@ -15546,7 +15688,7 @@
   },
   "2507950": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "250900": {
    "etiket": [
@@ -15675,7 +15817,7 @@
   },
   "2524890": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "252490": {
    "etiket": [
@@ -16347,6 +16489,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "2625420": {
+   "etiket": [
+    "Early Access",
+    "Adventure",
+    "Automobile Sim",
+    "Multiplayer",
+    "Simulation",
+    "Action",
+    "Casual",
+    "Driving",
+    "Exploration",
+    "Shooter",
+    "Co-op",
+    "First-Person",
+    "FPS",
+    "Post-apocalyptic",
+    "Realistic",
+    "Survival",
+    "Open World",
+    "Racing",
+    "Horror",
+    "Online Co-Op"
+   ],
+   "tarih": "2026-12-26"
+  },
   "2634950": {
    "etiket": [
     "Racing",
@@ -16370,7 +16537,7 @@
   },
   "2638890": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "264200": {
    "etiket": [
@@ -16998,7 +17165,7 @@
   },
   "2713000": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "271590": {
    "etiket": [
@@ -17398,11 +17565,11 @@
   },
   "2806050": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2807960": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "281990": {
    "etiket": [
@@ -17510,7 +17677,7 @@
   },
   "2828020": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "2828860": {
    "etiket": [
@@ -18487,7 +18654,7 @@
   },
   "3008130": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "300840": {
    "etiket": [
@@ -18864,7 +19031,7 @@
   },
   "3065940": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "3070070": {
    "etiket": [
@@ -19372,7 +19539,7 @@
   },
   "3156330": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "3156770": {
    "etiket": [
@@ -19401,7 +19568,7 @@
   },
   "3159330": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "3164500": {
    "etiket": [
@@ -19430,7 +19597,7 @@
   },
   "3164960": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "317360": {
    "etiket": [
@@ -19967,7 +20134,7 @@
   },
   "3280350": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "329050": {
    "etiket": [
@@ -20075,7 +20242,7 @@
   },
   "3321460": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "33230": {
    "etiket": [
@@ -20379,7 +20546,7 @@
   },
   "3357650": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "337000": {
    "etiket": [
@@ -20537,7 +20704,7 @@
   },
   "3405690": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "341800": {
    "etiket": [
@@ -20616,7 +20783,7 @@
   },
   "3425460": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "343780": {
    "etiket": [
@@ -20828,7 +20995,7 @@
   },
   "3513350": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "35140": {
    "etiket": [
@@ -20857,7 +21024,7 @@
   },
   "3527290": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "35450": {
    "etiket": [
@@ -20940,7 +21107,7 @@
   },
   "3561900": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "356670": {
    "etiket": [
@@ -21180,7 +21347,7 @@
   },
   "3606480": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "361280": {
    "etiket": [
@@ -21817,7 +21984,7 @@
   },
   "3751260": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "376210": {
    "etiket": [
@@ -21846,11 +22013,11 @@
   },
   "3764200": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "3768760": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "377160": {
    "etiket": [
@@ -22704,7 +22871,7 @@
   },
   "3932890": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "393380": {
    "etiket": [
@@ -23009,7 +23176,7 @@
   },
   "4004820": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "400750": {
    "etiket": [
@@ -23187,7 +23354,7 @@
   },
   "4080220": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "40970": {
    "etiket": [
@@ -23566,7 +23733,7 @@
   },
   "4150720": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "415200": {
    "etiket": [
@@ -23942,7 +24109,7 @@
   },
   "4252340": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "425580": {
    "etiket": [
@@ -24700,7 +24867,7 @@
   },
   "4452700": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "445980": {
    "etiket": [
@@ -24729,7 +24896,7 @@
   },
   "4465480": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "447020": {
    "etiket": [
@@ -24933,7 +25100,7 @@
   },
   "4530370": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "454650": {
    "etiket": [
@@ -30394,7 +30561,7 @@
   },
   "5275590": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "529340": {
    "etiket": [
@@ -30710,7 +30877,7 @@
   },
   "5484940": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "550": {
    "etiket": [
@@ -34577,7 +34744,7 @@
   },
   "714210": {
    "etiket": [],
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-26"
   },
   "719040": {
    "etiket": [
@@ -39701,6 +39868,31 @@
     "Psychological Horror"
    ],
    "tarih": "2026-12-12"
+  },
+  "952060": {
+   "etiket": [
+    "Action",
+    "Zombies",
+    "Horror",
+    "Female Protagonist",
+    "Multiplayer",
+    "Survival Horror",
+    "Singleplayer",
+    "Remake",
+    "Third Person",
+    "Co-op",
+    "Gore",
+    "Third-Person Shooter",
+    "Story Rich",
+    "Violent",
+    "Atmospheric",
+    "Adventure",
+    "Sexual Content",
+    "Classic",
+    "Great Soundtrack",
+    "Difficult"
+   ],
+   "tarih": "2026-12-26"
   },
   "960090": {
    "etiket": [

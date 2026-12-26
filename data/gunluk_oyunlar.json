@@ -6577,5 +6577,46 @@
   "pop": 12.422,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1867240,
+  "ad": "WARDOGS",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Massively Multiplayer",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "10 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 192985,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/59d4daf753bd5d982e6675f7eee363bc817c574e/header.jpg?t=1794488577",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel® Core i5 8600, AMD Ryzen 5 3500\nMemory: 16 GB RAM\nGraphics:  Nvidia GTX 1660, Radeon RX 590\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nAdditional Notes: 1080p Low @ 60fps (Upscaled)",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core i5 8600, AMD Ryzen 5 3500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 1660, Radeon RX 590",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel® Core i7 12700k, AMD Ryzen 7 5700x\nMemory: 16 GB RAM\nGraphics: Nvidia RTX 3070, AMD Radeon RX 6700 XT\nNetwork: Broadband Internet connection\nStorage: 50 GB available space\nAdditional Notes: 1440p Medium @ 70fps+ (Native) or 4k Medium @ 60fps+ (Upscaled)",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel® Core i7 12700k, AMD Ryzen 7 5700x",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia RTX 3070, AMD Radeon RX 6700 XT",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 17.255,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]
