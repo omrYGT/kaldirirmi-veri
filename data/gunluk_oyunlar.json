@@ -7917,5 +7917,87 @@
   "pop": 13.119,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5641690,
+  "ad": "Todo Crew",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "17 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5641690/63e887c3083f88f1a2d912d9555fe0b8fc6f9916/header.jpg?t=1797573125",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-6600 / AMD Ryzen 3 1300X\nMemory: 8 GB RAM\nGraphics: GTX 1060 6 GB / RX 580 8 G\nDirectX: Version 12\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-6600 / AMD Ryzen 3 1300X",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 1060 6 GB / RX 580 8 G",
+     "directx": "Version 12",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/11 64-bit\nProcessor: Intel Core i5-10600K / AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: RTX 2070 / RX 6700 XT\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i5-10600K / AMD Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "RTX 2070 / RX 6700 XT",
+     "directx": "Version 12",
+     "depolama": "500 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2853730,
+  "ad": "Skull and Bones",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "cikis_tarihi": "22 Aug, 2024",
+  "yakinda": false,
+  "inceleme": 4816,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2853730/9d4e3e06c30ccc2e2891dab843566b33be9b8874/header_alt_assets_4.jpg?t=1796724367",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit)\nProcessor: Intel i3 4150 or AMD FX 4300\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 950 2GB or AMD Radeon R9 270X 2GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 90 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Intel i3 4150 or AMD FX 4300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 950 2GB or AMD Radeon R9 270X 2GB",
+     "directx": "Version 11",
+     "depolama": "90 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit) or Windows 11 (64-bit)\nProcessor: Intel i7 8700k AMD Ryzen5 3600\nMemory: 16 GB RAM\nGraphics: Nvidia RTX 2070 8GB or AMD RX 5700XT 8GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 90 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit) or Windows 11 (64-bit)",
+     "islemci": "Intel i7 8700k AMD Ryzen5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia RTX 2070 8GB or AMD RX 5700XT 8GB",
+     "directx": "Version 11",
+     "depolama": "90 GB available space"
+    }
+   }
+  },
+  "pop": 12.446,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

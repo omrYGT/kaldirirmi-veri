@@ -87,7 +87,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 56,
+ "kuyrukta": 57,
  "eklenen": [
   {
    "tur": "gpu",
@@ -249,6 +249,12 @@
    "tur": "cpu",
    "ad": "Intel Core i7-13700HX",
    "puan": 131,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "Radeon 620",
+   "puan": 5.0,
    "tarih": "2026-12-26"
   }
  ]
