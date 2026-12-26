@@ -400,6 +400,12 @@
    "ad": "Intel Core i3-3210",
    "puan": 24,
    "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-10200H",
+   "puan": 60,
+   "tarih": "2026-12-26"
   }
  ]
 }
