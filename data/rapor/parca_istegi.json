@@ -117,7 +117,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 67,
+ "kuyrukta": 72,
  "eklenen": [
   {
    "tur": "gpu",
@@ -315,6 +315,24 @@
    "tur": "cpu",
    "ad": "Intel Core i7-3537U",
    "puan": 24,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-3230M",
+   "puan": 24,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-2670QM",
+   "puan": 27,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-2410M",
+   "puan": 21,
    "tarih": "2026-12-26"
   }
  ]

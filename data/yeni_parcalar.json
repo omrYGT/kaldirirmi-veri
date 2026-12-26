@@ -47,7 +47,10 @@
   {"ad": "Intel Core i5-12600H", "marka": "Intel", "puan": 96, "laptop": true, "eslesme": ["I5-12600H"], "kaynak": "Parça kataloğu: Technical City 96, Wikipedia (hız, çekirdek) 97 (kıyas: Core i5-12500H, Core i5-13500H, Core i7-12650H)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i5-12600HX", "marka": "Intel", "puan": 106, "laptop": true, "eslesme": ["I5-12600HX"], "kaynak": "Parça kataloğu: Technical City 114, Wikipedia (hız, çekirdek) 98 (kıyas: Core i7-12700H, Core i5-13450HX, Core i7-12800H)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "AMD Ryzen 7 7700X3D", "marka": "AMD", "puan": 162, "laptop": false, "eslesme": ["RYZEN 7 7700X3D"], "kaynak": "Parça kataloğu: Technical City 164, Wikipedia (hız, çekirdek, bellek) 160 (kıyas: Ryzen 7 7800X3D, Ryzen 7 9850X3D, Ryzen 7 9800X3D)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i7-3537U", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I7-3537U"], "kaynak": "Parça kataloğu: Technical City 25, Notebookcheck 23 (kıyas: Core i3-3240, Core i3-3220, Core i5-6200U)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i7-3537U", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I7-3537U"], "kaynak": "Parça kataloğu: Technical City 25, Notebookcheck 23 (kıyas: Core i3-3240, Core i3-3220, Core i5-6200U)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i5-3230M", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I5-3230M"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 23 (kıyas: Core i5-6200U, Core i3-3240, Core i3-3220)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i7-2670QM", "marka": "Intel", "puan": 27, "laptop": true, "eslesme": ["I7-2670QM"], "kaynak": "Parça kataloğu: Technical City 29, Notebookcheck 25 (kıyas: Core i5-2320, Core i5-2310, Core i5-2400)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i5-2410M", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I5-2410M"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 21, Wikipedia (hız, çekirdek) 19 (kıyas: Core i3-2120, Core i5-3337U, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

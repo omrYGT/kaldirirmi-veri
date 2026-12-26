@@ -925,6 +925,9 @@
   "Intel Core i5-12600HX": 544,
   "Intel Core i5-12600H": 545,
   "Intel Core i7-3537U": 546,
-  "AMD Ryzen 7 7700X3D": 547
+  "AMD Ryzen 7 7700X3D": 547,
+  "Intel Core i7-2670QM": 548,
+  "Intel Core i5-3230M": 549,
+  "Intel Core i5-2410M": 550
  }
 }
