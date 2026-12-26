@@ -28,6 +28,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 3050 8GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5090",
    "kisi": 1
   },
