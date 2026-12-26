@@ -756,6 +756,19 @@ class KilitSinirli(unittest.TestCase):
         self.assertIsNone(TK.kilit_yakinligi({}, 60))
         self.assertAlmostEqual(TK.kilit_yakinligi(self.OYUN, 57), 0.95)
 
+    def test_gta_legacy_188de_duran_okumalar_ogrenmeye_girmez(self):
+        """Yayındaki kararlar: 188'in %95'ine (178,6) ulaşan Legacy okumaları k / ayar / fk öğrenimine girmedi"""
+        with open(TK.YT_OLCUMLER, encoding="utf-8") as f:
+            legacy = [k for k in json.load(f) if k.get("oyun_id") == 271590]
+        kararlar = TK.kararlari_oku()
+        dayanan = [f"{k['video']}@{k['bas']}" for k in legacy if k["fps"] >= TK.KILIT_YAKIN * 188]
+        self.assertGreaterEqual(len(dayanan), 8)
+        self.assertEqual({a: kararlar.get(a) for a in dayanan if kararlar.get(a) in TK.KALIBRASYONA_GIREN}, {})
+        with open(TK.KILIT_SINIRLI, encoding="utf-8") as f:
+            kilit = [k for k in json.load(f) if k["oyun_id"] == 271590]
+        self.assertGreaterEqual(len(kilit), 8)
+        self.assertEqual({k["kilit"] for k in kilit}, {188})
+
     def test_kilide_dayanan_olcum_k_ya_girmez(self):
         for olcum in (57, 59.5, 60, 61):                     # %95 sınırı dahil; kilidin biraz üstü de (okuma payı)
             sonuc, cpu, kilit = self.hesapla(olcum, video="v", bas=30)

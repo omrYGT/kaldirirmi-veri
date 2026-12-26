@@ -576,6 +576,48 @@ class DartIleAyni(unittest.TestCase):
             self.fail(f"{len(farklar)} fark (ilk 25):\n" + "\n".join(farklar[:25]))
 
 
+class GtaLegacyKilidi(unittest.TestCase):
+    """GTA V Legacy yayında 188 FPS'e kilitli: uygulama (Dart) ve site (Python) kilidi aynı uygular; güçlü PC'de ikisi
+    de tam 188 gösterir, zayıf PC'nin tahmini değişmez. Enhanced (3240220) kilitli değildir."""
+    LEGACY, ENHANCED, KILIT = 271590, 3240220, 188
+
+    @classmethod
+    def setUpClass(cls):
+        yayin, cls.parcalar = karmali_yayin()
+        cls.oyun = {o["id"]: o for o in yayin if o["id"] in (cls.LEGACY, cls.ENHANCED)}
+        cls.kilitsiz = {**{a: v for a, v in cls.oyun[cls.LEGACY].items() if a != "fpsKilidi"}, "id": -cls.LEGACY}
+        cls.gpu = {g["ad"]: g for g in cls.parcalar["gpu"]}
+        cls.cpu = {c["ad"]: c for c in cls.parcalar["cpu"]}
+        cls.durumlar = durumlar()
+
+    def test_yayinda_yalniz_legacy_kilitli(self):
+        self.assertEqual(self.oyun[self.LEGACY].get("fpsKilidi"), self.KILIT)
+        self.assertNotIn("fpsKilidi", self.oyun[self.ENHANCED])
+
+    def test_site_motoru_tam_kilitte_keser(self):
+        kesilen = ayni = 0
+        for d in self.durumlar:
+            pc = F.pc_olustur(self.gpu[d["gpu"]], self.cpu[d["cpu"]], d["ram"], d["watt"])
+            for coz in (1080, 1440):
+                for ayar in F.AYAR_SIRA:
+                    ham, fps = (F.tahmin(o, pc, ayar, coz)[0] for o in (self.kilitsiz, self.oyun[self.LEGACY]))
+                    self.assertEqual(fps, min(ham, self.KILIT), (d, coz, ayar))
+                    kesilen += ham > self.KILIT
+                    ayni += ham <= self.KILIT
+        self.assertGreater(kesilen, 50)
+        self.assertGreater(ayni, 50)
+
+    def test_uygulama_ve_site_ayni(self):
+        oyunlar = [self.oyun[self.LEGACY], self.kilitsiz]
+        sonuc = dart_calistir(dart_hazir(), oyunlar, self.parcalar, self.durumlar)
+        sayi, farklar = karsilastir(sonuc, oyunlar, self.durumlar, self.gpu, self.cpu)
+        print(f"\nGTA V Legacy kilidi: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
+        self.assertEqual(farklar[:10], [])
+        en_cok = {i: max(max(s[3]) for s in sonuc if s[1] == i) for i in (self.LEGACY, -self.LEGACY)}
+        self.assertEqual(en_cok[self.LEGACY], self.KILIT, "Dart motoru kilidi aşmaz ve ona ulaşır")
+        self.assertGreater(en_cok[-self.LEGACY], self.KILIT, "kilit gerçekten kesiyor")
+
+
 class KalibreKayit(unittest.TestCase):
     """Kalibrasyon alanları elle doldurulmuş kayıtlar: Dart ile Python aynı FPS'i, aynı kaynağı ve aynı güveni verir.
     Geçerli "kalibrasyon" nesnesi (sözlük, k > 0, 1 <= kc <= 10) üst düzey k / guven'in yerine geçer; bozuksa
