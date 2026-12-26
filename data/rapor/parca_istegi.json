@@ -1,7 +1,7 @@
 {
  "aciklama": "Parça istekleri (arac/parca_istegi.py). arama_bulamadi: parça listede olduğu halde istenmiş (son 30 gün, kişi sayısı). Yalnız bizim parça adlarımız ve sayılar; kullanıcı metni yazılmaz.",
  "arama_bulamadi": [],
- "kuyrukta": 1,
+ "kuyrukta": 3,
  "eklenen": [
   {
    "tur": "gpu",
@@ -13,6 +13,18 @@
    "tur": "cpu",
    "ad": "Intel Core i5-4200U",
    "puan": 22,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-4000M",
+   "puan": 20,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-2520M",
+   "puan": 23,
    "tarih": "2026-12-26"
   }
  ]
