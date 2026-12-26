@@ -225,6 +225,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I5-4760",
+   "sayi": 1,
+   "oyunlar": [
+    "Hello Neighbor 2"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I5-5257U",
    "sayi": 1,
    "oyunlar": [

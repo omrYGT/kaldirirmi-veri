@@ -6495,5 +6495,87 @@
   "pop": 16.312,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1373880,
+  "ad": "Hello Neighbor 2 Alpha 1",
+  "ucretsiz": true,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "29 Dec, 2020",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1373880/header.jpg?t=1781538077",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: i5 or better\nMemory: 6 GB RAM\nGraphics: GTX 770 and up\nDirectX: Version 11\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "i5 or better",
+     "ram": "6 GB RAM",
+     "ekran_karti": "GTX 770 and up",
+     "directx": "Version 11",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: i7\nMemory: 8 GB RAM\nGraphics: GTX 1060\nDirectX: Version 11\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "i7",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 1060",
+     "directx": "Version 11",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1321680,
+  "ad": "Hello Neighbor 2",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "6 Dec, 2022",
+  "yakinda": false,
+  "inceleme": 4729,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1321680/header.jpg?t=1784143360",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10/11 x64\nProcessor: Intel i3 4th gen / AMD Athlon X4 880K\nMemory: 6 GB RAM\nGraphics: GeForce GTX 750 Ti / AMD Radeon HD 7850\nDirectX: Version 12\nStorage: 20 GB available space\nAdditional Notes: HDD",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 x64",
+     "islemci": "Intel i3 4th gen / AMD Athlon X4 880K",
+     "ram": "6 GB RAM",
+     "ekran_karti": "GeForce GTX 750 Ti / AMD Radeon HD 7850",
+     "directx": "Version 12",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/11 x64\nProcessor: Intel i5-4760 / AMD FX 9370\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1660 Ti / AMD  Radeon RX Vega 56\nDirectX: Version 12\nStorage: 20 GB available space\nAdditional Notes: SSD",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 x64",
+     "islemci": "Intel i5-4760 / AMD FX 9370",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce GTX 1660 Ti / AMD  Radeon RX Vega 56",
+     "directx": "Version 12",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 12.422,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]
