@@ -6697,5 +6697,45 @@
   "pop": 0.0,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1203190,
+  "ad": "Wreckfest 2",
+  "ucretsiz": false,
+  "turler": [
+   "Racing",
+   "Early Access"
+  ],
+  "cikis_tarihi": "20 Mar, 2025",
+  "yakinda": false,
+  "inceleme": 6029,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203190/f0acbaf43e916d6bda1f37537b624eeda4ce93b0/header_alt_assets_11.jpg?t=1797344773",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or 11\nProcessor: Core i5 8600 / Ryzen 5 3500 or equivalent 6 core CPU\nMemory: 8 GB RAM\nGraphics: GTX 1060 with 6GB VRAM / RX 580\nDirectX: Version 12\nStorage: 15 GB available space\nAdditional Notes: For 1080p - 30 FPS at low graphics preset. These requirements will be lowered during the early access phase.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or 11",
+     "islemci": "Core i5 8600 / Ryzen 5 3500 or equivalent 6 core CPU",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 1060 with 6GB VRAM / RX 580",
+     "directx": "Version 12",
+     "depolama": "15 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or 11\nProcessor: Core i7 9700 / Ryzen 5 3600X or equivalent 6 core CPU\nMemory: 16 GB RAM\nGraphics: RTX 3070 / 6800 XT\nDirectX: Version 12\nStorage: 15 GB available space\nAdditional Notes: For 1080p 60 FPS at high graphics preset. These requirements will be lowered during the early access phase.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or 11",
+     "islemci": "Core i7 9700 / Ryzen 5 3600X or equivalent 6 core CPU",
+     "ram": "16 GB RAM",
+     "ekran_karti": "RTX 3070 / 6800 XT",
+     "directx": "Version 12",
+     "depolama": "15 GB available space"
+    }
+   }
+  },
+  "pop": 12.739,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

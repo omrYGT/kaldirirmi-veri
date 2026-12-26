@@ -65,6 +65,18 @@
    "ad": "Intel Core i5-2450M",
    "puan": 22,
    "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-5500U",
+   "puan": 25,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 5500F",
+   "puan": 94,
+   "tarih": "2026-12-26"
   }
  ]
 }
