@@ -258,6 +258,20 @@ class GercekVeri(unittest.TestCase):
             self.assertNotIn(ad, [k["ad"] for k in self.katalog[tur]])
         self.assertEqual(self.parcalar["eskiAdlar"]["Radeon HD 7670M"], "HD 7670M")
 
+    def test_geforce_820m_listede_radeon_820m_ayri(self):
+        """26.12.2026'da onaylandı. Windows adında "Laptop" yok: uygulama kartı eskiAdlar'dan bulur (840M gibi)"""
+        p = {g["ad"]: g for g in self.parcalar["gpu"]}
+        self.assertEqual([p["820M"][a] for a in ("marka", "puan", "vram", "laptop")], ["NVIDIA", 2.5, 2, True])
+        self.assertEqual([p["Radeon 820M"][a] for a in ("marka", "puan", "dahili")], ["AMD", 11, True])
+        eski = self.parcalar["eskiAdlar"]
+        self.assertEqual([eski.get(a) for a in ("NVIDIA GeForce 820M", "GeForce GT 820M")], ["820M", "820M"])
+        self.assertNotIn("820M", [b for a, b in eski.items() if "radeon" in a.lower()])
+        self.assertFalse([k["ad"] for k in self.katalog["gpu"] if PI.sade(k["ad"], "gpu") in ("820m", "gt820m")])
+        # Bekleyen istek karşılanmış sayılır (sunucu markayı göndermez: "820m" iki kartın da adıdır, ikisi de listede)
+        for metin in ("NVIDIA GeForce 820M", "GeForce 820M Laptop", "820M", "AMD Radeon(TM) 820M Graphics"):
+            self.assertEqual(self.bul("gpu", metin)[0], "listede", metin)
+        self.assertEqual(self.bul("gpu", "NVIDIA GeForce GT 820M laptop"), ("listede", "820M"))
+
     def test_yazim_hatalari(self):
         for tur, metin, model in (("gpu", "rtx 3006", "RTX 3060"), ("gpu", "rx 58o", "RX 580"),
                                   ("cpu", "ryzn 5 5600", "AMD Ryzen 5 5600")):
