@@ -13,11 +13,16 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 5090",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 560 4GB",
    "kisi": 1
   }
  ],
- "kuyrukta": 6,
+ "kuyrukta": 8,
  "eklenen": [
   {
    "tur": "gpu",

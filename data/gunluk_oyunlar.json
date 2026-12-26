@@ -6618,5 +6618,84 @@
   "pop": 17.255,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 976590,
+  "ad": "Bus Simulator 21 Next Stop",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation"
+  ],
+  "cikis_tarihi": "7 Sep, 2021",
+  "yakinda": false,
+  "inceleme": 4041,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976590/header.jpg?t=1768874089",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-Bit\nProcessor: Intel Core i3-2120 / AMD Phenom II X4 830 or equivalent\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 760 (2GB VRAM) / AMD Radeon R9 280 (2GB VRAM) or higher\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 18 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-Bit",
+     "islemci": "Intel Core i3-2120 / AMD Phenom II X4 830 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 760 (2GB VRAM) / AMD Radeon R9 280 (2GB VRAM) or higher",
+     "directx": "Version 12",
+     "depolama": "18 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-Bit\nProcessor: Intel Core i5-4440 / AMD FC-8140 or equivalent\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1070 (8GB VRAM) / AMD Radeon RX Vega 56 (8GB VRAM) or higher\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 18 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-Bit",
+     "islemci": "Intel Core i5-4440 / AMD FC-8140 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1070 (8GB VRAM) / AMD Radeon RX Vega 56 (8GB VRAM) or higher",
+     "directx": "Version 12",
+     "depolama": "18 GB available space"
+    }
+   }
+  },
+  "pop": 12.218,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1172280,
+  "ad": "BUS SIMULATOR",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "18 Nov, 2019",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172280/header.jpg?t=1738330562",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows\nProcessor: Intel i5-4590 equivalent or greater\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 970 or AMD R9 290 or greater\nStorage: 250 MB available space\nVR Support: SteamVR or Oculus PC",
+    "alanlar": {
+     "isletim_sistemi": "Windows",
+     "islemci": "Intel i5-4590 equivalent or greater",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 970 or AMD R9 290 or greater",
+     "depolama": "250 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Laminated Glass Windows\nProcessor: B6.7 Hybrid or L9 Hybrid\nMemory: 16 GB RAM\nGraphics: 3262 BTU or greater\nStorage: 250 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Laminated Glass Windows",
+     "islemci": "B6.7 Hybrid or L9 Hybrid",
+     "ram": "16 GB RAM",
+     "ekran_karti": "3262 BTU or greater",
+     "depolama": "250 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

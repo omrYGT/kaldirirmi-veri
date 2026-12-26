@@ -1083,8 +1083,24 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "2.0+ GHz"
+  },
+  {
+   "oyun": "BUS SIMULATOR",
+   "id": 1172280,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "3262 BTU or greater"
+  },
+  {
+   "oyun": "BUS SIMULATOR",
+   "id": 1172280,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "B6.7 Hybrid or L9 Hybrid"
   }
  ],
- "okunamayan_toplam": 234,
+ "okunamayan_toplam": 236,
  "guven_tutarsiz": []
 }
