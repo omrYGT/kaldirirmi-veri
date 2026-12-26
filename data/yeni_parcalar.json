@@ -55,7 +55,8 @@
   {"ad": "Intel Core i5-3230M", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I5-3230M"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 23 (kıyas: Core i5-6200U, Core i3-3240, Core i3-3220)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i7-2670QM", "marka": "Intel", "puan": 27, "laptop": true, "eslesme": ["I7-2670QM"], "kaynak": "Parça kataloğu: Technical City 29, Notebookcheck 25 (kıyas: Core i5-2320, Core i5-2310, Core i5-2400)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i5-2410M", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I5-2410M"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 21, Wikipedia (hız, çekirdek) 19 (kıyas: Core i3-2120, Core i5-3337U, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core 2 Duo E7500", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 10, Wikipedia (hız, çekirdek, bellek) 9.8 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core 2 Duo E7500", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 10, Wikipedia (hız, çekirdek, bellek) 9.8 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i3-3210", "marka": "Intel", "puan": 24, "laptop": false, "eslesme": ["I3-3210"], "kaynak": "Parça kataloğu: Technical City 24, Wikipedia (hız, çekirdek, bellek) 24 (kıyas: Core i3-3220, Core i3-3240, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
