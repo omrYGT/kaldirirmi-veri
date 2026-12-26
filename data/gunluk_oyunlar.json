@@ -6415,5 +6415,85 @@
   "pop": 14.146,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2625420,
+  "ad": "Drive Beyond Horizons",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Racing",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "24 Mar, 2025",
+  "yakinda": false,
+  "inceleme": 18768,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2625420/e618a699ed6d62bd52ec9b2d5220373888f3640f/header.jpg?t=1797590661",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 (64-Bit)\nProcessor: Intel Core i5-6600@ 3.1 GHz or AMD R5 1600X @ 3.5 GHz or equivalent\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1650 or equivalent",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 (64-Bit)",
+     "islemci": "Intel Core i5-6600@ 3.1 GHz or AMD R5 1600X @ 3.5 GHz or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1650 or equivalent"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 (64-Bit)\nProcessor: Intel Core i5 10400 3.1 GHz or AMD Ryzen 5 2600x 3.1 GHz\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 3060 or equivalent",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 (64-Bit)",
+     "islemci": "Intel Core i5 10400 3.1 GHz or AMD Ryzen 5 2600x 3.1 GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 or equivalent"
+    }
+   }
+  },
+  "pop": 14.218,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 952060,
+  "ad": "Resident Evil 3",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "2 Apr, 2020",
+  "yakinda": false,
+  "inceleme": 93624,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/header.jpg?t=1790215956",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: WINDOWS® 10 (64-BIT Required)\nProcessor: Intel® Core™ i5-4460 or AMD FX™-6300 or better\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 or AMD Radeon™ RX 460\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 45 GB available space\nAdditional Notes: Anticipated performance at these specifications is 1080p/30FPS for Resident Evil 3 and 720p/30FPS for Resident Evil Resistance. If you don't have enough graphics memory to run the game at your selected texture quality, you must go to Options > Graphics and lower the texture quality or shadow quality, or decrease the resolution. An internet connection is required for product activation. In addition, an internet connection is required at all times when playing Resident Evil Resistance. (Network connectivity uses Steam® developed by Valve® Corporation.)",
+    "alanlar": {
+     "isletim_sistemi": "WINDOWS® 10 (64-BIT Required)",
+     "islemci": "Intel® Core™ i5-4460 or AMD FX™-6300 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 960 or AMD Radeon™ RX 460",
+     "directx": "Version 12",
+     "depolama": "45 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: WINDOWS® 10 (64-BIT) / 11\nProcessor: Intel® Core™ i7-3770 or AMD FX™-9590 or better\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 1060 or AMD Radeon™ RX 480 with 3GB VRAM\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 45 GB available space\nAdditional Notes: Anticipated performance at these specifications is 1080p/60FPS. An internet connection is required for product activation. In addition, an internet connection is required at all times when playing Resident Evil Resistance. (Network connectivity uses Steam® developed by Valve® Corporation.)",
+    "alanlar": {
+     "isletim_sistemi": "WINDOWS® 10 (64-BIT) / 11",
+     "islemci": "Intel® Core™ i7-3770 or AMD FX™-9590 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 1060 or AMD Radeon™ RX 480 with 3GB VRAM",
+     "directx": "Version 12",
+     "depolama": "45 GB available space"
+    }
+   }
+  },
+  "pop": 16.312,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

@@ -5,9 +5,19 @@
    "tur": "cpu",
    "ad": "AMD Ryzen 5 7600",
    "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "GT 630",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RX 560 4GB",
+   "kisi": 1
   }
  ],
- "kuyrukta": 3,
+ "kuyrukta": 4,
  "eklenen": [
   {
    "tur": "gpu",
