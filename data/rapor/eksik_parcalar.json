@@ -235,6 +235,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I7-6600K",
+   "sayi": 1,
+   "oyunlar": [
+    "Grand Theft Auto: San Andreas – The Definitive Edition"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I7-8650U",
    "sayi": 1,
    "oyunlar": [
