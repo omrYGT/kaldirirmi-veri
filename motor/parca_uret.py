@@ -43,7 +43,9 @@ NV_MASAUSTU = [
  ("GTX 550 Ti", 9, 1), ("GTX 480", 16, 1.5), ("GTX 470", 14, 1.2), ("GTX 460", 12, 1), ("GTS 450", 8, 1),
 ]
 NV_LAPTOP = [  # (ad, puan, vram, tipik watt)
- ("RTX 5090 Laptop", 270, 24, 150), ("RTX 5080 Laptop", 230, 16, 150), ("RTX 5070 Ti Laptop", 175, 12, 140),
+ # RTX 5070 Ti Laptop 175 -> 195 (2026-12): iki ayrı 1440p oyun testi onu düşük buluyor (140 W; 5080 / 4080 175 W).
+ #   Notebookcheck 1006203 (8 oyun): 5080 +%22, 4080 -%1. NoobFeed (25 oyun): 5080 +%18, 5070 (115 W) -%26.
+ ("RTX 5090 Laptop", 270, 24, 150), ("RTX 5080 Laptop", 230, 16, 150), ("RTX 5070 Ti Laptop", 195, 12, 140),
  ("RTX 5070 Laptop", 135, 8, 115), ("RTX 5060 Laptop", 120, 8, 115), ("RTX 5050 Laptop", 95, 8, 100),
  ("RTX 4090 Laptop", 230, 16, 150), ("RTX 4080 Laptop", 200, 12, 150), ("RTX 4070 Laptop", 125, 8, 115),
  ("RTX 4060 Laptop", 100, 8, 115), ("RTX 4050 Laptop", 82, 6, 100),
