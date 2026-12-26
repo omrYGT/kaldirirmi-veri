@@ -142,8 +142,12 @@ class Eslestirici:
             self.ekler[tur] = {e for a in (*m, *(self.takma[tur].keys() - amd)) for e in re.findall("[a-z]+", a)}
 
     def _sec(self, tur, anahtar, laptop):
-        """Modelin listedeki / katalogdaki uygun sürümü"""
+        """Modelin listedeki / katalogdaki uygun sürümü. Sunucu markayı silerek gönderir ("GeForce 820M" ve "Radeon 820M":
+        "820m"); aynı adın listede olmayan bir markası katalogdaysa hangisinin istendiği bilinemez: kuyruk."""
         m = self.model[tur][anahtar]
+        listede, katalogda = ({p["marka"] for p in m[yer]} for yer in ("liste", "katalog"))
+        if katalogda - listede and len(listede | katalogda) > 1:
+            return "kuyruk", None
 
         def uygun(kayitlar, lap):
             return [p for p in kayitlar if tur == "cpu" or p.get("dahili") or bool(p["laptop"]) == lap]

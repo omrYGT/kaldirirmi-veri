@@ -104,6 +104,20 @@ class EslestirmeKurallari(unittest.TestCase):
         self.assertEqual(self.bul("gpu", "gtx 166"), ("listede", "GTX 1660"))
         self.assertEqual(self.bul("gpu", "gtx 1560"), ("kuyruk", None))                # 1650 ve 1660 bir harf uzakta
 
+    def test_iki_markanin_ayni_model_adi(self):
+        """Sunucu markayı silip gönderir: "GeForce 820M" de "Radeon 820M" de "820m". Biri katalogdaysa hangisinin
+        istendiği bilinemez; öteki markanın kartı ne eklenir ne de listede sayılır (26.12.2026: Radeon 820M eklenmişti)"""
+        nvidia = gpu("820M Laptop", 2.5, laptop=True)
+        amd = gpu("Radeon 820M", 11, marka="AMD", dahili=True)
+        adlar = ("NVIDIA GeForce 820M", "820M", "820M Laptop", "AMD Radeon(TM) 820M Graphics")
+        for listede, katalogda, beklenen in (([], [nvidia, amd], "kuyruk"), ([amd], [nvidia], "kuyruk"),
+                                             ([nvidia], [amd], "kuyruk"), ([nvidia, amd], [], "listede")):
+            e = PI.Eslestirici({"gpu": listede, "cpu": [], "eskiAdlar": {}},
+                               {"gpu": [katalog_kaydi(p) for p in katalogda], "cpu": []})
+            for ad in adlar:
+                with self.subTest(ad, listede=[p["ad"] for p in listede]):
+                    self.assertEqual(e.bul("gpu", PI.sade(ad, "gpu"), PI.laptop_mu(ad))[0], beklenen)
+
     def test_super_kisaltmasi(self):
         self.assertEqual(self.bul("gpu", "gtx 1660s"), ("listede", "GTX 1660 Super"))
         self.assertEqual(self.bul("gpu", "gtx 1650s"), ("kuyruk", None))   # GTX 1650 Super bu listede yok, 1650 sayılmaz
@@ -256,10 +270,19 @@ class GercekVeri(unittest.TestCase):
                            ("gpu", "210m x"), ("cpu", "abcdefgh"), ("gpu", ""), ("cpu", "i5")):
             self.assertEqual(self.bul(tur, metin), ("kuyruk", None), metin)
 
+
     def test_listedeki_ve_katalogdaki_her_ad_kendisiyle_eslesir(self):
         for tur in ("gpu", "cpu"):
+            # Aynı sadeleşmiş adın başka markası katalogdaysa ("820m") listedeki ad da belirsizdir
+            markalar = {}
+            for p in self.katalog[tur]:
+                markalar.setdefault(PI.sade(p["ad"], tur), set()).add(p["marka"])
             for p in self.parcalar[tur]:
                 s, b = self.e.bul(tur, PI.sade(p["ad"], tur), PI.laptop_mu(p["ad"]))
+                if markalar.get(PI.sade(p["ad"], tur), set()) - {x["marka"] for x in self.parcalar[tur]
+                                                                 if PI.sade(x["ad"], tur) == PI.sade(p["ad"], tur)}:
+                    self.assertEqual((s, b), ("kuyruk", None), p["ad"])
+                    continue
                 self.assertEqual((s, PI.sade(b["ad"], tur)), ("listede", PI.sade(p["ad"], tur)), p["ad"])
             for p in self.katalog[tur]:
                 s, b = self.e.bul(tur, PI.sade(p["ad"], tur), PI.laptop_mu(p["ad"]))
@@ -458,6 +481,16 @@ class Akis(unittest.TestCase):
                 contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(cikti):
             kod = PI.main(bugun)
         return kod, cikti.getvalue() + (icerik(ozet).decode("utf-8") if os.path.exists(ozet) else "")
+
+    def test_markasi_belirsiz_istek_kimseyi_eklemez_kuyrukta_kalir(self):
+        k = G.oku(self.yol("data", "parca_katalogu.json"), {})
+        k["gpu"] += [katalog_kaydi(gpu("820M Laptop", 2.5, laptop=True), onay=True, onay_nedeni="kaynaklar ayrışıyor"),
+                     katalog_kaydi(gpu("Radeon 820M", 11, marka="AMD", dahili=True))]
+        PI.katalog_yaz(k, self.yol("data", "parca_katalogu.json"))
+        self.calistir([self.satir("gpu", "NVIDIA GeForce 820M")])
+        self.assertEqual(G.oku(self.yol("data", "yeni_parcalar.json"), {})["gpu"], [])
+        self.assertEqual([x["sonuc"] for x in self.gonderilen[0]], ["kuyrukta"])
+        self.assertEqual(G.oku(self.yol("data", "rapor", "parca_istegi.json"), {})["kuyrukta"], 1)
 
     def test_kesin_eslesme_listeye_tasinir(self):
         kod, cikti = self.calistir([self.satir("gpu", "GeForce GT 420", 2), self.satir("cpu", "AMD 3020e", 1)])
