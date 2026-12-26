@@ -2377,6 +2377,16 @@
    "olumlu": 86,
    "tarih": "2026-12-05"
   },
+  "1462810": {
+   "inceleme": 2927,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 74,
+   "tarih": "2026-12-26"
+  },
   "1465360": {
    "inceleme": 48415,
    "mod": [
@@ -3008,6 +3018,46 @@
     "tek"
    ],
    "olumlu": 91,
+   "tarih": "2026-12-26"
+  },
+  "1654720": {
+   "inceleme": 7,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 57,
+   "tarih": "2026-12-26"
+  },
+  "1654721": {
+   "inceleme": 6,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 33,
+   "tarih": "2026-12-26"
+  },
+  "1654722": {
+   "inceleme": 9,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 88,
+   "tarih": "2026-12-26"
+  },
+  "1654723": {
+   "inceleme": 6,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 50,
    "tarih": "2026-12-26"
   },
   "1657090": {

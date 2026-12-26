@@ -372,7 +372,8 @@
   "GT 240M": 370,
   "Iris 550": 371,
   "GT 430": 372,
-  "HD 505": 373
+  "HD 505": 373,
+  "Radeon 820M": 374
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -911,6 +912,8 @@
   "AMD Ryzen 7 H 255": 534,
   "Intel Core i7-975": 535,
   "Intel Core 2 Quad Q9400": 536,
-  "AMD Ryzen 5 240": 537
+  "AMD Ryzen 5 240": 537,
+  "Intel Core i3-1005G1": 538,
+  "Intel Core i3-7020U": 539
  }
 }

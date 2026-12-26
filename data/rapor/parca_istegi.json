@@ -13,6 +13,16 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 7735HS",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core Ultra 5 225F",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-12450H",
    "kisi": 1
   },
@@ -33,6 +43,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 5050",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5090",
    "kisi": 1
   },
@@ -40,9 +55,19 @@
    "tur": "gpu",
    "ad": "RX 560 4GB",
    "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RX 9060",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RX 9060 XT 16GB",
+   "kisi": 1
   }
  ],
- "kuyrukta": 40,
+ "kuyrukta": 45,
  "eklenen": [
   {
    "tur": "gpu",
@@ -156,6 +181,24 @@
    "tur": "cpu",
    "ad": "AMD Ryzen 5 240",
    "puan": 101,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "Radeon 820M",
+   "puan": 11,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-1005G1",
+   "puan": 40,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-7020U",
+   "puan": 21,
    "tarih": "2026-12-26"
   }
  ]

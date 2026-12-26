@@ -7538,5 +7538,44 @@
   "pop": 9.582,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1462810,
+  "ad": "WRC 10 FIA World Rally Championship",
+  "ucretsiz": false,
+  "turler": [
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "2 Sep, 2021",
+  "yakinda": false,
+  "inceleme": 2966,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1462810/header.jpg?t=1725353913",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-2300 or AMD FX-6300\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 650 Ti, 2 GB or AMD Radeon HD 7790, 2 GB\nDirectX: Version 12",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-2300 or AMD FX-6300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 650 Ti, 2 GB or AMD Radeon HD 7790, 2 GB",
+     "directx": "Version 12"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i7-4790k or AMD Ryzen 5 2600\nMemory: 6 GB RAM\nGraphics: NVIDIA GeForce GTX 1070, 8 GB or AMD Radeon RX Vega 56, 8 GB\nDirectX: Version 12",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i7-4790k or AMD Ryzen 5 2600",
+     "ram": "6 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1070, 8 GB or AMD Radeon RX Vega 56, 8 GB",
+     "directx": "Version 12"
+    }
+   }
+  },
+  "pop": 11.815,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]
