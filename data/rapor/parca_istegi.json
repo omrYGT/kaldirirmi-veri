@@ -2,6 +2,11 @@
  "aciklama": "Parça istekleri (arac/parca_istegi.py). arama_bulamadi: parça listede olduğu halde istenmiş (son 30 gün, kişi sayısı). Yalnız bizim parça adlarımız ve sayılar; kullanıcı metni yazılmaz.",
  "arama_bulamadi": [
   {
+   "tur": "gpu",
+   "ad": "HD 6570",
+   "kisi": 2
+  },
+  {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 5500",
    "kisi": 1
@@ -39,11 +44,6 @@
   {
    "tur": "gpu",
    "ad": "GT 630",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "HD 6570",
    "kisi": 1
   },
   {
@@ -87,7 +87,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 57,
+ "kuyrukta": 59,
  "eklenen": [
   {
    "tur": "gpu",

@@ -7999,5 +7999,48 @@
   "pop": 12.446,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1088090,
+  "ad": "Day of Dragons",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Massively Multiplayer",
+   "RPG",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "4 Dec, 2019",
+  "yakinda": false,
+  "inceleme": 6332,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1088090/header.jpg?t=1780933791",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64bit\nProcessor: x64 Dual-Core CPU 2.1Ghz\nMemory: 8 GB RAM\nGraphics: 4GB nVidia GTX 960 or AMD Vega 64\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 30 GB available space\nSound Card: Stereo\nAdditional Notes: SSD Storage Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64bit",
+     "islemci": "x64 Dual-Core CPU 2.1Ghz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "4GB nVidia GTX 960 or AMD Vega 64",
+     "directx": "Version 11",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64bit\nProcessor: x64 Quad-Core CPU 3.4Ghz\nMemory: 16 GB RAM\nGraphics: 8GB nVidia RTX 3070 or better\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 30 GB available space\nSound Card: Stereo\nAdditional Notes: SSD Storage Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64bit",
+     "islemci": "x64 Quad-Core CPU 3.4Ghz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "8GB nVidia RTX 3070 or better",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   }
+  },
+  "pop": 12.803,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]
