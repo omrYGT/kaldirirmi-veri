@@ -3,6 +3,34 @@
  "kartlar": {
   "GT 210": {
    "eklenme": "2026-12-25",
+   "deneme": 1,
+   "bulunamadi": "2026-12-26"
+  },
+  "GT 420": {
+   "eklenme": "2026-12-25",
+   "deneme": 1,
+   "bulunamadi": "2026-12-26"
+  },
+  "9500 GT": {
+   "eklenme": "2026-12-25",
+   "deneme": 1,
+   "bulunamadi": "2026-12-26"
+  },
+  "R5 M330": {
+   "eklenme": "2026-12-25",
+   "deneme": 1,
+   "bulunamadi": "2026-12-26"
+  },
+  "GT 440": {
+   "eklenme": "2026-12-25",
+   "deneme": 0
+  },
+  "HD 7670M": {
+   "eklenme": "2026-12-26",
+   "deneme": 0
+  },
+  "R7 M260": {
+   "eklenme": "2026-12-26",
    "deneme": 0
   }
  },

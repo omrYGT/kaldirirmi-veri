@@ -16,9 +16,9 @@
   },
   "UCTRVJFBQxb-aCNzBQ--g4pg": {
    "ad": "Tech Imperium",
-   "durum": "dogrulandi",
-   "cakisma": 3,
-   "medyan_fark": 0.116
+   "durum": "kontrol",
+   "cakisma": 8,
+   "medyan_fark": 0.155
   },
   "UCYcVUqtQ0Bjl_h9qyWu969Q": {
    "ad": "zWORMz Gaming",
@@ -32,5 +32,6 @@
    "medyan_fark": null
   }
  },
- "ram_islemci_duzeltme": "2026-12-25"
+ "ram_islemci_duzeltme": "2026-12-25",
+ "gta5_surum_duzeltme": "2026-12-26"
 }

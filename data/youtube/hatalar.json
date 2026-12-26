@@ -1,24 +1,25 @@
 {
  "1BsuXpbmY_4": {
-  "sayi": 2,
-  "son": "2026-12-24",
+  "sayi": 3,
+  "son": "2026-12-26",
   "neden": "Gemini videoda bölüm bulamadı"
  },
  "2-bUY2Y8Kh4": {
   "sayi": 0,
-  "gecici": "2026-12-25"
+  "gecici": "2026-12-26"
  },
  "6j0fZd9bVd0": {
   "sayi": 1,
   "son": "2026-12-24",
   "neden": "bölüm numaraları 0..1 değil: [0]"
  },
- "gW9RRfYW79Q": {
-  "sayi": 0,
-  "gecici": "2026-12-25"
+ "WnkkRZnBOXg": {
+  "sayi": 1,
+  "son": "2026-12-26",
+  "neden": "Gemini videoda bölüm bulamadı"
  },
- "t4kjlmzjnfM": {
+ "q6ApW8BpINM": {
   "sayi": 0,
-  "gecici": "2026-12-25"
+  "gecici": "2026-12-26"
  }
 }
