@@ -7215,5 +7215,172 @@
   "pop": 14.413,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 319830,
+  "ad": "AX:EL - Air XenoDawn",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "4 Dec, 2015",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/319830/header.jpg?t=1518201490",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7/8\nProcessor: 3.5 GHz dual core CPU or more\nMemory: 2 GB RAM\nGraphics: 1500MB video RAM with pixel shader 3.0 support\nDirectX: Version 9.0c\nStorage: 1 GB available space\nSound Card: OpenAL capable sound device",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8",
+     "islemci": "3.5 GHz dual core CPU or more",
+     "ram": "2 GB RAM",
+     "ekran_karti": "1500MB video RAM with pixel shader 3.0 support",
+     "directx": "Version 9.0c",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 272060,
+  "ad": "Serena",
+  "ucretsiz": true,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "30 Jan, 2014",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/272060/header.jpg?t=1730388838",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows® XP\nProcessor: 1.6Ghz\nMemory: 1 GB RAM\nGraphics: OpenGL 2.0 compatible with 128MB\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® XP",
+     "islemci": "1.6Ghz",
+     "ram": "1 GB RAM",
+     "ekran_karti": "OpenGL 2.0 compatible with 128MB",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2239140,
+  "ad": "Grapples Galore",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Indie",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "7 Feb, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239140/header.jpg?t=1739020779",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP/8/8.1/10/11\nProcessor: 1GHz\nMemory: 4 GB RAM\nGraphics: 256mb Video Memory\nNetwork: Broadband Internet connection\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/8/8.1/10/11",
+     "islemci": "1GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "256mb Video Memory",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1436990,
+  "ad": "Feign",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "RPG",
+   "Strategy"
+  ],
+  "cikis_tarihi": "22 Nov, 2025",
+  "yakinda": false,
+  "inceleme": 5338,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1436990/ea1f16a2328bd5dbcac07ea50003ef1e7b8853d5/header.jpg?t=1770719776",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 SP1+\nProcessor: CPU: SSE2 instruction set support.\nGraphics: Graphics card with DX10 (shader model 4.0) capabilities\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 800 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 SP1+",
+     "islemci": "CPU: SSE2 instruction set support.",
+     "ekran_karti": "Graphics card with DX10 (shader model 4.0) capabilities",
+     "directx": "Version 10",
+     "depolama": "800 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.58,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1280770,
+  "ad": "Redmatch 2",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Indie",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "24 Jun, 2021",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1280770/header.jpg?t=1795903568",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 or later\nProcessor: 2.6 GHz Dual Core or similar\nMemory: 4 GB RAM\nGraphics: GeForce GTX 500 series or similar\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 1 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or later",
+     "islemci": "2.6 GHz Dual Core or similar",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 500 series or similar",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

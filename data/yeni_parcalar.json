@@ -32,7 +32,8 @@
   {"ad": "AMD Ryzen 7 H 255", "marka": "AMD", "puan": 111, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 114, Notebookcheck 108 (kıyas: Ryzen 7 8845HS, Ryzen 7 7840HS, Ryzen AI 7 350)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "AMD Ryzen 7 255", "marka": "AMD", "puan": 113, "laptop": true, "eslesme": ["RYZEN 7 255"], "kaynak": "Parça kataloğu: Technical City 115, Notebookcheck 112 (kıyas: Ryzen 7 8845HS, Ryzen 7 7840HS, Ryzen 9 8945HS)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i7-975", "marka": "Intel", "puan": 27, "laptop": false, "eslesme": ["I7-975"], "kaynak": "Parça kataloğu: Technical City 28, Notebookcheck 25, Wikipedia (hız, çekirdek, bellek) 27 (kıyas: Core i5-2300, Core i5-2310, Core i7-920)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core 2 Quad Q9400", "marka": "Intel", "puan": 15, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Wikipedia (hız, çekirdek, bellek) 15 (kıyas: Core i5-750, Athlon II X4 640, Core i7-920)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core 2 Quad Q9400", "marka": "Intel", "puan": 15, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Wikipedia (hız, çekirdek, bellek) 15 (kıyas: Core i5-750, Athlon II X4 640, Core i7-920)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "AMD Ryzen 5 240", "marka": "AMD", "puan": 101, "laptop": true, "eslesme": ["RYZEN 5 240"], "kaynak": "Parça kataloğu: Technical City 108, Notebookcheck 100, Wikipedia (hız, çekirdek, bellek) 101 (kıyas: Ryzen 5 7640HS, Ryzen 5 8645HS, Ryzen AI 5 340)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

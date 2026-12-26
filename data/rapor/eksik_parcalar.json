@@ -1127,8 +1127,16 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "2nd Generation Intel Core series (Sandy Bridge) or higher. AMD FX- series processor or faster."
+  },
+  {
+   "oyun": "Feign",
+   "id": 1436990,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "CPU: SSE2 instruction set support."
   }
  ],
- "okunamayan_toplam": 238,
+ "okunamayan_toplam": 239,
  "guven_tutarsiz": []
 }
