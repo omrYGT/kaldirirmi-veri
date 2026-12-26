@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 6,
+  "sayi": 9,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -731,6 +731,12 @@
    "sayfa": "Wayfinder",
    "tarih": "2026-12-07"
   },
+  "1172280": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Bus Simulator",
+   "tarih": "2026-12-26"
+  },
   "1172380": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -872,6 +878,22 @@
   "1201240": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1203190": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "ROMU Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Wreckfest 2",
+   "tarih": "2026-12-26"
   },
   "1203220": {
    "bulundu": true,
@@ -10585,6 +10607,12 @@
    "motor": "Unity",
    "sayfa": "Granny",
    "tarih": "2026-12-25"
+  },
+  "976590": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Bus Simulator 21",
+   "tarih": "2026-12-26"
   },
   "976730": {
    "bulundu": true,

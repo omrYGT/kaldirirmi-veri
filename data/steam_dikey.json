@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 6,
+  "sayi": 9,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -499,6 +499,11 @@
    "steam": "varsayilan",
    "tarih": "2026-12-20"
   },
+  "1172280": {
+   "dikey": null,
+   "steam": "varsayilan",
+   "tarih": "2026-12-26"
+  },
   "1172380": {
    "dikey": null,
    "steam": "varsayilan",
@@ -598,6 +603,11 @@
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1201240/810d1f965a6336130538c513eebdeb39fa8298d0/library_capsule.jpg?t=1788340955",
    "steam": "farkli",
    "tarih": "2026-12-20"
+  },
+  "1203190": {
+   "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203190/6cacbe4be991af955d2c4d139f39c6cce057cacf/library_600x900.jpg?t=1797344773",
+   "steam": "farkli",
+   "tarih": "2026-12-26"
   },
   "1203220": {
    "dikey": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/cb6f9eeaa0620ef4cf989bd4b72e4646e36df036/library_capsule.jpg?t=1796268728",
@@ -8502,6 +8512,11 @@
    "dikey": null,
    "steam": "varsayilan",
    "tarih": "2026-12-25"
+  },
+  "976590": {
+   "dikey": null,
+   "steam": "varsayilan",
+   "tarih": "2026-12-26"
   },
   "976730": {
    "dikey": null,

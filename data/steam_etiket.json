@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 54,
+  "sayi": 57,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -2458,6 +2458,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "1172280": {
+   "etiket": [
+    "Automobile Sim",
+    "VR",
+    "Experience",
+    "Cinematic",
+    "Psychedelic",
+    "Minimalist",
+    "6DOF",
+    "Transportation",
+    "Psychological Horror",
+    "Abstract",
+    "Comedy",
+    "Experimental",
+    "Atmospheric",
+    "Surreal",
+    "Horror",
+    "Casual",
+    "Singleplayer",
+    "Immersive Sim",
+    "Simulation",
+    "Indie"
+   ],
+   "tarih": "2026-12-26"
+  },
   "1172380": {
    "etiket": [
     "Action-Adventure",
@@ -2940,6 +2965,29 @@
     "MMORPG"
    ],
    "tarih": "2026-12-15"
+  },
+  "1203190": {
+   "etiket": [
+    "Racing",
+    "Simulation",
+    "Destruction",
+    "Combat Racing",
+    "Multiplayer",
+    "Automobile Sim",
+    "3D",
+    "Realistic",
+    "Driving",
+    "First-Person",
+    "Physics",
+    "Third Person",
+    "Vehicular Combat",
+    "Singleplayer",
+    "Early Access",
+    "PvP",
+    "VR",
+    "Open World"
+   ],
+   "tarih": "2026-12-26"
   },
   "1203220": {
    "etiket": [
@@ -39968,6 +40016,31 @@
     "Atmospheric"
    ],
    "tarih": "2026-12-25"
+  },
+  "976590": {
+   "etiket": [
+    "Simulation",
+    "Automobile Sim",
+    "Driving",
+    "3D",
+    "Realistic",
+    "First-Person",
+    "Immersive Sim",
+    "Colorful",
+    "Third Person",
+    "Family Friendly",
+    "Multiplayer",
+    "Modern",
+    "Relaxing",
+    "Character Customization",
+    "Controller",
+    "Open World",
+    "Co-op",
+    "Online Co-Op",
+    "Singleplayer",
+    "Management"
+   ],
+   "tarih": "2026-12-26"
   },
   "976730": {
    "etiket": [
