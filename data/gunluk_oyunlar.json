@@ -7622,5 +7622,268 @@
   "pop": 0.0,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3438990,
+  "ad": "Cheaters Cheetah",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "10 Mar, 2025",
+  "yakinda": false,
+  "inceleme": 1408,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3438990/9a2059573da19d65a1651012179a92ece2ab9610/header.jpg?t=1741604289",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 @ 2.5 GHz or equivalent\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 ti\nNetwork: Broadband Internet connection\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 @ 2.5 GHz or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050 ti",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i5 @ 3.0 GHz or equivalent\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060\nNetwork: Broadband Internet connection\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i5 @ 3.0 GHz or equivalent",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060",
+     "depolama": "8 GB available space"
+    }
+   }
+  },
+  "pop": 10.844,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3168600,
+  "ad": "Among Us 3D",
+  "ucretsiz": false,
+  "turler": [
+   "Casual"
+  ],
+  "cikis_tarihi": "6 May, 2025",
+  "yakinda": false,
+  "inceleme": 3330,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3168600/23ed05c97630dee1c1b3cbab869d993151adb1fa/header.jpg?t=1775581014",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 x64bit\nProcessor: Intel i5-4590\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 1060\nNetwork: Broadband Internet connection\nStorage: 2.5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64bit",
+     "islemci": "Intel i5-4590",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 1060",
+     "depolama": "2.5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.966,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2957720,
+  "ad": "Neon Inferno",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "19 Nov, 2025",
+  "yakinda": false,
+  "inceleme": 399,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2957720/header.jpg?t=1768838481",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (version 21H1+) or Windows 11\nProcessor: Intel Core 2 Duo E8400 or AMD Phenom II X2 550\nMemory: 4 GB RAM\nGraphics: GeForce 9600 GT or Radeon HD 3870\nDirectX: Version 11\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (version 21H1+) or Windows 11",
+     "islemci": "Intel Core 2 Duo E8400 or AMD Phenom II X2 550",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce 9600 GT or Radeon HD 3870",
+     "directx": "Version 11",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nMemory: 8 GB RAM",
+    "alanlar": {
+     "ram": "8 GB RAM"
+    }
+   }
+  },
+  "pop": 9.203,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1783700,
+  "ad": "Gachi Bird",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "28 Oct, 2021",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1783700/header.jpg?t=1635600797",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 2.5 GHz\nMemory: 2 GB RAM\nGraphics: Direct X9.0c Compatible Card\nDirectX: Version 9.0c\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "2.5 GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Direct X9.0c Compatible Card",
+     "directx": "Version 9.0c",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1764270,
+  "ad": "Garage Flipper",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Racing",
+   "Simulation"
+  ],
+  "cikis_tarihi": "9 Oct, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1764270/header.jpg?t=1783534235",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64 Bit / Windows 11 64 Bit\nProcessor: Intel Core i5-6600 / Ryzen 5 1600\nMemory: 8 GB RAM\nGraphics: GTX 960\nDirectX: Version 11\nStorage: 22 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit / Windows 11 64 Bit",
+     "islemci": "Intel Core i5-6600 / Ryzen 5 1600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 960",
+     "directx": "Version 11",
+     "depolama": "22 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64 Bit / Windows 11 64 Bit\nProcessor: Intel Core i5-8600 / Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: GTX 1660 Ti\nDirectX: Version 11\nStorage: 22 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit / Windows 11 64 Bit",
+     "islemci": "Intel Core i5-8600 / Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GTX 1660 Ti",
+     "directx": "Version 11",
+     "depolama": "22 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1667180,
+  "ad": "No Man's Island",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "4 May, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1667180/header.jpg?t=1683245883",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows® 10\nProcessor: Intel® Core i5-6600K/AMD FX-4350\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 1060  / AMD Radeon R9 390X\nDirectX: Version 11\nStorage: 12 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10",
+     "islemci": "Intel® Core i5-6600K/AMD FX-4350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 1060  / AMD Radeon R9 390X",
+     "directx": "Version 11",
+     "depolama": "12 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows® 10\nProcessor: Intel® Core i5-9600k/AMD Ryzen 5 2600\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 1080 / AMD Radeon RX 7500\nDirectX: Version 11\nStorage: 12 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10",
+     "islemci": "Intel® Core i5-9600k/AMD Ryzen 5 2600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 1080 / AMD Radeon RX 7500",
+     "directx": "Version 11",
+     "depolama": "12 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1419130,
+  "ad": "Airstrife: Assault of the Aviators",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG",
+   "Simulation"
+  ],
+  "cikis_tarihi": "26 Feb, 2021",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1419130/header.jpg?t=1651047917",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7, 8, 8.1, 10 x64\nProcessor: Intel Pentium E2180 (2 * 2000) or equivalent\nMemory: 1 GB RAM\nGraphics: GeForce 7600 GT (256 MB)\nDirectX: Version 10\nStorage: 250 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, 8.1, 10 x64",
+     "islemci": "Intel Pentium E2180 (2 * 2000) or equivalent",
+     "ram": "1 GB RAM",
+     "ekran_karti": "GeForce 7600 GT (256 MB)",
+     "directx": "Version 10",
+     "depolama": "250 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7, 8, 8.1, 10 x64\nProcessor: Intel Core i3-3240 (2 * 3400) or equivalent\nMemory: 2 GB RAM\nGraphics: GeForce 8800 GTS (512 MB)\nDirectX: Version 10\nStorage: 250 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, 8.1, 10 x64",
+     "islemci": "Intel Core i3-3240 (2 * 3400) or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "GeForce 8800 GTS (512 MB)",
+     "directx": "Version 10",
+     "depolama": "250 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

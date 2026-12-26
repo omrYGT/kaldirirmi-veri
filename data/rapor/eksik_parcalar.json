@@ -102,6 +102,16 @@
    "yeni": true
   },
   {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "RX 7500",
+   "sayi": 1,
+   "oyunlar": [
+    "No Man's Island"
+   ],
+   "yeni": true
+  },
+  {
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",

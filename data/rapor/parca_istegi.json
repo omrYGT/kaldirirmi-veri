@@ -18,6 +18,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 9 9950X",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core Ultra 5 225F",
    "kisi": 1
   },
