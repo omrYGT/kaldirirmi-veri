@@ -42,7 +42,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 14,
+ "kuyrukta": 16,
  "eklenen": [
   {
    "tur": "gpu",
@@ -126,6 +126,24 @@
    "tur": "gpu",
    "ad": "GT 240M",
    "puan": 1.5,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-975",
+   "puan": 27,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 2 Quad Q9400",
+   "puan": 15,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "GT 430",
+   "puan": 4.0,
    "tarih": "2026-12-26"
   }
  ]

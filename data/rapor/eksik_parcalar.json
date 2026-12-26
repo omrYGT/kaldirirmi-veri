@@ -105,7 +105,7 @@
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
-   "sayi": 15,
+   "sayi": 16,
    "oyunlar": [
     "Stellaris",
     "Call of Duty®: Black Ops III",
@@ -146,12 +146,14 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
-   "ad": "I3-3250",
-   "sayi": 3,
+   "ad": "I5-650",
+   "sayi": 6,
    "oyunlar": [
-    "Destiny 2",
-    "Mirror's Edge™ Catalyst",
-    "Metalstorm"
+    "Overcooked! 2",
+    "Plants vs. Zombies™ Garden Warfare 2: Deluxe Edition",
+    "Persona 4 Golden",
+    "Mad Max",
+    "Maquette"
    ],
    "yeni": true
   },
@@ -159,11 +161,24 @@
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I5-2550K",
-   "sayi": 3,
+   "sayi": 4,
    "oyunlar": [
     "DREDGE",
     "Trepang2",
-    "Mafia: Definitive Edition"
+    "Mafia: Definitive Edition",
+    "LEGO® Voyagers"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I3-3250",
+   "sayi": 3,
+   "oyunlar": [
+    "Destiny 2",
+    "Mirror's Edge™ Catalyst",
+    "Metalstorm"
    ],
    "yeni": true
   },
@@ -303,20 +318,6 @@
     "Hand Simulator",
     "RuinsGate Survivors",
     "Cardsharp"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I5-650",
-   "sayi": 5,
-   "oyunlar": [
-    "Overcooked! 2",
-    "Plants vs. Zombies™ Garden Warfare 2: Deluxe Edition",
-    "Persona 4 Golden",
-    "Mad Max",
-    "Maquette"
    ],
    "yeni": false
   },
@@ -1117,8 +1118,16 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "AMD Radeon HD 8330 or equivalent"
+  },
+  {
+   "oyun": "Aimbeast",
+   "id": 1100990,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "2nd Generation Intel Core series (Sandy Bridge) or higher. AMD FX- series processor or faster."
   }
  ],
- "okunamayan_toplam": 237,
+ "okunamayan_toplam": 238,
  "guven_tutarsiz": []
 }

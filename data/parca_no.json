@@ -370,7 +370,8 @@
   "HD 7670M": 368,
   "R7 M260": 369,
   "GT 240M": 370,
-  "Iris 550": 371
+  "Iris 550": 371,
+  "GT 430": 372
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -906,6 +907,8 @@
   "AMD Ryzen 5 5500F": 531,
   "Intel Core i3-6157U": 532,
   "AMD Ryzen 7 255": 533,
-  "AMD Ryzen 7 H 255": 534
+  "AMD Ryzen 7 H 255": 534,
+  "Intel Core i7-975": 535,
+  "Intel Core 2 Quad Q9400": 536
  }
 }
