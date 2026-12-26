@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 9,
+  "sayi": 10,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -2409,6 +2409,12 @@
    "motor": "Unity",
    "sayfa": "Granny 3",
    "tarih": "2026-12-25"
+  },
+  "1712830": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Baldi's Basics Classic Remastered",
+   "tarih": "2026-12-26"
   },
   "1716740": {
    "bulundu": true,

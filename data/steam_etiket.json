@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 57,
+  "sayi": 58,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -8516,6 +8516,31 @@
     "Tactical"
    ],
    "tarih": "2026-12-25"
+  },
+  "1712830": {
+   "etiket": [
+    "Horror",
+    "Stealth",
+    "Retro",
+    "Funny",
+    "Parody ",
+    "Survival Horror",
+    "First-Person",
+    "Action",
+    "Indie",
+    "Singleplayer",
+    "Pixel Graphics",
+    "Free to Play",
+    "Surreal",
+    "3D",
+    "Exploration",
+    "1990's",
+    "FPS",
+    "Remake",
+    "Replay Value",
+    "Arcade"
+   ],
+   "tarih": "2026-12-26"
   },
   "1716740": {
    "etiket": [
