@@ -39,7 +39,9 @@
   {"ad": "Intel Core i3-1005G1", "marka": "Intel", "puan": 40, "laptop": true, "eslesme": ["I3-1005G1"], "kaynak": "Parça kataloğu: Technical City 40, Notebookcheck 40 (kıyas: Core i3-1115G4, Core i3-7350K, Core i3-7300)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i3-7020U", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I3-7020U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 21 (kıyas: Core i5-6200U, Celeron G4900, Core i5-7200U)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i5-1145G7", "marka": "Intel", "puan": 57, "laptop": true, "eslesme": ["I5-1145G7"], "kaynak": "Parça kataloğu: Technical City 57, Notebookcheck 58 (kıyas: Core i5-1135G7, Core i7-1165G7, Core i7-1185G7)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i5-4210U", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I5-4210U"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 22 (kıyas: Core i3-3220, Core i3-3240, Core i5-6200U)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i5-4210U", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I5-4210U"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 22 (kıyas: Core i3-3220, Core i3-3240, Core i5-6200U)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i5-5200U", "marka": "Intel", "puan": 22, "laptop": true, "eslesme": ["I5-5200U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 23 (kıyas: Core i5-6200U, Core i7-6500U, Pentium G4400)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i7-13700HX", "marka": "Intel", "puan": 131, "laptop": true, "eslesme": ["I7-13700HX"], "kaynak": "Parça kataloğu: Technical City 129, Notebookcheck 132 (kıyas: Core i7-12800HX, Core i9-12900HX, Core Ultra 9 185H)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

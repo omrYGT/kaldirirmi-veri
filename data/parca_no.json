@@ -917,6 +917,8 @@
   "Intel Core i3-1005G1": 538,
   "Intel Core i3-7020U": 539,
   "Intel Core i5-1145G7": 540,
-  "Intel Core i5-4210U": 541
+  "Intel Core i5-4210U": 541,
+  "Intel Core i7-13700HX": 542,
+  "Intel Core i5-5200U": 543
  }
 }

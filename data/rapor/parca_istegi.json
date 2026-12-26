@@ -87,7 +87,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 54,
+ "kuyrukta": 56,
  "eklenen": [
   {
    "tur": "gpu",
@@ -237,6 +237,18 @@
    "tur": "cpu",
    "ad": "Intel Core i5-4210U",
    "puan": 23,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-5200U",
+   "puan": 22,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-13700HX",
+   "puan": 131,
    "tarih": "2026-12-26"
   }
  ]
