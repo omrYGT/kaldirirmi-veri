@@ -12,7 +12,8 @@
   {"ad": "GT 240M", "marka": "NVIDIA", "puan": 1.5, "vram": 1, "laptop": true, "watt": 23, "diger_adlar": ["GeForce GT 240M"], "eslesme": ["GT 240M"], "kaynak": "Parça kataloğu: Technical City 1.5, Notebookcheck 1.7 (kıyas: HD 6450, R5 230, HD 3000)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "GT 430", "marka": "NVIDIA", "puan": 4.0, "vram": 1, "laptop": false, "eslesme": ["GT 430"], "kaynak": "Parça kataloğu: Technical City 3.4, Wikipedia (hız, çekirdek, bellek) 4.1 (kıyas: GT 710, GT 630, GT 440)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "HD 505", "marka": "Intel", "puan": 2.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["HD 505"], "kaynak": "Parça kataloğu: Technical City 2.1, Notebookcheck 1.9 (kıyas: UHD 600, HD 4000, HD 2500)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Radeon 820M", "marka": "AMD", "puan": 11, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["RADEON 820M"], "kaynak": "Parça kataloğu: Technical City 12, Notebookcheck 11 (kıyas: RX 640, RX 550X, Radeon 740M)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Radeon 820M", "marka": "AMD", "puan": 11, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["RADEON 820M"], "kaynak": "Parça kataloğu: Technical City 12, Notebookcheck 11 (kıyas: RX 640, RX 550X, Radeon 740M)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "HD 615", "marka": "Intel", "puan": 3.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["HD 615"], "kaynak": "Parça kataloğu: Technical City 2.9, Notebookcheck 3.0 (kıyas: HD 4600, HD 520, HD 6000)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "cpu": [
   {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true},
@@ -37,7 +38,8 @@
   {"ad": "AMD Ryzen 5 240", "marka": "AMD", "puan": 101, "laptop": true, "eslesme": ["RYZEN 5 240"], "kaynak": "Parça kataloğu: Technical City 108, Notebookcheck 100, Wikipedia (hız, çekirdek, bellek) 101 (kıyas: Ryzen 5 7640HS, Ryzen 5 8645HS, Ryzen AI 5 340)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i3-1005G1", "marka": "Intel", "puan": 40, "laptop": true, "eslesme": ["I3-1005G1"], "kaynak": "Parça kataloğu: Technical City 40, Notebookcheck 40 (kıyas: Core i3-1115G4, Core i3-7350K, Core i3-7300)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i3-7020U", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I3-7020U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 21 (kıyas: Core i5-6200U, Celeron G4900, Core i5-7200U)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i5-1145G7", "marka": "Intel", "puan": 57, "laptop": true, "eslesme": ["I5-1145G7"], "kaynak": "Parça kataloğu: Technical City 57, Notebookcheck 58 (kıyas: Core i5-1135G7, Core i7-1165G7, Core i7-1185G7)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i5-1145G7", "marka": "Intel", "puan": 57, "laptop": true, "eslesme": ["I5-1145G7"], "kaynak": "Parça kataloğu: Technical City 57, Notebookcheck 58 (kıyas: Core i5-1135G7, Core i7-1165G7, Core i7-1185G7)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i5-4210U", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I5-4210U"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 22 (kıyas: Core i3-3220, Core i3-3240, Core i5-6200U)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
