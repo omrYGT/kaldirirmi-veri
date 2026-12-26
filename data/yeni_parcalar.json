@@ -16,7 +16,10 @@
   {"ad": "HD 615", "marka": "Intel", "puan": 3.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["HD 615"], "kaynak": "Parça kataloğu: Technical City 2.9, Notebookcheck 3.0 (kıyas: HD 4600, HD 520, HD 6000)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Radeon 620", "marka": "AMD", "puan": 5.0, "vram": 4, "laptop": true, "watt": 50, "diger_adlar": ["Radeon 620"], "eslesme": ["RADEON 620"], "kaynak": "Parça kataloğu: Technical City 5.4, Wikipedia (hız, çekirdek, bellek) 4.8 (kıyas: R7 240, Radeon Vega 3, R7 250)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "HD 8730M", "marka": "AMD", "puan": 4.0, "vram": 2, "laptop": true, "diger_adlar": ["Radeon HD 8730M"], "eslesme": ["HD 8730M"], "kaynak": "Parça kataloğu: Technical City 4.2, Notebookcheck 3.8 (kıyas: R7 240, HD 5670, HD 6670)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "HD 4870", "marka": "AMD", "puan": 8.0, "vram": 2, "laptop": false, "eslesme": ["HD 4870"], "kaynak": "Parça kataloğu: Technical City 7.6, Wikipedia (hız, çekirdek, bellek) 8.8 (kıyas: HD 5750, HD 6770, HD 5770)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "HD 4870", "marka": "AMD", "puan": 8.0, "vram": 2, "laptop": false, "eslesme": ["HD 4870"], "kaynak": "Parça kataloğu: Technical City 7.6, Wikipedia (hız, çekirdek, bellek) 8.8 (kıyas: HD 5750, HD 6770, HD 5770)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "HD 8670M", "marka": "AMD", "puan": 3.5, "vram": 1, "laptop": true, "diger_adlar": ["Radeon HD 8670M"], "eslesme": ["HD 8670M"], "kaynak": "Parça kataloğu: Technical City 3.6, Notebookcheck 3.3, Wikipedia (hız, çekirdek, bellek) 3.4 (kıyas: HD 7670M, R5 M330, HD 6570)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "HD 8850M", "marka": "AMD", "puan": 5.5, "vram": 2, "laptop": true, "diger_adlar": ["Radeon HD 8850M"], "eslesme": ["HD 8850M"], "kaynak": "Parça kataloğu: Technical City 5.3, Notebookcheck 5.3 (kıyas: R7 240, R7 250, HD 5670)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "GTX 260", "marka": "NVIDIA", "puan": 7.5, "vram": 0.88, "laptop": false, "eslesme": ["GTX 260"], "kaynak": "Parça kataloğu: Technical City 6.7, Wikipedia (hız, çekirdek, bellek) 8.3 (kıyas: GT 640, GTS 450, GTX 550 Ti)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "cpu": [
   {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true},
@@ -51,7 +54,8 @@
   {"ad": "Intel Core i7-3537U", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I7-3537U"], "kaynak": "Parça kataloğu: Technical City 25, Notebookcheck 23 (kıyas: Core i3-3240, Core i3-3220, Core i5-6200U)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i5-3230M", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I5-3230M"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 23 (kıyas: Core i5-6200U, Core i3-3240, Core i3-3220)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i7-2670QM", "marka": "Intel", "puan": 27, "laptop": true, "eslesme": ["I7-2670QM"], "kaynak": "Parça kataloğu: Technical City 29, Notebookcheck 25 (kıyas: Core i5-2320, Core i5-2310, Core i5-2400)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i5-2410M", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I5-2410M"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 21, Wikipedia (hız, çekirdek) 19 (kıyas: Core i3-2120, Core i5-3337U, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i5-2410M", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I5-2410M"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 21, Wikipedia (hız, çekirdek) 19 (kıyas: Core i3-2120, Core i5-3337U, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core 2 Duo E7500", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 10, Wikipedia (hız, çekirdek, bellek) 9.8 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

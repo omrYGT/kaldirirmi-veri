@@ -377,7 +377,10 @@
   "HD 615": 375,
   "Radeon 620": 376,
   "HD 8730M": 377,
-  "HD 4870": 378
+  "HD 4870": 378,
+  "GTX 260": 379,
+  "HD 8850M": 380,
+  "HD 8670M": 381
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -929,6 +932,7 @@
   "AMD Ryzen 7 7700X3D": 547,
   "Intel Core i7-2670QM": 548,
   "Intel Core i5-3230M": 549,
-  "Intel Core i5-2410M": 550
+  "Intel Core i5-2410M": 550,
+  "Intel Core 2 Duo E7500": 551
  }
 }
