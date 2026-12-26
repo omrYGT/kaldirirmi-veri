@@ -219,6 +219,17 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I7-6600K",
+   "sayi": 2,
+   "oyunlar": [
+    "Grand Theft Auto: San Andreas – The Definitive Edition",
+    "Grand Theft Auto: Vice City – The Definitive Edition"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "RYZEN 3 2300X",
    "sayi": 2,
    "oyunlar": [
@@ -264,16 +275,6 @@
    "sayi": 1,
    "oyunlar": [
     "How to Fish"
-   ],
-   "yeni": true
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I7-6600K",
-   "sayi": 1,
-   "oyunlar": [
-    "Grand Theft Auto: San Andreas – The Definitive Edition"
    ],
    "yeni": true
   },

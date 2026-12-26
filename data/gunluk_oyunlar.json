@@ -7056,5 +7056,84 @@
   "pop": 13.131,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1267540,
+  "ad": "WRC 9 FIA World Rally Championship",
+  "ucretsiz": false,
+  "turler": [
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "16 Sep, 2021",
+  "yakinda": false,
+  "inceleme": 4082,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1267540/header.jpg?t=1725354407",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i3-2100 | AMD FX-4350\nMemory: 4 GB RAM\nGraphics: Nvidia GeForce GTX 650, 1 Go | AMD Radeon HD 7770, 1 Go\nDirectX: Version 12\nStorage: 30 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i3-2100 | AMD FX-4350",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 650, 1 Go | AMD Radeon HD 7770, 1 Go",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-6600 | AMD Ryzen 5 1600\nMemory: 6 GB RAM\nGraphics: Nvidia GeForce GTX 1060, 6 Go | AMD Radeon RX 590, 8 Go\nDirectX: Version 12\nStorage: 30 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-6600 | AMD Ryzen 5 1600",
+     "ram": "6 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 1060, 6 Go | AMD Radeon RX 590, 8 Go",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   }
+  },
+  "pop": 12.231,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1546990,
+  "ad": "Grand Theft Auto: Vice City – The Definitive Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "19 Jan, 2023",
+  "yakinda": false,
+  "inceleme": 10313,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1546990/header.jpg?t=1781138647",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel® Core™ i5-6600K / AMD FX-6300\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 760 2GB / AMD Radeon R9 280 3GB\nStorage: 10 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core™ i5-6600K / AMD FX-6300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 760 2GB / AMD Radeon R9 280 3GB",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Processor:  Intel® Core™ i7-6600K / AMD Ryzen 5 2600\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce GTX 970 4GB / AMD Radeon RX 570 4GB\nStorage: 10 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Processor:  Intel® Core™ i7-6600K / AMD Ryzen 5 2600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 970 4GB / AMD Radeon RX 570 4GB",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 13.438,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

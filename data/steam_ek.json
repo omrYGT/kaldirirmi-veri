@@ -1529,6 +1529,16 @@
    "olumlu": 85,
    "tarih": "2026-12-05"
   },
+  "1267540": {
+   "inceleme": 4047,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 77,
+   "tarih": "2026-12-26"
+  },
   "1267910": {
    "inceleme": 14852,
    "mod": [
@@ -2553,6 +2563,46 @@
    ],
    "olumlu": 85,
    "tarih": "2026-12-05"
+  },
+  "1530501": {
+   "inceleme": 8,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 75,
+   "tarih": "2026-12-26"
+  },
+  "1530502": {
+   "inceleme": 5,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 60,
+   "tarih": "2026-12-26"
+  },
+  "1530503": {
+   "inceleme": 2,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 100,
+   "tarih": "2026-12-26"
+  },
+  "1530504": {
+   "inceleme": 1,
+   "mod": [
+    "tek",
+    "cok",
+    "coop"
+   ],
+   "olumlu": 0,
+   "tarih": "2026-12-26"
   },
   "1533390": {
    "inceleme": 54094,
