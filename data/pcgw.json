@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 31,
+  "sayi": 33,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -1885,6 +1885,10 @@
   "1462040": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1462810": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "1465360": {
    "bulundu": true,
@@ -5763,6 +5767,11 @@
   "319830": {
    "bulundu": true,
    "sayfa": "AX:EL - Air XenoDawn",
+   "tarih": "2026-12-26"
+  },
+  "3199170": {
+   "bulundu": true,
+   "sayfa": "Blood Strike",
    "tarih": "2026-12-26"
   },
   "320": {

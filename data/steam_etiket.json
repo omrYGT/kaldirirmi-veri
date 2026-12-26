@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 79,
+  "sayi": 81,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -6707,6 +6707,31 @@
     "Great Soundtrack"
    ],
    "tarih": "2026-12-13"
+  },
+  "1462810": {
+   "etiket": [
+    "Racing",
+    "Driving",
+    "Automobile Sim",
+    "Sports",
+    "Physics",
+    "PvP",
+    "Management",
+    "Competitive",
+    "3D",
+    "Time Management",
+    "First-Person",
+    "e-sports",
+    "Simulation",
+    "Third Person",
+    "Open World",
+    "Multiplayer",
+    "Offroad",
+    "Realistic",
+    "Colorful",
+    "Cinematic"
+   ],
+   "tarih": "2026-12-26"
   },
   "1465360": {
    "etiket": [
@@ -20019,6 +20044,10 @@
     "Free to Play",
     "Shooter"
    ],
+   "tarih": "2026-12-26"
+  },
+  "3199170": {
+   "etiket": [],
    "tarih": "2026-12-26"
   },
   "320": {
