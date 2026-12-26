@@ -3,7 +3,17 @@
  "arama_bulamadi": [
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 5 5500",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 5 7600",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-12450H",
    "kisi": 1
   },
   {
@@ -22,7 +32,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 8,
+ "kuyrukta": 10,
  "eklenen": [
   {
    "tur": "gpu",
@@ -76,6 +86,36 @@
    "tur": "cpu",
    "ad": "AMD Ryzen 5 5500F",
    "puan": 94,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-6157U",
+   "puan": 22,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "Iris 550",
+   "puan": 6.0,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 H 255",
+   "puan": 111,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 255",
+   "puan": 113,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "GT 240M",
+   "puan": 1.5,
    "tarih": "2026-12-26"
   }
  ]

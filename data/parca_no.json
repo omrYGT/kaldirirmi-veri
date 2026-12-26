@@ -368,7 +368,9 @@
   "R5 M330": 366,
   "GT 440": 367,
   "HD 7670M": 368,
-  "R7 M260": 369
+  "R7 M260": 369,
+  "GT 240M": 370,
+  "Iris 550": 371
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -901,6 +903,9 @@
   "Intel Core i7-4510U": 528,
   "Intel Core i5-2450M": 529,
   "Intel Core i7-5500U": 530,
-  "AMD Ryzen 5 5500F": 531
+  "AMD Ryzen 5 5500F": 531,
+  "Intel Core i3-6157U": 532,
+  "AMD Ryzen 7 255": 533,
+  "AMD Ryzen 7 H 255": 534
  }
 }
