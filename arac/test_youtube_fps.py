@@ -15,6 +15,7 @@ import random
 import re
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -178,7 +179,7 @@ class Akis(unittest.TestCase):
         k = self.gecici.name
         self.yollar = {ad: os.path.join(k, ad + ".json")
                        for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen",
-                                  "populer", "oncelikli", "kartlar", "yeni_parcalar")}
+                                  "populer", "oncelikli", "kartlar", "yeni_parcalar", "cok_oyunlu")}
         os.makedirs(os.path.join(k, "yayin"))
         Y._yaz(os.path.join(k, "yayin", "oyunlar.json"), ORNEK_OYUNLAR)
         Y._yaz(os.path.join(k, "yayin", "parcalar.json"), ORNEK_PARCALAR)
@@ -194,6 +195,7 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "ONCELIKLI", self.yollar["oncelikli"]),
                   mock.patch.object(Y, "ONCELIKLI_KARTLAR", self.yollar["kartlar"]),
                   mock.patch.object(Y, "YENI_PARCALAR", self.yollar["yeni_parcalar"]),
+                  mock.patch.object(Y, "COK_OYUNLU", self.yollar["cok_oyunlu"]),
                   mock.patch.object(Y, "POPULER_EN_AZ", 0),
                   mock.patch.object(Y, "OKUMASI_DURDURULAN", {}),   # laptop kanalı testleri okuma mekaniğini sınar
                   mock.patch.object(Y, "bekle_503", lambda: None),
@@ -1739,6 +1741,121 @@ class Akis(unittest.TestCase):
         self.assertLessEqual({1938090, 1172470, 359550, 578080, 252950, -2, 570, -1}, set(canli))
         self.assertEqual([x["id"] for x in liste[:len(canli)]], canli, "canlı oyunlar listenin başında")
 
+    # ---- 2026-12-26: çok oyunlu videolar (bölüm = oyun adı; çözünürlük ve ayar ekrandaki etiketten)
+    COK = [(0, "Intro, Specs, Stuff"), (60, "Dota 2"), (160, "Cyberpunk 2077"), (260, "Terraria"), (360, "Conclusion & Rocket League")]
+
+    def cok_kur(self, acik=True, bolumler=COK, baslik="RTX 3060 in 2026 - 20 Games Tested!", canli=(570,), **ek):
+        """Arşivde tek video ("cok"): çok oyunlu, bir yıllık."""
+        yil = Y.datetime.date.today().year - 1
+        SahteYT.sayfalar = [["cok"]]
+        SahteYT.videolar = {"cok": video_bolumlu("cok", bolumler, 460, baslik=baslik)}
+        SahteYT.videolar["cok"]["snippet"]["publishedAt"] = f"{yil}-01-15T10:00:00Z"
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "ram_islemci_duzeltme": "x", "gta5_surum_duzeltme": "x",
+                                     **({"cok_oyunlu": True} if acik else {}), **ek})
+        Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": i, "canli": True} for i in canli]})
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "populer": Y.POPULER_EN_FAZLA})
+
+    @staticmethod
+    def etiketli(*etiketler, fps=100):
+        """Her istek için sıradaki etiket: bütün anlarda aynı yazı (None: etiket yok)."""
+        return [lambda k, e=e: {"bolumler": [{"bolum": i, "okumalar": [{"fps": fps, "etiket": e, "genislik": 100}] * 5}
+                                             for i in range(len(k))]} for e in etiketler]
+
+    def test_cok_oyunlu_kapaliyken_istek_gitmez_video_islenmis_sayilmaz(self):
+        self.cok_kur(acik=False)
+        _, gem = self.calistir(adet=10)
+        self.assertEqual(gem.istekler, [])
+        self.assertEqual(self.oku("islenen", []), [], "açılınca okunabilsin")
+        self.assertIn("çok oyunlu video", self.rapor)
+
+    def test_cok_oyunlu_bolumler_ekrandaki_etiketle_yazilir_canli_oyun_once(self):
+        self.cok_kur()
+        SahteGemini.cevaplar = self.etiketli("1080p Ultra", "1080p Max", "720p Low", "1080P  LOWEST")
+        _, gem = self.calistir(adet=10)
+        self.assertEqual(gem.istekler[0], ("cok", [(65, 160)]), "canlı oyunun bölümü (Dota 2) önce")
+        k = {x["bas"]: (x["oyun_id"], x["gpu"], x["cpu"], x["cozunurluk"], x["ayar"], x["olcekleme"], x["durum"], x["etiket"])
+             for x in self.oku("olcumler", [])}
+        self.assertEqual(len(gem.istekler), 4, "oyun başına bir istek")
+        self.assertEqual(k[60], (570, "RTX 3060 12GB", "AMD Ryzen 5 7600", 1080, "ultra", "kapali", "otomatik", "1080p Ultra"))
+        self.assertEqual(len(k), 3, "720p bölüm kaydedilmez")
+        self.assertEqual({x[4] for x in k.values()}, {"ultra", "dusuk"})
+        depo = self.oku("cok_oyunlu", {})["cok"]
+        self.assertEqual(sorted(depo), ["160", "260", "360", "60"])
+        self.assertEqual(sorted(depo.values()), ["1080p değil", "okundu", "okundu", "okundu"])
+
+    def test_cok_oyunlu_elenen_bolum_yeniden_okunmaz_video_biter(self):
+        self.cok_kur()
+        SahteGemini.cevaplar = self.etiketli(None, "1080p High / DLSS Q", "1080p Low", "1440p Ultra")
+        self.calistir(adet=10)
+        self.assertEqual(self.oku("islenen", []), [], "bölüm bölüm okunur: bittiğine sonraki planda karar verilir")
+        _, gem = self.calistir(adet=10)
+        self.assertEqual(gem.istekler, [])
+        self.assertEqual(self.oku("islenen", []), ["cok"])
+
+    def test_cok_oyunlu_gecici_hatada_bolum_elenmez(self):
+        self.cok_kur(bolumler=self.COK[:4])
+        SahteGemini.cevaplar = [Y.GeciciHata("503")] + self.etiketli("1080p Low", "1080p Low")
+        self.calistir(adet=10)
+        self.assertEqual(len(self.oku("cok_oyunlu", {})["cok"]), 2)
+        SahteGemini.cevaplar = self.etiketli("1080p Low")
+        _, gem = self.calistir(adet=10)
+        self.assertEqual(gem.istekler, [("cok", [(65, 160)])], "geçici hata alan bölüm sonraki çalıştırmada okunur")
+
+    def test_cok_oyunlu_istem_etiket_ister_normal_istem_degismez(self):
+        self.cok_kur()
+        SahteGemini.cevaplar = self.etiketli("1080p Low")
+        _, gem = self.calistir(adet=1)
+        self.assertIn('"etiket"', gem.istemler[0])
+        self.assertIn('"genislik"', gem.istemler[0])
+        self.assertNotRegex(gem.istemler[0], r"(?i)1080p", "örnek etiket kopyalanmasın diye istemde 1080p geçmez")
+        SahteYT.sayfalar, SahteYT.videolar["v"] = [["v"]], video("v")
+        _, gem = self.calistir(adet=1)
+        self.assertNotIn("etiket", gem.istemler[0])
+
+    def test_yanlislikla_islendi_sayilan_cok_oyunlu_video_bir_kez_geri_alinir(self):
+        self.cok_kur()
+        SahteYT.videolar.update(olculmus=dict(SahteYT.videolar["cok"], id="olculmus"), tek=video("tek"))
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "GTX 1650", "orta", video_id="olculmus")])
+        Y._yaz(self.yollar["islenen"], ["cok", "olculmus", "tek"])
+        SahteGemini.cevaplar = self.etiketli(*["1440p Ultra"] * 4)
+        _, gem = self.calistir(adet=10)
+        self.assertEqual({v for v, _ in gem.istekler}, {"cok"})
+        self.assertEqual(self.oku("islenen", []), ["olculmus", "tek"])
+        self.assertTrue(self.oku("ayar", {})["cok_oyunlu_geri_alma"])
+        self.calistir(adet=10)
+        self.assertEqual(self.oku("islenen", []), ["cok", "olculmus", "tek"], "bitince yeniden işlendi; bir daha geri alınmaz")
+
+    def test_cok_oyunlu_video_basligi_ve_tarihi_saklanmaz(self):
+        self.cok_kur()
+        SahteGemini.cevaplar = self.etiketli("1080p Low", None, "720p Low", "1080p High")
+        self.calistir(adet=10)
+        for ad, yol in self.yollar.items():
+            if os.path.exists(yol):
+                with open(yol, encoding="utf-8") as f:
+                    metin = f.read()
+                for gizli in ("20 Games Tested", "Conclusion", "Intro", "-01-15"):
+                    self.assertNotIn(gizli, metin, ad)
+
+    def test_cok_oyunlu_bolum_kontrol_kanalinda_zwormzla_ayni_oyun_ve_kartsa_okunur(self):
+        """Etiket okunmadan ayar bilinmez: çakışma ihtimali oyun + kartla aranır."""
+        self.cok_kur()
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], "UCyeni": [["cok"]]}
+        Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "RTX 3060 12GB", "ultra", video_id="zw")])
+        SahteGemini.cevaplar = self.etiketli("1080p Ultra")
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", "UCyeni": "Yeni Kanal"}):
+            _, gem = self.calistir(adet=10)
+        self.assertEqual(gem.istekler, [("cok", [(165, 260)])], "yalnız Cyberpunk bölümü")
+        self.assertEqual(self.oku("ayar", {})["kanallar"]["UCyeni"]["cakisma"], 1)
+
+    def test_istek_acmayan_kanalin_basligi_oyun_istegi_olmaz(self):
+        """Donanım kanalının "RX 9060 XT | ADRENALIN 2025 Easy Tutorial" başlığı oyun adı değildir."""
+        SahteYT.sayfalar = [["d"]]
+        SahteYT.videolar = {"d": video("d", baslik="RTX 3060 | Adrenalin 2025 Easy Tutorial")}
+        for kapali, istek in (({KANAL}, {}), (set(), {"adrenalin 2025 easy tutorial"})):
+            with mock.patch.object(Y, "ISTEK_ACMAYAN", kapali):
+                self.calistir()
+            self.assertEqual(set(self.oku("istenen", {})), set(istek))
+
     def test_okumasi_durdurulan_kanala_hic_istek_gitmez(self):
         """Benchmark Blitzz (2026-12-15): elle kontrol başarısız; popüler kota, kanal doğrulaması ve kapsam sırası
         bu kanala istek harcamaz, raporda yazar."""
@@ -2522,7 +2639,7 @@ class PopulerSecim(unittest.TestCase):
                                       "UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "kontrol"}}})
             self.assertEqual(Y.populer_kanallari(yol)[0], "UCYcVUqtQ0Bjl_h9qyWu969Q", "referans kanal her zaman önce")
             self.assertEqual(set(Y.populer_kanallari(yol)[1:]), {"UCTRVJFBQxb-aCNzBQ--g4pg", "UCueyCLPsCxjk1ZwtAmu6Gvw",
-                                                                 "UCAB89lnjc4d84tWcJ3T01gw"})
+                                                                 "UCAB89lnjc4d84tWcJ3T01gw", "UClxgKTFDjv90AQ_MYWiB1PA"})
             Y._yaz(yol, {"kanallar": {"UCueyCLPsCxjk1ZwtAmu6Gvw": {"durum": "dogrulandi"}}})
             self.assertEqual(Y.populer_kanallari(yol)[:2], ["UCYcVUqtQ0Bjl_h9qyWu969Q", "UCueyCLPsCxjk1ZwtAmu6Gvw"],
                              "doğrulanan kanal kontrol kanalından önce")
@@ -3286,7 +3403,7 @@ class MinecraftShader(unittest.TestCase):
 
     def plan(self, baslik_oyunu):
         esl = mock.Mock()
-        esl.gpu_basliktan.return_value, esl.oyun_basliktan.return_value = "RX 6600", baslik_oyunu
+        esl.gpu_basliktan.return_value, esl.oyun_basliktan.return_value, esl.tam = "RX 6600", baslik_oyunu, {}
         esl.cpu_bul.return_value = "AMD Ryzen 9 5900X"
         v = {"id": "v", "contentDetails": {"duration": "PT10M"}, "snippet": {"title": "x", "description": "\n".join(
             ["0:00 Intro", "0:28 1080p High", "3:00 1080p High / BSL shaders", "5:00 1080p High / Sildurs Extreme",
@@ -3791,6 +3908,15 @@ class CpuTamamla(unittest.TestCase):
 
 
 class SistemBilgisi(unittest.TestCase):
+    def test_oyun_videosunda_kullanilmayan_bilgisayar_okunmaz(self):
+        """Ancient Gameplays'in her açıklamasının sonundaki listeler (2026-12-26); video başka bilgisayarda çekilmiş."""
+        for baslik in ("My Main PC (used for GPU testing, not gameplays):", "AMD AM5 PC USED for CPU benchmarking:",
+                       "INTEL 12th Gen PC USED for CPU testing:"):
+            liste = f"{baslik}\n\n      CPU: AMD Ryzen 7 9800X3D (-15 Curve Optimizer)\n      RAM: 32GB DDR5 6000MHz"
+            self.assertEqual(Y.sistem_bilgisi("Testing 40 games!\n\n" + liste), (None, None), baslik)
+            self.assertEqual(Y.sistem_bilgisi("CPU: Ryzen 5 7600\nRAM: 16GB DDR5\n\n" + liste), ("Ryzen 5 7600", 16), baslik)
+        self.assertEqual(Y.sistem_bilgisi("Mini PC used: GMKtec K11\nCPU: Ryzen 9 8945HS"), ("Ryzen 9 8945HS", None))
+
     def test_cpu_z_basligi_islemci_satiri_degil(self):
         """T6vKgiXzAAo: "0:00 - CPU-Z - GPU-Z - System Specs" bölüm başlığı okunuyordu; asıl satır sonra gelir."""
         a = ("0:00 - CPU-Z - GPU-Z - System Specs\n1:12 - Cyberpunk 2077\n\nSystem Specs:\n"
@@ -3855,6 +3981,258 @@ class YouTubeGeciciHata(unittest.TestCase):
         for hatalar, kod in (({0: 99}, 500), ({2: 99}, 403)):
             with self.assertRaises(urllib.error.HTTPError):
                 self.gez(hatalar, kod)
+
+
+class CokOyunlu(unittest.TestCase):
+    """Bir kartla birçok oyun deneyen videolar: bölüm = oyun adı, ayar ekrandaki etikette."""
+    OYUNLAR = ORNEK_OYUNLAR + [
+        {"id": 359550, "ad": "Tom Clancy's Rainbow Six Siege", "takma": ["r6", "rainbow six", "siege"], "sira": 20},
+        {"id": 578080, "ad": "PUBG: BATTLEGROUNDS", "takma": ["pubg"], "sira": 21},
+        {"id": 1938090, "ad": "Call of Duty: Warzone", "takma": ["cod", "call of duty", "warzone", "wz"], "sira": 22},
+        {"id": -2, "ad": "League of Legends", "takma": ["lol", "league"], "sira": 23},
+        {"id": -4, "ad": "Minecraft: Java Edition", "takma": ["minecraft"], "sira": 24},
+        {"id": 1593500, "ad": "God of War", "takma": [], "sira": 25},
+        {"id": Y.GTA5_ENHANCED, "ad": "Grand Theft Auto V Enhanced", "takma": ["gta 5"], "sira": 26},
+        {"id": Y.GTA5_LEGACY, "ad": "Grand Theft Auto V Legacy", "takma": [], "sira": 27}]
+    PARCALAR = {"gpu": ORNEK_PARCALAR["gpu"] + [
+        {"ad": a, "vram": v, "laptop": "Laptop" in a, "dahili": not v} for a, v in (
+            ("RTX 3050 Laptop 6GB", 6), ("RTX 5070 Laptop", 8), ("RTX 4080 Super", 16), ("GTX Titan Xp", 12),
+            ("Radeon 780M", 0), ("Radeon Vega 8", 0), ("Arc Graphics (Core Ultra)", 0), ("Arc 140T", 0), ("UHD 620", 0))],
+        "cpu": ORNEK_PARCALAR["cpu"] + [{"ad": "AMD Ryzen 7 8700G", "laptop": False}]
+        + [{"ad": a, "laptop": True} for a in ("Intel Core i7-12700H", "AMD Ryzen 7 8745HS")]}
+    BOLUMLER = "\n0:00 Intro\n1:00 Dota 2\n2:00 Cyberpunk 2077\n3:00 Valheim\n4:00 Conclusion"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.esl = Y.Eslestirici(cls.OYUNLAR, cls.PARCALAR)
+
+    def plan(self, baslik, aciklama=None, kanal=KANAL, yayin="2026-06-01T10:00:00Z", olculen=(), depo=None):
+        v = {"id": "v", "snippet": {"title": baslik, "publishedAt": yayin,
+                                    "description": self.BOLUMLER if aciklama is None else aciklama},
+             "contentDetails": {"duration": "PT5M"}}
+        return Y.cok_oyunlu_plan(v, kanal, self.esl, set(olculen), depo or {})
+
+    # ---- etiket
+    def test_etiket_1080p_ve_on_ayar(self):
+        for metin, ayar in (("1080p Ultra", "ultra"), ("1080P MAX", "ultra"), ("1080p Very High", "ultra"), ("1080p Epic", "ultra"),
+                            ("1080p High", "yuksek"), ("1080p Medium", "orta"), ("1080p Lowest", "dusuk"),
+                            ("1080p Very Low Settings", "dusuk"), ("1920x1080 High", "yuksek"), ("1920x1080 | Max", "ultra"), ("1920x1080 | Extr.", "ultra"),
+                            ("1080p Low / 100% RS", "dusuk"),
+                            ("1080p Ultra | TAA", "ultra"), ("1080p High Preset, DX12", "yuksek")):
+            e, neden = Y.ekran_etiketi(metin)
+            self.assertIsNone(neden, metin)
+            self.assertEqual((e["cozunurluk"], e["ayar"], e["olcekleme"]), (1080, ayar, "kapali"), metin)
+
+    def test_etiket_kullanilmayanlar(self):
+        for metin in ("720p Low", "1440p Ultra", "4K Ultra", "800x450 Lowest", "480p Lowest", "Ultra", "1080p", "1080p Potato",
+                      "1080p Lowest / 50% RS", "1080p Ultra / DLSS Q", "1080p Ultra + FSR 4 Quality", "1080p High / XeSS",
+                      "1080p Ultra TSR 67%", "1080p High TAAU", "1080p Ultra / FG", "1080p Ultra MFG 4X", "1080p Ultra AFMF2",
+                      "1080p Ultra RT", "1080p Ultra Ray Tracing", "1080p Ultra DLSS 5", "1080p Ultra 4x MSAA",
+                      "1080p Custom", "1080p Low / High Textures", "1080p Competitive Low", "1080p Ultra / Medium Shadows",
+                      "1080p High / Medium", "720p Low / 1080p Low", "1080p Ultra ???abc", "1080p Ultra / Capped 60", ""):
+            self.assertIsNone(Y.ekran_etiketi(metin)[0], metin)
+            self.assertTrue(Y.ekran_etiketi(metin)[1], metin)
+
+    def test_etiket_bolum_boyunca_ayni_olmali_etiketsiz_an_sayilmaz(self):
+        o = lambda *e: [{"fps": 60 + i, "etiket": x, "genislik": 100} for i, x in enumerate(e)]  # noqa: E731
+        e, okumalar, metin = Y.etiketli_okuma(o("1080p Ultra", "1080P ULTRA", None, "1080p Max", "1080p Ultra"))
+        self.assertEqual((e["ayar"], [x["fps"] for x in okumalar], metin), ("ultra", [60, 61, 63, 64], "1080p Ultra"))
+        for okumalar in (o("1080p Ultra", "1080p Ultra", None, None, None), o(*[None] * 5), [], ["bozuk", None],
+                         o("1080p Ultra", "1080p Ultra", "1080p Ultra", "1080p Ultra / DLSS Q", "1080p Ultra / DLSS Q"),
+                         o("1080p Ultra", "1080p Ultra", "1080p High", "1080p Ultra", "1080p Ultra"),
+                         [{"fps": 60, "etiket": 1080, "genislik": 100}] * 5):
+            e, kalan, neden = Y.etiketli_okuma(okumalar)
+            self.assertEqual((e, kalan), (None, []), okumalar)
+            self.assertTrue(neden)
+
+    def test_bolum_adindaki_ayar_etiketle_celisirse_okunmaz(self):
+        """"Counter Strike 2 (Low)": ekranda başka ayar yazıyorsa hangisinin doğru olduğu bilinmez."""
+        o = [{"fps": 60, "etiket": "1080p Ultra", "genislik": 100}] * 5
+        self.assertEqual(Y.etiketli_okuma(o, "ultra")[0]["ayar"], "ultra")
+        self.assertEqual(Y.etiketli_okuma(o, "dusuk")[:2], (None, []))
+        p = self.plan("RTX 3060 in 2026", "0:00 Dota 2 (Low)\n1:00 Cyberpunk 2077 (Max)\n2:00 Valheim")
+        self.assertEqual([x["gruplar"][0][0]["ad_ayar"] for x in p["planlar"]], ["dusuk", "ultra", None])
+
+    def test_kucuk_pencerede_gosterilen_oyun_okunmaz(self):
+        """lf6dj9OYKE4 ve s0oM6B0xkWY'nin kapanış konuşmasında Dota 2 küçük pencerede: ekranda 224 ve 128 FPS yazıyor, Lite
+        tutarlı biçimde 71 ve 68 okudu, genişliğe %66 ve %57 dedi (2026-12-26). Oyunun ekranı doldurmadığı ya da bunun
+        bilinmediği an sayılmaz. Köşedeki kamera görüntüsü engel değildir (genişlik %100)."""
+        o = lambda *t: [{"fps": 71, "etiket": "1080p Max", "genislik": x} for x in t]  # noqa: E731
+        for okumalar in (o(*[66] * 5), o(*[None] * 5), o(*[True] * 5), o(*["100"] * 5), o(100, 100, 57, 57, 57), [{"fps": 71, "etiket": "1080p Max"}] * 5):
+            self.assertEqual(Y.etiketli_okuma(okumalar), (None, [], "oyun küçük pencerede"))
+        self.assertEqual(len(Y.etiketli_okuma(o(100, 100, 98.5, 66))[1]), 3)
+
+    def test_etiketin_ustundeki_oyun_logosu_atilir_baska_oyununki_okunmaz(self):
+        """zWORMz'da etiketin üstünde oyunun logosu var; Gemini ikisini birlikte yazabiliyor. Başka oyunun logosu varsa okuma
+        sonraki bölüme taşmıştır."""
+        o = lambda e: [{"fps": 60, "etiket": e, "genislik": 100}] * 5  # noqa: E731
+        for metin, ad in (("PUBG\n1080p High", "PUBG & Conclusion"), ("COUNTER STRIKE 2 1080p High", "Counter Strike 2"),
+                          ("Dota 2\n1920x1080 High", "Dota 2 (High)"), ("1080p High", "PUBG")):
+            self.assertEqual((Y.etiketli_okuma(o(metin), None, ad)[0] or {}).get("ayar"), "yuksek", metin)
+        for metin, ad in (("OBLIVION 1080p High", "Counter Strike 2"), ("PUBG 720p High", "PUBG"), ("PUBG 1080p", "PUBG"),
+                          ("PUBG 1080p High / DLSS Q", "PUBG"), ("PUBG\n1080p High", None)):
+            self.assertIsNone(Y.etiketli_okuma(o(metin), None, ad)[0], metin)
+        karisik = o("PUBG 1080p High")[:4] + [{"fps": 74, "etiket": "OBLIVION 1080p High", "genislik": 100}]
+        self.assertIsNone(Y.etiketli_okuma(karisik, None, "PUBG")[0])
+
+    # ---- bölüm adı
+    def test_bolum_adindaki_oyun(self):
+        for ad, oyun in (("Dota 2", 570), ("DOTA 2 & Conclusion", 570), ("Conclusion & PUBG", 578080), ("Conclusion + Valheim", 892970),
+                         ("Rainbow 6 Siege", 359550), ("Conclusion & Rainbow 6 Siege", 359550), ("Rainbow Six Siege X", 359550),
+                         ('Call Of Duty Warzone "3"', 1938090), ("COD Warzone (3)", 1938090), ("Counter Strike 2 (Low)", 730),
+                         ("Conclusion & Valorant Gameplay", -1)):
+            self.assertEqual(Y.bolum_adindaki_oyun(ad, self.esl, "2026-06-01")[:2], (oyun, None), ad)
+
+    def test_bolum_adinda_baska_oyun_mod_ya_da_teknik_varsa_okunmaz(self):
+        """"Ragnarok" listedeki addan ("Ragnarök") başka yazılır: ilk oyuna ("God of War") yazılmamalı."""
+        for ad in ("God Of War Ragnarok", "League Of Legends: Wild Rift", "Valheim VR", "GTA 5 Enhanced with NVE", "Cyberpunk 2077 (FSR4)",
+                   "Cyberpunk 2077 / FSR FG", "Cyberpunk 2077 (RT)", "Cyberpunk 2077 AFMF Off", "Dota 2 & Cyberpunk 2077",
+                   "Valheim (Mod)", "Dota 2 / 1440p Ultra", "Minecraft"):
+            self.assertTrue(Y.bolum_adindaki_oyun(ad, self.esl, "2026-06-01")[1], ad)
+        self.assertEqual(Y.bolum_adindaki_oyun("Intro, Specs, Stuff", self.esl, "2026-06-01")[0], None)
+
+    def test_gta5_surumu_belirsiz_bolum_okunmaz(self):
+        for ad, yayin, beklenen in (("GTA 5", "2024-01-01", Y.GTA5_LEGACY), ("GTA 5 (Legacy)", "2026-01-01", Y.GTA5_LEGACY),
+                                    ("GTA 5 Enhanced", "2026-01-01", Y.GTA5_ENHANCED)):
+            self.assertEqual(Y.bolum_adindaki_oyun(ad, self.esl, yayin, "RTX 3060 12GB")[:2], (beklenen, None), ad)
+        self.assertEqual(Y.bolum_adindaki_oyun("GTA 5", self.esl, "2026-01-01", "RTX 3060 12GB")[1], Y.SURUM_BELIRSIZ)
+
+    # ---- kart ve işlemci
+    def test_kart_basliktan_ya_da_ozellik_satirindan(self):
+        for baslik, satirlar, kart, watt in (
+                ("RTX 3060 in 2026", "", "RTX 3060 12GB", None),
+                ("RTX 3050 Laptop GPU - 18 Games", "◾️ Nvidia GeForce RTX 3050 4GB Laptop GPU - Balance Mode (up to 95W)\n"
+                 "🟢 RTX 3050 Laptop Playlist - Soon", "RTX 3050 Laptop 4GB", 95),
+                ("Gaming on a Laptop with the RTX 4060!", "◾️ Nvidia GeForce RTX 4060 8GB Laptop GPU", "RTX 4060 Laptop", None),
+                ("Small PC (RTX 5070 + 9955HX3D)", "a RTX 5070 Desktop, not a laptop\n◾️ Nvidia GeForce RTX 5070 12GB", "RTX 5070", None),
+                ("RTX 5070 Ti 16GB - Review", "◾️ Nvidia GeForce RTX 5070Ti 16GB", "RTX 5070 Ti", None),
+                ('TITAN Xp - The Fastest "GTX" Card', "◾️ Nvidia GeForce GTX TITAN Xp 12GB", "GTX Titan Xp", None),
+                ("The Radeon 780M in 2026", "◽️ AMD Ryzen 7 8745HS 65W\n◾️ AMD Radeon 780M - 8GB dedicated to VRAM", "Radeon 780M", None),
+                ("Tiny PC", "◽️ Intel Core Ultra 9 285H\n◾️ Intel Arc Graphics 140T", "Arc 140T", None),
+                ("Tiny PC", "◽️ Intel Core Ultra 9 285H\n◾️ RAM - 32GB", None, None),
+                ("RTX 3060 and RTX 4060 in 20 Games", "", None, None),
+                ("RTX 5080 Review", "◾️ RTX 5080 16GB\n◾️ Compared to RTX 4080 Super 16GB", None, None),
+                ("RTX 3060 Review", "◾️ Nvidia GeForce RTX 4060 8GB", None, None),
+                ("Smartphone gaming", "GPU - Mali G57", None, None)):
+            self.assertEqual(Y.cok_oyunlu_kart(baslik, satirlar, self.esl), (kart, watt), (baslik, satirlar))
+
+    def test_kartla_uyusmayan_islemci_yazilmaz(self):
+        """Ancient Gameplays'in her açıklamasında masaüstü test bilgisayarı yazar; Radeon 8060S / 780M videosunda da."""
+        masaustu = "CPU: AMD Ryzen 7 9800X3D\nRAM: 16GB DDR5 6000" + self.BOLUMLER
+        for baslik, aciklama, cpu, ham, ram in (
+                ("Radeon 780M - 50 GAMES at 1080P", masaustu, None, "", None),
+                ("Radeon 780M (Ryzen 7 8700G) - 50 GAMES at 1080P", masaustu, "AMD Ryzen 7 8700G", "AMD Ryzen 7 8700G", None),
+                ("RTX 4060 Laptop - 50 GAMES at 1080P", masaustu, None, "", None),
+                ("Arc 140T - 50 GAMES at 1080P", masaustu, None, "", None),
+                ("UHD 620 - 50 GAMES at 1080P", "CPU: Intel Core i5-12400\nRAM: 16GB" + self.BOLUMLER, "Intel Core i5-12400",
+                 "Intel Core i5-12400", 16),
+                ("RTX 3060 - 50 GAMES at 1080P", masaustu, "AMD Ryzen 7 9800X3D", "AMD Ryzen 7 9800X3D", 16)):
+            p = self.plan(baslik, aciklama)
+            self.assertEqual((p["cpu"], p["cpu_ham"], p["ram"]), (cpu, ham, ram), baslik)
+
+    def test_cizgi_satiri_kilitlemez(self):
+        """Açıklamalardaki "-----" ayraçları: desen iç içe tekrarlıyken süre her karakterde ikiye katlanıyordu."""
+        basla = time.monotonic()
+        self.assertEqual(Y.cok_oyunlu_kart("RTX 3060", "-" * 24 + "x\n" + "\u2501 " * 12 + "x", self.esl), ("RTX 3060 12GB", None))
+        self.assertLess(time.monotonic() - basla, 0.5)
+
+    def test_kanalin_inceleme_basligindan_oyun_istegi_acilmaz(self):
+        self.assertIn("UClxgKTFDjv90AQ_MYWiB1PA", Y.ISTEK_ACMAYAN)
+
+    def test_islemci_varsayilan_yazilmaz(self):
+        """Mini bilgisayar / laptop videosunda kanalın masaüstü işlemcisi yazılmamalı."""
+        kart = "◾️ Nvidia GeForce RTX 4060 Laptop GPU\n"
+        for satir, cpu in (("◽️ Intel Core i7 12700H - Turbo mode (65W)", "Intel Core i7-12700H"), ("◽️ AMD Ryzen 7 8745HS 65W", "AMD Ryzen 7 8745HS"),
+                           ("◽️ Intel Core 7 230H", None), ("", None)):
+            p = self.plan("RTX 4060 Laptop - 18 Games", kart + satir + self.BOLUMLER)
+            self.assertEqual({x["cpu"] for x in p["planlar"]}, {cpu}, satir)
+            self.assertIn(p["cpu_ham"], satir)
+            self.assertEqual(bool(p["cpu_ham"]), bool(satir), "listede olmayan işlemcinin adı da kayda geçer (cpu_ham)")
+
+    # ---- plan
+    def test_oyun_basina_kismi_plan(self):
+        p = self.plan("RTX 3060 in 2026 - 3 Games")
+        self.assertEqual(p["durum"], "oku")
+        self.assertEqual([(x["oyun_id"], x["gpu"], x["kismi"], x["tahmini"], [[b["bas"] for b in g] for g in x["gruplar"]])
+                          for x in p["planlar"]],
+                         [(570, "RTX 3060 12GB", True, 55, [[60]]), (1091500, "RTX 3060 12GB", True, 55, [[120]]),
+                          (892970, "RTX 3060 12GB", True, 55, [[180]])])
+
+    def test_olculen_ve_elenen_bolum_planlanmaz_hepsi_bitince_video_biter(self):
+        p = self.plan("RTX 3060 in 2026", olculen={("v", 60)}, depo={"v": {"120": "1080p değil"}})
+        self.assertEqual([x["oyun_id"] for x in p["planlar"]], [892970])
+        self.assertEqual(self.plan("RTX 3060 in 2026", olculen={("v", 60), ("v", 180)}, depo={"v": {"120": "x"}})["durum"], "bitti")
+
+    def test_ayari_bolum_adinda_yazan_bolum_etiket_beklemez(self):
+        p = self.plan("RTX 3060 in 2026", "0:00 Dota 2 1080p Ultra\n1:00 Cyberpunk 2077 1440p High\n2:00 Valheim - 1080p Low\n"
+                      "3:00 Terraria (Low)\n4:00 Rocket League 1080p High DLSS Quality")
+        self.assertEqual([(x["oyun_id"], x["gruplar"][0][0].get("ayar"), x["gruplar"][0][0].get("etiket_oku", False)) for x in p["planlar"]],
+                         [(570, "ultra", False), (892970, "dusuk", False), (105600, None, True)])
+
+    def test_okunmayacak_cok_oyunlu_videolar(self):
+        for baslik, durum in (("RTX 3060 - Gameplay Review at 1440p!", "bitti"), ("RTX 3060 - DLSS 4.5 vs 4.0", "bitti"),
+                              ("Mini PC + RTX 3060 eGPU Dock", "bitti"), ("Is AFMF 2 Worth Using with a RTX 3060?", "bitti"),
+                              ("I Tried GeForce NOW (RTX 5080)", "bitti"), ("VR Gaming on the RTX 3060", "bitti"),
+                              ("RTX 3060 SLI - Dual GPU", "bitti"), ("FSR 4.1 on the RTX 3060 Tested at 1080p!", "bitti"), ("Dynamic Frame Generation - RTX 3060", "bitti"),
+                              ("RTX 3060 - 65 GAMES at 1080P | Ray Tracing, FSR4, Frame Generation & More!", "oku"),
+                              ("Gaming on MediaTek Dimensity 7300", "atla")):
+            self.assertEqual(self.plan(baslik)["durum"], durum, baslik)
+
+    def test_tek_oyunlu_video_cok_oyunlu_sayilmaz(self):
+        self.assertIsNone(self.plan("RTX 3060 | Cyberpunk 2077", "0:00 1080p Low\n1:00 1080p High\n2:00 1440p Ultra"))
+        self.assertIsNone(self.plan("RTX 3060", "0:00 Dota 2\n1:00 Valheim\n2:00 Conclusion"), "en az 3 farklı oyun")
+
+    def test_video_plani_cok_oyunlu_videoyu_bitti_saymaz(self):
+        """Eskiden "bitti" sayılıp islenen2.json'a giriyordu; adı başlıkta geçen oyuna da yazılmaz."""
+        for baslik in ("RTX 3060 in 2026 - 20 Games", "RTX 3060 - Better than Valheim?"):
+            v = video_bolumlu("v", [(60, "Dota 2"), (160, "Cyberpunk 2077 1080p Low"), (260, "Terraria")], 360, baslik=baslik)
+            p = Y.video_plani(v, KANAL, self.esl, set())
+            self.assertEqual((p["durum"], p["cok_oyunlu"], p["gruplar"]), ("atla", True, []), baslik)
+
+    def test_geri_alma_deneme_okumasi_olan_videoyu_atlamaz(self):
+        """Çok oyunlu okumadan gelen ölçüm (deneme dahil) videonun kalan bölümlerini kapatmaz; eski usul ölçülmüş video kalır."""
+        v = {"id": "", "snippet": {"title": "RTX 3060 in 2026", "publishedAt": "2026-10-01T00:00:00Z",
+                                   "description": "0:00 Dota 2\n1:00 Cyberpunk 2077\n2:00 Valheim"}, "contentDetails": {"duration": "PT3M"}}
+        yt = mock.Mock(detaylar=lambda ids: [{**v, "id": i} for i in ids])
+        islenen = {"deneme", "eski", "olcumsuz"}
+        olcumler = [{"video": "deneme", "cok_oyunlu": True, "deneme": True}, {"video": "eski"}]
+        self.assertEqual((Y.cok_oyunlu_geri_al(islenen, olcumler, yt, self.esl), islenen), (2, {"eski"}))
+
+    # ---- bölümler arası kontroller
+    def test_farkli_oyunlar_birbiriyle_karsilastirilmaz(self):
+        """Kilit ve ayar sırası kontrolü tek oyunun bölümleri içindir: Dota 2 Düşük 59 + Valheim Yüksek 61 kilit değildir."""
+        def k(bas, oyun, ayar, fps):
+            return {"video": "v", "bas": bas, "oyun_id": oyun, "ayar": ayar, "fps": fps, "cozunurluk": 1080, "olcekleme": "kapali",
+                    "fg": False, "durum": "otomatik"}
+        kayitlar = [k(0, 570, "dusuk", 59.0), k(60, 892970, "yuksek", 61.0), k(120, 730, "ultra", 240.0)]
+        Y.sira_kontrol(kayitlar)
+        self.assertEqual([(x["durum"], x.get("sinirli"), x.get("not")) for x in kayitlar], [("otomatik", None, None)] * 3)
+        ayni = [k(0, 570, "dusuk", 59.0), k(60, 570, "yuksek", 61.0)]
+        self.assertEqual(Y.kismi_kilit_isaretle(ayni), 2)
+
+    def test_oyunu_basliktan_duzelten_komut_cok_oyunlu_kayda_dokunmaz(self):
+        yt = mock.Mock(birim=0)
+        yt.detaylar = lambda ids: [{"id": i, "snippet": {"title": "RTX 3060 - Better than Valheim?", "description": ""}} for i in ids]
+        k = {"video": "v", "bas": 60, "oyun_id": 570, "gpu": "RTX 3060 12GB", "ayar": "dusuk", "durum": "otomatik", "ram": 16}
+        kayitlar = [{**k, "cok_oyunlu": True}, {**k, "video": "tek"}]
+        Y.oyun_ram_duzelt(kayitlar, yt, self.esl)
+        self.assertEqual([x["oyun_id"] for x in kayitlar], [570, 892970])
+
+    # ---- deneme kayıtları
+    def test_deneme_kaydi_yeniden_okunup_onaylanmaz(self):
+        k = {"video": "a", "kanal": Y.TK.REFERANS_KANAL, "bas": 1, "oyun_id": 1, "gpu": "X", "ayar": "orta", "cozunurluk": 1080, "fps": 60.0,
+             "durum": "kontrol", "tarih": "2026-12-26", "model": Y.OKUYUCU_MODEL, "kesit": [6, 100]}
+        self.assertEqual(Y.yeniden_okunacaklar([k]), [k])
+        self.assertEqual(Y.yeniden_okunacaklar([{**k, "deneme": True}]), [])
+        self.assertEqual(Y.yalniz_kontrol_kayitlari([{**k, "deneme": True}]), set())
+
+    # ---- gerçek ayarlar (kullanıcı kararı, 2026-12-26)
+    def test_gercek_kanal_ayarlari(self):
+        ayar = Y._oku(os.path.join(GERCEK_KOK, "data", "youtube", "ayar.json"), {})
+        self.assertEqual(Y.KANALLAR["UClxgKTFDjv90AQ_MYWiB1PA"], "Ancient Gameplays")
+        self.assertEqual(ayar["kanallar"]["UCueyCLPsCxjk1ZwtAmu6Gvw"]["elle"], "kontrol", "Testing Games")
+        self.assertIn("UCueyCLPsCxjk1ZwtAmu6Gvw", ayar["_elle_notlar"])
+        self.assertIn("UCueyCLPsCxjk1ZwtAmu6Gvw", Y.durdurulan_kanallar(os.path.join(GERCEK_KOK, "data", "youtube", "ayar.json")))
 
 
 class YalnizKontrol(unittest.TestCase):
