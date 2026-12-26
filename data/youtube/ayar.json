@@ -40,6 +40,6 @@
  "ram_islemci_duzeltme": "2026-12-25",
  "gta5_surum_duzeltme": "2026-12-26",
  "_elle_notlar": {
-  "UCTRVJFBQxb-aCNzBQ--g4pg": "2026-12-26: geçici. Oyun başına ağırlıkla fark %12,2 çıkıyor ve kanal kendiliğinden onaylanırdı; gizleme testi A/B/C arasında fark göstermediği için karar kullanıcıda. Onaylamak için \"elle\" satırını sil."
+  "UCTRVJFBQxb-aCNzBQ--g4pg": "2026-12-26: kalıcı karar, kanal kapalı kalır. Nedenleri: videoların hepsi 2019-2021'den; Warzone ölçümleri kapanan ilk Warzone'dan (listedeki oyun Kasım 2022'de çıktı); gizleme testinde A/B/C (kanal yok / hepsi / yalnız sabit oyunlar) farkı gürültü içinde. \"elle\": \"kontrol\" iken kanala hiç istek harcanmaz, mevcut ölçümleri dosyada durur. \"elle\" satırı silinirse oyun başına ağırlıkla fark %12,2 çıktığı için kanal kendiliğinden onaylanır."
  }
 }

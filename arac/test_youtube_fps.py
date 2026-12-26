@@ -1622,6 +1622,123 @@ class Akis(unittest.TestCase):
         # Minecraft Java, Left 4 Dead 2, Silksong, The Forest, Dying Light, Fallout 4
         self.assertLessEqual({-4, 550, 1030300, 242760, 239140, 377160}, {x["id"] for x in liste})
 
+    # ---- 2026-12-26: elle "kontrol"e alınan kanala istek gitmez; canlı oyunların yeni videoları önce
+    def elle_kontrol_kur(self, elle):
+        """Tech Imperium'un her okuma yolunda bekleyeni var: arşiv, arama, 503, örneklem, çakışma, yeniden okuma."""
+        self.populer_kur(videolu={})
+        SahteGemini.kontrolcular_ayar = list(Y.KONTROL_MODELLERI)
+        ti = lambda oyun, vid, **ek: {**self.kabul_olcum(oyun, "GTX 1660 Super", "yuksek", kanal=self.TI, video_id=vid),  # noqa: E731
+                                      "model": Y.OKUYUCU_MODEL, "kesit": [35, 155], **ek}
+        eski = [ti(1091500, "cakisan"), ti(570, "orneklem", ornek="bekliyor"), ti(105600, "yeniden", durum="kontrol"),
+                ti(892970, "hafif", durum="kontrol", dogrulama="bekliyor")]
+        zw = {**self.kabul_olcum(1091500, "GTX 1660 Super", "yuksek", video_id="zw"), "model": Y.OKUYUCU_MODEL, "kesit": [35, 155]}
+        Y._yaz(self.yollar["olcumler"], [zw] + eski)
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
+            self.TI: {"ad": "Tech Imperium", "durum": "kontrol", **({"elle": "kontrol"} if elle else {})}}})
+        Y._yaz(self.yollar["hatalar"], {"gecici": {"sayi": 0, "gecici": "2026-12-25"}})
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.TI: [["arsiv"]]}
+        SahteYT.aramalar = {(self.TI, ad): ["aranan"] for ad in self.HAVUZ.values()}
+        SahteYT.videolar = {v: video_bolumlu(v, [(30, "1080p High")], 200, baslik=f"GTX 1660 Super | {oyun}")
+                            for v, oyun in (("arsiv", "Cyberpunk 2077"), ("aranan", "Counter-Strike 2"),
+                                            ("gecici", "Hogwarts Legacy"))}
+        for v in SahteYT.videolar.values():
+            v["snippet"]["channelId"] = self.TI
+        with mock.patch.object(Y, "KANALLAR", {"UCYcVUqtQ0Bjl_h9qyWu969Q": "zWORMz Gaming", self.TI: "Tech Imperium"}):
+            yt, gem = self.calistir(adet=20)
+        return eski, yt, gem
+
+    def test_elle_kontrol_kanalina_hicbir_yoldan_istek_gitmez_olcumleri_kalir(self):
+        eski, yt, gem = self.elle_kontrol_kur(elle=True)
+        self.assertEqual(gem.istekler, [], "çakışmanın zWORMz tarafı da yeniden okunmaz")
+        self.assertNotIn(self.TI, [k for k, _ in yt.arama_istekleri])
+        self.assertNotIn("arsiv", [v for d in yt.detay_istekleri for v in d], "arşivi gezilmez")
+        self.assertEqual([k for k in self.oku("olcumler", []) if k["kanal"] == self.TI],
+                         sorted(eski, key=lambda k: k["video"]), "kayıtlar değişmez")
+        self.assertIn("Okuması durdurulan kanal: Tech Imperium — elle", self.rapor)
+
+    def test_elle_kaydi_olmayan_kontrol_kanali_okunmaya_devam_eder(self):
+        """Yukarıdaki testin düzeni gerçekten istek doğuruyor: "elle" satırı yoksa kanal her yoldan okunur."""
+        _, yt, gem = self.elle_kontrol_kur(elle=False)
+        okunan = {v for v, _ in gem.istekler}
+        self.assertLessEqual({"aranan", "gecici", "orneklem", "yeniden", "hafif"}, okunan)
+        self.assertTrue({"cakisan", "zw", "arsiv"} & okunan, "kanal doğrulaması payı")
+        self.assertIn(self.TI, [k for k, _ in yt.arama_istekleri])
+
+    def test_durdurulan_kanallar_elle_kontrolden_gelir(self):
+        Y._yaz(self.yollar["ayar"], {"kanallar": {"a": {"elle": "kontrol"}, "b": {"elle": "dogrulandi"},
+                                                  "c": {"durum": "kontrol"}}})
+        self.assertEqual(set(Y.durdurulan_kanallar()), {"a"})
+        gercek = Y._oku(os.path.join(GERCEK_KOK, "data", "youtube", "ayar.json"), {})
+        self.assertEqual(gercek["kanallar"][self.TI].get("elle"), "kontrol", "kullanıcı kararı (2026-12-26)")
+
+    def canli_kur(self, olcumler, videolar):
+        """Dota 2 (570) listede "canli". videolar: {kimlik: (kart, oyun, kaç yıl önce)}; ölçümlerin videoları 5 yıllık."""
+        yil = Y.datetime.date.today().year
+        SahteYT.sayfalar = [list(videolar)]
+        SahteYT.videolar = {v: video(v, baslik=f"{kart} | {oyun} - 1080p Low", yayin=f"{yil - once}-01-15T10:00:00Z")
+                            for v, (kart, oyun, once) in {**{k["video"]: ("RTX 4060", "Dota 2", 5) for k in olcumler},
+                                                          **videolar}.items()}
+        Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": 570, "canli": True}]})
+        Y._yaz(self.yollar["olcumler"], olcumler)
+
+    def test_canli_oyunun_yeni_videosu_5_yeni_olcume_kadar_once_okunur(self):
+        self.canli_kur(self.cok_videolu(570, "GTX 1650", 3), {
+            "olcumsuz": ("RTX 4060", "Terraria", 1), "eski": ("RTX 4060", "Dota 2", 5),
+            "y1": ("RTX 4060", "Dota 2", 1), "y2": ("RTX 4070", "Dota 2", 1), "y3": ("GTX 1080 Ti", "Dota 2", 1)})
+        _, gem = self.calistir(adet=10)
+        okunan = [v for v, _ in gem.istekler]
+        self.assertEqual(set(okunan[:2]) - {"y1", "y2", "y3"}, set(), "ölçümsüz oyundan önce")
+        self.assertEqual(okunan[2], "olcumsuz", "5 yeni ölçümden (2 video, 8 ölçüm) sonra sıra normale döner")
+        self.assertEqual(len(okunan), 4, "eski video okunmaz")
+        self.assertNotIn("eski", okunan)
+        for ad, yol in self.yollar.items():
+            if os.path.exists(yol):
+                with open(yol, encoding="utf-8") as f:
+                    self.assertNotIn("-01-15", f.read(), f"yayın tarihi {ad} dosyasına yazılmaz")
+
+    def test_canli_oyunun_yeni_videosu_laptop_payindan_once(self):
+        self.canli_kur([], {"laptop": ("RTX 4060 Laptop", "Terraria", 1), "yeni": ("RTX 4060", "Dota 2", 1)})
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "populer": Y.POPULER_EN_FAZLA})   # kapsam sırası sınanır
+        _, gem = self.calistir(adet=10)
+        self.assertEqual([v for v, _ in gem.istekler], ["yeni", "laptop"])
+        self.assertIn("son 3 yıldan 5 ölçümün altında: Dota 2 4", self.rapor)
+
+    def test_canli_oyunda_eski_olcum_yeni_videoyu_engellemez(self):
+        """Oyun doymuş (11+ video), kart 15+ ölçümlü ve aynı oyun + kart + ayar eski videoda ölçülmüş: yeni video yine okunur."""
+        eski = self.cok_videolu(570, "RTX 4060", 15)
+        for k, ayar in zip(eski, ("dusuk", "orta", "yuksek", "ultra")):
+            k["ayar"] = ayar
+        self.canli_kur(eski, {"yeni": ("RTX 4060", "Dota 2", 1)})
+        _, gem = self.calistir(adet=10)
+        self.assertEqual([(v, len(k)) for v, k in gem.istekler], [("yeni", 4)])
+
+    def test_canli_oyun_icin_arama_harcanmaz_eski_videosu_populer_kotada_okunmaz(self):
+        """Kanalların arşivi zaten her çalıştırmada geziliyor; son 50 videoda yeni video varsa okunur."""
+        self.populer_kur(videolu={})
+        for once, beklenen in ((5, []), (1, ["v"])):
+            self.canli_kur(self.cok_videolu(570, "GTX 1650", 1), {"v": ("RTX 4060", "Dota 2", once)})
+            Y._yaz(self.yollar["islenen"], [])
+            with mock.patch.object(Y.YouTube, "yuklemeler", lambda s, k, en_fazla_sayfa=200: iter(
+                    [["v"]] if en_fazla_sayfa == 1 else [])):       # yalnız popüler kotanın baktığı son 50 video
+                yt, gem = self.calistir(adet=20)
+            self.assertNotIn("Dota 2", [q for _, q in yt.arama_istekleri])
+            self.assertEqual([v for v, _ in gem.istekler], beklenen)
+            self.assertNotIn("570", self.oku("populer", {})["video_yok"])
+
+    def test_oncelikli_canli_oyun_yeni_olcum_sayisina_gore_kalir(self):
+        Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": 730, "canli": True}, {"id": 570, "canli": True}, {"id": 440}]})
+        self.assertEqual(Y.CANLI_HEDEF, 5)
+        self.assertEqual(Y.oncelikli_oyunlar({730: 9, 570: 1, 440: 2}, {730: 4, 570: 5}), [730])
+        self.assertEqual(Y.oncelikli_oyunlar({}, {}), [730, 570, 440])
+        self.assertEqual(Y.canli_oyunlar(), {730, 570})
+
+    def test_oncelikli_listede_canli_oyunlar(self):
+        liste = Y._oku(os.path.join(Y.KLASOR, "oncelikli_oyunlar.json"), {})["oyunlar"]
+        canli = [x["id"] for x in liste if x.get("canli")]
+        # Warzone, Apex, Siege, PUBG, Rocket League, League of Legends, Dota 2, VALORANT
+        self.assertLessEqual({1938090, 1172470, 359550, 578080, 252950, -2, 570, -1}, set(canli))
+        self.assertEqual([x["id"] for x in liste[:len(canli)]], canli, "canlı oyunlar listenin başında")
+
     def test_okumasi_durdurulan_kanala_hic_istek_gitmez(self):
         """Benchmark Blitzz (2026-12-15): elle kontrol başarısız; popüler kota, kanal doğrulaması ve kapsam sırası
         bu kanala istek harcamaz, raporda yazar."""
@@ -2660,6 +2777,8 @@ class YanlisOyun(unittest.TestCase):
             "GTX 750 Ti 2GB - Battlefield 6 : The Brokenfield Experience": 2807960,
             "RTX 4060 - Borderlands 4 : The Most Popular GPU is Struggling": 1285190,
             "RTX 4070 - Call of Duty Warzone 3 - EXTREME Settings": 1938090,
+            'RTX 2060 6GB - Call Of Duty: Warzone "3" / Season 3': 1938090,
+            "RTX 3060 - Call of Duty: Warzone 2.0": 1938090, "RTX 3060 - Call of Duty: Warzone 4": None,
             "Battlefield Hardline - GTX 1060": None, "GTA San Andreas - GTX 1060": None,
             "Call of Duty: Warzone - RTX 3060": 1938090, "Call of Duty - RTX 3060": 1938090})
 

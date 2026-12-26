@@ -1,25 +1,164 @@
 {
- "_aciklama": "Gerçek ölçümü olmayan ya da az olan popüler oyunlar (22.12.2026). YouTube FPS işi bunların videolarını önce arar ve okur; oyunun kabul edilen ölçümleri 2 farklı videodan gelince sıra kendiliğinden normale döner.",
+ "_aciklama": "Gerçek ölçümü olmayan ya da az olan popüler oyunlar (22.12.2026). YouTube FPS işi bunların videolarını önce arar ve okur; oyunun kabul edilen ölçümleri 2 farklı videodan gelince sıra kendiliğinden normale döner. \"canli\": sürekli güncellenen oyun (26.12.2026); son 3 yılın videolarından kabul edilen ölçümü 5'in altındayken yeni videoları en önce okunur, 5 olunca sıra normale döner.",
  "oyunlar": [
   {
+   "id": 730,
+   "ad": "Counter-Strike 2",
+   "canli": true
+  },
+  {
+   "id": -4,
+   "ad": "Minecraft: Java Edition",
+   "canli": true
+  },
+  {
+   "id": -1,
+   "ad": "VALORANT",
+   "canli": true
+  },
+  {
    "id": -2,
-   "ad": "League of Legends"
+   "ad": "League of Legends",
+   "canli": true
   },
   {
    "id": 570,
-   "ad": "Dota 2"
+   "ad": "Dota 2",
+   "canli": true
+  },
+  {
+   "id": -10,
+   "ad": "Minecraft: Bedrock Edition",
+   "canli": true
+  },
+  {
+   "id": -6,
+   "ad": "Roblox",
+   "canli": true
+  },
+  {
+   "id": 578080,
+   "ad": "PUBG: BATTLEGROUNDS",
+   "canli": true
+  },
+  {
+   "id": 1938090,
+   "ad": "Call of Duty: Warzone",
+   "canli": true
+  },
+  {
+   "id": -5,
+   "ad": "Genshin Impact",
+   "canli": true
+  },
+  {
+   "id": 252950,
+   "ad": "Rocket League",
+   "canli": true
+  },
+  {
+   "id": 1172470,
+   "ad": "Apex Legends",
+   "canli": true
+  },
+  {
+   "id": 252490,
+   "ad": "Rust",
+   "canli": true
+  },
+  {
+   "id": 359550,
+   "ad": "Tom Clancy's Rainbow Six Siege",
+   "canli": true
+  },
+  {
+   "id": 2357570,
+   "ad": "Overwatch 2",
+   "canli": true
+  },
+  {
+   "id": 230410,
+   "ad": "Warframe",
+   "canli": true
+  },
+  {
+   "id": -7,
+   "ad": "World of Warcraft",
+   "canli": true
+  },
+  {
+   "id": 236390,
+   "ad": "War Thunder",
+   "canli": true
+  },
+  {
+   "id": 1085660,
+   "ad": "Destiny 2",
+   "canli": true
+  },
+  {
+   "id": 2767030,
+   "ad": "Marvel Rivals",
+   "canli": true
+  },
+  {
+   "id": 1097150,
+   "ad": "Fall Guys",
+   "canli": true
+  },
+  {
+   "id": 3932890,
+   "ad": "Escape from Tarkov",
+   "canli": true
+  },
+  {
+   "id": -8,
+   "ad": "Honkai: Star Rail",
+   "canli": true
+  },
+  {
+   "id": 381210,
+   "ad": "Dead by Daylight",
+   "canli": true
+  },
+  {
+   "id": 1599340,
+   "ad": "Lost Ark",
+   "canli": true
+  },
+  {
+   "id": -9,
+   "ad": "Zenless Zone Zero",
+   "canli": true
+  },
+  {
+   "id": 3513350,
+   "ad": "Wuthering Waves",
+   "canli": true
+  },
+  {
+   "id": 2073620,
+   "ad": "Arena Breakout: Infinite",
+   "canli": true
+  },
+  {
+   "id": 1203220,
+   "ad": "NARAKA: BLADEPOINT",
+   "canli": true
+  },
+  {
+   "id": 221100,
+   "ad": "DayZ",
+   "canli": true
+  },
+  {
+   "id": 1172620,
+   "ad": "Sea of Thieves: 2026 Edition",
+   "canli": true
   },
   {
    "id": 440,
    "ad": "Team Fortress 2"
-  },
-  {
-   "id": -5,
-   "ad": "Genshin Impact"
-  },
-  {
-   "id": 230410,
-   "ad": "Warframe"
   },
   {
    "id": 304930,
@@ -42,16 +181,8 @@
    "ad": "EA SPORTS FC 26"
   },
   {
-   "id": 236390,
-   "ad": "War Thunder"
-  },
-  {
    "id": 227300,
    "ad": "Euro Truck Simulator 2"
-  },
-  {
-   "id": 1085660,
-   "ad": "Destiny 2"
   },
   {
    "id": 739630,
@@ -74,20 +205,12 @@
    "ad": "Paladins"
   },
   {
-   "id": 3513350,
-   "ad": "Wuthering Waves"
-  },
-  {
    "id": 264710,
    "ad": "Subnautica"
   },
   {
    "id": 1145360,
    "ad": "Hades"
-  },
-  {
-   "id": -4,
-   "ad": "Minecraft: Java Edition"
   },
   {
    "id": 1030300,
