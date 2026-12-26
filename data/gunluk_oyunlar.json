@@ -8079,5 +8079,46 @@
   "pop": 16.232,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4084710,
+  "ad": "Rayman Legends Retold",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual"
+  ],
+  "cikis_tarihi": "3 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 1945,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/4fc23980ce04f33d7dc91bf38d74591ec00015cb/header.jpg?t=1796401127",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: i3 -8100, Ryzen 3 3100\nMemory: 8 GB RAM\nGraphics: GTX 1660, RX-5500 XT, Arc A580\nDirectX: Version 12\nStorage: 33 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "i3 -8100, Ryzen 3 3100",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 1660, RX-5500 XT, Arc A580",
+     "directx": "Version 12",
+     "depolama": "33 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: i5-8400, Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: RTX-2060 S, RX-5700, Arc A750\nDirectX: Version 12\nStorage: 33 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "i5-8400, Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "RTX-2060 S, RX-5700, Arc A750",
+     "directx": "Version 12",
+     "depolama": "33 GB available space"
+    }
+   }
+  },
+  "pop": 11.265,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

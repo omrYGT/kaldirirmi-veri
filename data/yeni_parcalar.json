@@ -14,7 +14,8 @@
   {"ad": "HD 505", "marka": "Intel", "puan": 2.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["HD 505"], "kaynak": "Parça kataloğu: Technical City 2.1, Notebookcheck 1.9 (kıyas: UHD 600, HD 4000, HD 2500)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Radeon 820M", "marka": "AMD", "puan": 11, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["RADEON 820M"], "kaynak": "Parça kataloğu: Technical City 12, Notebookcheck 11 (kıyas: RX 640, RX 550X, Radeon 740M)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "HD 615", "marka": "Intel", "puan": 3.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["HD 615"], "kaynak": "Parça kataloğu: Technical City 2.9, Notebookcheck 3.0 (kıyas: HD 4600, HD 520, HD 6000)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Radeon 620", "marka": "AMD", "puan": 5.0, "vram": 4, "laptop": true, "watt": 50, "diger_adlar": ["Radeon 620"], "eslesme": ["RADEON 620"], "kaynak": "Parça kataloğu: Technical City 5.4, Wikipedia (hız, çekirdek, bellek) 4.8 (kıyas: R7 240, Radeon Vega 3, R7 250)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Radeon 620", "marka": "AMD", "puan": 5.0, "vram": 4, "laptop": true, "watt": 50, "diger_adlar": ["Radeon 620"], "eslesme": ["RADEON 620"], "kaynak": "Parça kataloğu: Technical City 5.4, Wikipedia (hız, çekirdek, bellek) 4.8 (kıyas: R7 240, Radeon Vega 3, R7 250)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "HD 8730M", "marka": "AMD", "puan": 4.0, "vram": 2, "laptop": true, "diger_adlar": ["Radeon HD 8730M"], "eslesme": ["HD 8730M"], "kaynak": "Parça kataloğu: Technical City 4.2, Notebookcheck 3.8 (kıyas: R7 240, HD 5670, HD 6670)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "cpu": [
   {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true},
@@ -44,7 +45,9 @@
   {"ad": "Intel Core i5-5200U", "marka": "Intel", "puan": 22, "laptop": true, "eslesme": ["I5-5200U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 23 (kıyas: Core i5-6200U, Core i7-6500U, Pentium G4400)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i7-13700HX", "marka": "Intel", "puan": 131, "laptop": true, "eslesme": ["I7-13700HX"], "kaynak": "Parça kataloğu: Technical City 129, Notebookcheck 132 (kıyas: Core i7-12800HX, Core i9-12900HX, Core Ultra 9 185H)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i5-12600H", "marka": "Intel", "puan": 96, "laptop": true, "eslesme": ["I5-12600H"], "kaynak": "Parça kataloğu: Technical City 96, Wikipedia (hız, çekirdek) 97 (kıyas: Core i5-12500H, Core i5-13500H, Core i7-12650H)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i5-12600HX", "marka": "Intel", "puan": 106, "laptop": true, "eslesme": ["I5-12600HX"], "kaynak": "Parça kataloğu: Technical City 114, Wikipedia (hız, çekirdek) 98 (kıyas: Core i7-12700H, Core i5-13450HX, Core i7-12800H)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i5-12600HX", "marka": "Intel", "puan": 106, "laptop": true, "eslesme": ["I5-12600HX"], "kaynak": "Parça kataloğu: Technical City 114, Wikipedia (hız, çekirdek) 98 (kıyas: Core i7-12700H, Core i5-13450HX, Core i7-12800H)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "AMD Ryzen 7 7700X3D", "marka": "AMD", "puan": 162, "laptop": false, "eslesme": ["RYZEN 7 7700X3D"], "kaynak": "Parça kataloğu: Technical City 164, Wikipedia (hız, çekirdek, bellek) 160 (kıyas: Ryzen 7 7800X3D, Ryzen 7 9850X3D, Ryzen 7 9800X3D)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i7-3537U", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I7-3537U"], "kaynak": "Parça kataloğu: Technical City 25, Notebookcheck 23 (kıyas: Core i3-3240, Core i3-3220, Core i5-6200U)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

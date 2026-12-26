@@ -375,7 +375,8 @@
   "HD 505": 373,
   "Radeon 820M": 374,
   "HD 615": 375,
-  "Radeon 620": 376
+  "Radeon 620": 376,
+  "HD 8730M": 377
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -922,6 +923,8 @@
   "Intel Core i7-13700HX": 542,
   "Intel Core i5-5200U": 543,
   "Intel Core i5-12600HX": 544,
-  "Intel Core i5-12600H": 545
+  "Intel Core i5-12600H": 545,
+  "Intel Core i7-3537U": 546,
+  "AMD Ryzen 7 7700X3D": 547
  }
 }

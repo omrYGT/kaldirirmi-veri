@@ -13,6 +13,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 5 5500U",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 5 7600",
    "kisi": 1
   },
@@ -38,6 +43,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-1235U",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-12400F",
    "kisi": 1
   },
@@ -48,7 +58,17 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i7-10750H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i7-920",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-9750H",
    "kisi": 1
   },
   {
@@ -97,7 +117,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 61,
+ "kuyrukta": 67,
  "eklenen": [
   {
    "tur": "gpu",
@@ -277,6 +297,24 @@
    "tur": "cpu",
    "ad": "Intel Core i5-12600HX",
    "puan": 106,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 7700X3D",
+   "puan": 162,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "HD 8730M",
+   "puan": 4.0,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-3537U",
+   "puan": 24,
    "tarih": "2026-12-26"
   }
  ]
