@@ -987,6 +987,15 @@ class KarmaGunluk(unittest.TestCase):
         self.assertIn("1091500", s)
         self.assertEqual(gunluk.karma_satiri({"durum": "eski katsayılar korundu", "oyun": None}), "")
 
+    def test_kanal_degisim_satiri(self):
+        self.assertEqual(gunluk.kanal_degisim_satiri({"kanal_degisen": []}), "")
+        self.assertEqual(gunluk.kanal_degisim_satiri({"durum": "eski katsayılar korundu", "oyun": None}), "")
+        self.assertEqual(gunluk.kanal_degisim_satiri({"kanal_degisen": [
+            {"kanal": "UCa", "ad": "Tech Imperium", "durum": "kontrol", "sayi": 380},
+            {"kanal": "UCb", "ad": "Yeni", "durum": "dogrulandi", "sayi": 12}]}),
+            "\n- ⚠️ Kanal durumu değişti: Tech Imperium, 380 ölçüm çıktı"
+            "\n- ⚠️ Kanal durumu değişti: Yeni, 12 ölçüm girdi")
+
 
 class GuncelKartlar(unittest.TestCase):
     """"guncel": uygulamanın yükseltme önerisi ve hızlı çiplerinde sunulan, yeni satılan masaüstü kartlar."""

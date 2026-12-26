@@ -297,7 +297,7 @@ class Akis(unittest.TestCase):
         self.assertEqual(ayar["kanallar"]["UCYcVUqtQ0Bjl_h9qyWu969Q"],
                          {"ad": "zWORMz Gaming", "durum": "dogrulandi", "referans": True})
         self.assertEqual(ayar["kanallar"]["UCyeni"],
-                         {"ad": "Yeni Kanal", "durum": "kontrol", "cakisma": 0, "medyan_fark": None})
+                         {"ad": "Yeni Kanal", "durum": "kontrol", "cakisma": 0, "oyun": 0, "medyan_fark": None})
         self.assertIn("Yeni Kanal: kontrol (0 çakışma)", self.rapor)
 
     def test_yedi_bolum_iki_istekte_okunur(self):

@@ -500,7 +500,7 @@ class KanalDogrulama(unittest.TestCase):
     def test_referans_her_zaman_dogrulandi_yeni_kanal_kontrol(self):
         d = TK.kanal_dogrulamasi([self.olcum("UCyeni", 1, "RTX 4060", 60.0)], adlar={"UCyeni": "Yeni"})
         self.assertEqual(d[self.REF], {"durum": "dogrulandi", "referans": True})
-        self.assertEqual(d["UCyeni"], {"ad": "Yeni", "durum": "kontrol", "cakisma": 0, "medyan_fark": None})
+        self.assertEqual(d["UCyeni"], {"ad": "Yeni", "durum": "kontrol", "cakisma": 0, "oyun": 0, "medyan_fark": None})
         self.assertEqual(self.gruplar([self.olcum("UCyeni", 1, "RTX 4060", 60.0)]), [])
 
     def test_yuzde_15_altinda_dogrulanir_ve_k_ya_girer(self):
@@ -518,6 +518,66 @@ class KanalDogrulama(unittest.TestCase):
         self.assertEqual(TK.kanal_dogrulamasi(self.veri(0.80))["UCdiger"]["durum"], "kontrol")
         self.assertEqual(TK.kanal_dogrulamasi(self.veri(1.02, n=2))["UCdiger"]["durum"], "kontrol")
         self.assertEqual([g for g in self.gruplar(self.veri(1.3)) if g["video"].startswith("UCdiger")], [])
+
+    def cok_oyunlu(self, farklar):
+        """farklar: {oyun: [göreli fark, ...]}; her fark ayrı kartta bir çakışma"""
+        v = []
+        for oyun, liste in farklar.items():
+            for i, f in enumerate(liste):
+                v += [self.olcum(self.REF, oyun, f"kart{i}", 100.0),
+                      self.olcum("UCdiger", oyun, f"kart{i}", 100.0 * (1 + f))]
+        return v
+
+    def test_oyun_basina_agirlik(self):
+        """8 çakışmanın 5'i tek oyundan (hepsi %40 sapmış): çakışma medyanı %40, ama oyun başına bir oy -> %5"""
+        d = TK.kanal_dogrulamasi(self.cok_oyunlu({1: [0.4] * 5, 2: [0.05, 0.05], 3: [0.02]}))["UCdiger"]
+        self.assertEqual((d["durum"], d["cakisma"], d["oyun"], d["medyan_fark"]), ("dogrulandi", 8, 3, 0.05))
+        # Tersi: bir oyunun çok sayıdaki iyi çakışması, diğer oyunlardaki sapmayı örtemez
+        d = TK.kanal_dogrulamasi(self.cok_oyunlu({1: [0.01] * 5, 2: [0.3], 3: [0.3]}))["UCdiger"]
+        self.assertEqual((d["durum"], d["medyan_fark"]), ("kontrol", 0.3))
+
+    def test_tek_oyunla_onaylanmaz(self):
+        d = TK.kanal_dogrulamasi(self.cok_oyunlu({1: [0.01] * 6}))["UCdiger"]
+        self.assertEqual((d["durum"], d["cakisma"], d["oyun"]), ("kontrol", 6, 1))
+
+    def test_onayli_kanal_gunden_gune_gidip_gelmez(self):
+        """Onaylı kanal %15'i aşınca hemen düşmez: iki ayrı günün hesabında üst üste aşarsa düşer."""
+        onayli = {"UCdiger": {"durum": "dogrulandi"}}
+
+        def gun(carpan, kanallar, g):
+            return {"UCdiger": TK.kanal_dogrulamasi(self.veri(carpan), kanallar, gun=g)["UCdiger"]}
+        k1 = gun(1.16, onayli, "2026-12-26")
+        self.assertEqual((k1["UCdiger"]["durum"], k1["UCdiger"]["asim"]), ("dogrulandi", "2026-12-26"))
+        self.assertEqual(gun(1.16, k1, "2026-12-26"), k1, "aynı gün ikinci hesap ikinci kez sayılmaz")
+        self.assertEqual(gun(1.16, k1, None), k1, "gün verilmeyen hesap (kalibrasyon, geri test) gün saymaz")
+        k2 = gun(1.16, k1, "2026-12-27")
+        self.assertEqual(k2["UCdiger"]["durum"], "kontrol")
+        self.assertNotIn("asim", k2["UCdiger"])
+        # Araya sınırın altında bir gün girerse sayaç sıfırlanır
+        ara = gun(1.10, k1, "2026-12-27")
+        self.assertEqual((ara["UCdiger"]["durum"], "asim" in ara["UCdiger"]), ("dogrulandi", False))
+        self.assertEqual(gun(1.16, ara, "2026-12-28")["UCdiger"]["durum"], "dogrulandi")
+        # Düşen kanal %15-20 arasında geri gelmez, %15'in altında gelir
+        self.assertEqual(gun(1.16, k2, "2026-12-28")["UCdiger"]["durum"], "kontrol")
+        self.assertEqual(gun(1.14, k2, "2026-12-28")["UCdiger"]["durum"], "dogrulandi")
+
+    def test_onayli_kanal_belirgin_asimda_hemen_duser(self):
+        for g in ("2026-12-26", None):
+            d = TK.kanal_dogrulamasi(self.veri(1.21), {"UCdiger": {"durum": "dogrulandi"}}, gun=g)["UCdiger"]
+            self.assertEqual((d["durum"], "asim" in d), ("kontrol", False), g)
+
+    def test_onayli_kanal_ilk_asim_gununde_k_ya_girmeye_devam_eder(self):
+        kanallar = {"UCdiger": {"durum": "dogrulandi", "asim": "2026-12-26"}}
+        self.assertEqual(len([g for g in self.gruplar(self.veri(1.16), kanallar) if g["video"].startswith("UCdiger")]), 4)
+
+    def test_kaydet_iki_gun(self):
+        with tempfile.TemporaryDirectory() as d:
+            o, a = os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json")
+            json.dump(self.veri(1.16), open(o, "w", encoding="utf-8"))
+            json.dump({"kanallar": {"UCdiger": {"durum": "dogrulandi"}}}, open(a, "w", encoding="utf-8"))
+            durumlar = [TK.kanal_durumlarini_kaydet(o, a, bugun=g)["UCdiger"]["durum"]
+                        for g in ("2026-12-26", "2026-12-26", "2026-12-27")]
+            self.assertEqual(durumlar, ["dogrulandi", "dogrulandi", "kontrol"])
 
     def test_farkli_cozunurluk_ya_da_onaysiz_olcum_cakisma_sayilmaz(self):
         self.assertEqual(TK.kanal_dogrulamasi(self.veri(1.0, coz=1440))["UCdiger"]["cakisma"], 0)
@@ -548,6 +608,34 @@ class KanalDogrulama(unittest.TestCase):
             os.utime(a, (once - 100, once - 100))
             TK.kanal_durumlarini_kaydet(o, a, adlar={self.REF: "zWORMz Gaming"})
             self.assertEqual(os.path.getmtime(a), once - 100)
+
+
+class KanalDegisimi(unittest.TestCase):
+    """Günlük raporu: kanalın onayı değişince kaç ölçümün kalibrasyona girdiği / çıktığı"""
+
+    def degisim(self, eski, yeni, kat=True):
+        olcumler = [{"kanal": k, "video": f"{k}{i}", "bas": 10} for k in ("UCa", "UCb") for i in range(4)]
+        with tempfile.TemporaryDirectory() as d:
+            o, a = os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json")
+            json.dump(olcumler, open(o, "w", encoding="utf-8"))
+            json.dump({"kalibrasyona_kat": kat, "kanallar": {"UCa": {"ad": "A Kanalı"}}}, open(a, "w", encoding="utf-8"))
+            return TK.kanal_degisimleri(eski, yeni, o, a)
+
+    def test_dusen_ve_onaylanan_kanal(self):
+        onayli = {"UCa0@10": "k", "UCa1@10": "cpu", "UCa2@10": "kc", "UCa3@10": "coz"}
+        kontrol = dict.fromkeys(onayli, "kanal")
+        sabit = {f"UCb{i}@10": "k" for i in range(4)}
+        self.assertEqual(self.degisim({**onayli, **sabit}, {**kontrol, **sabit}),
+                         [{"kanal": "UCa", "ad": "A Kanalı", "durum": "kontrol", "sayi": 3}])
+        self.assertEqual(self.degisim({**kontrol, **sabit}, {**onayli, **sabit}),
+                         [{"kanal": "UCa", "ad": "A Kanalı", "durum": "dogrulandi", "sayi": 3}])
+
+    def test_degismeyen_yeni_ya_da_kapali(self):
+        onayli = {f"UCa{i}@10": "k" for i in range(4)}
+        self.assertEqual(self.degisim(onayli, onayli), [])
+        self.assertEqual(self.degisim(onayli, {**onayli, "UCa0@10": "diger"}), [], "tek ölçümün kararı kanal durumu değil")
+        self.assertEqual(self.degisim({}, onayli), [], "önceki karar yoksa karşılaştırılamaz")
+        self.assertEqual(self.degisim(dict.fromkeys(onayli, "kanal"), dict.fromkeys(onayli, "diger"), kat=False), [])
 
 
 class LaptopToplulukDogrulamasi(unittest.TestCase):
@@ -591,7 +679,7 @@ class LaptopToplulukDogrulamasi(unittest.TestCase):
         sonuc, ayar, metin = self.kaydet(self.topluluk(1.1))
         k = ayar["kanallar"][self.BB]
         self.assertEqual((k["durum"], k["laptop"], k["topluluk"]), ("dogrulandi", True,
-                                                                      {"cakisma": 3, "medyan_fark": 0.091}))
+                                                                      {"cakisma": 3, "oyun": 3, "medyan_fark": 0.091}))
         self.assertEqual(list(sonuc), [self.BB])
         self.assertNotIn("66.0", metin, "topluluğun FPS değerleri depoya yazılmaz")
         # doğrulanan laptop kanalı youtube_gruplari'nda (k) yer alır; durum ölçümlerden yeniden hesaplanınca korunur
@@ -601,6 +689,20 @@ class LaptopToplulukDogrulamasi(unittest.TestCase):
         self.assertEqual(self.kaydet(self.topluluk(1.2))[1]["kanallar"][self.BB]["durum"], "kontrol")
         self.assertEqual(self.kaydet(self.topluluk(1.0)[:2])[1]["kanallar"][self.BB]["topluluk"]["cakisma"], 2)
         self.assertEqual(self.kaydet(self.topluluk(1.0)[:2])[1]["kanallar"][self.BB]["durum"], "kontrol")
+
+    def test_yalniz_laptop_kanallarinin_durumu_yazilir(self):
+        """Günlük masaüstü kanalının durumunu yeniden hesaplamaz: gün sayımı YouTube çalıştırmasının işi"""
+        with tempfile.TemporaryDirectory() as d:
+            o, a = os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json")
+            json.dump(self.olcumler(), open(o, "w", encoding="utf-8"))
+            masaustu = {"ad": "Masaüstü", "durum": "dogrulandi", "asim": "2026-12-26", "cakisma": 8, "oyun": 3,
+                        "medyan_fark": 0.16}
+            json.dump({"kanallar": {"UCmasa": masaustu, self.BB: {"durum": "kontrol", "laptop": True}}},
+                      open(a, "w", encoding="utf-8"))
+            TK.laptop_dogrulamasi_kaydet(self.topluluk(1.1), o, a, bugun="2026-12-27")
+            k = json.load(open(a, encoding="utf-8"))["kanallar"]
+            self.assertEqual(k["UCmasa"], masaustu)
+            self.assertEqual(k[self.BB]["durum"], "dogrulandi")
 
     def test_supabase_yoksa_dokunulmaz(self):
         sonuc, ayar, _ = self.kaydet(None)

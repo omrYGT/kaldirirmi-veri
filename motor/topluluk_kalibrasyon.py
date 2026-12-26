@@ -65,15 +65,17 @@ uygulama_verisi.py bu dosyadaki katsayıyı elle ölçülmüş olanın yerine ku
   data/kalibrasyon_ozeti_son.json: {"degisti": "2026-12-06", "gruplar": [...]}  Supabase'in son cevabı (aynı
   toplu alanlar; cpu_sinirli.json'daki kullanıcı grupları gibi en az 3 cihazın ortancası, cihaz kimliği yok).
 YouTube kanal doğrulaması: referans kanal (zWORMz Gaming) dışındaki kanalların ölçümleri, aynı oyun + ekran
-kartı + ayar (+ çözünürlük, ölçekleme, FG/RT) çakışmalarında referansla karşılaştırılır. En az 3 çakışmada medyan
-fark %15'in altındaysa kanal "dogrulandi", değilse "kontrol"dür; "kontrol" kanalların ölçümleri k'ya girmez.
-Durum her hesapta ölçümlerden yeniden çıkarılır; data/youtube/ayar.json "kanallar" görünür kopyasıdır
-(youtube_fps.py yazar) ve "elle": "dogrulandi" | "kontrol" ile sabitlenebilir.
+kartı + ayar (+ çözünürlük, ölçekleme, FG/RT) çakışmalarında referansla karşılaştırılır. En az 3 çakışma ve 2 oyunda
+fark (oyun başına medyanların medyanı: her oyunun bir oyu var) %15'in altındaysa kanal "dogrulandi", değilse
+"kontrol"dür; "kontrol" kanalların ölçümleri k'ya girmez. Onaylı kanal gidip gelmesin: %20 ve üstünde hemen, arada
+ancak iki ayrı günün çalıştırmasında üst üste aşarsa düşer ("asim": ilk aştığı gün). Durumu youtube_fps.py
+data/youtube/ayar.json "kanallar"a yazar; "elle": "dogrulandi" | "kontrol" ile sabitlenebilir. Durum değişince Günlük
+raporu giren / çıkan ölçüm sayısını yazar (kanal_degisimleri).
 Laptop kanalları ("laptop": true; ör. Benchmark Blitzz): referans kanal masaüstü kart kullandığı için çakışma
 olmaz. Bunların ikinci doğrulama yolu topluluktur: Günlük, Supabase "laptop_dogrulama_ozeti"nden (oyun + laptop
 kart + ayar, 1080p, ölçeklemesiz; en az 2 cihazın ortancası) kanalın aynı oyun + kart + ayar seviyesindeki
-1080p ölçümleriyle çakışmaları sayar. Eşik aynı: en az 3 çakışma, medyan fark %15'in altında. ayar.json'a sadece
-sonuç yazılır ("topluluk": {"cakisma", "medyan_fark"}); topluluğun FPS değerleri depoya hiç yazılmaz.
+1080p ölçümleriyle çakışmaları sayar. Kural aynı. ayar.json'a sadece sonuç yazılır ("topluluk": {"cakisma", "oyun",
+"medyan_fark"}); topluluğun FPS değerleri depoya hiç yazılmaz.
 """
 import datetime
 import json
@@ -428,8 +430,10 @@ REFERANS_KANAL = "UCYcVUqtQ0Bjl_h9qyWu969Q"   # zWORMz Gaming: okumaları videol
 # Benchmark Blitzz (2026-12-15): Lite bu kanalın ekranında 1% LOW'u FPS diye okuyor; gemini-4-hydrogen 5 elle
 # kontrolün hepsinde ±%2 içinde. youtube_fps.py kanalı yalnız bu modellerle (sırayla) okutur.
 KANAL_IZINLI_MODELLER = {"UCAB89lnjc4d84tWcJ3T01gw": ("gemini-4-hydrogen", "gemini-3.8-flash")}
-KANAL_FARK = 0.15            # çakışan ölçümlerde referansa medyan uzaklık bunun altındaysa kanal "dogrulandi"
+KANAL_FARK = 0.15            # referansa uzaklık (oyun başına medyanların medyanı) bunun altındaysa kanal "dogrulandi"
+KANAL_FARK_DUSUR = 0.20      # onaylı kanal bu uzaklıkta hemen düşer; arada (%15-20) ancak iki ayrı gün üst üste aşarsa
 KANAL_EN_AZ_CAKISMA = 3      # karar için en az bu kadar oyun + kart + ayar çakışması
+KANAL_EN_AZ_OYUN = 2         # ... ve en az bu kadar farklı oyundan (tek oyun kanalı onaylatamaz)
 LAPTOP_EN_AZ_CIHAZ = 2       # laptop kanalının topluluk çakışması: o oyun + kart + ayarda en az bu kadar cihaz
 # Laptop kanallarının kartları için topluluk bildirimlerinde kabul edilen TGP aralığı (W); watt'ı boş bildirim dahil.
 # Benchmark Blitzz: RTX 3050 Laptop 4GB 75 W, RTX 5050 Laptop 85 W.
@@ -463,9 +467,41 @@ def _medyan(v):
     return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
 
 
-def kanal_dogrulamasi(olcumler, kanallar=None, adlar=None):
-    """{kanal: {"durum": "dogrulandi" | "kontrol", "cakisma": n, "medyan_fark": 0.08, ...}}.
-    kanallar: ayar.json'daki eski kayıtlar ("ad" ve "elle" korunur); adlar: {kanal: ad} (youtube_fps.KANALLAR)."""
+def _fark_ozeti(farklar):
+    """[(oyun_id, göreli fark)] -> {"cakisma", "oyun", "medyan_fark"}. Fark, oyun başına medyanların medyanı: her
+    oyunun bir oyu var, çok çakışması olan tek oyun (ör. 8 çakışmanın 3'ü Fortnite) sonucu belirlemez."""
+    oyun = {}
+    for o, f in farklar:
+        oyun.setdefault(o, []).append(f)
+    return {"cakisma": len(farklar), "oyun": len(oyun),
+            "medyan_fark": round(_medyan([_medyan(v) for v in oyun.values()]), 3) if oyun else None}
+
+
+def _yeterli(d):
+    """Çakışma özeti karar vermeye yetiyor mu ("oyun" yazılmamış eski kayıt yeterli sayılır)"""
+    return ((d.get("cakisma") or 0) >= KANAL_EN_AZ_CAKISMA and d.get("medyan_fark") is not None
+            and d.get("oyun", KANAL_EN_AZ_OYUN) >= KANAL_EN_AZ_OYUN)
+
+
+def _kanal_karari(ozetler, eski, gun):
+    """-> (durum, asim). ozetler: çakışma özetleri (laptop kanalında referans + topluluk; biri tutarsa yeter).
+    Onaylı kanal gidip gelmesin: fark KANAL_FARK_DUSUR'a ulaşırsa hemen, yoksa şart iki ayrı günün hesabında üst üste
+    tutmazsa düşer. asim: şartın ilk tutmadığı gün. gun None (yalnız okuyan hesap): gün sayılmaz."""
+    ozetler = [d for d in ozetler if _yeterli(d)]
+    if any(d["medyan_fark"] < KANAL_FARK for d in ozetler):
+        return "dogrulandi", None
+    if eski.get("durum") != "dogrulandi" or any(d["medyan_fark"] >= KANAL_FARK_DUSUR for d in ozetler):
+        return "kontrol", None
+    asim = eski.get("asim")
+    if gun and asim and gun > asim:
+        return "kontrol", None
+    return "dogrulandi", asim or gun
+
+
+def kanal_dogrulamasi(olcumler, kanallar=None, adlar=None, gun=None):
+    """{kanal: {"durum": "dogrulandi" | "kontrol", "cakisma": n, "oyun": n, "medyan_fark": 0.08, ["asim"], ...}}.
+    kanallar: ayar.json'daki eski kayıtlar ("ad" ve "elle" korunur; "durum" ve "asim" kararı etkiler, _kanal_karari);
+    adlar: {kanal: ad} (youtube_fps.KANALLAR); gun: durumu kaydeden çalıştırmanın günü (kalibrasyon ve geri test vermez)."""
     kanallar, adlar = kanallar or {}, adlar or {}
     fpsler = {}
     for k in olcumler:
@@ -483,19 +519,18 @@ def kanal_dogrulamasi(olcumler, kanallar=None, adlar=None):
         if kanal == REFERANS_KANAL:
             kayit.update(durum="dogrulandi", referans=True)
         else:
-            farklar = [abs(_medyan(v) - ref[a]) / ref[a] for a, v in fpsler.get(kanal, {}).items() if a in ref]
-            medyan = _medyan(farklar) if farklar else None
-            durum = ("dogrulandi" if len(farklar) >= KANAL_EN_AZ_CAKISMA and medyan < KANAL_FARK else "kontrol")
-            if eski.get("laptop"):
-                # ikinci yol: topluluk çakışmaları (Günlük hesaplar; burada sadece sonucu korunur)
-                t = eski.get("topluluk") if isinstance(eski.get("topluluk"), dict) else {}
-                if (t.get("cakisma") or 0) >= KANAL_EN_AZ_CAKISMA and t.get("medyan_fark") is not None \
-                        and t["medyan_fark"] < KANAL_FARK:
-                    durum = "dogrulandi"
+            ozet = _fark_ozeti([(a[0], abs(_medyan(v) - ref[a]) / ref[a])
+                                for a, v in fpsler.get(kanal, {}).items() if a in ref])
+            ozetler = [ozet]
+            if eski.get("laptop") and isinstance(eski.get("topluluk"), dict):
+                ozetler.append(eski["topluluk"])   # ikinci yol: topluluk çakışmaları (Günlük hesaplar)
+            durum, asim = _kanal_karari(ozetler, eski, gun)
             if eski.get("elle") in ("dogrulandi", "kontrol"):
-                durum = kayit["elle"] = eski["elle"]
-            kayit.update(durum=durum, cakisma=len(farklar),
-                         medyan_fark=round(medyan, 3) if medyan is not None else None)
+                durum, asim = eski["elle"], None
+                kayit["elle"] = durum
+            kayit.update(durum=durum, **ozet)
+            if asim:
+                kayit["asim"] = asim
             if eski.get("laptop"):
                 kayit["laptop"] = True
                 if isinstance(eski.get("topluluk"), dict):
@@ -504,14 +539,18 @@ def kanal_dogrulamasi(olcumler, kanallar=None, adlar=None):
     return sonuc
 
 
-def kanal_durumlarini_kaydet(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, adlar=None):
+def _bugun():
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+
+def kanal_durumlarini_kaydet(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, adlar=None, bugun=None):
     """ayar.json "kanallar"ı ölçümlerden yeniden yazar (değiştiyse). Dönüş: kanallar sözlüğü."""
     try:
         ayar = json.load(open(ayar_yol, encoding="utf-8"))
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    kanallar = kanal_dogrulamasi(olcumler, ayar.get("kanallar"), adlar)
+    kanallar = kanal_dogrulamasi(olcumler, ayar.get("kanallar"), adlar, gun=bugun or _bugun())
     if kanallar != ayar.get("kanallar"):
         ayar["kanallar"] = kanallar
         with open(ayar_yol, "w", encoding="utf-8") as f:
@@ -521,7 +560,8 @@ def kanal_durumlarini_kaydet(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, adlar=None
 
 
 def topluluk_farklari(olcumler, kanal, topluluk, en_az=LAPTOP_EN_AZ_CIHAZ):
-    """Laptop kanalının ölçümleriyle topluluk ortancaları arasındaki göreli farklar (çakışma başına bir tane).
+    """Laptop kanalının ölçümleriyle topluluk ortancaları arasındaki göreli farklar: [(oyun_id, fark)], çakışma
+    başına bir tane.
     Sıkı eşleşme: oyun + kart + ayar seviyesi, 1080p, ölçekleme / FG / RT / DLSS 5 kapalı, topluluk grubunda en
     az en_az cihaz. topluluk: laptop_dogrulama_ozeti satırları {oyun_id, gpu, ayar, fps, cihaz_sayisi}."""
     tp = {(r.get("oyun_id"), r.get("gpu"), r.get("ayar")): float(r["fps"]) for r in topluluk or []
@@ -533,12 +573,13 @@ def topluluk_farklari(olcumler, kanal, topluluk, en_az=LAPTOP_EN_AZ_CIHAZ):
                 or k.get("dlss5")):
             continue
         fpsler.setdefault((k["oyun_id"], k["gpu"], k["ayar"]), []).append(float(k["fps"]))
-    return [abs(_medyan(v) - tp[a]) / tp[a] for a, v in sorted(fpsler.items(), key=str) if a in tp]
+    return [(a[0], abs(_medyan(v) - tp[a]) / tp[a]) for a, v in sorted(fpsler.items(), key=str) if a in tp]
 
 
-def laptop_dogrulamasi_kaydet(topluluk, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
+def laptop_dogrulamasi_kaydet(topluluk, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, bugun=None):
     """Günlük: "laptop": true kanallar için topluluk çakışmalarını ayar.json'a yazar (sadece sayı ve medyan fark)
-    ve durumu yeniden hesaplar. topluluk None (Supabase'e ulaşılamadı): dosyaya dokunulmaz, None döner.
+    ve bu kanalların durumunu yeniden hesaplar (diğerlerini YouTube çalıştırması yazar; burada gün sayılmasın).
+    topluluk None (Supabase'e ulaşılamadı): dosyaya dokunulmaz, None döner.
     Dönüş: {kanal: kayıt} (sadece laptop kanalları)."""
     if topluluk is None:
         return None
@@ -550,10 +591,9 @@ def laptop_dogrulamasi_kaydet(topluluk, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR)
     kanallar = {a: dict(v) for a, v in (ayar.get("kanallar") or {}).items()}
     for kanal, d in kanallar.items():
         if d.get("laptop"):
-            f = topluluk_farklari(olcumler, kanal, topluluk)
-            m = _medyan(f) if f else None
-            d["topluluk"] = {"cakisma": len(f), "medyan_fark": round(m, 3) if m is not None else None}
-    yeni = kanal_dogrulamasi(olcumler, kanallar)
+            d["topluluk"] = _fark_ozeti(topluluk_farklari(olcumler, kanal, topluluk))
+    hesap = kanal_dogrulamasi(olcumler, kanallar, gun=bugun or _bugun())
+    yeni = {a: hesap[a] if d.get("laptop") else d for a, d in kanallar.items()}
     if yeni != ayar.get("kanallar"):
         ayar["kanallar"] = yeni
         with open(ayar_yol, "w", encoding="utf-8") as f:
@@ -565,6 +605,37 @@ def laptop_dogrulamasi_kaydet(topluluk, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR)
 def dogrulanmis_kanallar(olcumler, kanallar=None):
     """k'ya girebilecek kanalların kümesi."""
     return {a for a, v in kanal_dogrulamasi(olcumler, kanallar).items() if v["durum"] == "dogrulandi"}
+
+
+KALIBRASYONA_GIREN = ("k", "kc", "cpu")   # kanalı onaylı ve kalibrasyonda kullanılan ölçümün kararı
+
+
+def kanal_degisimleri(eski, yeni, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
+    """Önceki ve yeni kalibrasyon kararlarından ({"video@bas": karar}) onay durumu değişen kanallar:
+    [{"kanal", "ad", "durum", "sayi"}]; sayi: kalibrasyona giren (dogrulandi) ya da çıkan (kontrol) ölçüm sayısı.
+    Onaysız kanalın her ölçümünün kararı "kanal"dır (youtube_gruplari)."""
+    try:
+        ayar = json.load(open(ayar_yol, encoding="utf-8"))
+        olcumler = json.load(open(olcum_yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not ayar.get("kalibrasyona_kat"):
+        return []
+    kanal_olcumleri = {}
+    for k in olcumler:
+        if k.get("kanal") and _karar_anahtari(k):
+            kanal_olcumleri.setdefault(k["kanal"], set()).add(_karar_anahtari(k))
+    sonuc = []
+    for kanal, anahtarlar in sorted(kanal_olcumleri.items()):
+        ortak = [a for a in anahtarlar if a in eski and a in yeni]
+        onayli_e, onayli_y = (all(d[a] != "kanal" for a in ortak) for d in (eski, yeni))
+        if not ortak or onayli_e == onayli_y:
+            continue
+        giren_e, giren_y = ({a for a in anahtarlar if d.get(a) in KALIBRASYONA_GIREN} for d in (eski, yeni))
+        kayit = (ayar.get("kanallar") or {}).get(kanal) or {}
+        sonuc.append({"kanal": kanal, "ad": kayit.get("ad") or kanal, "durum": "dogrulandi" if onayli_y else "kontrol",
+                      "sayi": len(giren_y - giren_e if onayli_y else giren_e - giren_y)})
+    return sonuc
 
 
 def cpu_ham_metni(k):
@@ -710,7 +781,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
         except (OSError, ValueError, AttributeError):
             eski = None
         if sade != eski:
-            gun = bugun or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+            gun = bugun or _bugun()
             _yaz_degistiyse(son_ozet, {"_aciklama": "Supabase kalibrasyon_ozeti'nin son cevabı (en az 3 cihazlık toplu "
                                        "gruplar). Supabase'e ulaşılamayan günlerde kullanılır.",
                                        "degisti": gun, "gruplar": sade})
@@ -734,6 +805,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
     karma = karma_hesapla(karma_satirlari, sonuc, parcalar, elle)
     eski_kayitlari_ekle(sonuc, gruplar, oyunlar, parcalar, elle, onceki_katsayilar)
     _yaz_degistiyse(cikti, sonuc)
+    kanal_degisen = kanal_degisimleri(_oku_cikti(kararlar_cikti), kararlar)
     _yaz_degistiyse(kararlar_cikti, kararlar)
     _yaz_degistiyse(karma_cikti, {"kart": karma["kart"], "oyun": karma["oyun"]})
     for liste, yol in ((cpu_sinirli, cpu_cikti), (kilit_sinirli, kilit_cikti)):
@@ -743,7 +815,8 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
     return {"durum": durum, "oyun": len(sonuc), "grup": len(gruplar) - len(yt), "youtube": len(yt),
             "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values()), "cpu_sinirli": len(cpu_sinirli),
             "kilit_sinirli": len(kilit_sinirli), "tavan": sum(1 for v in sonuc.values() if "kc" in v),
-            "cpu_taninmayan": cpu_taninmayan, "karma": len(karma["oyun"]), "karma_kullanici": karma["kullanici"]}
+            "cpu_taninmayan": cpu_taninmayan, "karma": len(karma["oyun"]), "karma_kullanici": karma["kullanici"],
+            "kanal_degisen": kanal_degisen}
 
 
 def _eski_anlam(v):

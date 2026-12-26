@@ -797,15 +797,18 @@ def rapor(veri, kontrol=False):
          f"Kalibrasyon kaynağı: {len(kaynak)} YouTube ölçümü (kullanıcı bildirimi yok). "
          f"Karar için en az {EN_AZ_OLCUM} ölçüm ve {EN_AZ_OYUN} oyun gerekir.", ""]
     r += ["## Kanallar", "",
-          f"Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az {TK.KANAL_EN_AZ_CAKISMA}) referansa medyan "
-          f"uzaklığı %{TK.KANAL_FARK * 100:.0f}'in altındaysa \"dogrulandi\" olur; \"kontrol\" kanalların ölçümleri k'ya "
-          "girmez (aşağıdaki tablolarda yine değerlendirilir).", "",
-          "| Kanal | Durum | Ölçüm | Çakışma | Medyan fark |", "|---|---|---|---|---|"]
+          f"Referans dışı kanal, aynı oyun + kart + ayar çakışmalarında (en az {TK.KANAL_EN_AZ_CAKISMA}, en az "
+          f"{TK.KANAL_EN_AZ_OYUN} oyun) referansa uzaklığı (oyun başına medyanların medyanı) %{TK.KANAL_FARK * 100:.0f}'in "
+          f"altındaysa \"dogrulandi\" olur. Onaylı kanal %{TK.KANAL_FARK_DUSUR * 100:.0f} ve üstünde hemen, arada ancak iki "
+          "ayrı gün üst üste aşarsa düşer. \"kontrol\" kanalların ölçümleri k'ya girmez (aşağıdaki tablolarda yine "
+          "değerlendirilir).", "",
+          "| Kanal | Durum | Ölçüm | Çakışma | Oyun | Fark |", "|---|---|---|---|---|---|"]
     for kanal, d in TK.kanal_dogrulamasi(veri.olcumler, kayitli_kanallar()).items():
         n = sum(k.get("kanal") == kanal for k in veri.olcumler)
         fark = "—" if d.get("medyan_fark") is None else "%{:.1f}".format(d["medyan_fark"] * 100)
         r.append(f"| {d.get('ad', kanal)} | {d['durum']}{' (referans)' if d.get('referans') else ''}"
-                 f"{' (elle)' if d.get('elle') else ''} | {n} | {d.get('cakisma', '—')} | {fark} |")
+                 f"{' (elle)' if d.get('elle') else ''}{' (sınırı aştı: ' + d['asim'] + ')' if d.get('asim') else ''}"
+                 f" | {n} | {d.get('cakisma', '—')} | {d.get('oyun', '—')} | {fark} |")
     r.append("")
     for m, ad in MODLAR.items():
         r += [f"## {ad.capitalize()} ({m})", ""] + kirilim_tablosu(taban[m]) + [""]

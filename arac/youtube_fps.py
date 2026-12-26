@@ -3456,6 +3456,7 @@ def calistir(adet=3, sure_dk=None):
     if kanallar:
         rapor += ["", "Kanal doğrulaması: " + ", ".join(
             f"{d.get('ad', a)}: {d['durum']}" + ("" if d.get("referans") else f" ({d.get('cakisma', 0)} çakışma)")
+            + (f" — sınırı {d['asim']} günü aştı; başka bir günde yine aşarsa düşer" if d.get("asim") else "")
             for a, d in kanallar.items())]
     ozet_yaz("\n".join(rapor))
 

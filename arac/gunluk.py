@@ -519,6 +519,12 @@ def karma_satiri(kal):
                if k else ""))
 
 
+def kanal_degisim_satiri(kal):
+    """Onay durumu değişen YouTube kanalı: canlı FPS'ler oynar, raporda uyarı (değişen yoksa "")."""
+    return "".join(f"\n- ⚠️ Kanal durumu değişti: {x['ad']}, {x['sayi']} ölçüm "
+                   + ("girdi" if x["durum"] == "dogrulandi" else "çıktı") for x in kal.get("kanal_degisen") or [])
+
+
 def _liste_ve_parcalar():
     """parcalar.json (karma "fk" her turda yeniden) ve ardından oyunlar.json + surum.json. Liste yazılmazsa (güven
     tutarsızlığı) parcalar.json da önceki haline döner: sha256 ikisini birlikte denetler."""
@@ -662,6 +668,7 @@ def main():
                       if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
         kal_satiri += cpu_uyari_satiri(kal.get("cpu_taninmayan") or [])
         kal_satiri += karma_satiri(kal)
+        kal_satiri += kanal_degisim_satiri(kal)
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı
         kal_satiri = f"- Topluluk kalibrasyonu: yapılamadı ({e})"
     try:

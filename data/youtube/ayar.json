@@ -7,6 +7,7 @@
    "elle": "dogrulandi",
    "durum": "dogrulandi",
    "cakisma": 0,
+   "oyun": 0,
    "medyan_fark": null,
    "laptop": true,
    "topluluk": {
@@ -16,9 +17,11 @@
   },
   "UCTRVJFBQxb-aCNzBQ--g4pg": {
    "ad": "Tech Imperium",
+   "elle": "kontrol",
    "durum": "kontrol",
    "cakisma": 8,
-   "medyan_fark": 0.155
+   "oyun": 3,
+   "medyan_fark": 0.122
   },
   "UCYcVUqtQ0Bjl_h9qyWu969Q": {
    "ad": "zWORMz Gaming",
@@ -29,9 +32,13 @@
    "ad": "Testing Games",
    "durum": "kontrol",
    "cakisma": 0,
+   "oyun": 0,
    "medyan_fark": null
   }
  },
  "ram_islemci_duzeltme": "2026-12-25",
- "gta5_surum_duzeltme": "2026-12-26"
+ "gta5_surum_duzeltme": "2026-12-26",
+ "_elle_notlar": {
+  "UCTRVJFBQxb-aCNzBQ--g4pg": "2026-12-26: geçici. Oyun başına ağırlıkla fark %12,2 çıkıyor ve kanal kendiliğinden onaylanırdı; gizleme testi A/B/C arasında fark göstermediği için karar kullanıcıda. Onaylamak için \"elle\" satırını sil."
+ }
 }
