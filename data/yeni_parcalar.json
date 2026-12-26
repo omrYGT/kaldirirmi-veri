@@ -20,7 +20,8 @@
   {"ad": "Intel Core i5-4200U", "marka": "Intel", "puan": 22, "laptop": true, "eslesme": ["I5-4200U"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 20 (kıyas: Core i3-3220, Core i3-3240, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i3-4000M", "marka": "Intel", "puan": 20, "laptop": true, "eslesme": ["I3-4000M"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 19 (kıyas: Core i3-2100, Core i3-2120, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i5-2520M", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I5-2520M"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 22 (kıyas: Core i3-3220, Core i3-2130, Core i3-3240)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i7-4510U", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I7-4510U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 24 (kıyas: Core i5-6200U, Core i7-6500U, Pentium G4400)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i7-4510U", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I7-4510U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 24 (kıyas: Core i5-6200U, Core i7-6500U, Pentium G4400)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i5-2450M", "marka": "Intel", "puan": 22, "laptop": true, "eslesme": ["I5-2450M"], "kaynak": "Parça kataloğu: Technical City 23, Notebookcheck 21 (kıyas: Core i3-2130, Core i3-3220, Core i3-2120)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

@@ -17,7 +17,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 4,
+ "kuyrukta": 6,
  "eklenen": [
   {
    "tur": "gpu",
@@ -53,6 +53,12 @@
    "tur": "gpu",
    "ad": "R7 M260",
    "puan": 4.0,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-2450M",
+   "puan": 22,
    "tarih": "2026-12-26"
   }
  ]
