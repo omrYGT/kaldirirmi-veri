@@ -6,7 +6,8 @@
   {"ad": "9500 GT", "marka": "NVIDIA", "puan": 1.0, "vram": 0.5, "laptop": false, "eslesme": ["9500 GT"], "kaynak": "Parça kataloğu: Technical City 1.5, PassMark G3D (172) 0.6 (kıyas: HD 6450, R5 230, HD 3000)", "eklenme": "2026-12-25", "katalog": true},
   {"ad": "R5 M330", "marka": "AMD", "puan": 3.5, "vram": 4, "laptop": true, "watt": 18, "diger_adlar": ["Radeon R5 M330"], "eslesme": ["R5 M330"], "kaynak": "Parça kataloğu: Technical City 4.1, Notebookcheck 2.7, PassMark G3D (596) 3.3 (kıyas: HD 6570, HD 6670, R7 240)", "eklenme": "2026-12-25", "katalog": true},
   {"ad": "GT 440", "marka": "NVIDIA", "puan": 4.5, "vram": 1, "laptop": false, "eslesme": ["GT 440"], "kaynak": "Parça kataloğu: Technical City 4.3, Wikipedia (hız, çekirdek, bellek) 5.0 (kıyas: GT 630, GT 740M, GT 730 4GB)", "eklenme": "2026-12-25", "katalog": true},
-  {"ad": "HD 7670M", "marka": "AMD", "puan": 3.5, "vram": 1, "laptop": true, "watt": 20, "diger_adlar": ["Radeon HD 7670M"], "eslesme": ["HD 7670M"], "kaynak": "Parça kataloğu: Technical City 3.6, Notebookcheck 2.9, Wikipedia (hız, çekirdek, bellek) 4.1 (kıyas: HD 6570, HD 6670, HD 5670)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "HD 7670M", "marka": "AMD", "puan": 3.5, "vram": 1, "laptop": true, "watt": 20, "diger_adlar": ["Radeon HD 7670M"], "eslesme": ["HD 7670M"], "kaynak": "Parça kataloğu: Technical City 3.6, Notebookcheck 2.9, Wikipedia (hız, çekirdek, bellek) 4.1 (kıyas: HD 6570, HD 6670, HD 5670)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "R7 M260", "marka": "AMD", "puan": 4.0, "vram": 4, "laptop": true, "diger_adlar": ["Radeon R7 M260"], "eslesme": ["R7 M260"], "kaynak": "Parça kataloğu: Technical City 3.8, Notebookcheck 3.8 (kıyas: HD 6570, HD 6670, R7 240)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "cpu": [
   {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true},
@@ -18,7 +19,8 @@
   {"ad": "Intel Core i3-5005U", "marka": "Intel", "puan": 18, "laptop": true, "eslesme": ["I3-5005U"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 15 (kıyas: Pentium G3258, Core i3-2120, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i5-4200U", "marka": "Intel", "puan": 22, "laptop": true, "eslesme": ["I5-4200U"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 20 (kıyas: Core i3-3220, Core i3-3240, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i3-4000M", "marka": "Intel", "puan": 20, "laptop": true, "eslesme": ["I3-4000M"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 19 (kıyas: Core i3-2100, Core i3-2120, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i5-2520M", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I5-2520M"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 22 (kıyas: Core i3-3220, Core i3-2130, Core i3-3240)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i5-2520M", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I5-2520M"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 22 (kıyas: Core i3-3220, Core i3-2130, Core i3-3240)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i7-4510U", "marka": "Intel", "puan": 23, "laptop": true, "eslesme": ["I7-4510U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 24 (kıyas: Core i5-6200U, Core i7-6500U, Pentium G4400)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

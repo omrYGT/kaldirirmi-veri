@@ -26,6 +26,18 @@
    "ad": "Intel Core i5-2520M",
    "puan": 23,
    "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-4510U",
+   "puan": 23,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "R7 M260",
+   "puan": 4.0,
+   "tarih": "2026-12-26"
   }
  ]
 }

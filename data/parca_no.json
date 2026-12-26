@@ -367,7 +367,8 @@
   "9500 GT": 365,
   "R5 M330": 366,
   "GT 440": 367,
-  "HD 7670M": 368
+  "HD 7670M": 368,
+  "R7 M260": 369
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -896,6 +897,7 @@
   "AMD Ryzen 7 7445HS": 524,
   "Intel Core i5-4200U": 525,
   "Intel Core i5-2520M": 526,
-  "Intel Core i3-4000M": 527
+  "Intel Core i3-4000M": 527,
+  "Intel Core i7-4510U": 528
  }
 }
