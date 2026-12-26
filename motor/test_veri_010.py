@@ -119,7 +119,7 @@ class Kanit(unittest.TestCase):
 
     def test_olcekleme_fg_rt_acik_olanlar_katilmaz(self):
         d = kanit.kanitlar([olcum(olcekleme="kalite"), olcum(fg=True, bas=40), olcum(rt=True, bas=50),
-                            olcum(dlss5=True, bas=60)])
+                            olcum(dlss5=True, bas=60), olcum(performans_modu=True, bas=70)])
         self.assertEqual(d, {})
 
     def test_ayni_kart_ve_ayarda_en_yenisi(self):

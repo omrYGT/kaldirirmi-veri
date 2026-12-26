@@ -52,9 +52,9 @@ def _onayli(k):
 
 
 def _yerli(k):
-    """Ölçekleme, kare üretimi, ışın izleme ve DLSS 5 kapalı: uygulamanın tahminiyle aynı koşul."""
+    """Ölçekleme, kare üretimi, ışın izleme, DLSS 5 ve Performance Mode kapalı: uygulamanın tahminiyle aynı koşul."""
     return (k.get("olcekleme") in (None, "kapali") and not k.get("fg") and not k.get("rt")
-            and not k.get("dlss5"))
+            and not k.get("dlss5") and not k.get("performans_modu"))
 
 
 DIS_KODLARI = ("cpu", "coz", "kanal", "diger")

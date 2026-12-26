@@ -198,7 +198,7 @@ def kalibrasyon_kaynagi(olcumler, haric=True, kanallar=None):
     dogru = TK.dogrulanmis_kanallar(olcumler, kayitli_kanallar() if kanallar is None else kanallar)
     return [k for k in olcumler
             if (not (haric and k.get("video") in HARIC_VIDEO) and k.get("kanal") in dogru and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
-                and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli")
+                and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli")
                 and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in TK.AYAR)]
 
@@ -219,8 +219,8 @@ def secim(veri, kontrol=False):
             neden = HARIC_VIDEO[k["video"]]
         elif (k.get("video"), k.get("bas")) in HARIC:
             neden = HARIC[(k["video"], k["bas"])]
-        elif k.get("olcekleme") != "kapali" or k.get("fg") or k.get("rt") or k.get("dlss5"):
-            neden = "ölçekleme / FG / RT / DLSS 5 açık"
+        elif k.get("olcekleme") != "kapali" or k.get("fg") or k.get("rt") or k.get("dlss5") or k.get("performans_modu"):
+            neden = "ölçekleme / FG / RT / DLSS 5 / Performance Mode açık"
         elif k.get("cozunurluk") not in (1080, 1440):
             neden = f"{k.get('cozunurluk')}p: motor sadece 1080p ve 1440p hesaplıyor"
         elif k.get("durum") not in durumlar:

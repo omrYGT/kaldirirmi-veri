@@ -17,9 +17,18 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    gruplar halinde gider: her grup TEK istektir, gruptaki her bölüm ayrı bir video kesitidir (ücretsiz
    katman: model başına günde 20 istek). Açıklamada bölüm listesi yoksa bölümleri Gemini kendisi bulur (yine
    tek istek); bulduğu bölümlerden de 30 sn'den kısa olanların ölçümü tutulmaz.
-3. Her kesitte FPS sayacı (MSI Afterburner / RTSS) 5 farklı anda okunur, ortancası alınır; tutarsız olanlar
-   "kontrol" diye işaretlenir. Ekranda varsa %1 low da okunur (0.1% low değil) ve isteğe bağlı "low1" alanına
-   yazılır; FPS'ten büyük ya da FPS'in %20'sinden küçükse kaydedilmez, ölçüme not düşülür.
+   "Performance Mode" (Fortnite) ayrı bir çizim yoludur: kayda "performans_modu" yazılır, k'ya, karma modele, kanıtlara
+   ve geri teste girmez.
+   Kart başlıktan okunur; başlıkta bellek yazmıyorsa sürüm açıklamadaki kart satırından ("GTX 780 3GB"), o da yoksa
+   YAYGIN_BELLEK'ten alınır.
+3. Kesit uzun bölümde menüden sonra (bölümün 55. saniyesi) başlar, kısa bölümde en az 60 sn kalacak kadar öne gelir.
+   Her kesitte FPS sayacı (MSI Afterburner / RTSS) 5 (Lite: 7) farklı anda okunur; aynı istekte her anın oynanış mı menü
+   mü olduğu ve ekrandaki AVG de istenir (2026-12-26, kayıtta "yontem": 2). Menü anları atılır. Kesitin sonundaki AVG
+   anlık okumaların ortancasıyla %15 içinde uyuşuyorsa FPS odur ("avg"; ortanca "anlik"te), uyuşmuyorsa ölçüm "kontrol"
+   olur. AVG yoksa ortanca alınır, okumalar %15'ten çok yayılıyorsa "kontrol" olur. CPU videolarında ve kendi okuma kuralı
+   olan kanalda (KANAL_ISTEM: Benchmark Blitzz) kesit, istem ve %25 yayılım sınırı eskisi gibidir.
+   Ekranda varsa %1 low da okunur (0.1% low değil) ve isteğe bağlı "low1" alanına yazılır; FPS'ten büyük, FPS'in %20'sinden
+   küçük ya da AVG'nin (yoksa FPS'in) %95'inden büyükse kaydedilmez, ölçüme not düşülür.
    Başlıkta oyun adından sonra ":" ve ek sözcük geliyorsa ("Hell Let Loose: Vietnam") ve o tam ad listede yoksa
    video listedeki oyuna eşleştirilmez (ayrı bir oyun olabilir); sürüm/güncelleme eki ise ("STALKER 2: Update 2.0",
    "The Witcher 3: Classic Edition") aynı oyundur. Noktalı kısaltmalar birleşir ("S.T.A.L.K.E.R." = "STALKER");
@@ -80,6 +89,10 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    bölüm adından, kart başlıktan / özellik satırından, çözünürlük ve ayar ekrandaki etiketten alınır; etiket net değilse,
    oyun küçük pencerede gösteriliyorsa (kapanış konuşması), 1080p değilse ya da ölçekleme / FG / RT / karışık ayar yazıyorsa bölüm elenir (tahmin yok). Her oyun ayrı plan olarak
    8. maddedeki sıraya girer. Bütçe sınırları aynıdır.
+
+12. Eski "kontrol" kayıtları: ayar.json'da "kontrol_yeniden": true ise zWORMz'un eski yöntemle okunmuş "kontrol" kayıtları
+   popüler oyundan başlayarak yeni yöntemle yeniden okunur (günde en fazla KONTROL_YENIDEN_SANIYE video süresi, günlük
+   sınırın içinde). Yeni okuma eskisinin yerine geçer; eski değer "onceki_fps"te kalır.
 
 Kalıcı olarak sadece kendi çıkardığımız sayılar ve video kimliği saklanır (YouTube API kuralları:
 başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalıştırma raporunda görünür.
@@ -171,7 +184,11 @@ CPU_GUNLUK_ISTEK = 6               # CPU videoları için günlük en fazla 6 Ge
 CPU_HEDEF_OLCUM = 30               # Bu hedefe (30+ ölçüm, 10+ oyun) ulaşınca CPU payı durur
 CPU_HEDEF_OYUN = 10
 KARE_HIZI = 0.2                    # Gemini'ye saniyede 0.2 kare (5 sn'de bir): FPS sayacı için yeterli, 5 kat az veri
-BOLUM_EN_FAZLA = 120               # bir bölümün en fazla ilk 2 dakikası gönderilir
+BOLUM_EN_FAZLA = 120               # bir bölümün en fazla 2 dakikası gönderilir
+# Bölüm başındaki menü (2026-12-26, ekrandan bakılan 12 bölüm: oyun 9-55 sn sonra başlıyor): kesit MENU_SONU sn sonra
+# başlar; kısa bölümde en az EN_AZ_KESIT sn kalacak kadar öne gelir, 65 sn ve altında eskisi gibi 5 sn sonra başlar.
+MENU_SONU = 55
+EN_AZ_KESIT = 60
 EN_KISA_BOLUM = 30                 # bundan kısa bölümler Gemini'ye hiç gönderilmez
 ISTEK_ARASI = 15                   # istekler arası bekleme (dakikalık sınır)
 ISTEK_BASI_BOLUM = 6               # bir Gemini isteğinde en fazla bu kadar bölüm (kesit); fazlası sonraki istekte
@@ -252,7 +269,19 @@ CAKISMA_HEDEF = 8                  # onaylı kanalın (Tech Imperium) zWORMz ça
 LAPTOP_GUNLUK_SANIYE = GUNLUK_VIDEO_SANIYE // 5   # günlük sürenin %20'si önce laptop kartlarına (videosu yoksa masaüstüne)
 ELLE_KONTROL_SAYISI = 5            # laptop kanalı için rapordaki elle kontrol listesinin uzunluğu
 ISTEK_SAYFA = 2                    # listede olmayan oyun isteği yalnız kanalın son bu kadar sayfasındaki videolardan
+KONTROL_YENIDEN_SANIYE = 2 * 3600  # referans kanalın eski "kontrol" kayıtlarının yeni yöntemle okunmasına günlük pay
+OKUMA_YONTEMI = 2                  # kayıttaki "yontem": menü anları atılmış, ekrandaki AVG'ye bakılmış okuma
+AVG_FARK = 0.15                    # AVG ile anlık ortanca bundan fazla farklıysa "kontrol" (doğrulanan bölümlerde en çok %14)
+AVGSIZ_YAYILIM = 0.15              # AVG yazmayan bölümde okumalar en fazla bu kadar yayılabilir (örneklem kontrolü: bunun
+                                   # altında 62 okumanın 2'si, üstünde 53'ün 10'u yanlış)
 LOW1_ALT_ORAN = 0.20              # low1 < fps x bu oran ya da low1 > fps ise okuma hatası sayılır, kaydedilmez
+LOW1_UST_ORAN = 0.95               # AVG'ye bundan yakın %1 low da (doğrulanan bölümlerde en yükseği 0.87)
+OYNANIS_ISTEM = ("For EVERY reading also give \"oynanis\": true if actual gameplay is on screen at that moment, false if it "
+                 "is a menu, a graphics settings screen, a lobby, an inventory or a loading screen (the FPS shown there is "
+                 "not the game's). Also give \"avg\": the average FPS the overlay shows at that same moment, on the line "
+                 "labelled 'AVG'. If no value on screen is labelled AVG, \"avg\" is null: values marked with ↓ or ↑ are the "
+                 "lowest and highest FPS, not the average, and you must never calculate an average yourself. List the "
+                 "readings in time order and take the last one within the final 5 seconds of the clip. ")
 LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
               "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
 # Çok oyunlu videolar: etiketin biçimi anlatılır, kullanılabilir bir örnek verilmez (model örneği kopyalamasın)
@@ -401,6 +430,12 @@ TEKNIK = (("dlss", r"\bdlss ?\d?(?:\.\d)?\b|\bdlaa\b"), ("fsr", r"\bfsr ?\d?(?:\
           ("xess", r"\bxess ?\d?(?:\.\d)?\b"))
 
 
+# Fortnite "Performance Mode" (ve "Max Performance" gibi adlar) ayrı bir çizim yolu / hazır ayardır; "Epic" ya da "Low"
+# ön ayarı değildir. Ölçekleyicinin modu ("DLSS Performance", "RS Ultra Performance") bu değildir.
+PERFORMANS_MODU = re.compile(r"\bperformance mode\b|\bmax(?:imum)? performance\b")
+OLCEK_PERFORMANS = re.compile(r"\b(?:dlss|fsr|xess|tsr|rs)\b[\s\d.()/:-]*(?:ultra[\s-]*)?performance(?: mode)?")
+
+
 def kenar_sinifi(m):
     """Bölüm etiketindeki kenar yumuşatma (küçük harfli metin):
     "varsayilan" = TAA ya da hiç yazmıyor (oyunun varsayılanı) · "dlaa" = DLAA / FSR-XeSS-TSR Native AA, yalın TSR ·
@@ -463,6 +498,8 @@ def bolum_etiketi(metin, shader=False):
     if shader:
         ek = {"shader": bool(SHADER_PAKET.search(m))}
         m = SHADER_PAKET.sub(" ", m)
+    if PERFORMANS_MODU.search(OLCEK_PERFORMANS.sub(" ", m)):
+        ek["performans_modu"] = True
     if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr)\b", m):
         return None   # Ultra + MSAA gibi uygulamada olmayan ayarlar kullanılmaz
     # DLSS 5 (nöral işleme) ayrı tutulur: ölçekleme değil, FPS'i düşüren ek bir efekt. Kalibrasyona girmez.
@@ -557,7 +594,7 @@ def bolumleri_ayir(aciklama, sure, varsayilan_coz=None, shader=False):
 def kalibrasyona_yarar(b):
     """Şimdilik sadece bu bölümler oyun katsayısına giriyor; hakkımızı diğerlerine harcamayalım."""
     return (b["cozunurluk"] == 1080 and b["olcekleme"] == "kapali" and not b["fg"] and not b["rt"]
-            and not b.get("dlss5") and not b.get("degisik"))
+            and not b.get("dlss5") and not b.get("degisik") and not b.get("performans_modu"))
 
 
 def gonderilir(b):
@@ -567,8 +604,22 @@ def gonderilir(b):
 
 
 def kesit(b):
-    """Bölümün Gemini'ye gönderilen aralığı (sn): menü geçişi atlansın diye başından 5 sn sonra, en fazla 2 dakika."""
-    return b["bas"] + 5, min(b["son"], b["bas"] + 5 + BOLUM_EN_FAZLA)
+    """Bölümün Gemini'ye gönderilen aralığı (sn), en fazla 2 dakika: uzun bölümde menüden sonra (MENU_SONU), kısa bölümde
+    en az EN_AZ_KESIT sn kalacak biçimde. "menusuz" (CPU ve kendi okuma kuralı olan kanal): başından 5 sn sonra.
+    "kesit": yeniden okunacak kaydın aralığı, olduğu gibi."""
+    if b.get("kesit"):
+        return tuple(b["kesit"])
+    bas = b["bas"] + (5 if b.get("menusuz") else max(5, min(MENU_SONU, b["son"] - b["bas"] - EN_AZ_KESIT)))
+    return bas, min(b["son"], bas + BOLUM_EN_FAZLA)
+
+
+def kayit_kesiti(k):
+    """Kaydın yeniden okunacak aralığı. Eski kayıtların kesiti bölümün 5. saniyesinden başlar (menü dahil): menüden
+    sonraya kayar, sonu değişmez. CPU ölçümü ve kendi okuma kuralı olan kanal olduğu gibi kalır."""
+    bas, son = k["kesit"]
+    if k.get("tur") == "cpu" or k.get("kanal") in KANAL_ISTEM or bas != k["bas"] + 5:
+        return bas, son
+    return kesit({"bas": k["bas"], "son": son})
 
 
 # RAM satırı: "RAM:", "RAM -", "Memory:" ("Video Memory:", "GPU Memory -" değil)
@@ -640,9 +691,11 @@ def _parca_normal(s):
 
 # Bellek yazmayan başlıklarda kartın en yaygın sürümü (ör. "RTX 2060" = 6 GB, "RTX 4060 Ti" = 8 GB).
 # Anahtarlar _parca_normal'den geçmiş adlardır: marka sözcükleri silinir ("Arc A770" -> "a770").
-YAYGIN_BELLEK = {"rtx 2060": 6, "rtx 3050": 8, "rtx 3060": 12, "rtx 4060 ti": 8, "rtx 5060 ti": 16, "gtx 1060": 6,
-                 "gtx 1650": 4, "rx 580": 8, "rx 570": 4, "rx 6500 xt": 4, "rx 7600 xt": 16, "rx 9060 xt": 16,
-                 "a770": 16}
+YAYGIN_BELLEK = {"rtx 2060": 6, "rtx 3050": 8, "rtx 3060": 12, "rtx 3080": 10, "rtx 4060 ti": 8, "rtx 5060 ti": 16,
+                 "gtx 1060": 6, "gtx 1650": 4, "gtx 1050": 2, "gtx 960": 2, "gtx 750 ti": 2, "gtx 780": 3, "gtx 770": 2,
+                 "gtx 760": 2, "gt 730": 2, "gtx 680": 2, "gtx 670": 2, "gtx 660": 2, "rx 580": 8, "rx 570": 4,
+                 "rx 6500 xt": 4, "rx 7600 xt": 16, "rx 9060 xt": 16, "r9 290x": 4, "r9 270x": 2, "hd 7970": 3, "a770": 16}
+_BASKA_PARCA = r"\b(?:rtx|gtx|gt|rx|hd|r[579]|arc|ram|ddr\d|ryzen|core|cpu)\b"
 
 
 class Eslestirici:
@@ -862,8 +915,25 @@ class Eslestirici:
                 return normal(parca), v
         return None
 
-    def gpu_basliktan(self, baslik):
-        """Başlığın herhangi bir yerinde geçen ekran kartı. Konsol videoları (PS5/Xbox) None döner."""
+    @staticmethod
+    def _aciklama_bellegi(aciklama, kart, bellekler):
+        """Açıklamada kartın adıyla aynı satırda yazan bellek ("◾️ Nvidia GeForce GTX 780 3GB") ya da None. bellekler: o
+        kartın var olan sürümleri. Önce özellik satırları, yoksa öteki satırlar; iki farklı değer varsa None. Bağlantı,
+        oynatma listesi ve karşılaştırma satırlarına bakılmaz; araya başka parça ya da "RAM" girerse bellek onundur."""
+        ad = r"[^a-z0-9\n]*".join(map(re.escape, kart.split()))
+        desen = re.compile(rf"(?<![a-z0-9]){ad}(?![a-z0-9])(?!\s*(?:ti|super|xtx|xt|gre)\b)(?:(?!{_BASKA_PARCA}).){{0,40}}?"
+                           r"(?<!\d)(\d{1,2}) ?gb\b(?!\s*(?:of\s*)?(?:ddr|ram|ssd))")
+        satirlar = [_kucuk(x) for x in (aciklama or "").splitlines()
+                    if not re.search(r"http|\bplaylist\b|\bcompared to\b", x, re.I)]
+        for grup in ([x for x in satirlar if OZELLIK_SATIRI.match(x)], [x for x in satirlar if not OZELLIK_SATIRI.match(x)]):
+            bulunan = {int(m) for x in grup for m in desen.findall(x)} & bellekler
+            if bulunan:
+                return bulunan.pop() if len(bulunan) == 1 else None
+        return None
+
+    def gpu_basliktan(self, baslik, aciklama=None):
+        """Başlığın herhangi bir yerinde geçen ekran kartı. Konsol videoları (PS5/Xbox) None döner. Başlıkta bellek
+        yazmıyorsa sürüm açıklamadan (_aciklama_bellegi)."""
         if re.search(r"\b(ps5|ps4|xbox|switch|steam deck)\b", baslik, re.I) and not re.search(
                 r"\b(rtx|gtx|rx|arc)\b", baslik, re.I):
             return None
@@ -887,12 +957,14 @@ class Eslestirici:
                 break
         if not adaylar:
             return None
-        # Bellek sürümü: önce başlığın herhangi bir yerinde yazan bellek ("Are 6GB of VRAM Enough?"),
-        # yoksa o kartın en yaygın sürümü, o da yoksa en büyük bellekli sürüm
+        # Bellek sürümü: önce başlığın herhangi bir yerinde yazan bellek ("Are 6GB of VRAM Enough?"), yoksa açıklamada
+        # kartın yanında yazan, yoksa (masaüstünde) o kartın en yaygın sürümü, o da yoksa en büyük bellekli sürüm
         basliktaki = {int(x) for x in re.findall(r"\b(\d{1,2}) ?gb\b", baslik, re.I)}
+        kart = max(adaylar)[5]
+        yazan = self._aciklama_bellegi(aciklama, kart, {a[3] for a in adaylar if a[5] == kart}) if aciklama else None
         for a in adaylar:
-            yaygin = YAYGIN_BELLEK.get(a[5])
-            a[2] = 2 if a[3] in basliktaki else 1 if yaygin == a[3] else 0
+            yaygin = None if laptop else YAYGIN_BELLEK.get(a[5])
+            a[2] = 3 if a[3] in basliktaki else 2 if a[5] == kart and a[3] == yazan else 1 if yaygin == a[3] else 0
         return max(adaylar)[4]
 
     def oyun_bul(self, ad):
@@ -1225,10 +1297,11 @@ class Gemini:
             "(e.g. TAA, FXAA, SMAA, DLAA, FSR Native AA), the upscaler and its mode if any "
             "(e.g. DLSS Quality, FSR Balanced, or none), whether frame generation is on, and whether DLSS 5 neural rendering is on (write 'DLSS 5' in the label if it is). Then read the FPS from "
             "the performance overlay (MSI Afterburner / RivaTuner) at 5 different moments inside the segment. "
-            + ek_istem + LOW1_ISTEM + "Only report what you can actually read; use null otherwise. Never estimate or guess. "
+            + (ek_istem or OYNANIS_ISTEM) + LOW1_ISTEM
+            + "Only report what you can actually read; use null otherwise. Never estimate or guess. "
             "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
             'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": 30, "son": 200, '
-            '"etiket": "1080p Ultra DLSS Quality FG", "okumalar": [{"t": 75, "fps": 61, "low1": 48}]}]}'
+            '"etiket": "1080p Ultra DLSS Quality FG", "okumalar": [' + self._ornek_okuma(ek_istem) + ']}]}'
         )
         c = self._sor(video_id, istem, modeller=modeller) if modeller else self._sor(video_id, istem)
         self.gonderilen += self.sure
@@ -1252,24 +1325,33 @@ class Gemini:
                             if etiket else None)
         return bolumler
 
+    @staticmethod
+    def _ornek_okuma(ek_istem, etiket=""):
+        """İstemdeki örnek okuma. Kendi okuma kuralı olan kanalda (ek_istem) oynanış ve AVG istenmez."""
+        if ek_istem:
+            return '{"t": 75, ' + etiket + '"fps": 61, "low1": 48}'
+        return ('{"t": 75, "oynanis": true, ' + etiket + '"fps": 61, "avg": 64, "low1": 48}, '
+                '{"t": 95, "oynanis": false, ' + etiket + '"fps": null, "avg": null, "low1": null}')
+
     def oku(self, video_id, bolumler, yalniz_ana=False, modeller=None, ek_istem="", anlar=5, etiket=False):
         """Verilen bölümler (en fazla ISTEK_BASI_BOLUM) TEK istekte gönderilir: her bölüm ayrı bir video kesiti,
-        sırası bölüm numarasıdır. Numaraların 0..n-1 olduğunu çağıran numaralar_tamam ile kontrol eder.
+        sırası bölüm numarasıdır. Numaraların 0..n-1 olduğunu çağıran numaralar_tamam ile kontrol eder. Her anın oynanış
+        olup olmadığı ve ekrandaki AVG de istenir (degerlendir oynanis=True); kanalın kendi kuralı (ek_istem) varsa istenmez.
         etiket: her anda ekrandaki ayar etiketi de okunur (çok oyunlu videolar)."""
         kesitler = [kesit(b) for b in bolumler]
         istem = (
             f"You are given {len(kesitler)} clips from the same PC game benchmark video, in order (clip 0 is the "
             "first). Each clip is one test segment. A performance overlay (MSI Afterburner / RivaTuner) shows the "
             f"current FPS on screen, often also '1% low'. For EACH clip, read the FPS shown in the overlay at {anlar} "
-            "different moments spread across that clip (skip menus and loading screens). " + ek_istem
+            "different moments spread across that clip (skip menus and loading screens). " + (ek_istem or OYNANIS_ISTEM)
             + (ETIKET_ISTEM if etiket else "") + LOW1_ISTEM
             + "Only report numbers you can "
             "actually read; if the overlay is not readable, use null. Never estimate or guess. "
             f"Return exactly one entry per clip, with \"bolum\" numbered 0 to {len(kesitler) - 1} in clip order, "
             "even if nothing is readable in that clip (then give an empty \"okumalar\" list). "
             "If two or more GPUs are shown side by side, set \"birden_fazla_gpu\": true.\n"
-            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": ' + ('[{"t": 75, "genislik": 100, "etiket": "<label or null>", "fps": 61, "low1": 48}]}]}' if etiket else
-               '[{"t": 75, "fps": 61, "low1": 48}]}]}')
+            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": ['
+            + self._ornek_okuma(ek_istem, '"genislik": 100, "etiket": "<label or null>", ' if etiket else "") + ']}]}'
         )
         c = (self._sor(video_id, istem, kesitler=kesitler, yalniz_ana=yalniz_ana, modeller=modeller) if modeller
              else self._sor(video_id, istem, kesitler=kesitler, yalniz_ana=yalniz_ana))
@@ -1362,10 +1444,29 @@ def cevap_coz(r):
 
 
 # ------------------------------------------------------------------ doğrulama
-def degerlendir(okumalar, kirp=False):
+def oynanis_anlari(okumalar):
+    """Oynanış anlarındaki okumalar, zaman sırasıyla. "oynanis" alanı hiç yazılmamışsa oynanış sayılır (kesit menüden
+    sonra başlıyor); false ya da null yazılmışsa sayılmaz."""
+    okumalar = [o for o in okumalar if isinstance(o, dict) and o.get("oynanis", True) is True]
+    zamanli = all(isinstance(o.get("t"), (int, float)) for o in okumalar)
+    return sorted(okumalar, key=lambda o: o["t"]) if zamanli else okumalar
+
+
+def son_avg(okumalar):
+    """Ekrandaki AVG'nin kesitin sonundaki değeri ya da None. Yalnız ilk yarıda okunmuşsa sayılmaz: bölüm başında
+    oturmamış oluyor (GTX 1060 CS2: 301, sonra 253-266)."""
+    son = [o.get("avg") for o in okumalar][len(okumalar) // 2:]
+    return next((round(float(a), 1) for a in reversed(son)
+                 if isinstance(a, (int, float)) and not isinstance(a, bool) and 1 <= a <= 1000), None)
+
+
+def degerlendir(okumalar, kirp=False, oynanis=False):
     """5 (Lite: 7) andaki okumalardan ortanca FPS, yayılım ve durum. kirp: en az 2 * KIRPMA + 3 okuma varsa her
-    uçtan KIRPMA değer atılır (tek bir yanlış okunmuş kare yayılımı bozmasın); "okuma" okunan toplam andır."""
+    uçtan KIRPMA değer atılır (tek bir yanlış okunmuş kare yayılımı bozmasın); "okuma" okunan toplam andır.
+    oynanis: menü anları atılır; ekranda AVG varsa ve ortancayla uyuşuyorsa FPS odur ("avg", ortanca "anlik"te),
+    uyuşmuyorsa "kontrol"; AVG yoksa okumalar AVGSIZ_YAYILIM içinde tutarlı olmalıdır."""
     okumalar = [o for o in okumalar if isinstance(o, dict)]   # bozuk cevap bütün çalıştırmayı durdurmasın
+    okumalar = oynanis_anlari(okumalar) if oynanis else okumalar
     fps =[float(o["fps"]) for o in okumalar if isinstance(o.get("fps"), (int, float)) and 1 <= o["fps"] <= 1000]
     low = [float(o["low1"]) for o in okumalar if isinstance(o.get("low1"), (int, float)) and 1 <= o["low1"] <= 1000]
     if len(fps) < 3:
@@ -1379,20 +1480,42 @@ def degerlendir(okumalar, kirp=False):
     yayilim = (max(fps) - min(fps)) / ort if ort else 9
     d = {"fps": round(ort, 1), "low1": round(statistics.median(low), 1) if len(low) >= 3 else None,
          "okuma": okunan, "yayilim": round(yayilim, 2),
-         "durum": "otomatik" if yayilim <= 0.25 else "kontrol"}
-    sorun = low1_sorunu(d["fps"], d["low1"])
+         "durum": "otomatik" if yayilim <= (AVGSIZ_YAYILIM if oynanis else 0.25) else "kontrol"}
+    if not oynanis:
+        sorun = low1_sorunu(d["fps"], d["low1"])
+    else:
+        avg = son_avg(okumalar)
+        sorun = low1_sorunu(d["fps"], d["low1"], avg or d["fps"])
+        d["yontem"] = OKUMA_YONTEMI
+        if avg:
+            uyusuyor = abs(avg - ort) <= AVG_FARK * avg
+            d.update(avg=avg, durum="otomatik" if uyusuyor else "kontrol")
+            if uyusuyor:
+                d.update(fps=avg, anlik=round(ort, 1))
+            else:
+                not_ekle(d, f"ekrandaki AVG {avg:g}, anlık okumalar {ort:g}")
     if sorun:
-        d["low1"], d["not"] = None, sorun
+        d["low1"] = None
+        not_ekle(d, sorun)
     return d
 
 
-def low1_sorunu(fps, low1):
-    """low1 FPS'ten büyükse ya da FPS'in LOW1_ALT_ORAN'ından küçükse (ör. 0.1% low okunmuş) neden; değilse None."""
+def low1_sorunu(fps, low1, avg=None):
+    """low1 FPS'ten büyükse, FPS'in LOW1_ALT_ORAN'ından küçükse (ör. 0.1% low okunmuş) ya da avg verilmişse ona çok
+    yakınsa (LOW1_UST_ORAN; ör. AVG satırı okunmuş) neden; değilse None."""
     if low1 is None or not fps:
         return None
-    if low1 > fps or low1 < fps * LOW1_ALT_ORAN:
-        return f"low1 şüpheli ({low1:g}, FPS {fps:g}), kaydedilmedi"
+    if low1 > fps or low1 < fps * LOW1_ALT_ORAN or (avg and low1 >= avg * LOW1_UST_ORAN):
+        return f"low1 şüpheli ({low1:g}, FPS {avg or fps:g}), kaydedilmedi"
     return None
+
+
+def okuma_yaz(k, d):
+    """Kaydın değerlerini yeni okumanınkiyle (degerlendir) değiştirir."""
+    for a in ("avg", "anlik", "yontem"):
+        k.pop(a, None)
+    k.update({a: d.get(a) for a in ("fps", "low1", "okuma", "yayilim", "durum")},
+             **{a: d[a] for a in ("avg", "anlik", "yontem") if a in d})
 
 
 SIRA = {"dusuk": 0, "orta": 1, "yuksek": 2, "ultra": 3}
@@ -1418,7 +1541,7 @@ def kismi_kilit_isaretle(kayitlar):
         if k.get("tur") == "cpu" or not isinstance(k.get("fps"), (int, float)):
             continue
         gruplar.setdefault((k["video"], k.get("oyun_id"), k.get("cozunurluk"), k.get("olcekleme"), k.get("fg"),
-                            k.get("dlss5", False)), []).append(k)
+                            k.get("dlss5", False), k.get("performans_modu", False)), []).append(k)
     for g in gruplar.values():
         for kilit in KILIT_DEGERLERI:
             yakin = [k for k in g if abs(k["fps"] - kilit) <= KILIT_YAKINLIK]
@@ -1437,7 +1560,8 @@ def sira_kontrol(kayitlar):
     for k in kayitlar:
         if k.get("tur") == "cpu":
             continue
-        gruplar.setdefault((k["video"], k.get("oyun_id"), k["cozunurluk"], k["olcekleme"], k["fg"], k.get("dlss5", False)), []).append(k)
+        gruplar.setdefault((k["video"], k.get("oyun_id"), k["cozunurluk"], k["olcekleme"], k["fg"], k.get("dlss5", False),
+                            k.get("performans_modu", False)), []).append(k)
     for g in gruplar.values():
         g.sort(key=lambda k: SIRA[k["ayar"]])
         for a, b in zip(g, g[1:]):
@@ -1464,7 +1588,7 @@ def tekillestir(kayitlar):
                  k["olcekleme"], k.get("olcekleyici"), k["fg"], k["rt"], k.get("dlss5", False))
         else:
             a = (k["video"], k.get("oyun_id"), k["cozunurluk"], k["ayar"], k["olcekleme"], k.get("olcekleyici"),
-                 k["fg"], k["rt"], k.get("dlss5", False))
+                 k["fg"], k["rt"], k.get("dlss5", False), k.get("performans_modu", False))
         if a not in en or sira(k) < sira(en[a]):
             en[a] = k
     return sorted(en.values(), key=lambda k: (k["video"], k["bas"], k.get("cpu") or ""))
@@ -1780,7 +1904,7 @@ def video_plani(v, kanal_id, esl, olculen):
     vid, sn = v["id"], v["snippet"]
     sure = sure_saniye(v["contentDetails"]["duration"])
     aciklama = sn.get("description")
-    gpu, oyun_id = esl.gpu_basliktan(sn["title"]), esl.oyun_basliktan(sn["title"], sn.get("publishedAt"))
+    gpu, oyun_id = esl.gpu_basliktan(sn["title"], aciklama), esl.oyun_basliktan(sn["title"], sn.get("publishedAt"))
     cpu_ham, ram = sistem_bilgisi(aciklama)
     if cpu_ham:
         cpu = esl.cpu_bul(cpu_ham)   # yazıyor ama tanınmıyorsa boş kalır: yanlış işlemci yazılmasın
@@ -1790,6 +1914,9 @@ def video_plani(v, kanal_id, esl, olculen):
     lap = KANAL_LAPTOP.get(kanal_id)
     minecraft = oyun_id in MINECRAFT_JAVA
     tum = bolumleri_ayir(aciklama, sure, 1080 if lap and FHD_NOTU.search(aciklama or "") else None, minecraft)
+    if kanal_id in KANAL_ISTEM:       # kendi okuma kuralı: kesiti de eskisi gibi
+        for b in tum:
+            b["menusuz"] = True
     if minecraft:
         for b in tum:
             b["oyun_id"] = minecraft_sayfasi(oyun_id, b)
@@ -1951,12 +2078,12 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
                     key=lambda k: k.get("tarih") or "", reverse=True):
         bekleyen.setdefault(k["video"], []).append(k)
     for vid, kayitlar in bekleyen.items():
-        kesitler = sorted({tuple(k["kesit"]) for k in kayitlar})
+        kesitler = sorted({kayit_kesiti(k) for k in kayitlar})
         for i in range(0, len(kesitler), ISTEK_BASI_BOLUM):
             if sayac.get("istek", 0) >= en_fazla:
                 return
             grup = kesitler[i:i + ISTEK_BASI_BOLUM]
-            bolumler = [{"bas": b - 5, "son": s_} for b, s_ in grup]
+            bolumler = [{"kesit": ks} for ks in grup]
             once = gem.istek
             try:
                 kanal_ = kayitlar[0].get("kanal")
@@ -1965,7 +2092,8 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
                 okunan = {}
                 if numaralar_tamam(cevap, len(grup)):
                     for b_cevap in cevap["bolumler"]:
-                        okunan[grup[_bolum_no(b_cevap["bolum"])]] = degerlendir(b_cevap.get("okumalar") or [])
+                        okunan[grup[_bolum_no(b_cevap["bolum"])]] = degerlendir(b_cevap.get("okumalar") or [],
+                                                                               oynanis=kanal_ not in KANAL_ISTEM)
             except LimitDoldu as e:
                 sayac["istek"] = sayac.get("istek", 0) + gem.istek - once
                 sayac["limit"] = str(e)
@@ -1976,8 +2104,8 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
             except Exception:  # noqa: BLE001  bozuk cevap: okunamamış sayılır
                 okunan = {}
             sayac["istek"] = sayac.get("istek", 0) + gem.istek - once
-            for k in kayitlar:
-                ks = tuple(k["kesit"])
+            for k in [k for k in kayitlar if k.get("kesit")]:
+                ks = kayit_kesiti(k)
                 if ks not in grup:
                     continue
                 d = okunan.get(ks)
@@ -2030,7 +2158,8 @@ def yeniden_okunacaklar(olcumler):
     sirali = sorted(sorted(olcumler, key=lambda k: k.get("tarih") or "", reverse=True), key=lambda k: id(k) not in yalniz)
     return [k for k in sirali
             if (k.get("model") == OKUYUCU_MODEL or id(k) in yalniz) and k.get("durum") == "kontrol" and k.get("tur") != "cpu"
-            and not k.get("onaysiz") and not k.get("deneme") and k.get("ornek") != "tutmadi" and "birden fazla kart" not in (k.get("not") or "") and not yanlis_oyun_mu(k)
+            and not k.get("onaysiz") and not k.get("deneme") and not k.get("performans_modu")
+            and k.get("ornek") != "tutmadi" and "birden fazla kart" not in (k.get("not") or "") and not yanlis_oyun_mu(k)
             and k.get("yeniden") != "tuttu" and k.get("yeniden_deneme", 0) < YENIDEN_EN_FAZLA_DENEME]
 
 
@@ -2067,7 +2196,8 @@ def cakisma_yeniden_okunacaklar(olcumler, kanal_id):
 def cakisma_uygula(k, d, model):
     """Çakışma okumasının değeri kontrol modelininkiyle değiştirilir (Lite'ın değeri onceki_lite_fps'te kalır)."""
     k["onceki_lite_fps"] = k["fps"]
-    k.update({a: d.get(a) for a in ("fps", "low1", "okuma", "yayilim", "durum")}, model=model)
+    okuma_yaz(k, d)
+    k["model"] = model
     for a in ("kesit", "ornek", "yeniden", "yeniden_deneme"):
         k.pop(a, None)
     return "tuttu"
@@ -2094,12 +2224,12 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None,
                 bas = {b["bas"]: b for b in bolumleri_ayir(v["snippet"].get("description"), sure)}
                 for k in bekleyen.get(v["id"], []):
                     if not k.get("kesit") and k["bas"] in bas:
-                        k["kesit"] = list(kesit(bas[k["bas"]]))
+                        k["kesit"] = list(kesit({**bas[k["bas"]], "menusuz": k.get("kanal") in KANAL_ISTEM}))
                     elif not k.get("kesit") and id(k) in yalniz and k["bas"] + EN_KISA_BOLUM <= sure:
                         k["kesit"] = [k["bas"] + 5, k["bas"] + EN_KISA_BOLUM]
     for vid, kayitlar in bekleyen.items():
         kayitlar = [k for k in kayitlar if k.get("kesit")]
-        kesitler = sorted({tuple(k["kesit"]) for k in kayitlar})
+        kesitler = sorted({kayit_kesiti(k) for k in kayitlar})
         for i in range(0, len(kesitler), ISTEK_BASI_BOLUM):
             if sayac.get("istek", 0) >= en_fazla:
                 return degisen
@@ -2107,13 +2237,14 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None,
             kanal_ = kayitlar[0].get("kanal")
             once = gem.istek
             try:
-                cevap = gem.oku(vid, [{"bas": b - 5, "son": s_} for b, s_ in grup],
+                cevap = gem.oku(vid, [{"kesit": ks} for ks in grup],
                                 modeller=sorted(gem.kontrolcular, key=lambda m: m == kayitlar[0].get("model")),
                                 **({"ek_istem": KANAL_ISTEM[kanal_]} if kanal_ in KANAL_ISTEM else {}))
                 okunan = {}
                 if numaralar_tamam(cevap, len(grup)):
                     for bc in cevap["bolumler"]:
-                        okunan[grup[_bolum_no(bc["bolum"])]] = degerlendir(bc.get("okumalar") or [])
+                        okunan[grup[_bolum_no(bc["bolum"])]] = degerlendir(bc.get("okumalar") or [],
+                                                                          oynanis=kanal_ not in KANAL_ISTEM)
             except (LimitDoldu, GeciciHata) as e:
                 sayac["istek"] = sayac.get("istek", 0) + gem.istek - once
                 if isinstance(e, LimitDoldu):
@@ -2122,8 +2253,8 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None,
             except Exception:  # noqa: BLE001
                 okunan = {}
             sayac["istek"] = sayac.get("istek", 0) + gem.istek - once
-            for k in kayitlar:
-                ks = tuple(k["kesit"])
+            for k in [k for k in kayitlar if k.get("kesit")]:
+                ks = kayit_kesiti(k)
                 if ks not in grup:
                     continue
                 d = okunan.get(ks)
@@ -2134,6 +2265,82 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None,
                 else:
                     k["yeniden_deneme"] = k.get("yeniden_deneme", 0) + 1
                     sayac["okunamadi"] = sayac.get("okunamadi", 0) + 1
+    return degisen
+
+
+def kontrol_sirasi(olcumler, sira):
+    """Referans kanalın (zWORMz) eski yöntemle okunmuş "kontrol" kayıtları, popüler oyundan başlayarak (sira: {oyun:
+    popülerlik}). Oyunu ya da kartı belirsiz, FPS kilidine takılı ve deneme kayıtları ile hakkı bitenler hariç."""
+    uygun = [k for k in olcumler
+             if k.get("durum") == "kontrol" and k.get("kanal") == TK.REFERANS_KANAL and k.get("yontem") != OKUMA_YONTEMI
+             and kabul_edilen({**k, "durum": "otomatik"}, {TK.REFERANS_KANAL}) and kalibrasyona_yarar(k)
+             and not k.get("deneme") and not k.get("onaysiz") and not k.get("sinirli") and not yanlis_oyun_mu(k)
+             and "birden fazla kart" not in (k.get("not") or "") and k.get("yontem_deneme", 0) < YENIDEN_EN_FAZLA_DENEME]
+    return sorted(uygun, key=lambda k: (sira.get(k["oyun_id"], 10 ** 9), k["video"], k["bas"]))
+
+
+def kontrol_yeniden_oku(gem, olcumler, sayac, saniye, yt, sira, bugun=None):
+    """kontrol_sirasi'ndaki kayıtları okuyucu modelle yeni yöntemle (menüden sonraki kesit, AVG) baştan okur; yeni okuma
+    eskisinin yerine geçer, eski değer "onceki_fps"te kalır. Toplam video süresi saniye'yi aşmaz. Kesit açıklamadaki
+    bölüm sınırlarından, bölüm listesi yoksa saklanan kesitten. sayac: {"okunan", "otomatik", "okunamadi", "limit"}.
+    Dönüş: değişen kayıtların videoları."""
+    degisen, bekleyen = set(), {}
+    for k in kontrol_sirasi(olcumler, sira):
+        bekleyen.setdefault(k["video"], []).append(k)
+    ids, sinirlar = list(bekleyen), {}
+    for i in range(0, len(ids), 50):
+        if saniye < EN_AZ_KESIT:
+            return degisen
+        for v in yt.detaylar(ids[i:i + 50]):
+            sinirlar[v["id"]] = {b["bas"]: b for b in bolumleri_ayir(v["snippet"].get("description"),
+                                                                    sure_saniye(v["contentDetails"]["duration"]))}
+        for vid in ids[i:i + 50]:
+            aday = []
+            for k in bekleyen[vid] if vid in sinirlar else []:       # silinmiş video okunamaz
+                b = sinirlar[vid].get(k["bas"])
+                if b or k.get("kesit"):
+                    aday.append((k, kesit(b) if b else kayit_kesiti(k)))
+            for j in range(0, len(aday), ISTEK_BASI_BOLUM):
+                grup = aday[j:j + ISTEK_BASI_BOLUM]
+                sure = sum(s_ - b for _, (b, s_) in grup)
+                if sure > saniye:
+                    return degisen
+                try:
+                    cevap = gem.oku(vid, [{"kesit": ks} for _, ks in grup], anlar=LITE_AN_SAYISI)
+                except LimitDoldu as e:
+                    sayac["limit"] = str(e)
+                    return degisen
+                except GeciciHata:
+                    return degisen
+                except Exception:  # noqa: BLE001  bozuk cevap: okunamamış sayılır
+                    cevap = {"bolumler": []}
+                saniye -= sure
+                okunan = {}
+                if numaralar_tamam(cevap, len(grup)):
+                    okunan = {_bolum_no(bc["bolum"]): degerlendir(bc.get("okumalar") or [], kirp=True, oynanis=True)
+                              for bc in cevap["bolumler"]}
+                for n, (k, ks) in enumerate(grup):
+                    d = okunan.get(n)
+                    if not d:
+                        k["yontem_deneme"] = k.get("yontem_deneme", 0) + 1
+                        sayac["okunamadi"] = sayac.get("okunamadi", 0) + 1
+                        continue
+                    for a in [a for a in k if a in ("not", "kesit", "yontem_deneme") or a.startswith(("ornek", "yeniden", "dogrulama"))]:
+                        k.pop(a)
+                    k["onceki_fps"] = k["fps"]
+                    okuma_yaz(k, d)
+                    k.update(model=gem.son_model or gem.model, tarih=bugun or datetime.date.today().isoformat())
+                    if d.get("not"):
+                        k["not"] = d["not"]
+                    if cevap.get("birden_fazla_gpu"):
+                        k["durum"] = "kontrol"
+                        not_ekle(k, "ekranda birden fazla kart")
+                    ornek_isaretle(k, gem, ks)
+                    if k["durum"] == "kontrol":
+                        k["kesit"] = list(ks)
+                    degisen.add(vid)
+                    sayac["okunan"] = sayac.get("okunan", 0) + 1
+                    sayac["otomatik"] = sayac.get("otomatik", 0) + (k["durum"] == "otomatik")
     return degisen
 
 
@@ -2174,7 +2381,8 @@ def kabul_edilen(k, onayli):
     otomatik/onaylı, 1080p, GPU ölçümü."""
     return (k.get("kanal") in onayli and k.get("tur") != "cpu" and k.get("durum") in ("otomatik", "onayli")
             and (k.get("kanal") not in KANAL_MODELLER or k.get("model") in KANAL_MODELLER[k.get("kanal")])
-            and k.get("cozunurluk") == 1080 and k.get("oyun_id") is not None and k.get("gpu") and k.get("ayar"))
+            and k.get("cozunurluk") == 1080 and k.get("oyun_id") is not None and k.get("gpu") and k.get("ayar")
+            and not k.get("performans_modu"))
 
 
 def uclu(k):
@@ -2371,7 +2579,7 @@ def dogrulama_uygula(k, d, model):
             k["durum"] = "kontrol"
         return "dogrulandi"
     hafif_fps = k["fps"]
-    k.update({a: d.get(a) for a in ("fps", "low1", "okuma", "yayilim", "durum")})
+    okuma_yaz(k, d)
     k.update(dogrulama="uyusmadi", model=model, hafif_fps=hafif_fps)
     k.pop("dogrulayan", None)
     if d.get("not"):
@@ -2393,11 +2601,10 @@ def dogrula(gem, olcumler, sayac):
     for vid, kayitlar in dogrulama_bekleyenler(olcumler).items():
         cpu = [k for k in kayitlar if k.get("tur") == "cpu"]
         cpular = sorted({k["cpu"] for k in olcumler if k.get("tur") == "cpu" and k["video"] == vid and k.get("cpu")})
-        kesitler = sorted({tuple(k["kesit"]) for k in kayitlar})
+        kesitler = sorted({kayit_kesiti(k) for k in kayitlar})
         for i in range(0, len(kesitler), ISTEK_BASI_BOLUM):
             grup = kesitler[i:i + ISTEK_BASI_BOLUM]
-            # kesit(b) = (bas + 5, son): aynı kesit yeniden gönderilsin diye bölüm sınırları geri kurulur
-            bolumler = [{"bas": b - 5, "son": s_} for b, s_ in grup]
+            bolumler = [{"kesit": ks} for ks in grup]
             try:
                 ek = {"modeller": kontrolcular} if kontrolcular else {}
                 if kayitlar[0].get("kanal") in KANAL_ISTEM and not cpu:
@@ -2415,7 +2622,8 @@ def dogrula(gem, olcumler, sayac):
                                 if isinstance(pnl, dict):
                                     okunan[(ks, str(pnl.get("cpu") or "").lower())] = degerlendir(pnl.get("okumalar") or [])
                         else:
-                            okunan[(ks, None)] = degerlendir(b_cevap.get("okumalar") or [])
+                            okunan[(ks, None)] = degerlendir(b_cevap.get("okumalar") or [],
+                                                             oynanis=kayitlar[0].get("kanal") not in KANAL_ISTEM)
             except GeciciHata:
                 return degisen          # ana model müsait değil: sonraki pencerede
             except LimitDoldu as e:
@@ -2423,8 +2631,8 @@ def dogrula(gem, olcumler, sayac):
                 return degisen
             except Exception:  # noqa: BLE001  bozuk cevap: bölümler okunamamış sayılır
                 okunan = {}
-            for k in kayitlar:
-                ks = tuple(k["kesit"])
+            for k in [k for k in kayitlar if k.get("kesit")]:
+                ks = kayit_kesiti(k)
                 if ks not in grup:
                     continue
                 d = okunan.get((ks, k["cpu"].lower() if k.get("tur") == "cpu" else None))
@@ -2451,6 +2659,7 @@ def video_oku(gem, p, kanal_id, bugun):
     cok_gpu = False
     # Lite okuyucuyla okunan gruplar: 7 an, kırpılmış ortanca (bölüm listesi verilmişse)
     lite = not p.get("modeller") and gem.model == OKUYUCU_MODEL
+    oynanis = kanal_id not in KANAL_ISTEM       # menü anları ve AVG; kendi okuma kuralı olan kanalda istenmez
     for grup in p["gruplar"]:
         try:
             if grup is None:
@@ -2492,13 +2701,13 @@ def video_oku(gem, p, kanal_id, bugun):
                 continue
             okumalar, etiket = b_cevap.get("okumalar") or [], None
             if b.get("etiket_oku"):
-                alanlar, okumalar, etiket = etiketli_okuma(okumalar, b.get("ad_ayar"), b["ad_ham"])
+                alanlar, okumalar, etiket = etiketli_okuma(oynanis_anlari(okumalar), b.get("ad_ayar"), b["ad_ham"])
                 if not alanlar:
                     s["bakilan"][b["bas"]] = etiket
                     s["satirlar"].append(f"| {b['ad_ham']} | {etiket} | | | |")
                     continue
                 b = {**b, **alanlar}
-            d = degerlendir(okumalar, kirp=lite and grup is not None)
+            d = degerlendir(okumalar, kirp=lite and grup is not None, oynanis=oynanis)
             if p.get("cok_oyunlu"):
                 s["bakilan"][b["bas"]] = OKUNDU if d else "FPS okunamadı"
             if not d:
@@ -2589,7 +2798,7 @@ def cpu_video_plani(v, kanal_id, esl, olculen_cpu):
     gpu = esl.gpu_aciklamadan(aciklama)
     _, ram = sistem_bilgisi(aciklama)
     tum = bolum_satirlari(aciklama)
-    uygun = cpu_bolumleri_ayir(aciklama, sure, esl, baslik, sn.get("publishedAt"), gpu)
+    uygun = [{**b, "menusuz": True} for b in cpu_bolumleri_ayir(aciklama, sure, esl, baslik, sn.get("publishedAt"), gpu)]
     p = {"vid": vid, "baslik": baslik, "sure": sure, "tur": "cpu", "cpular": cpular, "gpu": gpu,
          "oyun_id": None, "cpu": None, "cpu_ham": None, "ram": ram, "tum": tum, "uygun": uygun,
          "gruplar": [], "tahmini": 0, "neden": "", "teknik": set()}
@@ -3109,6 +3318,15 @@ def calistir(adet=3, sure_dk=None):
             rapor += gta5_surum_satirlari(s) + [""]
         except Exception as e:  # noqa: BLE001 - yukarıdaki gibi: okuma sürer, sonraki çalıştırmada denenir
             rapor += [f"- GTA V sürüm ayrımı yapılamadı ({type(e).__name__})", ""]
+    if isinstance(ayar, dict) and not ayar.get("kart_surumu_duzeltme"):
+        try:
+            s = kart_surumu_duzelt(olcumler, yt, esl)
+            _yaz(OLCUMLER, olcumler)
+            ayar["kart_surumu_duzeltme"] = bugun
+            _yaz(AYAR_DOSYA, ayar)
+            rapor += kart_surumu_satirlari(s) + [""]
+        except Exception as e:  # noqa: BLE001 - yukarıdaki gibi: okuma sürer, sonraki çalıştırmada denenir
+            rapor += [f"- Kart sürümü düzeltmesi yapılamadı ({type(e).__name__})", ""]
     try:
         # İşlemcisi boş eski ölçümler düzeltilmiş eşleştirmeyle yeniden işlenir (kalibrasyona girebilsinler)
         cpu_satiri = cpu_tamamla_satiri(cpu_tamamla(olcumler, esl, yt))
@@ -3502,6 +3720,22 @@ def calistir(adet=3, sure_dk=None):
         butce["saniye"] += gem.gonderilen - once
         butce["istek"] += ornek["istek"]
         butce["ornek_istek"] += ornek["istek"]
+    # 0c) zWORMz'un eski yöntemle okunmuş "kontrol" kayıtları yeni yöntemle baştan okunur (ayar.json "kontrol_yeniden"),
+    #     popüler oyundan başlayarak, günlük payı kadar
+    kontrol_yeniden = {"okunan": 0, "otomatik": 0, "okunamadi": 0}
+    kontrol_acik = isinstance(ayar, dict) and ayar.get("kontrol_yeniden") is True
+    if kontrol_acik and not durum["dur"] and TK.REFERANS_KANAL not in lite_kapali:
+        once, once_istek, harcanan = gem.gonderilen, gem.istek, butce.get("kontrol_yeniden_saniye", 0)
+        for vid in kontrol_yeniden_oku(gem, istek_olcumleri, kontrol_yeniden, min(
+                KONTROL_YENIDEN_SANIYE - harcanan, GUNLUK_VIDEO_SANIYE - butce["saniye"]), yt, oyun_sira, bugun):
+            sira_kontrol([k for k in olcumler if k["video"] == vid])
+        butce["kontrol_yeniden_saniye"] = harcanan + gem.gonderilen - once
+        butce["saniye"] += gem.gonderilen - once
+        butce["istek"] += gem.istek - once_istek
+        if kontrol_yeniden.get("limit"):
+            rapor.append(f"- Eski kontrol kayıtları okunurken Gemini sınırı doldu: `{kontrol_yeniden['limit']}`")
+            durum["dur"] = True
+        sayim_yenile()
     # 1) Önceki pencerede geçici hata (503) alan videolar önce
     oncelik = [v for v, h in hatalar.items() if h.get("gecici") and v not in islenen and v not in kalici]
     for i in range(0, len(oncelik), 50):
@@ -3778,7 +4012,8 @@ def calistir(adet=3, sure_dk=None):
     # Kanal doğrulaması: referans dışı kanallar zWORMz ile çapraz kontrol edilene kadar "kontrol" (k'ya girmez)
     kanallar = TK.kanal_durumlarini_kaydet(OLCUMLER, AYAR_DOSYA, adlar=KANALLAR)
     # doğrulama durum değiştirdiyse de Günlük güncelleme çalışsın (k yeniden hesaplanır)
-    cikti_yaz(yeni_olcum=kaydedilen + dogrulama["dogrulandi"] + dogrulama["uyusmadi"], yeni_istek=len(yeni_istek))
+    cikti_yaz(yeni_olcum=kaydedilen + dogrulama["dogrulandi"] + dogrulama["uyusmadi"] + kontrol_yeniden["okunan"],
+              yeni_istek=len(yeni_istek))
     if atlanan:
         rapor += ["", f"Atlanan video: {len(atlanan)}" + (" (ilk 20'si)" if len(atlanan) > 20 else "")] + atlanan[:20]
     if yeni_istek:
@@ -3821,6 +4056,10 @@ def calistir(adet=3, sure_dk=None):
               "", f"Lite 'kontrol' okumalarının yeniden okunması (kalan 3.8 Flash + Hydrogen bütçesi, {yeniden_hak} istek): "
                   f"{yeniden['istek']} istek, otomatiğe geçen {yeniden['tuttu']}, tutmayan {yeniden['tutmadi']}, "
                   f"okunamayan {yeniden['okunamadi']} · bekleyen {len(yeniden_okunacaklar([k for k in olcumler if k.get('kanal') not in durdurulan]))}",
+              *(["", f"zWORMz'un eski 'kontrol' kayıtları: yeni yöntemle yeniden okunan {kontrol_yeniden['okunan']} (otomatiğe "
+                     f"geçen {kontrol_yeniden['otomatik']}), okunamayan {kontrol_yeniden['okunamadi']} · sırada "
+                     f"{len(kontrol_sirasi(olcumler, oyun_sira))} · bugün {butce.get('kontrol_yeniden_saniye', 0) // 60}/"
+                     f"{KONTROL_YENIDEN_SANIYE // 60} dk"] if kontrol_acik else []),
               "", f"503 nedeniyle atlanan video: {butce.get('atlanan_503', 0)} (bugün)",
               "", "Modellere giden istek (bugün, her deneme dahil): " + model_sayac_satiri(butce), ""]
     rapor += kart_satirlari(kart_depo, kart_video, butce, kart_bulunamayan, puan_onerileri(
@@ -4039,6 +4278,53 @@ def gta5_surum_satirlari(s):
             + f"), {len(s['enhanced'])} ölçüm Enhanced'da kaldı, {len(s['belirsiz'])} ölçümün sürümü belirsiz "
             f"(YouTube kota: {s['kota']} birim)"] + \
            [f"  - belirsiz: {k['video']}@{k.get('bas')} ({k.get('gpu')}, {k.get('ayar')})" for k in s["belirsiz"]]
+
+
+def kart_surumu_duzelt(olcumler, yt, esl):
+    """Eski kayıtlarda iki eşleştirme hatasını düzeltir (yerinde; ayar.json "kart_surumu_duzeltme" ile bir kez çalışır):
+    - Kart: başlıkta bellek yazmayan kartın yanlış sürümü ("GTX 780" -> 6GB) açıklamadakiyle, yoksa en yaygın sürümle
+      değişir (gpu_basliktan). Yalnız aynı kartın bellek sürümü değişir.
+    - Performance Mode: bölüm adında yazan kayıt "performans_modu" ile işaretlenir, "kontrol" olur (öğrenmeye girmez).
+    CPU, çok oyunlu ve kendi kart tablosu olan kanalın kayıtlarına bakılmaz. Başlık ve açıklama yalnız bellekte kalır.
+    Dönüş: {"kart": [(ölçüm, eski kart)], "performans": [ölçüm], "kota": birim}."""
+    birim, bilgi = yt.birim, {}
+    kayitlar = [k for k in olcumler if k.get("tur") != "cpu" and not k.get("cok_oyunlu") and k.get("kanal") not in KANAL_LAPTOP]
+    ids = sorted({k["video"] for k in kayitlar})
+    for i in range(0, len(ids), 50):
+        for v in yt.detaylar(ids[i:i + 50]):
+            aciklama = v["snippet"].get("description")
+            bilgi[v["id"]] = (esl.gpu_basliktan(v["snippet"].get("title") or "", aciklama),
+                              {bas for bas, ad in bolum_satirlari(aciklama) if (bolum_etiketi(ad) or {}).get("performans_modu")})
+    if 2 * len(bilgi) < len(ids):
+        raise RuntimeError("videoların çoğunun bilgisi alınamadı")
+
+    def taban(kart):
+        return re.sub(r" \d+ ?GB$", "", kart or "")
+    s = {"kart": [], "performans": []}
+    for k in kayitlar:
+        kart, performans = bilgi.get(k["video"], (None, ()))
+        if kart and kart != k.get("gpu") and taban(kart) == taban(k.get("gpu")):
+            s["kart"].append((k, k["gpu"]))
+            k["gpu"] = kart
+        if k.get("bas") in performans and not k.get("performans_modu"):
+            k["performans_modu"] = True
+            k["durum"] = "kontrol"
+            for a in ("ornek", "dogrulama", "kesit"):
+                if a == "kesit" or k.get(a) == "bekliyor":
+                    k.pop(a, None)
+            s["performans"].append(k)
+    return {**s, "kota": yt.birim - birim}
+
+
+def kart_surumu_satirlari(s):
+    """kart_surumu_duzelt sonucunun rapor satırları."""
+    sayi = {}
+    for k, eski in s["kart"]:
+        sayi[eski, k["gpu"]] = sayi.get((eski, k["gpu"]), 0) + 1
+    return [f"- Kart sürümü: {len(s['kart'])} ölçümün kartı düzeltildi, {len(s['performans'])} ölçüm Performance Mode "
+            f"olarak ayrıldı (YouTube kota: {s['kota']} birim)"] + \
+           [f"  - {eski} -> {yeni}: {n} ölçüm" for (eski, yeni), n in sorted(sayi.items())] + \
+           [f"  - Performance Mode: {k['video']}@{k.get('bas')} ({k.get('gpu')})" for k in s["performans"]]
 
 
 def oyun_ram_duzelt(olcumler, yt, esl):

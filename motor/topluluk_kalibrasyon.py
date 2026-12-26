@@ -458,7 +458,7 @@ def _cakisma_anahtari(k):
             or not k.get("gpu") or not k.get("ayar")):
         return None
     return (k["oyun_id"], k["gpu"], k["ayar"], k.get("cozunurluk"), k.get("olcekleme"), bool(k.get("fg")),
-            bool(k.get("rt")), bool(k.get("dlss5")))
+            bool(k.get("rt")), bool(k.get("dlss5")), bool(k.get("performans_modu")))
 
 
 def _medyan(v):
@@ -570,7 +570,7 @@ def topluluk_farklari(olcumler, kanal, topluluk, en_az=LAPTOP_EN_AZ_CIHAZ):
     for k in olcumler:
         if (k.get("kanal") != kanal or k.get("tur") == "cpu" or not _cakisma_anahtari(k)
                 or k.get("cozunurluk") != 1080 or k.get("olcekleme") != "kapali" or k.get("fg") or k.get("rt")
-                or k.get("dlss5")):
+                or k.get("dlss5") or k.get("performans_modu")):
             continue
         fpsler.setdefault((k["oyun_id"], k["gpu"], k["ayar"]), []).append(float(k["fps"]))
     return [(a[0], abs(_medyan(v) - tp[a]) / tp[a]) for a, v in sorted(fpsler.items(), key=str) if a in tp]
@@ -671,7 +671,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
         model_uygun = (k.get("kanal") not in KANAL_IZINLI_MODELLER
                        or k.get("model") in KANAL_IZINLI_MODELLER[k.get("kanal")])
         cpu_disinda_uygun = (kat and k.get("kanal") in dogru and model_uygun and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
-                and not k.get("rt") and not k.get("dlss5") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
+                and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("ayar") in AYAR)
         if cpu_disinda_uygun and k.get("cpu"):
             gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],
