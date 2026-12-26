@@ -8120,5 +8120,167 @@
   "pop": 11.265,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3844970,
+  "ad": "Burglin' Gnomes",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "10 Jun, 2026",
+  "yakinda": false,
+  "inceleme": 6484,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3844970/d6127e4eabda23e1d1c727a1875e6b6cb0e634ae/header.jpg?t=1796336935",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-9400F\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 1650\nStorage: 7 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-9400F",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1650",
+     "depolama": "7 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i7-9700K\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1070\nNetwork: Broadband Internet connection\nStorage: 7 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i7-9700K",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1070",
+     "depolama": "7 GB available space"
+    }
+   }
+  },
+  "pop": 12.834,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3564740,
+  "ad": "Where Winds Meet",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Massively Multiplayer",
+   "Racing",
+   "RPG",
+   "Simulation",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "14 Nov, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3564740/8c2b5357b196ca9ed9674cbbcaf8129a1e0bba74/header_alt_assets_11.jpg?t=1798207842",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64bit\nProcessor: Core i7-7700K / Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: GTX 1060(6GB) / RX 480(8GB)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 130 GB available space\nAdditional Notes: We recommend you install the game on SSD drive for better experience.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64bit",
+     "islemci": "Core i7-7700K / Ryzen 5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GTX 1060(6GB) / RX 480(8GB)",
+     "directx": "Version 12",
+     "depolama": "130 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64bit\nProcessor: Core i7-10700 / Ryzen 7 3700X\nMemory: 32 GB RAM\nGraphics: RTX 2070 SUPER / RX 6700 XT / ARC A750\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 200 GB available space\nAdditional Notes: We recommend you install the game on SSD drive for better experience.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64bit",
+     "islemci": "Core i7-10700 / Ryzen 7 3700X",
+     "ram": "32 GB RAM",
+     "ekran_karti": "RTX 2070 SUPER / RX 6700 XT / ARC A750",
+     "directx": "Version 12",
+     "depolama": "200 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 395200,
+  "ad": "Ben and Ed",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "8 Dec, 2015",
+  "yakinda": false,
+  "inceleme": 4716,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/395200/header.jpg?t=1691427922",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Window 7/8 32-bit\nProcessor: Quad-core Intel or AMD, 2,0 GHz or faster\nMemory: 4 GB RAM\nGraphics: DirectX 10 compatible graphics card\nDirectX: Version 10\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Window 7/8 32-bit",
+     "islemci": "Quad-core Intel or AMD, 2,0 GHz or faster",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DirectX 10 compatible graphics card",
+     "directx": "Version 10",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Window 7/8 64-bit\nProcessor: Quad-core Intel or AMD, 2,5 GHz or faster\nMemory: 8 GB RAM\nGraphics: DirectX 11 compatible graphics card\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Window 7/8 64-bit",
+     "islemci": "Quad-core Intel or AMD, 2,5 GHz or faster",
+     "ram": "8 GB RAM",
+     "ekran_karti": "DirectX 11 compatible graphics card",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 12.419,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 871540,
+  "ad": "BMX Streets",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "4 Apr, 2024",
+  "yakinda": false,
+  "inceleme": 4648,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/871540/8294fb36b4a4da708bc1a0fd9d738eb9ba036b8d/header.jpg?t=1773239397",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 8 o superior\nProcessor: CPU: Intel i5 de doble núcleo a 2,5 GHz o superior\nMemory: 6 GB RAM\nGraphics: GTX 950 o superior\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 30 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8 o superior",
+     "islemci": "CPU: Intel i5 de doble núcleo a 2,5 GHz o superior",
+     "ram": "6 GB RAM",
+     "ekran_karti": "GTX 950 o superior",
+     "directx": "Version 11",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.4,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

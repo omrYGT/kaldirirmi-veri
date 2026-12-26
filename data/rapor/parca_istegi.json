@@ -63,12 +63,22 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i7-7500U",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i7-920",
    "kisi": 1
   },
   {
    "tur": "cpu",
    "ad": "Intel Core i7-9750H",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "GT 210",
    "kisi": 1
   },
   {
@@ -115,9 +125,14 @@
    "tur": "gpu",
    "ad": "RX 9060 XT 16GB",
    "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RX 9070",
+   "kisi": 1
   }
  ],
- "kuyrukta": 72,
+ "kuyrukta": 77,
  "eklenen": [
   {
    "tur": "gpu",
@@ -333,6 +348,12 @@
    "tur": "cpu",
    "ad": "Intel Core i5-2410M",
    "puan": 21,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "HD 4870",
+   "puan": 8.0,
    "tarih": "2026-12-26"
   }
  ]
