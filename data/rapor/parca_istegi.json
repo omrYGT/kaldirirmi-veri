@@ -23,6 +23,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i3-3240",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-12450H",
    "kisi": 1
   },
@@ -39,6 +44,11 @@
   {
    "tur": "gpu",
    "ad": "RTX 3050 8GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RTX 3090",
    "kisi": 1
   },
   {
@@ -67,7 +77,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 45,
+ "kuyrukta": 53,
  "eklenen": [
   {
    "tur": "gpu",
@@ -199,6 +209,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-7020U",
    "puan": 21,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-1145G7",
+   "puan": 57,
    "tarih": "2026-12-26"
   }
  ]

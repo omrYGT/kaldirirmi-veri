@@ -36,7 +36,8 @@
   {"ad": "Intel Core 2 Quad Q9400", "marka": "Intel", "puan": 15, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Wikipedia (hız, çekirdek, bellek) 15 (kıyas: Core i5-750, Athlon II X4 640, Core i7-920)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "AMD Ryzen 5 240", "marka": "AMD", "puan": 101, "laptop": true, "eslesme": ["RYZEN 5 240"], "kaynak": "Parça kataloğu: Technical City 108, Notebookcheck 100, Wikipedia (hız, çekirdek, bellek) 101 (kıyas: Ryzen 5 7640HS, Ryzen 5 8645HS, Ryzen AI 5 340)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i3-1005G1", "marka": "Intel", "puan": 40, "laptop": true, "eslesme": ["I3-1005G1"], "kaynak": "Parça kataloğu: Technical City 40, Notebookcheck 40 (kıyas: Core i3-1115G4, Core i3-7350K, Core i3-7300)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i3-7020U", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I3-7020U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 21 (kıyas: Core i5-6200U, Celeron G4900, Core i5-7200U)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i3-7020U", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I3-7020U"], "kaynak": "Parça kataloğu: Technical City 22, Notebookcheck 21 (kıyas: Core i5-6200U, Celeron G4900, Core i5-7200U)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "Intel Core i5-1145G7", "marka": "Intel", "puan": 57, "laptop": true, "eslesme": ["I5-1145G7"], "kaynak": "Parça kataloğu: Technical City 57, Notebookcheck 58 (kıyas: Core i5-1135G7, Core i7-1165G7, Core i7-1185G7)", "eklenme": "2026-12-26", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

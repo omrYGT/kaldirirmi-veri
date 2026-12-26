@@ -160,6 +160,19 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I3-540",
+   "sayi": 4,
+   "oyunlar": [
+    "Disney Dreamlight Valley",
+    "Rocksmith® 2014 Edition REMASTERED LEARN & PLAY",
+    "Blood Strike",
+    "VALORANT"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I5-2550K",
    "sayi": 4,
    "oyunlar": [
@@ -345,18 +358,6 @@
     "Wandering Sword",
     "Yu-Gi-Oh! Duel Links",
     "Death Must Die"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I3-540",
-   "sayi": 3,
-   "oyunlar": [
-    "Disney Dreamlight Valley",
-    "Rocksmith® 2014 Edition REMASTERED LEARN & PLAY",
-    "VALORANT"
    ],
    "yeni": false
   },
