@@ -7135,5 +7135,45 @@
   "pop": 13.438,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4214820,
+  "ad": "Game of Thrones Kingsroad",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "14 May, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4214820/160ee31fd542a319a8daddb4bc18460139b164b7/header.jpg?t=1791937741",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64 bit\nProcessor: Intel Core i5-2500K or AMD FX-8350\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 60 GB available space\nAdditional Notes: SSD recommended for optimal performance",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 bit",
+     "islemci": "Intel Core i5-2500K or AMD FX-8350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 6GB",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64 bit\nProcessor: Intel Core i7-9700 or AMD Ryzen 5 5500\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2070 8GB or AMD Radeon RX 5700 XT or Intel Arc A770\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 60 GB available space\nAdditional Notes: SSD recommended for optimal performance",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 bit",
+     "islemci": "Intel Core i7-9700 or AMD Ryzen 5 5500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce RTX 2070 8GB or AMD Radeon RX 5700 XT or Intel Arc A770",
+     "directx": "Version 12",
+     "depolama": "60 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]

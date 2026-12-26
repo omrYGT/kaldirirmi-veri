@@ -42,7 +42,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 20,
+ "kuyrukta": 24,
  "eklenen": [
   {
    "tur": "gpu",
@@ -144,6 +144,12 @@
    "tur": "gpu",
    "ad": "GT 430",
    "puan": 4.0,
+   "tarih": "2026-12-26"
+  },
+  {
+   "tur": "gpu",
+   "ad": "HD 505",
+   "puan": 2.0,
    "tarih": "2026-12-26"
   }
  ]
