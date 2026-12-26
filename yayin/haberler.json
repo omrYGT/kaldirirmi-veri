@@ -63,31 +63,32 @@
      "ozet": "FPS artık ekran kartına ve ayara göre her oyunda ayrı hesaplanıyor. Parça araması yazım hatasını da anlıyor; listede olmayan ekran kartını ya da işlemciyi tek dokunuşla isteyebiliyorsun. 3 Ocak'a kadar ana sayfada kar ve yeni yıla geri sayım var."
     },
     "en": {
-     "baslik": "Version 0.12.1 is now live: New Year's theme and more accurate FPS",
-     "ozet": "FPS is now calculated separately for each game based on the graphics card and settings. The component search also recognizes typos; you can request a graphics card or processor not listed with a single tap. The homepage features snow and a New Year’s countdown through January 3."
+     "baslik": "0.12.1 is out: New Year theme and more accurate FPS",
+     "ozet": "FPS is now calculated separately for each game based on your graphics card and settings. Part search understands typos too, and you can request a missing graphics card or CPU with one tap. Until January 3, there's snow and a New Year countdown on the home page."
     },
     "es": {
-     "baslik": "Versión 0.12.1 ya está disponible: tema de Año Nuevo y mayor precisión en los FPS",
-     "ozet": "Los FPS ahora se calculan por separado en cada juego, en función de la tarjeta gráfica y la configuración. La búsqueda de componentes también detecta los errores ortográficos; puedes solicitar una tarjeta gráfica o un procesador que no aparezca en la lista con un solo toque. Hasta el 3 de enero, en la página de inicio hay nieve y una cuenta atrás para el Año Nuevo."
+     "baslik": "0.12.1 ya está aquí: tema de Año Nuevo y FPS más precisos",
+     "ozet": "Los FPS ahora se calculan por separado en cada juego según tu tarjeta gráfica y los ajustes. La búsqueda de piezas también entiende las erratas, y puedes solicitar con un toque la tarjeta gráfica o el procesador que falte. Hasta el 3 de enero hay nieve y una cuenta atrás para el Año Nuevo en la página de inicio."
     },
     "pt": {
-     "baslik": "Versão 0.12.1 disponível: Tema de Ano Novo e FPS mais preciso",
-     "ozet": "O FPS agora é calculado separadamente para cada jogo, dependendo da placa de vídeo e das configurações. A função de busca por peças também reconhece erros de digitação; você pode solicitar uma placa de vídeo ou um processador que não esteja na lista com apenas um toque. Até 3 de janeiro, a página inicial exibe neve e uma contagem regressiva para o Ano Novo."
+     "baslik": "0.12.1 chegou: tema de Ano-Novo e FPS mais preciso",
+     "ozet": "O FPS agora é calculado separadamente em cada jogo, conforme sua placa de vídeo e a configuração. A busca de peças também entende erros de digitação, e você pode pedir com um toque a placa de vídeo ou o processador que faltar. Até 3 de janeiro, há neve e uma contagem regressiva para o Ano-Novo na página inicial."
     },
     "de": {
-     "baslik": "Version 0.12.1 ist da: Neujahrs-Design und verbesserte FPS",
-     "ozet": "Die FPS werden nun je nach Grafikkarte und Einstellungen für jedes Spiel separat berechnet. Die Suchfunktion erkennt auch Tippfehler; du kannst Grafikkarten oder Prozessoren, die nicht in der Liste aufgeführt sind, mit einem einzigen Fingertipp anfordern. Bis zum 3. Januar gibt es auf der Startseite Schnee und einen Countdown zum neuen Jahr."
+     "baslik": "0.12.1 ist da: Neujahrs-Design und genauere FPS",
+     "ozet": "Die FPS werden jetzt für jedes Spiel einzeln nach Grafikkarte und Einstellung berechnet. Die Teilesuche versteht auch Tippfehler, und eine fehlende Grafikkarte oder einen fehlenden Prozessor fragst du mit einem Tipp an. Bis zum 3. Januar gibt es auf der Startseite Schnee und einen Neujahrs-Countdown."
     },
     "fr": {
-     "baslik": "Version 0.12.1 disponible : thème du Nouvel An et un FPS plus précis",
-     "ozet": "Le FPS est désormais calculé séparément pour chaque jeu, en fonction de la carte graphique et des paramètres. La recherche par composant détecte également les fautes de frappe ; tu peux demander une carte graphique ou un processeur qui ne figure pas dans la liste d'un simple clic. Jusqu'au 3 janvier, la page d'accueil affiche de la neige et un compte à rebours pour la nouvelle année."
+     "baslik": "0.12.1 est disponible : thème du Nouvel An et FPS plus précis",
+     "ozet": "Les FPS sont maintenant calculés séparément pour chaque jeu, selon ta carte graphique et les réglages. La recherche de composants comprend aussi les fautes de frappe, et tu peux demander d'un geste une carte graphique ou un processeur absent de la liste. Jusqu'au 3 janvier, il y a de la neige et un compte à rebours du Nouvel An sur la page d'accueil."
     },
     "ru": {
-     "baslik": "Вышла версия 0.12.1: новогодняя тема и более стабильная частота кадров",
-     "ozet": "Теперь FPS рассчитывается отдельно для каждой игры в зависимости от видеокарты и настроек. Поиск компонентов распознает даже опечатки; вы можете заказать видеокарту или процессор, которых нет в списке, одним касанием. До 3 января на главной странице отображается снег и идет обратный отсчет до Нового года."
+     "baslik": "0.12.1 уже вышла: новогодняя тема и более точный FPS",
+     "ozet": "FPS теперь рассчитывается отдельно для каждой игры с учётом видеокарты и настроек. Поиск деталей понимает и опечатки, а видеокарту или процессор, которых нет в списке, можно запросить одним нажатием. До 3 января на главной — снег и обратный отсчёт до Нового года."
     }
    },
-   "detay": false
+   "detay": true,
+   "kapak": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/kapak.webp"
   },
   {
    "id": "steam-1852363463762609",

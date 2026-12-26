@@ -1135,8 +1135,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "CPU: SSE2 instruction set support."
+  },
+  {
+   "oyun": "Drift86",
+   "id": 1070580,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel HD Graphique"
   }
  ],
- "okunamayan_toplam": 239,
+ "okunamayan_toplam": 240,
  "guven_tutarsiz": []
 }

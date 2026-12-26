@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 10,
+  "sayi": 31,
   "tarih": "2026-12-26"
  },
  "oyunlar": {
@@ -148,6 +148,10 @@
   "10180": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1020790": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "1022450": {
    "bulundu": true,
@@ -308,6 +312,11 @@
    "sayfa": "Aliens vs. Predator (2010)",
    "tarih": "2026-12-07"
   },
+  "1070580": {
+   "bulundu": true,
+   "sayfa": "Drift86",
+   "tarih": "2026-12-26"
+  },
   "107100": {
    "bulundu": true,
    "motor": "XNA",
@@ -427,6 +436,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Gears 5",
    "tarih": "2026-12-07"
+  },
+  "1100990": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "1102130": {
    "bulundu": true,
@@ -1200,6 +1213,12 @@
    "sayfa": "Days Gone",
    "tarih": "2026-12-07"
   },
+  "1259980": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Ride 4",
+   "tarih": "2026-12-26"
+  },
   "1260320": {
    "bulundu": true,
    "motor": "Unity",
@@ -1235,6 +1254,12 @@
    "motor": "Frostbite 3",
    "sayfa": "Need for Speed Payback",
    "tarih": "2026-12-07"
+  },
+  "1267540": {
+   "bulundu": true,
+   "motor": "Kt Engine",
+   "sayfa": "WRC 9: FIA World Rally Championship",
+   "tarih": "2026-12-26"
   },
   "1267910": {
    "bulundu": true,
@@ -1294,6 +1319,10 @@
    "bulundu": true,
    "sayfa": "Bloons TD Battles 2",
    "tarih": "2026-12-23"
+  },
+  "1280770": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "1282100": {
    "bulundu": false,
@@ -1767,6 +1796,10 @@
    "sayfa": "Escape Simulator",
    "tarih": "2026-12-07"
   },
+  "1436990": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
+  },
   "1446780": {
    "bulundu": true,
    "motor": "RE Engine",
@@ -2026,6 +2059,10 @@
    "sayfa": "Neon White",
    "tarih": "2026-12-07"
   },
+  "1538550": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
+  },
   "1543030": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -2040,6 +2077,15 @@
    ],
    "sayfa": "The Callisto Protocol",
    "tarih": "2026-12-07"
+  },
+  "1546990": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Grand Theft Auto: Vice City – The Definitive Edition",
+   "tarih": "2026-12-26"
   },
   "1547000": {
    "bulundu": true,
@@ -2835,6 +2881,22 @@
    "motor": "Unity",
    "sayfa": "Darkest Dungeon II",
    "tarih": "2026-12-07"
+  },
+  "1941540": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Mafia: The Old Country",
+   "tarih": "2026-12-26"
   },
   "1942280": {
    "bulundu": true,
@@ -3634,6 +3696,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2225070": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
+  },
   "222880": {
    "bulundu": true,
    "motor": "Source",
@@ -3705,6 +3771,10 @@
    "motor": "Gamebryo (TES Engine)",
    "sayfa": "Fallout: New Vegas",
    "tarih": "2026-12-07"
+  },
+  "2239140": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "2239150": {
    "bulundu": true,
@@ -4955,6 +5025,12 @@
    "sayfa": "Grand Theft Auto V",
    "tarih": "2026-12-25"
   },
+  "272060": {
+   "bulundu": true,
+   "motor": "Dagon",
+   "sayfa": "Serena",
+   "tarih": "2026-12-26"
+  },
   "2725260": {
    "bulundu": true,
    "motor": "Unreal Engine 5",
@@ -5684,6 +5760,11 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "319830": {
+   "bulundu": true,
+   "sayfa": "AX:EL - Air XenoDawn",
+   "tarih": "2026-12-26"
+  },
   "320": {
    "bulundu": true,
    "motor": "Source",
@@ -6076,6 +6157,10 @@
    "sayfa": "Wolfenstein: The Old Blood",
    "tarih": "2026-12-07"
   },
+  "3502270": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
+  },
   "3513350": {
    "bulundu": true,
    "fg": [
@@ -6103,6 +6188,12 @@
    "motor": "Unity",
    "sayfa": "Peak",
    "tarih": "2026-12-07"
+  },
+  "354140": {
+   "bulundu": true,
+   "motor": "Clickteam Fusion",
+   "sayfa": "Five Nights at Freddy's 3",
+   "tarih": "2026-12-26"
   },
   "35450": {
    "bulundu": false,
@@ -6937,6 +7028,10 @@
    "sayfa": "OneShot",
    "tarih": "2026-12-07"
   },
+  "4214820": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
+  },
   "423230": {
    "bulundu": true,
    "motor": "Unity",
@@ -6979,6 +7074,12 @@
   "4262460": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "42670": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Singularity",
+   "tarih": "2026-12-26"
   },
   "42680": {
    "bulundu": false,
@@ -7095,6 +7196,12 @@
    "motor": "Unity",
    "sayfa": "VRChat",
    "tarih": "2026-12-07"
+  },
+  "438740": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Friday the 13th: The Game",
+   "tarih": "2026-12-26"
   },
   "440": {
    "bulundu": true,
@@ -8355,6 +8462,10 @@
   "5457010": {
    "bulundu": false,
    "tarih": "2026-12-17"
+  },
+  "5460910": {
+   "bulundu": false,
+   "tarih": "2026-12-26"
   },
   "546560": {
    "bulundu": true,
@@ -10543,6 +10654,12 @@
    "motor": "Unity",
    "sayfa": "Last Epoch",
    "tarih": "2026-12-07"
+  },
+  "9010": {
+   "bulundu": true,
+   "motor": "id Tech 3",
+   "sayfa": "Return to Castle Wolfenstein",
+   "tarih": "2026-12-26"
   },
   "916440": {
    "bulundu": true,

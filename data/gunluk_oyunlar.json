@@ -7382,5 +7382,161 @@
   "pop": 0.0,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2225070,
+  "ad": "Trackmania",
+  "ucretsiz": true,
+  "turler": [
+   "Racing"
+  ],
+  "cikis_tarihi": "2 Feb, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2225070/7f7b095f71d8e3b54612927c0bb4b9f0713eac21/header.jpg?t=1797441879",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS\nProcessor: Intel Core i5-2500k, AMD FX 6100\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 660 or AMD Radeon R9 270X\nDirectX: Version 11\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+     "islemci": "Intel Core i5-2500k, AMD FX 6100",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 660 or AMD Radeon R9 270X",
+     "directx": "Version 11",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS\nProcessor: Intel Core i5-4690K, AMD Ryzen5 1500X\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 970 or AMD Radeon RX 480\nDirectX: Version 11\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+     "islemci": "Intel Core i5-4690K, AMD Ryzen5 1500X",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 970 or AMD Radeon RX 480",
+     "directx": "Version 11",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1070580,
+  "ad": "Drift86",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Racing"
+  ],
+  "cikis_tarihi": "19 Nov, 2019",
+  "yakinda": false,
+  "inceleme": 5292,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1070580/header.jpg?t=1797999139",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7/8/10/11 - 64bits\nProcessor: 2 GHz Intel Pentium 4 or AMD Athlon or equivalent\nMemory: 4 GB RAM\nGraphics: Intel HD Graphique\nStorage: 2 GB available space\nSound Card: All",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10/11 - 64bits",
+     "islemci": "2 GHz Intel Pentium 4 or AMD Athlon or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD Graphique",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.569,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3502270,
+  "ad": "Mall Simulator: Prologue",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "30 Jul, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502270/e76bf18c8ea48243855326136ab12323507aebab/header.jpg?t=1773323921",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows (64-bit) 10\nProcessor: Intel Core i5-2500 @ 3,3 GHz (4 CPUs)\nMemory: 8 GB RAM\nGraphics: NVidia GeForce GTX 1050\nDirectX: Version 11\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows (64-bit) 10",
+     "islemci": "Intel Core i5-2500 @ 3,3 GHz (4 CPUs)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVidia GeForce GTX 1050",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows (64-bit) 10\nProcessor: Intel Core i7-11700K or AMD Ryzen 7 5800X\nGraphics: NVIDIA GeForce GTX 1660S, 6 GB or AMD Radeon RX 5600 XT, 6 GB\nDirectX: Version 11\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows (64-bit) 10",
+     "islemci": "Intel Core i7-11700K or AMD Ryzen 7 5800X",
+     "ekran_karti": "NVIDIA GeForce GTX 1660S, 6 GB or AMD Radeon RX 5600 XT, 6 GB",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 5460910,
+  "ad": "Mayday Airways",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "1 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 534,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5460910/4e159bfcfbb59cd9cd86d1d1b7a2ed2a85713e1b/header.jpg?t=1796561085",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-4590 / AMD Ryzen 3 1200 (4 cores)\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 3 GB / AMD Radeon RX 570 4 GB\nDirectX: Version 12\nStorage: 1 GB available space\nAdditional Notes: Microphone recommended for proximity voice chat.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-4590 / AMD Ryzen 3 1200 (4 cores)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 3 GB / AMD Radeon RX 570 4 GB",
+     "directx": "Version 12",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 64-bit\nProcessor: Intel Core i5-10400 / AMD Ryzen 5 3600 (6 cores / 12 threads)\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 3060 / AMD Radeon RX 6600\nDirectX: Version 12\nStorage: 1 GB available space\nAdditional Notes: Microphone recommended for proximity voice chat. Tested on an RTX 3060 setup.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 64-bit",
+     "islemci": "Intel Core i5-10400 / AMD Ryzen 5 3600 (6 cores / 12 threads)",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 / AMD Radeon RX 6600",
+     "directx": "Version 12",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 9.582,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]
