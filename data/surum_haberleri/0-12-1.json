@@ -1,0 +1,141 @@
+{
+ "kapak": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/kapak.webp",
+ "bloklar": [
+  {"t": "p", "x": "Bu sürümde FPS tahminleri daha isabetli, parçanı bulmak daha kolay. Yeni yıla kadar ana sayfada küçük bir sürpriz de var."},
+  {"t": "h", "x": "Daha doğru FPS tahmini"},
+  {"t": "p", "x": "Ekran kartın ve grafik ayarı artık her oyuna göre ayrı hesaplanıyor. Bazı oyunların FPS'i bu yüzden değişti."},
+  {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/fps-tr.webp"},
+  {"t": "h", "x": "Parçanı daha kolay bul"},
+  {"t": "p", "x": "Arama, uzun adı da yazım hatasını da anlıyor. Ekran kartın ya da işlemcin listede yoksa tek dokunuşla isteyebiliyorsun."},
+  {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/arama-tr.webp"},
+  {"t": "h", "x": "Yılbaşı teması"},
+  {"t": "p", "x": "3 Ocak'a kadar ana sayfaya kar yağıyor ve yeni yıla geri sayım var. İstersen Ayarlar'dan kapatabilirsin."},
+  {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/yilbasi-tr.webp"},
+  {"t": "h", "x": "Bunlar da yeni"},
+  {"t": "li", "x": "PC'ni Karşılaştır'dan ya da ana sayfadan değiştirince PC'm sayfası da hemen güncellenir."},
+  {"t": "li", "x": "Yazılar kısaldı, uzun açıklamalar dokununca açılır."},
+  {"t": "li", "x": "Windows'ta pencere ekranına sığar ve ortada açılır."}
+ ],
+ "diller": {
+  "en": {
+   "baslik": "0.12.1 is out: New Year theme and more accurate FPS",
+   "ozet": "FPS is now calculated separately for each game based on your graphics card and settings. Part search understands typos too, and you can request a missing graphics card or CPU with one tap. Until January 3, there's snow and a New Year countdown on the home page.",
+   "bloklar": [
+    {"t": "p", "x": "In this version, FPS estimates are more accurate and your part is easier to find. There's also a small surprise on the home page until the New Year."},
+    {"t": "h", "x": "More accurate FPS estimates"},
+    {"t": "p", "x": "Your graphics card and graphics settings are now calculated individually for each game. That's why the FPS changed in some games."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/fps-en.webp"},
+    {"t": "h", "x": "Find your part more easily"},
+    {"t": "p", "x": "Search understands full names and typos. If your graphics card or CPU isn't in the list, you can request it with one tap."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/arama-en.webp"},
+    {"t": "h", "x": "New Year theme"},
+    {"t": "p", "x": "Until January 3, it snows on the home page and a countdown runs to the New Year. You can turn it off in Settings."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/yilbasi-en.webp"},
+    {"t": "h", "x": "Also new"},
+    {"t": "li", "x": "Change your PC from Compare or the home page and My PC updates right away."},
+    {"t": "li", "x": "Texts are shorter, and longer explanations open with a tap."},
+    {"t": "li", "x": "On Windows, the window fits your screen and opens in the center."}
+   ]
+  },
+  "es": {
+   "baslik": "0.12.1 ya está aquí: tema de Año Nuevo y FPS más precisos",
+   "ozet": "Los FPS ahora se calculan por separado en cada juego según tu tarjeta gráfica y los ajustes. La búsqueda de piezas también entiende las erratas, y puedes solicitar con un toque la tarjeta gráfica o el procesador que falte. Hasta el 3 de enero hay nieve y una cuenta atrás para el Año Nuevo en la página de inicio.",
+   "bloklar": [
+    {"t": "p", "x": "En esta versión, los FPS estimados son más precisos y es más fácil encontrar tu pieza. Además, hay una pequeña sorpresa en la página de inicio hasta el Año Nuevo."},
+    {"t": "h", "x": "Estimación de FPS más precisa"},
+    {"t": "p", "x": "Tu tarjeta gráfica y los ajustes gráficos ahora se calculan por separado para cada juego. Por eso han cambiado los FPS de algunos juegos."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/fps-es.webp"},
+    {"t": "h", "x": "Encuentra tu pieza más fácil"},
+    {"t": "p", "x": "La búsqueda entiende el nombre completo y las erratas. Si tu tarjeta gráfica o tu procesador no están en la lista, puedes solicitarlos con un toque."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/arama-es.webp"},
+    {"t": "h", "x": "Tema de Año Nuevo"},
+    {"t": "p", "x": "Hasta el 3 de enero nieva en la página de inicio y hay una cuenta atrás para el Año Nuevo. Puedes desactivarlo en Ajustes."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/yilbasi-es.webp"},
+    {"t": "h", "x": "También es nuevo"},
+    {"t": "li", "x": "Si cambias tu PC desde Comparar o la página de inicio, Mi PC se actualiza al instante."},
+    {"t": "li", "x": "Los textos son más cortos y las explicaciones largas se abren con un toque."},
+    {"t": "li", "x": "En Windows, la ventana se ajusta a tu pantalla y se abre en el centro."}
+   ]
+  },
+  "pt": {
+   "baslik": "0.12.1 chegou: tema de Ano-Novo e FPS mais preciso",
+   "ozet": "O FPS agora é calculado separadamente em cada jogo, conforme sua placa de vídeo e a configuração. A busca de peças também entende erros de digitação, e você pode pedir com um toque a placa de vídeo ou o processador que faltar. Até 3 de janeiro, há neve e uma contagem regressiva para o Ano-Novo na página inicial.",
+   "bloklar": [
+    {"t": "p", "x": "Nesta versão, as estimativas de FPS estão mais precisas e ficou mais fácil achar sua peça. Também há uma pequena surpresa na página inicial até o Ano-Novo."},
+    {"t": "h", "x": "Estimativa de FPS mais precisa"},
+    {"t": "p", "x": "Sua placa de vídeo e a configuração gráfica agora são calculadas separadamente para cada jogo. Por isso, o FPS de alguns jogos mudou."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/fps-pt.webp"},
+    {"t": "h", "x": "Ache sua peça com mais facilidade"},
+    {"t": "p", "x": "A busca entende o nome completo e erros de digitação. Se sua placa de vídeo ou seu processador não estiver na lista, você pode pedir com um toque."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/arama-pt.webp"},
+    {"t": "h", "x": "Tema de Ano-Novo"},
+    {"t": "p", "x": "Até 3 de janeiro, neva na página inicial e há uma contagem regressiva para o Ano-Novo. Você pode desativar em Configurações."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/yilbasi-pt.webp"},
+    {"t": "h", "x": "Também é novo"},
+    {"t": "li", "x": "Mude seu PC em Comparar ou na página inicial e Meu PC é atualizado na hora."},
+    {"t": "li", "x": "Os textos estão mais curtos, e as explicações longas abrem com um toque."},
+    {"t": "li", "x": "No Windows, a janela cabe na sua tela e abre no centro."}
+   ]
+  },
+  "de": {
+   "baslik": "0.12.1 ist da: Neujahrs-Design und genauere FPS",
+   "ozet": "Die FPS werden jetzt für jedes Spiel einzeln nach Grafikkarte und Einstellung berechnet. Die Teilesuche versteht auch Tippfehler, und eine fehlende Grafikkarte oder einen fehlenden Prozessor fragst du mit einem Tipp an. Bis zum 3. Januar gibt es auf der Startseite Schnee und einen Neujahrs-Countdown.",
+   "bloklar": [
+    {"t": "p", "x": "In dieser Version sind die FPS-Schätzungen genauer, und du findest dein Teil leichter. Bis Neujahr gibt es auf der Startseite außerdem eine kleine Überraschung."},
+    {"t": "h", "x": "Genauere FPS-Schätzung"},
+    {"t": "p", "x": "Grafikkarte und Grafikeinstellung werden jetzt für jedes Spiel einzeln berechnet. Deshalb haben sich die FPS in manchen Spielen geändert."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/fps-de.webp"},
+    {"t": "h", "x": "Finde dein Teil leichter"},
+    {"t": "p", "x": "Die Suche versteht volle Namen und Tippfehler. Fehlt deine Grafikkarte oder dein Prozessor in der Liste, kannst du das Teil mit einem Tipp anfragen."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/arama-de.webp"},
+    {"t": "h", "x": "Neujahrs-Design"},
+    {"t": "p", "x": "Bis zum 3. Januar schneit es auf der Startseite, und ein Countdown läuft bis Neujahr. Ausschalten kannst du es in den Einstellungen."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/yilbasi-de.webp"},
+    {"t": "h", "x": "Auch neu"},
+    {"t": "li", "x": "Änderst du deinen PC über Vergleichen oder die Startseite, ist auch Mein PC sofort aktuell."},
+    {"t": "li", "x": "Texte sind kürzer, längere Erklärungen öffnest du per Tipp."},
+    {"t": "li", "x": "Unter Windows passt das Fenster auf deinen Bildschirm und öffnet sich in der Mitte."}
+   ]
+  },
+  "fr": {
+   "baslik": "0.12.1 est disponible : thème du Nouvel An et FPS plus précis",
+   "ozet": "Les FPS sont maintenant calculés séparément pour chaque jeu, selon ta carte graphique et les réglages. La recherche de composants comprend aussi les fautes de frappe, et tu peux demander d'un geste une carte graphique ou un processeur absent de la liste. Jusqu'au 3 janvier, il y a de la neige et un compte à rebours du Nouvel An sur la page d'accueil.",
+   "bloklar": [
+    {"t": "p", "x": "Dans cette version, les estimations de FPS sont plus précises et ta pièce est plus facile à trouver. Une petite surprise t'attend aussi sur la page d'accueil jusqu'au Nouvel An."},
+    {"t": "h", "x": "Estimation des FPS plus précise"},
+    {"t": "p", "x": "Ta carte graphique et les réglages graphiques sont maintenant calculés séparément pour chaque jeu. C'est pourquoi les FPS de certains jeux ont changé."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/fps-fr.webp"},
+    {"t": "h", "x": "Trouve ta pièce plus facilement"},
+    {"t": "p", "x": "La recherche comprend le nom complet et les fautes de frappe. Si ta carte graphique ou ton processeur n'est pas dans la liste, tu peux le demander d'un geste."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/arama-fr.webp"},
+    {"t": "h", "x": "Thème du Nouvel An"},
+    {"t": "p", "x": "Jusqu'au 3 janvier, il neige sur la page d'accueil et un compte à rebours mène au Nouvel An. Tu peux le désactiver dans les Réglages."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/yilbasi-fr.webp"},
+    {"t": "h", "x": "Autres nouveautés"},
+    {"t": "li", "x": "Change ton PC depuis Comparer ou la page d'accueil : Mon PC se met à jour aussitôt."},
+    {"t": "li", "x": "Les textes sont plus courts et les longues explications s'ouvrent d'un geste."},
+    {"t": "li", "x": "Sous Windows, la fenêtre s'adapte à ton écran et s'ouvre au centre."}
+   ]
+  },
+  "ru": {
+   "baslik": "0.12.1 уже вышла: новогодняя тема и более точный FPS",
+   "ozet": "FPS теперь рассчитывается отдельно для каждой игры с учётом видеокарты и настроек. Поиск деталей понимает и опечатки, а видеокарту или процессор, которых нет в списке, можно запросить одним нажатием. До 3 января на главной — снег и обратный отсчёт до Нового года.",
+   "bloklar": [
+    {"t": "p", "x": "В этой версии оценка FPS точнее, а найти свою деталь легче. А ещё до Нового года на главной ждёт небольшой сюрприз."},
+    {"t": "h", "x": "Более точная оценка FPS"},
+    {"t": "p", "x": "Видеокарта и настройки графики теперь рассчитываются отдельно для каждой игры. Поэтому в некоторых играх FPS изменился."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/fps-ru.webp"},
+    {"t": "h", "x": "Найти деталь легче"},
+    {"t": "p", "x": "Поиск понимает полное название и опечатки. Если твоей видеокарты или процессора нет в списке, их можно запросить одним нажатием."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/arama-ru.webp"},
+    {"t": "h", "x": "Новогодняя тема"},
+    {"t": "p", "x": "До 3 января на главной падает снег и идёт обратный отсчёт до Нового года. Отключить можно в настройках."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/yilbasi-ru.webp"},
+    {"t": "h", "x": "Что ещё нового"},
+    {"t": "li", "x": "Измени ПК в разделе «Сравнение» или на главной — «Мой ПК» сразу обновится."},
+    {"t": "li", "x": "Тексты стали короче, длинные пояснения открываются касанием."},
+    {"t": "li", "x": "В Windows окно помещается на твоём экране и открывается по центру."}
+   ]
+  }
+ }
+}

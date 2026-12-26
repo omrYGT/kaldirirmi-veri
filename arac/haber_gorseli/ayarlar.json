@@ -1,0 +1,16 @@
+{
+ "aciklama": "Sürüm haberi görsellerinin ayarları (arac/haber_gorseli/uret.py). Sürüm burada yoksa 'varsayilan' ile yalnız kapak çizilir. renkler: iki vurgu rengi (sağ üst, sol alt). simgeler: uret.py'deki SIMGELER'den 2-3 tane. telefon / arka: uygulama reposundaki tool/ekran_goruntuleri.dart'ın ekran adları; 'kose' arka kartta görünen yerin sol üstü ([x, y] ya da 'fpsBasligi' gibi bir kutu). tema: sade | yilbasi. gorseller: metin içi görseller; ad dosya adıdır, sablon: fps | arama | ekran.",
+ "varsayilan": {
+  "tema": "sade", "renkler": ["#1f7a48", "#123f6b"], "simgeler": ["fps", "oyun", "ara"],
+  "telefon": "cyberpunk_2077", "arka": {"ekran": "oyunlar", "kose": [0, 188]}, "gorseller": []
+ },
+ "0.12.1": {
+  "tema": "yilbasi", "renkler": ["#244c93", "#1c6b3d"], "simgeler": ["kar", "fps", "ara"],
+  "telefon": "ana_sayfa", "arka": {"ekran": "cyberpunk_2077", "kose": "fpsBasligi"}, "tarih": "2026-12-26T13:47:30",
+  "gorseller": [
+   {"ad": "fps", "sablon": "fps", "renk": "#1f7a48"},
+   {"ad": "arama", "sablon": "arama", "renk": "#7d5a14"},
+   {"ad": "yilbasi", "sablon": "ekran", "ekran": "ana_sayfa", "alt": "sayaclar", "tarih": "2026-12-26T13:47:30"}
+  ]
+ }
+}

@@ -61,6 +61,7 @@ import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
 import steam_dikey  # noqa: E402
 import surum_duyurusu  # noqa: E402
+import surum_haberi  # noqa: E402
 import yetiskin  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -692,7 +693,10 @@ def main():
     taninmayan_yeni = [x["ad"] for x in rapor["parcalar"] if x["durum"] == "taninmadi" and x["yeni"]]
 
     try:
-        surum_satiri = surum_duyurusu.rapor_satiri(surum_duyurusu.surum_duyurusu_ekle(bugun))
+        surum_sonucu = surum_duyurusu.surum_duyurusu_ekle(bugun)
+        surum_satiri = surum_duyurusu.rapor_satiri(surum_sonucu)
+        gorsel_uyarisi = surum_haberi.rapor_satiri(surum_sonucu["surum"])
+        surum_satiri += "\n" + gorsel_uyarisi if gorsel_uyarisi else ""
     except Exception as e:  # noqa: BLE001 - sürüm duyurusu haberleri durdurmamalı
         surum_satiri = f"- Sürüm duyurusu: yapılamadı ({e})"
 

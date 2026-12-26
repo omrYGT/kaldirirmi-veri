@@ -36,7 +36,9 @@ tutmayan dil sonraki günlerde en fazla CEVIRI_EK_DENEME kez daha denenir ("cevi
 YouTube FPS'in Gemini bütçesinden ayrı; hata türleri ve eleme nedenleri de orada sayılır). 503'te GEMINI_ZINCIR'deki
 sıradaki model denenir, hepsi meşgulse haber ertesi güne kalır; 429'da o gün başka istek atılmaz. Çeviriler detay
 dosyasında durur ("diller" ve kaynak blokların özeti "ceviri_ozet"); bloklar değişmedikçe haber tekrar çevrilmez.
-Sürücü ve Kaldırır Mı? duyurularının tam metin kaynağı yok: "detay": false. Listeden düşen haberin dosyası silinir.
+Sürücü haberlerinin tam metin kaynağı yok: "detay": false. Listeden düşen haberin dosyası silinir.
+Kaldırır Mı? sürüm duyurularının tam metni, kapağı ve görselleri data/surum_haberleri/X-Y-Z.json'dan gelir
+(motor/surum_haberi.py): 7 dili elle yazılır, Gemini'ye gitmez. Dosyası olmayan ya da eksik olan duyuru "detay": false.
 
 Bir kaynak o gün ulaşılamazsa önceki dosyadaki haberleri kaybolmaz: eski ve yeni haberler birleştirilir,
 sadece süresi dolanlar (oyun haberleri 21 gün, sürücüler 45 gün) düşer. Listede en fazla EN_FAZLA_HABER haber
@@ -58,6 +60,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gorunen_ad  # noqa: E402
+import surum_haberi  # noqa: E402
 import yetiskin  # noqa: E402
 
 SEMA = 1  # 0.7.0 uygulaması sema 1 dışını reddeder; "diller"/"orijinal" eklemeleri geriye uyumlu, o yüzden 1 kalıyor
@@ -581,6 +584,8 @@ def elle_duyurular(yol=DUYURULAR):
         for dil, metin in (d.get("diller") or {}).items():  # elle yazılmış çeviriler (isteğe bağlı)
             if dil in DILLER and isinstance(metin, dict) and metin.get("baslik"):
                 diller[dil] = {"baslik": metin["baslik"], "ozet": metin.get("ozet", "")}
+        for dil, metin in ((surum_haberi.yayindaki(d["id"]) or {}).get("diller") or {}).items():
+            diller.setdefault(dil, {"baslik": metin["baslik"], "ozet": metin["ozet"]})
         sonuc.append({
             "id": f"duyuru-{d['id']}",
             "tur": "duyuru",
@@ -947,6 +952,8 @@ def tam_metin_cevir(detaylar, anahtar=None, gonder=None, butce_yolu=TAM_METIN_BU
     durdu = False
     isler = []
     for det in detaylar.values():
+        if det.get("tur") == "duyuru":
+            continue                           # sürüm haberinin bütün dilleri elle yazılır (surum_haberi)
         bolum = ceviri_bolumu(det["bloklar"])
         ozet = ceviri_ozeti(det["bloklar"])
         if not bolum:
@@ -1068,12 +1075,22 @@ def birlestir(eski, yeni, simdi):
 
 
 def detay_dosyalari(haberler, klasor, oyunlar=None):
-    """Steam haberlerinin tam metin detayları: bugün indirilen içerikten (_icerik) ya da önceki dosyadan.
+    """Steam haberlerinin tam metin detayları: bugün indirilen içerikten (_icerik) ya da önceki dosyadan. Sürüm
+    duyurularınınki data/surum_haberleri'nden (surum_haberi).
     haberler'e "kapak" ve "detay" yazar, _icerik alanını siler. Dönüş: {id: detay} (çevrilmemiş hâliyle)."""
     oyun = {o.get("id"): o for o in oyunlar or []}
     detaylar = {}
     for h in haberler:
         icerik = h.pop("_icerik", None)
+        haber = surum_haberi.yayindaki(h["id"]) if h.get("tur") == "duyuru" else None
+        if haber:
+            detaylar[h["id"]] = {
+                "sema": SEMA, "id": h["id"], "tur": "duyuru", "baslik": h["baslik"], "kaynak": h["kaynak"],
+                "url": h.get("url", ""), "tarih": h.get("tarih"), "kapak": haber["kapak"], "orijinal": "tr",
+                "bloklar": haber["bloklar"], "diller": {dil: haber["diller"][dil]["bloklar"] for dil in surum_haberi.DILLER}}
+            h["detay"] = True
+            h["kapak"] = haber["kapak"]
+            continue
         if h.get("tur") != "oyun":
             h["detay"] = False
             h.pop("kapak", None)
