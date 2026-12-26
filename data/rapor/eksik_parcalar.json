@@ -44,6 +44,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "HD 8330",
+   "sayi": 1,
+   "oyunlar": [
+    "Baldi's Basics Classic Remastered"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "R5 200",
    "sayi": 1,
    "oyunlar": [
@@ -1099,8 +1109,16 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "B6.7 Hybrid or L9 Hybrid"
+  },
+  {
+   "oyun": "Baldi's Basics Classic Remastered",
+   "id": 1712830,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "AMD Radeon HD 8330 or equivalent"
   }
  ],
- "okunamayan_toplam": 236,
+ "okunamayan_toplam": 237,
  "guven_tutarsiz": []
 }
