@@ -7175,5 +7175,45 @@
   "pop": 0.0,
   "eklenme": "2026-12-26",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1941540,
+  "ad": "Mafia: The Old Country",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "7 Aug, 2025",
+  "yakinda": false,
+  "inceleme": 21802,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1941540/d06980bb8f41737ca68da8eed40079347db09c84/header.jpg?t=1788898865",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 / 11\nProcessor: AMD Ryzen 7 2700X / Intel Core i7-9700K\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 5700 XT / NVIDIA RTX 2070\nDirectX: Version 12\nStorage: 55 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system.  Requires SSD ;  Graphic Preset: Medium  ;  Resolution: 1080p",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11",
+     "islemci": "AMD Ryzen 7 2700X / Intel Core i7-9700K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "AMD Radeon RX 5700 XT / NVIDIA RTX 2070",
+     "directx": "Version 12",
+     "depolama": "55 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 / 11\nProcessor: AMD Ryzen 7 5800X / Intel Core i7-12700K\nMemory: 32 GB RAM\nGraphics: AMD Radeon RX 6950 XT / NVIDIA RTX 3080 Ti\nDirectX: Version 12\nStorage: 55 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system.  Requires SSD ; Graphic Preset: High ; Resolution: 1440p",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11",
+     "islemci": "AMD Ryzen 7 5800X / Intel Core i7-12700K",
+     "ram": "32 GB RAM",
+     "ekran_karti": "AMD Radeon RX 6950 XT / NVIDIA RTX 3080 Ti",
+     "directx": "Version 12",
+     "depolama": "55 GB available space"
+    }
+   }
+  },
+  "pop": 14.413,
+  "eklenme": "2026-12-26",
+  "kaynak": "gunluk"
  }
 ]
