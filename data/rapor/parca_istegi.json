@@ -118,6 +118,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-10300H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-1235U",
    "kisi": 1
   },
@@ -144,6 +149,11 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i7-7500U",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-7700HQ",
    "kisi": 1
   },
   {
