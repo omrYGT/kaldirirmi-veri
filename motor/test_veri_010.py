@@ -169,6 +169,35 @@ class Kanit(unittest.TestCase):
         self.assertEqual(len(d), 12)
         self.assertEqual(sum("dis" not in x for x in d), 5)
 
+    def test_tahminden_uzak_katilmayan_test_gizlenir(self):
+        """Dota 2, RTX 3050 Laptop (27.12.2026): 219 FPS'lik tahminin altında "GTX 1060, Ultra, 105, tahmine katılmadı" yazıyordu"""
+        liste = [olcum(video="yeni", gpu="A", tarih="2026-12-10", fps=40), olcum(video="eski", gpu="A", tarih="2026-12-01", fps=95),
+                 olcum(video="tek", gpu="B", fps=40), olcum(video="giren", gpu="C", fps=40),
+                 olcum(video="uzak", gpu="C", tarih="2026-12-10", fps=41), olcum(video="yakin", gpu="D", fps=80)]
+        kararlar = {f"{v}@30": "cpu" for v in ("yeni", "eski", "tek", "uzak", "yakin")} | {"giren@30": "k"}
+        gizlenen = []
+        d = kanit.kanitlar(liste, kararlar, uzak=lambda k: 100 if k["fps"] < 50 else None, gizlenen=gizlenen)[100]
+        self.assertEqual({x["v"]: x.get("dis") for x in d}, {"eski": "cpu", "giren": None, "yakin": "cpu"},
+                         "katılan hep görünür; uzak olanın yerine aynı kartın tahmine yakın eski testi geçer")
+        self.assertEqual([(k["video"], t) for k, t in gizlenen], [("yeni", 100), ("tek", 100)], "yerine katılan test görünen sayılmaz")
+
+    def test_uzaklik_denetimi(self):
+        """Yayınlanan tahminle aynı kart, işlemci, RAM ve ayar; oran iki yönde de 1,5"""
+        oyun = {"id": 100, "min": {"gpu": 20.0, "cpu": 20.0, "ram": 8.0}, "oner": {"gpu": 50.0, "cpu": 50.0, "ram": 16.0}}
+        parcalar = {"gpu": [{"ad": "G", "puan": 100.0, "vram": 8}], "cpu": [{"ad": "C", "puan": 20.0}], "eskiAdlar": {"Eski G": "G"}}
+        uzak = kanit.uzaklik_denetimi([oyun], parcalar)
+        k = olcum(gpu="G", cpu="C", ayar="ultra", ram=16)
+        self.assertEqual([uzak({**k, "fps": f}) for f in (26, 27, 40, 60, 61)], [40, None, None, None, 40])     # işlemci tavanı 40
+        self.assertEqual(uzak({**k, "gpu": "Eski G", "fps": 100}), 40)
+        kart = kanit.F.tahmin(oyun, kanit.F.pc_olustur(parcalar["gpu"][0], {"puan": 999.0}), "ultra")[0]
+        self.assertGreater(kart, 60)
+        self.assertIsNone(uzak({**k, "cpu": None, "fps": kart}), "işlemcisi bilinmeyen testte işlemci tavanı sayılmaz")
+        self.assertEqual(uzak({**k, "cpu": None, "fps": 40}), kart)
+        self.assertEqual(uzak({**k, "cpu": "listede yok", "fps": 40}), kart)
+        self.assertEqual(uzak({**k, "ram": 8, "fps": 60}), 35)                       # önerilenin altındaki RAM tahmini düşürür
+        for ek in ({"cozunurluk": 2160}, {"gpu": "listede yok"}, {"oyun_id": 5}, {"ayar": None}):
+            self.assertIsNone(uzak({**k, "fps": 5, **ek}), ek)                       # karşılaştırılacak tahmin yok: gizlenmez
+
     def test_kalibrasyonda_kullanilmayan_kanit_isaretlenir(self):
         """14.12.2026: "dis" = tahmine katılmama nedeni; k / kc'ye katılan ya da kararı bilinmeyen ölçümde yok."""
         liste = [olcum(video=v, bas=i, gpu=f"Kart {i}") for i, v in enumerate("abcdef")]
@@ -277,9 +306,16 @@ class ElleOkumaHatti(unittest.TestCase):
     def test_okumalar_kanitta_ve_guven_sayisinda(self):
         oyunlar = self.sonra[0]
         self.assertEqual(uygulama_verisi.guven_kanit_tutarsizliklari(oyunlar.values()), [])
+        uzak = kanit.uzaklik_denetimi(oyunlar.values(), {"gpu": list(self.sonra[1].values()), "cpu": list(self.sonra[2].values())})
+        gizli = []
         for k in self.okumalar:
-            x = next(x for x in tam_kanit(oyunlar[k["oyun_id"]]) if (x["v"], x["t"]) == (k["video"], k["bas"]))
-            self.assertEqual((x["kanal"], x["gpu"], x["ayar"]), (k["kanal_adi"], k["gpu"], k["ayar"]))
+            x = next((x for x in tam_kanit(oyunlar[k["oyun_id"]]) if (x["v"], x["t"]) == (k["video"], k["bas"])), None)
+            if x is None:                 # tahmine katılmayıp tahminden uzak olan (kanit.uzaklik_denetimi)
+                self.assertTrue(uzak(k), k)
+                gizli.append(k)
+            else:
+                self.assertEqual((x["kanal"], x["gpu"], x["ayar"]), (k["kanal_adi"], k["gpu"], k["ayar"]))
+        self.assertLess(len(gizli), 5, gizli)
 
     def test_carpan_ek_alaninda_ve_karma_yazilir(self):
         """Çarpan eski sürümlerin de okuduğu "ek"te; karma çarpanlı oyuna da yazılır (sürüm farkı olan "ek"e yazılmaz)"""
@@ -836,7 +872,8 @@ class YayinDosyalari(unittest.TestCase):
         cls.addClassCleanup(cls.gecici.cleanup)
         parca_uret.yaz(cls.gecici.name, no_yol=os.path.join(cls.gecici.name, "no.json"))
         cls.enterClassContext(gunluk_hat(cls.gecici.name))
-        uygulama_verisi.main(cls.gecici.name)
+        parca_uret.yaz(cls.gecici.name, no_yol=os.path.join(cls.gecici.name, "no.json"))     # bu ölçümlerin fk'siyle
+        cls.rapor = uygulama_verisi.main(cls.gecici.name)
         cls.oyunlar = oku(os.path.join(cls.gecici.name, "oyunlar.json"))
         cls.surum = oku(os.path.join(cls.gecici.name, "surum.json"))
 
@@ -878,6 +915,27 @@ class YayinDosyalari(unittest.TestCase):
                                                                                  "ayar", "fps", "low1", "dis"})
                 self.assertIn(k.get("dis", "cpu"), kanit.DIS_KODLARI)
             self.assertLessEqual(len(tam_kanit(o)), 12)
+
+    def test_tahminle_celisen_kanit_yayinda_yok(self):
+        """"dis"li her test yayınlanan tahmine 1,5 kattan yakın; gizlenenler günlük rapor için döner, katılanlar durur"""
+        uzak = kanit.uzaklik_denetimi(self.oyunlar, {**oku(os.path.join(self.gecici.name, "parcalar.json"))})
+        ram = {(k["video"], k.get("bas") or 0, k["gpu"], k.get("ayar")): k.get("ram") for k in kanit.olcumleri_oku()}
+        disli = 0
+        for o in self.oyunlar:
+            for x in tam_kanit(o):
+                if "dis" in x:
+                    disli += 1
+                    k = {"oyun_id": o["id"], "gpu": x["gpu"], "cpu": x.get("cpu"), "ram": ram[x["v"], x["t"], x["gpu"], x.get("ayar")],
+                         "cozunurluk": x.get("coz"), "ayar": x.get("ayar"), "fps": x["fps"]}
+                    self.assertIsNone(uzak(k), (o["ad"], x))
+        self.assertGreater(disli, 50)
+        self.assertEqual(uygulama_verisi.guven_kanit_tutarsizliklari(self.oyunlar), [])
+        self.assertTrue(self.rapor["gizlenen_kanit"])
+        gorunen = {(o["id"], x["v"], x["t"], x["gpu"], x.get("ayar")) for o in self.oyunlar for x in tam_kanit(o)}
+        for g in self.rapor["gizlenen_kanit"]:
+            self.assertEqual(set(g), {"id", "ad", "video", "bas", "gpu", "ayar", "fps", "tahmin"})
+            self.assertGreater(max(g["fps"] / g["tahmin"], g["tahmin"] / g["fps"]), 1.5)
+            self.assertNotIn((g["id"], g["video"], g["bas"], g["gpu"], g["ayar"]), gorunen)
 
     def test_ust_duzey_kanit_eski_surum_kurali(self):
         """kc'yi, "kalibrasyon"u ve "dis"i bilmeyen sürümler (0.10.3 ve öncesi) üst düzey "kanit"i notsuz gösterir:
@@ -1118,7 +1176,12 @@ class KarmaGunluk(unittest.TestCase):
         oyunlar0, gpu0, _ = self.uret({"kart": {}, "oyun": {}})
         self.ozet_dogru()
         self.assertFalse([o for o in oyunlar0.values() if "karma" in o] + [g for g in gpu0.values() if "fk" in g])
-        self.assertEqual(oyunlar0, {i: {a: v for a, v in o.items() if a != "karma"} for i, o in oyunlar.items()})
+        # tahmine katılmayan testlerin görünmesi tahmine (karmaya) bağlıdır; katılanlar aynı
+        def sade(o):
+            return {**{a: v for a, v in o.items() if a not in ("karma", "kalibrasyon")},
+                    "kal": {a: v for a, v in (o.get("kalibrasyon") or {}).items() if a != "kanit"},
+                    "katilan": [x for x in tam_kanit(o) if "dis" not in x]}
+        self.assertEqual({i: sade(o) for i, o in oyunlar0.items()}, {i: sade(o) for i, o in oyunlar.items()})
         self.assertEqual(gpu0, {i: {a: v for a, v in g.items() if a != "fk"} for i, g in gpu.items()})
 
     def test_her_gun_yeniden_yazilir(self):
@@ -1155,6 +1218,21 @@ class KarmaGunluk(unittest.TestCase):
                 with open(os.path.join(self.yayin, "parcalar.json"), "rb") as f:
                     self.assertEqual(f.read(), once)
                 self.ozet_dogru()
+
+    def test_gizlenen_kanitlar_raporda(self):
+        self.uret()
+        self.assertTrue(gunluk.GIZLENEN_KANIT)
+        self.assertNotIn("gizlenen_kanit", oku(os.path.join(self.d, "rapor", "eksik_parcalar.json")))
+        x = {"id": 570, "ad": "Dota 2", "video": "v", "bas": 0, "gpu": "GTX 1060 6GB", "ayar": "ultra", "fps": 105.0, "tahmin": 192}
+        self.assertEqual(gunluk.gizlenen_kanit_satiri([]), "- Tahminle çeliştiği için uygulamada gösterilmeyen test: 0")
+        self.assertEqual(gunluk.gizlenen_kanit_satiri([x]), "- Tahminle çeliştiği için uygulamada gösterilmeyen test: 1 "
+                         "(Dota 2, GTX 1060 6GB, Ultra: test 105, tahmin 192)")
+
+    def test_celiski_denetimi_listeyi_durdurmaz(self):
+        with mock.patch.object(gunluk.celiski, "gunluk", side_effect=OSError("x")):
+            self.assertEqual(gunluk.celiski_satirlari(), ["- Çelişki denetimi: yapılamadı (x)"])
+        with mock.patch.object(gunluk.celiski, "gunluk", lambda: {"celisen": [], "aday": []}):
+            self.assertEqual(gunluk.celiski_satirlari(), ["- Çelişki denetimi: tahminle çelişen yeni test yok"])
 
     def test_rapor_satiri(self):
         self.assertEqual(gunluk.karma_satiri({"karma": 160, "karma_kullanici": []}), "\n- Karma model: 160 oyun")

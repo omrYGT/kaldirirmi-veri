@@ -66,6 +66,7 @@ import yetiskin  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geri_test  # noqa: E402  ("Güven: Yüksek" ölçütleri)
+import celiski  # noqa: E402  (tahminle çelişen testler)
 import youtube_fps  # noqa: E402  (Lite örneklem kontrolü özeti)
 import steam_veri as S  # noqa: E402
 import igdb_kapak  # noqa: E402
@@ -501,6 +502,22 @@ def cpu_uyari_satiri(liste):
 GUVEN_TUTARSIZ = []   # son oyun listesi üretiminde güven / katılan test sayısı çelişen oyunlar (liste yazılmadı)
 
 
+GIZLENEN_KANIT = []   # son oyun listesinde tahminle çeliştiği için gösterilmeyen testler (kanit.uzaklik_denetimi)
+
+
+def gizlenen_kanit_satiri(liste):
+    return (f"- Tahminle çeliştiği için uygulamada gösterilmeyen test: {len(liste)}"
+            + (" (" + " | ".join(f"{x['ad']}, {celiski.test_metni(x)}" for x in liste) + ")" if liste else ""))
+
+
+def celiski_satirlari():
+    """Çelişki denetimi (arac/celiski.py): data/youtube/celiskiler.json'u yazar. Dönüş: günlük raporun satırları"""
+    try:
+        return celiski.rapor_satirlari(celiski.gunluk())
+    except Exception as e:  # noqa: BLE001 - denetim oyun listesini durdurmamalı; dünkü celiskiler.json kalır
+        return [f"- Çelişki denetimi: yapılamadı ({e})"]
+
+
 def guven_uyari_satiri(liste):
     """Güven sayısı ile tahmine katılan test sayısı çelişirse yayin/ yazılmaz; raporda UYARI."""
     if not liste:
@@ -537,6 +554,7 @@ def _liste_ve_parcalar():
     parca_uret.yaz(YAYIN)
     rapor = uygulama_verisi.main(YAYIN)
     GUVEN_TUTARSIZ[:] = rapor.get("guven_tutarsiz") or []
+    GIZLENEN_KANIT[:] = rapor.pop("gizlenen_kanit", None) or []
     if GUVEN_TUTARSIZ and onceki is not None:
         with open(yol, "wb") as f:
             f.write(onceki)
@@ -658,6 +676,7 @@ def main():
         yetiskin_satiri = f"- Yetişkin içerik kontrolü: yapılamadı ({e})"
 
     oyun_listesini_yaz()
+    celiski_satiri = celiski_satirlari()      # kalibrasyondan önce: çelişen test bugünkü katsayılara girmez
     try:
         kal = topluluk_kalibrasyon.calistir(
             lambda: _supabase_cagir("kalibrasyon_ozeti", {"p_en_az": topluluk_kalibrasyon.EN_AZ_CIHAZ}), YAYIN)
@@ -748,6 +767,8 @@ def main():
         igdb_satiri,
         kal_satiri,
         guven_uyari_satiri(GUVEN_TUTARSIZ),
+        *celiski_satiri,
+        gizlenen_kanit_satiri(GIZLENEN_KANIT),
         lap_satiri,
         *kapsam_satirlari(),
         yt_olc_satiri,

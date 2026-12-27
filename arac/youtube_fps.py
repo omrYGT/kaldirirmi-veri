@@ -1520,8 +1520,10 @@ def low1_sorunu(fps, low1, avg=None):
 
 
 def okuma_yaz(k, d):
-    """Kaydın değerlerini yeni okumanınkiyle (degerlendir) değiştirir."""
-    for a in ("avg", "anlik", "yontem"):
+    """Kaydın değerlerini yeni okumanınkiyle (degerlendir) değiştirir. Çelişki doğrulaması yalnız değer aynı kaldıysa
+    (%HAFIF_FARK içinde) yeni okumaya geçer."""
+    ayni = d.get("fps") and k.get("fps") and abs(d["fps"] - k["fps"]) <= HAFIF_FARK * k["fps"]
+    for a in ("avg", "anlik", "yontem") + (() if ayni and k.get("celiski") == "dogrulandi" else ("celiski",)):
         k.pop(a, None)
     k.update({a: d.get(a) for a in ("fps", "low1", "okuma", "yayilim", "durum")},
              **{a: d[a] for a in ("avg", "anlik", "yontem") if a in d})
@@ -2160,15 +2162,26 @@ def yalniz_kontrol_kayitlari(olcumler):
             and kabul_edilen({**k, "durum": "otomatik"}, onayli)}
 
 
+def celisen_mi(k):
+    """Tahminle çeliştiği için "kontrol"e alınmış (arac/celiski.py), yeniden okunmayı bekleyen kayıt mı?"""
+    return k.get("durum") == "kontrol" and k.get("celiski") == "bekliyor"
+
+
 def yeniden_okunacaklar(olcumler):
-    """"kontrol" okumaları (yayılım / tutarsızlık), kontrol modelleriyle yeniden okunacaklar: önce hiç kabul edilen
-    ölçümü olmayan oyunlarınkiler (yalniz_kontrol_kayitlari), sonra Lite'ın öteki okumaları; ikisinde de en yeniler
+    """"kontrol" okumaları (yayılım / tutarsızlık), kontrol modelleriyle yeniden okunacaklar: önce tahminle çelişenler
+    (celisen_mi; onlar kabul edilmiş testlerdi, uygulamadan çıktılar; içlerinde önce ölçümsüz kalan, en çok testi çelişen
+    oyununkiler: tahmini o gün gereksinime döndü), sonra hiç kabul edilen
+    ölçümü olmayan oyunlarınkiler (yalniz_kontrol_kayitlari), sonra Lite'ın öteki okumaları; hepsinde en yeniler
     önce. Örneklem kontrolünde tutmayan, birden fazla kartlı, yanlış oyuna yazılmış, deneme hakkı bitenler ve elle
-    bakılacak deneme okumaları ("deneme") hariç."""
+    bakılacak deneme okumaları ("deneme") hariç. Çelişenin deneme hakkı ayrıdır ("celiski_deneme")."""
     yalniz = yalniz_kontrol_kayitlari(olcumler)
-    sirali = sorted(sorted(olcumler, key=lambda k: k.get("tarih") or "", reverse=True), key=lambda k: id(k) not in yalniz)
-    return [k for k in sirali
-            if (k.get("model") == OKUYUCU_MODEL or id(k) in yalniz) and k.get("durum") == "kontrol" and k.get("tur") != "cpu"
+    yeniler = sorted(olcumler, key=lambda k: k.get("tarih") or "", reverse=True)
+    celisen = [k for k in yeniler if celisen_mi(k) and k.get("celiski_deneme", 0) < YENIDEN_EN_FAZLA_DENEME and not yanlis_oyun_mu(k)]
+    oyunlar = [k["oyun_id"] for k in celisen]
+    celisen.sort(key=lambda k: (id(k) not in yalniz, -oyunlar.count(k["oyun_id"])))
+    return celisen + [k for k in sorted(yeniler, key=lambda k: id(k) not in yalniz)
+            if not celisen_mi(k)
+            and (k.get("model") == OKUYUCU_MODEL or id(k) in yalniz) and k.get("durum") == "kontrol" and k.get("tur") != "cpu"
             and not k.get("onaysiz") and not k.get("deneme") and not k.get("performans_modu")
             and k.get("ornek") != "tutmadi" and "birden fazla kart" not in (k.get("not") or "") and not yanlis_oyun_mu(k)
             and k.get("yeniden") != "tuttu" and k.get("yeniden_deneme", 0) < YENIDEN_EN_FAZLA_DENEME]
@@ -2188,6 +2201,30 @@ def yeniden_uygula(k, d, model):
         return "tuttu"
     k["yeniden"] = "tutmadi"
     return "tutmadi"
+
+
+def celiski_uygula(k, d, model):
+    """Tahminle çelişen testin güçlü modelle yeniden okunması (d). Yeni okuma eskisinin %HAFIF_FARK içindeyse test doğrudur:
+    "otomatik"e döner ve "celiski": "dogrulandi" ile bir daha işaretlenmez. Farklıysa yeni değer geçer (eskisi "onceki_fps");
+    o da çelişirse yeniden işaretlenir, deneme hakkı bitince "kontrol"de kalır. Kendi içinde tutarsız okuma kaydı
+    değiştirmez. Dönüş: "dogrulandi" | "degisti" | "tutmadi"."""
+    k["celiski_deneme"] = k.get("celiski_deneme", 0) + 1
+    if d.get("durum") != "otomatik" or not d.get("fps"):
+        return "tutmadi"
+    eski = k["fps"]
+    k["not"] = "; ".join(n for n in (k.get("not") or "").split("; ") if n and n != TK.CELISKI_NEDENI)
+    if abs(d["fps"] - eski) <= HAFIF_FARK * eski:
+        k.update(durum="otomatik", celiski="dogrulandi", yeniden_model=model, yeniden_fps=d["fps"],
+                 yeniden_fark=round(abs(d["fps"] - eski) / d["fps"], 3))
+        k.pop("kesit", None)
+        not_ekle(k, f"tahminle çelişiyordu, {model} doğruladı: {d['fps']:g}")
+        return "dogrulandi"
+    okuma_yaz(k, d)
+    k.update(onceki_fps=eski, model=model)
+    if k.get("ornek") == "bekliyor":         # örneklem kontrolü Lite'ın okumasını sınar; bu değer artık Lite'ın değil
+        k.pop("ornek")
+    not_ekle(k, f"tahminle çelişiyordu, {model} yeniden okudu: {eski:g} -> {d['fps']:g}")
+    return "degisti"
 
 
 def cakisma_yeniden_okunacaklar(olcumler, kanal_id):
@@ -2217,11 +2254,11 @@ def cakisma_uygula(k, d, model):
 def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None, uygula=None):
     """Lite'ın "kontrol" okumalarını (ya da verilen kayıtları) kontrol modelleriyle (aynı kesit, kanal talimatıyla)
     yeniden okur; en fazla en_fazla istek. Kesiti saklanmamış eski kayıtların bölüm sınırları video açıklamasından
-    kurulur (yt); açıklamada bölüm yoksa yalnız kontrol okuması olan oyunda bölümün ilk EN_KISA_BOLUM saniyesi (bundan
-    kısa bölüm tutulmaz). Kaydı okuyan model en son denenir. uygula(k, d, model): varsayılan yeniden_uygula. sayac: {"tuttu", "tutmadi", "okunamadi",
-    "istek"}. Dönüş: değişen kayıtların videoları."""
+    kurulur (yt); açıklamada bölüm yoksa yalnız kontrol okuması olan oyunda ve tahminle çelişen testte bölümün ilk
+    EN_KISA_BOLUM saniyesi (bundan kısa bölüm tutulmaz). Kaydı okuyan model en son denenir. uygula(k, d, model):
+    varsayılan yeniden_uygula, tahminle çelişen testte celiski_uygula. sayac: {"tuttu", "tutmadi", "dogrulandi", "degisti",
+    "okunamadi", "istek"}. Dönüş: değişen kayıtların videoları."""
     degisen = set()
-    uygula = uygula or yeniden_uygula
     if not getattr(gem, "kontrolcular", None) or en_fazla <= 0:
         return degisen
     bekleyen, yalniz = {}, yalniz_kontrol_kayitlari(olcumler)
@@ -2236,7 +2273,7 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None,
                 for k in bekleyen.get(v["id"], []):
                     if not k.get("kesit") and k["bas"] in bas:
                         k["kesit"] = list(kesit({**bas[k["bas"]], "menusuz": k.get("kanal") in KANAL_ISTEM}))
-                    elif not k.get("kesit") and id(k) in yalniz and k["bas"] + EN_KISA_BOLUM <= sure:
+                    elif not k.get("kesit") and (id(k) in yalniz or celisen_mi(k)) and k["bas"] + EN_KISA_BOLUM <= sure:
                         k["kesit"] = [k["bas"] + 5, k["bas"] + EN_KISA_BOLUM]
     for vid, kayitlar in bekleyen.items():
         kayitlar = [k for k in kayitlar if k.get("kesit")]
@@ -2270,11 +2307,13 @@ def lite_kontrol_yeniden(gem, olcumler, sayac, en_fazla, yt=None, kayitlar=None,
                     continue
                 d = okunan.get(ks)
                 if d:
-                    sonuc = uygula(k, d, gem.son_model or gem.kontrolcular[0])
+                    islem = uygula or (celiski_uygula if celisen_mi(k) else yeniden_uygula)
+                    sonuc = islem(k, d, gem.son_model or gem.kontrolcular[0])
                     sayac[sonuc] = sayac.get(sonuc, 0) + 1
                     degisen.add(vid)
                 else:
-                    k["yeniden_deneme"] = k.get("yeniden_deneme", 0) + 1
+                    a = "celiski_deneme" if celisen_mi(k) else "yeniden_deneme"
+                    k[a] = k.get(a, 0) + 1
                     sayac["okunamadi"] = sayac.get("okunamadi", 0) + 1
     return degisen
 
@@ -2286,6 +2325,7 @@ def kontrol_sirasi(olcumler, sira):
              if k.get("durum") == "kontrol" and k.get("kanal") == TK.REFERANS_KANAL and k.get("yontem") != OKUMA_YONTEMI
              and kabul_edilen({**k, "durum": "otomatik"}, {TK.REFERANS_KANAL}) and kalibrasyona_yarar(k)
              and not k.get("deneme") and not k.get("onaysiz") and not k.get("sinirli") and not yanlis_oyun_mu(k)
+             and not celisen_mi(k)       # tahminle çelişen testi Lite değil güçlü model okur (yeniden_okunacaklar)
              and "birden fazla kart" not in (k.get("not") or "") and k.get("yontem_deneme", 0) < YENIDEN_EN_FAZLA_DENEME]
     return sorted(uygun, key=lambda k: (sira.get(k["oyun_id"], 10 ** 9), k["video"], k["bas"]))
 
@@ -3330,6 +3370,8 @@ def calistir(adet=3, sure_dk=None):
     olcumler, islenen, hatalar = _oku(OLCUMLER, []), set(_oku(ISLENEN, [])), _oku(HATALAR, {})
     kalici = {v for v, h in hatalar.items() if h.get("sayi", 0) >= EN_FAZLA_HATA}
     kilit_yeni = kismi_kilit_isaretle(olcumler)     # kısmi FPS kilidi: eski okumalar da (k'ya girmez)
+    # günlük işin çelişki denetimi (arac/celiski.py): durum burada kalıcı olur, 3. adımda güçlü modelle yeniden okunur
+    celisen_yeni = TK.celiski_isaretle(olcumler, os.path.join(os.path.dirname(OLCUMLER), TK.CELISKILER))
     olculen = {(k["video"], k["bas"]) for k in olcumler if k.get("tur") != "cpu"}
     olculen_cpu = {(k["video"], k["bas"], k["cpu"]) for k in olcumler if k.get("tur") == "cpu" and k.get("cpu")}
     olc_depo = _oku(OLCEKLEME, {})
@@ -4006,16 +4048,21 @@ def calistir(adet=3, sure_dk=None):
             if sonuc:
                 break
 
-    # 3) Kalan 3.8 Flash + Hydrogen bütçesi: Lite'ın "kontrol" okumaları yeniden okunur (tutarlıysa "otomatik")
-    yeniden = {"tuttu": 0, "tutmadi": 0, "okunamadi": 0, "istek": 0}
+    # 3) Kalan 3.8 Flash + Hydrogen bütçesi: önce tahminle çelişen testler, sonra Lite'ın "kontrol" okumaları yeniden
+    #    okunur (tutarlıysa "otomatik"). Henüz okunmamış çelişen değer ayar sırası denetiminde kardeşini düşürmez.
+    yeniden = {"tuttu": 0, "tutmadi": 0, "okunamadi": 0, "istek": 0, "dogrulandi": 0, "degisti": 0}
+    celisen_once = sum(k.get("celiski_deneme", 0) for k in istek_olcumleri)
     yeniden_hak = kontrol_modeli_kalani(gem, butce)
     if yeniden_hak:
         once = gem.gonderilen
         for vid in lite_kontrol_yeniden(gem, istek_olcumleri, yeniden, yeniden_hak, yt):
-            sira_kontrol([k for k in olcumler if k["video"] == vid])
+            sira_kontrol([k for k in olcumler if k["video"] == vid and not celisen_mi(k)])
         butce["saniye"] += gem.gonderilen - once
         butce["istek"] += yeniden["istek"]
         butce["yeniden_istek"] = butce.get("yeniden_istek", 0) + yeniden["istek"]
+
+    celisen_sonucsuz = (sum(k.get("celiski_deneme", 0) for k in istek_olcumleri) - celisen_once
+                        - yeniden["dogrulandi"] - yeniden["degisti"])
 
     # 4) zWORMz'un eski yöntemle okunmuş "kontrol" kayıtları (ayar.json "kontrol_yeniden"), popüler oyundan başlayarak.
     #    Yalnız yeni videolar bittiyse ya da 7 saatlik payları dolduysa; süresi ayrı sayılır, onların payından harcamaz.
@@ -4108,6 +4155,9 @@ def calistir(adet=3, sure_dk=None):
               "", f"Lite 'kontrol' okumalarının yeniden okunması (kalan 3.8 Flash + Hydrogen bütçesi, {yeniden_hak} istek): "
                   f"{yeniden['istek']} istek, otomatiğe geçen {yeniden['tuttu']}, tutmayan {yeniden['tutmadi']}, "
                   f"okunamayan {yeniden['okunamadi']} · bekleyen {len(yeniden_okunacaklar([k for k in olcumler if k.get('kanal') not in durdurulan]))}",
+              "", f"Tahminle çelişen testler: yeni işaretlenen {len(celisen_yeni)}, doğrulanan {yeniden['dogrulandi']}, "
+                  f"değeri değişen {yeniden['degisti']}, sonuçsuz {celisen_sonucsuz} · bekleyen "
+                  f"{sum(celisen_mi(k) and k.get('celiski_deneme', 0) < YENIDEN_EN_FAZLA_DENEME for k in olcumler)}",
               *(["", kontrol_yeniden_satiri(butce, len(kontrol_sirasi(olcumler, oyun_sira)))
                  or "Eski 'kontrol' kayıtları: bugün yeniden okuma yapılmadı"] if kontrol_acik else []),
               "", f"503 nedeniyle atlanan video: {butce.get('atlanan_503', 0)} (bugün)",

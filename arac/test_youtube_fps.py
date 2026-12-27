@@ -1317,6 +1317,36 @@ class Akis(unittest.TestCase):
         self.assertEqual(Y.cakisma_yeniden_okunacaklar(self.oku("olcumler", []), self.TI), [],
                          "kontrol modeliyle okunanlar bir daha okunmaz")
 
+    def test_celisen_test_kaydedilir_ve_guclu_modelle_yeniden_okunur(self):
+        """Günlük işin yazdığı celiskiler.json: durum olcumler.json'a işlenir, kontrol modelleri yeniden okur (Lite değil)"""
+        SahteGemini.kontrolcular_ayar = list(Y.KONTROL_MODELLERI)
+        kayitlar = [{**self.kabul_olcum(1091500, "GTX 1660 Super", ayar, video_id=v), "model": Y.OKUYUCU_MODEL, "fps": 40.0,
+                     "kesit": [35, 155]} for v, ayar in (("a", "yuksek"), ("b", "ultra"), ("c", "dusuk"))]
+        Y._yaz(self.yollar["olcumler"], kayitlar)
+        Y._yaz(os.path.join(self.gecici.name, Y.TK.CELISKILER), {"kayitlar": [
+            {a: k[a] for a in ("video", "bas", "oyun_id", "gpu", "ayar", "fps")} for k in kayitlar[:2]]})
+        SahteYT.sayfalar = [[]]
+        SahteGemini.cevaplar = [fpsli_cevap(41), fpsli_cevap(90)]
+        _, gem = self.calistir(adet=0)
+        self.assertEqual(sorted(gem.kontrol_istekleri), ["a", "b"])
+        k = {x["video"]: x for x in self.oku("olcumler", [])}
+        sonuc = {v: (x["durum"], x["fps"], x.get("celiski")) for v, x in k.items()}
+        self.assertEqual(sorted(x[1:] for x in (sonuc["a"], sonuc["b"])), [(40.0, "dogrulandi"), (90.0, None)])
+        self.assertEqual((sonuc["a"][0], sonuc["b"][0], sonuc["c"]), ("otomatik", "otomatik", ("otomatik", 40.0, None)))
+        self.assertIn("Tahminle çelişen testler: yeni işaretlenen 2, doğrulanan 1, değeri değişen 1, sonuçsuz 0 · bekleyen 0", self.rapor)
+
+    def test_celisen_testler_istek_kalmazsa_kontrolde_bekler(self):
+        """Bütçe yoksa istek atılmaz; işaret olcumler.json'da kalır, bekleyenler raporda görünür"""
+        k = {**self.kabul_olcum(1091500, "GTX 1660 Super", "yuksek", video_id="a"), "model": Y.OKUYUCU_MODEL, "kesit": [35, 155]}
+        Y._yaz(self.yollar["olcumler"], [k])
+        Y._yaz(os.path.join(self.gecici.name, Y.TK.CELISKILER), {"kayitlar": [k]})
+        SahteYT.sayfalar = [[]]
+        _, gem = self.calistir(adet=0)
+        self.assertEqual(gem.istekler, [])
+        yeni = self.oku("olcumler", [])[0]
+        self.assertEqual((yeni["durum"], yeni["celiski"], yeni["not"].split("; ")[-1]), ("kontrol", "bekliyor", "tahminle çelişiyor"))
+        self.assertIn("yeni işaretlenen 1, doğrulanan 0, değeri değişen 0, sonuçsuz 0 · bekleyen 1", self.rapor)
+
     def test_kanal_dogrulamasi_gunluk_payi(self):
         Y._yaz(self.yollar["olcumler"], [self.kabul_olcum(1091500, "RTX 3060 12GB", "yuksek")])
         ids = [f"t{i}" for i in range(8)]
@@ -2392,6 +2422,114 @@ class ElleKontrol(unittest.TestCase):
         self.assertIn("geçti — 143/143, 47/47, 783/840 (fark %-7..%0)", zw)
         bb = next(x for x in s if "Benchmark Blitzz" in x)
         self.assertIn("kaldı — 90/142", bb)
+
+
+class CeliskiYenidenOkuma(unittest.TestCase):
+    """Tahminle çeliştiği için "kontrol"e alınan test (arac/celiski.py) güçlü modelle yeniden okunur"""
+    ZW = Y.TK.REFERANS_KANAL
+
+    def k(self, video="v", fps=50.0, **ek):
+        return {"video": video, "kanal": self.ZW, "bas": 100, "oyun_id": 1, "gpu": "X", "cpu": "C", "ayar": "ultra", "cozunurluk": 1080,
+                "olcekleme": "kapali", "fg": False, "rt": False, "fps": fps, "low1": None, "durum": "kontrol", "tarih": "2026-12-20",
+                "model": Y.OKUYUCU_MODEL, "kesit": [105, 200], "celiski": "bekliyor", "not": "tahminle çelişiyor", **ek}
+
+    def gem(self, *fpsler):
+        class Gem:
+            kontrolcular, istek, son_model, istenen = ["guclu-1", "guclu-2"], 0, None, []
+
+            def oku(self, vid, bolumler, modeller=None, **_):
+                self.istek += 1
+                self.son_model = modeller[0]
+                self.istenen.append((vid, [b["kesit"] for b in bolumler], modeller))
+                f = fpsler[self.istek - 1]
+                return {"bolumler": [{"bolum": i, "okumalar": [{"fps": f}] * 5 if f else []} for i in range(len(bolumler))]}
+        g = Gem()
+        g.istenen = []
+        return g
+
+    def test_ayni_okuma_dogrular_ve_bir_daha_isaretlenmez(self):
+        k, sayac, gem = self.k(), {}, self.gem(54)            # eskisinin %10'u içinde
+        self.assertEqual(Y.lite_kontrol_yeniden(gem, [k], sayac, 10), {"v"})
+        self.assertEqual((k["durum"], k["celiski"], k["fps"], k["model"]), ("otomatik", "dogrulandi", 50.0, Y.OKUYUCU_MODEL))
+        self.assertEqual((k["yeniden_model"], k["yeniden_fps"], sayac["dogrulandi"]), ("guclu-1", 54.0, 1))
+        self.assertNotIn("tahminle çelişiyor", k["not"].split("; "))
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, Y.TK.CELISKILER)
+            Y._yaz(yol, {"kayitlar": [k]})
+            self.assertEqual(Y.TK.celiski_isaretle([k], yol), [])
+        self.assertEqual(Y.yeniden_okunacaklar([k]), [])
+
+    def test_farkli_okuma_yeni_degeri_yazar(self):
+        """%10'dan farklı: yeni değer geçer, eskisi "onceki_fps"te; yeni değer de çelişirse yeniden işaretlenebilir"""
+        for ornek, kalan in (("bekliyor", None), ("tuttu", "tuttu")):
+            k, sayac = self.k(ornek=ornek), {}
+            Y.lite_kontrol_yeniden(self.gem(130), [k], sayac, 10)
+            self.assertEqual((k["durum"], k["fps"], k["onceki_fps"], k["model"]), ("otomatik", 130.0, 50.0, "guclu-1"))
+            self.assertNotIn("celiski", k)
+            self.assertNotIn("tahminle çelişiyor", k["not"].split("; "))
+            self.assertEqual((sayac["degisti"], k.get("ornek")), (1, kalan))
+
+    def test_dogrulanan_test_baska_nedenle_yeniden_okununca_isaretlenmez(self):
+        """Yöntem yenilemesi her gün eski testleri yeniden okur: aynı değer (%10 içinde) çıkarsa doğrulama kalır"""
+        for fps, kalan in ((54.0, "dogrulandi"), (46.0, "dogrulandi"), (56.0, None), (44.0, None)):
+            k = self.k(durum="otomatik", celiski="dogrulandi")
+            Y.okuma_yaz(k, {"fps": fps, "low1": None, "okuma": 5, "yayilim": 0.0, "durum": "otomatik"})
+            self.assertEqual((k["fps"], k.get("celiski")), (fps, kalan))
+        k = self.k()                                          # henüz doğrulanmamış işaret yeni okumayla kalkar
+        Y.okuma_yaz(k, {"fps": 50.0, "low1": None, "okuma": 5, "yayilim": 0.0, "durum": "otomatik"})
+        self.assertNotIn("celiski", k)
+
+    def test_olcumsuz_kalan_oyunun_testi_once_okunur(self):
+        """Bütün testleri çelişen oyun ölçümsüz kalır, tahmini gereksinime döner (Rocket League, 27.12.2026: 780M'de 82 -> 34,
+        gerçek 90): önce onlar, içlerinde de en çok testi çelişen"""
+        dolu = self.k("dolu", oyun_id=1, tarih="2026-12-26")
+        kabul = self.k("kabul", oyun_id=1, durum="otomatik", celiski="dogrulandi")
+        tek = self.k("tek", oyun_id=2, tarih="2026-12-25")
+        iki = [self.k(v, oyun_id=3, tarih="2026-12-01") for v in ("iki-a", "iki-b")]
+        self.assertEqual([k["video"] for k in Y.yeniden_okunacaklar([dolu, kabul, tek, *iki])], ["iki-a", "iki-b", "tek", "dolu"])
+
+    def test_tutarsiz_ya_da_okunamayan_kontrolde_kalir_en_fazla_iki_deneme(self):
+        k = self.k(yeniden="tuttu", yeniden_deneme=2)          # önceki yeniden okuma hakkı ayrı sayılır
+        for deneme in (1, 2):
+            self.assertEqual(Y.yeniden_okunacaklar([k]), [k])
+            Y.lite_kontrol_yeniden(self.gem(None), [k], {}, 10)
+            self.assertEqual((k["durum"], k["celiski"], k["fps"], k["celiski_deneme"]), ("kontrol", "bekliyor", 50.0, deneme))
+        self.assertEqual(Y.yeniden_okunacaklar([k]), [])
+
+    def test_modeller_anlasamazsa_sonsuza_kadar_okunmaz(self):
+        k = self.k()
+        for fps in (130, 60):
+            Y.lite_kontrol_yeniden(self.gem(fps), [k], {}, 10)
+            self.assertEqual((k["durum"], k["fps"]), ("otomatik", float(fps)))
+            k.update(durum="kontrol", celiski="bekliyor")
+        self.assertEqual(Y.yeniden_okunacaklar([k]), [])
+
+    def test_sirada_once_ve_lite_okumaz(self):
+        """Uygulamadan bir test çıkardığı için öteki "kontrol"lerden önce; Lite'ın sırasına (kontrol_sirasi) girmez"""
+        yalniz = self.k("a", oyun_id=2, celiski=None, tarih="2026-12-27")
+        celisen = [self.k("b", model="gemini-3.8-flash"), self.k("c", ornek="tutmadi")]
+        self.assertEqual([k["video"] for k in Y.yeniden_okunacaklar([yalniz, *celisen])], ["b", "c", "a"])
+        self.assertEqual([k["video"] for k in Y.kontrol_sirasi([yalniz, *celisen], {})], ["a"])
+
+    def test_kesiti_saklanmamis_kayit(self):
+        k = self.k(kesit=None)
+        yt = CpuTamamla.SahteYT({"v": "bölüm yok"})
+        yt.detaylar = lambda ids: [{"id": i, "snippet": {"description": ""}, "contentDetails": {"duration": "PT10M"}} for i in ids]
+        gem = self.gem(50)
+        Y.lite_kontrol_yeniden(gem, [k, self.k("z", durum="otomatik", celiski=None)], {}, 10, yt)
+        self.assertEqual([x[1] for x in gem.istenen], [[(105, 130)]])
+        self.assertEqual(k["celiski"], "dogrulandi")
+
+    def test_istek_siniri_korunur(self):
+        kayitlar = [self.k(v) for v in "abc"]
+        gem = self.gem(50, 50, 50)
+        Y.lite_kontrol_yeniden(gem, kayitlar, {}, 2)
+        self.assertEqual((gem.istek, [k["celiski"] for k in kayitlar]), (2, ["dogrulandi", "dogrulandi", "bekliyor"]))
+
+    def test_deger_degisince_dogrulama_kalkar(self):
+        k = self.k(celiski="dogrulandi", durum="otomatik")
+        Y.okuma_yaz(k, {"fps": 90.0, "low1": None, "okuma": 5, "yayilim": 0.0, "durum": "otomatik"})
+        self.assertNotIn("celiski", k)
 
 
 class LiteGurultusu(unittest.TestCase):

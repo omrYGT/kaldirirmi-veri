@@ -104,6 +104,8 @@ HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 YT_AYAR = os.path.join(KOK, "data", "youtube", "ayar.json")
 ELLE_OKUMALAR = os.path.join(KOK, "data", "youtube", "elle_okumalar.json")   # her zaman olcumler.json'un yanında aranır
+CELISKILER = "celiskiler.json"               # tahminle çelişen testler (arac/celiski.py); olcumler.json'un yanında aranır
+CELISKI_NEDENI = "tahminle çelişiyor"
 GEREKSINIM_DUZELTME = os.path.join(KOK, "data", "gereksinim_duzeltme.json")
 KARARLAR = os.path.join(KOK, "data", "kalibrasyon_kararlari.json")
 KARMA = os.path.join(KOK, "data", "karma_katsayilari.json")
@@ -601,6 +603,7 @@ def laptop_dogrulamasi_kaydet(topluluk, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR,
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    celiski_isaretle(olcumler, os.path.join(os.path.dirname(olcum_yol), CELISKILER))
     kanallar = {a: dict(v) for a, v in (ayar.get("kanallar") or {}).items()}
     for kanal, d in kanallar.items():
         if d.get("laptop"):
@@ -674,6 +677,27 @@ def _yt_grubu(k):
     return {"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"], "ram": k.get("ram") or 16,
             "ayar": k["ayar"], "harita": "", "fps": k["fps"], "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube",
             "video": k.get("video"), "bas": k.get("bas")}
+
+
+def celiski_isaretle(olcumler, yol=None):
+    """celiskiler.json'daki testleri "kontrol"e alır (neden: "tahminle çelişiyor", "celiski": "bekliyor"); olcumler yerinde
+    değişir, işaretlenenler döner. Dosyayı günlük iş yazar; olcumler.json'a YouTube işi işler. O çalışana kadar da test
+    tahmine ve kanıt listesine girmesin diye bütün okuyucular bunu çağırır. Yeniden okumada doğrulanan ("celiski":
+    "dogrulandi"), değeri değişen ya da elle onaylanan test işaretlenmez."""
+    try:
+        with open(yol or os.path.join(os.path.dirname(YT_OLCUMLER), CELISKILER), encoding="utf-8") as f:
+            kayitlar = json.load(f)["kayitlar"]
+        celisen = {(x["video"], x["bas"], x["oyun_id"], x["gpu"], x["ayar"], float(x["fps"])) for x in kayitlar}
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    sonuc = []
+    for k in olcumler:
+        if (isinstance(k, dict) and k.get("durum") == "otomatik" and not k.get("celiski") and k.get("tur") != "cpu" and k.get("fps")
+                and (k.get("video"), k.get("bas"), k.get("oyun_id"), k.get("gpu"), k.get("ayar"), float(k["fps"])) in celisen):
+            notlar = [n for n in (k.get("not") or "").split("; ") if n and n != CELISKI_NEDENI]
+            k.update(durum="kontrol", celiski="bekliyor", **{"not": "; ".join(notlar + [CELISKI_NEDENI])})
+            sonuc.append(k)
+    return sonuc
 
 
 def elle_okumalar(olcumler, yol=ELLE_OKUMALAR):
@@ -752,6 +776,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
         return []
     if not isinstance(ayar, dict) or not isinstance(olcumler, list):
         return []
+    celiski_isaretle(olcumler, os.path.join(os.path.dirname(olcum_yol), CELISKILER))
     kat = ayar.get("kalibrasyona_kat")
     dogru = dogrulanmis_kanallar(olcumler, ayar.get("kanallar")) if kat else set()
     gruplar = []

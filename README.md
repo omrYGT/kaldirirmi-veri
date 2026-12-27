@@ -44,6 +44,7 @@ Tahmini gerçek testten uzak olan oyuna YouTube videosundan okuduğun değer `da
 | `data/amd_adlari.json` | AMD işlemcilerin Windows'ta görünen adları ("w/ Radeon 780M Graphics", "Eight-Core Processor"); uygulama işlemciyi bu adlarla tanır |
 | `data/cikis_duzeltme.json` | Elle doğrulanmış çıkış tarihleri; Steam'in tarihini ezer, günlük iş değiştirmez |
 | `data/youtube/elle_okumalar.json` | Elle okunan FPS testleri ("Elle FPS okuması eklemek"); günlük iş değiştirmez |
+| `data/youtube/celiskiler.json` | Tahminle 1,8 kattan fazla çelişen testler (`arac/celiski.py`). Günlük iş yazar; bu testler doğrulanana kadar hesaba girmez, YouTube işi onları güçlü modelle yeniden okur |
 | `data/gereksinim_duzeltme.json` | Gereksinimi yanıltıcı oyunların ekran kartı çarpanı ve işlemci tavanı düzeltmesi; günlük iş değiştirmez |
 | `data/rapor/eksik_parcalar.json` | Günlük işin raporu: tanınmayan parçalar ve okunamayan gereksinimler |
 | `arac/gunluk.py` | Günlük iş |

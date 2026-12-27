@@ -11,12 +11,14 @@ Kullanan: motor/uygulama_verisi.py, yayin/oyunlar.json'a isteğe bağlı alanlar
              "diger". Karar data/kalibrasyon_kararlari.json'dan (topluluk_kalibrasyon.calistir yazar); kararı
              bilinmeyen ölçümde alan yazılmaz. Uygulama bu kanıtın altına "Tahmine katılmadı: <neden>" yazar; böylece
              "Tahmini" rozeti ile "Benzer sistemde gerçek test" satırı birbiriyle çelişmez.
+             "dis"li test, aynı parçalarla yayınlanan tahminden UZAK_ORAN kattan fazla uzaksa hiç yazılmaz (uzaklik_denetimi).
   "aralik":  tahminin ± oranı (0.20 / 0.25 / 0.40, güven.olcum'a göre; geliştiricininki olmayan tek ölçüm 0.40)
   "guven.yuksek" (22.12.2026+): true = "Güven: Yüksek" (yuksek_guven kuralı); geçmeyen oyunda alan yazılmaz
   "lowOran": %1 low / ortalama FPS (0.4–0.95)
 Eski uygulamalar bu alanları okumaz; SEMA değişmez.
 """
 import json
+import math
 import os
 import statistics
 import sys
@@ -24,12 +26,15 @@ import sys
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 GUVEN_OLCUTLERI = os.path.join(KOK, "data", "guven_olcutleri.json")   # arac/geri_test.py olcutleri_yaz
+sys.path.insert(0, os.path.join(KOK, "site"))
+import fps_motoru as F  # noqa: E402  (uygulamadaki tahminin aynısı)
 sys.path.insert(0, os.path.join(KOK, "arac"))
 from youtube_fps import KANALLAR  # noqa: E402  (kanal kimliği -> görünen ad)
 import topluluk_kalibrasyon  # noqa: E402  (elle okumalar)
 
 ONAYLI = ("otomatik", "onayli")
 EN_FAZLA_KANIT = 12
+UZAK_ORAN = 1.5            # tahmine katılmayan test, yayınlanan tahminden bu kattan fazla uzaksa gösterilmez
 YUKSEK_OLCUM, YUKSEK_VIDEO, YUKSEK_HATA = 5, 3, 15.0
 VARSAYILAN_LOW = 0.75
 LOW_EN_AZ, LOW_EN_COK = 0.4, 0.95
@@ -45,6 +50,7 @@ def olcumleri_oku(yol=OLCUMLER):
         return []
     if not isinstance(veri, list):
         return []
+    topluluk_kalibrasyon.celiski_isaretle(veri, os.path.join(os.path.dirname(yol), topluluk_kalibrasyon.CELISKILER))
     elle = topluluk_kalibrasyon.elle_okumalar(
         veri, os.path.join(os.path.dirname(yol), os.path.basename(topluluk_kalibrasyon.ELLE_OKUMALAR)))
     return veri + [{**k, "elle": True} for k in elle]
@@ -78,16 +84,37 @@ def _karar(kararlar, k):
     return kararlar.get(f"{k['video']}@{k.get('bas') or 0}")
 
 
-def kanitlar(olcumler, kararlar=None):
+def uzaklik_denetimi(oyunlar, parcalar):
+    """f(ölçüm): ölçüm, aynı kart, işlemci, RAM ve ayar için YAYINLANAN tahminden UZAK_ORAN kattan fazla uzaksa o tahmin,
+    değilse None. oyunlar: yayına yazılacak kayıtlar (karma dahil), parcalar: parcalar.json içeriği. İşlemcisi bilinmeyen
+    (ya da listede olmayan) testte işlemci tavanı sayılmaz. Tahmini olmayan ölçümde (4K, tanınmayan kart, ayarı yok) None."""
+    oyun = {o["id"]: o for o in oyunlar}
+    gpu, cpu = ({p["ad"]: p for p in parcalar[a]} for a in ("gpu", "cpu"))
+    eski = parcalar.get("eskiAdlar") or {}
+
+    def f(k):
+        o, g = oyun.get(k["oyun_id"]), gpu.get(eski.get(k["gpu"], k["gpu"]))
+        coz = k.get("cozunurluk") or 1080
+        if not o or not g or k.get("ayar") not in F.AYAR or coz not in (1080, 1440):
+            return None
+        c = cpu.get(eski.get(k.get("cpu"), k.get("cpu"))) or {"puan": math.inf}
+        t = F.tahmin(o, F.pc_olustur(g, c, k.get("ram") or 16), k["ayar"], coz)[0]
+        return t if max(t / k["fps"], k["fps"] / t) > UZAK_ORAN else None
+    return f
+
+
+def kanitlar(olcumler, kararlar=None, uzak=None, gizlenen=None):
     """{appid: [kanıt, ...]}, en yeniden eskiye, en fazla 12. Video başlığı saklanmaz. kararlar: {"video@bas": karar}
     (topluluk_kalibrasyon.kararlari_oku); verilirse kalibrasyonda kullanılmayan kanıta "dis" yazılır.
     Kalibrasyona giren (karar "k" / "kc") her ölçüm listede kalır: güven sayısı (guven.youtube) tam bunları sayar,
     liste onunla çelişmemeli. Girmeyenlerden aynı kart + çözünürlük + ayar için yalnız en yeni ölçüm gösterilir;
     aynı anahtarda kalibrasyona giren bir ölçüm varsa girmeyen hiç gösterilmez (onun yerini alamaz).
     12'yi aşarsa önce kalibrasyona girenler alınır.
-    Elle okuma, kalibrasyon kararını verene kadar gösterilmez: güven sayısında henüz yok, liste onunla çelişirdi."""
+    Elle okuma, kalibrasyon kararını verene kadar gösterilmez: güven sayısında henüz yok, liste onunla çelişirdi.
+    uzak: uzaklik_denetimi; tahmine katılmayıp yayınlanan tahminden uzak olan test listeye girmez (yerine aynı anahtarın
+    tahmine yakın testi geçebilir). gizlenen: liste verilirse bu yüzden görünmeyenler (ölçüm, tahmin) olarak eklenir."""
     kararlar = kararlar or {}
-    giren, secilen = [], {}   # secilen: (appid, gpu, coz, ayar) -> girmeyen ölçüm
+    giren, secilen, uzaklar = [], {}, []   # secilen: (appid, gpu, coz, ayar) -> girmeyen ölçüm
     for k in olcumler:
         if not (_onayli(k) and _yerli(k) and k.get("gpu") and k.get("video")):
             continue
@@ -97,10 +124,16 @@ def kanitlar(olcumler, kararlar=None):
             giren.append(k)
             continue
         anahtar = (k["oyun_id"], k["gpu"], k.get("cozunurluk"), k.get("ayar"))
+        tahmin = uzak(k) if uzak and _karar(kararlar, k) else None
+        if tahmin:
+            uzaklar.append((anahtar, k, tahmin))
+            continue
         eski = secilen.get(anahtar)
         if eski is None or (k.get("tarih") or "", k.get("bas") or 0) > (eski.get("tarih") or "", eski.get("bas") or 0):
             secilen[anahtar] = k
     giren_anahtar = {(k["oyun_id"], k["gpu"], k.get("cozunurluk"), k.get("ayar")) for k in giren}
+    if gizlenen is not None:
+        gizlenen += [(k, tahmin) for a, k, tahmin in uzaklar if a not in giren_anahtar]
     oyunlar = {}
     for k in giren:
         oyunlar.setdefault(k["oyun_id"], ([], []))[0].append(k)

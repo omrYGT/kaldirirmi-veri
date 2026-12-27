@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import parcalar as P  # noqa: E402
 import kapak_duzelt  # noqa: E402
 import kanit  # noqa: E402
+import parca_uret  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
 import steam_etiket  # noqa: E402
@@ -235,6 +236,28 @@ def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
     return n
 
 
+def kanit_ekle(out, olcumler):
+    """0.10.0+: YouTube'da ölçülmüş FPS'ler (en fazla 12). Üst düzeyde eski sürümler için süzülmüş liste (eski_surum_kanitlari);
+    farklıysa tam liste (katılmayanlar "dis" notuyla, data/kalibrasyon_kararlari.json) "kalibrasyon.kanit"te, k / kc'siz
+    nesnede de. Kayıtların bütün tahmin alanları yazıldıktan sonra çağrılır: tahmine katılmayıp yayınlanan tahminden uzak
+    olan test yazılmaz (kanit.uzaklik_denetimi). Dönüş: gizlenenler (günlük rapor için)."""
+    gpu, cpu = parca_uret.gpular(), parca_uret.cpular()
+    parca_uret.fk_ekle(gpu, topluluk_kalibrasyon.karma_oku()['kart'])
+    uzak = kanit.uzaklik_denetimi(out, {'gpu': gpu, 'cpu': cpu, 'eskiAdlar': parca_uret.eski_adlar(gpu, cpu)})
+    gizlenen, idler = [], {o['id']: o for o in out}
+    liste = kanit.kanitlar(olcumler, topluluk_kalibrasyon.kararlari_oku(), uzak, gizlenen)
+    for o in out:
+        tam = liste.get(o['id']) or []
+        eski = eski_surum_kanitlari(tam, 'k' in o, (o.get('guven') or {}).get('youtube', 0))
+        if eski:
+            o['kanit'] = eski
+        if tam != eski:
+            o.setdefault('kalibrasyon', {})['kanit'] = tam
+    return [{'id': k['oyun_id'], 'ad': idler[k['oyun_id']]['ad'], 'video': k['video'], 'bas': k.get('bas') or 0,
+             'gpu': k['gpu'], 'ayar': k['ayar'], 'fps': k['fps'], 'tahmin': t}
+            for k, t in sorted(gizlenen, key=lambda x: (x[0]['oyun_id'], x[0]['video'], x[0].get('bas') or 0, x[0]['ayar']))]
+
+
 def eski_surum_kanitlari(tam, k_var, youtube):
     """kc'yi, "kalibrasyon" nesnesini ve "dis" notunu bilmeyen sürümler (0.10.3 ve öncesi) için üst düzey "kanit":
     o sürümler her testi "Benzer sistemde gerçek test" diye notsuz gösterir ve rozeti guven'den okur. Üst düzeyde k
@@ -368,8 +391,6 @@ def main(cikti=None):
     carpanlar = topluluk_kalibrasyon.gereksinim_duzeltmeleri()
     # 0.10.0+: YouTube ölçümlerinden kanıt listesi ve %1 low oranı, Steam inceleme oranı ve oyun modları
     yt_olcumler = kanit.olcumleri_oku()
-    # Kalibrasyonda kullanılmayan kanıtlar "dis" (neden) ile işaretlenir (data/kalibrasyon_kararlari.json)
-    kanit_listesi = kanit.kanitlar(yt_olcumler, topluluk_kalibrasyon.kararlari_oku())
     low_oyun, low_genel = kanit.low_oranlari(yt_olcumler)
     steam_bilgi = steam_ek.bilgiler()
     # Steam kullanıcı etiketleri (benzer oyun önerileri; motor/steam_etiket.py, data/steam_etiket.json)
@@ -453,12 +474,6 @@ def main(cikti=None):
         # 0.10.0+: FPS aralığı (tahmin ± oran) ve %1 low / ortalama FPS oranı; her oyunda
         out[-1]['aralik'] = kanit.aralik(olcum, str(g['appid']) in elle_olculen)
         out[-1]['lowOran'] = low_oyun.get(g['appid'], low_genel)
-        # 0.10.0+: YouTube'da ölçülmüş FPS'ler (en fazla 12). Üst düzeyde eski sürümler için süzülmüş liste;
-        # farklıysa tam liste (katılmayanlar "dis" notuyla) aşağıda "kalibrasyon.kanit"e girer.
-        tam_kanit = kanit_listesi.get(g['appid']) or []
-        eski_kanit = eski_surum_kanitlari(tam_kanit, 'k' in out[-1], (out[-1].get('guven') or {}).get('youtube', 0))
-        if eski_kanit:
-            out[-1]['kanit'] = eski_kanit
         if g['appid'] > 0 and str(g['appid']) in steam_bilgi:   # 0.10.0+: Steam olumlu oranı ve oyun modları
             out[-1]['steam'] = steam_bilgi[str(g['appid'])]
         # Etiketler: elle yazılan (Steam dışı oyunlar, data/elle_oyunlar.json "etiket") her zaman kazanır
@@ -489,8 +504,6 @@ def main(cikti=None):
         if str(g['appid']) in tavanli:   # 14.12.2026+: isteğe bağlı, eski sürümler okumaz (SEMA değişmez)
             out[-1]['kalibrasyon'] = kalibrasyon_nesnesi(tavanli[str(g['appid'])], str(g['appid']) in elle_olculen,
                                                          hl if isinstance(hl, list) else None)
-        if tam_kanit != eski_kanit:   # 16.12.2026+: tam test listesi; k / kc'siz nesnede de okunur (yalnız "kanit")
-            out[-1].setdefault('kalibrasyon', {})['kanit'] = tam_kanit
         if olc_destek.get(str(g['appid'])):
             out[-1]['olc'] = olc_destek[str(g['appid'])]
         cikis = cikis_sec(g, elle_cikis)
@@ -510,6 +523,7 @@ def main(cikti=None):
         if gv and kanit.yuksek_guven(gv['olcum'], olcutler.get(str(o['id']))):
             gv['yuksek'] = True
     karma_ekle(out, topluluk_kalibrasyon.karma_oku()['oyun'], olcutler)
+    gizlenen_kanit = kanit_ekle(out, yt_olcumler)
 
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
     if ist:
@@ -567,6 +581,7 @@ def main(cikti=None):
         'okunamayan': [x for x in okunamayan if x['yeni']],
         'okunamayan_toplam': len(okunamayan),
         'guven_tutarsiz': [{'id': i, 'ad': ad, 'guven': g, 'katilan': n} for i, ad, g, n in tutarsiz],
+        'gizlenen_kanit': gizlenen_kanit,
     }
     gpu_yok = sum(1 for o in out if not (o['min'] or {}).get('gpu') and not (o['oner'] or {}).get('gpu'))
     olc_var = sum(1 for o in out if o.get('olc'))

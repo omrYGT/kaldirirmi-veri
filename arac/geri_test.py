@@ -170,6 +170,8 @@ class Veri:
             with open(yol, encoding="utf-8") as f:
                 return json.load(f)
         self.olcumler = olcumler if olcumler is not None else oku(OLCUMLER)
+        if olcumler is None:                   # tahminle çelişen testler üretimdeki gibi "kontrol" sayılır
+            TK.celiski_isaretle(self.olcumler, os.path.join(os.path.dirname(OLCUMLER), TK.CELISKILER))
         if oyunlar is None:   # sürüm satırlarının (Minecraft + Shader) "ek"i kalibrasyondaki gibi elle yazılan fark
             oyunlar = TK.surum_farklari(oku(os.path.join(KOK, "yayin", "oyunlar.json")))
         parcalar = parcalar if parcalar is not None else oku(os.path.join(KOK, "yayin", "parcalar.json"))
@@ -422,28 +424,41 @@ def karma_ogren(veri, kaynak):
     return ks, kcs, karma_model.ogren(TK.karma_egitimi(satirlar, veri.elle, veri.temel), list(veri.gpu.values()), TK.AYAR)
 
 
+def karma_modeli(veri, kaynak):
+    """satir_tahminleri'nin kullandığı model: yalnız bu ölçümlerden öğrenilen katsayılar ve sürüm kayıtları"""
+    return (*karma_ogren(veri, kaynak), surum_kayitlari(veri, kaynak))
+
+
+def satir_tahminleri(veri, s, model, carpanlar):
+    """Bir satırın (secim) -> (bugünkü motorun, karma modelin) sonuç satırı. Karma yalnız yayında yazılacağı oyuna
+    (uygulama_verisi.karma_ekle: k ya da kc var, sürüm farkı yok) uygulanır; fk'nin yerini motor belirler."""
+    ks, kcs, m, surumler = model
+    a = s["oyun_id"]
+    k = ks.get(a, veri.elle.get(str(a)))
+    kc = kcs.get(a)
+    o = kayit(surumler.get(a, s["o"]), k, kc)
+    surum_farki = o.get("ek") and a not in carpanlar
+    ozel = m["oyun"].get(a) if (k is not None or kc is not None) and not surum_farki else None
+    sonuc = []
+    for oyun, fk in ((o, 1.0), ({**o, "karma": ozel}, m["kart"].get(s["g"]["ad"], 1.0))):
+        t, sinir = tahmin(oyun, F.pc_olustur({**s["g"], "fk": fk}, s["c"], float(s["ram"])), s["ayar"], s["coz"])
+        sonuc.append({**s, "k": k, "kc": kc, "tahmin": t, "sinir": sinir, "hata": 100 * (t - s["fps"]) / s["fps"]})
+    return tuple(sonuc)
+
+
 def karma_degerlendir(veri, secilen, kaynak):
     """Video bazında KAT kat: her katın ölçümleri o kattaki videolar olmadan öğrenilen katsayılarla. -> (bugünkü
-    motorun satırları, karma modelin satırları), secilen ile aynı sırada. Karma yalnız yayında yazılacağı oyuna
-    (uygulama_verisi.karma_ekle: k ya da kc var, sürüm farkı yok) uygulanır; fk'nin yerini motor belirler."""
+    motorun satırları, karma modelin satırları), secilen ile aynı sırada (satir_tahminleri)."""
     carpanlar = TK.gereksinim_duzeltmeleri()
     model = {}
     bugun, karma = [], []
     for s in secilen:
         kat = video_kati(s["video"])
         if kat not in model:
-            kalan = [k for k in kaynak if video_kati(k["video"]) != kat]
-            model[kat] = (*karma_ogren(veri, kalan), surum_kayitlari(veri, kalan))
-        ks, kcs, m, surumler = model[kat]
-        a = s["oyun_id"]
-        k = ks.get(a, veri.elle.get(str(a)))
-        kc = kcs.get(a)
-        o = kayit(surumler.get(a, s["o"]), k, kc)
-        surum_farki = o.get("ek") and a not in carpanlar
-        ozel = m["oyun"].get(a) if (k is not None or kc is not None) and not surum_farki else None
-        for liste, oyun, fk in ((bugun, o, 1.0), (karma, {**o, "karma": ozel}, m["kart"].get(s["g"]["ad"], 1.0))):
-            t, sinir = tahmin(oyun, F.pc_olustur({**s["g"], "fk": fk}, s["c"], float(s["ram"])), s["ayar"], s["coz"])
-            liste.append({**s, "k": k, "kc": kc, "tahmin": t, "sinir": sinir, "hata": 100 * (t - s["fps"]) / s["fps"]})
+            model[kat] = karma_modeli(veri, [k for k in kaynak if video_kati(k["video"]) != kat])
+        b, m = satir_tahminleri(veri, s, model[kat], carpanlar)
+        bugun.append(b)
+        karma.append(m)
     return bugun, karma
 
 
