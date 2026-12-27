@@ -3,10 +3,14 @@ Kaldırır mı? - Çelişki denetimi (günlük iş çalıştırır: arac/gunluk.
 
 Onaylı YouTube testi, KENDİ VİDEOSU ÇIKARILARAK öğrenilen katsayıların tahminiyle (yayındaki karma model, arac/geri_test.py)
 karşılaştırılır:
+  Tahmini işlemci tavanı sınırlıyor ve test ondan yüksekse karşılaştırma tavansız (ekran kartı) tahminiyle yapılır: tavanın
+    düşük olduğunu kanıtlayan tek video, kendi çıkarılınca o tavana göre "çelişiyor" sayılmasın (Rainbow Six Siege).
   ORAN'dan (1,8 kat) fazla ayrılan "otomatik" test -> data/youtube/celiskiler.json. Bu dosyadaki test her yerde "kontrol"
     sayılır (topluluk_kalibrasyon.celiski_isaretle; neden "tahminle çelişiyor"): tahmine ve kanıt listesine girmez.
     YouTube işi durumu olcumler.json'a işler ve testi daha güçlü modelle yeniden okur (youtube_fps.lite_kontrol_yeniden):
     eskisiyle aynı çıkarsa "celiski": "dogrulandi" olur ve bir daha işaretlenmez, farklıysa yeni değer geçer.
+    İstisna: oyunun bütün testleri çelişiyor ve en az iki farklı video aynı yöndeyse o yöndeki testler hesapta kalır
+    (birbirini destekliyorlar; hepsi çıksa oyun ölçümsüz kalırdı). Oyun düzeltme adayı olarak raporda görünür.
   Aynı oyunda en az iki farklı video tahminden aynı yönde ADAY_ORAN'dan (1,5 kat) fazla ayrılıyorsa oyun yalnız günlük
     rapora "düzeltme adayı" olarak yazılır (bkz. data/gereksinim_duzeltme.json); katsayı kendiliğinden değişmez.
 Denetime girmeyenler: Minecraft ailesi (sürüm sayfaları), elle okumalar, onaysız kanal, 1080p dışı, ölçekleme / FG / RT,
@@ -17,6 +21,7 @@ Dosyayı yalnız günlük iş yazar, olcumler.json'u yalnız YouTube işi: iki i
 Kullanım:  python arac/celiski.py      (yalnız listeler, dosya yazmaz)
 """
 import json
+import math
 import os
 import sys
 
@@ -52,8 +57,17 @@ def video_kumeleri(kayitlar):
     return [v for v, _ in kumeler]
 
 
+def karsilastirma_tahmini(veri, s, model, carpanlar):
+    """Testin karşılaştırılacağı tahmin: yayındaki modelinki. Onu işlemci tavanı sınırlıyor ve test daha yüksekse tavansız
+    tahmin; test ikisinin arasındaysa testin kendi değeri (yanlış olan tavandır, test değil)."""
+    t = G.satir_tahminleri(veri, s, model, carpanlar)[1]
+    if t["sinir"] != "cpu" or s["fps"] <= t["tahmin"]:
+        return t["tahmin"]
+    return min(s["fps"], G.satir_tahminleri(veri, {**s, "c": {**s["c"], "puan": math.inf}}, model, carpanlar)[1]["tahmin"])
+
+
 def tahminler(veri):
-    """[(ölçüm, kendi videosu olmadan yayındaki modelin tahmini)]: kalibrasyona girebilecek bütün testler"""
+    """[(ölçüm, kendi videosu olmadan karşılaştırılacağı tahmin)]: kalibrasyona girebilecek bütün testler"""
     aile = set(veri.temel) | set(veri.temel.values())
     kaynak = G.kalibrasyon_kaynagi(veri.olcumler)
     ogrenme, carpanlar = kaynak + G.elle_kaynagi(veri), TK.gereksinim_duzeltmeleri()
@@ -68,21 +82,25 @@ def tahminler(veri):
     sonuc = []
     for kume in video_kumeleri([k for liste in satirlar.values() for k, _ in liste]):
         model = G.karma_modeli(veri, [k for k in ogrenme if k["video"] not in kume])
-        sonuc += [(k, G.satir_tahminleri(veri, s, model, carpanlar)[1]["tahmin"]) for v in sorted(kume) for k, s in satirlar[v]]
+        sonuc += [(k, karsilastirma_tahmini(veri, s, model, carpanlar)) for v in sorted(kume) for k, s in satirlar[v]]
     return sonuc
 
 
 def denetle(veri):
     """{"celisen": [...], "aday": [{"oyun_id", "ad", "testler": [...]}]}; dosyaya dokunmaz"""
-    celisen, yonler = [], {}
+    celisen, yonler, uyumlu = [], {}, set()     # uyumlu: çelişmeyen testi olan oyunlar
     for k, t in tahminler(veri):
         kat = max(t / k["fps"], k["fps"] / t)
         test = {"video": k["video"], "bas": k["bas"], "oyun_id": k["oyun_id"], "ad": veri.oyun[k["oyun_id"]].get("ad", ""),
                 "gpu": k["gpu"], "cpu": k["cpu"], "ayar": k["ayar"], "fps": k["fps"], "tahmin": t}
-        if kat > ORAN and k["durum"] == "otomatik" and k.get("celiski") != "dogrulandi":
+        if kat <= ORAN:
+            uyumlu.add(k["oyun_id"])
+        elif k["durum"] == "otomatik" and k.get("celiski") != "dogrulandi":
             celisen.append(test)
         if kat > ADAY_ORAN:
             yonler.setdefault((k["oyun_id"], t < k["fps"]), []).append(test)
+    korunan = {(a, yon) for (a, yon), liste in yonler.items() if a not in uyumlu and len({x["video"] for x in liste}) >= 2}
+    celisen = [x for x in celisen if (x["oyun_id"], x["tahmin"] < x["fps"]) not in korunan]
     sira = lambda x: (x["oyun_id"], x["video"], x["bas"], x["ayar"])   # noqa: E731
     return {"celisen": sorted(celisen, key=sira),
             "aday": [{"oyun_id": a, "ad": liste[0]["ad"], "testler": sorted(liste, key=sira)}

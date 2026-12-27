@@ -15,7 +15,7 @@ import celiski as C  # noqa: E402
 G, TK = C.G, C.TK
 OYUN = {"id": 1, "ad": "Deneme", "min": {"gpu": 20.0, "cpu": 20.0, "ram": 8.0}, "oner": {"gpu": 50.0, "cpu": 50.0, "ram": 8.0}}
 PARCALAR = {"gpu": [{"ad": a, "puan": p, "vram": 8} for a, p in (("K30", 30.0), ("K50", 50.0), ("K60", 60.0), ("K80", 80.0))],
-            "cpu": [{"ad": "C", "puan": 190.0}]}
+            "cpu": [{"ad": "C", "puan": 190.0}, {"ad": "YAVAS", "puan": 20.0}]}      # YAVAS'ın işlemci tavanı 40 FPS
 
 
 def olcum(video, kart, fps, oyun_id=1, ayar="yuksek", **ek):
@@ -87,6 +87,34 @@ class Denetim(unittest.TestCase):
         self.assertEqual([(x["oyun_id"], x["ad"], [(t["video"], t["fps"]) for t in x["testler"]]) for x in aday],
                          [(1, "Deneme", [("a", 500.0), ("b", 700.0)])])
         self.assertTrue(all(t["tahmin"] < t["fps"] / C.ADAY_ORAN for t in aday[0]["testler"]))
+
+    def test_butun_testleri_celisen_oyunda_iki_video_ayni_yondeyse_isaretlenmez(self):
+        """Rocket League, 27.12.2026: iki video da tahminin iki katı; ikisi de çıkınca oyun ölçümsüz kalıyordu (780M 82 -> 34,
+        gerçek 90). Birbirini destekleyen testler hesapta kalır, oyun raporda düzeltme adayı olur."""
+        a, b, uyumlu = olcum("a", "K50", 500), olcum("b", "K80", 700), olcum("c", "K60", 63)
+        d = C.denetle(self.veri([a, b]))
+        self.assertEqual((d["celisen"], [(x["oyun_id"], len(x["testler"])) for x in d["aday"]]), ([], [(1, 2)]))
+        dusuk = [olcum("a", "K50", 7), olcum("b", "K80", 8)]
+        self.assertEqual(self.celisen(dusuk), [])
+        # istisna dar: uyumlu testi olan oyun, tek video ve ters yönlü iki video eskisi gibi işaretlenir
+        self.assertEqual(self.celisen([a, b, uyumlu]), [("a", 500.0), ("b", 700.0)])
+        self.assertEqual(self.celisen([a, olcum("a", "K80", 700)]), [("a", 500.0), ("a", 700.0)])
+        self.assertEqual(self.celisen([a, olcum("b", "K80", 6)]), [("a", 500.0), ("b", 6.0)])
+        # iki video yukarı, üçüncüsü aşağı: yalnız desteklenmeyen işaretlenir
+        self.assertEqual(self.celisen([a, b, olcum("c", "K60", 5)]), [("c", 5.0)])
+
+    def test_tavani_asan_test_tavansiz_tahminle_karsilastirilir(self):
+        """Rainbow Six Siege, 27.12.2026: işlemci tavanının (206) düşük olduğunu kanıtlayan tek video, o tavana göre
+        "çelişiyor" sayılıp atılıyordu. Tahmini tavan sınırlıyorsa daha yüksek test ekran kartı tahminiyle karşılaştırılır."""
+        def bak(kart, fps, ayar="yuksek"):
+            d = C.denetle(self.veri(UYUMLU + [olcum("x", kart, fps, cpu="YAVAS", ayar=ayar)]))
+            return [round(x["tahmin"]) for x in d["celisen"] if x["video"] == "x"]
+        self.assertEqual(bak("K50", 85), [])                  # tavan 40 (2,1 kat), ekran kartı 53 (1,6 kat)
+        self.assertEqual(bak("K50", 150), [53])               # ekran kartı tahminini de 1,8 kattan fazla aşıyor
+        self.assertEqual(bak("K50", 20), [40])                # tahminden düşük test: bugünkü gibi, tavanlı tahminle
+        self.assertEqual(bak("K80", 45, "dusuk"), [])         # tavanla ekran kartı tahmini arasında: tavan düşük, test değil
+        hizli = C.denetle(self.veri(UYUMLU + [olcum("x", "K50", 106)]))["celisen"]     # tavana takılmayan tahmin değişmez
+        self.assertEqual([round(x["tahmin"]) for x in hizli], [53])
 
     def test_dogrulanmis_test_aday_sayilir(self):
         liste = [olcum("a", "K50", 500, celiski="dogrulandi"), olcum("b", "K80", 700, durum="onayli")]
