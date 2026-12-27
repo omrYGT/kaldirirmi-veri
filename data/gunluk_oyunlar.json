@@ -11319,5 +11319,178 @@
   "pop": 0.0,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 238370,
+  "ad": "Magicka 2",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "26 May, 2015",
+  "yakinda": false,
+  "inceleme": 9929,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/238370/header.jpg?t=1709831158",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7,  8 or 10\nProcessor: CPU: 3GHz Dual Core (Intel Pentium G3220 or higher / AMD A4-4000 or higher)\nMemory: 2 GB RAM\nGraphics: Nvidia GeForce 550 or better / ATI Radeon HD 5850 or better\nStorage: 3 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7,  8 or 10",
+     "islemci": "CPU: 3GHz Dual Core (Intel Pentium G3220 or higher / AMD A4-4000 or higher)",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Nvidia GeForce 550 or better / ATI Radeon HD 5850 or better",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7,  8 or 10\nProcessor: 2.8GHz Quad Core (Intel Core i5-2300 or higher / AMD A8-3850 or higher)\nMemory: 4 GB RAM\nGraphics: Nvidia GeForce 640 or better / ATI Radeon HD 6670 or better\nStorage: 3 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7,  8 or 10",
+     "islemci": "2.8GHz Quad Core (Intel Core i5-2300 or higher / AMD A8-3850 or higher)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia GeForce 640 or better / ATI Radeon HD 6670 or better",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 13.389,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 65600,
+  "ad": "Gothic 3: Forsaken Gods Enhanced Edition",
+  "ucretsiz": false,
+  "turler": [
+   "RPG"
+  ],
+  "cikis_tarihi": "22 Mar, 2011",
+  "yakinda": false,
+  "inceleme": 1027,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/65600/header.jpg?t=1725003292",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS *: Windows XP/Vista/7\nProcessor: Intel or AMD Single-Core (2.5 GHz)\nMemory: 1 GB RAM (1.5 GB with Windows Vista/7)\nHard Disk Space: 4 GB free disk space\nVideo Card: ATI X1900 or nVidia 7900 with 256MB RAM\nDirectX®: 9.0c or higher\nAdditional: Mouse, keyboard",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/Vista/7",
+     "islemci": "Intel or AMD Single-Core (2.5 GHz)",
+     "ram": "1 GB RAM (1.5 GB with Windows Vista/7)",
+     "depolama": "4 GB free disk space",
+     "ekran_karti": "ATI X1900 or nVidia 7900 with 256MB RAM"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.434,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 48720,
+  "ad": "Mount & Blade: With Fire & Sword",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "cikis_tarihi": "3 May, 2011",
+  "yakinda": false,
+  "inceleme": 11283,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48720/header.jpg?t=1750147223",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS: XP/Vista/Windows 7\nProcessor: 2.1Ghz or higher\nMemory: 1.2 GB\nHard Disk Space: 900 MB\nVideo Card: 128 MB+\nSound: DirectX Compatible Sound Card\nDirectX®: 9.0c",
+    "alanlar": {
+     "isletim_sistemi": "XP/Vista/Windows 7",
+     "islemci": "2.1Ghz or higher",
+     "ram": "1.2 GB",
+     "depolama": "900 MB",
+     "ekran_karti": "128 MB+"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.555,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 39500,
+  "ad": "Gothic 3 Classic",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "cikis_tarihi": "2 Dec, 2009",
+  "yakinda": false,
+  "inceleme": 9238,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/39500/header.jpg?t=1791909183",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP/2000/Vista/7/8/10/11\nProcessor: Intel Pentium 4 or AMD CPU 2 GHz or equivalent\nMemory: 2 GB RAM\nGraphics: 3D graphics card with 128 MB Ram and Shader 1.4\nDirectX: Version 9.0c\nStorage: 5 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/2000/Vista/7/8/10/11",
+     "islemci": "Intel Pentium 4 or AMD CPU 2 GHz or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "3D graphics card with 128 MB Ram and Shader 1.4",
+     "directx": "Version 9.0c",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7/8/10/11\nProcessor: Intel Pentium 3.0 GHz or AMD Athlon 64 4000+\nMemory: 4 GB RAM\nGraphics: 3D graphics cardwith 256 MB (NVIDIA GeForce 6800 equivalent or better\nDirectX: Version 9.0c\nStorage: 5 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10/11",
+     "islemci": "Intel Pentium 3.0 GHz or AMD Athlon 64 4000+",
+     "ram": "4 GB RAM",
+     "ekran_karti": "3D graphics cardwith 256 MB (NVIDIA GeForce 6800 equivalent or better",
+     "directx": "Version 9.0c",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 13.295,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 33620,
+  "ad": "Crash Time 3",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Racing"
+  ],
+  "cikis_tarihi": "25 Nov, 2009",
+  "yakinda": false,
+  "inceleme": 534,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/33620/header.jpg?t=1730283029",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS *:Windows XP with SP2, or Windows Vista with SP1\nProcessor:Athlon 64 3200+ or Intel Pentium 4 - 3,2 GHz or better\nMemory:1 GB RAM (2 GB RAM for Vista)\nGraphics:DirectX 9.0c compatible 256 MB graphics card\nDirectX®:DirectX 9.0c (November 2008)\nHard Drive:4.2 GB free hard drive space\nSound:DirectX 9.0c compatible sound card\nSupported Graphics Cards:\nAGP 8x or PCI Express\nATI Radeon X800 or better\nnVidia GeForce 6600 GT or better\nVideo card must support ShaderModel 2.0 and hardware T&L\nNot compatible with integrated graphics solutions, in particular laptop computers.",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP with SP2, or Windows Vista with SP1",
+     "islemci": "Athlon 64 3200+ or Intel Pentium 4 - 3,2 GHz or better",
+     "ram": "1 GB RAM (2 GB RAM for Vista)",
+     "ekran_karti": "DirectX 9.0c compatible 256 MB graphics card",
+     "depolama": "4.2 GB free hard drive space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.582,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
