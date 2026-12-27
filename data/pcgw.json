@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 55,
+  "sayi": 58,
   "tarih": "2026-12-27"
  },
  "oyunlar": {
@@ -5211,6 +5211,22 @@
    "sayfa": "Depth",
    "tarih": "2026-12-07"
   },
+  "2753000": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Goals",
+   "tarih": "2026-12-27"
+  },
   "275850": {
    "bulundu": true,
    "fg": [
@@ -5566,6 +5582,12 @@
    "bulundu": true,
    "motor": "Unity",
    "sayfa": "Neon Inferno",
+   "tarih": "2026-12-27"
+  },
+  "2958130": {
+   "bulundu": true,
+   "motor": "Cobra",
+   "sayfa": "Jurassic World Evolution 3",
    "tarih": "2026-12-27"
   },
   "2968420": {
@@ -6454,6 +6476,10 @@
    "motor": "Frozenbyte Engine",
    "sayfa": "Trine 2",
    "tarih": "2026-12-07"
+  },
+  "3577060": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "3585490": {
    "bulundu": false,

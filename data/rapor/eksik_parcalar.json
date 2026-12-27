@@ -45,6 +45,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "HD 7540D",
+   "sayi": 1,
+   "oyunlar": [
+    "GOALS"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "HD 8330",
    "sayi": 1,
    "oyunlar": [
@@ -1198,8 +1208,16 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "Any graphics card"
+  },
+  {
+   "oyun": "GOALS",
+   "id": 2753000,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel HD Graphics (Ivy Bridge) / AMD Radeon HD 7540D"
   }
  ],
- "okunamayan_toplam": 244,
+ "okunamayan_toplam": 245,
  "guven_tutarsiz": []
 }

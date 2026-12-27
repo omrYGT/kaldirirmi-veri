@@ -9677,5 +9677,122 @@
   "pop": 8.98,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3577060,
+  "ad": "World War Legion",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "2 Sep, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3577060/df358c57d2932f339f2b3a0f5870088f77afb486/header.jpg?t=1756825045",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows® 7/Vista/XP\nProcessor: Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better\nMemory: 4 GB RAM\nGraphics: Video card must be 256 MB or more and should be a DirectX 9-compatible with support for Pixel Shader 3.0\nDirectX: Version 9.0c\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7/Vista/XP",
+     "islemci": "Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Video card must be 256 MB or more and should be a DirectX 9-compatible with support for Pixel Shader 3.0",
+     "directx": "Version 9.0c",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2753000,
+  "ad": "GOALS",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Simulation",
+   "Sports",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "4 Jun, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2753000/fcf6189d8220eb23dc5db0d19a1dc0c70e018f3b/header.jpg?t=1797418421",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit (22H2 or newer)\nProcessor: Intel Pentium G2020 / AMD A6-5400K\nMemory: 4096 MB RAM\nGraphics: Intel HD Graphics (Ivy Bridge) / AMD Radeon HD 7540D\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5120 MB available space\nSound Card: DirectX Compatible\nAdditional Notes: No dedicated graphics card required; the game is fully playable on the minimum integrated processors listed above. Equivalent dedicated graphics cards supported: NVIDIA GeForce GT 430 (1 GB) / AMD Radeon HD 5450 (1 GB). Low-spec configurations will automatically run under our highly optimized emulated mobile rendering path. Known issue: Intel HD Graphics 4600 (Haswell) integrated GPUs currently suffer from an intermittent GPU hang under our rendering path.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit (22H2 or newer)",
+     "islemci": "Intel Pentium G2020 / AMD A6-5400K",
+     "ram": "4096 MB RAM",
+     "ekran_karti": "Intel HD Graphics (Ivy Bridge) / AMD Radeon HD 7540D",
+     "directx": "Version 11",
+     "depolama": "5120 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 11 25H2\nProcessor: AMD Ryzen 5 5600X / Intel Core i5-12400F\nMemory: 16384 MB RAM\nGraphics: NVIDIA GeForce RTX 3060 / AMD Radeon RX 6600/ Intel Arc A580\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 6 GB available space\nSound Card: DirectX Compatible\nAdditional Notes: SSD recommended for optimal performance.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 25H2",
+     "islemci": "AMD Ryzen 5 5600X / Intel Core i5-12400F",
+     "ram": "16384 MB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 / AMD Radeon RX 6600/ Intel Arc A580",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2958130,
+  "ad": "Jurassic World Evolution 3",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "21 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 12714,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2958130/df39f8c59232633e8e01ab63313b095402bdd0d5/header.jpg?t=1796728966",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64bit (min version 22H2)\nProcessor: \t Intel i5-6600K / AMD Ryzen 5 2600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 (6GB VRAM) / AMD Radeon RX 5600XT (6GB VRAM) / Intel Arc A750 (8GB VRAM)\nDirectX: Version 12\nStorage: 25 GB available space\nAdditional Notes: SSD Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64bit (min version 22H2)",
+     "islemci": "Intel i5-6600K / AMD Ryzen 5 2600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 (6GB VRAM) / AMD Radeon RX 5600XT (6GB VRAM) / Intel Arc A750 (8GB VRAM)",
+     "directx": "Version 12",
+     "depolama": "25 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10, 11\nProcessor: Intel i7-10700K / AMD Ryzen 7 5800\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2070 Super (8GB VRAM) / AMD Radeon RX 6700 XT (12GB VRAM) / Intel Arc B580 (12GB VRAM)\nDirectX: Version 12\nStorage: 25 GB available space\nAdditional Notes: SSD Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10, 11",
+     "islemci": "Intel i7-10700K / AMD Ryzen 7 5800",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2070 Super (8GB VRAM) / AMD Radeon RX 6700 XT (12GB VRAM) / Intel Arc B580 (12GB VRAM)",
+     "directx": "Version 12",
+     "depolama": "25 GB available space"
+    }
+   }
+  },
+  "pop": 13.711,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

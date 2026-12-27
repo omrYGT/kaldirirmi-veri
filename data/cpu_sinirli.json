@@ -15,48 +15,6 @@
   "yakinlik": 2.175
  },
  {
-  "ayar": "dusuk",
-  "bas": 893,
-  "cihaz": 3,
-  "cpu": "AMD Ryzen 5 3600X",
-  "fps": 176.0,
-  "gpu": "GTX 1060 6GB",
-  "harita": "",
-  "kaynak": "youtube",
-  "oyun_id": -3,
-  "ram": 32.0,
-  "video": "p7-zkSiPktw",
-  "yakinlik": 0.948
- },
- {
-  "ayar": "dusuk",
-  "bas": 1620,
-  "cihaz": 3,
-  "cpu": "AMD Ryzen 9 7950X3D",
-  "fps": 412.0,
-  "gpu": "RTX 3060 Ti",
-  "harita": "",
-  "kaynak": "youtube",
-  "oyun_id": -3,
-  "ram": 32.0,
-  "video": "ZA6RHB3ySSc",
-  "yakinlik": 0.972
- },
- {
-  "ayar": "dusuk",
-  "bas": 1617,
-  "cihaz": 3,
-  "cpu": "AMD Ryzen 9 7950X3D",
-  "fps": 385.0,
-  "gpu": "RTX 4080 Super",
-  "harita": "",
-  "kaynak": "youtube",
-  "oyun_id": -3,
-  "ram": 32.0,
-  "video": "4cxcu3BAbFU",
-  "yakinlik": 0.908
- },
- {
   "ayar": "yuksek",
   "bas": 57,
   "cihaz": 3,
