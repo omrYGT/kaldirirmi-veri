@@ -68,6 +68,45 @@ class KarmaModel(unittest.TestCase):
         self.assertGreater(m["k"], 1.1)
         self.assertAlmostEqual(m["ayar"]["dusuk"], 1.5, delta=0.08)
 
+    def test_olcumsuz_kart_yalniz_sira_bozulunca_kayar(self):
+        """Puanı düşük ölçümlü kart düzeltmeden sonra onu geçerse o kartın gücüne çıkar, puanı yüksek ölçümlü kart onun
+        altına inerse o kartın gücüne iner; aradaki ölçümsüz kart yerinde kalır"""
+        kartlar = [{"ad": "A", "puan": 50.0}, {"ad": "x1", "puan": 52.0}, {"ad": "x2", "puan": 75.0}, {"ad": "x3", "puan": 98.0},
+                   {"ad": "B", "puan": 100.0}]
+        fk = KM.kart_carpanlari(kartlar, {"A": 0.12, "B": -0.12}, {})        # A ve B'nin mimarisi ölçümlü
+        self.assertAlmostEqual(fk["A"], math.exp(0.12), places=6)            # ölçümsüz komşu ölçümlü kartı da çekmez
+        self.assertAlmostEqual(fk["B"], math.exp(-0.12), places=6)
+        guc = {g["ad"]: g["puan"] ** KM.US * fk[g["ad"]] for g in kartlar}
+        self.assertEqual(fk["x2"], 1.0)
+        self.assertAlmostEqual(guc["x1"], guc["A"], places=6)
+        self.assertAlmostEqual(guc["x3"], guc["B"], places=6)
+        self.assertGreater(fk["x1"], 1.0)
+        self.assertLess(fk["x3"], 1.0)
+
+    def test_yayindaki_kartlarda_bulasma_yok(self):
+        """Bütün kartlar: ölçümü ve ölçümlü mimarisi olmayan kartın fk'si ya 1 ya da sırayı koruyan en küçük kayma"""
+        with open(os.path.join(KOK, "yayin", "parcalar.json"), encoding="utf-8") as f:
+            kartlar = json.load(f)["gpu"]
+        r = random.Random(7)
+        etki = {g["ad"]: r.gauss(0, 0.1) for g in kartlar if KM.mimari(g)}
+        fk = KM.kart_carpanlari(kartlar, etki, {a: 4 for a in list(etki)[::3]})
+        guc = {g["ad"]: math.log(g["puan"]) * KM.US + math.log(fk[g["ad"]]) for g in kartlar}
+        olcumsuz = [g for g in kartlar if g["ad"] not in etki]
+        self.assertGreater(len(olcumsuz), 100)
+        kayan = 0
+        for g in olcumsuz:
+            alt = max((guc[a["ad"]] for a in kartlar if a["ad"] in etki and a["puan"] < g["puan"]), default=-math.inf)
+            ust = min((guc[a["ad"]] for a in kartlar if a["ad"] in etki and a["puan"] > g["puan"]), default=math.inf)
+            kendi = math.log(g["puan"]) * KM.US
+            self.assertAlmostEqual(guc[g["ad"]], min(ust, max(alt, kendi)), places=9, msg=g["ad"])
+            kayan += not alt <= kendi <= ust
+        self.assertGreater(kayan, 0)
+        onceki = -math.inf                                 # puanı yüksek kart düşük olandan güçsüz olamaz
+        for p in sorted({g["puan"] for g in kartlar}):
+            ayni = [guc[g["ad"]] for g in kartlar if g["puan"] == p]
+            self.assertGreaterEqual(min(ayni), onceki - 1e-9, p)
+            onceki = max(ayni)
+
     def test_gercek_kartlarda_guvenlik(self):
         """yayin/parcalar.json'daki bütün kartlarda: sınırlar ve puan sırası (Yükselt listesi ters dönmesin)."""
         with open(os.path.join(KOK, "yayin", "parcalar.json"), encoding="utf-8") as f:

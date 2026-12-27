@@ -13,6 +13,7 @@ genel değere yakın dur" demektir. Uç ölçümler Huber ağırlığıyla yumu�
 
 Çıktı (motor basit çarpanlar okur, öğrenme yalnız burada):
   kart:  {kart adı: fk}                     kartın FPS'ini çarpar; ölçümsüz kart mimarisinden alır, o da yoksa 1
+                                            (komşu kartların düzeltmesi bulaşmaz; yalnız puan sırası bozulmasın diye kayar)
   oyun:  {oyun id: {"k": k, "ayar": {"dusuk": x, "orta": y, "yuksek": 1, "ultra": z}}}
 Güvenlik: fk FK_SINIR içinde; puanı yüksek kartın düzeltilmiş gücü düşük olandan az olamaz ("Yükselt" listesi ters
 dönmesin); ayar çarpanları Düşük >= Orta >= Yüksek >= Ultra ve AYAR_SINIR içinde.
@@ -62,16 +63,25 @@ def _sirali_yap(degerler, agirlik):
 
 
 def kart_carpanlari(kartlar, etki, sayi):
-    """{kart: log etki} -> {kart adı: fk}: sınırlar ve puan sırası korunur."""
+    """{kart: log etki} -> {kart adı: fk}: sınırlar ve puan sırası korunur. Sıralama havuzu yalnız ölçümlü kartlarla (kendi
+    ölçümü ya da ölçümlü mimarisi olan) kurulur. Ölçümsüz kart kendi puanında kalır (fk 1); yalnız sıra bozuluyorsa puanı
+    düşük en güçlü ölçümlü kart ile puanı yüksek en zayıf ölçümlü kartın arasına çekilir."""
     alt, ust = map(math.log, FK_SINIR)
     n = sum(sayi.values())
     # Ölçüm ağırlıklı ortalama 1 olsun: genel düzeyi oyunların k'si taşır, ölçümsüz oyunların tahmini topluca kaymaz
     orta = sum(etki.get(a, 0.0) * w for a, w in sayi.items()) / n if n else 0.0
-    sira = sorted(kartlar, key=lambda g: (g["puan"], g["ad"]))
-    ham = [US * math.log(g["puan"]) + min(ust, max(alt, etki[g["ad"]] - orta if etki.get(g["ad"]) else 0.0))
-           for g in sira]
+    sira = sorted((g for g in kartlar if etki.get(g["ad"])), key=lambda g: (g["puan"], g["ad"]))
+    ham = [US * math.log(g["puan"]) + min(ust, max(alt, etki[g["ad"]] - orta)) for g in sira]
     duz = _sirali_yap(ham, [0.25 + sayi.get(g["ad"], 0) for g in sira])
-    return {g["ad"]: math.exp(min(ust, max(alt, d - US * math.log(g["puan"])))) for g, d in zip(sira, duz)}
+    fk = {g["ad"]: math.exp(min(ust, max(alt, d - US * math.log(g["puan"])))) for g, d in zip(sira, duz)}
+    guc = [(g["puan"], US * math.log(g["puan"]) + math.log(fk[g["ad"]])) for g in sira]
+    for g in kartlar:
+        if g["ad"] not in fk:
+            kendi = US * math.log(g["puan"])
+            zayif = max((d for p, d in guc if p < g["puan"]), default=kendi)
+            guclu = min((d for p, d in guc if p > g["puan"]), default=kendi)
+            fk[g["ad"]] = math.exp(min(max(kendi, zayif), guclu) - kendi) if zayif > kendi or guclu < kendi else 1.0
+    return fk
 
 
 def ayar_tablosu(temel, etki):
