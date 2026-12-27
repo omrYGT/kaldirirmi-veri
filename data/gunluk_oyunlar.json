@@ -8366,5 +8366,46 @@
   "pop": 0.0,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2004680,
+  "ad": "Voidling Bound: Creature Evolution Shooter",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "9 Jun, 2026",
+  "yakinda": false,
+  "inceleme": 3487,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2004680/3202bbfd98de39d00cd8974a3cf56e758e6cd822/header.jpg?t=1796660447",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: AMD Ryzen 5 1600 or Intel i5-6500\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 960 (4GB) or AMD Radeon RX 560 (4GB)\nDirectX: Version 12\nStorage: 18 GB available space\nAdditional Notes: SSD, 1080p 30FPS Low, Ultrawide screen supported.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "AMD Ryzen 5 1600 or Intel i5-6500",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 960 (4GB) or AMD Radeon RX 560 (4GB)",
+     "directx": "Version 12",
+     "depolama": "18 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: AMD Ryzen 5 3600 or Intel i5-10400F\nMemory: 16 GB RAM\nGraphics: Nvidia RTX 3060 Ti (8GB) or AMD Radeon RX 6700 XT (12GB)\nDirectX: Version 12\nStorage: 18 GB available space\nAdditional Notes: SSD, 1440p 60FPS High, Ultrawide screen supported.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "AMD Ryzen 5 3600 or Intel i5-10400F",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia RTX 3060 Ti (8GB) or AMD Radeon RX 6700 XT (12GB)",
+     "directx": "Version 12",
+     "depolama": "18 GB available space"
+    }
+   }
+  },
+  "pop": 12.026,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

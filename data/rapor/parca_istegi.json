@@ -2,6 +2,11 @@
  "aciklama": "Parça istekleri (arac/parca_istegi.py). arama_bulamadi: parça listede olduğu halde istenmiş (son 30 gün, kişi sayısı). Yalnız bizim parça adlarımız ve sayılar; kullanıcı metni yazılmaz.",
  "arama_bulamadi": [
   {
+   "tur": "cpu",
+   "ad": "Intel Core i7-10750H",
+   "kisi": 2
+  },
+  {
    "tur": "gpu",
    "ad": "GT 630",
    "kisi": 2
@@ -69,11 +74,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-12450H",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i7-10750H",
    "kisi": 1
   },
   {
@@ -162,7 +162,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 84,
+ "kuyrukta": 87,
  "eklenen": [
   {
    "tur": "gpu",
@@ -432,6 +432,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-7100U",
    "puan": 22,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "gpu",
+   "ad": "GT 130M",
+   "puan": 1.5,
    "tarih": "2026-12-27"
   }
  ]
