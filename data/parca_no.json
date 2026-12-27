@@ -961,6 +961,9 @@
   "Intel Core i3-3217U": 573,
   "AMD Ryzen 7 5825U": 574,
   "AMD A6-3600": 575,
-  "Intel Core i9-11900F": 576
+  "Intel Core i9-11900F": 576,
+  "Intel Core i5-3210M": 577,
+  "Intel Core i3-4030U": 578,
+  "Intel Core i5-450M": 579
  }
 }

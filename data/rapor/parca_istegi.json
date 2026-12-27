@@ -277,7 +277,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 155,
+ "kuyrukta": 158,
  "eklenen": [
   {
    "tur": "gpu",
@@ -685,6 +685,24 @@
    "tur": "cpu",
    "ad": "Intel Core i9-11900F",
    "puan": 112,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-450M",
+   "puan": 12,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-3210M",
+   "puan": 24,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-4030U",
+   "puan": 16,
    "tarih": "2026-12-27"
   }
  ]

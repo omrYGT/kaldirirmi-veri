@@ -83,7 +83,10 @@
   {"ad": "AMD Ryzen 7 5825U", "marka": "AMD", "puan": 73, "laptop": true, "eslesme": ["RYZEN 7 5825U"], "kaynak": "Parça kataloğu: Technical City 69, Notebookcheck 74, Wikipedia (hız, çekirdek, bellek) 73 (kıyas: Ryzen 7 5800U, Ryzen 7 4800H, Ryzen 7 4800HS)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "Intel Core i3-3217U", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": ["I3-3217U"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 11 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "AMD A6-3600", "marka": "AMD", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 11, Wikipedia (hız, çekirdek, bellek) 10 (kıyas: Athlon II X4 640, FX-4100, Core 2 Quad Q6600)", "eklenme": "2026-12-27", "katalog": true},
-  {"ad": "Intel Core i9-11900F", "marka": "Intel", "puan": 112, "laptop": false, "eslesme": ["I9-11900F"], "kaynak": "Parça kataloğu: Technical City 111, Wikipedia (hız, çekirdek, bellek) 112 (kıyas: Core i9-11900, Core i7-11700F, Core i7-11700)", "eklenme": "2026-12-27", "katalog": true}
+  {"ad": "Intel Core i9-11900F", "marka": "Intel", "puan": 112, "laptop": false, "eslesme": ["I9-11900F"], "kaynak": "Parça kataloğu: Technical City 111, Wikipedia (hız, çekirdek, bellek) 112 (kıyas: Core i9-11900, Core i7-11700F, Core i7-11700)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "Intel Core i5-450M", "marka": "Intel", "puan": 12, "laptop": true, "eslesme": ["I5-450M"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 13 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "Intel Core i5-3210M", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I5-3210M"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 23 (kıyas: Core i3-3240, Core i3-3220, Core i5-6200U)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "Intel Core i3-4030U", "marka": "Intel", "puan": 16, "laptop": true, "eslesme": ["I3-4030U"], "kaynak": "Parça kataloğu: Technical City 17, Notebookcheck 15 (kıyas: Core i3-5005U, Core i5-3337U, Core i3-2100)", "eklenme": "2026-12-27", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
