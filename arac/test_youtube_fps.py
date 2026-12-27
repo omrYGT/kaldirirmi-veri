@@ -4383,6 +4383,36 @@ class OkumaKalitesi(unittest.TestCase):
             for parca in ("'1% LOW'", "'0.1% LOW'", "NEVER", "null"):
                 self.assertIn(parca, avg)
 
+    def avg_bolumleri(self):
+        """"avg" alanını anlatan bölüm, istemin gittiği her yoldan: okuma, etiketli okuma, bölüm arama, kontrol modeli"""
+        bul = SahteGemini("x")
+        SahteGemini.cevaplar = [lambda ks: {"bolumler": []}]
+        bul.bul_ve_oku("v")
+        kontrol = SahteGemini("x")
+        kontrol.kontrolcular = ["gemini-3.8-flash"]
+        SahteGemini.cevaplar = [lambda ks: {"bolumler": []}]
+        Y.ornek_kontrol(kontrol, [{"video": "v", "bas": 0, "kanal": Y.TK.REFERANS_KANAL, "fps": 100.0, "durum": "otomatik",
+                                   "ornek": "bekliyor", "kesit": [5, 65], "tarih": "2026-12-27"}], {}, bugun="2026-12-27")
+        for istem in (self.istem(), self.istem(etiket=True), bul.istemler[0], kontrol.istemler[0]):
+            yield istem[istem.index('Also give "avg"'):istem.index("List the readings in time order")]
+
+    def test_istem_ortalamanin_butun_yazilislarini_kabul_eder(self):
+        """27.12.2026: bazı videolarda "Average", "Avg FPS", "Ortalama" yazıyor; yalnız "AVG" aranınca atlanıyordu"""
+        for avg in self.avg_bolumleri():
+            kabul = avg[:avg.index("NEVER")]
+            for yazilis in ("AVG", "Avg FPS", "FPS Avg", "Average", "Average FPS", "Mean", "Ort.", "Ortalama", "Média", "Media",
+                            "Promedio", "Moyenne", "Durchschnitt", "Средний"):
+                self.assertIn(f"'{yazilis}'", kabul)
+            self.assertIn("in any letter case, with or without dots", kabul)
+            self.assertNotIn("labelled AVG", avg, "yalnız AVG yazısını arayan eski cümle")
+
+    def test_istem_ortalama_sayilmayacaklari_yazar(self):
+        for avg in self.avg_bolumleri():
+            yasak = avg[avg.index("NEVER"):]
+            for parca in ("'1% LOW'", "'0.1% LOW'", "'Avg 1% Low'", "'Min'", "'Max'", "frame time in ms", "GPU or CPU usage",
+                          "temperature", "watts", "MHz", '"avg" is null', "you must never calculate an average yourself"):
+                self.assertIn(parca, yasak)
+
     def test_kontrol_modeli_de_avg_okur_ve_kayda_yazilir(self):
         """Kontrol modelinin AVG'si ayrı alanda; okuyucunun fps ve avg'si değişmez, ek istek gitmez."""
         for avg, beklenen in ((99, 99.0), (None, None)):
@@ -4404,6 +4434,14 @@ class OkumaKalitesi(unittest.TestCase):
         for metin in (istem, gem.istemler[0]):
             self.assertNotIn("oynanis", metin)
             self.assertNotIn('"avg"', metin)
+            for yazilis in ("Average", "Ortalama", "Promedio", "Avg 1% Low"):
+                self.assertNotIn(yazilis, metin)
+        # Kanalın kendi okuma kuralı harfi harfine aynı
+        self.assertEqual(Y.KANAL_ISTEM[self.BB], (
+            "This channel's overlay (top-left corner) shows the GPU name, then separate lines labelled 'FPS' (current frame "
+            "rate), 'AVG' (average), '1% LOW' and '0.1% LOW'; in some videos the order is reversed. Read ONLY the value "
+            "labelled 'FPS' (if it is not legible, the value labelled 'AVG'). NEVER report the '1% LOW' or '0.1% LOW' line as "
+            "fps; those go to \"low1\" (1% LOW) or are ignored (0.1% LOW). "))
 
     # ---- menü ve AVG
     def test_menu_anlari_atilir(self):

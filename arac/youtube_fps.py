@@ -23,7 +23,8 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    YAYGIN_BELLEK'ten alınır.
 3. Kesit uzun bölümde menüden sonra (bölümün 55. saniyesi) başlar, kısa bölümde en az 60 sn kalacak kadar öne gelir.
    Her kesitte FPS sayacı (MSI Afterburner / RTSS) 5 (Lite: 7) farklı anda okunur; aynı istekte her anın oynanış mı menü
-   mü olduğu ve ekrandaki AVG de istenir (2026-12-26, kayıtta "yontem": 2). Menü anları atılır. Kesitin sonundaki AVG
+   mü olduğu ve ekrandaki AVG de istenir (2026-12-26, kayıtta "yontem": 2; 2026-12-27'den beri "Average", "Avg FPS",
+   "Ortalama" gibi yazılışlar da AVG sayılır, OYNANIS_ISTEM). Menü anları atılır. Kesitin sonundaki AVG
    anlık okumaların ortancasıyla %15 içinde uyuşuyorsa FPS odur ("avg"; ortanca "anlik"te), uyuşmuyorsa ölçüm "kontrol"
    olur. AVG yoksa ortanca alınır, okumalar %15'ten çok yayılıyorsa "kontrol" olur. CPU videolarında ve kendi okuma kuralı
    olan kanalda (KANAL_ISTEM: Benchmark Blitzz) kesit, istem ve %25 yayılım sınırı eskisi gibidir.
@@ -282,9 +283,13 @@ LOW1_UST_ORAN = 0.95               # AVG'ye bundan yakın %1 low da (doğrulanan
 OYNANIS_ISTEM = ("For EVERY reading also give \"oynanis\": true if actual gameplay is on screen at that moment, false if it "
                  "is a menu, a graphics settings screen, a lobby, an inventory or a loading screen (the FPS shown there is "
                  "not the game's). Also give \"avg\": the average FPS the overlay shows at that same moment, on the line "
-                 "labelled 'AVG'. NEVER put the '1% LOW' line, the '0.1% LOW' line or any other number in \"avg\". If no "
-                 "value on screen is labelled AVG, \"avg\" is null: values marked with ↓ or ↑ are the lowest and highest "
-                 "FPS, not the average, and you must never calculate an average yourself. List the "
+                 "labelled as the average. Accept any of these labels, in any letter case, with or without dots: 'AVG', "
+                 "'Avg FPS', 'FPS Avg', 'Average', 'Average FPS', 'Mean', 'Ort.', 'Ortalama', 'Média', 'Media', 'Promedio', "
+                 "'Moyenne', 'Durchschnitt', 'Средний'. NEVER put any of these in \"avg\": the '1% LOW' line, the '0.1% LOW' "
+                 "line, 'Avg 1% Low' or any other label with a percentage low, 'Min', 'Max', a frame time in ms, an average "
+                 "of GPU or CPU usage, temperature, power in watts or clock speed in MHz, or any other number. If no value "
+                 "on screen has one of these average labels, \"avg\" is null: values marked with ↓ or ↑ are the lowest and "
+                 "highest FPS, not the average, and you must never calculate an average yourself. List the "
                  "readings in time order and take the last one within the final 5 seconds of the clip. ")
 LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
               "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
