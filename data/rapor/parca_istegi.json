@@ -53,6 +53,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i3-7100",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-1235U",
    "kisi": 1
   },
@@ -152,7 +157,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 82,
+ "kuyrukta": 83,
  "eklenen": [
   {
    "tur": "gpu",
@@ -416,6 +421,12 @@
    "tur": "cpu",
    "ad": "AMD A6-6310",
    "puan": 10,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-7100U",
+   "puan": 22,
    "tarih": "2026-12-27"
   }
  ]
