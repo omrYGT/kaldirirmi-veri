@@ -1190,8 +1190,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Any"
+  },
+  {
+   "oyun": "Tasty Planet",
+   "id": 687540,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Any graphics card"
   }
  ],
- "okunamayan_toplam": 243,
+ "okunamayan_toplam": 244,
  "guven_tutarsiz": []
 }

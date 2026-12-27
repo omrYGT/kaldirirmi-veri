@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 25,
+  "sayi": 55,
   "tarih": "2026-12-27"
  },
  "oyunlar": {
@@ -364,6 +364,10 @@
    "sayfa": "Alan Wake",
    "tarih": "2026-12-07"
   },
+  "108800": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "1088090": {
    "bulundu": true,
    "sayfa": "Day of Dragons",
@@ -585,6 +589,11 @@
    "motor": "Unreal Engine 3",
    "sayfa": "APB Reloaded",
    "tarih": "2026-12-07"
+  },
+  "1134700": {
+   "bulundu": true,
+   "sayfa": "Wild Terra 2: New Lands",
+   "tarih": "2026-12-27"
   },
   "1135690": {
    "bulundu": true,
@@ -883,6 +892,12 @@
    ],
    "sayfa": "House Flipper 2",
    "tarih": "2026-12-07"
+  },
+  "1191900": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Say No! More",
+   "tarih": "2026-12-27"
   },
   "1196590": {
    "bulundu": true,
@@ -1286,6 +1301,12 @@
    "sayfa": "Starship Troopers: Extermination",
    "tarih": "2026-12-07"
   },
+  "12690": {
+   "bulundu": true,
+   "motor": "Prism3D",
+   "sayfa": "Hunting Unlimited 2010",
+   "tarih": "2026-12-27"
+  },
   "1269950": {
    "bulundu": true,
    "motor": "Unity",
@@ -1307,6 +1328,12 @@
    ],
    "sayfa": "Payday 3",
    "tarih": "2026-12-07"
+  },
+  "1273400": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Construction Simulator",
+   "tarih": "2026-12-27"
   },
   "1274570": {
    "bulundu": true,
@@ -2407,6 +2434,14 @@
    "sayfa": "Volcano Princess",
    "tarih": "2026-12-07"
   },
+  "1671210": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Capped at 30 FPS",
+   "motor": "GameMaker",
+   "sayfa": "Deltarune",
+   "tarih": "2026-12-27"
+  },
   "1672970": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -2903,6 +2938,15 @@
    "sayfa": "Chants of Sennaar",
    "tarih": "2026-12-07"
   },
+  "1934570": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "South of Midnight",
+   "tarih": "2026-12-27"
+  },
   "1934680": {
    "bulundu": true,
    "motor": "BANG!",
@@ -2966,6 +3010,10 @@
    "motor": "Unity",
    "sayfa": "Hero's Adventure: Road to Passion",
    "tarih": "2026-12-07"
+  },
+  "1952920": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "1954200": {
    "bulundu": true,
@@ -3239,6 +3287,12 @@
    "sayfa": "Gunpoint",
    "tarih": "2026-12-07"
   },
+  "2062430": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ball X Pit",
+   "tarih": "2026-12-27"
+  },
   "206420": {
    "bulundu": true,
    "motor": "CTG",
@@ -3374,6 +3428,15 @@
    ],
    "sayfa": "The Witcher 2: Assassins of Kings",
    "tarih": "2026-12-07"
+  },
+  "2096610": {
+   "bulundu": true,
+   "motor": "CryEngine 3",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Crysis 3 Remastered",
+   "tarih": "2026-12-27"
   },
   "21000": {
    "bulundu": false,
@@ -3688,6 +3751,12 @@
    "motor": "Visionaire Studio",
    "sayfa": "Chaos on Deponia",
    "tarih": "2026-12-25"
+  },
+  "2208570": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Dark Hours",
+   "tarih": "2026-12-27"
   },
   "2208920": {
    "bulundu": true,
@@ -4861,6 +4930,12 @@
    "bulundu": false,
    "tarih": "2026-12-26"
   },
+  "2630": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty 2",
+   "tarih": "2026-12-27"
+  },
   "2634950": {
    "bulundu": true,
    "fg": [
@@ -5885,6 +5960,10 @@
    "sayfa": "Car Mechanic Simulator 2015",
    "tarih": "2026-12-07"
   },
+  "3219030": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "3219630": {
    "bulundu": true,
    "motor": "Unreal Engine 5",
@@ -6214,6 +6293,11 @@
    "sayfa": "Cheaters Cheetah",
    "tarih": "2026-12-27"
   },
+  "345200": {
+   "bulundu": true,
+   "sayfa": "Tasty Blue",
+   "tarih": "2026-12-27"
+  },
   "346010": {
    "bulundu": true,
    "motor": "Unity",
@@ -6274,6 +6358,12 @@
   "3502270": {
    "bulundu": false,
    "tarih": "2026-12-26"
+  },
+  "3509230": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Gambonanza",
+   "tarih": "2026-12-27"
   },
   "3513350": {
    "bulundu": true,
@@ -7299,11 +7389,21 @@
    "sayfa": "Tales of Berseria",
    "tarih": "2026-12-07"
   },
+  "4312190": {
+   "bulundu": true,
+   "sayfa": "Crack",
+   "tarih": "2026-12-27"
+  },
   "431240": {
    "bulundu": true,
    "motor": "Unity",
    "sayfa": "Golf with Your Friends",
    "tarih": "2026-12-07"
+  },
+  "431590": {
+   "bulundu": true,
+   "sayfa": "Earn to Die 2",
+   "tarih": "2026-12-27"
   },
   "433340": {
    "bulundu": true,
@@ -7409,6 +7509,11 @@
    "sayfa": "Bloons TD Battles",
    "tarih": "2026-12-07"
   },
+  "445110": {
+   "bulundu": true,
+   "sayfa": "Tasty Planet: Back for Seconds",
+   "tarih": "2026-12-27"
+  },
   "445220": {
    "bulundu": true,
    "sayfa": "Avorion",
@@ -7424,6 +7529,12 @@
    "motor": "Unity",
    "sayfa": "Wizard of Legend",
    "tarih": "2026-12-07"
+  },
+  "446020": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Jalopy",
+   "tarih": "2026-12-27"
   },
   "4465480": {
    "bulundu": false,
@@ -8308,6 +8419,12 @@
    "sayfa": "Battlerite",
    "tarih": "2026-12-07"
   },
+  "504390": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Along the Edge",
+   "tarih": "2026-12-27"
+  },
   "5044500": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -8500,6 +8617,12 @@
   "5175310": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "518030": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Aim Hero",
+   "tarih": "2026-12-27"
   },
   "518790": {
    "bulundu": true,
@@ -8784,6 +8907,12 @@
    "bulundu": true,
    "sayfa": "Mutant Fighting Cup 2",
    "tarih": "2026-12-25"
+  },
+  "561770": {
+   "bulundu": true,
+   "motor": "Adventure Game Studio",
+   "sayfa": "Just Ignore Them",
+   "tarih": "2026-12-27"
   },
   "563560": {
    "bulundu": true,
@@ -9261,6 +9390,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "640890": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Will Glow the Wisp",
+   "tarih": "2026-12-27"
+  },
   "641320": {
    "bulundu": true,
    "motor": "Unity",
@@ -9479,6 +9614,11 @@
    "sayfa": "Hell Let Loose",
    "tarih": "2026-12-07"
   },
+  "687540": {
+   "bulundu": true,
+   "sayfa": "Tasty Planet",
+   "tarih": "2026-12-27"
+  },
   "688420": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -9524,6 +9664,12 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Roboquest",
    "tarih": "2026-12-07"
+  },
+  "694280": {
+   "bulundu": true,
+   "motor": "Asura",
+   "sayfa": "Zombie Army 4: Dead War",
+   "tarih": "2026-12-27"
   },
   "698670": {
    "bulundu": true,
@@ -9709,6 +9855,12 @@
   "740130": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "740240": {
+   "bulundu": true,
+   "motor": "GameMaker",
+   "sayfa": "Snake Eyes Dungeon",
+   "tarih": "2026-12-27"
   },
   "743450": {
    "bulundu": true,
@@ -10729,6 +10881,12 @@
    "sayfa": "Nova Drift",
    "tarih": "2026-12-07"
   },
+  "858710": {
+   "bulundu": true,
+   "motor": "LÖVE",
+   "sayfa": "Gravity Circuit",
+   "tarih": "2026-12-27"
+  },
   "858810": {
    "bulundu": true,
    "motor": "Unity",
@@ -10740,6 +10898,12 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Tribes of Midgard",
    "tarih": "2026-12-07"
+  },
+  "862740": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "OneShift",
+   "tarih": "2026-12-27"
   },
   "870780": {
    "bulundu": false,
@@ -10810,6 +10974,11 @@
    "sayfa": "Sid Meier's Civilization V",
    "tarih": "2026-12-07"
   },
+  "897630": {
+   "bulundu": true,
+   "sayfa": "Death Fungeon",
+   "tarih": "2026-12-27"
+  },
   "8980": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -10863,6 +11032,11 @@
    "motor": "Unity",
    "sayfa": "Among Us",
    "tarih": "2026-12-07"
+  },
+  "946010": {
+   "bulundu": true,
+   "sayfa": "Tasty Planet Forever",
+   "tarih": "2026-12-27"
   },
   "949230": {
    "bulundu": true,
