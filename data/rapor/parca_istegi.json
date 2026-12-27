@@ -133,6 +133,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 1060 6GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 1080 Ti",
    "kisi": 1
   },
@@ -217,7 +222,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 116,
+ "kuyrukta": 120,
  "eklenen": [
   {
    "tur": "gpu",
@@ -541,6 +546,18 @@
    "tur": "cpu",
    "ad": "Intel Core i3-530",
    "puan": 19,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-370M",
+   "puan": 11,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-1334U",
+   "puan": 75,
    "tarih": "2026-12-27"
   }
  ]
