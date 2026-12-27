@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 58,
+  "sayi": 72,
   "tarih": "2026-12-27"
  },
  "oyunlar": {
@@ -1810,6 +1810,10 @@
    "sayfa": "It Takes Two",
    "tarih": "2026-12-07"
   },
+  "1431610": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "1432860": {
    "bulundu": true,
    "motor": "Unity",
@@ -1825,6 +1829,12 @@
    ],
    "sayfa": "The Texas Chain Saw Massacre",
    "tarih": "2026-12-07"
+  },
+  "1433340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Happy's Humble Burger Farm",
+   "tarih": "2026-12-27"
   },
   "1433860": {
    "bulundu": true,
@@ -1914,6 +1924,10 @@
    "motor": "Unity",
    "sayfa": "Dorfromantik",
    "tarih": "2026-12-07"
+  },
+  "1456200": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "1458140": {
    "bulundu": true,
@@ -2282,6 +2296,22 @@
    "motor": "Unity",
    "sayfa": "PlateUp!",
    "tarih": "2026-12-07"
+  },
+  "1601570": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "The Alters",
+   "tarih": "2026-12-27"
   },
   "1601580": {
    "bulundu": true,
@@ -3105,6 +3135,12 @@
    "motor": "Dunia",
    "sayfa": "Far Cry 2",
    "tarih": "2026-12-07"
+  },
+  "1990740": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Barro GT",
+   "tarih": "2026-12-27"
   },
   "1999360": {
    "bulundu": false,
@@ -4010,6 +4046,10 @@
   "2280": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "2281730": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "228200": {
    "bulundu": true,
@@ -5185,6 +5225,12 @@
    "sayfa": "Ender Magnolia: Bloom in the Mist",
    "tarih": "2026-12-07"
   },
+  "273110": {
+   "bulundu": true,
+   "motor": "GoldSrc",
+   "sayfa": "Counter-Strike Nexon",
+   "tarih": "2026-12-27"
+  },
   "274170": {
    "bulundu": true,
    "fpsKilidi": 60,
@@ -5577,6 +5623,11 @@
    "motor": "Unity",
    "sayfa": "RimWorld",
    "tarih": "2026-12-07"
+  },
+  "2943740": {
+   "bulundu": true,
+   "sayfa": "Prologue: Go Wayback!",
+   "tarih": "2026-12-27"
   },
   "2957720": {
    "bulundu": true,
@@ -6603,6 +6654,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "3669870": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "367450": {
    "bulundu": true,
    "motor": "Unity",
@@ -7245,6 +7300,12 @@
    "motor": "Unity",
    "sayfa": "Motorsport Manager",
    "tarih": "2026-12-07"
+  },
+  "4164420": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "My Winter Car",
+   "tarih": "2026-12-27"
   },
   "41700": {
    "bulundu": true,
@@ -9773,6 +9834,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "714010": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Aimlabs",
+   "tarih": "2026-12-27"
+  },
   "714120": {
    "bulundu": true,
    "motor": "Unity",
@@ -10684,6 +10751,12 @@
    "sayfa": "Workers & Resources: Soviet Republic",
    "tarih": "2026-12-07"
   },
+  "785890": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hexologic",
+   "tarih": "2026-12-27"
+  },
   "787480": {
    "bulundu": true,
    "motor": "Unity",
@@ -10766,6 +10839,10 @@
   "814380": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "814480": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "814540": {
    "bulundu": true,
@@ -11130,6 +11207,10 @@
    "motor": "Unity",
    "sayfa": "A Dance of Fire and Ice",
    "tarih": "2026-12-07"
+  },
+  "978520": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "9900": {
    "bulundu": true,
