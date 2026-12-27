@@ -8407,5 +8407,43 @@
   "pop": 12.026,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1472560,
+  "ad": "I Am Fish",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Simulation"
+  ],
+  "cikis_tarihi": "16 Sep, 2021",
+  "yakinda": false,
+  "inceleme": 3038,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1472560/header.jpg?t=1780484387",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 x64\nProcessor: Intel Core i5-3470 (4 * 3200) or equivalent\nMemory: 6 GB RAM\nGraphics: GeForce GTX 960 (4096 VRAM)\nStorage: 12 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 x64",
+     "islemci": "Intel Core i5-3470 (4 * 3200) or equivalent",
+     "ram": "6 GB RAM",
+     "ekran_karti": "GeForce GTX 960 (4096 VRAM)",
+     "depolama": "12 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 x64\nProcessor: Intel Core i7-6700 (8 * 3400) or equivalent\nMemory: 12 GB RAM\nGraphics: GeForce RTX 2060 Super (6144VRAM)\nStorage: 12 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64",
+     "islemci": "Intel Core i7-6700 (8 * 3400) or equivalent",
+     "ram": "12 GB RAM",
+     "ekran_karti": "GeForce RTX 2060 Super (6144VRAM)",
+     "depolama": "12 GB available space"
+    }
+   }
+  },
+  "pop": 11.846,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

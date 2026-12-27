@@ -53,6 +53,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i3-10100F",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i3-3240",
    "kisi": 1
   },
@@ -113,6 +118,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 3050 Ti Laptop",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 3090",
    "kisi": 1
   },
@@ -162,7 +172,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 87,
+ "kuyrukta": 90,
  "eklenen": [
   {
    "tur": "gpu",
@@ -438,6 +448,12 @@
    "tur": "gpu",
    "ad": "GT 130M",
    "puan": 1.5,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-2430M",
+   "puan": 21,
    "tarih": "2026-12-27"
   }
  ]
