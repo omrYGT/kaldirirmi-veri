@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 72,
+  "sayi": 95,
   "tarih": "2026-12-27"
  },
  "oyunlar": {
@@ -300,6 +300,16 @@
    "motor": "Unity",
    "sayfa": "Dinkum",
    "tarih": "2026-12-14"
+  },
+  "1065310": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Evil West",
+   "tarih": "2026-12-27"
   },
   "1066780": {
    "bulundu": true,
@@ -2702,6 +2712,10 @@
    "sayfa": "Vampire Survivors",
    "tarih": "2026-12-07"
   },
+  "1798230": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "1799840": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -3979,6 +3993,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2250040": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "225080": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -4120,6 +4138,10 @@
    ],
    "sayfa": "Warframe",
    "tarih": "2026-12-07"
+  },
+  "2304650": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "2310": {
    "bulundu": true,
@@ -4427,6 +4449,12 @@
    "sayfa": "Thief",
    "tarih": "2026-12-07"
   },
+  "239200": {
+   "bulundu": true,
+   "motor": "HPL Engine",
+   "sayfa": "Amnesia: A Machine for Pigs",
+   "tarih": "2026-12-27"
+  },
   "239350": {
    "bulundu": true,
    "fpsKilidi": 60,
@@ -4708,6 +4736,10 @@
    "sayfa": "Toribash",
    "tarih": "2026-12-07"
   },
+  "2486930": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "248820": {
    "bulundu": true,
    "motor": "GameMaker",
@@ -4827,6 +4859,11 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "254080": {
+   "bulundu": true,
+   "sayfa": "World War III: Black Gold",
+   "tarih": "2026-12-27"
+  },
   "254700": {
    "bulundu": true,
    "sayfa": "Resident Evil 4 Ultimate HD Edition",
@@ -4920,6 +4957,10 @@
    "sayfa": "The Walking Dead: Season Two",
    "tarih": "2026-12-07"
   },
+  "261110": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "261550": {
    "bulundu": true,
    "sayfa": "Mount & Blade II: Bannerlord",
@@ -4974,6 +5015,12 @@
    "bulundu": true,
    "motor": "IW engine",
    "sayfa": "Call of Duty 2",
+   "tarih": "2026-12-27"
+  },
+  "263060": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Blockstorm",
    "tarih": "2026-12-27"
   },
   "2634950": {
@@ -5050,6 +5097,10 @@
    "motor": "Unreal Engine 3",
    "sayfa": "Goat Simulator",
    "tarih": "2026-12-07"
+  },
+  "2660460": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "266410": {
    "bulundu": true,
@@ -5135,6 +5186,12 @@
    "motor": "id Tech 5",
    "sayfa": "The Evil Within",
    "tarih": "2026-12-07"
+  },
+  "2681030": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Outbound",
+   "tarih": "2026-12-27"
   },
   "268500": {
    "bulundu": true,
@@ -5887,6 +5944,10 @@
    "sayfa": "Sultan's Game",
    "tarih": "2026-12-07"
   },
+  "3121110": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "312520": {
    "bulundu": true,
    "motor": "Unity",
@@ -5978,6 +6039,10 @@
    ],
    "sayfa": "Assassin's Creed Shadows",
    "tarih": "2026-12-07"
+  },
+  "3164380": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "3164500": {
    "bulundu": true,
@@ -6713,6 +6778,11 @@
    "sayfa": "Assassin's Creed Syndicate",
    "tarih": "2026-12-07"
   },
+  "3712080": {
+   "bulundu": true,
+   "sayfa": "Funnel Runners",
+   "tarih": "2026-12-27"
+  },
   "371660": {
    "bulundu": true,
    "motor": "Dunia 2",
@@ -7138,6 +7208,10 @@
    "sayfa": "Dishonored 2",
    "tarih": "2026-12-07"
   },
+  "405310": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "405640": {
    "bulundu": true,
    "motor": "Unity",
@@ -7560,6 +7634,15 @@
   "440900": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "44350": {
+   "bulundu": true,
+   "motor": "EGO",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "GRID 2",
+   "tarih": "2026-12-27"
   },
   "4435490": {
    "bulundu": true,
@@ -8103,6 +8186,11 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "485310": {
+   "bulundu": true,
+   "sayfa": "Head Shot",
+   "tarih": "2026-12-27"
+  },
   "485510": {
    "bulundu": true,
    "motor": "Katana Engine",
@@ -8133,6 +8221,12 @@
    "bulundu": true,
    "sayfa": "Mount & Blade: Warband",
    "tarih": "2026-12-07"
+  },
+  "487220": {
+   "bulundu": true,
+   "motor": "GameMaker",
+   "sayfa": "Freebie",
+   "tarih": "2026-12-27"
   },
   "4873800": {
    "bulundu": false,
@@ -8220,6 +8314,10 @@
   "4921720": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4923370": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "4926310": {
    "bulundu": false,
@@ -9001,6 +9099,11 @@
    "sayfa": "Just Ignore Them",
    "tarih": "2026-12-27"
   },
+  "562270": {
+   "bulundu": true,
+   "sayfa": "Shot Shot Tactic",
+   "tarih": "2026-12-27"
+  },
   "563560": {
    "bulundu": true,
    "motor": "Source",
@@ -9066,6 +9169,11 @@
    "bulundu": true,
    "sayfa": "Stormworks: Build and Rescue",
    "tarih": "2026-12-07"
+  },
+  "575490": {
+   "bulundu": true,
+   "sayfa": "Let's Draw",
+   "tarih": "2026-12-27"
   },
   "578080": {
    "bulundu": false,
@@ -9620,6 +9728,12 @@
    "sayfa": "BattleBit Remastered",
    "tarih": "2026-12-07"
   },
+  "673560": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "IOSoccer",
+   "tarih": "2026-12-27"
+  },
   "673880": {
    "bulundu": true,
    "motor": "Unity",
@@ -9850,6 +9964,12 @@
    "bulundu": true,
    "sayfa": "Zula",
    "tarih": "2026-12-07"
+  },
+  "717640": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Reigns: Her Majesty",
+   "tarih": "2026-12-27"
   },
   "719040": {
    "bulundu": true,

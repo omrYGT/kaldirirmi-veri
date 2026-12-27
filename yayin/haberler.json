@@ -1,6 +1,6 @@
 {
  "sema": 1,
- "tarih": "2026-12-26",
+ "tarih": "2026-12-27",
  "haberler": [
   {
    "id": "steam-1852363463764738",
@@ -3050,6 +3050,51 @@
     "ru": {
      "baslik": "Сэкономьте до 90 % в этот праздничный сезон!",
      "ozet": "Воспользуйтесь скидками на игры и дополнения в рамках зимней распродажи, чтобы приобрести несколько позиций из своего списка желаний к праздникам. Посмотреть все игры"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463730908",
+   "tur": "oyun",
+   "baslik": "Küçük yama",
+   "ozet": "Yangın ödülünün düzgün çalışmama sorunu giderildi; Pontoonların sürükleme özelliğinin olmaması sorunu giderildi; Düz kanadın dengesi yeniden ayarlandı; Elektrikli motorları hâlâ kullanabiliyorken “Oyun Bitti” ekranının açılması sorunu giderildi; Zor modda yanlış hurda miktarının gösterilmesi sorunu giderildi; Şu sorunlar giderildi…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463730908",
+   "tarih": 1797527798,
+   "kaynak": "Aviassembly",
+   "oyunId": 2660460,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2660460/header.jpg?t=1794739207",
+   "diller": {
+    "en": {
+     "baslik": "Small patch",
+     "ozet": "Fixed fire reward not working properly Fixed pontoons not having drag Rebalanced straight wing Fixed game over screen triggering when you can still use your electric engines Fixed wrong scrap amount showing in hard mode Fixed…"
+    },
+    "tr": {
+     "baslik": "Küçük yama",
+     "ozet": "Yangın ödülünün düzgün çalışmama sorunu giderildi; Pontoonların sürükleme özelliğinin olmaması sorunu giderildi; Düz kanadın dengesi yeniden ayarlandı; Elektrikli motorları hâlâ kullanabiliyorken “Oyun Bitti” ekranının açılması sorunu giderildi; Zor modda yanlış hurda miktarının gösterilmesi sorunu giderildi; Şu sorunlar giderildi…"
+    },
+    "es": {
+     "baslik": "Parche pequeño",
+     "ozet": "Se ha corregido un error por el que la recompensa por incendio no funcionaba correctamente. Se ha corregido un error por el que los pontones no tenían resistencia al avance. Se ha reequilibrado el ala recta. Se ha corregido un error por el que se activaba la pantalla de «Game Over» cuando aún se podían utilizar los motores eléctricos. Se ha corregido un error por el que se mostraba una cantidad errónea de chatarra en el modo difícil. Se ha corregido…"
+    },
+    "pt": {
+     "baslik": "Pequeno remendo",
+     "ozet": "Corrigido: a recompensa por incêndio não estava funcionando corretamente. Corrigido: os pontões não apresentavam resistência ao arrasto. Reequilibrada a asa reta. Corrigido: a tela de “Game Over” era acionada quando ainda era possível usar os motores elétricos. Corrigido: a quantidade incorreta de sucata exibida no modo difícil. Corrigido…"
+    },
+    "de": {
+     "baslik": "Kleiner Flicken",
+     "ozet": "Das Problem, dass die Belohnung für das Löschen von Bränden nicht richtig funktionierte, wurde behoben. Das Problem, dass Pontons keinen Widerstand hatten, wurde behoben. Der Geradeausflug wurde neu ausbalanciert. Das Problem, dass der „Game Over“-Bildschirm angezeigt wurde, obwohl man die Elektromotoren noch nutzen konnte, wurde behoben. Das Problem, dass im Hard-Modus eine falsche Schrottmenge angezeigt wurde, wurde behoben. Behoben wurde…"
+    },
+    "fr": {
+     "baslik": "Petit patch",
+     "ozet": "Correction d'un dysfonctionnement de la récompense d'incendie. Correction de l'absence de résistance à l'avancement des pontons. Rééquilibrage de l'aile droite. Correction du déclenchement de l'écran « Game Over » alors qu'il est encore possible d'utiliser les moteurs électriques. Correction de l'affichage erroné de la quantité de ferraille en mode difficile. Correction de…"
+    },
+    "ru": {
+     "baslik": "Небольшой участок",
+     "ozet": "Исправлена ошибка, из-за которой награда за тушение пожара работала некорректно. Исправлена ошибка, из-за которой понтоны не создавали сопротивления. Перебалансировано прямое крыло. Исправлена ошибка, из-за которой экран «Game Over» появлялся, когда ещё можно было использовать электрические двигатели. Исправлено неверное отображение количества лома в сложном режиме. Исправлено…"
     }
    },
    "ceviri": true
