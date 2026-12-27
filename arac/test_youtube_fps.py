@@ -4334,6 +4334,28 @@ class OkumaKalitesi(unittest.TestCase):
         self.assertIn('"oynanis"', gem.istemler[0])
         self.assertEqual(gem.istek, 1, "ek istek yok")
 
+    def test_istem_low_satirlarinin_avg_yazilmasini_yasaklar(self):
+        gem = SahteGemini("x")
+        SahteGemini.cevaplar = [lambda ks: {"bolumler": []}]
+        gem.bul_ve_oku("v")
+        for istem in (self.istem(), self.istem(etiket=True), gem.istemler[0]):
+            avg = istem[istem.index('Also give "avg"'):istem.index('"low1"')]
+            for parca in ("'1% LOW'", "'0.1% LOW'", "NEVER", "null"):
+                self.assertIn(parca, avg)
+
+    def test_kontrol_modeli_de_avg_okur_ve_kayda_yazilir(self):
+        """Kontrol modelinin AVG'si ayrı alanda; okuyucunun fps ve avg'si değişmez, ek istek gitmez."""
+        for avg, beklenen in ((99, 99.0), (None, None)):
+            k = {"video": "v", "bas": 0, "kanal": Y.TK.REFERANS_KANAL, "fps": 100.0, "avg": 101.0, "durum": "otomatik",
+                 "ornek": "bekliyor", "kesit": [5, 65], "tarih": "2026-12-27"}
+            SahteGemini.cevaplar = [lambda ks: {"bolumler": [{"bolum": 0, "okumalar": o_(97, 98, 99, 98, 97, avg=avg)}]}]  # noqa: B023
+            gem = SahteGemini("x")
+            gem.kontrolcular = ["gemini-3.8-flash"]
+            Y.ornek_kontrol(gem, [k], {}, bugun="2026-12-27")
+            self.assertIn('"avg"', gem.istemler[0])
+            self.assertEqual(len(gem.istemler), 1)
+            self.assertEqual((k["fps"], k["avg"], k["ornek"], k["ornek_avg"]), (100.0, 101.0, "tuttu", beklenen))
+
     def test_kendi_kurali_olan_kanalin_istemi_degismez(self):
         istem = self.istem(ek_istem=Y.KANAL_ISTEM[self.BB])
         gem = SahteGemini("x")

@@ -62,7 +62,7 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    (video kimliğinin özetiyle, kararlı) örneklem kontrolüne girer: aynı kesitler KONTROL_MODELLERI (3.8 Flash, sonra
    4 Hydrogen; her biri günde 20) ile yeniden okunur, fark %15'i aşarsa kayıt "kontrol" olur. Modellerin günlük
    sınırları MODEL_GUNLUK'te; istekler arası ISTEK_ARASI (15 sn) bütün modellerin dakikalık sınırının altında kalır.
-   Her kayıtta "model" okuyan modeldir; örneklemde "ornek", "ornek_model", "ornek_fps", "ornek_fark", "ornek_tarih".
+   Her kayıtta "model" okuyan modeldir; örneklemde "ornek", "ornek_model", "ornek_fps", "ornek_avg", "ornek_fark", "ornek_tarih".
    Koruma: bir kanalda son LITE_KORUMA_GUN gündeki örneklem kontrollerinin (en az LITE_KORUMA_EN_AZ kontrol)
    %LITE_KORUMA_ORAN'ından fazlası %15'ten farklıysa o kanalda Lite ana okuyucu olmaz: kanalın videoları kontrol
    modelleriyle (3.8 Flash + Hydrogen bütçesi) okunur; Günlük raporda uyarı çıkar (lite_orneklem_ozeti).
@@ -279,8 +279,9 @@ LOW1_UST_ORAN = 0.95               # AVG'ye bundan yakın %1 low da (doğrulanan
 OYNANIS_ISTEM = ("For EVERY reading also give \"oynanis\": true if actual gameplay is on screen at that moment, false if it "
                  "is a menu, a graphics settings screen, a lobby, an inventory or a loading screen (the FPS shown there is "
                  "not the game's). Also give \"avg\": the average FPS the overlay shows at that same moment, on the line "
-                 "labelled 'AVG'. If no value on screen is labelled AVG, \"avg\" is null: values marked with ↓ or ↑ are the "
-                 "lowest and highest FPS, not the average, and you must never calculate an average yourself. List the "
+                 "labelled 'AVG'. NEVER put the '1% LOW' line, the '0.1% LOW' line or any other number in \"avg\". If no "
+                 "value on screen is labelled AVG, \"avg\" is null: values marked with ↓ or ↑ are the lowest and highest "
+                 "FPS, not the average, and you must never calculate an average yourself. List the "
                  "readings in time order and take the last one within the final 5 seconds of the clip. ")
 LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
               "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
@@ -2007,6 +2008,8 @@ def ornek_uygula(k, d, model, bugun=None):
     k.pop("ornek_deneme", None)
     k.update(ornek_model=model, ornek_fps=d["fps"], ornek_fark=round(fark, 3),
              ornek_tarih=bugun or datetime.date.today().isoformat())
+    if "yontem" in d:                   # AVG istenmiş okuma: kontrol modelinin gördüğü AVG, ekranda yoksa null
+        k["ornek_avg"] = d.get("avg")
     if fark > ORNEK_FARK:
         k.update(ornek="tutmadi", durum="kontrol")
         not_ekle(k, f"örneklem kontrolünde {model} {d['fps']:g} okudu (fark %{round(fark * 100)})")
