@@ -8884,5 +8884,368 @@
   "pop": 13.278,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1191900,
+  "ad": "Say No! More",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "9 Apr, 2021",
+  "yakinda": false,
+  "inceleme": 1795,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1191900/header.jpg?t=1759331341",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: 2,5 GHz Dual Core\nMemory: 4 GB RAM\nGraphics: Geforce GT540 (1024 MB) / Radeon HD 5570 (1024 MB)\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "2,5 GHz Dual Core",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Geforce GT540 (1024 MB) / Radeon HD 5570 (1024 MB)",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.161,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1273400,
+  "ad": "Construction Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Simulation"
+  ],
+  "cikis_tarihi": "20 Sep, 2022",
+  "yakinda": false,
+  "inceleme": 11694,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1273400/header.jpg?t=1797848622",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-4460 3.2 GHz or AMD FX-8350 Eight-Core or comparable\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 960 (4GB) or AMD Radeon Pro 570 (4GB) or comparable\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-4460 3.2 GHz or AMD FX-8350 Eight-Core or comparable",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 960 (4GB) or AMD Radeon Pro 570 (4GB) or comparable",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel i5-10400F or AMD Ryzen 5 2600 or comparable\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce GTX 1660 (6GB) or AMD Radeon RX5700 (8GB) or comparable\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 10 GB available space\nAdditional Notes: SSD Hard Drive Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel i5-10400F or AMD Ryzen 5 2600 or comparable",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 1660 (6GB) or AMD Radeon RX5700 (8GB) or comparable",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 13.602,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1134700,
+  "ad": "Wild Terra 2: New Lands",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Massively Multiplayer",
+   "RPG"
+  ],
+  "cikis_tarihi": "10 Nov, 2022",
+  "yakinda": false,
+  "inceleme": 1460,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1134700/4d16c9087b2bfe12d7fa8176ef084631e00761d6/header_alt_assets_11.jpg?t=1793623567",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7, 10 (64 bit)\nProcessor: Intel® Core™ i5 or AMD Phenom II X4 with at least 2,5 GHz\nMemory: 4 GB RAM\nGraphics: GeForce 460/Radeon HD 5850/Intel HD 4600 with at least 1024 MB video RAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 10 (64 bit)",
+     "islemci": "Intel® Core™ i5 or AMD Phenom II X4 with at least 2,5 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce 460/Radeon HD 5850/Intel HD 4600 with at least 1024 MB video RAM",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7, 10 (64 bit)\nProcessor: Intel® Core™ i7 or AMD Phenom II X6 with at least 3,5 GHz\nMemory: 8 GB RAM\nGraphics: GeForce 660/Radeon HD 6970\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 10 (64 bit)",
+     "islemci": "Intel® Core™ i7 or AMD Phenom II X6 with at least 3,5 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce 660/Radeon HD 6970",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 10.892,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 897630,
+  "ad": "Death Fungeon",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "17 Aug, 2018",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/897630/header.jpg?t=1798036322",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 or higher\nProcessor: Pentium(R) Dual-Core E 5200 2.50GHz or better\nMemory: 2 GB RAM",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or higher",
+     "islemci": "Pentium(R) Dual-Core E 5200 2.50GHz or better",
+     "ram": "2 GB RAM"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel® Core™ i5-5287U Processor\nMemory: 2 GB RAM",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core™ i5-5287U Processor",
+     "ram": "2 GB RAM"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 862740,
+  "ad": "OneShift",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "10 Aug, 2018",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/862740/header.jpg?t=1798037719",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 SP1\nProcessor: Quad Core\nMemory: 2 GB RAM\nGraphics: NVIDIA GeForce GT 640 / AMD R7 240\nDirectX: Version 9.0c\nStorage: 1 GB available space\nAdditional Notes: You can probably run it even on weaker setup.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 SP1",
+     "islemci": "Quad Core",
+     "ram": "2 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GT 640 / AMD R7 240",
+     "directx": "Version 9.0c",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: AMD FX6300 / Intel G4450\nMemory: 4 GB RAM\nGraphics: NVIDIA GEFORCE GTX 1050 / AMD R9 380\nDirectX: Version 9.0c\nStorage: 1 GB available space\nAdditional Notes: Around 250FPS in-game with this setup.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "AMD FX6300 / Intel G4450",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GEFORCE GTX 1050 / AMD R9 380",
+     "directx": "Version 9.0c",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 858710,
+  "ad": "Gravity Circuit",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "13 Jul, 2023",
+  "yakinda": false,
+  "inceleme": 3089,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/858710/header.jpg?t=1780932500",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows Vista+\nProcessor: Intel Core 2 Duo 2.0 GHz or equivalent\nMemory: 2 GB RAM\nGraphics: OpenGL 2.1 compatible graphics card\nStorage: 500 MB available space\nAdditional Notes: No test have been performed on older hardware, or old laptops with integrated GPUs.",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista+",
+     "islemci": "Intel Core 2 Duo 2.0 GHz or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "OpenGL 2.1 compatible graphics card",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows Vista+\nProcessor: Intel Core 2 Duo 2.0 GHz or equivalent\nMemory: 2 GB RAM\nGraphics: OpenGL 2.1 compatible graphics card\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista+",
+     "islemci": "Intel Core 2 Duo 2.0 GHz or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "OpenGL 2.1 compatible graphics card",
+     "depolama": "500 MB available space"
+    }
+   }
+  },
+  "pop": 11.868,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 740240,
+  "ad": "Snake Eyes Dungeon",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Strategy"
+  ],
+  "cikis_tarihi": "21 Dec, 2017",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/740240/header.jpg?t=1798038630",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 1Ghz\nMemory: 1 GB RAM\nGraphics: Any\nStorage: 20 MB available space\nAdditional Notes: Any computer basically",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "1Ghz",
+     "ram": "1 GB RAM",
+     "ekran_karti": "Any",
+     "depolama": "20 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 640890,
+  "ad": "Will Glow the Wisp",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "15 Sep, 2017",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/640890/header.jpg?t=1797262297",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP SP2 or higher\nProcessor: 1.80GHz Processor\nMemory: 4 GB RAM\nGraphics: GeForce GTX 650 (1024 MB Ram)\nDirectX: Version 9.0c\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP SP2 or higher",
+     "islemci": "1.80GHz Processor",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 650 (1024 MB Ram)",
+     "directx": "Version 9.0c",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7 or better\nProcessor: Intel Core I5-4440 3,10 GHz\nMemory: 8 GB RAM\nGraphics: GeForce GTX 660 (2048 MB Ram)\nDirectX: Version 11\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or better",
+     "islemci": "Intel Core I5-4440 3,10 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 660 (2048 MB Ram)",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 561770,
+  "ad": "Just Ignore Them",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "28 Apr, 2017",
+  "yakinda": false,
+  "inceleme": 694,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/561770/header.jpg?t=1798036888",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP\nProcessor: Any\nMemory: 200 MB RAM\nStorage: 200 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP",
+     "islemci": "Any",
+     "ram": "200 MB RAM",
+     "depolama": "200 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.923,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 504390,
+  "ad": "Along the Edge",
+  "ucretsiz": false,
+  "turler": [
+   "Indie"
+  ],
+  "cikis_tarihi": "12 Oct, 2016",
+  "yakinda": false,
+  "inceleme": 344,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504390/header.jpg?t=1794325695",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 Service Pack 1 or later (64bits only)\nProcessor: 2.0 Ghz (with SSE2 instruction set support)\nMemory: 4 GB RAM\nGraphics: Integrated or dedicated graphic card with 512MB of VRAM\nDirectX: Version 11\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 Service Pack 1 or later (64bits only)",
+     "islemci": "2.0 Ghz (with SSE2 instruction set support)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Integrated or dedicated graphic card with 512MB of VRAM",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.01,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

@@ -4,20 +4,21 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
-   "ad": "GT 425M",
-   "sayi": 1,
+   "ad": "GT 540",
+   "sayi": 2,
    "oyunlar": [
-    "Age of Empires: Definitive Edition"
+    "60 Seconds! Reatomized",
+    "Say No! More"
    ],
    "yeni": true
   },
   {
    "tur": "gpu",
    "durum": "taninmadi",
-   "ad": "GT 540",
+   "ad": "GT 425M",
    "sayi": 1,
    "oyunlar": [
-    "60 Seconds! Reatomized"
+    "Age of Empires: Definitive Edition"
    ],
    "yeni": true
   },
@@ -309,6 +310,16 @@
    "sayi": 1,
    "oyunlar": [
     "How to Fish"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I5-5287U",
+   "sayi": 1,
+   "oyunlar": [
+    "Death Fungeon"
    ],
    "yeni": true
   },
@@ -1155,8 +1166,32 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "Intel HD Graphique"
+  },
+  {
+   "oyun": "OneShift",
+   "id": 862740,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Quad Core"
+  },
+  {
+   "oyun": "Snake Eyes Dungeon",
+   "id": 740240,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Any"
+  },
+  {
+   "oyun": "Just Ignore Them",
+   "id": 561770,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Any"
   }
  ],
- "okunamayan_toplam": 240,
+ "okunamayan_toplam": 243,
  "guven_tutarsiz": []
 }

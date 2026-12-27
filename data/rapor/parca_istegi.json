@@ -207,7 +207,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 108,
+ "kuyrukta": 111,
  "eklenen": [
   {
    "tur": "gpu",
@@ -519,6 +519,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-380M",
    "puan": 11,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-10105",
+   "puan": 63,
    "tarih": "2026-12-27"
   }
  ]
