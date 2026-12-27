@@ -3639,6 +3639,64 @@ class MinecraftShader(unittest.TestCase):
             self.assertEqual([(k["oyun_id"], k["fps"]) for k in s["kayitlar"]], [(duz, 592), (-13, 180), (-13, 146)])
         self.assertNotIn("oyun_id", self.plan(730)["uygun"][0])
 
+    def test_performans_modu_bolumde_ya_da_videoda(self):
+        """-4 sayfası modsuz oyunu anlatır. Bölüm adları ve açıklamalar gerçek videolardan (27.12.2026)"""
+        for metin, etiketler, bekle in (
+                ("GTX 1060 | Minecraft\nMinecraft Java Edition 1.18.2 with optifine tested", ["1080p High"], ["OptiFine"]),
+                ("RTX 4060 - Minecraft\n1080p using Fancy settings, Iris & Sodium", ["1080p High / Vanilla"], ["Sodium + Iris"]),
+                # açıklamada mod yazmıyor ama shader bölümü var: shader paketi OptiFine ya da Iris olmadan çalışmaz
+                ("RTX 3070 - Minecraft", ["1080p High", "1080p BSL shaders"], ["shader paketi", "shader paketi"]),
+                ("GTX 750 Ti | Minecraft EP8 - Optifine & Iris mod Tested", ["High 1080p", "High 1080p Complementary", "IRIS 1.17.1 1080p High"],
+                 ["OptiFine + Iris", "OptiFine + Iris", "Iris"]),
+                # mod yalnız kendi bölümünde yazıyorsa öteki bölümler modsuz
+                ("RTX 4060 -- Minecraft Vanilla & Optifine", ["8 chunks -- Low", "Optifine -- 8 chunks"], [None, "OptiFine"]),
+                ("Minecraft 1.20 (Vanilla) GTX 1650", ["1080p High"], [None]),
+                ("Intel Iris Xe - Minecraft\nGPU: Intel(R) Iris(R) Xe Graphics, Iris Plus 655", ["1080p Low"], [None])):
+            self.assertEqual(Y.minecraft_modlari(metin, etiketler), bekle, metin)
+
+    def test_modlu_bolum_isaretlenir(self):
+        p = self.plan(-4)
+        self.assertEqual([b.get("mod") for b in p["uygun"]], ["shader paketi", None, None], "shader sayfası olduğu gibi kalır")
+        self.assertNotIn("mod", self.plan(-12)["uygun"][0], "yalnız güncel sürümün sayfası modsuzdur")
+        gem = mock.Mock(model="m", hafif="h", son_model="m")
+        gem.oku.return_value = {"bolumler": [{"bolum": i, "okumalar": [{"t": 1, "fps": f}] * 5} for i, f in enumerate((592, 180, 146))]}
+        s = Y.video_oku(gem, p, "UCYcVUqtQ0Bjl_h9qyWu969Q", "2026-12-27")
+        self.assertEqual([k.get("mod") for k in s["kayitlar"]], ["shader paketi", None, None])
+        self.assertTrue(gem.oku.call_args.kwargs["mod"])
+
+    def test_ekranda_gorulen_mod_isaretlenir(self):
+        """Açıklamada yazmasa da F3 ekranında, video ayarlarında ya da yazıda görülen mod"""
+        esl = mock.Mock()
+        esl.gpu_basliktan.return_value, esl.oyun_basliktan.return_value, esl.tam = "RX 6600", -4, {}
+        esl.cpu_bul.return_value = "AMD Ryzen 9 5900X"
+        v = {"id": "v", "contentDetails": {"duration": "PT10M"}, "snippet": {"title": "x", "description": "0:00 Intro\n0:28 1080p High\n3:00 1080p Low"}}
+        p = Y.video_plani(v, "UCYcVUqtQ0Bjl_h9qyWu969Q", esl, set())
+        self.assertEqual([b.get("mod") for b in p["uygun"]], [None, None])
+        gem = mock.Mock(model="m", hafif="h", son_model="m")
+        for gorulen, bekle in (("Sodium 0.6.3", "Sodium"), (None, None), ("none", None), (3, None)):
+            gem.oku.return_value = {"bolumler": [{"bolum": 0, "mod": gorulen, "okumalar": [{"t": 1, "fps": 300}] * 5},
+                                                 {"bolum": 1, "okumalar": [{"t": 1, "fps": 400}] * 5}]}
+            s = Y.video_oku(gem, p, "UCYcVUqtQ0Bjl_h9qyWu969Q", "2026-12-27")
+            self.assertEqual([k.get("mod") for k in s["kayitlar"]], [bekle, None], gorulen)
+
+    def test_mod_sorusu_yalniz_minecraftta(self):
+        gem = Y.Gemini.__new__(Y.Gemini)
+        gem.gonderilen, gem.sure, istemler = 0, 600, []
+        gem._sor = lambda vid, istem, **k: istemler.append(istem) or {"bolumler": []}
+        b = [{"bas": 10, "son": 100}]
+        gem.oku("v", b)
+        gem.oku("v", b, mod=True)
+        gem.bul_ve_oku("v")
+        gem.bul_ve_oku("v", mod=True)
+        self.assertEqual(["OptiFine" in i and '"mod"' in i for i in istemler], [False, True, False, True])
+
+    def test_eski_modlu_olcumler_isaretli(self):
+        """27.12.2026'dan önce okunan ana sayfa testlerinin hepsi OptiFine ya da Iris + Sodium kurulu videolardan"""
+        with open(os.path.join(Y.KLASOR, "olcumler.json"), encoding="utf-8") as f:
+            ks = [k for k in json.load(f) if k["oyun_id"] in Y.MINECRAFT_JAVA and k["tarih"] <= "2026-12-27"]
+        self.assertGreaterEqual(len([k for k in ks if k["oyun_id"] == -4]), 14)
+        self.assertEqual([k["video"] for k in ks if bool(k.get("mod")) != (k["oyun_id"] == -4)], [])
+
     def test_shaderli_ve_shadersiz_ayni_ayar_ikisi_de_kalir(self):
         def k(bas, oyun, fps, ayar="yuksek"):
             return {"video": "v", "bas": bas, "oyun_id": oyun, "cozunurluk": 1080, "ayar": ayar, "olcekleme": "kapali",

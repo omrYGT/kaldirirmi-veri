@@ -120,6 +120,9 @@
   },
   "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
   "not": "Bu sayfa güncel sürümler (1.18 – 26.x) içindir. 1.8.9, 1.12 – 1.17 ve shader'lı oyun için ayrı sayfalar var. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü.",
+  "ek": {
+   "gpu": 4.0
+  },
   "notlar": {
    "en": "This page is for current versions (1.18 – 26.x). There are separate pages for 1.8.9, 1.12 – 1.17 and playing with shaders. Minecraft has no Low/Medium/High presets. The settings here roughly correspond to: Low = 8 chunk render distance + Fast graphics, Medium = 12 chunks + Fast, High = 12 chunks + Fancy, Ultra = 16 chunks or more + Fancy.",
    "es": "Esta página es para las versiones actuales (1.18 – 26.x). Hay páginas aparte para 1.8.9, 1.12 – 1.17 y para jugar con shaders. Minecraft no tiene ajustes predefinidos como Bajo/Medio/Alto. Aquí equivalen aproximadamente a: Bajo = 8 chunks de distancia de renderizado + gráficos Rápidos (Fast), Medio = 12 chunks + Rápidos, Alto = 12 chunks + Detallados (Fancy), Ultra = 16 chunks o más + Detallados.",
@@ -168,6 +171,7 @@
   "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
   "not": "Hypixel gibi PvP sunucularında en çok kullanılan, en hafif sürüm. Resmî sistem gereksinimleri güncel sürüm içindir. Bu sayfadaki tahminler sürüm farkına göre yaklaşık olarak ayarlandı; FPS bildirildikçe düzelecek. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü.",
   "ek": {
+   "gpu": 4.0,
    "tum": 2.2
   },
   "temel": -4,
@@ -220,6 +224,7 @@
   "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
   "not": "1.12.2 ve 1.16.5 gibi mod paketlerinin çok kullandığı sürümler. Bu sayfa modsuz ya da hafif modlu oyun içindir; büyük mod paketleri FPS'i çok düşürebilir. Resmî sistem gereksinimleri güncel sürüm içindir. Bu sayfadaki tahminler sürüm farkına göre yaklaşık olarak ayarlandı; FPS bildirildikçe düzelecek. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü.",
   "ek": {
+   "gpu": 4.0,
    "tum": 1.4
   },
   "temel": -4,
@@ -270,7 +275,7 @@
   "kapak": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa77e.jpg",
   "not": "Güncel sürüm, Complementary veya BSL gibi popüler bir shader paketiyle (orta ayarlarda). Shader ekran kartını çok zorlar; ağır shader paketlerinde FPS daha da düşer. Resmî sistem gereksinimleri güncel sürüm içindir. Bu sayfadaki tahminler sürüm farkına göre yaklaşık olarak ayarlandı; FPS bildirildikçe düzelecek. Minecraft'ta Düşük/Orta/Yüksek gibi hazır ayarlar yok. Buradaki ayarlar yaklaşık olarak şunlara denk gelir: Düşük = 8 chunk görüş mesafesi + Hızlı (Fast) grafik, Orta = 12 chunk + Hızlı, Yüksek = 12 chunk + Süslü (Fancy), Ultra = 16 chunk ve üstü + Süslü.",
   "ek": {
-   "gpu": 0.35
+   "gpu": 0.62
   },
   "temel": -4,
   "notlar": {

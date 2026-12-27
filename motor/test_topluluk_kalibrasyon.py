@@ -373,7 +373,7 @@ class CpuSinirli(unittest.TestCase):
             self.assertEqual(set(TK.guven_bilgisi(cikti)), set(beklenen))
             karar = TK.kararlari_oku(kararlar)
             self.assertTrue(karar)
-            self.assertLessEqual(set(karar.values()), {"k", "kc", "cpu", "coz", "kanal", "diger"})
+            self.assertLessEqual(set(karar.values()), {"k", "kc", "cpu", "coz", "kanal", "mod", "diger"})
             # k'ya ya da kc'ye katılan her ölçümün oyununun katsayısı var
             olcumler = json.load(open(TK.YT_OLCUMLER, encoding="utf-8"))
             for o in olcumler:
@@ -1071,6 +1071,8 @@ class ElleOkumaDosyasi(unittest.TestCase):
             once = hesapla()
         okunan = {str(k["oyun_id"]) for k in self.okumalar}
         self.assertTrue(okunan & set(sonra))
+        # Sürüm satırının hesabı ana oyunun k'sından başlar (surumleri_kur): ana oyun okunduysa o da değişebilir
+        okunan |= {str(a) for a, ana in TK.surum_temelleri().items() if str(ana) in okunan}
         self.assertEqual({a: v for a, v in sonra.items() if a not in okunan},
                          {a: v for a, v in once.items() if a not in okunan})
 

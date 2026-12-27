@@ -293,6 +293,10 @@ OYNANIS_ISTEM = ("For EVERY reading also give \"oynanis\": true if actual gamepl
                  "readings in time order and take the last one within the final 5 seconds of the clip. ")
 LOW1_ISTEM = ("At the same moments also read the '1% low' value if the overlay shows it and put it in \"low1\". "
               "Use the 1% low, NOT the 0.1% low (if only 0.1% low is shown, use null). ")
+# Minecraft: modsuz sayfaya modlu test yazılmasın (minecraft_modlari açıklamada yazanı bulur, bu ekranda görüneni)
+MOD_ISTEM = ("This is Minecraft: for each clip also give \"mod\": the name if 'Sodium', 'Iris' or 'OptiFine' is written anywhere "
+             "on screen during that clip (F3 debug screen, video settings menu, title screen or a text label), otherwise null. ")
+MOD_ORNEK = '"mod": null, '
 # Çok oyunlu videolar: etiketin biçimi anlatılır, kullanılabilir bir örnek verilmez (model örneği kopyalamasın)
 ETIKET_ISTEM = ("In this video every clip is a different game, and a text label on screen (usually in a corner, near the "
                 "game's logo) states the resolution and graphics settings of that test. For EVERY reading also copy that "
@@ -495,6 +499,28 @@ def bolum_oyunu(p, b):
 
 def minecraft_sayfasi(oyun_id, b):
     return MINECRAFT_SHADER if b.get("shader") else MINECRAFT_ANA if oyun_id == MINECRAFT_SHADER else oyun_id
+
+
+# Kare hızını katlayan Minecraft modları. Intel'in "Iris Xe", "Iris Plus" kartları mod değildir.
+PERFORMANS_MODLARI = {"Sodium": r"\bsodium\b", "OptiFine": r"\boptifine\b",
+                      "Iris": r"(?<!intel )(?<!intel\(r\) )\biris\b(?!\W*(?:r\b|xe|plus|pro|graphics|\d{3}\b))"}
+
+
+def performans_modlari(metin):
+    """Metinde geçen modlar: "Sodium + Iris" ya da None"""
+    return " + ".join(ad for ad, r in PERFORMANS_MODLARI.items() if re.search(r, metin, re.I)) or None
+
+
+def minecraft_modlari(metin, etiketler):
+    """Her bölüm adı için videoda kurulu performans modu ya da None. metin: başlık + açıklama (bölüm satırları hariç).
+    Shader bölümü olan videonun shader'sız bölümü de modludur (shader paketi OptiFine ya da Iris olmadan çalışmaz; böyle
+    videodaki "Vanilla" yalnız "shader'sız" demektir). Mod yalnız bazı bölüm adlarında yazıyorsa ötekiler modsuzdur."""
+    genel, kendi = performans_modlari(metin), [performans_modlari(e) for e in etiketler]
+    if any(SHADER_PAKET.search(e.lower()) for e in etiketler):
+        genel = genel or "shader paketi"
+    elif any(kendi):
+        genel = None
+    return [m or genel for m in kendi]
 
 
 def bolum_etiketi(metin, shader=False):
@@ -1297,7 +1323,7 @@ class Gemini:
         time.sleep(ISTEK_ARASI)
         return cevap_coz(r)
 
-    def bul_ve_oku(self, video_id, modeller=None, ek_istem=""):
+    def bul_ve_oku(self, video_id, modeller=None, ek_istem="", mod=False):
         istem = (
             "This is a PC game benchmark video. Find every segment where the game is tested with a specific "
             "resolution and graphics preset (the video usually shows the settings menu or a text label before each "
@@ -1306,11 +1332,11 @@ class Gemini:
             "(e.g. TAA, FXAA, SMAA, DLAA, FSR Native AA), the upscaler and its mode if any "
             "(e.g. DLSS Quality, FSR Balanced, or none), whether frame generation is on, and whether DLSS 5 neural rendering is on (write 'DLSS 5' in the label if it is). Then read the FPS from "
             "the performance overlay (MSI Afterburner / RivaTuner) at 5 different moments inside the segment. "
-            + (ek_istem or OYNANIS_ISTEM) + LOW1_ISTEM
+            + (ek_istem or OYNANIS_ISTEM) + LOW1_ISTEM + (MOD_ISTEM if mod else "")
             + "Only report what you can actually read; use null otherwise. Never estimate or guess. "
             "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
             'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": 30, "son": 200, '
-            '"etiket": "1080p Ultra DLSS Quality FG", "okumalar": [' + self._ornek_okuma(ek_istem) + ']}]}'
+            '"etiket": "1080p Ultra DLSS Quality FG", ' + (MOD_ORNEK if mod else "") + '"okumalar": [' + self._ornek_okuma(ek_istem) + ']}]}'
         )
         c = self._sor(video_id, istem, modeller=modeller) if modeller else self._sor(video_id, istem)
         self.gonderilen += self.sure
@@ -1342,24 +1368,25 @@ class Gemini:
         return ('{"t": 75, "oynanis": true, ' + etiket + '"fps": 61, "avg": 64, "low1": 48}, '
                 '{"t": 95, "oynanis": false, ' + etiket + '"fps": null, "avg": null, "low1": null}')
 
-    def oku(self, video_id, bolumler, yalniz_ana=False, modeller=None, ek_istem="", anlar=5, etiket=False):
+    def oku(self, video_id, bolumler, yalniz_ana=False, modeller=None, ek_istem="", anlar=5, etiket=False,
+            mod=False):
         """Verilen bölümler (en fazla ISTEK_BASI_BOLUM) TEK istekte gönderilir: her bölüm ayrı bir video kesiti,
         sırası bölüm numarasıdır. Numaraların 0..n-1 olduğunu çağıran numaralar_tamam ile kontrol eder. Her anın oynanış
         olup olmadığı ve ekrandaki AVG de istenir (degerlendir oynanis=True); kanalın kendi kuralı (ek_istem) varsa istenmez.
-        etiket: her anda ekrandaki ayar etiketi de okunur (çok oyunlu videolar)."""
+        etiket: her anda ekrandaki ayar etiketi de okunur (çok oyunlu videolar). mod: ekranda görülen Minecraft modu da."""
         kesitler = [kesit(b) for b in bolumler]
         istem = (
             f"You are given {len(kesitler)} clips from the same PC game benchmark video, in order (clip 0 is the "
             "first). Each clip is one test segment. A performance overlay (MSI Afterburner / RivaTuner) shows the "
             f"current FPS on screen, often also '1% low'. For EACH clip, read the FPS shown in the overlay at {anlar} "
             "different moments spread across that clip (skip menus and loading screens). " + (ek_istem or OYNANIS_ISTEM)
-            + (ETIKET_ISTEM if etiket else "") + LOW1_ISTEM
+            + (ETIKET_ISTEM if etiket else "") + LOW1_ISTEM + (MOD_ISTEM if mod else "")
             + "Only report numbers you can "
             "actually read; if the overlay is not readable, use null. Never estimate or guess. "
             f"Return exactly one entry per clip, with \"bolum\" numbered 0 to {len(kesitler) - 1} in clip order, "
             "even if nothing is readable in that clip (then give an empty \"okumalar\" list). "
             "If two or more GPUs are shown side by side, set \"birden_fazla_gpu\": true.\n"
-            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "okumalar": ['
+            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, ' + (MOD_ORNEK if mod else "") + '"okumalar": ['
             + self._ornek_okuma(ek_istem, '"genislik": 100, "etiket": "<label or null>", ' if etiket else "") + ']}]}'
         )
         c = (self._sor(video_id, istem, kesitler=kesitler, yalniz_ana=yalniz_ana, modeller=modeller) if modeller
@@ -1929,8 +1956,13 @@ def video_plani(v, kanal_id, esl, olculen):
         for b in tum:
             b["menusuz"] = True
     if minecraft:
+        satirlar = bolum_satirlari(aciklama)
+        genel = "\n".join([sn["title"]] + [x for x in (aciklama or "").splitlines() if not any(r.match(x) for r in BOLUM_RE)])
+        modlar = dict(zip((bas for bas, _ in satirlar), minecraft_modlari(genel, [ad for _, ad in satirlar])))
         for b in tum:
             b["oyun_id"] = minecraft_sayfasi(oyun_id, b)
+            if b["oyun_id"] == MINECRAFT_ANA and modlar.get(b["bas"]):
+                b["mod"] = modlar[b["bas"]]
     ek = {}
     if lap:
         # Kart: önce açıklamadaki kart başlıkları (bölüm bölüm), yoksa başlıktaki tek kart, yoksa açıklamada
@@ -2747,24 +2779,26 @@ def video_oku(gem, p, kanal_id, bugun):
     # Lite okuyucuyla okunan gruplar: 7 an, kırpılmış ortanca (bölüm listesi verilmişse)
     lite = not p.get("modeller") and gem.model == OKUYUCU_MODEL
     oynanis = kanal_id not in KANAL_ISTEM       # menü anları ve AVG; kendi okuma kuralı olan kanalda istenmez
+    minecraft = p["oyun_id"] in MINECRAFT_JAVA
     for grup in p["gruplar"]:
         try:
             if grup is None:
                 gem.sure = p["sure"]
-                cevap = gem.bul_ve_oku(p["vid"], modeller=p.get("modeller"), ek_istem=KANAL_ISTEM.get(kanal_id, ""))
-                minecraft = p["oyun_id"] in MINECRAFT_JAVA
+                cevap = gem.bul_ve_oku(p["vid"], modeller=p.get("modeller"), ek_istem=KANAL_ISTEM.get(kanal_id, ""),
+                                       **({"mod": True} if minecraft else {}))
                 bolumler = [b if (b and gonderilir(b)) else None
                             for b in Gemini.bolumler_cevaptan(cevap, p["sure"], minecraft)]
                 if minecraft:
-                    for b in filter(None, bolumler):
-                        b["oyun_id"] = minecraft_sayfasi(p["oyun_id"], b)
+                    var = [b for b in bolumler if b]
+                    for b, mod in zip(var, minecraft_modlari(p["baslik"], [str(b.get("ad_ham")) for b in var])):
+                        b.update(oyun_id=minecraft_sayfasi(p["oyun_id"], b), mod=mod)
                 if not cevap.get("bolumler"):
                     s["hata"] = "Gemini videoda bölüm bulamadı"
                     break
             else:
                 cevap = gem.oku(p["vid"], grup, **({"modeller": p["modeller"]} if p.get("modeller") else {}),
                                 **({"ek_istem": KANAL_ISTEM[kanal_id]} if kanal_id in KANAL_ISTEM else {}),
-                                **({"anlar": LITE_AN_SAYISI} if lite else {}),
+                                **({"anlar": LITE_AN_SAYISI} if lite else {}), **({"mod": True} if minecraft else {}),
                                 **({"etiket": True} if grup[0].get("etiket_oku") else {}))
                 bolumler = grup
                 if not numaralar_tamam(cevap, len(grup)):
@@ -2801,12 +2835,14 @@ def video_oku(gem, p, kanal_id, bugun):
                 s["satirlar"].append(f"| {b['ad_ham']} | okunamadı | | | |")
                 continue
             s["adlar"][b["bas"]] = b["ad_ham"]
+            mod = (b.get("mod") or performans_modlari(str(b_cevap.get("mod")))) if bolum_oyunu(p, b) == MINECRAFT_ANA else None
             s["kayitlar"].append(hafif_isaretle({
                 "video": p["vid"], "kanal": kanal_id, "bas": b["bas"], "oyun_id": bolum_oyunu(p, b),
                 "gpu": b.get("gpu") or p["gpu"], "cpu": p["cpu"], "ram": p["ram"], "cozunurluk": b["cozunurluk"],
                 "ayar": b["ayar"], "olcekleme": b["olcekleme"], "olcekleyici": b["olcekleyici"], "fg": b["fg"],
                 "rt": b["rt"], "dlss5": b.get("dlss5", False), "kenar": b.get("kenar", "varsayilan"),
                 **({"tgp": b.get("tgp") or p.get("tgp")} if b.get("tgp") or p.get("tgp") else {}),
+                **({"mod": mod} if mod else {}),      # modsuz oyunu anlatan sayfanın hesabına ve kanıtına girmez
                 **({"cok_oyunlu": True, "etiket": etiket} if p.get("cok_oyunlu") else {}),
                 **({"cpu_ham": p.get("cpu_ham") or "", "cpu_denendi": bugun} if not p["cpu"] else {}),
                 **d, "tarih": bugun, "model": gem.son_model or gem.model}, gem, kesit(b)))

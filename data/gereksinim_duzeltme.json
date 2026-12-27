@@ -5,7 +5,7 @@
   "1'den küçük \"gpu\" için en az üç test gerekir; bunlardan biri puanı 35'in altında bir kartta Düşük ayarda olmalı.",
   "\"tavan\" için en az iki farklı işlemcide ve iki farklı videoda, kartı yeterli olduğu halde tavanın altında kalan test gerekir.",
   "\"tavan\" 0,2-1 dışındaysa ya da bir alan sayı değilse kayıt hiç okunmaz.",
-  "Minecraft sürümlerinin farkı burada değil data/elle_oyunlar.json \"ek\"te durur; o aileye çarpan yazılmaz."
+  "Minecraft sürümlerinin farkı ve başlangıç çarpanı (gpu 4,0; dayanağı elle_okumalar.json'daki modsuz iki okuma) burada değil data/elle_oyunlar.json \"ek\"te durur; o aileye çarpan yazılmaz."
  ],
  "oyunlar": {
   "3241660": {"ad": "R.E.P.O.", "gpu": 7.9},

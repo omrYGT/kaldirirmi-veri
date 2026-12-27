@@ -665,10 +665,10 @@ def cpu_ham_metni(k):
 
 
 def _kosullar_uygun(k):
-    """Onaylı ve uygulamanın tahminiyle aynı koşulda okunmuş (1080p, ölçekleme / FG / RT kapalı) YouTube ölçümü mü?
-    İşlemcisi ayrıca aranır."""
+    """Onaylı ve uygulamanın tahminiyle aynı koşulda okunmuş (1080p, ölçekleme / FG / RT kapalı, Minecraft'ta performans modu
+    kurulu değil) YouTube ölçümü mü? İşlemcisi ayrıca aranır."""
     return bool(k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
-                and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli")
+                and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli") and not k.get("mod")
                 and k.get("durum") in ("otomatik", "onayli") and k.get("oyun_id") and k.get("gpu") and k.get("ayar") in AYAR)
 
 
@@ -765,7 +765,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
     """data/youtube/olcumler.json + yanındaki elle_okumalar.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
     Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
     kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler.
-    kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "diger"; anahtar "video@bas").
+    kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "mod", "diger"; anahtar "video@bas").
     cpu_taninmayan: liste verilirse yalnız işlemcisi boş (tanınmamış) olduğu için elenen ölçümler eklenir
     ({"video", "bas", "oyun_id", "cpu_ham", "cpu_denendi"}); günlük çıktıda uyarı olarak listelenir.
     oyunlar, parcalar: elle okumaların kuralı için (elle_gruplari); verilmezse yayin/ klasöründen okunur."""
@@ -790,7 +790,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
             gruplar.append(_yt_grubu(k))
         else:
             # Uygulamada kanıt olarak görünebilecek ama kalibrasyona hiç girmeyen ölçüm: nedeni (kanıtta gösterilir)
-            neden = ("kanal" if kat and k.get("kanal") not in dogru else
+            neden = ("mod" if k.get("mod") else "kanal" if kat and k.get("kanal") not in dogru else
                      "coz" if k.get("cozunurluk") != 1080 else "diger")
             _karar(kararlar, k, neden)
             if cpu_disinda_uygun and cpu_taninmayan is not None:
@@ -888,11 +888,12 @@ def gereksinim_duzeltmeleri(yol=GEREKSINIM_DUZELTME):
 
 
 def surum_farklari(oyunlar, elle_oyunlar=None, carpanlar=None):
-    """Sürüm satırlarında ve ana oyunlarında yayındaki "ek" yerine elle yazılan fark (ana oyunda genelde yok).
+    """Sürüm satırlarında ve ana oyunlarında yayındaki "ek" yerine elle yazılan fark (ana oyunda başlangıç çarpanı:
+    Minecraft gpu 4,0).
     Gereksinimi düzeltilen oyunda (carpanlar; None: gereksinim_duzeltmeleri) "ek" o çarpandır: yayındaki listede henüz yoksa
     eklenir, varsa üst üste binmez.
-    Yayındaki "ek" ana oyunun k / kc'sini de içerir (temel_eki); hesap her gün yalnız farktan başlar, yoksa ana oyunun katsayısı üst üste binerdi. Verilen liste
-    değişmez."""
+    Yayındaki "ek" ana oyunun k / kc'sini de içerir (temel_eki); hesap her gün yalnız farktan başlar, yoksa ana oyunun
+    katsayısı üst üste binerdi. Verilen liste değişmez."""
     if elle_oyunlar is None:
         elle_oyunlar = _elle_oyunlar()
     aile = {i for e in elle_oyunlar if e.get("temel") is not None for i in (e["appid"], e["temel"])}

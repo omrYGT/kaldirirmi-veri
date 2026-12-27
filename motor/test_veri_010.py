@@ -182,6 +182,14 @@ class Kanit(unittest.TestCase):
                          "katılan hep görünür; uzak olanın yerine aynı kartın tahmine yakın eski testi geçer")
         self.assertEqual([(k["video"], t) for k, t in gizlenen], [("yeni", 100), ("tek", 100)], "yerine katılan test görünen sayılmaz")
 
+    def test_modlu_test_kalibrasyon_birakana_kadar_gorunur(self):
+        """Modlu Minecraft testi listede yok; ama kalibrasyon onu hâlâ sayıyorsa (işaretten sonra günlük iş henüz çalışmadı)
+        güven sayısı ile liste çelişmesin, yoksa oyun listesi hiç yazılamaz"""
+        modlu = [olcum(oyun_id=-4, mod="OptiFine")]
+        for karar, bekle in (("k", 1), ("kc", 1), ("mod", 0), ("diger", 0), (None, 0)):
+            kararlar = {"baska@1": "k", **({"vid1@30": karar} if karar else {})}
+            self.assertEqual(len(kanit.kanitlar(modlu, kararlar).get(-4, [])), bekle, karar)
+
     def test_uzaklik_denetimi(self):
         """Yayınlanan tahminle aynı kart, işlemci, RAM ve ayar; oran iki yönde de 1,5"""
         oyun = {"id": 100, "min": {"gpu": 20.0, "cpu": 20.0, "ram": 8.0}, "oner": {"gpu": 50.0, "cpu": 50.0, "ram": 16.0}}
@@ -329,9 +337,19 @@ class ElleOkumaHatti(unittest.TestCase):
                 olculen.add(a)
             self.assertEqual("karma" in oyunlar[a], a in olculen, a)
         self.assertGreater(len(olculen), 5)
-        # Diğer oyunların "ek"i (yalnız Minecraft sürümleri) değişmez
-        self.assertEqual({a: o["ek"] for a, o in oyunlar.items() if "ek" in o and a not in carpanlar},
-                         {a: o["ek"] for a, o in self.once[0].items() if "ek" in o})
+        # Başka hiçbir oyuna "ek" yazılmaz. Minecraft ailesinde okumalardan önce yalnız elle yazılan fark durur, sonra ona ana
+        # sayfanın k / kc'si katılır (temel_eki)
+        TK = topluluk_kalibrasyon
+        temeller = TK.surum_temelleri()
+        aile = {*temeller, *temeller.values()}
+        elle = {o["id"]: o.get("ek") for o in TK.surum_farklari([{"id": a} for a in aile])}
+        for hat in (self.once[0], oyunlar):
+            self.assertEqual({a for a, o in hat.items() if "ek" in o and a not in carpanlar}, aile)
+        self.assertEqual({a: self.once[0][a]["ek"] for a in aile}, elle)
+        tum = oyunlar[-4]["ek"]["tum"]
+        for a in aile:
+            self.assertAlmostEqual(oyunlar[a]["ek"]["gpu"] / elle[a]["gpu"], oyunlar[-4]["ek"]["gpu"] / elle[-4]["gpu"], delta=0.002)
+            self.assertAlmostEqual(oyunlar[a]["ek"]["tum"], elle[a].get("tum", 1.0) * tum, places=2)
 
     def test_yukselen_oyunlarda_hicbir_tahmin_dusmez(self):
         """Eski sürümler (karma, fk ve kalibrasyon nesnesini okumaz) ve yeni sürüm"""
@@ -469,7 +487,7 @@ class TemelSurum(unittest.TestCase):
             for ayar in F.AYAR_SIRA:
                 fps = [F.tahmin(o[i], pc, ayar)[0] for i in (-11, -12, -4, -13)]
                 self.assertEqual(fps, sorted(fps, reverse=True), f"{pc} {ayar}: {fps}")
-                self.assertGreater(fps[0], fps[1], f"{pc} {ayar}: {fps}")
+                self.assertTrue(fps[0] > fps[1] or fps[1] == 999, f"{pc} {ayar}: {fps}")     # 999: motorun üst sınırı
                 self.assertGreater(fps[2], fps[3], f"{pc} {ayar}: {fps}")
         self.assertNotEqual(F.kaynak_durumu(o[-4])["tur"], "gereksinim")
         for i in (-11, -12, -13):   # kendi ölçümü olan sürüm (2026-12-22: shader'lı testler -13'te) kendi sayısını gösterir
@@ -477,6 +495,48 @@ class TemelSurum(unittest.TestCase):
             kendi = ((F._kal(o[i]) or o[i]).get("guven") or {}).get("olcum", 0)
             self.assertEqual((d["tur"] == "gereksinim", d["toplam"]), (kendi == 0, kendi), i)
         self.assertEqual({i: F.kaynak_durumu(o[i])["toplam"] for i in o}, {-4: 1, -11: 0, -12: 0, -13: 5})
+
+    def test_modlu_testler_hesapta_ve_kanitta_yok(self):
+        """-4 sayfası modsuz oyunu anlatır: Sodium / Iris / OptiFine kurulu test kayıtta kalır, kararı "mod" olur"""
+        modlu = [{**k, "mod": "OptiFine"} if k["oyun_id"] == -4 else k for k in self.MINECRAFT]
+        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), gunluk_hat(g, modlu):
+            uygulama_verisi.main(g)
+            o = {x["id"]: x for x in oku(os.path.join(g, "oyunlar.json"))}
+            self.assertEqual(topluluk_kalibrasyon.kararlari_oku()["xMXdS3s3hO8@52"], "mod")
+        self.assertEqual((tam_kanit(o[-4]), len(tam_kanit(o[-13]))), ([], 5))
+        self.assertNotIn("guven", o[-4])
+
+    def test_minecraft_baslangic_carpani(self):
+        """Modsuz iki okuma gereksinimden çıkan tahminin 4-6 katı (27.12.2026): gpu 4,0. Çarpan 1.8.9 ve 1.12-1.17'ye de
+        geçer; shader sayfası bugünkü sayılarında kalır. Günlük iş art arda çalışınca çarpan üst üste binmez."""
+        F, TK = self._site(), topluluk_kalibrasyon
+        elle = {o["appid"]: o.get("ek") for o in oku(TK.ELLE_OYUNLAR)}
+        self.assertEqual({i: elle[i] for i in (-4, -11, -12, -13)},
+                         {-4: {"gpu": 4.0}, -11: {"gpu": 4.0, "tum": 2.2}, -12: {"gpu": 4.0, "tum": 1.4}, -13: {"gpu": 0.62}})
+        gunler = []
+        olcumler, okumalar = ([k for k in oku(y) if k["oyun_id"] in elle and elle[k["oyun_id"]]]
+                              for y in (TK.YT_OLCUMLER, TK.ELLE_OKUMALAR))
+        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), gunluk_hat(g, olcumler, okumalar):
+            cikti = {a: os.path.join(g, f"hat_{ad}.json") for a, ad in (
+                ("cikti", "katsayi"), ("cpu_cikti", "cpu"), ("son_ozet", "son"), ("kilit_cikti", "kilit"),
+                ("kararlar_cikti", "karar"), ("karma_cikti", "karma"))}
+            for _ in range(3):        # her gün dünkü yayının üstüne: ilk tur -> kalibrasyon -> son tur
+                uygulama_verisi.main(g)
+                parca_uret.yaz(g, no_yol=os.path.join(g, "no.json"))
+                TK.calistir(lambda: [], g, bugun="2026-12-27", **cikti)
+                uygulama_verisi.main(g)
+                gunler.append({o["id"]: o for o in oku(os.path.join(g, "oyunlar.json"))})
+            p = oku(os.path.join(g, "parcalar.json"))
+        aile = [[gun[i] for i in (-4, -11, -12, -13)] for gun in gunler]
+        self.assertEqual(aile[0], aile[1])
+        self.assertEqual(aile[1], aile[2])
+        gpu, cpu = ({x["ad"]: x for x in p[t]} for t in ("gpu", "cpu"))
+        for oyun, kart, islemci, ram, ayar, bekle in (
+                (-4, "RTX 4060", "AMD Ryzen 7 5800X", 16, "yuksek", 540), (-4, "GTX 1650", "Intel Core i3-10100F", 16, "ultra", 161),
+                (-4, "GT 1030", "AMD Ryzen 9 5900X", 16, "yuksek", 76), (-4, "UHD 630", "Intel Core i5-10400", 8, "dusuk", 48),
+                (-13, "GTX 1060 6GB", "AMD Ryzen 9 5900X", 16, "yuksek", 103)):
+            fps = F.tahmin(gunler[0][oyun], F.pc_olustur(gpu[kart], cpu[islemci], ram), ayar)[0]
+            self.assertAlmostEqual(fps, bekle, delta=0.05 * bekle, msg=f"{oyun} {kart} {ayar}")
 
     def test_minecraft_sayfalari_yuksek_guven_almaz(self):
         """Sürümlü oyun ailesi (ana oyun + sürümleri) ölçütler geçse de "Güven: Yüksek" almaz: FPS sürüme, moda ve
@@ -1042,7 +1102,8 @@ class YayinDosyalari(unittest.TestCase):
             t = tavanli[str(o["id"])]
             if o["id"] == -4:    # sürümlü ana oyun (Minecraft): k / kc bütün sürümlerin okuduğu "ek"te
                 self.assertEqual((kal["k"], kal["kc"], o.get("k", 1.0)), (1.0, 1.0, 1.0))
-                self.assertEqual(o["ek"], topluluk_kalibrasyon.temel_eki(None, t["k"], t["kc"]))
+                elle = topluluk_kalibrasyon.surum_farklari([{"id": -4}])[0].get("ek")   # başlangıç çarpanı
+                self.assertEqual(o["ek"], topluluk_kalibrasyon.temel_eki(elle, t["k"], t["kc"]))
             else:
                 self.assertEqual((kal["k"], kal["kc"]), (t["k"], t["kc"]), o["ad"])
                 self.assertTrue(kal["k"] > 0 and 1 < kal["kc"] <= 10, o["ad"])

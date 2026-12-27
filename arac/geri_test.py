@@ -203,7 +203,7 @@ def kalibrasyon_kaynagi(olcumler, haric=True, kanallar=None):
     return [k for k in olcumler
             if (not (haric and k.get("video") in HARIC_VIDEO) and k.get("kanal") in dogru and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli")
-                and k.get("durum") in ("otomatik", "onayli")
+                and not k.get("mod") and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in TK.AYAR)]
 
 
