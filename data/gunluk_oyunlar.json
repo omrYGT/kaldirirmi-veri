@@ -8445,5 +8445,160 @@
   "pop": 11.846,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2885810,
+  "ad": "Pink Noise",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "6 Mar, 2026",
+  "yakinda": false,
+  "inceleme": 137,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2885810/header.jpg?t=1797490032",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 на х64\nProcessor: 2.6 Ghz Quad Core\nMemory: 6 GB RAM\nGraphics: Integrated Graphics\nDirectX: Version 9.0\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 на х64",
+     "islemci": "2.6 Ghz Quad Core",
+     "ram": "6 GB RAM",
+     "ekran_karti": "Integrated Graphics",
+     "directx": "Version 9.0",
+     "depolama": "8 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 7.815,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2863680,
+  "ad": "ZERO PARADES: Director's Cut",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "21 May, 2026",
+  "yakinda": false,
+  "inceleme": 3818,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2863680/54018bd8ff78f17e7bfd691dadade1602938b8e8/header.jpg?t=1797330564",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 6500\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 1060 6GB GDDR5\nDirectX: Version 11",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 6500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 1060 6GB GDDR5",
+     "directx": "Version 11"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i5-10400\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 2070 8GB GDDR6\nDirectX: Version 11",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i5-10400",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 2070 8GB GDDR6",
+     "directx": "Version 11"
+    }
+   }
+  },
+  "pop": 12.144,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2624870,
+  "ad": "Life is Strange: Reunion",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "26 Mar, 2026",
+  "yakinda": false,
+  "inceleme": 5259,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/09c486f1ebf7c30ebf3abf5df054833b03c3367d/header.jpg?t=1796388068",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: AMD Ryzen 5 1400 / Intel Core i5-4670K\nMemory: 12 GB RAM\nGraphics: AMD Radeon RX 480, 8 GB / NVIDIA GeForce GTX 1660, 6 GB / Intel Arc A750, 8GB\nDirectX: Version 12\nStorage: 30 GB available space\nAdditional Notes: SSD recommended, Low preset, 65% Resolution Scale, 80% Secondary Scale",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "AMD Ryzen 5 1400 / Intel Core i5-4670K",
+     "ram": "12 GB RAM",
+     "ekran_karti": "AMD Radeon RX 480, 8 GB / NVIDIA GeForce GTX 1660, 6 GB / Intel Arc A750, 8GB",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: AMD Ryzen 5 3600 / Intel Core i5-10600\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 6650 XT, 8 GB / NVIDIA GeForce RTX 3060 Ti, 8 GB\nDirectX: Version 12\nStorage: 30 GB available space\nAdditional Notes: SSD recommended, High preset, 70% Resolution Scale, 90% Secondary Scale",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "AMD Ryzen 5 3600 / Intel Core i5-10600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "AMD Radeon RX 6650 XT, 8 GB / NVIDIA GeForce RTX 3060 Ti, 8 GB",
+     "directx": "Version 12",
+     "depolama": "30 GB available space"
+    }
+   }
+  },
+  "pop": 12.561,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2592160,
+  "ad": "Dispatch",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "22 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 179707,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg?t=1796288533",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 (64-bit) or later\nProcessor: Intel(R) Core(TM) i5-6402p CPU / AMD Ryzen 5 1600 or higher\nMemory: 2 GB RAM\nGraphics: NVIDIA GeForce GTX960 / AMD Radeon RX560\nDirectX: Version 11\nStorage: 15 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit) or later",
+     "islemci": "Intel(R) Core(TM) i5-6402p CPU / AMD Ryzen 5 1600 or higher",
+     "ram": "2 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX960 / AMD Radeon RX560",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 (64-bit) or later\nProcessor: Processor: Intel(R) Core(TM) i5-7400 CPU / AMD Ryzen 5 2600 or higher\nMemory: 16 GB RAM\nGraphics: NVIDIA GTX 1050 / AMD Radeon RX 580\nDirectX: Version 11\nStorage: 15 GB available space\nSound Card: DirectX compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit) or later",
+     "islemci": "Processor: Intel(R) Core(TM) i5-7400 CPU / AMD Ryzen 5 2600 or higher",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1050 / AMD Radeon RX 580",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   }
+  },
+  "pop": 17.162,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

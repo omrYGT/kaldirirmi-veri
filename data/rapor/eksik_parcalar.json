@@ -242,6 +242,17 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I5-6402P",
+   "sayi": 2,
+   "oyunlar": [
+    "High On Life",
+    "Dispatch"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I7-6600K",
    "sayi": 2,
    "oyunlar": [
@@ -752,16 +763,6 @@
    "sayi": 1,
    "oyunlar": [
     "Maneater"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I5-6402P",
-   "sayi": 1,
-   "oyunlar": [
-    "High On Life"
    ],
    "yeni": false
   },
