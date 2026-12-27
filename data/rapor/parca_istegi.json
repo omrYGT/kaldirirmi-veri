@@ -13,6 +13,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 210",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "GT 630",
    "kisi": 2
   },
@@ -123,6 +128,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-7400",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i7-7500U",
    "kisi": 1
   },
@@ -134,11 +144,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i7-9750H",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 210",
    "kisi": 1
   },
   {
@@ -237,7 +242,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 125,
+ "kuyrukta": 130,
  "eklenen": [
   {
    "tur": "gpu",
@@ -597,6 +602,18 @@
    "tur": "cpu",
    "ad": "Intel Core i5-460M",
    "puan": 13,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 250",
+   "puan": 101,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-4210H",
+   "puan": 28,
    "tarih": "2026-12-27"
   }
  ]

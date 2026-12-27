@@ -1256,8 +1256,16 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "Intel(R) Core™2 Duo CPU E4xxx or higher"
+  },
+  {
+   "oyun": "Mini World: CREATA",
+   "id": 814480,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel(R) P4/PE dual-core"
   }
  ],
- "okunamayan_toplam": 250,
+ "okunamayan_toplam": 251,
  "guven_tutarsiz": []
 }
