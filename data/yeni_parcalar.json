@@ -57,7 +57,8 @@
   {"ad": "Intel Core i5-2410M", "marka": "Intel", "puan": 21, "laptop": true, "eslesme": ["I5-2410M"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 21, Wikipedia (hız, çekirdek) 19 (kıyas: Core i3-2120, Core i5-3337U, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core 2 Duo E7500", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 10, Wikipedia (hız, çekirdek, bellek) 9.8 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-26", "katalog": true},
   {"ad": "Intel Core i3-3210", "marka": "Intel", "puan": 24, "laptop": false, "eslesme": ["I3-3210"], "kaynak": "Parça kataloğu: Technical City 24, Wikipedia (hız, çekirdek, bellek) 24 (kıyas: Core i3-3220, Core i3-3240, Core i3-2130)", "eklenme": "2026-12-26", "katalog": true},
-  {"ad": "Intel Core i5-10200H", "marka": "Intel", "puan": 60, "laptop": true, "eslesme": ["I5-10200H"], "kaynak": "Parça kataloğu: Technical City 59, Notebookcheck 62 (kıyas: Core i5-10300H, Core i7-1065G7, Core i5-9300H)", "eklenme": "2026-12-26", "katalog": true}
+  {"ad": "Intel Core i5-10200H", "marka": "Intel", "puan": 60, "laptop": true, "eslesme": ["I5-10200H"], "kaynak": "Parça kataloğu: Technical City 59, Notebookcheck 62 (kıyas: Core i5-10300H, Core i7-1065G7, Core i5-9300H)", "eklenme": "2026-12-26", "katalog": true},
+  {"ad": "AMD A6-6310", "marka": "AMD", "puan": 10, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 10, Notebookcheck 9.8, Wikipedia (hız, çekirdek, bellek) 9.9 (kıyas: A6-7400K, Core 2 Quad Q6600, Athlon II X4 640)", "eklenme": "2026-12-27", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
