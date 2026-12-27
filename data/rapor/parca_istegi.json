@@ -4,7 +4,7 @@
   {
    "tur": "gpu",
    "ad": "GT 730 4GB",
-   "kisi": 3
+   "kisi": 4
   },
   {
    "tur": "gpu",
@@ -253,6 +253,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RX 580 8GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 6700",
    "kisi": 1
   },
@@ -277,7 +282,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 158,
+ "kuyrukta": 165,
  "eklenen": [
   {
    "tur": "gpu",
@@ -703,6 +708,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-4030U",
    "puan": 16,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-4790S",
+   "puan": 43,
    "tarih": "2026-12-27"
   }
  ]

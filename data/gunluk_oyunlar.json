@@ -10611,5 +10611,45 @@
   "pop": 0.0,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 405310,
+  "ad": "LEGO® MARVEL's Avengers",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "26 Jan, 2016",
+  "yakinda": false,
+  "inceleme": 6202,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405310/header.jpg?t=1780599434",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP/Vista/7/8/10\nProcessor: Intel Core 2 Quad Q6600 (2.4 GHz) / AMD Phenom x4 9850 (2.5 GHz)\nMemory: 4 GB RAM\nGraphics: GeForce GT 430 (1024 MB)/ Radeon HD 6850 (1024 MB)\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 14 GB available space\nSound Card: DirectX compatible\nAdditional Notes: Windows XP and DirectX® 9.0b and below not supported",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/Vista/7/8/10",
+     "islemci": "Intel Core 2 Quad Q6600 (2.4 GHz) / AMD Phenom x4 9850 (2.5 GHz)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GT 430 (1024 MB)/ Radeon HD 6850 (1024 MB)",
+     "directx": "Version 9.0c",
+     "depolama": "14 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows XP/Vista/7/8/10\nProcessor: Intel i5, 4 x 2.6 GHz or AMD equivalent\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 480 or ATI Radeon HD 5850 or better, 1Gb RAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 14 GB available space\nSound Card: DirectX compatible\nAdditional Notes: Windows XP and DirectX® 9.0b and below not supported",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/Vista/7/8/10",
+     "islemci": "Intel i5, 4 x 2.6 GHz or AMD equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 480 or ATI Radeon HD 5850 or better, 1Gb RAM",
+     "directx": "Version 11",
+     "depolama": "14 GB available space"
+    }
+   }
+  },
+  "pop": 12.776,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
