@@ -3,6 +3,11 @@
  "arama_bulamadi": [
   {
    "tur": "gpu",
+   "ad": "GT 730 4GB",
+   "kisi": 3
+  },
+  {
+   "tur": "gpu",
    "ad": "R7 240",
    "kisi": 3
   },
@@ -24,11 +29,6 @@
   {
    "tur": "gpu",
    "ad": "GT 630",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 730 4GB",
    "kisi": 2
   },
   {
@@ -64,6 +64,11 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 7235HS",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 7500F",
    "kisi": 1
   },
   {
@@ -252,7 +257,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 139,
+ "kuyrukta": 141,
  "eklenen": [
   {
    "tur": "gpu",

@@ -10344,5 +10344,78 @@
   "pop": 14.278,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3164380,
+  "ad": "The Funnel",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "23 Apr, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164380/66d7a8b5ad6e96f526c8b9ac1f0e57f3f2a0c7cc/header.jpg?t=1795062357",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 - 64 bit\nProcessor: Intel i5 Or Better\nMemory: 4 GB RAM\nGraphics: DirectX10 Compatible Cards/Integrated Graphics\nDirectX: Version 10\nStorage: 400 MB available space\nAdditional Notes: Due to the fixed camera nature of the game, the game currently only displays in 16:9 resolutions, and will letterbox if the monitor resolution is anything else.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 - 64 bit",
+     "islemci": "Intel i5 Or Better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DirectX10 Compatible Cards/Integrated Graphics",
+     "directx": "Version 10",
+     "depolama": "400 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3712080,
+  "ad": "Funnel Runners",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "16 Jul, 2026",
+  "yakinda": false,
+  "inceleme": 3750,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3712080/5e03554f7fd68edf54813a8d5a576a8791672227/header.jpg?t=1794951319",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64 / Windows 11 x64\nProcessor: Intel Core i5-10400F / AMD Ryzen 5 3600X\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce GTX 1070 8GB / AMD Radeon RX 580 8GB\nNetwork: Broadband Internet connection\nStorage: 10 GB available space\nAdditional Notes: Graphics Preset: Favor Performance / Resolution 1080p",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64 / Windows 11 x64",
+     "islemci": "Intel Core i5-10400F / AMD Ryzen 5 3600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 1070 8GB / AMD Radeon RX 580 8GB",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64 / Windows 11 x64\nProcessor: Intel Core i7-11700 / AMD Ryzen 7 5800X\nMemory: 32 GB RAM\nGraphics: Nvidia GeForce RTX 3070 Ti / Nvidia GeForce RTX 4070 / AMD Radeon RX 6800 XT\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nAdditional Notes: Graphics Preset: Favor Visuals / Resolution: 1440p",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64 / Windows 11 x64",
+     "islemci": "Intel Core i7-11700 / AMD Ryzen 7 5800X",
+     "ram": "32 GB RAM",
+     "ekran_karti": "Nvidia GeForce RTX 3070 Ti / Nvidia GeForce RTX 4070 / AMD Radeon RX 6800 XT",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 12.12,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
