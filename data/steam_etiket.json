@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 98,
-  "tarih": "2026-12-26"
+  "sayi": 5,
+  "tarih": "2026-12-27"
  },
  "oyunlar": {
   "10": {
@@ -6433,6 +6433,31 @@
    ],
    "tarih": "2026-12-16"
   },
+  "1433860": {
+   "etiket": [
+    "RPG",
+    "Adventure",
+    "Turn-Based Tactics",
+    "Strategy RPG",
+    "Turn-Based Combat",
+    "Tactical",
+    "Exploration",
+    "Trading Card Game",
+    "Rogue-lite",
+    "Card Battler",
+    "Card Game",
+    "Turn-Based Strategy",
+    "Strategy",
+    "2D",
+    "Cooking",
+    "Historical",
+    "Dark Comedy",
+    "Story Rich",
+    "Deckbuilding",
+    "Stylized"
+   ],
+   "tarih": "2026-12-27"
+  },
   "1435790": {
    "etiket": [
     "Puzzle",
@@ -6957,6 +6982,31 @@
     "Action-Adventure"
    ],
    "tarih": "2026-12-12"
+  },
+  "1472560": {
+   "etiket": [
+    "Adventure",
+    "Simulation",
+    "3D Platformer",
+    "Physics",
+    "Cartoon",
+    "Difficult",
+    "Cute",
+    "Precision Platformer",
+    "3D",
+    "Colorful",
+    "Fishing",
+    "Third Person",
+    "Comedy",
+    "Platformer",
+    "Funny",
+    "Dark Humor",
+    "Singleplayer",
+    "Story Rich",
+    "Multiplayer",
+    "Controller"
+   ],
+   "tarih": "2026-12-27"
   },
   "1475810": {
    "etiket": [
@@ -10090,6 +10140,10 @@
    ],
    "tarih": "2026-12-13"
   },
+  "1928420": {
+   "etiket": [],
+   "tarih": "2026-12-27"
+  },
   "1928980": {
    "etiket": [
     "Early Access",
@@ -10705,6 +10759,10 @@
     "RPG"
    ],
    "tarih": "2026-12-13"
+  },
+  "2004680": {
+   "etiket": [],
+   "tarih": "2026-12-27"
   },
   "2005010": {
    "etiket": [
@@ -31466,7 +31524,7 @@
   },
   "5427600": {
    "etiket": [],
-   "tarih": "2026-12-20"
+   "tarih": "2026-12-27"
   },
   "544810": {
    "etiket": [
