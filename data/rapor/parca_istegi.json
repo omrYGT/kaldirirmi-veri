@@ -38,6 +38,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 5 7235HS",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 5 7600",
    "kisi": 1
   },
@@ -93,6 +98,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-14400F",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i7-7500U",
    "kisi": 1
   },
@@ -143,6 +153,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 4050 Laptop",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5050",
    "kisi": 1
   },
@@ -187,7 +202,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 94,
+ "kuyrukta": 96,
  "eklenen": [
   {
    "tur": "gpu",

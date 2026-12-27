@@ -8600,5 +8600,100 @@
   "pop": 17.162,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2630,
+  "ad": "Call of Duty® 2",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "13 Oct, 2006",
+  "yakinda": false,
+  "inceleme": 9462,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2630/header.jpg?t=1780962161",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 3D hardware accelerator card required - 100% DirectX 9.0c compatible 64MB hardware accelerator video card and the latest drivers*, Microsoft Windows 2000/XP, Pentium IV 1.4GHz or AMD Athlon XP 1700+ processor or higher, 256MB RAM (512MB RAM recommended), 100% DirectX 9.0c compatible 16-bit sound card and latest drivers, 100% Windows 2000/XP compatible mouse, keyboard and latest drivers, 4.0GB of uncompressed free hard disk space (plus 600MB for Windows 2000/XP swap file)\nMulti-player Requirements:\nInternet (TCP/IP) and LAN (TCP/IP) play supported\nInternet play requires broadband connection and latest drivers\nLAN play requires network interface card and latest drivers\nImportant Notice: *Some 3D accelerator cards with the chipset listed here may not be compatible with the 3D acceleration features utilized by Call of Duty. Please refer to your hardware manufacturer for 100% DirectX 9.0c compatibility.\nSupported Chipsets\nATI Radeon 8500\nATI Radeon 9000\nATI Radeon 9200\nATI Radeon 9500\nATI Radeon 9600\nATI Radeon 9700\nATI Radeon 9800\nATI Radeon X300\nATI Radeon X550\nATI Radeon X600\nATI Radeon X700\nATI Radeon X800\nATI Radeon X850\nnVidia GeForce 2 Ultra\nAll nVidia GeForce 3/Ti Series\nAll nVidia GeForce 4/Ti Series\nAll nVidia GeForce FX Series\nAll nVidia GeForce 6 Series\nRecommend nVidia GeForce 7 Series or higher",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.326,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2096610,
+  "ad": "Crysis 3 Remastered",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "17 Nov, 2022",
+  "yakinda": false,
+  "inceleme": 8002,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2096610/ca8cc5ee7d4ce7a8fda5b050a9827aa117768b86/header.jpg?t=1783415156",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64 bit\nProcessor: Intel(R) Core(TM) i5-3470\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060\nDirectX: Version 11\nStorage: 18 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 bit",
+     "islemci": "Intel(R) Core(TM) i5-3470",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060",
+     "directx": "Version 11",
+     "depolama": "18 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64-Bit latest update\nProcessor: Intel(R) Core(TM) i5-8600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660 TI\nDirectX: Version 11\nStorage: 18 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-Bit latest update",
+     "islemci": "Intel(R) Core(TM) i5-8600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660 TI",
+     "directx": "Version 11",
+     "depolama": "18 GB available space"
+    }
+   }
+  },
+  "pop": 13.108,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 108800,
+  "ad": "Crysis 2 - Maximum Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "22 Mar, 2011",
+  "yakinda": false,
+  "inceleme": 9388,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108800/header.jpg?t=1777495315",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS *: Windows XP, Vista or Windows 7, with the latest Service Pack\nProcessor: Intel Core 2 Duo at 2Ghz, or AMD Athlon 64 x2 2Ghz, or better\nMemory: 2GB\nHard Disk Space: 9Gb\nVideo Card: NVidia 8800GT with 512Mb RAM or better, ATI 3850HD with 512Mb RAM or better\nSound: DirectX Compatible Sound Card\nDirectX®: 9.0c",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP, Vista or Windows 7, with the latest Service Pack",
+     "islemci": "Intel Core 2 Duo at 2Ghz, or AMD Athlon 64 x2 2Ghz, or better",
+     "ram": "2GB",
+     "depolama": "9Gb",
+     "ekran_karti": "NVidia 8800GT with 512Mb RAM or better, ATI 3850HD with 512Mb RAM or better"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.316,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
