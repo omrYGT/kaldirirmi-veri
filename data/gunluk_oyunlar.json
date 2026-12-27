@@ -10534,5 +10534,40 @@
   "pop": 13.442,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2250040,
+  "ad": "Crosshair V2",
+  "ucretsiz": true,
+  "turler": [
+   "Utilities"
+  ],
+  "cikis_tarihi": "26 Jan, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2250040/06f9ad1d1b95dc9f165c9c70b39dba7ab93ff5f1/header.jpg?t=1796413924",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 1.66 GHz Intel i5 or equivalent\nMemory: 1024 MB RAM\nGraphics: HD Graphics 4000 or above",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "1.66 GHz Intel i5 or equivalent",
+     "ram": "1024 MB RAM",
+     "ekran_karti": "HD Graphics 4000 or above"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/11\nProcessor: 2.0 GHz Intel i7 or equivalent\nMemory: 2048 MB RAM\nGraphics: NVIDIA GeForce GTX 660, AMD HD7870, 2 GB VRAM or above",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "2.0 GHz Intel i7 or equivalent",
+     "ram": "2048 MB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 660, AMD HD7870, 2 GB VRAM or above"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

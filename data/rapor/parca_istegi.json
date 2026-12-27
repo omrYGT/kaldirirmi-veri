@@ -233,6 +233,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 4060",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5050",
    "kisi": 1
   },
@@ -272,7 +277,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 154,
+ "kuyrukta": 155,
  "eklenen": [
   {
    "tur": "gpu",

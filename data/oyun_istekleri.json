@@ -92,7 +92,8 @@
   "funnel runners": 3712080,
   "outbound": 2681030,
   "zort": 3121110,
-  "aviassembly": 2660460
+  "aviassembly": 2660460,
+  "crosshair v2": 2250040
  },
  "bulunamayan": {
   "gta 6": "2026-12-22",
@@ -208,7 +209,11 @@
   "call of duty no": "2026-12-27",
   "cs 1.6": "2026-12-27",
   "gow 3": "2026-12-27",
-  "stickwar legacy": "2026-12-27"
+  "stickwar legacy": "2026-12-27",
+  "alan wake remastered": "2026-12-27",
+  "call call of duty: modern warfare (2019)": "2026-12-27",
+  "way of hunter 2": "2026-12-27",
+  "way of hunte": "2026-12-27"
  },
  "zaten_var": {
   "asetto corsa": 244210,
@@ -221,6 +226,8 @@
   "deatloop": 1252330,
   "bum simulator": 1172280,
   "red dead redeption2": 1174180,
-  "cyperpunk 2077": 1091500
+  "cyperpunk 2077": 1091500,
+  "blender": 365670,
+  "blende": 365670
  }
 }
