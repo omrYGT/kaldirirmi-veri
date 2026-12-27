@@ -2,6 +2,11 @@
  "aciklama": "Parça istekleri (arac/parca_istegi.py). arama_bulamadi: parça listede olduğu halde istenmiş (son 30 gün, kişi sayısı). Yalnız bizim parça adlarımız ve sayılar; kullanıcı metni yazılmaz.",
  "arama_bulamadi": [
   {
+   "tur": "gpu",
+   "ad": "R7 240",
+   "kisi": 3
+  },
+  {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X3D",
    "kisi": 2
@@ -33,7 +38,7 @@
   },
   {
    "tur": "gpu",
-   "ad": "R7 240",
+   "ad": "RTX 4050 Laptop",
    "kisi": 2
   },
   {
@@ -168,6 +173,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "HD 4000",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "MX110",
    "kisi": 1
   },
@@ -188,12 +198,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 3090",
+   "ad": "RTX 3080 Ti",
    "kisi": 1
   },
   {
    "tur": "gpu",
-   "ad": "RTX 4050 Laptop",
+   "ad": "RTX 3090",
    "kisi": 1
   },
   {
@@ -242,7 +252,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 130,
+ "kuyrukta": 135,
  "eklenen": [
   {
    "tur": "gpu",
@@ -614,6 +624,18 @@
    "tur": "cpu",
    "ad": "Intel Core i5-4210H",
    "puan": 28,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-860",
+   "puan": 22,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen AI 7 445",
+   "puan": 89,
    "tarih": "2026-12-27"
   }
  ]

@@ -10191,5 +10191,119 @@
   "pop": 9.87,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2281730,
+  "ad": "Combat Master: Season 5",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "21 Apr, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2281730/da2e159469ce4cfef4c74da3ca9e48a08e27bae5/header.jpg?t=1761428433",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows® 7/Vista/XP\nProcessor: Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better\nMemory: 4 GB RAM\nGraphics: Video card must be 256 MB or more and should be a DirectX 9-compatible with support for Pixel Shader 3.0\nDirectX: Version 9.0c\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7/Vista/XP",
+     "islemci": "Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Video card must be 256 MB or more and should be a DirectX 9-compatible with support for Pixel Shader 3.0",
+     "directx": "Version 9.0c",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2943740,
+  "ad": "Prologue: Go Wayback!",
+  "ucretsiz": true,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "17 Jun, 2026",
+  "yakinda": false,
+  "inceleme": 279,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2943740/862230cce78633d19b0e89cf013e830d4f26bb52/header.jpg?t=1781718474",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 8600\nMemory: 16 GB RAM\nGraphics: NVIDIA GTX 1070\nDirectX: Version 12\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 8600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1070",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-10600k\nMemory: 16 GB RAM\nGraphics: Nvidia RTX 2080/3070\nDirectX: Version 12\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-10600k",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia RTX 2080/3070",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 8.738,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1601570,
+  "ad": "The Alters",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure"
+  ],
+  "cikis_tarihi": "13 Jun, 2025",
+  "yakinda": false,
+  "inceleme": 16246,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1601570/05e3c5b872152c1ba70f6a0def8cf49ae2123a4b/header.jpg?t=1797521986",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 or later, 64-bit\nProcessor: AMD Ryzen 5 1600, Intel Core i7-6700\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 570, NVIDIA GeForce GTX 1060, Intel Arc A570. 6+ GB video memory\nDirectX: Version 12\nStorage: 50 GB available space\nAdditional Notes: SSD Disk",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later, 64-bit",
+     "islemci": "AMD Ryzen 5 1600, Intel Core i7-6700",
+     "ram": "16 GB RAM",
+     "ekran_karti": "AMD Radeon RX 570, NVIDIA GeForce GTX 1060, Intel Arc A570. 6+ GB video memory",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 or later, 64-bit\nProcessor: AMD Ryzen 7 5800X, Intel Core i7-8700K\nMemory: 16 GB RAM\nGraphics: AMD Radeon RX 6600 XT, NVIDIA GeForce RTX 2070, Intel Arc A770. 8+ GB video memory\nDirectX: Version 12\nStorage: 50 GB available space\nAdditional Notes: SSD Disk. Graphics (4K): AMD Radeon RX 6800 XT, NVIDIA GeForce RTX 3080. 10+ GB video memory",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or later, 64-bit",
+     "islemci": "AMD Ryzen 7 5800X, Intel Core i7-8700K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "AMD Radeon RX 6600 XT, NVIDIA GeForce RTX 2070, Intel Arc A770. 8+ GB video memory",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 14.03,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

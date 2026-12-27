@@ -15,6 +15,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "ARC A570",
+   "sayi": 1,
+   "oyunlar": [
+    "The Alters"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "GT 425M",
    "sayi": 1,
    "oyunlar": [

@@ -77,7 +77,9 @@
   {"ad": "Intel Core i5-8350U", "marka": "Intel", "puan": 40, "laptop": true, "eslesme": ["I5-8350U"], "kaynak": "Parça kataloğu: Technical City 41, Notebookcheck 40 (kıyas: Core i7-8550U, Core i5-8250U, Core i7-8565U)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "Intel Core i5-460M", "marka": "Intel", "puan": 13, "laptop": true, "eslesme": ["I5-460M"], "kaynak": "Parça kataloğu: Technical City 13, Notebookcheck 14 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "AMD Ryzen 7 250", "marka": "AMD", "puan": 101, "laptop": true, "eslesme": ["RYZEN 7 250"], "kaynak": "Parça kataloğu: Technical City 108, Notebookcheck 101, Wikipedia (hız, çekirdek, bellek) 99 (kıyas: Ryzen AI 7 350, Ryzen 7 7840U, Ryzen 7 8840U)", "eklenme": "2026-12-27", "katalog": true},
-  {"ad": "Intel Core i5-4210H", "marka": "Intel", "puan": 28, "laptop": true, "eslesme": ["I5-4210H"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 29 (kıyas: Core i5-6200U, Core i7-6500U, Core i5-7200U)", "eklenme": "2026-12-27", "katalog": true}
+  {"ad": "Intel Core i5-4210H", "marka": "Intel", "puan": 28, "laptop": true, "eslesme": ["I5-4210H"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 29 (kıyas: Core i5-6200U, Core i7-6500U, Core i5-7200U)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "Intel Core i7-860", "marka": "Intel", "puan": 22, "laptop": false, "eslesme": ["I7-860"], "kaynak": "Parça kataloğu: Technical City 23, Wikipedia (hız, çekirdek, bellek) 22 (kıyas: Core i7-920, Core i5-750, Core i5-2300)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "AMD Ryzen AI 7 445", "marka": "AMD", "puan": 89, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 84, Notebookcheck 89, Wikipedia (hız, çekirdek, bellek) 95 (kıyas: Ryzen AI 5 340, Ryzen 5 8540U, Ryzen 5 7535HS)", "eklenme": "2026-12-27", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
