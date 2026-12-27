@@ -1559,24 +1559,59 @@ class Akis(unittest.TestCase):
         self.assertNotIn("kart_surumu_duzeltme", self.oku("ayar", {}))
         self.assertEqual(self.oku("olcumler", []), [k])
 
-    def test_kontrol_kayitlari_yalniz_ayar_acikken_ve_gunluk_payla_yeniden_okunur(self):
-        SahteYT.sayfalar = [[]]
-        SahteYT.videolar = {i: video_bolumlu(i, [(30, "1080p Ultra")], 400) for i in "ab"}
+    def kontrol_ortami(self, acik=True, saniye=0, sayfalar=((),), cevaplar=(), **butce):
+        """a ve b videolarında birer eski "kontrol" kaydı (fps 185); yeni okumaları AVG 75."""
+        SahteYT.sayfalar = [list(x) for x in sayfalar]
+        SahteYT.videolar = {**{i: video_bolumlu(i, [(30, "1080p Ultra")], 400) for i in "ab"}, "y": self.kartli("y", "RTX 3060")}
         kayitlar = [{**self.kabul_olcum(570, "RTX 3060 12GB", "ultra", video_id=i), "bas": 30, "durum": "kontrol", "fps": 185.0} for i in "ab"]
-        isaretli = {"kalibrasyona_kat": True, "ram_islemci_duzeltme": "x", "gta5_surum_duzeltme": "x", "kart_surumu_duzeltme": "x"}
+        Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "ram_islemci_duzeltme": "x", "gta5_surum_duzeltme": "x",
+                                     "kart_surumu_duzeltme": "x", "kontrol_yeniden": acik})
+        Y._yaz(self.yollar["olcumler"], kayitlar)
+        Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "saniye": saniye, "populer": Y.POPULER_EN_FAZLA, **butce})
+        SahteGemini.cevaplar = list(cevaplar)
+        return lambda k: {"bolumler": [{"bolum": 0, "okumalar": o_(70, 72, 71, 73, 74, avg=75)}]}
+
+    def test_kontrol_kayitlari_yalniz_ayar_acikken_ve_gunluk_payla_yeniden_okunur(self):
         for acik, okunan in ((False, 0), (True, 1)):
-            Y._yaz(self.yollar["ayar"], {**isaretli, "kontrol_yeniden": acik})
-            Y._yaz(self.yollar["olcumler"], kayitlar)
-            Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "saniye": 1000, "populer": Y.POPULER_EN_FAZLA})
-            SahteGemini.cevaplar = [lambda k: {"bolumler": [{"bolum": 0, "okumalar": o_(70, 72, 71, 73, 74, avg=75)}]}]
+            SahteGemini.cevaplar = [self.kontrol_ortami(acik, saniye=1000)]
             with mock.patch.object(Y, "KONTROL_YENIDEN_SANIYE", 200):
                 _, gem = self.calistir()
             self.assertEqual(gem.istekler, [("a", [(85, 205)])][:okunan], "ikinci video günlük paya sığmaz")
             b = self.oku("butce", {})
-            self.assertEqual((b.get("kontrol_yeniden_saniye", 0), b["saniye"], b["istek"]), (120 * okunan, 1000 + 120 * okunan, okunan))
+            self.assertEqual((b.get("kontrol_yeniden_saniye", 0), b["saniye"], b["istek"]), (120 * okunan, 1000, okunan),
+                             "yeniden okuma yeni videoların 7 saatlik payından harcamaz")
             self.assertEqual([(k["fps"], k["durum"]) for k in self.oku("olcumler", [])],
                              [(75.0, "otomatik"), (185.0, "kontrol")] if acik else [(185.0, "kontrol")] * 2)
-        self.assertIn("yeni yöntemle yeniden okunan 1", self.rapor)
+        self.assertEqual(b["kontrol_yeniden"], {"okunan": 1, "kabul": 1, "okunamadi": 0, "fark": [59.5]})
+        self.assertIn("yeniden okunan 1, kabul edilen 1, okunamayan 0", self.rapor)
+        self.assertIn("ortancası %59,5", self.rapor)
+
+    def test_yeniden_okuma_yeni_videolardan_sonra(self):
+        self.kontrol_ortami(sayfalar=[["y"]])
+        _, gem = self.calistir(adet=5)
+        self.assertEqual([v for v, _ in gem.istekler][:2], ["y", "a"])
+
+    def test_yeni_videolar_yarida_kaldiysa_yeniden_okuma_baslamaz(self):
+        """Sınıra (video sayısı, iş süresi, 503) takılan çalıştırmadan sonra yeni videolar sonraki çalıştırmada sürer;
+        yeniden okuma onların önüne geçmez."""
+        self.kontrol_ortami(sayfalar=[["y"]])
+        _, gem = self.calistir(adet=0)
+        self.assertEqual(gem.istekler, [])
+
+    def test_yeni_videolarin_payi_dolunca_yalniz_google_sinirina_kalan_sureyle(self):
+        """Ücretsiz katman günde 8 saat: 7 saat yeni videoların, KONTROL_TAVAN'a kadar kalanı yeniden okumanın."""
+        dolu = Y.GUNLUK_VIDEO_SANIYE - 10       # y (120 sn) sığmaz: günün payı doldu
+        SahteGemini.cevaplar = [self.kontrol_ortami(saniye=dolu, sayfalar=[["y"]])]
+        with mock.patch.object(Y, "KONTROL_TAVAN", Y.GUNLUK_VIDEO_SANIYE + 130):
+            _, gem = self.calistir(adet=5)
+        self.assertEqual([v for v, _ in gem.istekler], ["a"], "130 sn'ye bir kesit sığar")
+        self.assertEqual(self.oku("butce", {})["saniye"], dolu)
+        self.assertLessEqual(Y.KONTROL_TAVAN, 8 * 3600 - 600)
+        # aynı gün ikinci çalıştırma payı baştan almaz
+        self.kontrol_ortami(saniye=dolu, sayfalar=[["y"]], kontrol_yeniden_saniye=120)
+        with mock.patch.object(Y, "KONTROL_TAVAN", Y.GUNLUK_VIDEO_SANIYE + 130):
+            _, gem = self.calistir(adet=5)
+        self.assertEqual(gem.istekler, [])
 
     def test_surumu_belirsiz_gta5_videosu_geminiye_gonderilmez(self):
         Y._yaz(os.path.join(self.gecici.name, "yayin", "oyunlar.json"), Gta5YeniOkuma.OYUNLAR)
@@ -2438,6 +2473,11 @@ class GunlukKapsam(unittest.TestCase):
                           "- Bekleyen okunacak video: 1234 (YouTube FPS, 2026-12-15)",
                           "- 503 nedeniyle atlanan video: 0",
                           "- Lite örneklem kontrolü: son 7 gün 4 kontrol, 1 fark >%15 (kanal bazında: zWORMz Gaming 1/4)"])
+        Y._yaz(butce, {"tarih": "2026-12-15", "kontrol_yeniden_saniye": 600,
+                       "kontrol_yeniden": {"okunan": 4, "kabul": 2, "okunamadi": 0, "fark": [10.0, 20.0]}})
+        s = G.kapsam_satirlari(oyunlar, butce, olcum_yolu=olcum, bugun="2026-12-15")
+        self.assertIn("- Eski 'kontrol' kayıtları (2026-12-15): yeniden okunan 4, kabul edilen 2, okunamayan 0 · kabul "
+                      "edilenlerde eski/yeni farkın ortancası %15,0 · 10 dk video", s)
 
 
 class IsAkislari(unittest.TestCase):
@@ -3257,8 +3297,8 @@ class AltBaslik(unittest.TestCase):
             # 06.12.2026: ölçekleme desteği denetiminde bulunan yanlış eşleşmeler
             "GTX 960 4GB - Kingdom Come Deliverance 2 - This is Good Optimization!": 1771300,   # II = 2
             "RTX 4060 - Kingdom Come Deliverance - Still Great": 379430,
-            "GTX 1660 - Rayman Legends Retold - Minimum Requirements GPU Tested!": None,
-            "Rayman Legends Retold PC Requirements - I'm Sorry, WHAT?": None,
+            "GTX 1660 - Rayman Legends Retold - Minimum Requirements GPU Tested!": 4084710,   # 26.12.2026: listeye girdi
+            "Rayman Legends Retold PC Requirements - I'm Sorry, WHAT?": 4084710,
             "RTX 5090 - LEGO Batman: Legacy of the Dark Knight - Runs well, Has some issues": None,
             "Destroying the RTX 5080 in Minecraft with DLSS 5 and Path Tracing!": None,
             "RTX 3060 - Minecraft - 32 Chunks Tested": -4,            # tek sözcüklü takma ad bölüm başında: geçerli
@@ -4567,8 +4607,50 @@ class KontrolSirasi(unittest.TestCase):
         self.assertEqual(gem.istekler, [("a", [(85, 205)])], "kesit açıklamadaki bölüm sınırlarından kurulur")
         self.assertEqual((k["fps"], k["avg"], k["yontem"], k["durum"], k["onceki_fps"]), (83.0, 83.0, 2, "otomatik", 185.0))
         self.assertFalse({"kesit", "ornek", "not"} & set(k))
-        self.assertEqual((degisen, sayac["okunan"], sayac["otomatik"]), ({"a"}, 1, 1))
+        self.assertEqual((degisen, sayac["okunan"], sayac["kabul"], sayac["fark"]), ({"a"}, 1, 1, [55.1]))
         self.assertEqual(Y.kontrol_sirasi([k], {}), [])
+
+    def test_yeni_okuma_kontrol_cikarsa_eski_kayit_korunur(self):
+        eski = self.k("a", 1, ornek="tutmadi", ornek_fps=90.0, **{"not": "örneklem"})
+        k = dict(eski)
+        c = lambda ks: {"bolumler": [{"bolum": 0, "okumalar": o_(40, 60, 80, 100, 120, 140, 160)}]}  # noqa: E731
+        _, sayac, degisen = self.oku([k], [c], a="0:30 1080p Medium\n5:00 1440p Medium")
+        self.assertEqual({a: d for a, d in k.items() if a != "yontem_deneme"}, eski)
+        self.assertEqual((degisen, sayac["okunan"], sayac.get("kabul", 0), sayac.get("fark", [])), (set(), 1, 0, []))
+        self.assertEqual(Y.kontrol_sirasi([k], {}), [], "aynı sonucu verecek okumaya yeniden istek harcanmaz")
+
+    def test_ayar_sirasina_uymayan_yeni_okuma_geri_alinir(self):
+        """Kabul edilmiş Düşük 60 iken Orta 83 okunursa: eski kontrol kaydı da kabul edilmiş kayıt da değişmez."""
+        kabul = self.k("a", 1, 400, ayar="dusuk", fps=60.0, durum="otomatik")
+        k, once = self.k("a", 1), dict(kabul)
+        c = lambda ks: {"bolumler": [{"bolum": 0, "okumalar": o_(80, 82, 81, 83, 84, avg=83)}]}  # noqa: E731
+        _, sayac, degisen = self.oku([k, kabul], [c], a="0:30 1080p Medium")
+        self.assertEqual((kabul, k["fps"], k["durum"], "onceki_fps" in k), (once, 185.0, "kontrol", False))
+        self.assertEqual((degisen, sayac["okunan"], sayac.get("kabul", 0)), (set(), 1, 0))
+
+    def test_komsu_eski_kontrol_kaydi_yeni_okumayi_dusurmez(self):
+        """Aynı videonun henüz okunmamış (yanlış olabilecek) kontrol kaydı ayar sırası karşılaştırmasına girmez."""
+        komsu = self.k("a", 1, 400, ayar="yuksek", fps=185.0, yontem_deneme=2)
+        k, once = self.k("a", 1), dict(komsu)
+        c = lambda ks: {"bolumler": [{"bolum": 0, "okumalar": o_(80, 82, 81, 83, 84, avg=83)}]}  # noqa: E731
+        _, sayac, degisen = self.oku([k, komsu], [c], a="0:30 1080p Medium")
+        self.assertEqual((k["fps"], k["durum"], komsu, degisen, sayac["kabul"], sayac["fark"]),
+                         (83.0, "otomatik", once, {"a"}, 1, [55.1]))
+
+    def test_sure_bitince_durur(self):
+        SahteGemini.cevaplar, SahteGemini.modeller = [], []
+        gem = SahteGemini("x")
+        Y.kontrol_yeniden_oku(gem, [self.k("a", 1)], {}, 3600, self.yt(a="0:30 1080p Medium"), {}, bitti=lambda: True)
+        self.assertEqual(gem.istekler, [])
+
+    def test_rapor_satiri(self):
+        b = {"kontrol_yeniden_saniye": 1800, "kontrol_yeniden": {"okunan": 5, "kabul": 3, "okunamadi": 1, "fark": [10.0, 30.0, 20.0]}}
+        s = Y.kontrol_yeniden_satiri(b)
+        self.assertIn("yeniden okunan 5, kabul edilen 3, okunamayan 1", s)
+        self.assertIn("ortancası %20,0", s)
+        self.assertIn("30 dk", s)
+        self.assertIn("ortancası —", Y.kontrol_yeniden_satiri({"kontrol_yeniden": {"okunan": 2, "kabul": 0, "okunamadi": 0, "fark": []}}))
+        self.assertIsNone(Y.kontrol_yeniden_satiri({}))
 
     def test_butce_ve_okunamayan(self):
         o = [self.k("b", 2), self.k("a", 1)]

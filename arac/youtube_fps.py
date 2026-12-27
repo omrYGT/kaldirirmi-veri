@@ -91,8 +91,10 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    8. maddedeki sıraya girer. Bütçe sınırları aynıdır.
 
 12. Eski "kontrol" kayıtları: ayar.json'da "kontrol_yeniden": true ise zWORMz'un eski yöntemle okunmuş "kontrol" kayıtları
-   popüler oyundan başlayarak yeni yöntemle yeniden okunur (günde en fazla KONTROL_YENIDEN_SANIYE video süresi, günlük
-   sınırın içinde). Yeni okuma eskisinin yerine geçer; eski değer "onceki_fps"te kalır.
+   popüler oyundan başlayarak yeni yöntemle yeniden okunur. Yeni videoların günlük payından (GUNLUK_VIDEO_SANIYE)
+   harcamaz: onlar bitince ya da payları dolunca başlar, KONTROL_TAVAN'a kadar kalan süreyi (en fazla
+   KONTROL_YENIDEN_SANIYE) kullanır. Yalnız kabul edilen ("otomatik") yeni okuma eskisinin yerine geçer, eski değer
+   "onceki_fps"te kalır; yeni okuma da "kontrol" çıkarsa eski kayıt korunur ve bir daha okunmaz.
 
 Kalıcı olarak sadece kendi çıkardığımız sayılar ve video kimliği saklanır (YouTube API kuralları:
 başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalıştırma raporunda görünür.
@@ -269,7 +271,8 @@ CAKISMA_HEDEF = 8                  # onaylı kanalın (Tech Imperium) zWORMz ça
 LAPTOP_GUNLUK_SANIYE = GUNLUK_VIDEO_SANIYE // 5   # günlük sürenin %20'si önce laptop kartlarına (videosu yoksa masaüstüne)
 ELLE_KONTROL_SAYISI = 5            # laptop kanalı için rapordaki elle kontrol listesinin uzunluğu
 ISTEK_SAYFA = 2                    # listede olmayan oyun isteği yalnız kanalın son bu kadar sayfasındaki videolardan
-KONTROL_YENIDEN_SANIYE = 2 * 3600  # referans kanalın eski "kontrol" kayıtlarının yeni yöntemle okunmasına günlük pay
+KONTROL_YENIDEN_SANIYE = 2 * 3600  # referans kanalın eski "kontrol" kayıtlarının yeni yöntemle okunmasına günde en fazla
+KONTROL_TAVAN = 8 * 3600 - 600     # yeni videolar + yeniden okuma: ücretsiz katmanın 8 saatlik sınırı, 10 dk pay
 OKUMA_YONTEMI = 2                  # kayıttaki "yontem": menü anları atılmış, ekrandaki AVG'ye bakılmış okuma
 AVG_FARK = 0.15                    # AVG ile anlık ortanca bundan fazla farklıysa "kontrol" (doğrulanan bölümlerde en çok %14)
 AVGSIZ_YAYILIM = 0.15              # AVG yazmayan bölümde okumalar en fazla bu kadar yayılabilir (örneklem kontrolü: bunun
@@ -2282,17 +2285,18 @@ def kontrol_sirasi(olcumler, sira):
     return sorted(uygun, key=lambda k: (sira.get(k["oyun_id"], 10 ** 9), k["video"], k["bas"]))
 
 
-def kontrol_yeniden_oku(gem, olcumler, sayac, saniye, yt, sira, bugun=None):
-    """kontrol_sirasi'ndaki kayıtları okuyucu modelle yeni yöntemle (menüden sonraki kesit, AVG) baştan okur; yeni okuma
-    eskisinin yerine geçer, eski değer "onceki_fps"te kalır. Toplam video süresi saniye'yi aşmaz. Kesit açıklamadaki
-    bölüm sınırlarından, bölüm listesi yoksa saklanan kesitten. sayac: {"okunan", "otomatik", "okunamadi", "limit"}.
-    Dönüş: değişen kayıtların videoları."""
+def kontrol_yeniden_oku(gem, olcumler, sayac, saniye, yt, sira, bugun=None, bitti=None):
+    """kontrol_sirasi'ndaki kayıtları okuyucu modelle yeni yöntemle (menüden sonraki kesit, AVG) baştan okur. Kabul edilen
+    ("otomatik") yeni okuma eskisinin yerine geçer, eski değer "onceki_fps"te kalır; "kontrol" çıkan ya da videonun kabul
+    edilmiş kayıtlarının ayar sırasına uymayan okumada eski kayıt korunur. Toplam video süresi saniye'yi aşmaz; bitti()
+    doğruysa durur. Kesit açıklamadaki bölüm sınırlarından, bölüm listesi yoksa saklanan kesitten. sayac: {"okunan",
+    "kabul", "okunamadi", "fark": [kabul edilenlerde eski/yeni fark, %], "limit"}. Dönüş: değişen kayıtların videoları."""
     degisen, bekleyen = set(), {}
     for k in kontrol_sirasi(olcumler, sira):
         bekleyen.setdefault(k["video"], []).append(k)
     ids, sinirlar = list(bekleyen), {}
     for i in range(0, len(ids), 50):
-        if saniye < EN_AZ_KESIT:
+        if saniye < EN_AZ_KESIT or bitti and bitti():
             return degisen
         for v in yt.detaylar(ids[i:i + 50]):
             sinirlar[v["id"]] = {b["bas"]: b for b in bolumleri_ayir(v["snippet"].get("description"),
@@ -2303,18 +2307,20 @@ def kontrol_yeniden_oku(gem, olcumler, sayac, saniye, yt, sira, bugun=None):
                 b = sinirlar[vid].get(k["bas"])
                 if b or k.get("kesit"):
                     aday.append((k, kesit(b) if b else kayit_kesiti(k)))
+            yeni, dur = [], False       # yeni: [(kayıt, eski hali)]
             for j in range(0, len(aday), ISTEK_BASI_BOLUM):
                 grup = aday[j:j + ISTEK_BASI_BOLUM]
                 sure = sum(s_ - b for _, (b, s_) in grup)
-                if sure > saniye:
-                    return degisen
+                if sure > saniye or bitti and bitti():
+                    dur = True
+                    break
                 try:
                     cevap = gem.oku(vid, [{"kesit": ks} for _, ks in grup], anlar=LITE_AN_SAYISI)
-                except LimitDoldu as e:
-                    sayac["limit"] = str(e)
-                    return degisen
-                except GeciciHata:
-                    return degisen
+                except (LimitDoldu, GeciciHata) as e:
+                    if isinstance(e, LimitDoldu):
+                        sayac["limit"] = str(e)
+                    dur = True
+                    break
                 except Exception:  # noqa: BLE001  bozuk cevap: okunamamış sayılır
                     cevap = {"bolumler": []}
                 saniye -= sure
@@ -2328,23 +2334,56 @@ def kontrol_yeniden_oku(gem, olcumler, sayac, saniye, yt, sira, bugun=None):
                         k["yontem_deneme"] = k.get("yontem_deneme", 0) + 1
                         sayac["okunamadi"] = sayac.get("okunamadi", 0) + 1
                         continue
+                    yeni.append((k, dict(k)))
                     for a in [a for a in k if a in ("not", "kesit", "yontem_deneme") or a.startswith(("ornek", "yeniden", "dogrulama"))]:
                         k.pop(a)
                     k["onceki_fps"] = k["fps"]
                     okuma_yaz(k, d)
                     k.update(model=gem.son_model or gem.model, tarih=bugun or datetime.date.today().isoformat())
-                    if d.get("not"):
-                        k["not"] = d["not"]
                     if cevap.get("birden_fazla_gpu"):
                         k["durum"] = "kontrol"
-                        not_ekle(k, "ekranda birden fazla kart")
                     ornek_isaretle(k, gem, ks)
-                    if k["durum"] == "kontrol":
-                        k["kesit"] = list(ks)
-                    degisen.add(vid)
-                    sayac["okunan"] = sayac.get("okunan", 0) + 1
-                    sayac["otomatik"] = sayac.get("otomatik", 0) + (k["durum"] == "otomatik")
+            for k in _kontrol_karari(olcumler, vid, yeni):
+                degisen.add(vid)
+                sayac.setdefault("fark", []).append(round(abs(k["fps"] - k["onceki_fps"]) / k["onceki_fps"] * 100, 1))
+                sayac["kabul"] = sayac.get("kabul", 0) + 1
+            sayac["okunan"] = sayac.get("okunan", 0) + len(yeni)
+            if dur:
+                return degisen
     return degisen
+
+
+def _kontrol_karari(olcumler, vid, yeni):
+    """Yeniden okunan kayıtlardan (yeni: [(kayıt, eski hali)]) kabul edilenleri döndürür, ötekileri eski haline çevirir.
+    Ayar sırası yalnız videonun kabul edilmiş kayıtlarıyla denetlenir: eski "kontrol" kayıtlarının değeri zaten şüpheli."""
+    def geri_al(uygun):
+        for k, eski in [x for x in yeni if not uygun(x[0])]:
+            k.clear()
+            k.update(eski, yontem_deneme=YENIDEN_EN_FAZLA_DENEME)
+        return [x for x in yeni if uygun(x[0])]
+
+    yeni = geri_al(lambda k: k["durum"] == "otomatik")
+    while yeni:
+        kabul = [k for k in olcumler if k["video"] == vid and k.get("durum") in ("otomatik", "onayli")]
+        deneme = [dict(k) for k in kabul]
+        sira_kontrol(deneme)
+        uymayan = {id(k) for k, x in zip(kabul, deneme) if x["durum"] == "kontrol"}
+        if not any(id(k) in uymayan for k, _ in yeni):
+            sira_kontrol(kabul)         # FPS sınırına takılı okumaları da işaretler
+            break
+        yeni = geri_al(lambda k: id(k) not in uymayan)
+    return [k for k, _ in yeni]
+
+
+def kontrol_yeniden_satiri(butce, sirada=None):
+    """Günlük rapor satırı: bugün yeniden okunan eski kontrol kayıtları; o gün hiç okunmadıysa None."""
+    g = butce.get("kontrol_yeniden")
+    if not g:
+        return None
+    fark = f"%{statistics.median(g['fark']):.1f}".replace(".", ",") if g.get("fark") else "—"
+    return (f"Eski 'kontrol' kayıtları ({butce.get('tarih', 'bugün')}): yeniden okunan {g['okunan']}, kabul edilen {g['kabul']}, "
+            f"okunamayan {g['okunamadi']} · kabul edilenlerde eski/yeni farkın ortancası {fark} · "
+            f"{butce.get('kontrol_yeniden_saniye', 0) // 60} dk video" + (f" · sırada {sirada}" if sirada is not None else ""))
 
 
 def model_sayac_satiri(butce):
@@ -3479,6 +3518,7 @@ def calistir(adet=3, sure_dk=None):
             return "dur"
         if butce["saniye"] + p["tahmini"] > GUNLUK_VIDEO_SANIYE:
             rapor.append("- Günlük ücretsiz Gemini video süresi doldu, kalanlar yarın.")
+            durum["sure_doldu"] = True
             return "dur"
         siniflar = ["cpu" if p.get("tur") == "cpu" else (gpu_sinifi(grup_karti(g, p)) or "diger")
                     for g in p["gruplar"]]
@@ -3723,22 +3763,6 @@ def calistir(adet=3, sure_dk=None):
         butce["saniye"] += gem.gonderilen - once
         butce["istek"] += ornek["istek"]
         butce["ornek_istek"] += ornek["istek"]
-    # 0c) zWORMz'un eski yöntemle okunmuş "kontrol" kayıtları yeni yöntemle baştan okunur (ayar.json "kontrol_yeniden"),
-    #     popüler oyundan başlayarak, günlük payı kadar
-    kontrol_yeniden = {"okunan": 0, "otomatik": 0, "okunamadi": 0}
-    kontrol_acik = isinstance(ayar, dict) and ayar.get("kontrol_yeniden") is True
-    if kontrol_acik and not durum["dur"] and TK.REFERANS_KANAL not in lite_kapali:
-        once, once_istek, harcanan = gem.gonderilen, gem.istek, butce.get("kontrol_yeniden_saniye", 0)
-        for vid in kontrol_yeniden_oku(gem, istek_olcumleri, kontrol_yeniden, min(
-                KONTROL_YENIDEN_SANIYE - harcanan, GUNLUK_VIDEO_SANIYE - butce["saniye"]), yt, oyun_sira, bugun):
-            sira_kontrol([k for k in olcumler if k["video"] == vid])
-        butce["kontrol_yeniden_saniye"] = harcanan + gem.gonderilen - once
-        butce["saniye"] += gem.gonderilen - once
-        butce["istek"] += gem.istek - once_istek
-        if kontrol_yeniden.get("limit"):
-            rapor.append(f"- Eski kontrol kayıtları okunurken Gemini sınırı doldu: `{kontrol_yeniden['limit']}`")
-            durum["dur"] = True
-        sayim_yenile()
     # 1) Önceki pencerede geçici hata (503) alan videolar önce
     oncelik = [v for v, h in hatalar.items() if h.get("gecici") and v not in islenen and v not in kalici]
     for i in range(0, len(oncelik), 50):
@@ -3988,6 +4012,26 @@ def calistir(adet=3, sure_dk=None):
         butce["istek"] += yeniden["istek"]
         butce["yeniden_istek"] = butce.get("yeniden_istek", 0) + yeniden["istek"]
 
+    # 4) zWORMz'un eski yöntemle okunmuş "kontrol" kayıtları (ayar.json "kontrol_yeniden"), popüler oyundan başlayarak.
+    #    Yalnız yeni videolar bittiyse ya da 7 saatlik payları dolduysa; süresi ayrı sayılır, onların payından harcamaz.
+    kontrol_yeniden = {}
+    kontrol_acik = isinstance(ayar, dict) and ayar.get("kontrol_yeniden") is True
+    harcanan = butce.get("kontrol_yeniden_saniye", 0)
+    kontrol_hak = min(KONTROL_YENIDEN_SANIYE, KONTROL_TAVAN - max(butce["saniye"], GUNLUK_VIDEO_SANIYE)) - harcanan
+    if (kontrol_acik and (not durum["dur"] or durum.get("sure_doldu")) and TK.REFERANS_KANAL not in lite_kapali
+            and kontrol_hak >= EN_AZ_KESIT):
+        ara_kayit()
+        once, once_istek = gem.gonderilen, gem.istek
+        kontrol_yeniden_oku(gem, istek_olcumleri, kontrol_yeniden, kontrol_hak, yt, oyun_sira, bugun,
+                            bitti=lambda: sure_dk and time.monotonic() - basla > (sure_dk + 15) * 60)
+        butce["kontrol_yeniden_saniye"] = harcanan + gem.gonderilen - once
+        butce["istek"] += gem.istek - once_istek
+        gun = butce.setdefault("kontrol_yeniden", {"okunan": 0, "kabul": 0, "okunamadi": 0, "fark": []})
+        for a in gun:
+            gun[a] += kontrol_yeniden.get(a, [] if a == "fark" else 0)
+        if kontrol_yeniden.get("limit"):
+            rapor.append(f"- Eski kontrol kayıtları okunurken Gemini sınırı doldu: `{kontrol_yeniden['limit']}`")
+
     def _olcum_anahtar(k):
         return (k.get("tur") == "cpu", k["video"], k["bas"], k.get("cpu") if k.get("tur") == "cpu" else None)
 
@@ -4015,7 +4059,7 @@ def calistir(adet=3, sure_dk=None):
     # Kanal doğrulaması: referans dışı kanallar zWORMz ile çapraz kontrol edilene kadar "kontrol" (k'ya girmez)
     kanallar = TK.kanal_durumlarini_kaydet(OLCUMLER, AYAR_DOSYA, adlar=KANALLAR)
     # doğrulama durum değiştirdiyse de Günlük güncelleme çalışsın (k yeniden hesaplanır)
-    cikti_yaz(yeni_olcum=kaydedilen + dogrulama["dogrulandi"] + dogrulama["uyusmadi"] + kontrol_yeniden["okunan"],
+    cikti_yaz(yeni_olcum=kaydedilen + dogrulama["dogrulandi"] + dogrulama["uyusmadi"] + kontrol_yeniden.get("kabul", 0),
               yeni_istek=len(yeni_istek))
     if atlanan:
         rapor += ["", f"Atlanan video: {len(atlanan)}" + (" (ilk 20'si)" if len(atlanan) > 20 else "")] + atlanan[:20]
@@ -4059,10 +4103,8 @@ def calistir(adet=3, sure_dk=None):
               "", f"Lite 'kontrol' okumalarının yeniden okunması (kalan 3.8 Flash + Hydrogen bütçesi, {yeniden_hak} istek): "
                   f"{yeniden['istek']} istek, otomatiğe geçen {yeniden['tuttu']}, tutmayan {yeniden['tutmadi']}, "
                   f"okunamayan {yeniden['okunamadi']} · bekleyen {len(yeniden_okunacaklar([k for k in olcumler if k.get('kanal') not in durdurulan]))}",
-              *(["", f"zWORMz'un eski 'kontrol' kayıtları: yeni yöntemle yeniden okunan {kontrol_yeniden['okunan']} (otomatiğe "
-                     f"geçen {kontrol_yeniden['otomatik']}), okunamayan {kontrol_yeniden['okunamadi']} · sırada "
-                     f"{len(kontrol_sirasi(olcumler, oyun_sira))} · bugün {butce.get('kontrol_yeniden_saniye', 0) // 60}/"
-                     f"{KONTROL_YENIDEN_SANIYE // 60} dk"] if kontrol_acik else []),
+              *(["", kontrol_yeniden_satiri(butce, len(kontrol_sirasi(olcumler, oyun_sira)))
+                 or "Eski 'kontrol' kayıtları: bugün yeniden okuma yapılmadı"] if kontrol_acik else []),
               "", f"503 nedeniyle atlanan video: {butce.get('atlanan_503', 0)} (bugün)",
               "", "Modellere giden istek (bugün, her deneme dahil): " + model_sayac_satiri(butce), ""]
     rapor += kart_satirlari(kart_depo, kart_video, butce, kart_bulunamayan, puan_onerileri(

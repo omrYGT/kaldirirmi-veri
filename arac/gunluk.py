@@ -568,11 +568,12 @@ def kapsam_satirlari(yayin_yolu=None, butce_yolu=None, n=200, olcum_yolu=None, b
     butce = oku(butce_yolu or os.path.join(DATA, "youtube", "butce.json"), {})
     bekleyen = butce.get("bekleyen")
     olcumler = oku(olcum_yolu or os.path.join(DATA, "youtube", "olcumler.json"), [])
+    kontrol = youtube_fps.kontrol_yeniden_satiri(butce)
     return [f"- Popüler ilk {len(ilk)} oyunun {olculen}'inde kalibrasyona giren ölçüm var",
             f"- Bekleyen okunacak video: {bekleyen if bekleyen is not None else '?'}"
             + (f" (YouTube FPS, {butce.get('tarih')})" if butce.get("tarih") else ""),
             f"- 503 nedeniyle atlanan video: {butce.get('atlanan_503', 0)}"
-            ] + youtube_fps.lite_orneklem_satirlari(olcumler, bugun)
+            ] + ([f"- {kontrol}"] if kontrol else []) + youtube_fps.lite_orneklem_satirlari(olcumler, bugun)
 
 
 def _turler(sayilar):

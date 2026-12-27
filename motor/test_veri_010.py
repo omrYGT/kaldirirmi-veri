@@ -592,6 +592,20 @@ class ParcaNo(unittest.TestCase):
         g, _ = self.numarala(["A", "B", "C", "D"])        # C geri gelirse eski numarası
         self.assertEqual(g["C"], 3)
 
+    def test_yayinda_iki_parca_ayni_numarayi_almaz(self):
+        """Yayındaki her numara tek parçanın ve kayıt dosyasındakiyle aynı. Kayıtta aynı numara yalnız yeniden adlandırmada
+        olur: ikisinden en çok biri listededir. GeForce 820M: 375 canlıda HD 615'e verildi, 820M sonraki boş numarayı aldı."""
+        kayit = oku(parca_no.DOSYA)
+        yayin = oku(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"))
+        for tur in ("gpu", "cpu"):
+            sahip = {}
+            for p in yayin[tur]:
+                self.assertNotIn(p["no"], sahip, f"{p['ad']} ile {sahip.get(p['no'])} aynı numarada")
+                sahip[p["no"]] = p["ad"]
+                self.assertEqual(kayit[tur][p["ad"]], p["no"])
+        no = {p["ad"]: p["no"] for p in yayin["gpu"]}
+        self.assertEqual((no["Radeon 820M"], no["HD 615"], no["GT 130M"], no["820M"]), (374, 375, 382, 383))
+
     def test_yeniden_adlandirma_ayni_numara(self):
         self.numarala(["RTX 4090", "RTX 3060", "RTX 3050"])
         g, _ = self.numarala(["RTX 4090", "RTX 3060 12GB", "RTX 3050"], eski={"RTX 3060": "RTX 3060 12GB"})
