@@ -376,6 +376,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I7-950",
+   "sayi": 1,
+   "oyunlar": [
+    "Reigns: Her Majesty"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "RYZEN 3 4300G",
    "sayi": 1,
    "oyunlar": [
@@ -1294,8 +1304,40 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Intel(R) P4/PE dual-core"
+  },
+  {
+   "oyun": "Reigns: Her Majesty",
+   "id": 717640,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel Core2 Duo T5600 (2 * 1830)"
+  },
+  {
+   "oyun": "Blockstorm",
+   "id": 263060,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Nvidia Geforce 8600M GT"
+  },
+  {
+   "oyun": "Blockstorm",
+   "id": 263060,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel Core 2 Duo"
+  },
+  {
+   "oyun": "World War III: Black Gold",
+   "id": 254080,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel/AMD Singlecore CPU"
   }
  ],
- "okunamayan_toplam": 251,
+ "okunamayan_toplam": 255,
  "guven_tutarsiz": []
 }

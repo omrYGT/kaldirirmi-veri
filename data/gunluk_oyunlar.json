@@ -10765,5 +10765,478 @@
   "pop": 0.0,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4923370,
+  "ad": "Studs Up!",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Sports",
+   "Strategy"
+  ],
+  "cikis_tarihi": "1 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4923370/205c5ed7adf05602bdb0b65431d29eb042ec3184/header.jpg?t=1797940783",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i3-4130\nMemory: 4 GB RAM\nGraphics: Integrated graphics\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 400 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i3-4130",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Integrated graphics",
+     "directx": "Version 11",
+     "depolama": "400 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 64-bit\nProcessor:  Intel Core i5-4460\nMemory: 8 GB RAM\nGraphics: GTX 1050\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 400 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i5-4460",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 1050",
+     "directx": "Version 11",
+     "depolama": "400 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1798230,
+  "ad": "ATMOSFAR",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "29 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 850,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1798230/686e219d4c2e8f69b26d248520350cfc54e8dec9/header_alt_assets_0.jpg?t=1797561502",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit)\nProcessor: Intel Core i5-7500 (3.4 GHz 4 Core) or AMD Ryzen 5 1500X (3.5 GHz 4 Core)\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce RTX 2070 or AMD Radeon RX 6700 XT\nDirectX: Version 12\nStorage: 25 GB available space\nSound Card: Any\nAdditional Notes: Internet connection required for multiplayer.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Intel Core i5-7500 (3.4 GHz 4 Core) or AMD Ryzen 5 1500X (3.5 GHz 4 Core)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GeForce RTX 2070 or AMD Radeon RX 6700 XT",
+     "directx": "Version 12",
+     "depolama": "25 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 (64-bit)\nProcessor: Intel Core i7-14700K (5.6 GHz 8 Core) or AMD Ryzen 7 7800X3D (4.2 GHz 8 Core)\nMemory: 16 GB RAM\nGraphics: Nvidia GeForce RTX 4070 or AMD Radeon RX 7800 XT\nDirectX: Version 12\nStorage: 50 GB available space\nSound Card: Any\nAdditional Notes: Internet connection required for multiplayer.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 (64-bit)",
+     "islemci": "Intel Core i7-14700K (5.6 GHz 8 Core) or AMD Ryzen 7 7800X3D (4.2 GHz 8 Core)",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GeForce RTX 4070 or AMD Radeon RX 7800 XT",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 10.187,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 717640,
+  "ad": "Reigns: Her Majesty",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "6 Dec, 2017",
+  "yakinda": false,
+  "inceleme": 1144,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/717640/header.jpg?t=1728690400",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7/8/8.1/10 32-bit and 64-bit\nProcessor: Intel Core2 Duo T5600 (2 * 1830)\nMemory: 1 GB RAM\nGraphics: GeForce Go 7600 (128 MB)\nStorage: 150 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/8.1/10 32-bit and 64-bit",
+     "islemci": "Intel Core2 Duo T5600 (2 * 1830)",
+     "ram": "1 GB RAM",
+     "ekran_karti": "GeForce Go 7600 (128 MB)",
+     "depolama": "150 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7/8/8.1/10 32-bit and 64-bit\nProcessor: Intel Core i7-950 (4 * 3000)\nMemory: 4 GB RAM\nGraphics: GeForce GTX 760 (2048 MB)\nStorage: 150 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/8.1/10 32-bit and 64-bit",
+     "islemci": "Intel Core i7-950 (4 * 3000)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 760 (2048 MB)",
+     "depolama": "150 MB available space"
+    }
+   }
+  },
+  "pop": 10.574,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 575490,
+  "ad": "Let's Draw",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "30 Dec, 2016",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/575490/header.jpg?t=1782162114",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 8 , 8.1 , 10\nProcessor: 2 GHz Dual-Core 64-bit CPU\nMemory: 1 GB RAM\nGraphics: DirectX11 Compatible GPU with 1 GB Video RAM\nDirectX: Version 11\nStorage: 50 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8 , 8.1 , 10",
+     "islemci": "2 GHz Dual-Core 64-bit CPU",
+     "ram": "1 GB RAM",
+     "ekran_karti": "DirectX11 Compatible GPU with 1 GB Video RAM",
+     "directx": "Version 11",
+     "depolama": "50 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 8 , 8.1 , 10\nProcessor: 3 GHz Dual-Core 64-bit CPU\nMemory: 2 GB RAM\nGraphics: DirectX11 Compatible GPU with 2 GB Video RAM\nDirectX: Version 11\nStorage: 50 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8 , 8.1 , 10",
+     "islemci": "3 GHz Dual-Core 64-bit CPU",
+     "ram": "2 GB RAM",
+     "ekran_karti": "DirectX11 Compatible GPU with 2 GB Video RAM",
+     "directx": "Version 11",
+     "depolama": "50 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 562270,
+  "ad": "Shot Shot Tactic",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "1 Dec, 2016",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/562270/header.jpg?t=1782211620",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 8 , 8.1 , 10\nProcessor: 2 GHz Dual-Core 64-bit CPU\nGraphics: DirectX11 Compatible GPU with 1 GB Video RAM\nDirectX: Version 11\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8 , 8.1 , 10",
+     "islemci": "2 GHz Dual-Core 64-bit CPU",
+     "ekran_karti": "DirectX11 Compatible GPU with 1 GB Video RAM",
+     "directx": "Version 11",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 8 , 8.1 , 10\nProcessor: 3 GHz Dual-Core 64-bit CPU\nGraphics: DirectX11 Compatible GPU with 2 GB Video RAM\nDirectX: Version 11\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8 , 8.1 , 10",
+     "islemci": "3 GHz Dual-Core 64-bit CPU",
+     "ekran_karti": "DirectX11 Compatible GPU with 2 GB Video RAM",
+     "directx": "Version 11",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 487220,
+  "ad": "Freebie",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "16 Jun, 2016",
+  "yakinda": false,
+  "inceleme": 377,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/487220/header.jpg?t=1487735849",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 or better\nProcessor: 1.2 Ghz\nMemory: 512 MB RAM\nStorage: 100 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or better",
+     "islemci": "1.2 Ghz",
+     "ram": "512 MB RAM",
+     "depolama": "100 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.129,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 485310,
+  "ad": "Head Shot",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "3 Jun, 2016",
+  "yakinda": false,
+  "inceleme": 143,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/485310/header.jpg?t=1782156862",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 8 , 8.1 , 10\nProcessor: 2 GHz Dual-Core 64-bit CPU\nMemory: 1 GB RAM\nGraphics: DirectX11 Compatible GPU with 1 GB Video RAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 750 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8 , 8.1 , 10",
+     "islemci": "2 GHz Dual-Core 64-bit CPU",
+     "ram": "1 GB RAM",
+     "ekran_karti": "DirectX11 Compatible GPU with 1 GB Video RAM",
+     "directx": "Version 11",
+     "depolama": "750 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 8 , 8.1 , 10\nProcessor: 3 GHz Dual-Core 64-bit CPU\nMemory: 2 GB RAM\nGraphics: DirectX11 Compatible GPU with 2 GB Video RAM\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8 , 8.1 , 10",
+     "islemci": "3 GHz Dual-Core 64-bit CPU",
+     "ram": "2 GB RAM",
+     "ekran_karti": "DirectX11 Compatible GPU with 2 GB Video RAM",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 7.87,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 263060,
+  "ad": "Blockstorm",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "21 May, 2015",
+  "yakinda": false,
+  "inceleme": 2768,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/263060/header.jpg?t=1677794780",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP with SP2 or later\nProcessor: Intel Core 2 Duo\nMemory: 2 GB RAM\nGraphics: Nvidia Geforce 8600M GT\nDirectX: Version 9.0\nNetwork: Broadband Internet connection\nStorage: 200 MB available space\nAdditional Notes: With the minimum configuration, disable dynamic shadows and effects",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP with SP2 or later",
+     "islemci": "Intel Core 2 Duo",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Nvidia Geforce 8600M GT",
+     "directx": "Version 9.0",
+     "depolama": "200 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7\nProcessor: Intel Core i3\nMemory: 4 GB RAM\nGraphics: Nvidia Geforce GTX 550 ti\nDirectX: Version 9.0\nNetwork: Broadband Internet connection\nStorage: 512 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Intel Core i3",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia Geforce GTX 550 ti",
+     "directx": "Version 9.0",
+     "depolama": "512 MB available space"
+    }
+   }
+  },
+  "pop": 11.725,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 261110,
+  "ad": "Killer is Dead - Nightmare Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "23 May, 2014",
+  "yakinda": false,
+  "inceleme": 3925,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261110/header.jpg?t=1730389855",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows Vista 64-bit\nProcessor: Intel Core 2 Quad 2.3 Ghz or AMD Phenom X4 2.3 Ghz or above\nMemory: 4 GB RAM\nGraphics: GPU that supports Shader Model 3.0\nDirectX: Version 10\nStorage: 13 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista 64-bit",
+     "islemci": "Intel Core 2 Quad 2.3 Ghz or AMD Phenom X4 2.3 Ghz or above",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GPU that supports Shader Model 3.0",
+     "directx": "Version 10",
+     "depolama": "13 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7 Professional 64-bit, Windows 8 64-bit, Windows 8.1 64-bit\nProcessor: Intel/AMD Quad Core 2.3 Ghz or above\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTS 250 or AMD Radeon HD 2900\nDirectX: Version 11\nStorage: 13 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 Professional 64-bit, Windows 8 64-bit, Windows 8.1 64-bit",
+     "islemci": "Intel/AMD Quad Core 2.3 Ghz or above",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTS 250 or AMD Radeon HD 2900",
+     "directx": "Version 11",
+     "depolama": "13 GB available space"
+    }
+   }
+  },
+  "pop": 12.18,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 254080,
+  "ad": "World War III: Black Gold",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "27 Sep, 2013",
+  "yakinda": false,
+  "inceleme": 265,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254080/header.jpg?t=1577595376",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP / Vista / 7 / 8 / 10\nProcessor: Intel/AMD Singlecore CPU\nMemory: 512 MB RAM\nGraphics: 3D with DirectX support and 64 MB RAM\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 900 MB available space\nSound Card: DirectX compatible\nAdditional Notes: Keyboard, Mouse",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP / Vista / 7 / 8 / 10",
+     "islemci": "Intel/AMD Singlecore CPU",
+     "ram": "512 MB RAM",
+     "ekran_karti": "3D with DirectX support and 64 MB RAM",
+     "directx": "Version 9.0c",
+     "depolama": "900 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows XP / Vista / 7 / 8 / 10\nProcessor: Intel/AMD Singlecore CPU with 1.5 GHz\nMemory: 1 GB RAM\nGraphics: 3D with DirectX support and 128 MB RAM\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 1200 MB available space\nSound Card: DirectX compatible\nAdditional Notes: Keyboard, Mouse",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP / Vista / 7 / 8 / 10",
+     "islemci": "Intel/AMD Singlecore CPU with 1.5 GHz",
+     "ram": "1 GB RAM",
+     "ekran_karti": "3D with DirectX support and 128 MB RAM",
+     "directx": "Version 9.0c",
+     "depolama": "1200 MB available space"
+    }
+   }
+  },
+  "pop": 8.671,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 239200,
+  "ad": "Amnesia: A Machine for Pigs",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "10 Sep, 2013",
+  "yakinda": false,
+  "inceleme": 7378,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239200/header.jpg?t=1727954562",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows Vista\nProcessor: High-range Intel Core i3 / AMD A6 CPU or equivalent.\nMemory: 2 GB RAM\nGraphics: Mid-range NVIDIA GeForce 200 / AMD Radeon HD 5000. Integrated Intel HD Graphics should work but is not supported; problems are generally solved with a driver update.\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista",
+     "islemci": "High-range Intel Core i3 / AMD A6 CPU or equivalent.",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Mid-range NVIDIA GeForce 200 / AMD Radeon HD 5000. Integrated Intel HD Graphics should work but is not supported; problems are generally solved with a driver update.",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7\nProcessor: High-range Intel Core i5 / AMD FX CPU or equivalent.\nMemory: 4 GB RAM\nGraphics: High-range NVIDIA GeForce 400 / AMD Radeon HD 6000. Integrated Intel HD Graphics should work but is not supported; problems are generally solved with a driver update.\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "High-range Intel Core i5 / AMD FX CPU or equivalent.",
+     "ram": "4 GB RAM",
+     "ekran_karti": "High-range NVIDIA GeForce 400 / AMD Radeon HD 6000. Integrated Intel HD Graphics should work but is not supported; problems are generally solved with a driver update.",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 13.002,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 44350,
+  "ad": "GRID 2",
+  "ucretsiz": false,
+  "turler": [
+   "Racing",
+   "Sports"
+  ],
+  "cikis_tarihi": "",
+  "yakinda": false,
+  "inceleme": 8005,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/44350/header.jpg?t=1571948291",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum\nOS *: Windows Vista, Windows 7, Windows 8\nProcessor: Intel Core 2 Duo @ 2.4Ghz or AMD Athlon X2 5400+\nMemory: 2 GB RAM\nHard Disk Space: 15 GB HD space\nVideo Card: Intel HD Graphics 3000 / AMD HD2600 / NVIDIA Geforce 8600\nDirectX®: 11\nSound: Direct X compatible soundcard\nAdditional: Broadband Internet connection\nAdditional Supported Graphics Cards: Intel HD Graphics 3000, Intel HD Graphics 4000, Intel Graphics 5200.\nAMD Radeon HD2600 or higher, HD3650 or higher, HD4550 or higher, HD5000 Series, HD6000 Series, HD7000 Series.\nNVIDIA GeForce 8600 or higher, 9500 or higher, GTX220 or higher, GTX400 Series, GTX500 Series, GTX600 Series: AMD Fusion A8 or higher.",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista, Windows 7, Windows 8",
+     "islemci": "Intel Core 2 Duo @ 2.4Ghz or AMD Athlon X2 5400+",
+     "ram": "2 GB RAM",
+     "depolama": "15 GB HD space",
+     "ekran_karti": "Intel HD Graphics 3000 / AMD HD2600 / NVIDIA Geforce 8600"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended\nOS *: Windows Vista 64 Bit, Windows 7 64 Bit, Windows 8 64 bit\nProcessor: Intel Core i7/AMD Bulldozer\nMemory: 4 GB RAM\nHard Disk Space: 15 GB HD space\nVideo Card: Intel Graphics 5200 / AMD HD6000 Series / Nvidia GTX500 Series minimum 1GB RAM\nDirectX®: 11\nSound: Direct X compatible soundcard\nAdditional: Broadband Internet connection",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista 64 Bit, Windows 7 64 Bit, Windows 8 64 bit",
+     "islemci": "Intel Core i7/AMD Bulldozer",
+     "ram": "4 GB RAM",
+     "depolama": "15 GB HD space",
+     "ekran_karti": "Intel Graphics 5200 / AMD HD6000 Series / Nvidia GTX500 Series minimum 1GB RAM"
+    }
+   }
+  },
+  "pop": 13.108,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
