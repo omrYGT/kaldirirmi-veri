@@ -3,6 +3,11 @@
  "arama_bulamadi": [
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 9 9950X3D",
+   "kisi": 2
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i7-10750H",
    "kisi": 2
   },
@@ -108,6 +113,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 1080 Ti",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "R7 240",
    "kisi": 1
   },
@@ -172,7 +182,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 90,
+ "kuyrukta": 93,
  "eklenen": [
   {
    "tur": "gpu",
