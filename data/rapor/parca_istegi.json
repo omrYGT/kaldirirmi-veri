@@ -148,6 +148,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-3470",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-7400",
    "kisi": 1
   },
@@ -267,7 +272,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 151,
+ "kuyrukta": 154,
  "eklenen": [
   {
    "tur": "gpu",
@@ -669,6 +674,12 @@
    "tur": "cpu",
    "ad": "AMD A6-3600",
    "puan": 10,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i9-11900F",
+   "puan": 112,
    "tarih": "2026-12-27"
   }
  ]
