@@ -3,12 +3,12 @@
  "arama_bulamadi": [
   {
    "tur": "gpu",
-   "ad": "GT 730 4GB",
-   "kisi": 4
+   "ad": "R7 240",
+   "kisi": 6
   },
   {
    "tur": "gpu",
-   "ad": "R7 240",
+   "ad": "GT 730 4GB",
    "kisi": 4
   },
   {
@@ -282,7 +282,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 168,
+ "kuyrukta": 172,
  "eklenen": [
   {
    "tur": "gpu",
