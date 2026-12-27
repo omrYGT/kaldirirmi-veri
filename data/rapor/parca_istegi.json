@@ -252,7 +252,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 135,
+ "kuyrukta": 139,
  "eklenen": [
   {
    "tur": "gpu",
@@ -636,6 +636,18 @@
    "tur": "cpu",
    "ad": "AMD Ryzen AI 7 445",
    "puan": 89,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 5825U",
+   "puan": 73,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-3217U",
+   "puan": 11,
    "tarih": "2026-12-27"
   }
  ]

@@ -10305,5 +10305,44 @@
   "pop": 14.03,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3669870,
+  "ad": "CONTROL Resonant",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "24 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 19642,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/1e0c76e4253d347bb1304c3f213570251d924edf/header.jpg?t=1796909401",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 (64 bit)\nProcessor: Intel i5-8500 / AMD Ryzen 5 3500\nMemory: 16 GB RAM\nGraphics: Geforce GTX 1070 / Radeon RX 5600 XT / Intel Arc A580\nStorage: 120 GB available space\nAdditional Notes: SSD Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 (64 bit)",
+     "islemci": "Intel i5-8500 / AMD Ryzen 5 3500",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Geforce GTX 1070 / Radeon RX 5600 XT / Intel Arc A580",
+     "depolama": "120 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 (64 bit)\nProcessor: Intel Core i7-10700 / AMD Ryzen 7 3700X\nMemory: 16 GB RAM\nGraphics: Geforce RTX 3060 Ti / Radeon RX 6700 XT / Intel Arc B580\nStorage: 120 GB available space\nAdditional Notes: SSD Required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 (64 bit)",
+     "islemci": "Intel Core i7-10700 / AMD Ryzen 7 3700X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Geforce RTX 3060 Ti / Radeon RX 6700 XT / Intel Arc B580",
+     "depolama": "120 GB available space"
+    }
+   }
+  },
+  "pop": 14.278,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
