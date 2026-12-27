@@ -10417,5 +10417,47 @@
   "pop": 12.12,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2681030,
+  "ad": "Outbound",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "11 May, 2026",
+  "yakinda": false,
+  "inceleme": 2137,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2681030/header.jpg?t=1797618255",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10-64 bit\nProcessor: Intel Core i3 10100F | Ryzen 3 3100 or equivalent\nMemory: 4 GB RAM\nGraphics: NVIDIA GTX 1050 | AMD RX 570 or equivalent\nDirectX: Version 11\nStorage: 16 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10-64 bit",
+     "islemci": "Intel Core i3 10100F | Ryzen 3 3100 or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1050 | AMD RX 570 or equivalent",
+     "directx": "Version 11",
+     "depolama": "16 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 11 64-bit\nProcessor: Intel i3-12100F | Ryzen 7 1700 or better\nMemory: 8 GB RAM\nGraphics: NVIDIA RTX 3060 | AMD RX 7600XT or better\nDirectX: Version 12\nStorage: 16 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-bit",
+     "islemci": "Intel i3-12100F | Ryzen 7 1700 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA RTX 3060 | AMD RX 7600XT or better",
+     "directx": "Version 12",
+     "depolama": "16 GB available space"
+    }
+   }
+  },
+  "pop": 11.388,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
