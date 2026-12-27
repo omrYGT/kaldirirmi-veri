@@ -9794,5 +9794,366 @@
   "pop": 13.711,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1990740,
+  "ad": "Barro GT",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Racing"
+  ],
+  "cikis_tarihi": "19 May, 2022",
+  "yakinda": false,
+  "inceleme": 829,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1990740/header.jpg?t=1752000284",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 SP1+\nProcessor: SSE2 instruction set support\nMemory: 2 GB RAM\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 SP1+",
+     "islemci": "SSE2 instruction set support",
+     "ram": "2 GB RAM",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.155,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1456200,
+  "ad": "Initial Drift Online",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Massively Multiplayer",
+   "Racing",
+   "Simulation"
+  ],
+  "cikis_tarihi": "30 Mar, 2023",
+  "yakinda": false,
+  "inceleme": 3210,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1456200/header.jpg?t=1767030563",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7/8/10/11 - 64bits\nProcessor: AMD Athlon X2 2.8 GHZ, Intel Core 2 Duo 2.4 GHZ\nMemory: 4 GB RAM\nGraphics: AMD Radeon HD 6450, Nvidia GeForce GT 460\nStorage: 4 GB available space\nSound Card: Integrated",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10/11 - 64bits",
+     "islemci": "AMD Athlon X2 2.8 GHZ, Intel Core 2 Duo 2.4 GHZ",
+     "ram": "4 GB RAM",
+     "ekran_karti": "AMD Radeon HD 6450, Nvidia GeForce GT 460",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7/8/10/11 - 64bits\nProcessor: AMD Six-Core CPU, Intel Quad-Core CPU\nMemory: 8 GB RAM\nGraphics: AMD Radeon 290x, Nvidia GeForce GTX 970\nStorage: 5 GB available space\nSound Card: Integrated",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10/11 - 64bits",
+     "islemci": "AMD Six-Core CPU, Intel Quad-Core CPU",
+     "ram": "8 GB RAM",
+     "ekran_karti": "AMD Radeon 290x, Nvidia GeForce GTX 970",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 11.918,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1433340,
+  "ad": "Happy's Humble Burger Farm",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "3 Dec, 2021",
+  "yakinda": false,
+  "inceleme": 1724,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1433340/49b610cb62fc2e9b28d1d6b98fc30bc4f7e096ec/header.jpg?t=1785500419",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: Intel(R) Core(TM) i3-4170\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GT 730\nDirectX: Version 11\nStorage: 15 GB available space\nAdditional Notes: Requires a GPU capable of Shader Model 4.0 & DirectX 11",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel(R) Core(TM) i3-4170",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GT 730",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel Core i7-9750H 2.6GHz\nMemory: 16 GB RAM\nGraphics: GTX 1660 Ti\nDirectX: Version 11\nStorage: 15 GB available space\nAdditional Notes: Requires a GPU capable of Shader Model 4.0 & DirectX 11",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i7-9750H 2.6GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GTX 1660 Ti",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   }
+  },
+  "pop": 11.108,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1431610,
+  "ad": "Prison Simulator Prologue",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "RPG",
+   "Simulation"
+  ],
+  "cikis_tarihi": "20 May, 2021",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1431610/header.jpg?t=1777486692",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 64 bit\nProcessor: Intel core i3 / Ryzen 3 3300X\nMemory: 4 GB RAM\nGraphics: GTX 960 or newer\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64 bit",
+     "islemci": "Intel core i3 / Ryzen 3 3300X",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GTX 960 or newer",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64 bit\nProcessor: Intel core i5 / Ryzen 5 3600X\nMemory: 8 GB RAM\nGraphics: GTX 970 or newer\nStorage: 3 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 bit",
+     "islemci": "Intel core i5 / Ryzen 5 3600X",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 970 or newer",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 978520,
+  "ad": "Legend of Keepers: Career of a Dungeon Manager",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "RPG",
+   "Strategy"
+  ],
+  "cikis_tarihi": "29 Apr, 2021",
+  "yakinda": false,
+  "inceleme": 3968,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/978520/header.jpg?t=1765920747",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: Core i3 or equivalent\nMemory: 2 GB RAM\nGraphics: DirectX 11 and/or OpenGL 3.3 compatible video card\nStorage: 1 GB available space\nSound Card: Any",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Core i3 or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "DirectX 11 and/or OpenGL 3.3 compatible video card",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Core i5 or equivalent\nMemory: 4 GB RAM\nGraphics: DirectX 11 and/or OpenGL 3.3 compatible video card\nStorage: 1 GB available space\nSound Card: Any",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Core i5 or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DirectX 11 and/or OpenGL 3.3 compatible video card",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 12.194,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 785890,
+  "ad": "Hexologic",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "29 May, 2018",
+  "yakinda": false,
+  "inceleme": 708,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/785890/header.jpg?t=1793292026",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 2,4 GHz\nMemory: 2 GB RAM\nGraphics: 512MB\nDirectX: Version 9.0\nStorage: 300 MB available space\nSound Card: Stereo",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "2,4 GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "512MB",
+     "directx": "Version 9.0",
+     "depolama": "300 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: 3 GHz\nMemory: 4 GB RAM\nGraphics: 2GB\nDirectX: Version 11\nStorage: 300 MB available space\nSound Card: Stereo",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "3 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "2GB",
+     "directx": "Version 11",
+     "depolama": "300 MB available space"
+    }
+   }
+  },
+  "pop": 9.949,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 714010,
+  "ad": "Aimlabs",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "16 Jun, 2023",
+  "yakinda": false,
+  "inceleme": 264,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/714010/d5e9221e92990e5736994f070ffcd7c4e3af9345/header.jpg?t=1796842117",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better\nMemory: 4 GB RAM\nGraphics: GTX 560 and up\nNetwork: Broadband Internet connection\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GTX 560 and up",
+     "depolama": "8 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better\nMemory: 4 GB RAM\nGraphics: GTX 560 and up\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core™ 2 Duo E6600 or AMD Phenom™ X3 8750 processor or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GTX 560 and up",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 8.666,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 273110,
+  "ad": "Counter-Strike Nexon",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Massively Multiplayer",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "7 Oct, 2014",
+  "yakinda": false,
+  "inceleme": 583,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/273110/header.jpg?t=1790733852",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 or later\nProcessor: Intel(R) Pentium® 4 CPU 2.80GHz or higher\nMemory: 2 GB RAM\nGraphics: NVIDIA GeForce 6xxx or higher\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or later",
+     "islemci": "Intel(R) Pentium® 4 CPU 2.80GHz or higher",
+     "ram": "2 GB RAM",
+     "ekran_karti": "NVIDIA GeForce 6xxx or higher",
+     "directx": "Version 9.0c",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel(R) Core™2 Duo CPU E4xxx or higher\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce 8xxx or higher\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel(R) Core™2 Duo CPU E4xxx or higher",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce 8xxx or higher",
+     "directx": "Version 9.0c",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 9.696,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4164420,
+  "ad": "My Winter Car",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Racing",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "29 Dec, 2025",
+  "yakinda": false,
+  "inceleme": 22130,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4164420/7027a92a95a5394d838ea74b2f0f89229dcb7da0/header.jpg?t=1787308856",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: 7\nProcessor: Intel I5 or equivalent\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1070\nDirectX: Version 11\nStorage: 1 GB available space\nAdditional Notes: Game utilizes CPU single core speed, should be over 3.2ghz",
+    "alanlar": {
+     "isletim_sistemi": "7",
+     "islemci": "Intel I5 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1070",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: 11\nProcessor: AMD Ryzen 5 / Intel I5\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 3060 Ti\nDirectX: Version 11\nStorage: 1 GB available space\nAdditional Notes: Game utilizes CPU single core speed, should be over 3.2ghz",
+    "alanlar": {
+     "isletim_sistemi": "11",
+     "islemci": "AMD Ryzen 5 / Intel I5",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 Ti",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 14.433,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]

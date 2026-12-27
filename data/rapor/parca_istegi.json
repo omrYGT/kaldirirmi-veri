@@ -38,6 +38,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 5 3500U",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 5 5500",
    "kisi": 1
   },
@@ -232,7 +237,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 123,
+ "kuyrukta": 125,
  "eklenen": [
   {
    "tur": "gpu",
@@ -586,6 +591,12 @@
    "tur": "cpu",
    "ad": "Intel Core i5-8350U",
    "puan": 40,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-460M",
+   "puan": 13,
    "tarih": "2026-12-27"
   }
  ]

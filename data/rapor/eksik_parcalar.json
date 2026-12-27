@@ -1216,8 +1216,48 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "Intel HD Graphics (Ivy Bridge) / AMD Radeon HD 7540D"
+  },
+  {
+   "oyun": "Barro GT",
+   "id": 1990740,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "SSE2 instruction set support"
+  },
+  {
+   "oyun": "Initial Drift Online",
+   "id": 1456200,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "AMD Six-Core CPU, Intel Quad-Core CPU"
+  },
+  {
+   "oyun": "Counter-Strike Nexon",
+   "id": 273110,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "NVIDIA GeForce 6xxx or higher"
+  },
+  {
+   "oyun": "Counter-Strike Nexon",
+   "id": 273110,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "NVIDIA GeForce 8xxx or higher"
+  },
+  {
+   "oyun": "Counter-Strike Nexon",
+   "id": 273110,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Intel(R) Core™2 Duo CPU E4xxx or higher"
   }
  ],
- "okunamayan_toplam": 245,
+ "okunamayan_toplam": 250,
  "guven_tutarsiz": []
 }
