@@ -9,7 +9,7 @@
   {
    "tur": "gpu",
    "ad": "R7 240",
-   "kisi": 3
+   "kisi": 4
   },
   {
    "tur": "gpu",
@@ -282,7 +282,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 165,
+ "kuyrukta": 166,
  "eklenen": [
   {
    "tur": "gpu",

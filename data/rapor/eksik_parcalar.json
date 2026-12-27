@@ -45,6 +45,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "GTX 780M",
+   "sayi": 1,
+   "oyunlar": [
+    "Dark Riddle"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "HD 4500",
    "sayi": 1,
    "oyunlar": [
@@ -300,6 +310,16 @@
    "sayi": 1,
    "oyunlar": [
     "Football Manager 27"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I5-10505",
+   "sayi": 1,
+   "oyunlar": [
+    "Evil West"
    ],
    "yeni": true
   },
