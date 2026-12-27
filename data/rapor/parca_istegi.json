@@ -3,6 +3,11 @@
  "arama_bulamadi": [
   {
    "tur": "gpu",
+   "ad": "GT 630",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "HD 6570",
    "kisi": 2
   },
@@ -84,11 +89,6 @@
   {
    "tur": "gpu",
    "ad": "GT 210",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 630",
    "kisi": 1
   },
   {
