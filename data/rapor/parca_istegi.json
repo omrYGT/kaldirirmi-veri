@@ -58,6 +58,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 4700G",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 7 7735HS",
    "kisi": 1
   },
@@ -129,6 +134,11 @@
   {
    "tur": "gpu",
    "ad": "GTX 1080 Ti",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "MX110",
    "kisi": 1
   },
   {
@@ -207,7 +217,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 111,
+ "kuyrukta": 116,
  "eklenen": [
   {
    "tur": "gpu",
@@ -525,6 +535,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-10105",
    "puan": 63,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-530",
+   "puan": 19,
    "tarih": "2026-12-27"
   }
  ]
