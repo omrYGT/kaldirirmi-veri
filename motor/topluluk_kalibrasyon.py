@@ -81,8 +81,9 @@ onun yerine oyunun en az 2 farklı kart VE 2 farklı kanaldan okuması olmalı (
 (ham oranların geometrik ortalaması 1'in altında) ayrıca Düşük ayarda, puanı 35'in altında bir kartla okuma gerekir: güçlü
 kart okumasıyla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor. Tutmayan oyunun okumaları "diger"
 olur. Videosu olcumler.json'da da olan okuma sayılmaz. Okuma sırasını ve kanal doğrulamasını etkilemez.
-Gereksinim düzeltmesi (27.12.2026, data/gereksinim_duzeltme.json): geliştiricinin yazdığı ekran kartı gerçek ihtiyacı
-anlatmayan oyunun başlangıç çarpanı. Yayındaki "ek": {"gpu": x} alanına yazılır; k / kc / karma onun üstüne hesaplanır.
+Gereksinim düzeltmesi (27.12.2026, data/gereksinim_duzeltme.json): geliştiricinin yazdığı parçalar gerçek ihtiyacı
+anlatmayan oyunun ekran kartı çarpanı ("gpu") ve işlemci tavanı düzeltmesi ("tavan"; kc tavanı yalnız yükseltebilir).
+Yayındaki "ek" alanına yazılır (gereksinim_duzeltmeleri); k / kc / karma onun üstüne hesaplanır.
 """
 import datetime
 import json
@@ -124,6 +125,7 @@ HARITA_SINIR = (0.6, 1.6)
 CPU_YAKIN = 0.9              # ölçülen FPS işlemci tavanının bu oranını geçerse grup "cpu_sinirli"
 KILIT_YAKIN = 0.95           # ölçülen FPS oyunun FPS kilidinin (fpsKilidi) bu oranına ulaşırsa grup "kilit_sinirli"
 KC_SINIR = (1.0, 5.0)        # işlemci tavanı katsayısı (kc) sınırları; uygulama 1-10 arasını kabul eder
+TAVAN_SINIR = (0.2, 1.0)     # elle yazılan tavan düzeltmesi (data/gereksinim_duzeltme.json "tavan")
 ON_AGIRLIK_HARITA = 3        # haritalar.json'daki tahmini harita katsayısı = 3 cihazlık bilgi
 
 # --- FPS motoru (fps_motoru.dart ile aynı; 1080p, ölçekleme kapalı) -----------------------------
@@ -839,8 +841,10 @@ def surumleri_kur(gruplar, oyunlar, parcalar, elle, temeller=None, onceki=None):
 
 
 def gereksinim_duzeltmeleri(yol=GEREKSINIM_DUZELTME):
-    """{oyun id: {"gpu": çarpan}} (data/gereksinim_duzeltme.json). Yalnız 1'den büyük çarpan okunur: tahmini düşüren çarpan
-    yazılmaz. Sürüm ailesi (Minecraft) alamaz; onun "ek"i elle yazılan sürüm farkıdır."""
+    """{oyun id: yayındaki "ek"} (data/gereksinim_duzeltme.json). "gpu": ekran kartı FPS'inin çarpanı; "tavan" (TAVAN_SINIR):
+    işlemci tavanının çarpanı. Motorda ek.tum ikisini de çarptığı için ek.tum = tavan, ek.gpu = gpu / tavan yazılır: ekran
+    kartının verdiği FPS yalnız "gpu" kadar değişir, işlemci tavanı "tavan" kadar iner. Bir alanı geçersiz kayıt hiç okunmaz.
+    Sürüm ailesi (Minecraft) alamaz; onun "ek"i elle yazılan sürüm farkıdır."""
     try:
         with open(yol, encoding="utf-8") as f:
             oyunlar = json.load(f)["oyunlar"]
@@ -848,8 +852,14 @@ def gereksinim_duzeltmeleri(yol=GEREKSINIM_DUZELTME):
         return {}
     temeller = surum_temelleri()
     aile = {str(i) for i in (*temeller, *temeller.values())}
-    return {int(a): {"gpu": v["gpu"]} for a, v in oyunlar.items()
-            if a not in aile and type(v.get("gpu")) in (int, float) and v["gpu"] > 1}
+    sonuc = {}
+    for a, v in oyunlar.items():
+        gpu, tavan = v.get("gpu", 1), v.get("tavan", 1)
+        if (a in aile or not all(type(x) in (int, float) for x in (gpu, tavan)) or gpu <= 0
+                or not TAVAN_SINIR[0] <= tavan <= TAVAN_SINIR[1] or gpu == tavan == 1):
+            continue
+        sonuc[int(a)] = {"gpu": round(gpu / tavan, 4), "tum": tavan} if tavan != 1 else {"gpu": gpu}
+    return sonuc
 
 
 def surum_farklari(oyunlar, elle_oyunlar=None, carpanlar=None):

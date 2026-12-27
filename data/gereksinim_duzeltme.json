@@ -1,8 +1,10 @@
 {
- "_aciklama": "Geliştiricinin yazdığı ekran kartı gerçek ihtiyacı anlatmayan oyunların başlangıç çarpanı (\"gpu\": ekran kartı FPS'i bu katla başlar). SEMA 1 uyumludur: oyunlar.json'da mevcut \"ek\": {\"gpu\": x} alanına yazılır, eski uygulama sürümleri de okur. k / kc / karma bu çarpanın ÜSTÜNE hesaplanır; oyunun k'si olsa da çarpan kalkmaz. Hiçbir betik bu dosyaya yazmaz; yalnız elle değişir.",
+ "_aciklama": "Geliştiricinin yazdığı parçalar gerçek ihtiyacı anlatmayan oyunların başlangıç düzeltmesi. \"gpu\": ekran kartı FPS'i bu katla başlar. \"tavan\" (isteğe bağlı, 0,2-1 arası): yazılan işlemci çok eskiyse işlemci tavanı gerçeğin 2-3 katı çıkar ve bütün ayarlar o tavana çarpıp eşitlenir; tavan bu katla iner. SEMA 1 uyumludur: oyunlar.json'a mevcut \"ek\" alanıyla yazılır (ek.tum = tavan, ek.gpu = gpu / tavan; yani ekran kartı tarafı yalnız \"gpu\" kadar değişir), eski uygulama sürümleri de okur. k / kc / karma bu düzeltmenin ÜSTÜNE hesaplanır: oyunun k'si olsa da düzeltme kalkmaz, onaylı bir video düzeltilmiş tavanı aşarsa kc onu yine yükseltir. \"videolar\" ve \"not\" yalnız dayanaktır, hesaba girmez. Hiçbir betik bu dosyaya yazmaz; yalnız elle değişir.",
  "_kurallar": [
-  "Çarpan yalnız data/youtube/elle_okumalar.json'da en az iki bağımsız okuması (2 farklı kart, 2 farklı kanal) olan ve ham oranlarının (okunan FPS / katsayısız, çarpansız tahmin) geometrik ortalaması 2,2'den büyük oyuna yazılır.",
-  "Tahmini DÜŞÜREN çarpan (1'den küçük) yazılmaz; yazılırsa okunmaz.",
+  "1'den büyük \"gpu\" yalnız en az iki bağımsız okuması (2 farklı kart, 2 farklı video; elle_okumalar.json ya da onaylı kanaldan olcumler.json) olan ve ham oranlarının (okunan FPS / katsayısız, düzeltmesiz tahmin) geometrik ortalaması 2,2'den büyük oyuna yazılır.",
+  "1'den küçük \"gpu\" için en az üç test gerekir; bunlardan biri puanı 35'in altında bir kartta Düşük ayarda olmalı.",
+  "\"tavan\" için en az iki farklı işlemcide ve iki farklı videoda, kartı yeterli olduğu halde tavanın altında kalan test gerekir.",
+  "\"tavan\" 0,2-1 dışındaysa ya da bir alan sayı değilse kayıt hiç okunmaz.",
   "Minecraft sürümlerinin farkı burada değil data/elle_oyunlar.json \"ek\"te durur; o aileye çarpan yazılmaz."
  ],
  "oyunlar": {
@@ -11,6 +13,13 @@
   "108600": {"ad": "Project Zomboid", "gpu": 3.8},
   "3164500": {"ad": "Schedule I", "gpu": 4.5},
   "3527290": {"ad": "PEAK", "gpu": 2.3},
-  "-7": {"ad": "World of Warcraft", "gpu": 2.6}
+  "-7": {"ad": "World of Warcraft", "gpu": 2.6},
+  "570": {"ad": "Dota 2", "gpu": 0.43, "tavan": 0.6, "videolar": ["XrdYPS6WERg", "Yzg4ClRloUc"], "not": "RTX 3050 Laptop + i5-11400H Ultra 112 (eski tavan 223), RTX 4060 + i7-14700 Ultra 227 (eski tavan 411). Zayıf kartta Düşük şartı: GTX 1050 Laptop (XrdYPS6WERg)."},
+  "289070": {"ad": "Sid Meier's Civilization VI", "tavan": 0.5, "videolar": ["7AAAaT1sQkg", "wV-IBJk1XpA"], "not": "GTX 1060 + Ryzen 7 5800X Ultra 130 (eski tavan 327) ve GTX 1650 + Ryzen 5 3400G Ultra 119 FPS (eski tavan 206)."},
+  "49520": {"ad": "Borderlands 2", "tavan": 0.5, "videolar": ["J9cG2pic2gg", "tjiKgyxLUpY"], "not": "RTX 3060 + i5-11400 Ultra 200 (eski tavan 418) ve RTX 3060 Ti + i5-10400F Yüksek 183 FPS (eski tavan 355)."},
+  "304930": {"ad": "Unturned", "gpu": 0.65, "tavan": 0.35, "videolar": ["qzQdQ29oNNI", "gXk4RVC2ZdE", "3O1JXhHnQN4"], "not": "Zayıf kartta Düşük şartı: UHD 630 + i5-8400 Düşük 42 FPS. Okumalar elle_okumalar.json'a YAZILMAZ: oyun ölçümlü sayılınca minimum tabanı kalkıyor ve i5-3230M gibi eski işlemciler haksız yere Kaldırmaz'a düşüyor."},
+  "264710": {"ad": "Subnautica", "tavan": 0.45, "videolar": ["my6U5wxHql4", "bKjR000au4w"], "not": "Okumaları elle_okumalar.json'da: RTX 4060 + i5-14400F Yüksek 139 ve GTX 1650 + Ryzen 5 3400G Düşük 106 FPS, kartları yeterli olduğu halde eski tavanın altında."},
+  "255710": {"ad": "Cities: Skylines", "tavan": 0.35, "videolar": ["2DKRVJsfmA4", "VT_sCiOjIU8"], "not": "GTX 1660 Ti + i5-10400F Yüksek 67 (eski tavan 211) ve GTX 1060 + i7-7700 Ultra 53 FPS (eski tavan 154)."},
+  "1030300": {"ad": "Hollow Knight: Silksong", "gpu": 4.0, "videolar": ["MLX1MdbhMB0", "Vw7GOZb8zkk"], "not": "GTX 750 Ti 4GB Ultra 319 ve GT 710 Düşük 66 FPS; ikisi de olcumler.json'da."}
  }
 }

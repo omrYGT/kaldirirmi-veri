@@ -213,6 +213,34 @@ class ElleOkumaKaniti(unittest.TestCase):
         self.assertEqual(self.oku([oto], [self.ELLE]), [oto])
 
 
+class TavanDuzeltmesi(unittest.TestCase):
+    """27.12.2026'da düzeltilen 7 oyun (data/gereksinim_duzeltme.json): düzeltme tahmini indirir ama kimseyi haksız yere
+    "Kaldırmaz"a düşürmez. Bütün hat, düzeltmelerle ve onlarsız."""
+    OYUNLAR = (570, 289070, 49520, 304930, 264710, 255710, 1030300)
+
+    def test_minimumu_karsilayan_hicbir_sistem_28in_altina_inmez(self):
+        sys.path.insert(0, os.path.join(uygulama_verisi.KOK, "site"))
+        import fps_motoru as F
+        TK = topluluk_kalibrasyon
+        hepsi = TK.gereksinim_duzeltmeleri()
+        eski = {a: ek for a, ek in hepsi.items() if a not in self.OYUNLAR}
+        (once, g0, _), (sonra, g1, cpu) = (ElleOkumaHatti.hat(oku(TK.YT_OLCUMLER), oku(TK.ELLE_OKUMALAR), c) for c in (eski, hepsi))
+        islemciler = {c["puan"]: c for c in cpu.values()}.values()          # aynı puan aynı tahmin
+        inen, bakilan = [], 0
+        for a in self.OYUNLAR:
+            for ad, g in g1.items():
+                for c in islemciler:
+                    for ram in (8, 16):
+                        pc = F.pc_olustur(g, c, ram)
+                        if F.karsilar(pc, F._gereksinim(once[a].get("min"))):
+                            bakilan += 1
+                            f = F.tahmin(sonra[a], pc, "dusuk")[0]
+                            if f < 28 <= F.tahmin(once[a], F.pc_olustur(g0[ad], c, ram), "dusuk")[0]:
+                                inen.append((once[a]["ad"], ad, c["ad"], ram, f))
+        self.assertGreater(bakilan, 100000)
+        self.assertEqual(inen, [])
+
+
 class ElleOkumaHatti(unittest.TestCase):
     """Günlük işin hattı gerçek elle okumalarla (27.12.2026). Okunan oyunların otomatik ölçümleri çıkarılır: "önce" =
     ölçümsüz, çarpansız oyun; yarın gelecek bir otomatik ölçüm karşılaştırmayı bozmasın."""
@@ -257,9 +285,13 @@ class ElleOkumaHatti(unittest.TestCase):
         """Çarpan eski sürümlerin de okuduğu "ek"te; karma çarpanlı oyuna da yazılır (sürüm farkı olan "ek"e yazılmaz)"""
         oyunlar, carpanlar = self.sonra[0], topluluk_kalibrasyon.gereksinim_duzeltmeleri()
         self.assertTrue(carpanlar)
+        olculen = set()
         for a, ek in carpanlar.items():
             self.assertEqual(oyunlar[a]["ek"], ek, a)
-            self.assertIn("karma", oyunlar[a], a)
+            if "k" in oyunlar[a] or "kc" in oyunlar[a].get("kalibrasyon", {}):   # yalnız tavana dayanan testi olan oyunda k yok
+                olculen.add(a)
+            self.assertEqual("karma" in oyunlar[a], a in olculen, a)
+        self.assertGreater(len(olculen), 5)
         # Diğer oyunların "ek"i (yalnız Minecraft sürümleri) değişmez
         self.assertEqual({a: o["ek"] for a, o in oyunlar.items() if "ek" in o and a not in carpanlar},
                          {a: o["ek"] for a, o in self.once[0].items() if "ek" in o})
@@ -961,6 +993,7 @@ class YayinDosyalari(unittest.TestCase):
         self.assertEqual(by_id[413150].get("fpsKilidi"), 60)   # Stardew Valley
         self.assertEqual(by_id[391540].get("fpsKilidi"), 30)   # Undertale
         self.assertEqual(by_id[381210].get("fpsKilidi"), 120)  # Dead by Daylight
+        self.assertEqual(by_id[-6].get("fpsKilidi"), 240)      # Roblox: oyunun kendi menüsündeki en yüksek değer
         self.assertNotIn("fpsKilidi", by_id[730])              # Counter-Strike 2
         for o in self.oyunlar:
             if "fpsKilidi" in o:

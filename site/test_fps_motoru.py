@@ -618,6 +618,26 @@ class GtaLegacyKilidi(unittest.TestCase):
         self.assertGreater(en_cok[-self.LEGACY], self.KILIT, "kilit gerçekten kesiyor")
 
 
+class GereksinimDuzeltmesi(unittest.TestCase):
+    """data/gereksinim_duzeltme.json'daki oyunlar düzeltmeli ve düzeltmesiz: uygulama (Dart) ve site (Python) aynı FPS'i
+    verir. "tavan" yalnız işlemci sınırlı tahmini indirir (oranın kendisi: motor/test_topluluk_kalibrasyon.py)."""
+
+    def test_uygulama_ve_site_ayni(self):
+        duzeltme = TK.gereksinim_duzeltmeleri()
+        yayin, p = karmali_yayin()
+        oyunlar = []
+        for o in yayin:
+            if o["id"] in duzeltme:
+                duz = {a: v for a, v in o.items() if a != "ek"}
+                oyunlar += [{**duz, "ek": duzeltme[o["id"]]}, {**duz, "id": o["id"] * 1000 + 1}]
+        self.assertEqual(len(oyunlar), 2 * len(duzeltme))
+        gpu, cpu = ({x["ad"]: x for x in p[t]} for t in ("gpu", "cpu"))
+        d = durumlar()
+        sayi, farklar = karsilastir(dart_calistir(dart_hazir(), oyunlar, p, d), oyunlar, d, gpu, cpu)
+        print(f"\ngereksinim düzeltmesi: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
+        self.assertEqual(farklar[:10], [])
+
+
 class KalibreKayit(unittest.TestCase):
     """Kalibrasyon alanları elle doldurulmuş kayıtlar: Dart ile Python aynı FPS'i, aynı kaynağı ve aynı güveni verir.
     Geçerli "kalibrasyon" nesnesi (sözlük, k > 0, 1 <= kc <= 10) üst düzey k / guven'in yerine geçer; bozuksa

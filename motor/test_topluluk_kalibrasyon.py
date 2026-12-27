@@ -13,6 +13,7 @@ Kullanım:  python motor/test_topluluk_kalibrasyon.py
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -21,6 +22,8 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import topluluk_kalibrasyon as TK  # noqa: E402
+sys.path.insert(0, os.path.join(TK.KOK, "site"))
+import fps_motoru as F  # noqa: E402
 
 YAYIN = os.path.join(TK.KOK, "yayin")
 DAWNWALKER = 3751260
@@ -1073,8 +1076,9 @@ class ElleOkumaDosyasi(unittest.TestCase):
 
 
 class GereksinimDuzeltme(unittest.TestCase):
-    """data/gereksinim_duzeltme.json: gereksinimi yanıltıcı oyunun başlangıç çarpanı (yayındaki "ek": {"gpu": x}).
-    Kalibrasyondan önce de uygulanır; yayında zaten varsa üst üste binmez."""
+    """data/gereksinim_duzeltme.json: gereksinimi yanıltıcı oyunun başlangıç çarpanı ("gpu") ve işlemci tavanı düzeltmesi
+    ("tavan"); yayındaki "ek": {"gpu": gpu / tavan, "tum": tavan}. Kalibrasyondan önce de uygulanır; yayında zaten varsa
+    üst üste binmez."""
     REPO = 3241660
 
     def oku(self, oyunlar):
@@ -1084,10 +1088,33 @@ class GereksinimDuzeltme(unittest.TestCase):
                 json.dump({"_aciklama": "x", "oyunlar": oyunlar}, f)
             return TK.gereksinim_duzeltmeleri(yol)
 
-    def test_yalniz_yukselten_gecerli_carpan_okunur(self):
-        self.assertEqual(self.oku({"5": {"ad": "A", "gpu": 2.5}, "6": {"gpu": 0.8}, "7": {"gpu": 1}, "8": {"gpu": "3"},
-                                   "9": {"gpu": True}, "10": {}, "-7": {"gpu": 2.6}}), {5: {"gpu": 2.5}, -7: {"gpu": 2.6}})
+    def test_gecerli_carpan_ve_tavan_okunur(self):
+        self.assertEqual(self.oku({"5": {"ad": "A", "gpu": 2.5}, "6": {"gpu": 0.43, "tavan": 0.6}, "7": {"tavan": 0.5},
+                                   "-7": {"gpu": 2.6}, "11": {"gpu": 0.8}}),
+                         {5: {"gpu": 2.5}, 6: {"gpu": 0.7167, "tum": 0.6}, 7: {"gpu": 2.0, "tum": 0.5}, -7: {"gpu": 2.6},
+                          11: {"gpu": 0.8}})
         self.assertEqual(TK.gereksinim_duzeltmeleri(os.path.join("yok", "yok.json")), {})
+
+    def test_gecersiz_kayit_hic_okunmaz(self):
+        """Tavan 0,2-1 arası olmalı; bir alanı bozuk kaydın öteki alanı da uygulanmaz (yarım düzeltme olmasın)"""
+        self.assertEqual(self.oku({"1": {"gpu": 1}, "2": {"gpu": "3"}, "3": {"gpu": True}, "4": {}, "5": {"tavan": 1},
+                                   "6": {"tavan": 0.19}, "7": {"gpu": 2.0, "tavan": 1.2}, "8": {"gpu": 2.0, "tavan": "0.5"},
+                                   "9": {"gpu": 0}, "10": {"gpu": -2.0}, "12": {"gpu": None, "tavan": 0.5}}), {})
+
+    def test_tavan_yalniz_islemci_sinirli_tahmini_indirir(self):
+        """Ekran kartı sınırlı tahmin aynı kalır, işlemci sınırlı tahmin tam tavan oranında iner; iki Python motorunda da
+        (Dart: site/test_fps_motoru.py)"""
+        oyun = {"id": 1, "min": {"gpu": 10.0, "cpu": 20, "ram": 8.0}, "oner": {"gpu": 25.0, "cpu": 40, "ram": 8.0}}
+        ek = self.oku({"1": {"tavan": 0.4}})[1]
+        kart = {"puan": 20.0, "vram": 4}, {"puan": 100.0}          # kart 41 FPS, tavan 250 (düzeltilmiş 100)
+        islemci = {"puan": 300.0, "vram": 4}, {"puan": 60.0}       # kart 500'ün üstü, tavan 150
+        for (g, c), oran, sinir in ((kart, 1.0, "GPU"), (islemci, 0.4, "CPU")):
+            for ayar in TK.AYAR:
+                a, b = (TK.ham_tahmin(o, TK.pc_olustur(g, c, 16, None), ayar) for o in (oyun, {**oyun, "ek": ek}))
+                self.assertAlmostEqual(b[0], a[0] * oran, places=6, msg=(sinir, ayar))
+                self.assertEqual((a[1], b[1]), (sinir, sinir))
+                x, y = (F._ham(o, F.pc_olustur(g, c, 16), ayar, 1080)[0] for o in (oyun, {**oyun, "ek": ek}))
+                self.assertAlmostEqual(y, x * oran, places=6, msg=(sinir, ayar))
 
     def test_carpan_yayindakinin_yerine_yazilir(self):
         oyunlar = [{"id": 5}, {"id": 5, "ek": {"gpu": 2.5}}, {"id": 5, "ek": {"gpu": 9.0}}, {"id": 6, "ek": {"gpu": 0.9}},
@@ -1099,18 +1126,15 @@ class GereksinimDuzeltme(unittest.TestCase):
                          [{"gpu": 2.5}, {"gpu": 2.5}, {"gpu": 2.5}, {"gpu": 0.9}, None, {"gpu": 0.35}])
         self.assertNotIn("ek", oyunlar[0], "verilen liste değişmez")
 
-    def test_ilk_gun_ve_sonraki_gun_ayni_sonuc(self):
-        """İlk çalıştırmada yayındaki listede çarpan yok, sonrakinde var: katsayılar, kararlar ve karma aynı; ilk gün de
-        ölçümler "uç oran" diye atılmaz (çarpansız tahminin 6-8 katı)."""
-        self.enterContext(_sabit_youtube(
-            {**_youtube(self.REPO, "RX 6600", "AMD Ryzen 5 5600GT", "ultra", 377.0, "Z36NPE4xH-g", 36)},
-            {**_youtube(self.REPO, "GTX 1650", "Intel Core i5-14400F", "ultra", 226.0, "2tTdj6EbzpQ", 36)}))
-        carpan = TK.gereksinim_duzeltmeleri()[self.REPO]
-        oyunlar = [{a: v for a, v in o.items() if a != "ek"} if o["id"] == self.REPO else o for o in _yayin_oku("oyunlar.json")]
+    def iki_gun(self, oyun, *gruplar):
+        """Yayında çarpan yokken (ilk gün) ve varken (sonraki gün) calistir -> [katsayılar, kararlar] (ikisi aynı olmalı)"""
+        self.enterContext(_sabit_youtube(*gruplar))
+        carpan = TK.gereksinim_duzeltmeleri()[oyun]
+        oyunlar = [{a: v for a, v in o.items() if a != "ek"} if o["id"] == oyun else o for o in _yayin_oku("oyunlar.json")]
         sonuclar = []
         for ek in (None, carpan):
             with tempfile.TemporaryDirectory() as d:
-                yeni = [{**o, "ek": ek} if ek and o["id"] == self.REPO else o for o in oyunlar]
+                yeni = [{**o, "ek": ek} if ek and o["id"] == oyun else o for o in oyunlar]
                 for ad, veri in (("oyunlar.json", yeni), ("parcalar.json", _yayin_oku("parcalar.json"))):
                     with open(os.path.join(d, ad), "w", encoding="utf-8") as f:
                         json.dump(veri, f)
@@ -1119,24 +1143,62 @@ class GereksinimDuzeltme(unittest.TestCase):
                             kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"], karma_cikti=yol["karma"])
                 sonuclar.append([json.load(open(yol[a], encoding="utf-8")) for a in ("k", "karar", "karma", "cpu")])
         self.assertEqual(sonuclar[0], sonuclar[1])
-        k, karar = sonuclar[0][:2]
+        return sonuclar[0][:2]
+
+    def test_ilk_gun_ve_sonraki_gun_ayni_sonuc(self):
+        """İlk çalıştırmada yayındaki listede çarpan yok, sonrakinde var: katsayılar, kararlar ve karma aynı; ilk gün de
+        ölçümler "uç oran" diye atılmaz (çarpansız tahminin 6-8 katı)."""
+        k, karar = self.iki_gun(self.REPO, _youtube(self.REPO, "RX 6600", "AMD Ryzen 5 5600GT", "ultra", 377.0, "Z36NPE4xH-g", 36),
+                                _youtube(self.REPO, "GTX 1650", "Intel Core i5-14400F", "ultra", 226.0, "2tTdj6EbzpQ", 36))
         self.assertEqual(karar, {"Z36NPE4xH-g@36": "kc", "2tTdj6EbzpQ@36": "k"})
         self.assertTrue(0.8 < k[str(self.REPO)]["k"] < 1.3, k[str(self.REPO)])     # çarpandan kalan sapma
 
-    def test_dosyadaki_her_carpan_kurala_uyar(self):
-        """Çarpan yalnız en az 2 kart ve 2 kanaldan okunan ve ham oranlarının geometrik ortalaması 2,2'den büyük oyuna"""
+    def test_kalibrasyon_duzeltilmis_tavani_gorur(self):
+        """Dota 2, i7-14700: yazılan tavan 411 FPS, düzeltilmiş 247. RTX 4060'taki 227 FPS işlemci sınırlıdır ("cpu"):
+        ekran kartı katsayısını düşürmez; tavanın altındaki okuma k'ya girer. İlk gün de sonraki gün de."""
+        k, karar = self.iki_gun(570, _youtube(570, "RTX 4060", "Intel Core i7-14700", "ultra", 227.0, "Yzg4ClRloUc", 1),
+                                _youtube(570, "GTX 1050 Ti", "Intel Core i9-9900K", "ultra", 125.0, "Yzg4ClRloUc", 2))
+        self.assertEqual(karar, {"Yzg4ClRloUc@1": "cpu", "Yzg4ClRloUc@2": "k"})
+        self.assertNotIn("kc", k["570"])
+
+    def test_duzeltilmis_tavani_asan_video_kc_ile_yukseltir(self):
+        """Düzeltme son söz değil: onaylı video düzeltilmiş tavanı (247) aşarsa kc tavanı ölçülene kadar çıkarır"""
+        k, karar = self.iki_gun(570, _youtube(570, "RTX 4060", "Intel Core i7-14700", "ultra", 300.0, "Yzg4ClRloUc", 1))
+        self.assertIn(karar["Yzg4ClRloUc@1"], ("k", "kc"))
+        i7 = next(c["puan"] for c in _yayin_oku("parcalar.json")["cpu"] if c["ad"] == "Intel Core i7-14700")
+        self.assertAlmostEqual(k["570"]["kc"], 300 / (60 * i7 / 21 * 0.6), places=2)
+
+    def test_dosyadaki_her_kayit_kurala_uyar(self):
+        """Yükselten çarpan: en az 2 kart ve 2 videodan okunan (elle ya da onaylı otomatik), ham oranlarının geometrik ortalaması
+        2,2'den büyük oyuna. "tavan" ve düşüren çarpan: dayandığı en az iki video ve gerekçe dosyada yazılı."""
         carpanlar = TK.gereksinim_duzeltmeleri()
         with open(TK.GEREKSINIM_DUZELTME, encoding="utf-8") as f:
-            self.assertEqual({int(a) for a in json.load(f)["oyunlar"]}, set(carpanlar), "okunmayan kayıt var")
+            dosya = {int(a): v for a, v in json.load(f)["oyunlar"].items()}
+        self.assertEqual(set(dosya), set(carpanlar), "okunmayan kayıt var")
+        self.assertFalse(set(carpanlar) & (set(TK.surum_temelleri()) | set(TK.surum_temelleri().values())))
         with open(TK.ELLE_OKUMALAR, encoding="utf-8") as f:
             okumalar = json.load(f)
-        self.assertFalse(set(carpanlar) & (set(TK.surum_temelleri()) | set(TK.surum_temelleri().values())))
+        with open(TK.YT_OLCUMLER, encoding="utf-8") as f:
+            okumalar += [k for k in json.load(f) if k.get("cpu")]
         oranlar = TK.elle_ham_oranlar(okumalar, _yayin_oku("oyunlar.json"), _yayin_oku("parcalar.json"))
-        for a in carpanlar:
-            liste = [(k, y) for k, y in oranlar if k["oyun_id"] == a]
-            self.assertGreaterEqual(len({k["gpu"] for k, _ in liste}), 2, a)
-            self.assertGreaterEqual(len({k["kanal_adi"] for k, _ in liste}), 2, a)
-            self.assertGreater(math.exp(sum(y for _, y in liste) / len(liste)), 2.2, a)
+        for a, v in dosya.items():
+            if v.get("gpu", 1) > 1:
+                liste = [(k, y) for k, y in oranlar if k["oyun_id"] == a]
+                self.assertGreaterEqual(len({k["gpu"] for k, _ in liste}), 2, a)
+                self.assertGreaterEqual(len({k["video"] for k, _ in liste}), 2, a)
+                self.assertGreater(math.exp(sum(y for _, y in liste) / len(liste)), 2.2, a)
+            if "tavan" in v or v.get("gpu", 1) < 1:
+                self.assertGreaterEqual(len(set(v["videolar"])), 2, a)
+                self.assertTrue(all(re.fullmatch(r"[A-Za-z0-9_-]{11}", x) for x in v["videolar"]), a)
+                self.assertTrue(v["not"].strip(), a)
+
+    def test_duzeltilen_oyunlar(self):
+        """27.12.2026: 7 oyunun değerleri (yayındaki "ek" biçiminde)"""
+        c = TK.gereksinim_duzeltmeleri()
+        for a, gpu, tavan in ((570, 0.43, 0.6), (289070, 1, 0.5), (49520, 1, 0.5), (304930, 0.65, 0.35), (264710, 1, 0.45),
+                              (255710, 1, 0.35), (1030300, 4.0, 1)):
+            self.assertAlmostEqual(c[a]["gpu"] * c[a].get("tum", 1), gpu, places=3, msg=a)
+            self.assertEqual(c[a].get("tum", 1), tavan, a)
 
 
 class ElleOlcumSurumu(unittest.TestCase):

@@ -32,7 +32,7 @@ GitHub, 60 gün boyunca hiçbir değişiklik olmayan depolarda zamanlanmış iş
 
 ## Elle FPS okuması eklemek
 
-Tahmini gerçek testten uzak olan oyuna YouTube videosundan okuduğun değer `data/youtube/elle_okumalar.json`'a bir satır olarak eklenir (alanlar dosyadaki diğer satırlarla aynı; video başlığı, açıklaması ve yayın tarihi yazılmaz). Oyunun **en az iki farklı kart ve iki farklı kanaldan** okuması olmalı, yoksa o oyunun okumaları hiç kullanılmaz. Test 1080p olmalı; ölçekleme, kare üretme ve ışın izleme kapalı olmalı. **AVG kuralı:** ekranda AVG varsa AVG yazılır, yoksa aynı ayardaki okumaların aritmetik ortalaması. Okumalar tahmini **düşürüyorsa** bir şart daha var: Düşük ayarda ve puanı 35'in altında zayıf bir kartla (ör. UHD 630, Radeon 610M) en az bir okuma; güçlü kartla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor. Kart ve işlemci adı `yayin/parcalar.json`'daki adla birebir aynı yazılır. Aynı video `olcumler.json`'da da varsa elle okuma sayılmaz. Okumalar iki kart ve iki kanalla tahminin 2,2 katından fazlaysa geliştiricinin yazdığı ekran kartı yanıltıcıdır: oyuna `data/gereksinim_duzeltme.json`'da başlangıç çarpanı verilebilir (kurallar dosyanın başında). Yeni değerler bir sonraki günlük işten sonra yayına girer.
+Tahmini gerçek testten uzak olan oyuna YouTube videosundan okuduğun değer `data/youtube/elle_okumalar.json`'a bir satır olarak eklenir (alanlar dosyadaki diğer satırlarla aynı; video başlığı, açıklaması ve yayın tarihi yazılmaz). Oyunun **en az iki farklı kart ve iki farklı kanaldan** okuması olmalı, yoksa o oyunun okumaları hiç kullanılmaz. Test 1080p olmalı; ölçekleme, kare üretme ve ışın izleme kapalı olmalı. **AVG kuralı:** ekranda AVG varsa AVG yazılır, yoksa aynı ayardaki okumaların aritmetik ortalaması. Okumalar tahmini **düşürüyorsa** bir şart daha var: Düşük ayarda ve puanı 35'in altında zayıf bir kartla (ör. UHD 630, Radeon 610M) en az bir okuma; güçlü kartla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor. Kart ve işlemci adı `yayin/parcalar.json`'daki adla birebir aynı yazılır. Aynı video `olcumler.json`'da da varsa elle okuma sayılmaz. Okumalar iki kart ve iki kanalla tahminin 2,2 katından fazlaysa geliştiricinin yazdığı ekran kartı yanıltıcıdır: oyuna `data/gereksinim_duzeltme.json`'da başlangıç çarpanı (`gpu`) verilebilir. Yazılan işlemci çok eskiyse tahmin güçlü kartlarda bütün ayarlarda aynı ve gerçeğin 2-3 katı çıkar; o zaman aynı dosyaya `tavan` yazılır (kurallar dosyanın başında). Yeni değerler bir sonraki günlük işten sonra yayına girer.
 
 ## Klasörler
 
@@ -44,7 +44,7 @@ Tahmini gerçek testten uzak olan oyuna YouTube videosundan okuduğun değer `da
 | `data/amd_adlari.json` | AMD işlemcilerin Windows'ta görünen adları ("w/ Radeon 780M Graphics", "Eight-Core Processor"); uygulama işlemciyi bu adlarla tanır |
 | `data/cikis_duzeltme.json` | Elle doğrulanmış çıkış tarihleri; Steam'in tarihini ezer, günlük iş değiştirmez |
 | `data/youtube/elle_okumalar.json` | Elle okunan FPS testleri ("Elle FPS okuması eklemek"); günlük iş değiştirmez |
-| `data/gereksinim_duzeltme.json` | Gereksinimi yanıltıcı oyunların başlangıç çarpanı; günlük iş değiştirmez |
+| `data/gereksinim_duzeltme.json` | Gereksinimi yanıltıcı oyunların ekran kartı çarpanı ve işlemci tavanı düzeltmesi; günlük iş değiştirmez |
 | `data/rapor/eksik_parcalar.json` | Günlük işin raporu: tanınmayan parçalar ve okunamayan gereksinimler |
 | `arac/gunluk.py` | Günlük iş |
 | `arac/oyun_istegi.py`, `arac/parca_istegi.py` | Uygulamadan gelen oyun ve parça istekleri |
