@@ -1,0 +1,16 @@
+{
+ "_aciklama": "Geliştiricinin yazdığı ekran kartı gerçek ihtiyacı anlatmayan oyunların başlangıç çarpanı (\"gpu\": ekran kartı FPS'i bu katla başlar). SEMA 1 uyumludur: oyunlar.json'da mevcut \"ek\": {\"gpu\": x} alanına yazılır, eski uygulama sürümleri de okur. k / kc / karma bu çarpanın ÜSTÜNE hesaplanır; oyunun k'si olsa da çarpan kalkmaz. Hiçbir betik bu dosyaya yazmaz; yalnız elle değişir.",
+ "_kurallar": [
+  "Çarpan yalnız data/youtube/elle_okumalar.json'da en az iki bağımsız okuması (2 farklı kart, 2 farklı kanal) olan ve ham oranlarının (okunan FPS / katsayısız, çarpansız tahmin) geometrik ortalaması 2,2'den büyük oyuna yazılır.",
+  "Tahmini DÜŞÜREN çarpan (1'den küçük) yazılmaz; yazılırsa okunmaz.",
+  "Minecraft sürümlerinin farkı burada değil data/elle_oyunlar.json \"ek\"te durur; o aileye çarpan yazılmaz."
+ ],
+ "oyunlar": {
+  "3241660": {"ad": "R.E.P.O.", "gpu": 7.9},
+  "739630": {"ad": "Phasmophobia", "gpu": 4.8},
+  "108600": {"ad": "Project Zomboid", "gpu": 3.8},
+  "3164500": {"ad": "Schedule I", "gpu": 4.5},
+  "3527290": {"ad": "PEAK", "gpu": 2.3},
+  "-7": {"ad": "World of Warcraft", "gpu": 2.6}
+ }
+}

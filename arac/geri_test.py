@@ -30,6 +30,8 @@ k sınırları ve 06.12.2026 öncesi işlemci yakınlığı kuralı. Karar yaln�
 Karma model (motor/karma_model.py; uygulama 0.12.0+): kart düzeltmesi (fk) ve oyuna özel ayar çarpanları. Videolar KAT kata
 bölünür; her katın ölçümleri, o kattaki videolar hiç görülmeden yeniden öğrenilen katsayılarla tahmin edilir ("Bugünkü"
 sütunu da aynı katlarla). Oyun başına hatası data/guven_olcutleri.json "karma_hata" olur (karma.yuksek kararı).
+Elle okumalar (data/youtube/elle_okumalar.json) hiçbir tabloya, ölçüte ve karara katılmaz; rapordaki kendi bölümlerinde
+değerlendirilir (elle_raporu).
 Karar kuralı: en az EN_AZ_OLCUM ölçüm ve EN_AZ_OYUN oyun; medyan yüzde hata hem "yok" hem "video" modunda
 en az KABUL_PUAN puan düşmeli ve oyunlar yeniden örneklenerek (bootstrap) bulunan %95 aralığın üst ucu 0'ın
 altında olmalı.
@@ -201,6 +203,12 @@ def kalibrasyon_kaynagi(olcumler, haric=True, kanallar=None):
                 and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli")
                 and k.get("durum") in ("otomatik", "onayli")
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in TK.AYAR)]
+
+
+def elle_kaynagi(veri):
+    """Elle okumalardan üretimde kalibrasyona girenler (topluluk_kalibrasyon.elle_gruplari)"""
+    return TK.elle_gruplari(TK.elle_okumalar(veri.olcumler), list(veri.oyun.values()),
+                            {"gpu": list(veri.gpu.values()), "cpu": list(veri.cpu.values()), "eskiAdlar": veri.eski})
 
 
 def secim(veri, kontrol=False):
@@ -417,7 +425,8 @@ def karma_ogren(veri, kaynak):
 def karma_degerlendir(veri, secilen, kaynak):
     """Video bazında KAT kat: her katın ölçümleri o kattaki videolar olmadan öğrenilen katsayılarla. -> (bugünkü
     motorun satırları, karma modelin satırları), secilen ile aynı sırada. Karma yalnız yayında yazılacağı oyuna
-    (uygulama_verisi.karma_ekle: k ya da kc var, "ek" yok) uygulanır; fk'nin yerini motor belirler."""
+    (uygulama_verisi.karma_ekle: k ya da kc var, sürüm farkı yok) uygulanır; fk'nin yerini motor belirler."""
+    carpanlar = TK.gereksinim_duzeltmeleri()
     model = {}
     bugun, karma = [], []
     for s in secilen:
@@ -430,7 +439,8 @@ def karma_degerlendir(veri, secilen, kaynak):
         k = ks.get(a, veri.elle.get(str(a)))
         kc = kcs.get(a)
         o = kayit(surumler.get(a, s["o"]), k, kc)
-        ozel = m["oyun"].get(a) if (k is not None or kc is not None) and not o.get("ek") else None
+        surum_farki = o.get("ek") and a not in carpanlar
+        ozel = m["oyun"].get(a) if (k is not None or kc is not None) and not surum_farki else None
         for liste, oyun, fk in ((bugun, o, 1.0), (karma, {**o, "karma": ozel}, m["kart"].get(s["g"]["ad"], 1.0))):
             t, sinir = tahmin(oyun, F.pc_olustur({**s["g"], "fk": fk}, s["c"], float(s["ram"])), s["ayar"], s["coz"])
             liste.append({**s, "k": k, "kc": kc, "tahmin": t, "sinir": sinir, "hata": 100 * (t - s["fps"]) / s["fps"]})
@@ -463,6 +473,28 @@ def karma_raporu(bugun, karma):
     r += ["", f"%95 aralık (oyunlar yeniden örneklenerek): {'—' if not aralik else f'{aralik[0]:+.1f} … {aralik[1]:+.1f}'} · "
               f"**Karar: {kalibrasyon_karari(tb['n'], oyun_sayisi, tk['medyan'] - tb['medyan'], aralik)}** (medyan en az "
               f"{KABUL_PUAN} puan düşmeli, aralığın üst ucu 0'ın altında olmalı)"]
+    return r
+
+
+def elle_raporu(veri):
+    """Raporun "Elle okumalar" bölümü (okuma yoksa boş): diğer tablolara karışmayan okumalar, karma modelle, her biri
+    kendi videosunun katı dışarıdayken."""
+    secilen = []
+    for k in TK.elle_okumalar(veri.olcumler):
+        o, g, c = veri.oyun.get(k["oyun_id"]), veri.parca(veri.gpu, k["gpu"]), veri.parca(veri.cpu, k["cpu"])
+        if o and g and c:
+            secilen.append({"video": k["video"], "bas": k["bas"], "oyun_id": o["id"], "o": o, "g": g, "c": c, "ram": k["ram"],
+                            "ayar": k["ayar"], "coz": k["cozunurluk"], "fps": float(k["fps"])})
+    if not secilen:
+        return []
+    kaynak = kalibrasyon_kaynagi(veri.olcumler)
+    r = ["## Elle okumalar", "",
+         "data/youtube/elle_okumalar.json; yukarıdaki ve aşağıdaki tablolara, \"Güven: Yüksek\" ölçütlerine ve kararlara girmez. "
+         "İlk satırda okumalar kalibrasyona hiç katılmaz, ikincide her okuma kendi videosu olmadan tahmin edilir.", "",
+         "| | Ölçüm | Medyan %hata | Ortalama %hata | %20 içinde |", "|---|---|---|---|---|"]
+    for ad, kullanilan in (("Elle okumalar katılmadan, karma", kaynak), ("Elle okumalar, karma", kaynak + elle_kaynagi(veri))):
+        t = ozet(karma_degerlendir(veri, secilen, kullanilan)[1])
+        r.append(f"| {ad} | {t['n']} | {_y(t['medyan'])} | {_y(t['ort'])} | {_y(t['yirmi'])} |")
     return r
 
 
@@ -814,6 +846,7 @@ def rapor(veri, kontrol=False):
         r += [f"## {ad.capitalize()} ({m})", ""] + kirilim_tablosu(taban[m]) + [""]
 
     r += karma_raporu(*karma_degerlendir(veri, secilen, kaynak)) + [""]
+    r += elle_raporu(veri) + [""]
 
     r += ["## Ölçüm ölçüm", "", "| Video | Oyun | Kart | Çöz. | Ayar | Ölçüm | Tahmin (yok) | Hata | Tahmin (video) | k | Hata | Sınır |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]

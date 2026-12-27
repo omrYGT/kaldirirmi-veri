@@ -112,7 +112,8 @@ class KalibrasyonAyni(Ortak):
             with open(ayar, "w", encoding="utf-8") as f:
                 json.dump({"kalibrasyona_kat": True, "kanallar": kanallar}, f)
             gruplar = TK.youtube_gruplari(G.OLCUMLER, ayar)
-        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler, haric=False, kanallar=kanallar)
+        # Üretim: otomatik ölçümler + elle okumalar (geri test ikisini ayrı tutar)
+        kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler, haric=False, kanallar=kanallar) + G.elle_kaynagi(self.veri)
         self.assertEqual([(k["oyun_id"], k["gpu"], k["ayar"], k["fps"]) for k in kaynak],
                          [(g["oyun_id"], g["gpu"], g["ayar"], g["fps"]) for g in gruplar])
         parcalar = {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()),
@@ -386,7 +387,8 @@ class Karma(Ortak):
 
     def test_kendi_videosu_tahmini_etkilemez(self):
         """Bir videonun bütün ölçümleri 1,3 katına çıkarılınca o videonun iki tahmini de değişmez, hatası değişir"""
-        video = max({s["video"] for s in self.secilen}, key=lambda v: sum(s["video"] == v for s in self.secilen))
+        # Kalibrasyona giren videolardan, sabit sırayla: onaysız kanalın videosu seçilirse bozulacak ölçüm olmaz
+        video = max(sorted({k["video"] for k in self.kaynak}), key=lambda v: sum(s["video"] == v for s in self.secilen))
         kaynak = [{**k, "fps": k["fps"] * 1.3} if k["video"] == video else k for k in self.kaynak]
         self.assertNotEqual(kaynak, self.kaynak)
         parca = [s for s in self.secilen if s["video"] == video]
@@ -512,6 +514,27 @@ class Olcutler(unittest.TestCase):
     def test_gpu_sinifi(self):
         self.assertEqual([G.gpu_sinifi({"puan": p}) for p in (37, 99, 100, 199, 200, 450)],
                          ["giriş (puan <100)"] * 2 + ["orta (100-200)"] * 2 + ["üst (≥200)"] * 2)
+
+
+class ElleOkumalar(Ortak):
+    """data/youtube/elle_okumalar.json: geri testin var olan ölçütlerine karışmaz, ayrı satırda raporlanır."""
+
+    def test_kaynaga_secime_ve_olcutlere_karismaz(self):
+        elle = {k["video"] for k in TK.elle_okumalar(self.veri.olcumler)}
+        self.assertTrue(elle)
+        self.assertFalse(elle & {k["video"] for k in G.kalibrasyon_kaynagi(self.veri.olcumler)})
+        self.assertFalse(elle & {s["video"] for s in G.secim(self.veri)[0]})
+        olcutler = G.oyun_olcutleri(self.veri)
+        with mock.patch.object(TK, "elle_okumalar", lambda *a: []):
+            self.assertEqual(G.oyun_olcutleri(self.veri), olcutler)
+
+    def test_ayri_satir(self):
+        n = len(TK.elle_okumalar(self.veri.olcumler))
+        satirlar = G.elle_raporu(self.veri)
+        self.assertIn(f"| Elle okumalar, karma | {n} |", "\n".join(satirlar))
+        self.assertIn("\n".join(satirlar), rapor_metni())
+        with mock.patch.object(TK, "elle_okumalar", lambda *a: []):
+            self.assertEqual(G.elle_raporu(self.veri), [])
 
 
 class Rapor(Ortak):

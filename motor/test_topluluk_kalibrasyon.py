@@ -940,6 +940,205 @@ class Karma(unittest.TestCase):
                 self.assertEqual(TK.karma_oku(yol), bos, icerik)
 
 
+class ElleOkumalar(unittest.TestCase):
+    """data/youtube/elle_okumalar.json (27.12.2026): kanal doğrulaması yerine oyun başına en az 2 kart ve 2 kanal; tahmini
+    düşürecek oyunda ayrıca Düşük ayarda zayıf (35 puanın altı) kart okuması. Kural tutmazsa oyunun kararı "diger"."""
+    OYUNLAR = [{"id": i, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}} for i in (1, 2)]
+    PARCALAR = {"gpu": [{"ad": "GUCLU", "puan": 100.0}, {"ad": "ORTA", "puan": 60.0}, {"ad": "SINIR", "puan": 35.0},
+                        {"ad": "ZAYIF", "puan": 34.0}],
+                "cpu": [{"ad": "C", "puan": 900.0}]}            # tavan 900 FPS
+
+    def okuma(self, gpu, ayar, carpan, video, kanal, oyun=1, **ek):
+        """Katsayısız tahminin carpan katı okunan kayıt"""
+        g = next(x for x in self.PARCALAR["gpu"] if x["ad"] == gpu)
+        f = TK.gpu_tahmini(self.OYUNLAR[0], TK.pc_olustur(g, self.PARCALAR["cpu"][0], 16, None), ayar)[0]
+        return {"oyun_id": oyun, "gpu": gpu, "cpu": "C", "ram": 16, "cozunurluk": 1080, "ayar": ayar, "olcekleme": "kapali",
+                "fg": False, "rt": False, "fps": round(f * carpan, 1), "low1": None, "video": video, "bas": 5,
+                "kanal_adi": kanal, "durum": "onayli", "tarih": "2026-12-27", **ek}
+
+    def gruplar(self, elle, olcumler=(), oyunlar=None, kat=True):
+        """-> (kalibrasyona giden gruplar, elenenlerin kararları)"""
+        kararlar = {}
+        with tempfile.TemporaryDirectory() as d:
+            for ad, veri in (("olcumler", list(olcumler)), ("ayar", {"kalibrasyona_kat": kat}), ("elle_okumalar", elle)):
+                with open(os.path.join(d, ad + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(veri, f)
+            g = TK.youtube_gruplari(os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json"), kararlar,
+                                    oyunlar=oyunlar or self.OYUNLAR, parcalar=self.PARCALAR)
+        return g, kararlar
+
+    def videolar(self, elle, **k):
+        g, kararlar = self.gruplar(elle, **k)
+        return [x["video"] for x in g], kararlar
+
+    def test_iki_kart_iki_kanal_girer(self):
+        a = self.okuma("GUCLU", "ultra", 1.5, "a", "K1")
+        g, kararlar = self.gruplar([a, self.okuma("ORTA", "yuksek", 1.5, "b", "K2")])
+        self.assertEqual(g[0], {"oyun_id": 1, "gpu": "GUCLU", "gpu_watt": None, "cpu": "C", "ram": 16, "ayar": "ultra",
+                                "harita": "", "fps": a["fps"], "cihaz_sayisi": TK.YT_AGIRLIK, "kaynak": "youtube",
+                                "video": "a", "bas": 5})
+        self.assertEqual(([x["video"] for x in g], kararlar), (["a", "b"], {}))
+
+    def test_tek_karttan_ya_da_tek_kanaldan_okunan_oyun_kullanilmaz(self):
+        a = self.okuma("GUCLU", "ultra", 1.5, "a", "K1")
+        for ad, b in (("tek okuma", []), ("tek kanal", [self.okuma("ORTA", "yuksek", 1.5, "b", "K1")]),
+                      ("tek kart", [self.okuma("GUCLU", "yuksek", 1.5, "b", "K2")]),
+                      ("ikinci kart 1440p", [self.okuma("ORTA", "yuksek", 1.5, "b", "K2", cozunurluk=1440)]),
+                      ("ikinci kart tanınmıyor", [{**self.okuma("ORTA", "yuksek", 1.5, "b", "K2"), "gpu": "YOK"}]),
+                      ("ikinci kart başka oyunda", [self.okuma("ORTA", "yuksek", 1.5, "b", "K2", oyun=2)])):
+            with self.subTest(ad):
+                v, kararlar = self.videolar([a] + b)
+                self.assertEqual(v, [])
+                self.assertEqual(kararlar, {f"{x['video']}@5": "diger" for x in [a] + b})
+
+    def test_ayni_video_iki_kez_sayilmaz(self):
+        """Video olcumler.json'a da girdiyse (başka saniyeden bile olsa) yalnız oradaki ölçüm sayılır; elle okumanın
+        kararı yazılmaz (oradaki kaydın kararını ezmesin)."""
+        elle = [self.okuma("GUCLU", "ultra", 1.5, "a", "K1"), self.okuma("ORTA", "yuksek", 1.5, "b", "K2"),
+                self.okuma("ZAYIF", "dusuk", 1.5, "c", "K3")]
+        oto = {**elle[0], "kanal": TK.REFERANS_KANAL, "bas": 90, "fps": 111.0, "durum": "otomatik"}
+        g, kararlar = self.gruplar(elle, [oto])
+        self.assertEqual([(x["video"], x["bas"], x["fps"]) for x in g],
+                         [("a", 90, 111.0), ("b", 5, elle[1]["fps"]), ("c", 5, elle[2]["fps"])])
+        self.assertEqual(kararlar, {})
+        # Kalan okumalar tek kart / tek kanala düşerse oyunun elle okumaları kullanılmaz
+        v, kararlar = self.videolar(elle[:2], olcumler=[oto])
+        self.assertEqual((v, kararlar), (["a"], {"b@5": "diger"}))
+
+    def test_dusuren_oyunda_dusuk_ayarda_zayif_kart_gerekir(self):
+        elle = [self.okuma("GUCLU", "ultra", 0.5, "a", "K1"), self.okuma("ORTA", "yuksek", 0.7, "b", "K2")]
+        self.assertEqual(self.videolar(elle), ([], {"a@5": "diger", "b@5": "diger"}))
+        for ad, gpu, ayar, girer in (("zayıf kart Düşük", "ZAYIF", "dusuk", True), ("zayıf kart Orta", "ZAYIF", "orta", False),
+                                     ("35 puan zayıf sayılmaz", "SINIR", "dusuk", False)):
+            with self.subTest(ad):
+                v, _ = self.videolar(elle + [self.okuma(gpu, ayar, 0.8, "c", "K3")])
+                self.assertEqual(v, ["a", "b", "c"] if girer else [])
+
+    def test_yukselten_oyunda_zayif_kart_aranmaz(self):
+        """Oranların geometrik ortalaması 1'den büyükse (1,6 x 0,7) tek tek 1'in altında kalan okuma olsa da girer"""
+        v, _ = self.videolar([self.okuma("GUCLU", "ultra", 1.6, "a", "K1"), self.okuma("ORTA", "yuksek", 0.7, "b", "K2")])
+        self.assertEqual(v, ["a", "b"])
+
+    def test_dusurme_karari_carpansiz_tahmine_gore(self):
+        """Gereksinim çarpanı (x4) olan oyunda ölçülen, çarpanlı tahminin altında kalsa da oyun tahmini düşürmüyor"""
+        elle = [self.okuma("GUCLU", "ultra", 3.0, "a", "K1"), self.okuma("ORTA", "yuksek", 3.2, "b", "K2")]
+        with mock.patch.object(TK, "gereksinim_duzeltmeleri", lambda *a: {1: {"gpu": 4.0}}):
+            for ek in (None, {"gpu": 4.0}):         # ilk gün yayında çarpan yok, sonraki gün var
+                oyunlar = [{**self.OYUNLAR[0], **({"ek": ek} if ek else {})}]
+                self.assertEqual(self.videolar(elle, oyunlar=oyunlar), (["a", "b"], {}), ek)
+
+    def test_anahtar_kapaliyken_ya_da_dosya_yokken(self):
+        elle = [self.okuma("GUCLU", "ultra", 1.5, "a", "K1"), self.okuma("ORTA", "yuksek", 1.5, "b", "K2")]
+        self.assertEqual(self.videolar(elle, kat=False)[0], [])
+        self.assertEqual(TK.elle_okumalar([], os.path.join("yok", "yok.json")), [])
+
+
+class ElleOkumaDosyasi(unittest.TestCase):
+    """data/youtube/elle_okumalar.json'un kendisi ve gerçek veriyle etkisi"""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(TK.ELLE_OKUMALAR, encoding="utf-8") as f:
+            cls.okumalar = json.load(f)
+
+    def test_alanlar_ve_adlar(self):
+        p = _yayin_oku("parcalar.json")
+        gpu, cpu = ({x["ad"] for x in p[t]} for t in ("gpu", "cpu"))
+        oyunlar = {o["id"] for o in _yayin_oku("oyunlar.json")}
+        alanlar = {"oyun_id", "gpu", "cpu", "ram", "cozunurluk", "ayar", "olcekleme", "fg", "rt", "fps", "low1", "video", "bas",
+                   "kanal_adi", "durum", "tarih"}         # video başlığı, açıklaması ve yayın tarihi yazılmaz
+        for k in self.okumalar:
+            self.assertEqual(set(k), alanlar, k)
+            self.assertTrue(k["oyun_id"] in oyunlar and k["gpu"] in gpu and k["cpu"] in cpu, k)
+            self.assertRegex(k["video"], r"^[A-Za-z0-9_-]{11}$")
+            self.assertTrue(k["fps"] > 0 and k["ayar"] in TK.AYAR and k["kanal_adi"].strip(), k)
+        anahtarlar = [(k["video"], k["bas"]) for k in self.okumalar]
+        self.assertEqual(len(set(anahtarlar)), len(anahtarlar))
+
+    def test_diger_oyunlarin_k_ve_kc_si_degismez(self):
+        oyunlar, parcalar = TK.surum_farklari(_yayin_oku("oyunlar.json")), _yayin_oku("parcalar.json")
+        with open(TK.ELLE, encoding="utf-8") as f:
+            elle = json.load(f)
+
+        def hesapla():
+            g = TK.youtube_gruplari(oyunlar=oyunlar, parcalar=parcalar)
+            return TK.katsayilari_hesapla(g, TK.surumleri_kur(g, oyunlar, parcalar, elle), parcalar, elle, TK.harita_tablosu())
+        sonra = hesapla()
+        with mock.patch.object(TK, "elle_okumalar", lambda *a: []):
+            once = hesapla()
+        okunan = {str(k["oyun_id"]) for k in self.okumalar}
+        self.assertTrue(okunan & set(sonra))
+        self.assertEqual({a: v for a, v in sonra.items() if a not in okunan},
+                         {a: v for a, v in once.items() if a not in okunan})
+
+
+class GereksinimDuzeltme(unittest.TestCase):
+    """data/gereksinim_duzeltme.json: gereksinimi yanıltıcı oyunun başlangıç çarpanı (yayındaki "ek": {"gpu": x}).
+    Kalibrasyondan önce de uygulanır; yayında zaten varsa üst üste binmez."""
+    REPO = 3241660
+
+    def oku(self, oyunlar):
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, "g.json")
+            with open(yol, "w", encoding="utf-8") as f:
+                json.dump({"_aciklama": "x", "oyunlar": oyunlar}, f)
+            return TK.gereksinim_duzeltmeleri(yol)
+
+    def test_yalniz_yukselten_gecerli_carpan_okunur(self):
+        self.assertEqual(self.oku({"5": {"ad": "A", "gpu": 2.5}, "6": {"gpu": 0.8}, "7": {"gpu": 1}, "8": {"gpu": "3"},
+                                   "9": {"gpu": True}, "10": {}, "-7": {"gpu": 2.6}}), {5: {"gpu": 2.5}, -7: {"gpu": 2.6}})
+        self.assertEqual(TK.gereksinim_duzeltmeleri(os.path.join("yok", "yok.json")), {})
+
+    def test_carpan_yayindakinin_yerine_yazilir(self):
+        oyunlar = [{"id": 5}, {"id": 5, "ek": {"gpu": 2.5}}, {"id": 5, "ek": {"gpu": 9.0}}, {"id": 6, "ek": {"gpu": 0.9}},
+                   {"id": -4, "ek": {"gpu": 0.4, "tum": 5.0}}, {"id": -13, "ek": {"gpu": 0.2, "tum": 5.0}}]
+        aile = [{"appid": -4}, {"appid": -13, "temel": -4, "ek": {"gpu": 0.35}}]
+        # Sürümlü oyunda (Minecraft) elle yazılan fark geçerli: çarpan dosyası onu değiştiremez
+        sonuc = TK.surum_farklari(oyunlar, aile, {5: {"gpu": 2.5}, -13: {"gpu": 3.0}, -4: {"gpu": 3.0}})
+        self.assertEqual([o.get("ek") for o in sonuc],
+                         [{"gpu": 2.5}, {"gpu": 2.5}, {"gpu": 2.5}, {"gpu": 0.9}, None, {"gpu": 0.35}])
+        self.assertNotIn("ek", oyunlar[0], "verilen liste değişmez")
+
+    def test_ilk_gun_ve_sonraki_gun_ayni_sonuc(self):
+        """İlk çalıştırmada yayındaki listede çarpan yok, sonrakinde var: katsayılar, kararlar ve karma aynı; ilk gün de
+        ölçümler "uç oran" diye atılmaz (çarpansız tahminin 6-8 katı)."""
+        self.enterContext(_sabit_youtube(
+            {**_youtube(self.REPO, "RX 6600", "AMD Ryzen 5 5600GT", "ultra", 377.0, "Z36NPE4xH-g", 36)},
+            {**_youtube(self.REPO, "GTX 1650", "Intel Core i5-14400F", "ultra", 226.0, "2tTdj6EbzpQ", 36)}))
+        carpan = TK.gereksinim_duzeltmeleri()[self.REPO]
+        oyunlar = [{a: v for a, v in o.items() if a != "ek"} if o["id"] == self.REPO else o for o in _yayin_oku("oyunlar.json")]
+        sonuclar = []
+        for ek in (None, carpan):
+            with tempfile.TemporaryDirectory() as d:
+                yeni = [{**o, "ek": ek} if ek and o["id"] == self.REPO else o for o in oyunlar]
+                for ad, veri in (("oyunlar.json", yeni), ("parcalar.json", _yayin_oku("parcalar.json"))):
+                    with open(os.path.join(d, ad), "w", encoding="utf-8") as f:
+                        json.dump(veri, f)
+                yol = {a: os.path.join(d, a) for a in ("k", "cpu", "son", "kilit", "karar", "karma")}
+                TK.calistir(lambda: [], d, cikti=yol["k"], cpu_cikti=yol["cpu"], son_ozet=yol["son"],
+                            kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"], karma_cikti=yol["karma"])
+                sonuclar.append([json.load(open(yol[a], encoding="utf-8")) for a in ("k", "karar", "karma", "cpu")])
+        self.assertEqual(sonuclar[0], sonuclar[1])
+        k, karar = sonuclar[0][:2]
+        self.assertEqual(karar, {"Z36NPE4xH-g@36": "kc", "2tTdj6EbzpQ@36": "k"})
+        self.assertTrue(0.8 < k[str(self.REPO)]["k"] < 1.3, k[str(self.REPO)])     # çarpandan kalan sapma
+
+    def test_dosyadaki_her_carpan_kurala_uyar(self):
+        """Çarpan yalnız en az 2 kart ve 2 kanaldan okunan ve ham oranlarının geometrik ortalaması 2,2'den büyük oyuna"""
+        carpanlar = TK.gereksinim_duzeltmeleri()
+        with open(TK.GEREKSINIM_DUZELTME, encoding="utf-8") as f:
+            self.assertEqual({int(a) for a in json.load(f)["oyunlar"]}, set(carpanlar), "okunmayan kayıt var")
+        with open(TK.ELLE_OKUMALAR, encoding="utf-8") as f:
+            okumalar = json.load(f)
+        self.assertFalse(set(carpanlar) & (set(TK.surum_temelleri()) | set(TK.surum_temelleri().values())))
+        oranlar = TK.elle_ham_oranlar(okumalar, _yayin_oku("oyunlar.json"), _yayin_oku("parcalar.json"))
+        for a in carpanlar:
+            liste = [(k, y) for k, y in oranlar if k["oyun_id"] == a]
+            self.assertGreaterEqual(len({k["gpu"] for k, _ in liste}), 2, a)
+            self.assertGreaterEqual(len({k["kanal_adi"] for k, _ in liste}), 2, a)
+            self.assertGreater(math.exp(sum(y for _, y in liste) / len(liste)), 2.2, a)
+
+
 class ElleOlcumSurumu(unittest.TestCase):
     def test_gta5_elle_olcumu_legacy_nin(self):
         """Notebookcheck'in "GTA V 2015" ölçümü Enhanced'dan (4 Mart 2025) önceki oyunundur: 3240220'ye yazılmaz."""

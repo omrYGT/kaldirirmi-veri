@@ -76,6 +76,13 @@ olmaz. Bunların ikinci doğrulama yolu topluluktur: Günlük, Supabase "laptop_
 kart + ayar, 1080p, ölçeklemesiz; en az 2 cihazın ortancası) kanalın aynı oyun + kart + ayar seviyesindeki
 1080p ölçümleriyle çakışmaları sayar. Kural aynı. ayar.json'a sadece sonuç yazılır ("topluluk": {"cakisma", "oyun",
 "medyan_fark"}); topluluğun FPS değerleri depoya hiç yazılmaz.
+Elle okumalar (27.12.2026, data/youtube/elle_okumalar.json): elle eklenen YouTube ölçümleri. Kanal doğrulaması aranmaz;
+onun yerine oyunun en az 2 farklı kart VE 2 farklı kanaldan okuması olmalı (elle_gruplari). Tahmini düşürecek oyunda
+(ham oranların geometrik ortalaması 1'in altında) ayrıca Düşük ayarda, puanı 35'in altında bir kartla okuma gerekir: güçlü
+kart okumasıyla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor. Tutmayan oyunun okumaları "diger"
+olur. Videosu olcumler.json'da da olan okuma sayılmaz. Okuma sırasını ve kanal doğrulamasını etkilemez.
+Gereksinim düzeltmesi (27.12.2026, data/gereksinim_duzeltme.json): geliştiricinin yazdığı ekran kartı gerçek ihtiyacı
+anlatmayan oyunun başlangıç çarpanı. Yayındaki "ek": {"gpu": x} alanına yazılır; k / kc / karma onun üstüne hesaplanır.
 """
 import datetime
 import json
@@ -95,10 +102,14 @@ ELLE = os.path.join(KOK, "data", "oyun_katsayilari.json")
 HARITALAR = os.path.join(KOK, "data", "haritalar.json")
 YT_OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 YT_AYAR = os.path.join(KOK, "data", "youtube", "ayar.json")
+ELLE_OKUMALAR = os.path.join(KOK, "data", "youtube", "elle_okumalar.json")   # her zaman olcumler.json'un yanında aranır
+GEREKSINIM_DUZELTME = os.path.join(KOK, "data", "gereksinim_duzeltme.json")
 KARARLAR = os.path.join(KOK, "data", "kalibrasyon_kararlari.json")
 KARMA = os.path.join(KOK, "data", "karma_katsayilari.json")
 ELLE_OYUNLAR = os.path.join(KOK, "data", "elle_oyunlar.json")
 ELLE_KART, ELLE_AGIRLIK = "RTX 3050 Laptop 4GB", 2.0   # data/oyun_katsayilari.json bu kartla ölçüldü (karma eğitimi)
+ELLE_EN_AZ_KART, ELLE_EN_AZ_KANAL = 2, 2   # elle okunan oyun: en az bu kadar farklı kart ve kanal
+ELLE_ZAYIF_KART = 35.0                      # tahmini düşüren oyunda bu puanın altında bir kartla Düşük okuma gerekir
 YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
 EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
 MAKS_GRUP_AGIRLIK = 10       # tek bir anonim kullanıcı grubunun alabileceği en yüksek ağırlık
@@ -648,13 +659,90 @@ def cpu_ham_metni(k):
     return "açıklama alınamadı" if k.get("cpu_denendi") else "ham metin kayıtlı değil"
 
 
-def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu_taninmayan=None):
-    """data/youtube/olcumler.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
+def _kosullar_uygun(k):
+    """Onaylı ve uygulamanın tahminiyle aynı koşulda okunmuş (1080p, ölçekleme / FG / RT kapalı) YouTube ölçümü mü?
+    İşlemcisi ayrıca aranır."""
+    return bool(k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
+                and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli")
+                and k.get("durum") in ("otomatik", "onayli") and k.get("oyun_id") and k.get("gpu") and k.get("ayar") in AYAR)
+
+
+def _yt_grubu(k):
+    """YouTube ölçümü -> kalibrasyon_ozeti satırı biçiminde grup"""
+    return {"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"], "ram": k.get("ram") or 16,
+            "ayar": k["ayar"], "harita": "", "fps": k["fps"], "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube",
+            "video": k.get("video"), "bas": k.get("bas")}
+
+
+def elle_okumalar(olcumler, yol=ELLE_OKUMALAR):
+    """data/youtube/elle_okumalar.json; videosu olcumler.json'da da olan okuma atlanır (aynı test iki kez sayılmasın)."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            okumalar = json.load(f)
+    except (OSError, ValueError):
+        return []
+    otomatik = {k.get("video") for k in olcumler if isinstance(k, dict)}
+    return [k for k in okumalar if k.get("video") not in otomatik]
+
+
+def elle_ham_oranlar(okumalar, oyunlar, parcalar):
+    """[(okuma, ln(okunan FPS / katsayısız tahmin))]; koşulu uymayan, oyunu ya da parçası tanınmayan okuma girmez.
+    Gereksinim çarpanı katılmaz: çarpanlı tahminin altında kalan okuma, oyunun tahminini düşürüyor demek değildir."""
+    carpanlar = gereksinim_duzeltmeleri()
+    eski = parcalar.get("eskiAdlar") or {}
+    gpu, cpu = ({x["ad"]: x for x in parcalar.get(t, [])} for t in ("gpu", "cpu"))
+    oyun = {o["id"]: o for o in oyunlar}
+    sonuc = []
+    for k in okumalar:
+        o = oyun.get(k.get("oyun_id"))
+        g = gpu.get(eski.get(k.get("gpu"), k.get("gpu")))
+        c = cpu.get(eski.get(k.get("cpu"), k.get("cpu")))
+        if not (_kosullar_uygun(k) and o and g and c and (k.get("fps") or 0) > 0):
+            continue
+        if o["id"] in carpanlar:
+            o = {a: v for a, v in o.items() if a != "ek"}
+        tahmin = gpu_tahmini(o, pc_olustur(g, c, k.get("ram") or 16, None), k["ayar"])[0]
+        sonuc.append((k, math.log(k["fps"] / tahmin)))
+    return sonuc
+
+
+def elle_gruplari(okumalar, oyunlar, parcalar, kararlar=None):
+    """Elle okumalardan kalibrasyona girenler, _yt_grubu biçiminde (kural: modül açıklaması, "Elle okumalar"). Girmeyenin
+    kararı "diger" olur."""
+    eski = parcalar.get("eskiAdlar") or {}
+    zayif = {g["ad"] for g in parcalar.get("gpu", []) if g["puan"] < ELLE_ZAYIF_KART}
+    oyun, giren = {}, set()
+    for k, oran in elle_ham_oranlar(okumalar, oyunlar, parcalar):
+        oyun.setdefault(k["oyun_id"], []).append((k, eski.get(k["gpu"], k["gpu"]), oran))
+    for liste in oyun.values():
+        yeterli = (len({g for _, g, _ in liste}) >= ELLE_EN_AZ_KART
+                   and len({k.get("kanal_adi") for k, _, _ in liste} - {None, ""}) >= ELLE_EN_AZ_KANAL)
+        dusuren = sum(oran for _, _, oran in liste) < 0
+        if yeterli and (not dusuren or any(k["ayar"] == "dusuk" and g in zayif for k, g, _ in liste)):
+            giren |= {_karar_anahtari(k) for k, _, _ in liste}
+    gruplar = []
+    for k in okumalar:
+        if _karar_anahtari(k) in giren:
+            gruplar.append(_yt_grubu(k))
+        else:
+            _karar(kararlar, k, "diger")
+    return gruplar
+
+
+def _yayin_oku(ad):
+    with open(os.path.join(KOK, "yayin", ad), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu_taninmayan=None, oyunlar=None,
+                     parcalar=None):
+    """data/youtube/olcumler.json + yanındaki elle_okumalar.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
     Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
     kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler.
     kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "diger"; anahtar "video@bas").
     cpu_taninmayan: liste verilirse yalnız işlemcisi boş (tanınmamış) olduğu için elenen ölçümler eklenir
-    ({"video", "bas", "oyun_id", "cpu_ham", "cpu_denendi"}); günlük çıktıda uyarı olarak listelenir."""
+    ({"video", "bas", "oyun_id", "cpu_ham", "cpu_denendi"}); günlük çıktıda uyarı olarak listelenir.
+    oyunlar, parcalar: elle okumaların kuralı için (elle_gruplari); verilmezse yayin/ klasöründen okunur."""
     try:
         ayar = json.load(open(ayar_yol, encoding="utf-8"))
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
@@ -670,14 +758,9 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
             continue
         model_uygun = (k.get("kanal") not in KANAL_IZINLI_MODELLER
                        or k.get("model") in KANAL_IZINLI_MODELLER[k.get("kanal")])
-        cpu_disinda_uygun = (kat and k.get("kanal") in dogru and model_uygun and k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
-                and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli") and k.get("durum") in ("otomatik", "onayli")
-                and k.get("oyun_id") and k.get("gpu") and k.get("ayar") in AYAR)
+        cpu_disinda_uygun = kat and k.get("kanal") in dogru and model_uygun and _kosullar_uygun(k)
         if cpu_disinda_uygun and k.get("cpu"):
-            gruplar.append({"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"],
-                            "ram": k.get("ram") or 16, "ayar": k["ayar"], "harita": "", "fps": k["fps"],
-                            "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube",
-                            "video": k.get("video"), "bas": k.get("bas")})
+            gruplar.append(_yt_grubu(k))
         else:
             # Uygulamada kanıt olarak görünebilecek ama kalibrasyona hiç girmeyen ölçüm: nedeni (kanıtta gösterilir)
             neden = ("kanal" if kat and k.get("kanal") not in dogru else
@@ -686,7 +769,14 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
             if cpu_disinda_uygun and cpu_taninmayan is not None:
                 cpu_taninmayan.append({"video": k.get("video"), "bas": k.get("bas"), "oyun_id": k.get("oyun_id"),
                                        "cpu_ham": k.get("cpu_ham"), "cpu_denendi": k.get("cpu_denendi")})
-    return gruplar if kat else []
+    if not kat:
+        return []
+    okumalar = elle_okumalar(olcumler, os.path.join(os.path.dirname(olcum_yol), os.path.basename(ELLE_OKUMALAR)))
+    if okumalar:
+        oyunlar = surum_farklari(_yayin_oku("oyunlar.json")) if oyunlar is None else oyunlar
+        parcalar = _yayin_oku("parcalar.json") if parcalar is None else parcalar
+        gruplar += elle_gruplari(okumalar, oyunlar, parcalar, kararlar)
+    return gruplar
 
 
 GRUP_ALANLARI = ("oyun_id", "gpu", "gpu_watt", "cpu", "ram", "ayar", "harita", "fps", "cihaz_sayisi")
@@ -748,14 +838,31 @@ def surumleri_kur(gruplar, oyunlar, parcalar, elle, temeller=None, onceki=None):
     return sonuc
 
 
-def surum_farklari(oyunlar, elle_oyunlar=None):
+def gereksinim_duzeltmeleri(yol=GEREKSINIM_DUZELTME):
+    """{oyun id: {"gpu": çarpan}} (data/gereksinim_duzeltme.json). Yalnız 1'den büyük çarpan okunur: tahmini düşüren çarpan
+    yazılmaz. Sürüm ailesi (Minecraft) alamaz; onun "ek"i elle yazılan sürüm farkıdır."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            oyunlar = json.load(f)["oyunlar"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    temeller = surum_temelleri()
+    aile = {str(i) for i in (*temeller, *temeller.values())}
+    return {int(a): {"gpu": v["gpu"]} for a, v in oyunlar.items()
+            if a not in aile and type(v.get("gpu")) in (int, float) and v["gpu"] > 1}
+
+
+def surum_farklari(oyunlar, elle_oyunlar=None, carpanlar=None):
     """Sürüm satırlarında ve ana oyunlarında yayındaki "ek" yerine elle yazılan fark (ana oyunda genelde yok).
+    Gereksinimi düzeltilen oyunda (carpanlar; None: gereksinim_duzeltmeleri) "ek" o çarpandır: yayındaki listede henüz yoksa
+    eklenir, varsa üst üste binmez.
     Yayındaki "ek" ana oyunun k / kc'sini de içerir (temel_eki); hesap her gün yalnız farktan başlar, yoksa ana oyunun katsayısı üst üste binerdi. Verilen liste
     değişmez."""
     if elle_oyunlar is None:
         elle_oyunlar = _elle_oyunlar()
     aile = {i for e in elle_oyunlar if e.get("temel") is not None for i in (e["appid"], e["temel"])}
-    fark = {i: next((e.get("ek") for e in elle_oyunlar if e["appid"] == i), None) for i in aile}
+    fark = {**(gereksinim_duzeltmeleri() if carpanlar is None else carpanlar),
+            **{i: next((e.get("ek") for e in elle_oyunlar if e["appid"] == i), None) for i in aile}}
     return [{**{a: v for a, v in o.items() if a != "ek"}, **({"ek": fark[o["id"]]} if fark[o["id"]] else {})}
             if o["id"] in fark else o for o in oyunlar]
 
@@ -785,13 +892,13 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
             _yaz_degistiyse(son_ozet, {"_aciklama": "Supabase kalibrasyon_ozeti'nin son cevabı (en az 3 cihazlık toplu "
                                        "gruplar). Supabase'e ulaşılamayan günlerde kullanılır.",
                                        "degisti": gun, "gruplar": sade})
-    kararlar, cpu_taninmayan = {}, []
-    yt = youtube_gruplari(kararlar=kararlar, cpu_taninmayan=cpu_taninmayan)
-    gruplar = gruplar + yt
     with open(os.path.join(yayin_klasoru, "oyunlar.json"), encoding="utf-8") as f:
         oyunlar = surum_farklari(json.load(f))
     with open(os.path.join(yayin_klasoru, "parcalar.json"), encoding="utf-8") as f:
         parcalar = json.load(f)
+    kararlar, cpu_taninmayan = {}, []
+    yt = youtube_gruplari(kararlar=kararlar, cpu_taninmayan=cpu_taninmayan, oyunlar=oyunlar, parcalar=parcalar)
+    gruplar = gruplar + yt
     elle = json.load(open(ELLE, encoding="utf-8")) if os.path.exists(ELLE) else {}
     try:
         onceki_katsayilar = json.load(open(cikti, encoding="utf-8")) if os.path.exists(cikti) else {}

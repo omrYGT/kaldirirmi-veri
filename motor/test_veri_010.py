@@ -50,26 +50,28 @@ def olcum(**k):
 
 
 @contextlib.contextmanager
-def gunluk_hat(klasor, olcumler=None):
+def gunluk_hat(klasor, olcumler=None, elle=()):
     """Günlük işin sırası geçici klasörde: ölçümler -> topluluk_kalibrasyon.calistir -> (blok içinde)
     uygulama_verisi.main. Üretim, data/'daki son günlük güncellemenin katsayılarını değil bu ölçümlerden hesaplananları
     okur: YouTube işi yeni ölçüm kaydedip günlük güncelleme henüz çalışmamışken de ölçüm ile katsayı tutarlıdır.
-    olcumler: sabit örnek ölçümler; None ise data/youtube/olcumler.json (kullanıcı grupları son bilinenlerden)."""
+    olcumler: sabit örnek ölçümler (elle: yanlarındaki elle okumalar); None ise data/youtube/olcumler.json ve
+    elle_okumalar.json (kullanıcı grupları son bilinenlerden)."""
     TK = topluluk_kalibrasyon
     yol = {ad: os.path.join(klasor, "hat_" + ad + ".json")
-           for ad in ("olcumler", "ayar", "katsayi", "cpu", "kilit", "karar", "son", "karma")}
+           for ad in ("ayar", "katsayi", "cpu", "kilit", "karar", "son", "karma")}
     yamalar = []
     if olcumler is None:
         for ad, asil in (("katsayi", TK.CIKTI), ("son", TK.SON_OZET)):
             if os.path.exists(asil):
                 shutil.copyfile(asil, yol[ad])
     else:
-        for ad, veri in (("olcumler", olcumler), ("ayar", {"kalibrasyona_kat": True})):
+        yol["olcumler"], yol["elle"] = os.path.join(klasor, "olcumler.json"), os.path.join(klasor, "elle_okumalar.json")
+        for ad, veri in (("olcumler", olcumler), ("elle", list(elle)), ("ayar", {"kalibrasyona_kat": True})):
             with open(yol[ad], "w", encoding="utf-8") as f:
                 json.dump(veri, f)
         yamalar += [mock.patch.object(TK, "youtube_gruplari",
                                       functools.partial(TK.youtube_gruplari, yol["olcumler"], yol["ayar"])),
-                    mock.patch.object(kanit, "olcumleri_oku", lambda: olcumler)]
+                    mock.patch.object(kanit, "olcumleri_oku", functools.partial(kanit.olcumleri_oku, yol["olcumler"]))]
     yamalar += [mock.patch.object(TK, ad, functools.partial(getattr(TK, ad), yol["katsayi"]))
                 for ad in ("katsayilar", "tavanli_kalibrasyonlar", "guven_bilgisi", "harita_katsayilari")]
     yamalar.append(mock.patch.object(TK, "kararlari_oku", functools.partial(TK.kararlari_oku, yol["karar"])))
@@ -175,6 +177,116 @@ class Kanit(unittest.TestCase):
         self.assertEqual(d, {"a": None, "b": None, "c": "cpu", "d": "kanal", "e": "diger", "f": None})
         self.assertNotIn("dis", json.dumps(kanit.kanitlar(liste)))          # kararsız: eski biçim
         self.assertEqual([kanit.dis_kodu(x) for x in (None, "k", "kc", "coz", "x")], [None, None, None, "coz", "diger"])
+
+
+class ElleOkumaKaniti(unittest.TestCase):
+    """data/youtube/elle_okumalar.json kayıtları da kanıt olarak görünür (kanal adı, kart, ayar, video)."""
+    ELLE = {"video": "elle1", "bas": 36, "oyun_id": 100, "gpu": "GTX 1650", "cpu": "Intel Core i5-14400F", "ram": 32,
+            "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali", "fg": False, "rt": False, "fps": 204.6, "low1": None,
+            "durum": "onayli", "tarih": "2026-12-27", "kanal_adi": "Panda Benchmarks"}
+
+    def oku(self, olcumler, elle):
+        with tempfile.TemporaryDirectory() as d:
+            for ad, veri in (("olcumler", olcumler), ("elle_okumalar", elle)):
+                with open(os.path.join(d, ad + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(veri, f)
+            return kanit.olcumleri_oku(os.path.join(d, "olcumler.json"))
+
+    def test_kanitta_gorunur(self):
+        d = kanit.kanitlar(self.oku([olcum(oyun_id=5)], [self.ELLE]), {"elle1@36": "k", "vid1@30": "k"})
+        self.assertEqual(d[100], [{"v": "elle1", "t": 36, "kanal": "Panda Benchmarks", "gpu": "GTX 1650",
+                                   "cpu": "Intel Core i5-14400F", "coz": 1080, "ayar": "ultra", "fps": 205}])
+        self.assertIn(5, d)
+
+    def test_kullanilmayan_okuma_isaretlenir(self):
+        d = kanit.kanitlar(self.oku([], [self.ELLE]), {"elle1@36": "diger"})
+        self.assertEqual(d[100][0]["dis"], "diger")
+
+    def test_kalibrasyon_henuz_karar_vermediyse_gosterilmez(self):
+        """Yeni eklenen okuma, ilk günlük işe kadar (oyun isteği işi listeyi daha önce de yazar) güven sayısında yok:
+        katılmış gibi gösterilirse sayılar çelişir ve liste hiç yazılmaz."""
+        self.assertNotIn(100, kanit.kanitlar(self.oku([], [self.ELLE]), {"baska@1": "k"}))
+        self.assertNotIn(100, kanit.kanitlar(self.oku([], [self.ELLE]), {}))
+
+    def test_ayni_video_bir_kez(self):
+        oto = olcum(video="elle1", bas=90)
+        self.assertEqual(self.oku([oto], [self.ELLE]), [oto])
+
+
+class ElleOkumaHatti(unittest.TestCase):
+    """Günlük işin hattı gerçek elle okumalarla (27.12.2026). Okunan oyunların otomatik ölçümleri çıkarılır: "önce" =
+    ölçümsüz, çarpansız oyun; yarın gelecek bir otomatik ölçüm karşılaştırmayı bozmasın."""
+    # Okumaları tahminin üstünde olan 22 oyun: hiçbir kartta ve ayarda tahmin düşmemeli
+    YUKSELEN = (3241660, 739630, 108600, 3164500, 548430, 3405690, 4080220, 1599340, -9, 2073620, 3527290, -7, 236390, 1172620,
+                1966720, 275850, 632360, 601150, 1407200, 379720, 304390, 1167630)
+    KARTLAR = ("UHD 620", "UHD 630", "Radeon 610M", "GT 1030", "GTX 1050 Ti")
+
+    @classmethod
+    def setUpClass(cls):
+        TK = topluluk_kalibrasyon
+        cls.okumalar = oku(TK.ELLE_OKUMALAR)
+        okunan = {k["oyun_id"] for k in cls.okumalar}
+        olcumler = [k for k in oku(TK.YT_OLCUMLER) if k.get("oyun_id") not in okunan
+                    and k.get("video") not in {x["video"] for x in cls.okumalar}]
+        cls.once = cls.hat(olcumler, [], {})
+        cls.sonra = cls.hat(olcumler, cls.okumalar, TK.gereksinim_duzeltmeleri())
+
+    @staticmethod
+    def hat(olcumler, elle, carpanlar):
+        """-> ({id: oyun}, {ad: kart}, {ad: işlemci}): iki kez üretilir, ikincisi birinciyle aynı olmalı"""
+        TK, cikti = topluluk_kalibrasyon, []
+        with mock.patch.object(TK, "gereksinim_duzeltmeleri", lambda *a: carpanlar), contextlib.redirect_stdout(io.StringIO()):
+            for _ in range(2):
+                with tempfile.TemporaryDirectory() as d, gunluk_hat(d, olcumler, elle):
+                    uygulama_verisi.main(d)
+                    oyunlar = oku(os.path.join(d, "oyunlar.json"))
+                    parca_uret.yaz(d, no_yol=os.path.join(d, "no.json"))
+                    p = oku(os.path.join(d, "parcalar.json"))
+                cikti.append(oyunlar)
+        assert cikti[0] == cikti[1]
+        return {o["id"]: o for o in oyunlar}, {g["ad"]: g for g in p["gpu"]}, {c["ad"]: c for c in p["cpu"]}
+
+    def test_okumalar_kanitta_ve_guven_sayisinda(self):
+        oyunlar = self.sonra[0]
+        self.assertEqual(uygulama_verisi.guven_kanit_tutarsizliklari(oyunlar.values()), [])
+        for k in self.okumalar:
+            x = next(x for x in tam_kanit(oyunlar[k["oyun_id"]]) if (x["v"], x["t"]) == (k["video"], k["bas"]))
+            self.assertEqual((x["kanal"], x["gpu"], x["ayar"]), (k["kanal_adi"], k["gpu"], k["ayar"]))
+
+    def test_carpan_ek_alaninda_ve_karma_yazilir(self):
+        """Çarpan eski sürümlerin de okuduğu "ek"te; karma çarpanlı oyuna da yazılır (sürüm farkı olan "ek"e yazılmaz)"""
+        oyunlar, carpanlar = self.sonra[0], topluluk_kalibrasyon.gereksinim_duzeltmeleri()
+        self.assertTrue(carpanlar)
+        for a, ek in carpanlar.items():
+            self.assertEqual(oyunlar[a]["ek"], ek, a)
+            self.assertIn("karma", oyunlar[a], a)
+        # Diğer oyunların "ek"i (yalnız Minecraft sürümleri) değişmez
+        self.assertEqual({a: o["ek"] for a, o in oyunlar.items() if "ek" in o and a not in carpanlar},
+                         {a: o["ek"] for a, o in self.once[0].items() if "ek" in o})
+
+    def test_yukselen_oyunlarda_hicbir_tahmin_dusmez(self):
+        """Eski sürümler (karma, fk ve kalibrasyon nesnesini okumaz) ve yeni sürüm"""
+        sys.path.insert(0, os.path.join(uygulama_verisi.KOK, "site"))
+        import fps_motoru as F
+        kartlar = list(dict.fromkeys(self.KARTLAR + tuple(k["gpu"] for k in self.okumalar)))
+        dusen, sayi = [], 0
+        for eski in (False, True):
+            atla = ("karma", "kalibrasyon") if eski else ()
+            for a in self.YUKSELEN:
+                once, sonra = ({x: v for x, v in y[0][a].items() if x not in atla} for y in (self.once, self.sonra))
+                self.assertGreater(len([k for k in self.okumalar if k["oyun_id"] == a]), 1, a)
+                for kart in kartlar:
+                    for islemci in ("Intel Core i5-8250U", "Intel Core i5-10400F", "AMD Ryzen 7 7800X3D"):
+                        for ram in (8, 16):
+                            pc = [F.pc_olustur({**y[1][kart], **({"fk": 1.0} if eski else {})}, y[2][islemci], ram)
+                                  for y in (self.once, self.sonra)]
+                            for ayar in F.AYAR_SIRA:
+                                e, s = F.tahmin(once, pc[0], ayar)[0], F.tahmin(sonra, pc[1], ayar)[0]
+                                sayi += 1
+                                if s < e:
+                                    dusen.append((once["ad"], kart, islemci, ram, ayar, e, s))
+        self.assertGreater(sayi, 10000)
+        self.assertEqual(dusen, [])
 
 
 class GuvenKanitTutarliligi(unittest.TestCase):
@@ -766,13 +878,18 @@ class YayinDosyalari(unittest.TestCase):
         # Sürüm satırlarının "ek"i ana oyunun k / kc'sini de içerir (temel_katsayilari): ana oyun ölçüldükçe değişir
         temelli = {i for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
                    if o.get("temel") is not None for i in (o["appid"], o["temel"])}
+        # Gereksinim çarpanı (data/gereksinim_duzeltme.json) yayına ertesi günlük işte girer
+        carpanlar = topluluk_kalibrasyon.gereksinim_duzeltmeleri()
+        for o in self.oyunlar:
+            if o["id"] not in temelli:
+                self.assertEqual(o.get("ek"), carpanlar.get(o["id"]), o["ad"])
 
         # Ölçümden gelen alanlar da her yeni ölçümde değişir: yayındakiyle değil, aşağıda hesaplanan katsayıyla karşılaştırılır
         olcumden = {"k", "guven", "kalibrasyon"}
 
         def sade(o):
             return {k: v for k, v in o.items()
-                    if k not in YENI_ALANLAR | olcumden and not (k == "ek" and o["id"] in temelli)}
+                    if k not in YENI_ALANLAR | olcumden and not (k == "ek" and (o["id"] in temelli or o["id"] in carpanlar))}
         for o in self.oyunlar:
             if o["id"] in eski:
                 self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])
@@ -889,6 +1006,9 @@ class KarmaAlani(unittest.TestCase):
         self.assertIsNone(self.ekle({}))                                           # ölçümsüz
         self.assertIsNone(self.ekle({"kalibrasyon": {"kanit": []}}))               # yalnız test listesi
         self.assertIsNone(self.ekle({"k": 1.1, "guven": self.G5, "ek": {"tum": 1.4}}))
+        with mock.patch.object(topluluk_kalibrasyon, "gereksinim_duzeltmeleri", lambda *a: {1: {"gpu": 4.0}}):
+            # "ek" sürüm farkı değil gereksinim çarpanı: k ve karma onun üstüne öğrenildi
+            self.assertEqual(self.ekle({"k": 1.1, "guven": self.G5, "ek": {"gpu": 4.0}}), {**self.M, "yuksek": True})
         self.assertIsNone(self.ekle({"k": 1.1, "guven": self.G5}, karma={}))       # karma öğrenilmemiş
 
     def test_yuksek_kurali(self):
@@ -946,7 +1066,8 @@ class KarmaGunluk(unittest.TestCase):
         self.assertGreater(len(karmali), 100)
         for i, o in oyunlar.items():
             kalibre = "k" in o or "kc" in (o.get("kalibrasyon") or {})
-            bekle = kalibre and "ek" not in o and str(i) in self.karma["oyun"]
+            surum_farki = "ek" in o and i not in topluluk_kalibrasyon.gereksinim_duzeltmeleri()
+            bekle = kalibre and not surum_farki and str(i) in self.karma["oyun"]
             self.assertEqual("karma" in o, bekle, o["ad"])
             if bekle:
                 self.assertEqual({a: o["karma"][a] for a in ("k", "ayar")}, self.karma["oyun"][str(i)], o["ad"])

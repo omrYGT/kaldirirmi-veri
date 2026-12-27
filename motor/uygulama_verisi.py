@@ -307,12 +307,14 @@ def temel_katsayilari(out, temeller):
 
 def karma_ekle(out, karma, olcutler):
     """25.12.2026+: isteğe bağlı "karma": {"k", "ayar", "yuksek"} (motor/karma_model.py; data/karma_katsayilari.json
-    "oyun"). Yalnız k'si ya da kc'si olan ve sürüm farkı ("ek") olmayan oyuna. Eski sürümler okumaz: k, kc, guven ve
-    aralik aynen kalır. "yuksek": bugünkü kural, karma modelin geri test hatasıyla."""
+    "oyun"). Yalnız k'si ya da kc'si olan ve sürüm farkı ("ek") olmayan oyuna; gereksinim çarpanı (data/gereksinim_duzeltme.json,
+    aynı alan) engel değildir. Eski sürümler okumaz: k, kc, guven ve aralik aynen kalır. "yuksek": bugünkü kural, karma
+    modelin geri test hatasıyla."""
+    carpanlar = topluluk_kalibrasyon.gereksinim_duzeltmeleri()
     for o in out:
         kal = o.get('kalibrasyon') or {}
         m = karma.get(str(o['id']))
-        if not m or o.get('ek') or not ('k' in o or 'kc' in kal):
+        if not m or (o.get('ek') and o['id'] not in carpanlar) or not ('k' in o or 'kc' in kal):
             continue
         gv = kal.get('guven') or o.get('guven') or {}
         o['karma'] = {'k': m['k'], 'ayar': dict(m['ayar']),
@@ -363,6 +365,7 @@ def main(cikti=None):
     kapak_duzelt_adresleri = kapak_duzelt.adresler()
     olc_yol = os.path.join(KOK, 'data', 'olcekleme', 'destek.json')
     olc_destek = json.load(open(olc_yol, encoding='utf-8')) if os.path.exists(olc_yol) else {}
+    carpanlar = topluluk_kalibrasyon.gereksinim_duzeltmeleri()
     # 0.10.0+: YouTube ölçümlerinden kanıt listesi ve %1 low oranı, Steam inceleme oranı ve oyun modları
     yt_olcumler = kanit.olcumleri_oku()
     # Kalibrasyonda kullanılmayan kanıtlar "dis" (neden) ile işaretlenir (data/kalibrasyon_kararlari.json)
@@ -433,6 +436,8 @@ def main(cikti=None):
             out[-1]['k'] = katsayi[str(g['appid'])]
         if g.get('ek'):   # elle eklenen sürüm farkı katsayısı (tahmin; ölçüm değil): {"gpu": x, "tum": y}
             out[-1]['ek'] = g['ek']
+        elif g['appid'] in carpanlar:   # yanıltıcı gereksinim: k / kc bu çarpanın üstüne hesaplandı
+            out[-1]['ek'] = carpanlar[g['appid']]
         if g.get('temel') is not None:   # sürüm satırı: ana oyunun katsayıları "ek"e eklenir (temel_katsayilari)
             temeller[g['appid']] = g['temel']
         if g.get('not'):  # oyun sayfasında gösterilecek bilgi notu

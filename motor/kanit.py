@@ -1,7 +1,8 @@
 """
 Kaldırır mı? – YouTube ölçümlerinden oyun başına "kanıt" listesi, FPS aralığı ve %1 low oranı (0.10.0+)
 
-Girdi: data/youtube/olcumler.json (arac/youtube_fps.py üretir)
+Girdi: data/youtube/olcumler.json (arac/youtube_fps.py üretir) ve yanındaki elle_okumalar.json (elle yazılır; kanalın adı
+"kanal_adi" alanında)
 Kullanan: motor/uygulama_verisi.py, yayin/oyunlar.json'a isteğe bağlı alanlar ekler:
   "kanit":   [{"v": video, "t": bölüm başı (sn), "kanal": "zWORMz Gaming", "gpu", "cpu", "coz", "ayar",
                "fps", "low1", ["dis"]}]   en yeniden eskiye, oyun başına en fazla 12
@@ -25,6 +26,7 @@ OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
 GUVEN_OLCUTLERI = os.path.join(KOK, "data", "guven_olcutleri.json")   # arac/geri_test.py olcutleri_yaz
 sys.path.insert(0, os.path.join(KOK, "arac"))
 from youtube_fps import KANALLAR  # noqa: E402  (kanal kimliği -> görünen ad)
+import topluluk_kalibrasyon  # noqa: E402  (elle okumalar)
 
 ONAYLI = ("otomatik", "onayli")
 EN_FAZLA_KANIT = 12
@@ -35,12 +37,17 @@ LOW_EN_AZ_OLCUM = 3        # oyunun kendi ortancası için gereken ölçüm say�
 
 
 def olcumleri_oku(yol=OLCUMLER):
+    """olcumler.json + yanındaki elle_okumalar.json ("elle": True ile işaretli; aynı video iki kez girmez)"""
     try:
         with open(yol, encoding="utf-8") as f:
             veri = json.load(f)
-        return veri if isinstance(veri, list) else []
     except (OSError, ValueError):
         return []
+    if not isinstance(veri, list):
+        return []
+    elle = topluluk_kalibrasyon.elle_okumalar(
+        veri, os.path.join(os.path.dirname(yol), os.path.basename(topluluk_kalibrasyon.ELLE_OKUMALAR)))
+    return veri + [{**k, "elle": True} for k in elle]
 
 
 def _sayi(x):
@@ -77,11 +84,14 @@ def kanitlar(olcumler, kararlar=None):
     Kalibrasyona giren (karar "k" / "kc") her ölçüm listede kalır: güven sayısı (guven.youtube) tam bunları sayar,
     liste onunla çelişmemeli. Girmeyenlerden aynı kart + çözünürlük + ayar için yalnız en yeni ölçüm gösterilir;
     aynı anahtarda kalibrasyona giren bir ölçüm varsa girmeyen hiç gösterilmez (onun yerini alamaz).
-    12'yi aşarsa önce kalibrasyona girenler alınır."""
+    12'yi aşarsa önce kalibrasyona girenler alınır.
+    Elle okuma, kalibrasyon kararını verene kadar gösterilmez: güven sayısında henüz yok, liste onunla çelişirdi."""
     kararlar = kararlar or {}
     giren, secilen = [], {}   # secilen: (appid, gpu, coz, ayar) -> girmeyen ölçüm
     for k in olcumler:
         if not (_onayli(k) and _yerli(k) and k.get("gpu") and k.get("video")):
+            continue
+        if k.get("elle") and not _karar(kararlar, k):
             continue
         if kararlar and not dis_kodu(_karar(kararlar, k)):
             giren.append(k)
@@ -107,7 +117,7 @@ def kanitlar(olcumler, kararlar=None):
         kayitlar = []
         for k in liste:
             kayit = {"v": k["video"], "t": int(k.get("bas") or 0),
-                     "kanal": KANALLAR.get(k.get("kanal"), k.get("kanal") or ""), "gpu": k["gpu"]}
+                     "kanal": KANALLAR.get(k.get("kanal"), k.get("kanal") or k.get("kanal_adi") or ""), "gpu": k["gpu"]}
             if k.get("cpu"):
                 kayit["cpu"] = k["cpu"]
             if k.get("cozunurluk"):
