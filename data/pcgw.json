@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 25,
   "tarih": "2026-12-27"
  },
  "oyunlar": {
@@ -363,6 +363,11 @@
    "motor": "MAX-FX",
    "sayfa": "Alan Wake",
    "tarih": "2026-12-07"
+  },
+  "1088090": {
+   "bulundu": true,
+   "sayfa": "Day of Dragons",
+   "tarih": "2026-12-27"
   },
   "1088850": {
    "bulundu": true,
@@ -1751,6 +1756,10 @@
    "sayfa": "World of Tanks",
    "tarih": "2026-12-07"
   },
+  "1419130": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "1419170": {
    "bulundu": true,
    "sayfa": "My Singing Monsters",
@@ -1789,6 +1798,12 @@
    ],
    "sayfa": "The Texas Chain Saw Massacre",
    "tarih": "2026-12-07"
+  },
+  "1433860": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Amazing American Circus",
+   "tarih": "2026-12-27"
   },
   "1435790": {
    "bulundu": true,
@@ -1929,6 +1944,12 @@
   "1468810": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1472560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "I Am Fish",
+   "tarih": "2026-12-27"
   },
   "1475810": {
    "bulundu": true,
@@ -2371,6 +2392,10 @@
    "sayfa": "EFootball",
    "tarih": "2026-12-07"
   },
+  "1667180": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "1669000": {
    "bulundu": true,
    "motor": "Creator",
@@ -2539,6 +2564,10 @@
    "sayfa": "Hatsune Miku: Project DIVA Mega Mix+",
    "tarih": "2026-12-07"
   },
+  "1764270": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "1764530": {
    "bulundu": true,
    "motor": "Unity",
@@ -2593,6 +2622,10 @@
    "motor": "Unity",
    "sayfa": "Crab Game",
    "tarih": "2026-12-07"
+  },
+  "1783700": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "1790600": {
    "bulundu": false,
@@ -2831,6 +2864,20 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "1928420": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Farlight 84",
+   "tarih": "2026-12-27"
+  },
   "1928980": {
    "bulundu": true,
    "fg": [
@@ -3042,6 +3089,10 @@
    "motor": "Unreal Engine 3",
    "sayfa": "Batman: Arkham City",
    "tarih": "2026-12-07"
+  },
+  "2004680": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "2005010": {
    "bulundu": true,
@@ -3785,6 +3836,12 @@
    "motor": "Unity",
    "sayfa": "Thronefall",
    "tarih": "2026-12-07"
+  },
+  "2240620": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Unbeatable",
+   "tarih": "2026-12-27"
   },
   "224260": {
    "bulundu": true,
@@ -4724,6 +4781,14 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2592160": {
+   "bulundu": true,
+   "fpsKilidi": 62,
+   "kilitNotu": "60 fps=true: Locked to 62 FPS",
+   "motor": "Unreal Engine 4",
+   "sayfa": "Dispatch",
+   "tarih": "2026-12-27"
+  },
   "2593370": {
    "bulundu": true,
    "motor": "Unity",
@@ -4787,6 +4852,10 @@
    "motor": "Unity",
    "sayfa": "World of Guns: Gun Disassembly",
    "tarih": "2026-12-07"
+  },
+  "2624870": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "2625420": {
    "bulundu": false,
@@ -5250,6 +5319,16 @@
    "sayfa": "BeamNG.drive",
    "tarih": "2026-12-07"
   },
+  "2853730": {
+   "bulundu": true,
+   "motor": "Ubisoft Anvil",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Skull and Bones",
+   "tarih": "2026-12-27"
+  },
   "285900": {
    "bulundu": true,
    "motor": "Unity",
@@ -5267,6 +5346,10 @@
    "motor": "Unity",
    "sayfa": "Tabletop Simulator",
    "tarih": "2026-12-07"
+  },
+  "2863680": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "286690": {
    "bulundu": false,
@@ -5317,6 +5400,10 @@
    "motor": "Unreal Engine 3",
    "sayfa": "Fable Anniversary",
    "tarih": "2026-12-07"
+  },
+  "2885810": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "2886090": {
    "bulundu": false,
@@ -5399,6 +5486,12 @@
    "motor": "Unity",
    "sayfa": "RimWorld",
    "tarih": "2026-12-07"
+  },
+  "2957720": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Neon Inferno",
+   "tarih": "2026-12-27"
   },
   "2968420": {
    "bulundu": true,
@@ -5747,6 +5840,12 @@
   "3164960": {
    "bulundu": false,
    "tarih": "2026-12-10"
+  },
+  "3168600": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Among Us 3D",
+   "tarih": "2026-12-27"
   },
   "317360": {
    "bulundu": true,
@@ -6109,6 +6208,12 @@
    "sayfa": "Cat Goes Fishing",
    "tarih": "2026-12-07"
   },
+  "3438990": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cheaters Cheetah",
+   "tarih": "2026-12-27"
+  },
   "346010": {
    "bulundu": true,
    "motor": "Unity",
@@ -6226,6 +6331,21 @@
   "3561900": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "3564740": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Messiah Engine",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Where Winds Meet",
+   "tarih": "2026-12-27"
   },
   "356670": {
    "bulundu": true,
@@ -6611,6 +6731,10 @@
    "sayfa": "Fallout Tactics: Brotherhood of Steel",
    "tarih": "2026-12-22"
   },
+  "3844970": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "385800": {
    "bulundu": true,
    "motor": "KiriKiri Z",
@@ -6769,6 +6893,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "395200": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Ben and Ed",
+   "tarih": "2026-12-27"
+  },
   "39540": {
    "bulundu": false,
    "tarih": "2026-12-25"
@@ -6864,6 +6994,24 @@
   "4080220": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4084710": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "fpsKilidi": 60,
+   "kilitNotu": "60 fps=true: Capped at 60 FPS",
+   "motor": "Snowdrop",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Rayman Legends Retold",
+   "tarih": "2026-12-27"
   },
   "40970": {
    "bulundu": false,
@@ -8642,6 +8790,10 @@
    "motor": "Source",
    "sayfa": "Alien Swarm: Reactive Drop",
    "tarih": "2026-12-07"
+  },
+  "5641690": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
   },
   "5659500": {
    "bulundu": false,
@@ -10593,6 +10745,10 @@
    "bulundu": false,
    "tarih": "2026-12-08"
   },
+  "871540": {
+   "bulundu": false,
+   "tarih": "2026-12-27"
+  },
   "871720": {
    "bulundu": true,
    "motor": "Clickteam Fusion",
@@ -10739,6 +10895,14 @@
    "motor": "Unity",
    "sayfa": "Granny",
    "tarih": "2026-12-25"
+  },
+  "976310": {
+   "bulundu": true,
+   "fpsKilidi": 60,
+   "kilitNotu": "120 fps=false: Locked at 60, game logic is tied to framerate",
+   "motor": "Unreal Engine 3",
+   "sayfa": "Mortal Kombat 11",
+   "tarih": "2026-12-27"
   },
   "976590": {
    "bulundu": true,
