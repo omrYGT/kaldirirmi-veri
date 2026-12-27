@@ -202,7 +202,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 98,
+ "kuyrukta": 100,
  "eklenen": [
   {
    "tur": "gpu",
@@ -490,6 +490,24 @@
    "tur": "cpu",
    "ad": "Intel Core i3-4100M",
    "puan": 22,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 260",
+   "puan": 114,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-3630QM",
+   "puan": 35,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "gpu",
+   "ad": "9650M GT",
+   "puan": 1.0,
    "tarih": "2026-12-27"
   }
  ]

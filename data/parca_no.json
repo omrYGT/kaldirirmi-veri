@@ -382,7 +382,8 @@
   "HD 8850M": 380,
   "HD 8670M": 381,
   "GT 130M": 382,
-  "820M": 383
+  "820M": 383,
+  "9650M GT": 384
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -941,6 +942,8 @@
   "AMD A6-6310": 554,
   "Intel Core i3-7100U": 555,
   "Intel Core i5-2430M": 556,
-  "Intel Core i3-4100M": 557
+  "Intel Core i3-4100M": 557,
+  "Intel Core i7-3630QM": 558,
+  "AMD Ryzen 7 260": 559
  }
 }
