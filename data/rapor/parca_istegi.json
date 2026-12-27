@@ -28,6 +28,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "R7 240",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5060",
    "kisi": 2
   },
@@ -148,12 +153,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "MX110",
+   "ad": "GTX 750 Ti 4GB",
    "kisi": 1
   },
   {
    "tur": "gpu",
-   "ad": "R7 240",
+   "ad": "MX110",
    "kisi": 1
   },
   {
@@ -227,7 +232,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 121,
+ "kuyrukta": 123,
  "eklenen": [
   {
    "tur": "gpu",
@@ -569,6 +574,18 @@
    "tur": "cpu",
    "ad": "Intel Pentium E6500",
    "puan": 10,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 3 7320U",
+   "puan": 40,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-8350U",
+   "puan": 40,
    "tarih": "2026-12-27"
   }
  ]

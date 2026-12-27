@@ -72,7 +72,9 @@
   {"ad": "Intel Core i3-530", "marka": "Intel", "puan": 19, "laptop": false, "eslesme": ["I3-530"], "kaynak": "Parça kataloğu: Technical City 18, Wikipedia (hız, çekirdek, bellek) 20 (kıyas: Core i3-2100, Core i3-2120, Core i3-2130)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "Intel Core i3-370M", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": ["I3-370M"], "kaynak": "Parça kataloğu: Technical City 10, Notebookcheck 11 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "Intel Core i5-1334U", "marka": "Intel", "puan": 75, "laptop": true, "eslesme": ["I5-1334U"], "kaynak": "Parça kataloğu: Technical City 72, Notebookcheck 78 (kıyas: Core i7-1255U, Core i5-1335U, Core i7-1355U)", "eklenme": "2026-12-27", "katalog": true},
-  {"ad": "Intel Pentium E6500", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 9.9, Wikipedia (hız, çekirdek, bellek) 9.8 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true}
+  {"ad": "Intel Pentium E6500", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 9.9, Wikipedia (hız, çekirdek, bellek) 9.8 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "AMD Ryzen 3 7320U", "marka": "AMD", "puan": 40, "laptop": true, "eslesme": ["RYZEN 3 7320U"], "kaynak": "Parça kataloğu: Technical City 40, Notebookcheck 45, Wikipedia (hız, çekirdek, bellek) 38 (kıyas: Ryzen 5 7520U, Ryzen 7 3750H, Ryzen 3 7330U)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "Intel Core i5-8350U", "marka": "Intel", "puan": 40, "laptop": true, "eslesme": ["I5-8350U"], "kaynak": "Parça kataloğu: Technical City 41, Notebookcheck 40 (kıyas: Core i7-8550U, Core i5-8250U, Core i7-8565U)", "eklenme": "2026-12-27", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
