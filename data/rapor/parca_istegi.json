@@ -12,6 +12,11 @@
    "kisi": 3
   },
   {
+   "tur": "gpu",
+   "ad": "RTX 5090",
+   "kisi": 3
+  },
+  {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X3D",
    "kisi": 2
@@ -233,11 +238,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 5090",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 560 4GB",
    "kisi": 1
   },
@@ -267,7 +267,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 144,
+ "kuyrukta": 151,
  "eklenen": [
   {
    "tur": "gpu",
@@ -663,6 +663,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-3217U",
    "puan": 11,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD A6-3600",
+   "puan": 10,
    "tarih": "2026-12-27"
   }
  ]

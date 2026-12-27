@@ -81,7 +81,8 @@
   {"ad": "Intel Core i7-860", "marka": "Intel", "puan": 22, "laptop": false, "eslesme": ["I7-860"], "kaynak": "Parça kataloğu: Technical City 23, Wikipedia (hız, çekirdek, bellek) 22 (kıyas: Core i7-920, Core i5-750, Core i5-2300)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "AMD Ryzen AI 7 445", "marka": "AMD", "puan": 89, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 84, Notebookcheck 89, Wikipedia (hız, çekirdek, bellek) 95 (kıyas: Ryzen AI 5 340, Ryzen 5 8540U, Ryzen 5 7535HS)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "AMD Ryzen 7 5825U", "marka": "AMD", "puan": 73, "laptop": true, "eslesme": ["RYZEN 7 5825U"], "kaynak": "Parça kataloğu: Technical City 69, Notebookcheck 74, Wikipedia (hız, çekirdek, bellek) 73 (kıyas: Ryzen 7 5800U, Ryzen 7 4800H, Ryzen 7 4800HS)", "eklenme": "2026-12-27", "katalog": true},
-  {"ad": "Intel Core i3-3217U", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": ["I3-3217U"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 11 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true}
+  {"ad": "Intel Core i3-3217U", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": ["I3-3217U"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 11 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "AMD A6-3600", "marka": "AMD", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 11, Wikipedia (hız, çekirdek, bellek) 10 (kıyas: Athlon II X4 640, FX-4100, Core 2 Quad Q6600)", "eklenme": "2026-12-27", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
