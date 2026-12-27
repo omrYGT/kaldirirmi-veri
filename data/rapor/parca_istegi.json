@@ -202,7 +202,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 96,
+ "kuyrukta": 98,
  "eklenen": [
   {
    "tur": "gpu",
@@ -484,6 +484,12 @@
    "tur": "cpu",
    "ad": "Intel Core i5-2430M",
    "puan": 21,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-4100M",
+   "puan": 22,
    "tarih": "2026-12-27"
   }
  ]
