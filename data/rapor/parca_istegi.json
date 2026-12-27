@@ -18,6 +18,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 730 4GB",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "HD 6570",
    "kisi": 2
   },
@@ -123,17 +128,17 @@
   },
   {
    "tur": "gpu",
-   "ad": "GT 730 4GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "GTX 1080 Ti",
    "kisi": 1
   },
   {
    "tur": "gpu",
    "ad": "R7 240",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RTX 2050 Laptop",
    "kisi": 1
   },
   {
@@ -202,7 +207,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 100,
+ "kuyrukta": 108,
  "eklenen": [
   {
    "tur": "gpu",
@@ -508,6 +513,12 @@
    "tur": "gpu",
    "ad": "9650M GT",
    "puan": 1.0,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-380M",
+   "puan": 11,
    "tarih": "2026-12-27"
   }
  ]

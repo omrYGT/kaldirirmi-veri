@@ -8775,5 +8775,114 @@
   "pop": 12.353,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1671210,
+  "ad": "DELTARUNE",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "4 Jun, 2025",
+  "yakinda": false,
+  "inceleme": 134597,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1671210/7ccda5b1631d2e60cc756a3271e845dbb9168821/header.jpg?t=1782314340",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or higher\nMemory: 2 GB RAM\nGraphics: 128 MB\nDirectX: Version 12\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or higher",
+     "ram": "2 GB RAM",
+     "ekran_karti": "128 MB",
+     "directx": "Version 12",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or higher\nMemory: 4 GB RAM\nGraphics: 512MB\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or higher",
+     "ram": "4 GB RAM",
+     "ekran_karti": "512MB",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 16.785,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2062430,
+  "ad": "BALL x PIT",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "15 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 26336,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2062430/a157aa8de4bd9070194ddffb27c31636355dca05/header.jpg?t=1794503272",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64\nProcessor: Intel Core i5-2500K / AMD Athlon X4 860K\nMemory: 8 GB RAM\nGraphics: GeForce GTX 750 / Radeon R7 260X\nStorage: 600 MB available space\nAdditional Notes: 30 FPS on average while at Low graphical setting at 1080p resolution",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64",
+     "islemci": "Intel Core i5-2500K / AMD Athlon X4 860K",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 750 / Radeon R7 260X",
+     "depolama": "600 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64\nProcessor: Intel Core i5-8600K / AMD Ryzen 5 2600X\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1060 / Radeon RX 5500 XT\nStorage: 600 MB available space\nAdditional Notes: 60 FPS while at High graphical setting at 1080p resolution",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64",
+     "islemci": "Intel Core i5-8600K / AMD Ryzen 5 2600X",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 1060 / Radeon RX 5500 XT",
+     "depolama": "600 MB available space"
+    }
+   }
+  },
+  "pop": 14.66,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 446020,
+  "ad": "Jalopy",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "28 Mar, 2018",
+  "yakinda": false,
+  "inceleme": 9121,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/446020/fb1661becba3a5308eb92fd94379e0d32d7045cf/header.jpg?t=1790339815",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7/8/10 (64bit)\nProcessor: Intel Core i3 2GHz or equivalent\nMemory: 4 GB RAM\nGraphics: Dedicated graphics card with 1GB memory\nDirectX: Version 9.0\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10 (64bit)",
+     "islemci": "Intel Core i3 2GHz or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Dedicated graphics card with 1GB memory",
+     "directx": "Version 9.0",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.278,
+  "eklenme": "2026-12-27",
+  "kaynak": "gunluk"
  }
 ]
