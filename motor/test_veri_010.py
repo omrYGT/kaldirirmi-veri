@@ -919,9 +919,17 @@ class YayinDosyalari(unittest.TestCase):
         # Ölçümden gelen alanlar da her yeni ölçümde değişir: yayındakiyle değil, aşağıda hesaplanan katsayıyla karşılaştırılır
         olcumden = {"k", "guven", "kalibrasyon"}
 
+        # Kart puanı değişince (motor/parca_uret.py) gereksinimdeki kart puanı da yayına ertesi günlük işte girer
+        yeni_puan, eski_puan = ({g["ad"]: g["puan"] for g in oku(os.path.join(d, "parcalar.json"))["gpu"]}
+                                for d in (self.gecici.name, os.path.dirname(yayin)))
+        puan_degisti = any(yeni_puan.get(a, p) != p for a, p in eski_puan.items())
+
         def sade(o):
-            return {k: v for k, v in o.items()
-                    if k not in YENI_ALANLAR | olcumden and not (k == "ek" and (o["id"] in temelli or o["id"] in carpanlar))}
+            s = {k: v for k, v in o.items()
+                 if k not in YENI_ALANLAR | olcumden and not (k == "ek" and (o["id"] in temelli or o["id"] in carpanlar))}
+            if puan_degisti:
+                s.update({a: {**s[a], "gpu": None} for a in ("min", "oner") if s.get(a)})
+            return s
         for o in self.oyunlar:
             if o["id"] in eski:
                 self.assertEqual(sade(o), sade(eski[o["id"]]), o["ad"])
@@ -1196,6 +1204,29 @@ class GuncelKartlar(unittest.TestCase):
         with open(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"), encoding="utf-8") as f:
             yayin = {k["ad"] for k in json.load(f)["gpu"] if k.get("guncel")}
         self.assertEqual(yayin, {k["ad"] for k in self.guncel})
+
+
+class KartPuanlari(unittest.TestCase):
+    """27.12.2026'da düzeltilen 31 kart puanı (dahili, laptop ve eski / yeni masaüstü kartlar; dayanak: Notebookcheck,
+    3DCenter, Gamers Nexus, PCGH). Puan yazıldığı her yerde aynı."""
+    PUAN = {"Radeon 890M": 35, "Radeon 880M": 33, "Radeon 780M": 32, "Radeon 760M": 26, "Radeon 740M": 16,
+            "Radeon 860M": 27, "Radeon 840M": 17, "Radeon 820M": 9, "Radeon 680M": 27, "Radeon 660M": 18,
+            "Arc 140V (Lunar Lake)": 35, "Arc 140T": 35, "Arc 130V (Lunar Lake)": 29, "Arc 130T": 29,
+            "Arc Graphics (Core Ultra)": 28, "GTX 1650 Laptop": 36, "RTX 2050 Laptop": 35, "MX150": 11, "MX250": 11.5,
+            "MX330": 11.5, "MX350": 16, "MX450": 18.5, "MX550": 20, "GTX 860M": 14, "GTX 850M": 11, "GTX Titan Xp": 112,
+            "GTX Titan X": 62, "RTX 5060": 141, "RX 7600": 116, "RX 7600 XT": 122, "RX 7650 GRE": 122}
+
+    def test_uygulama_listesi(self):
+        kart = {g["ad"]: g["puan"] for g in parca_uret.gpular()}
+        self.assertEqual({a: kart[a] for a in self.PUAN}, self.PUAN)
+
+    def test_gereksinim_tablosu_ayni_puani_kullanir(self):
+        """parcalar.py (gereksinim metinlerinin okunduğu tablo) aynı adı taşıyan kartta aynı puanda"""
+        ortak = {a: parcalar.GPU[a.upper()][0] for a in self.PUAN if a.upper() in parcalar.GPU}
+        self.assertGreater(len(ortak), 15)
+        self.assertEqual(ortak, {a: self.PUAN[a] for a in ortak})
+        # Aynı kartı anlatan yazılışlar: "RX 7000 serisi" (en zayıfı RX 7600), "GTX 860" (GTX 860M)
+        self.assertEqual((parcalar.GPU["RX 7000"][0], parcalar.GPU["GTX 860"][0]), (116, 14))
 
 
 class IslemciAlternatifi(unittest.TestCase):
