@@ -282,7 +282,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 172,
+ "kuyrukta": 174,
  "eklenen": [
   {
    "tur": "gpu",
@@ -720,6 +720,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-330M",
    "puan": 9,
+   "tarih": "2026-12-27"
+  },
+  {
+   "tur": "gpu",
+   "ad": "320M",
+   "puan": 1.5,
    "tarih": "2026-12-27"
   }
  ]
