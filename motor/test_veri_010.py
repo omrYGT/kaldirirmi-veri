@@ -25,6 +25,7 @@ import steam_ek  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 import uygulama_verisi  # noqa: E402
 import gunluk  # noqa: E402  (arac/; kanit yolu ekler)
+import youtube_fps  # noqa: E402
 
 ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
 YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi", "rekabetci", "karma"}
@@ -1131,7 +1132,9 @@ class KarmaGunluk(unittest.TestCase):
         self.addCleanup(gecici.cleanup)
         self.d = gecici.name
         self.yayin = os.path.join(self.d, "yayin")
+        no = shutil.copy(parca_no.DOSYA, self.d)     # listeye yeni parça girince numarası gerçek dosyaya yazılmasın
         for y in (mock.patch.multiple(gunluk, YAYIN=self.yayin, DATA=self.d),
+                  mock.patch.object(parca_no, "DOSYA", no),
                   mock.patch.object(gunluk.olcekleme_eslestir, "main"),
                   contextlib.redirect_stdout(io.StringIO())):
             self.enterContext(y)
@@ -1325,6 +1328,35 @@ class IslemciAlternatifi(unittest.TestCase):
         # Ekran kartı alternatifleri değişmedi: geometrik ortalama
         g = [p for _, p in parcalar.gpu_bul("GeForce RTX 2060 SUPER or Radeon RX 5700 XT")]
         self.assertEqual(r["gpu"], parcalar.alternatif_ortalamasi(g))
+
+
+class TaninmayanIslemciler(unittest.TestCase):
+    """27.12.2026: onaylı kanal testleri yalnız işlemcisi listede olmadığı için tahmine katılmıyordu"""
+    OKUNAN = {"Ryzen 9 3900XT - 12C/24T (Stock) - https://amzn.to/3gZIBmE": "AMD Ryzen 9 3900XT",
+              "Intel Core i9 12900HK - 38W": "Intel Core i9-12900HK",
+              "Intel Core 7 230H - Turbo Mode (up to 90W)": "Intel Core 7 230H",
+              "Intel core i3 6100U 2.3GHz (mobile skylake)": "Intel Core i3-6100U"}
+
+    def test_videodaki_adla_taninir(self):
+        esl = youtube_fps.Eslestirici([], {"gpu": [], "cpu": parca_uret.cpular()})
+        self.assertEqual({m: esl.cpu_bul(m) for m in self.OKUNAN}, self.OKUNAN)
+
+    def test_puan_komsularinin_arasinda(self):
+        p = {c["ad"]: c["puan"] for c in parca_uret.cpular()}
+        for alt, ad, ust in (("AMD Ryzen 9 3900X", "AMD Ryzen 9 3900XT", "AMD Ryzen 9 5900X"),
+                             ("Intel Core i7-12700H", "Intel Core i9-12900HK", "Intel Core i9-12900HX"),
+                             ("Intel Core i9-12900H", "Intel Core i9-12900HK", "Intel Core i9-12900H"),   # aynı çip, çarpanı açık
+                             ("Intel Core 5 220H", "Intel Core 7 230H", "Intel Core 7 240H"),
+                             ("Intel Core i3-7020U", "Intel Core i3-6100U", "Intel Core i5-6200U")):
+            self.assertLessEqual(p[alt], p[ad], ad)
+            self.assertLessEqual(p[ad], p[ust], ad)
+
+    def test_katalogda_ikinci_kopyasi_yok_ve_gereksinim_puani_degismez(self):
+        katalog = oku(os.path.join(uygulama_verisi.KOK, "data", "parca_katalogu.json"))["cpu"]
+        self.assertEqual([c["ad"] for c in katalog if c["ad"] in self.OKUNAN.values()], [])
+        yeni = {c["ad"]: c for c in parca_uret.yeni_parcalar()["cpu"]}
+        for ad in self.OKUNAN.values():
+            self.assertTrue(yeni[ad]["katalog"], "sonradan eklenen parça yayındaki gereksinimleri değiştirmez")
 
 
 class ParcaVeGereksinimDuzeltmeleri(unittest.TestCase):
