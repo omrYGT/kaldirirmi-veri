@@ -20,25 +20,25 @@
    "ad": "Tech Imperium",
    "elle": "kontrol",
    "durum": "kontrol",
-   "cakisma": 8,
-   "oyun": 3,
-   "medyan_fark": 0.122
+   "cakisma": 9,
+   "oyun": 4,
+   "medyan_fark": 0.108
   },
   "UCYcVUqtQ0Bjl_h9qyWu969Q": {
    "ad": "zWORMz Gaming",
    "durum": "dogrulandi",
    "referans": true
   },
+  "UClxgKTFDjv90AQ_MYWiB1PA": {
+   "ad": "Ancient Gameplays",
+   "durum": "kontrol",
+   "cakisma": 2,
+   "oyun": 1,
+   "medyan_fark": 0.118
+  },
   "UCueyCLPsCxjk1ZwtAmu6Gvw": {
    "ad": "Testing Games",
    "elle": "kontrol",
-   "durum": "kontrol",
-   "cakisma": 0,
-   "oyun": 0,
-   "medyan_fark": null
-  },
-  "UClxgKTFDjv90AQ_MYWiB1PA": {
-   "ad": "Ancient Gameplays",
    "durum": "kontrol",
    "cakisma": 0,
    "oyun": 0,

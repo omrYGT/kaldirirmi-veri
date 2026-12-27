@@ -23,16 +23,58 @@
   },
   "GT 440": {
    "eklenme": "2026-12-25",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-27"
   },
   "HD 7670M": {
    "eklenme": "2026-12-26",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-27"
   },
   "R7 M260": {
    "eklenme": "2026-12-26",
+   "deneme": 1,
+   "bulunamadi": "2026-12-27"
+  },
+  "GT 240M": {
+   "eklenme": "2026-12-26",
+   "deneme": 1,
+   "bulunamadi": "2026-12-27"
+  },
+  "GT 430": {
+   "eklenme": "2026-12-26",
+   "deneme": 0
+  },
+  "Radeon 620": {
+   "eklenme": "2026-12-26",
+   "deneme": 1,
+   "bulunamadi": "2026-12-27"
+  },
+  "HD 8730M": {
+   "eklenme": "2026-12-26",
+   "deneme": 0
+  },
+  "HD 4870": {
+   "eklenme": "2026-12-26",
+   "deneme": 0
+  },
+  "HD 8670M": {
+   "eklenme": "2026-12-26",
+   "deneme": 0
+  },
+  "HD 8850M": {
+   "eklenme": "2026-12-26",
+   "deneme": 0
+  },
+  "GT 130M": {
+   "eklenme": "2026-12-27",
    "deneme": 0
   }
  },
- "biten": {}
+ "biten": {
+  "GTX 260": {
+   "neden": "3 video",
+   "tarih": "2026-12-27"
+  }
+ }
 }
