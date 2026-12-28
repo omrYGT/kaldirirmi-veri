@@ -5031,5 +5031,58 @@ class YalnizKontrol(unittest.TestCase):
         self.assertEqual((o[0]["durum"], o[0]["yeniden_model"], o[1]["durum"]), ("otomatik", "gemini-4-hydrogen", "kontrol"))
 
 
+class MedyaCozunurluk(unittest.TestCase):
+    """Gemini'ye giden videonun çözünürlüğü (MEDYA_COZUNURLUK -> generationConfig.mediaResolution)."""
+    KESITLER = [(85, 205), (300, 360)]
+
+    def govde(self, **sabit):
+        giden = []
+
+        def sahte_istek(url, veri=None, baslik=None, zaman=600):
+            giden.append(veri)
+            return {**gemini_yaniti(2), "usageMetadata": {"promptTokenCount": 7000, "totalTokenCount": 7100}}
+        with mock.patch.object(Y, "_istek", sahte_istek), mock.patch.object(Y.time, "sleep", lambda s: None), \
+                (mock.patch.multiple(Y, **sabit) if sabit else contextlib.nullcontext()):
+            self.gem = Y.Gemini("sahte", zincir=[Y.OKUYUCU_MODEL])
+            self.gem._sor("vid", "istem", kesitler=self.KESITLER)
+        return giden[0]
+
+    def test_kapaliyken_govde_bugunkuyle_birebir_ayni(self):
+        self.assertIsNone(Y.MEDYA_COZUNURLUK)
+        parca = lambda b, s: {"fileData": {"fileUri": "https://www.youtube.com/watch?v=vid"},
+                              "videoMetadata": {"fps": 0.2, "startOffset": f"{b}s", "endOffset": f"{s}s"}}
+        self.assertEqual(json.dumps(self.govde()), json.dumps({
+            "contents": [{"parts": [parca(85, 205), parca(300, 360), {"text": "istem"}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}))
+        self.assertEqual(self.gem.son_kullanim["promptTokenCount"], 7000)
+
+    def test_acikken_yalniz_bu_alan_eklenir(self):
+        kapali, acik = self.govde(), self.govde(MEDYA_COZUNURLUK=Y.MEDYA_YUKSEK)
+        self.assertEqual(acik["generationConfig"].pop("mediaResolution"), "MEDIA_RESOLUTION_HIGH")
+        self.assertEqual(acik, kapali)
+
+    def test_kayitta_medya_yalniz_yuksekte(self):
+        okuma = [{"t": i, "oynanis": True, "fps": 60, "avg": None, "low1": None} for i in range(5)]
+        k = {"fps": 60.0, "medya": "yuksek"}
+        self.assertNotIn("medya", Y.degerlendir(okuma, oynanis=True))
+        with mock.patch.object(Y, "MEDYA_COZUNURLUK", Y.MEDYA_YUKSEK):
+            d = Y.degerlendir(okuma, oynanis=True)
+        self.assertEqual(d["medya"], "yuksek")
+        Y.okuma_yaz(k, Y.degerlendir(okuma, oynanis=True))      # varsayılanla yeniden okunan kayıtta alan kalmaz
+        self.assertNotIn("medya", k)
+        Y.okuma_yaz(k, d)
+        self.assertEqual(k["medya"], "yuksek")
+
+
+class ButceAc(unittest.TestCase):
+    def test_yeni_gunde_sifirlanir_ayni_gunde_korunur(self):
+        eski = {"tarih": "2026-12-27", "saniye": 100, "istek": 9, "model_dolu": {"m": 3}}
+        yeni = Y.butce_ac(dict(eski), "2026-12-28")
+        self.assertEqual((yeni["tarih"], yeni["saniye"], yeni["istek"], yeni["model_dolu"]), ("2026-12-28", 0, 0, {}))
+        ayni = Y.butce_ac(dict(eski), "2026-12-27")
+        self.assertEqual({a: ayni[a] for a in eski}, eski)
+        self.assertEqual((ayni["ornek_istek"], ayni["model_istek"], ayni["kanal_istek"]), (0, {}, {}))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

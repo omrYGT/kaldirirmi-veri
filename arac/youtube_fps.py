@@ -309,6 +309,11 @@ ETIKET_ISTEM = ("In this video every clip is a different game, and a text label 
                 "is 100, even when a webcam picture of the presenter covers one corner of it. If the presenter's room is the "
                 "background and the gameplay is an inset picture, it is less than 100 (for example 60). ")
 TAM_GENISLIK = 95       # etiketli okumada oyun görüntüsü karenin en az bu yüzdesi kadar geniş olmalı
+# Gemini'ye giden videonun çözünürlüğü (generationConfig.mediaResolution; bütün çok kipli modellerde geçerli). None: alan
+# gönderilmez (bugünkü davranış). Gemini 3 ve 4'te kare başına varsayılan 70, MEDYA_YUKSEK 280 token. Kaynak:
+# https://ai.google.dev/gemini-api/docs/generate-content/media-resolution — açılmadan önce arac/okuma_denemesi.py ölçer.
+MEDYA_YUKSEK = "MEDIA_RESOLUTION_HIGH"
+MEDYA_COZUNURLUK = None
 YT = "https://www.googleapis.com/youtube/v3/"
 GEM = "https://generativelanguage.googleapis.com/v1beta/"
 
@@ -1192,6 +1197,7 @@ class Gemini:
         self.istek = 0        # bu çalıştırmada generateContent'e giden istek (hatalılar dahil)
         self.basarili = 0     # bunlardan cevap (HTTP 200) alınanlar
         self.son_model = None  # son cevabı veren model (ölçüme yazılır)
+        self.son_kullanim = {}
 
     @property
     def zincir(self):
@@ -1262,7 +1268,8 @@ class Gemini:
         videolar = [parca(b, s_) for b, s_ in kesitler] if kesitler else [parca(bas, son)]
         govde = {
             "contents": [{"parts": videolar + [{"text": istem}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
+                                 **({"mediaResolution": MEDYA_COZUNURLUK} if MEDYA_COZUNURLUK else {})},
         }
         # Geçici hatada (503 vb.) sıradaki modelle tekrar (ana -> yedek -> hafif), en fazla EN_FAZLA_DENEME deneme;
         # hepsi olmazsa GeciciHata: video "geçici" işaretlenir, pencere devre kesiciyle durur. Günlük sınırı dolan
@@ -1323,6 +1330,7 @@ class Gemini:
         self.basarili += 1
         self.ardisik_503 = 0
         self.son_model = model
+        self.son_kullanim = r.get("usageMetadata") or {} if isinstance(r, dict) else {}     # token sayıları
         time.sleep(ISTEK_ARASI)
         return cevap_coz(r)
 
@@ -1520,6 +1528,8 @@ def degerlendir(okumalar, kirp=False, oynanis=False):
     d = {"fps": round(ort, 1), "low1": round(statistics.median(low), 1) if len(low) >= 3 else None,
          "okuma": okunan, "yayilim": round(yayilim, 2),
          "durum": "otomatik" if yayilim <= (AVGSIZ_YAYILIM if oynanis else 0.25) else "kontrol"}
+    if MEDYA_COZUNURLUK == MEDYA_YUKSEK:
+        d["medya"] = "yuksek"
     if not oynanis:
         sorun = low1_sorunu(d["fps"], d["low1"])
     else:
@@ -1553,10 +1563,10 @@ def okuma_yaz(k, d):
     """Kaydın değerlerini yeni okumanınkiyle (degerlendir) değiştirir. Çelişki doğrulaması yalnız değer aynı kaldıysa
     (%HAFIF_FARK içinde) yeni okumaya geçer."""
     ayni = d.get("fps") and k.get("fps") and abs(d["fps"] - k["fps"]) <= HAFIF_FARK * k["fps"]
-    for a in ("avg", "anlik", "yontem") + (() if ayni and k.get("celiski") == "dogrulandi" else ("celiski",)):
+    for a in ("avg", "anlik", "yontem", "medya") + (() if ayni and k.get("celiski") == "dogrulandi" else ("celiski",)):
         k.pop(a, None)
     k.update({a: d.get(a) for a in ("fps", "low1", "okuma", "yayilim", "durum")},
-             **{a: d[a] for a in ("avg", "anlik", "yontem") if a in d})
+             **{a: d[a] for a in ("avg", "anlik", "yontem", "medya") if a in d})
 
 
 SIRA = {"dusuk": 0, "orta": 1, "yuksek": 2, "ultra": 3}
@@ -3271,6 +3281,26 @@ def populer_temizle(depo, gun):
     return depo
 
 
+def butce_ac(butce, gun):
+    """Bütçe sayaçları: yeni kota gününde sıfırdan başlar; aynı günde eksik alanlar tamamlanır."""
+    if butce.get("tarih") != gun:
+        butce = {"tarih": gun, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0,
+                 "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0, "yeni_nesil": 0,
+                 "gpu_dagilim": {}, "model_istek": {}, "model_dolu": {}, "ornek_istek": 0, "kanal_dogrulama": 0,
+                 "kanal_istek": {}, "laptop_saniye": 0, "yt_birim": 0, "kart_aranan": [], "kart_istek": 0}
+    else:
+        for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama", "yeni_nesil", "ornek_istek",
+                  "kanal_dogrulama", "laptop_saniye", "yt_birim", "kart_istek"):
+            butce.setdefault(a, 0)
+        butce.setdefault("kart_aranan", [])
+        butce.setdefault("populer_oyunlar", [])
+        butce.setdefault("gpu_dagilim", {})
+        butce.setdefault("model_istek", {})
+        butce.setdefault("model_dolu", {})
+        butce.setdefault("kanal_istek", {})
+    return butce
+
+
 def kota_dolu_mu(butce, gun):
     """Bu kota gününde bütün modellerin günlük sınırı, günlük toplam istek sınırı (GUNLUK_ISTEK) ya da günlük video
     süresi (GUNLUK_VIDEO_SANIYE) daha önce dolduysa True: iş YouTube'a ve Gemini'ye gitmeden biter."""
@@ -3370,21 +3400,7 @@ def calistir(adet=3, sure_dk=None):
                  "hiç istek atılmadı. Sınır Türkiye saatiyle 11:00'de (yazın 10:00) sıfırlanır.")
         cikti_yaz(yeni_olcum=0, yeni_istek=0)
         return
-    if butce.get("tarih") != kota:
-        butce = {"tarih": kota, "saniye": 0, "cpu_saniye": 0, "cpu_istek": 0, "istek": 0,
-                 "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0, "yeni_nesil": 0,
-                 "gpu_dagilim": {}, "model_istek": {}, "model_dolu": {}, "ornek_istek": 0, "kanal_dogrulama": 0,
-                 "kanal_istek": {}, "laptop_saniye": 0, "yt_birim": 0, "kart_aranan": [], "kart_istek": 0}
-    else:
-        for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama", "yeni_nesil", "ornek_istek",
-                  "kanal_dogrulama", "laptop_saniye", "yt_birim", "kart_istek"):
-            butce.setdefault(a, 0)
-        butce.setdefault("kart_aranan", [])
-        butce.setdefault("populer_oyunlar", [])
-        butce.setdefault("gpu_dagilim", {})
-        butce.setdefault("model_istek", {})
-        butce.setdefault("model_dolu", {})
-        butce.setdefault("kanal_istek", {})
+    butce = butce_ac(butce, kota)
     # Okuyucu (Flash-Lite) + örneklem kontrol modelleri; her modelin günlük sınırı ayrı (MODEL_GUNLUK)
     yt = YouTube(yt_anahtar)
     yt_onceki = butce["yt_birim"]      # bugünün önceki çalıştırmalarının YouTube birimi (kota da Pasifik gününe göre)
