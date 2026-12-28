@@ -1040,6 +1040,26 @@ class ElleOkumalar(unittest.TestCase):
         self.assertEqual(TK.elle_okumalar([], os.path.join("yok", "yok.json")), [])
 
 
+class EskiSurum(unittest.TestCase):
+    """Oyun yenilenmeden önce çekilmiş video ("eski_surum": true; The Witcher 3 Remastered) hesaba girmez, kayıtta kalır"""
+    def test_kalibrasyona_girmez(self):
+        k = {"video": "v", "kanal": TK.REFERANS_KANAL, "bas": 1, "oyun_id": 5, "gpu": "G", "cpu": "C", "cozunurluk": 1080, "ayar": "ultra",
+             "olcekleme": "kapali", "fps": 100.0, "durum": "otomatik"}
+        liste, kararlar = [k, {**k, "video": "eski", "eski_surum": True}], {}
+        with tempfile.TemporaryDirectory() as d:
+            for ad, veri in (("olcumler", liste), ("ayar", {"kalibrasyona_kat": True})):
+                with open(os.path.join(d, ad + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(veri, f)
+            g = TK.youtube_gruplari(os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json"), kararlar, oyunlar=[], parcalar={})
+        self.assertEqual(([x["video"] for x in g], kararlar), (["v"], {"eski@1": "diger"}))
+
+    def test_kanal_denetiminde_yeni_surumle_karsilastirilmaz(self):
+        a = {"oyun_id": 5, "gpu": "G", "ayar": "ultra", "fps": 100.0, "durum": "otomatik"}
+        eski = {**a, "eski_surum": True}
+        self.assertEqual(TK._cakisma_anahtari(eski), TK._cakisma_anahtari(dict(eski)))
+        self.assertNotEqual(TK._cakisma_anahtari(eski), TK._cakisma_anahtari(a))
+
+
 class ElleOkumaDosyasi(unittest.TestCase):
     """data/youtube/elle_okumalar.json'un kendisi ve gerçek veriyle etkisi"""
 

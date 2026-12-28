@@ -112,7 +112,7 @@ def kanitlar(olcumler, kararlar=None, uzak=None, gizlenen=None):
     12'yi aşarsa önce kalibrasyona girenler alınır.
     Elle okuma, kalibrasyon kararını verene kadar gösterilmez: güven sayısında henüz yok, liste onunla çelişirdi.
     "mod": Minecraft'ın modsuz sayfasında Sodium / Iris / OptiFine kurulu test; sayfayı anlatmaz, kalibrasyon bıraktığı anda
-    gösterilmez.
+    gösterilmez. "eski_surum" (oyun yenilenmeden önce çekilmiş video; ör. The Witcher 3 Remastered) da öyle.
     uzak: uzaklik_denetimi; tahmine katılmayıp yayınlanan tahminden uzak olan test listeye girmez (yerine aynı anahtarın
     tahmine yakın testi geçebilir). gizlenen: liste verilirse bu yüzden görünmeyenler (ölçüm, tahmin) olarak eklenir."""
     kararlar = kararlar or {}
@@ -120,7 +120,7 @@ def kanitlar(olcumler, kararlar=None, uzak=None, gizlenen=None):
     for k in olcumler:
         if not (_onayli(k) and _yerli(k) and k.get("gpu") and k.get("video")):
             continue
-        if k.get("elle") and not _karar(kararlar, k) or k.get("mod") and _karar(kararlar, k) not in ("k", "kc"):
+        if k.get("elle") and not _karar(kararlar, k) or (k.get("mod") or k.get("eski_surum")) and _karar(kararlar, k) not in ("k", "kc"):
             continue
         if kararlar and not dis_kodu(_karar(kararlar, k)):
             giren.append(k)
@@ -212,7 +212,7 @@ def low_oranlari(olcumler):
     Kare üretimi (FG) açık ölçümler katılmaz: low1/fps oranını bozar."""
     oranlar = {}
     for k in olcumler:
-        if _onayli(k) and _sayi(k.get("low1")) and not k.get("fg") and not k.get("mod"):
+        if _onayli(k) and _sayi(k.get("low1")) and not k.get("fg") and not k.get("mod") and not k.get("eski_surum"):
             oranlar.setdefault(k["oyun_id"], []).append(k["low1"] / k["fps"])
     hepsi = [o for liste in oranlar.values() for o in liste]
     genel = _sikistir(statistics.median(hepsi)) if hepsi else VARSAYILAN_LOW

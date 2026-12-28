@@ -385,10 +385,12 @@ EK_NUMARA = {1938090: {2, 3}}
 GTA5_ENHANCED, GTA5_LEGACY = 3240220, 271590
 GTA5_ADLARI = ("gta 5", "gta v", "grand theft auto 5", "grand theft auto v")
 # {oyun: (çıkış günü, önceki oyunun kimliği ya da None, iki oyunun ortak adları)}: çıkıştan önce yayımlanan videoda
-# ortak ad önceki oyundur.
+# ortak ad önceki oyundur. Ortak adlar None: yenileme eski oyunun sayfasında çıktı, bütün adlar ortaktır. Yeni eklenen
+# oyunun kayıtlı ölçümlerine YouTube işi bir kez bakar (eski_surum_isaretle).
 ESKI_SURUM = {2357570: ("2022-10-04", None, {"overwatch"}),          # Overwatch (listede yok)
               730: ("2023-09-27", 4465480, {"csgo", "cs go"}),   # Counter-Strike: Global Offensive
-              GTA5_ENHANCED: ("2025-03-04", GTA5_LEGACY, set(GTA5_ADLARI))}
+              GTA5_ENHANCED: ("2025-03-04", GTA5_LEGACY, set(GTA5_ADLARI)),
+              292030: ("2026-09-29", None, None)}                  # The Witcher 3 Remastered
 
 
 def roma_rakam(n):
@@ -885,7 +887,7 @@ class Eslestirici:
     def _onceki_surum(baslik, ad, oyun_id, yayin):
         """Başlıktaki ortak ad (ESKI_SURUM), oyun çıkmadan yayımlanan videoda önceki sürümü mü gösteriyor?"""
         tarih, _, ortak = ESKI_SURUM.get(oyun_id, ("", None, ()))
-        return (ad in ortak and (yayin or tarih)[:10] < tarih
+        return ((ortak is None or ad in ortak) and (yayin or tarih)[:10] < tarih
                 and not (oyun_id == GTA5_ENHANCED and gta5_yazan_surum(baslik) == GTA5_ENHANCED))
 
     def baska_oyun(self, baslik, oyun_id, yayin=None):
@@ -2170,8 +2172,9 @@ SURUM_BELIRSIZ = "sürüm belirsiz"   # not: GTA V'in hangi sürümü bilinmiyor
 
 
 def yanlis_oyun_mu(k):
-    """Kaydın oyunu yanlış ya da belirsiz mi? FPS okuması doğru olsa da "kontrol" kalır, yeniden okunmaz."""
-    return bool({YANLIS_OYUN, SURUM_BELIRSIZ} & set((k.get("not") or "").split("; ")))
+    """Kaydın oyunu yanlış ya da belirsiz mi, ya da oyunun eski sürümü mü ("eski_surum")? Yeniden okunmaz; FPS okuması doğru
+    olsa da "kontrol"deki kayıt "kontrol" kalır."""
+    return bool(k.get("eski_surum") or {YANLIS_OYUN, SURUM_BELIRSIZ} & set((k.get("not") or "").split("; ")))
 
 
 def oyun_yuzunden_kontrol(k, neden):
@@ -2497,11 +2500,11 @@ def az_temsil_mi(p):
 
 def kabul_edilen(k, onayli):
     """Kalibrasyona girecek türden ölçüm: onaylı kanal (kanala model kısıtı varsa izinli modelin okuması),
-    otomatik/onaylı, 1080p, GPU ölçümü."""
+    otomatik/onaylı, 1080p, GPU ölçümü; oyunun eski sürümünden değil."""
     return (k.get("kanal") in onayli and k.get("tur") != "cpu" and k.get("durum") in ("otomatik", "onayli")
             and (k.get("kanal") not in KANAL_MODELLER or k.get("model") in KANAL_MODELLER[k.get("kanal")])
             and k.get("cozunurluk") == 1080 and k.get("oyun_id") is not None and k.get("gpu") and k.get("ayar")
-            and not k.get("performans_modu"))
+            and not k.get("performans_modu") and not k.get("eski_surum"))
 
 
 def uclu(k):
@@ -3452,6 +3455,15 @@ def calistir(adet=3, sure_dk=None):
             rapor += kart_surumu_satirlari(s) + [""]
         except Exception as e:  # noqa: BLE001 - yukarıdaki gibi: okuma sürer, sonraki çalıştırmada denenir
             rapor += [f"- Kart sürümü düzeltmesi yapılamadı ({type(e).__name__})", ""]
+    if isinstance(ayar, dict) and set(ESKI_SURUM) - set(ayar.get("eski_surum_bakilan") or ()):
+        try:
+            s = eski_surum_isaretle(olcumler, yt, ayar.get("eski_surum_bakilan") or ())
+            _yaz(OLCUMLER, olcumler)
+            ayar["eski_surum_bakilan"] = sorted(ESKI_SURUM)      # listeye yeni oyun eklenirse yalnız ona bakılır
+            _yaz(AYAR_DOSYA, ayar)
+            rapor += eski_surum_satirlari(s) + [""]
+        except Exception as e:  # noqa: BLE001 - yukarıdaki gibi: okuma sürer, sonraki çalıştırmada denenir
+            rapor += [f"- Yenilenen oyunların eski ölçümlerine bakılamadı ({type(e).__name__})", ""]
     try:
         # İşlemcisi boş eski ölçümler düzeltilmiş eşleştirmeyle yeniden işlenir (kalibrasyona girebilsinler)
         cpu_satiri = cpu_tamamla_satiri(cpu_tamamla(olcumler, esl, yt))
@@ -4414,6 +4426,35 @@ def gta5_surum_satirlari(s):
             + f"), {len(s['enhanced'])} ölçüm Enhanced'da kaldı, {len(s['belirsiz'])} ölçümün sürümü belirsiz "
             f"(YouTube kota: {s['kota']} birim)"] + \
            [f"  - belirsiz: {k['video']}@{k.get('bas')} ({k.get('gpu')}, {k.get('ayar')})" for k in s["belirsiz"]]
+
+
+def eski_surum_isaretle(olcumler, yt, bakilan=()):
+    """ESKI_SURUM'daki oyunlara yazılmış ölçümlerden videosu oyun çıkmadan yayımlananlara "eski_surum": true yazar (yerinde).
+    İşaretli ölçüm silinmez; kalibrasyona ve kanıt listesine girmez, yeniden okunmaz. Oyun başına bir kez çalışır (bakilan:
+    ayar.json "eski_surum_bakilan"); sonraki videoları zaten Eslestirici.oyun_basliktan eler. Yayın tarihi yalnız bellekte
+    kalır. Silinmiş videoya dokunulmaz; videoların yarısından azı gelirse hiçbir kayda dokunulmaz (RuntimeError).
+    Dönüş: {"isaretlenen": [ölçüm], "kota": birim}."""
+    birim, yayin = yt.birim, {}
+    kayitlar = [k for k in olcumler if k.get("oyun_id") in ESKI_SURUM and k["oyun_id"] not in bakilan and not k.get("eski_surum")]
+    ids = sorted({k["video"] for k in kayitlar})
+    for i in range(0, len(ids), 50):
+        yayin.update((v["id"], v["snippet"].get("publishedAt")) for v in yt.detaylar(ids[i:i + 50]))
+    if 2 * len(yayin) < len(ids):
+        raise RuntimeError("videoların çoğunun bilgisi alınamadı")
+    s = [k for k in kayitlar if yayin.get(k["video"]) and yayin[k["video"]][:10] < ESKI_SURUM[k["oyun_id"]][0]]
+    for k in s:         # alan başa yazılır: sona eklenen alanlarla (yeniden okuma) push çakışması olmasın
+        alanlar = list(k.items())
+        yer = 1 + next((n for n, (a, _) in enumerate(alanlar) if a == "kanal"), 0)
+        k.clear()
+        k.update(alanlar[:yer] + [("eski_surum", True)] + alanlar[yer:])
+    return {"isaretlenen": s, "kota": yt.birim - birim}
+
+
+def eski_surum_satirlari(s):
+    """eski_surum_isaretle sonucunun rapor satırları."""
+    return [f"- Yenilenen oyunlar: {len(s['isaretlenen'])} ölçüm oyunun eski sürümünden, artık hesaba girmiyor "
+            f"(YouTube kota: {s['kota']} birim)"] + \
+           [f"  - {k['oyun_id']}: {k['video']}@{k.get('bas')} ({k.get('gpu')}, {k.get('ayar')})" for k in s["isaretlenen"]]
 
 
 def kart_surumu_duzelt(olcumler, yt, esl):

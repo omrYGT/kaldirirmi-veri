@@ -1569,6 +1569,28 @@ class Akis(unittest.TestCase):
         self.assertNotIn("gta5_surum_duzeltme", self.oku("ayar", {}))
         self.assertIn("GTA V sürüm ayrımı yapılamadı", self.rapor)
 
+    def test_eski_surum_isareti_bir_kez_konur_gemini_kullanmaz(self):
+        SahteYT.sayfalar = [[]]
+        SahteYT.videolar = {"w": video("w", baslik="GTX 1060 | The Witcher 3", yayin="2024-01-01T00:00:00Z"),
+                            "y": video("y", baslik="GTX 1060 | The Witcher 3", yayin="2026-10-01T00:00:00Z")}
+        isaretli = {"kalibrasyona_kat": True, "ram_islemci_duzeltme": "x", "gta5_surum_duzeltme": "x", "kart_surumu_duzeltme": "x"}
+        kayitlar = [self.kabul_olcum(292030, "GTX 1060 6GB", "ultra", video_id=v) for v in "wy"]
+        Y._yaz(self.yollar["ayar"], isaretli)
+        Y._yaz(self.yollar["olcumler"], kayitlar)
+        yt, gem = self.calistir()
+        ilk = self.oku("olcumler", [])
+        self.assertEqual((ilk, yt.detay_istekleri, gem.istekler), ([{**kayitlar[0], "eski_surum": True}, kayitlar[1]], [["w", "y"]], []))
+        self.assertIn("1 ölçüm oyunun eski sürümünden", self.rapor)
+        self.assertNotIn("2024-01-01", json.dumps([ilk, self.oku("ayar", {})]) + self.rapor)
+        yt, _ = self.calistir()                    # ikinci çalıştırma: soru yok, kayıtlar aynı
+        self.assertEqual((self.oku("olcumler", []), yt.detay_istekleri), (ilk, []))
+        SahteYT.videolar = {}                      # YouTube'a ulaşılamazsa işaret konmaz, sonraki çalıştırmada denenir
+        Y._yaz(self.yollar["ayar"], isaretli)
+        Y._yaz(self.yollar["olcumler"], kayitlar)
+        self.calistir()
+        self.assertNotIn("eski_surum_bakilan", self.oku("ayar", {}))
+        self.assertEqual(self.oku("olcumler", []), kayitlar)
+
     def test_kart_surumu_duzeltmesi_bir_kez_calisir_gemini_kullanmaz(self):
         SahteYT.sayfalar = [[]]
         SahteYT.videolar = {"g": video("g", baslik="GTX 1060 | Dota 2", aciklama_basi="GPU: GeForce GTX 1060 3GB")}
@@ -3141,6 +3163,16 @@ class YanlisOyun(unittest.TestCase):
         for baslik, baska in (("GTA 5 - RTX 3060", True), ("GTA 5 Enhanced - RTX 3060", False)):
             self.assertEqual(self.esl.baska_oyun(baslik, 3240220, "2024-01-01T00:00:00Z"), baska, baslik)
 
+    def test_yenilenen_oyunun_cikmadan_onceki_videosu_okunmaz(self):
+        """The Witcher 3 Remastered (29.09.2026) eski oyunun sayfasında çıktı: daha eski video hangi adla olursa olsun
+        eski oyundur, bu oyuna okunmaz"""
+        basliklar = ("RTX 3060 - The Witcher 3: Wild Hunt - 1080p", "RTX 4060 - The Witcher 3 Wild Hunt Next Gen!",
+                     "GT 1030 - The Witcher 3 Remastered - The Bare Minimum!",
+                     "GTX 780 - The Witcher 3: Classic Edition - Old GPU? No Problem!")
+        self.bak(dict.fromkeys(basliklar), "2026-09-28T23:59:59Z")
+        for yayin in ("2026-09-29T00:00:00Z", None):
+            self.bak(dict.fromkeys(basliklar, 292030), yayin)
+
     def test_video_plani_yayin_tarihini_kullanir(self):
         for yayin, oyun in (("2020-10-10T00:00:00Z", None), ("2024-10-10T00:00:00Z", 2357570)):
             v = {"id": "x", "snippet": {"title": "Overwatch - RTX 3080", "description": "", "publishedAt": yayin},
@@ -3337,6 +3369,64 @@ class Gta5SurumDuzeltme(unittest.TestCase):
                {"id": self.ENH, "ad": "Grand Theft Auto V Enhanced", "takma": ["gta 5"]}]
         Y.oyun_ram_duzelt([a], self.YT({"v": ("GTX 480 | GTA 5", "", self.SONRA)}), Y.Eslestirici(gta, {"gpu": [], "cpu": []}))
         self.assertEqual((a["oyun_id"], a["durum"]), (self.LEG, "otomatik"))
+
+
+class EskiSurumIsareti(unittest.TestCase):
+    """ESKI_SURUM'daki oyunların kayıtlı ölçümleri: videosu oyun çıkmadan yayımlandıysa "eski_surum" (eski_surum_isaretle)."""
+    ONCE, SONRA = "2026-09-28T23:00:00Z", "2026-09-29T00:00:00Z"
+
+    class YT:
+        birim = 0
+
+        def __init__(self, yayin):
+            self.yayin, self.istenen = yayin, []
+
+        def detaylar(self, ids):
+            self.birim += 1
+            self.istenen += ids
+            return [{"id": i, "snippet": {"title": "GİZLİ BAŞLIK", "description": "", "publishedAt": self.yayin[i]}}
+                    for i in ids if i in self.yayin]
+
+    @staticmethod
+    def k(video_id, oyun=292030, **ek):
+        return {"video": video_id, "kanal": Y.TK.REFERANS_KANAL, "bas": 10, "oyun_id": oyun, "gpu": "RTX 2060", "ayar": "ultra",
+                "cozunurluk": 1080, "fps": 100.0, "durum": "otomatik", "tarih": "2026-12-08", **ek}
+
+    def test_yalniz_eski_videonun_kaydi_isaretlenir(self):
+        eski, yeni, silinmis, baska = self.k("a"), self.k("b"), self.k("c"), self.k("d", 570)
+        ow, ow_yeni, iki = self.k("e", 2357570), self.k("f", 2357570), self.k("a", ayar="dusuk")
+        hepsi = [eski, yeni, silinmis, baska, ow, ow_yeni, iki]
+        once = [dict(k) for k in hepsi]
+        yt = self.YT({"a": self.ONCE, "b": self.SONRA, "d": self.ONCE, "e": "2022-10-03T00:00:00Z", "f": self.ONCE})
+        s = Y.eski_surum_isaretle(hepsi, yt)
+        self.assertEqual([id(k) for k in s["isaretlenen"]], [id(eski), id(ow), id(iki)])
+        self.assertEqual((s["kota"], sorted(yt.istenen)), (1, ["a", "b", "c", "e", "f"]))
+        # Kayda yalnız bu alan yazılır (yayın tarihi ve başlık değil), başa: iş sona alan eklerken çakışmasın
+        self.assertEqual(hepsi, [{**k, "eski_surum": True} if n in (0, 4, 6) else k for n, k in enumerate(once)])
+        self.assertEqual(list(eski)[:4], ["video", "kanal", "eski_surum", "bas"])
+
+    def test_bakilan_oyun_yeniden_sorulmaz(self):
+        yt = self.YT({"a": self.ONCE, "e": self.ONCE})
+        kayitlar = [self.k("a"), self.k("e", 2357570)]
+        self.assertEqual(Y.eski_surum_isaretle(kayitlar, yt, [292030, 730])["isaretlenen"], [])
+        self.assertEqual(yt.istenen, ["e"])
+        Y.eski_surum_isaretle(kayitlar, yt, sorted(Y.ESKI_SURUM))
+        self.assertEqual((yt.istenen, yt.birim), (["e"], 1))
+
+    def test_elli_video_bir_birim_ve_cogu_gelmezse_dokunulmaz(self):
+        yayin = {f"v{i:02d}": self.ONCE for i in range(60)}
+        self.assertEqual(Y.eski_surum_isaretle([self.k(v) for v in yayin], self.YT(yayin))["kota"], 2)
+        kayitlar = [self.k(v) for v in yayin]
+        with self.assertRaises(RuntimeError):
+            Y.eski_surum_isaretle(kayitlar, self.YT({v: t for v, t in yayin.items() if v < "v29"}))
+        self.assertEqual(kayitlar, [self.k(v) for v in yayin])
+
+    def test_isaretli_kayit_yeniden_okunmaz_ve_olculmus_sayilmaz(self):
+        k = self.k("a", durum="kontrol", model=Y.OKUYUCU_MODEL)
+        self.assertEqual(Y.yeniden_okunacaklar([k]), [k])
+        self.assertEqual(Y.yeniden_okunacaklar([{**k, "eski_surum": True}]), [])
+        self.assertTrue(Y.kabul_edilen(self.k("a"), {Y.TK.REFERANS_KANAL}))
+        self.assertFalse(Y.kabul_edilen(self.k("a", eski_surum=True), {Y.TK.REFERANS_KANAL}))
 
 
 class Gta5YeniOkuma(unittest.TestCase):

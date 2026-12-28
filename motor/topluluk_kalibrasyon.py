@@ -473,7 +473,7 @@ def _cakisma_anahtari(k):
             or not k.get("gpu") or not k.get("ayar")):
         return None
     return (k["oyun_id"], k["gpu"], k["ayar"], k.get("cozunurluk"), k.get("olcekleme"), bool(k.get("fg")),
-            bool(k.get("rt")), bool(k.get("dlss5")), bool(k.get("performans_modu")))
+            bool(k.get("rt")), bool(k.get("dlss5")), bool(k.get("performans_modu")), bool(k.get("eski_surum")))
 
 
 def _medyan(v):
@@ -666,10 +666,10 @@ def cpu_ham_metni(k):
 
 def _kosullar_uygun(k):
     """Onaylı ve uygulamanın tahminiyle aynı koşulda okunmuş (1080p, ölçekleme / FG / RT kapalı, Minecraft'ta performans modu
-    kurulu değil) YouTube ölçümü mü? İşlemcisi ayrıca aranır."""
+    kurulu değil, oyunun yenilenmeden önceki sürümü değil) YouTube ölçümü mü? İşlemcisi ayrıca aranır."""
     return bool(k.get("tur") != "cpu" and k.get("cozunurluk") == 1080 and k.get("olcekleme") == "kapali" and not k.get("fg")
                 and not k.get("rt") and not k.get("dlss5") and not k.get("performans_modu") and not k.get("sinirli") and not k.get("mod")
-                and k.get("durum") in ("otomatik", "onayli") and k.get("oyun_id") and k.get("gpu") and k.get("ayar") in AYAR)
+                and not k.get("eski_surum") and k.get("durum") in ("otomatik", "onayli") and k.get("oyun_id") and k.get("gpu") and k.get("ayar") in AYAR)
 
 
 def _yt_grubu(k):

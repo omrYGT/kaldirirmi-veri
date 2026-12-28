@@ -66,7 +66,8 @@ class Denetim(unittest.TestCase):
         for ad, ek in (("dogrulanmis", {"celiski": "dogrulandi"}), ("elle onaylı", {"durum": "onayli"}),
                        ("kontrol", {"durum": "kontrol"}), ("işlemcisi yok", {"cpu": None}), ("tanınmayan işlemci", {"cpu": "yok"}),
                        ("1440p", {"cozunurluk": 1440}), ("ölçekleme", {"olcekleme": "kalite"}), ("FPS sınırı", {"sinirli": True}),
-                       ("onaysız kanal", {"kanal": "baska"}), ("ışın izleme", {"rt": True})):
+                       ("onaysız kanal", {"kanal": "baska"}), ("ışın izleme", {"rt": True}),
+                       ("eski sürüm", {"eski_surum": True})):
             self.assertEqual(self.celisen(UYUMLU + [{**uygun, **ek}]), [], ad)
         self.assertEqual(self.celisen(UYUMLU + [uygun]), [("x", 7.0)])
 

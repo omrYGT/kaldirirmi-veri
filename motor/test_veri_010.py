@@ -190,6 +190,17 @@ class Kanit(unittest.TestCase):
             kararlar = {"baska@1": "k", **({"vid1@30": karar} if karar else {})}
             self.assertEqual(len(kanit.kanitlar(modlu, kararlar).get(-4, [])), bekle, karar)
 
+    def test_eski_surum_testi_kalibrasyon_birakana_kadar_gorunur(self):
+        """Yenilenen oyunun (The Witcher 3 Remastered) eski sürümünden test listede yok; "mod"daki gibi, kalibrasyon onu hâlâ
+        sayıyorsa o gün görünür kalır"""
+        eski = [olcum(oyun_id=292030, eski_surum=True)]
+        for karar, bekle in (("k", 1), ("kc", 1), ("diger", 0), (None, 0)):
+            kararlar = {"baska@1": "k", **({"vid1@30": karar} if karar else {})}
+            self.assertEqual(len(kanit.kanitlar(eski, kararlar).get(292030, [])), bekle, karar)
+        uc = [olcum(video=v, fps=100, low1=50) for v in "abc"]
+        self.assertEqual(kanit.low_oranlari(uc)[0], {100: 0.5})
+        self.assertEqual(kanit.low_oranlari(uc + [olcum(video=v, fps=100, low1=90, eski_surum=True) for v in "defg"]), ({100: 0.5}, 0.5))
+
     def test_uzaklik_denetimi(self):
         """Yayınlanan tahminle aynı kart, işlemci, RAM ve ayar; oran iki yönde de 1,5"""
         oyun = {"id": 100, "min": {"gpu": 20.0, "cpu": 20.0, "ram": 8.0}, "oner": {"gpu": 50.0, "cpu": 50.0, "ram": 16.0}}
