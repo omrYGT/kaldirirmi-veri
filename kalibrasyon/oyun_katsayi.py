@@ -24,7 +24,8 @@ import motor_v2 as V2  # noqa: E402
 import motor_v3 as V3  # noqa: E402
 from olcum_3050L import OLCUM  # noqa: E402
 
-KOTU = {'Control', 'Microsoft Flight Simulator'}  # ölçüm sürümü / ayarları belirsiz
+KOTU = {'Control', 'Microsoft Flight Simulator',  # ölçüm sürümü / ayarları belirsiz
+        'The Witcher 3: Wild Hunt'}               # ölçüm Remastered'dan (29.09.2026) önceki oyunun
 SINIR = (0.35, 3.0)
 
 

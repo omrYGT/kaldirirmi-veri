@@ -10,6 +10,7 @@ motor/topluluk_kalibrasyon.py:
   ("k", "kc", "cpu", "coz", "kanal", "diger") data/kalibrasyon_kararlari.json'a yazılır.
 Kullanım:  python motor/test_topluluk_kalibrasyon.py
 """
+import ast
 import json
 import math
 import os
@@ -1237,6 +1238,20 @@ class ElleOlcumSurumu(unittest.TestCase):
         self.assertEqual(eslesme["Grand Theft Auto V"], 271590)
         self.assertIn("271590", elle)
         self.assertNotIn("3240220", elle)
+
+    def test_witcher3_elle_olcumu_yenilemeden_onceki_oyunun(self):
+        """Notebookcheck'in ölçümü Remastered'dan (29 Eylül 2026) önceki oyunundur: 292030'un elle katsayısı yoktur,
+        üretici betik de geri yazmaz."""
+        with open(TK.ELLE, encoding="utf-8") as f:
+            self.assertNotIn("292030", json.load(f))
+        kal = os.path.join(TK.KOK, "kalibrasyon")
+        with open(os.path.join(kal, "eslesme.json"), encoding="utf-8") as f:
+            adlar = {ad for ad, i in json.load(f).items() if i == 292030}
+        with open(os.path.join(kal, "oyun_katsayi.py"), encoding="utf-8") as f:
+            haric = next(ast.literal_eval(s.value) for s in ast.parse(f.read()).body
+                         if isinstance(s, ast.Assign) and s.targets[0].id == "KOTU")
+        self.assertTrue(adlar)
+        self.assertLessEqual(adlar, haric)
 
 
 if __name__ == "__main__":

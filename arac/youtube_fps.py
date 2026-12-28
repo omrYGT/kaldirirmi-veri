@@ -390,7 +390,8 @@ GTA5_ADLARI = ("gta 5", "gta v", "grand theft auto 5", "grand theft auto v")
 ESKI_SURUM = {2357570: ("2022-10-04", None, {"overwatch"}),          # Overwatch (listede yok)
               730: ("2023-09-27", 4465480, {"csgo", "cs go"}),   # Counter-Strike: Global Offensive
               GTA5_ENHANCED: ("2025-03-04", GTA5_LEGACY, set(GTA5_ADLARI)),
-              292030: ("2026-09-29", None, None)}                  # The Witcher 3 Remastered
+              # The Witcher 3 Remastered. Elle katsayısı da yok (oyun_katsayilari.json): 2,031 eski oyunda ölçülmüştü
+              292030: ("2026-09-29", None, None)}
 
 
 def roma_rakam(n):
