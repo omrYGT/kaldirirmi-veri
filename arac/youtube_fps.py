@@ -358,8 +358,11 @@ def normal(s):
 ROMA = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9", "x": "10"}
 RAKAM_ROMA = {v: k for k, v in ROMA.items()}
 # Oyun adından hemen sonra gelince başka (devam / yeniden yapım) oyunu gösteren sözcük: "Kingdom Come Deliverance 2",
-# "Rayman Legends Retold". O tam ad listede yoksa video listedeki oyuna eşleştirilmez.
-DEVAM = re.compile(r"[2-9]|ii|iii|iv|vi|vii|viii|ix|remake|retold|reforged|reborn|rebirth")
+# "Rayman Legends Retold", "Watch Dogs Legion", "Quake Champions". O tam ad listede yoksa video listedeki oyuna eşleştirilmez.
+DEVAM = re.compile(r"[2-9]|ii|iii|iv|vi|vii|viii|ix|remake|retold|reforged|reborn|rebirth|legion|champions")
+# Yenilemesi (Remastered) Steam'de ayrı sayfa olan oyunlar: Crysis, Crysis 2. Genel kural değildir; Days Gone ve The
+# Witcher 3'ün yenilemesi aynı sayfadadır.
+YENILEMESI_AYRI = {17300, 108800}
 # Oyun adından sonra gelince AYNI oyunu gösteren ekler (sürüm, güncelleme, test sözcükleri): "The Witcher 3:
 # Classic Edition", "STALKER 2: Update 2.0", "The Witcher 3 Remastered & Next Gen". ":" kuralı bunlarda işlemez.
 # normal() metnin başına uygulanır. "Hell Let Loose: Vietnam" gibi gerçek alt başlıklar bu listede yoktur.
@@ -392,11 +395,12 @@ GTA5_ADLARI = ("gta 5", "gta v", "grand theft auto 5", "grand theft auto v")
 # {oyun: (çıkış günü, önceki oyunun kimliği ya da None, iki oyunun ortak adları)}: çıkıştan önce yayımlanan videoda
 # ortak ad önceki oyundur. Ortak adlar None: yenileme eski oyunun sayfasında çıktı, bütün adlar ortaktır. Yeni eklenen
 # oyunun kayıtlı ölçümlerine YouTube işi bir kez bakar (eski_surum_isaretle).
+WITCHER3 = 292030
 ESKI_SURUM = {2357570: ("2022-10-04", None, {"overwatch"}),          # Overwatch (listede yok)
               730: ("2023-09-27", 4465480, {"csgo", "cs go"}),   # Counter-Strike: Global Offensive
               GTA5_ENHANCED: ("2025-03-04", GTA5_LEGACY, set(GTA5_ADLARI)),
               # The Witcher 3 Remastered. Elle katsayısı da yok (oyun_katsayilari.json): 2,031 eski oyunda ölçülmüştü
-              292030: ("2026-09-29", None, None)}
+              WITCHER3: ("2026-09-29", None, None)}
 
 
 def roma_rakam(n):
@@ -531,6 +535,14 @@ def minecraft_modlari(metin, etiketler):
     return [m or genel for m in kendi]
 
 
+# Uygulamadaki dört ön ayara uymayan bölümler: ölçeklemeli ya da değiştirilmiş görüntü. "NIS N / Native" doğal çözünürlüktür;
+# yalın "TAA" kenar yumuşatmadır, modlusu ("TAA Quality") Ubisoft'un ölçeklemesidir. MOD: Minecraft'ta ayrı işlenir.
+UYGULAMADA_YOK = re.compile(r"\bultra[ -]low\b|\bnis\b(?! ?(?:n|native)\b)|\brsr\b|\bhalf[ -]?res(?:olution)?\b|\binterlaced\b"
+                            r"|\brender resolution\b|\btaa[ :(-]*(?:q|quality|b|balanced|p|performance|up)\b")
+MOD = re.compile(r"\b(?:mods?|modded)\b")
+FG = re.compile(r"\b(?:fg|frame ?gen(?:eration)?|mfg|afmf ?\d?)\b")
+
+
 def bolum_etiketi(metin, shader=False):
     """'1080p Ultra DLSS Quality + FG' -> {cozunurluk, ayar, olcekleme, olcekleyici, fg, rt, dlss5, kenar, degisik}
     ya da None. Doğaldan düşük çözünürlük ölçeği (ör. "75% RS") ölçekleme sayılır: olcekleme "ozel".
@@ -545,6 +557,8 @@ def bolum_etiketi(metin, shader=False):
         ek["performans_modu"] = True
     if re.search(r"\b(msaa|ssaa|supersampl\w*|dsr|dldsr)\b", m):
         return None   # Ultra + MSAA gibi uygulamada olmayan ayarlar kullanılmaz
+    if UYGULAMADA_YOK.search(m) or (not shader and MOD.search(m)):
+        return None
     # DLSS 5 (nöral işleme) ayrı tutulur: ölçekleme değil, FPS'i düşüren ek bir efekt. Kalibrasyona girmez.
     dlss5 = bool(re.search(r"\bdlss ?5(\.\d)?\b|neural render", m))
     m = re.sub(r"\bdlss ?5(\.\d)?\b( neural rendering)?", " ", m) if dlss5 else m
@@ -570,7 +584,7 @@ def bolum_etiketi(metin, shader=False):
         olcekleme = "ozel" if olcek == "dusuk" else "kapali"
         olc = "rs" if olcek == "dusuk" else None
     return {"cozunurluk": coz, "ayar": ayar, "olcekleme": olcekleme,
-            "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
+            "olcekleyici": olc, "fg": bool(FG.search(m)),
             "rt": isin, "dlss5": dlss5, "kenar": kenar,
             "degisik": bool(re.search(DEGISIK, m)), **ek}
 
@@ -848,6 +862,14 @@ class Eslestirici:
                 return False
         return True
 
+    def baska_anlamda(self, baslik, k, oyun_id):
+        """Başlıkta k'nin her geçişi başka bir şeyi mi anlatıyor: oyun modu ("Dirty Bomb mode"), iyelik eki almış tek
+        sözcük ("A Thief's End") ya da ayrı sayfası olan yenileme ("Crysis?? (Remastered)")."""
+        gecis = self._sonrasi(baslik, k)
+        return bool(gecis) and all(
+            re.match(r"\s+mode\b", geri) or (" " not in k and re.match(r"'s\b", geri))
+            or (oyun_id in YENILEMESI_AYRI and re.match(r"[\s?!:(]*remastered\b", geri)) for geri in gecis)
+
     def numara_celisir(self, baslik, k, oyun_id):
         """Başlıkta k'nin her geçişinden sonra, oyunun kendi adlarındaki numaralarla çelişen bir devam numarası mı
         geliyor? "Battlefield 5" -> "battlefield" (Battlefield 6'nın takma adı) ve "FIFA 17" -> "fifa" için True;
@@ -891,18 +913,26 @@ class Eslestirici:
 
     @staticmethod
     def _onceki_surum(baslik, ad, oyun_id, yayin):
-        """Başlıktaki ortak ad (ESKI_SURUM), oyun çıkmadan yayımlanan videoda önceki sürümü mü gösteriyor?"""
+        """Başlıktaki ortak ad (ESKI_SURUM), oyun çıkmadan yayımlanan videoda önceki sürümü mü gösteriyor? "Classic Edition"
+        yazan Witcher 3 videosu, Remastered'dan sonra yayımlansa da eski sürümdür."""
+        if oyun_id == WITCHER3 and " classic edition " in f" {normal(baslik)} ":
+            return True
         tarih, _, ortak = ESKI_SURUM.get(oyun_id, ("", None, ()))
         return ((ortak is None or ad in ortak) and (yayin or tarih)[:10] < tarih
                 and not (oyun_id == GTA5_ENHANCED and gta5_yazan_surum(baslik) == GTA5_ENHANCED))
 
     def baska_oyun(self, baslik, oyun_id, yayin=None):
-        """Başlıkta oyunun bir adı geçiyor ama video kesin olarak başka oyunun mu (çelişen numara, serinin başka
-        oyunu, oyun çıkmadan önceki ortak ad)? Eski kayıtların denetimi içindir; ad hiç geçmiyorsa False."""
+        """Başlıkta oyunun bir adı geçiyor ama video kesin olarak başka oyunun mu (çelişen numara, serinin başka oyunu,
+        "Legion" gibi devam sözcüğü, başka anlamda geçen ad, oyun çıkmadan önceki ortak ad)? Eski kayıtların denetimi
+        içindir; ad hiç geçmiyorsa False. Rakamla devam (devamli) sayılmaz: "Cyberpunk 2077 2.0" sürüm numarasıdır."""
         t = " " + normal(baslik) + " "
-        return any(self.numara_celisir(baslik, k, oyun_id) or self.seri_baska_oyun(baslik, k, oyun_id)
-                   or self._onceki_surum(baslik, k, oyun_id, yayin)
-                   for k in self.tam.get(oyun_id, ()) if " " + k + " " in t)
+
+        def baska(k):
+            return self.baska_anlamda(baslik, k, oyun_id) or self._onceki_surum(baslik, k, oyun_id, yayin)
+        return any(baska(k) or self.numara_celisir(baslik, k, oyun_id) or self.seri_baska_oyun(baslik, k, oyun_id)
+                   or (self.devamli(t, k) and not re.search(" " + re.escape(k) + r" (?:\d|[ivx]+ )", t))
+                   for k in self.tam.get(oyun_id, ()) if " " + k + " " in t) or any(
+            baska(k) for k, v in self.ana.items() if v == oyun_id and " " + k + " " in t)
 
     @staticmethod
     def bolum_basinda(baslik, k):
@@ -934,7 +964,16 @@ class Eslestirici:
 
         def uygun(metin, tt, k, v):
             return not (self.alt_baslikli(metin, k, self.tam.get(v, ())) or self.devamli(tt, k)
-                        or self.numara_celisir(metin, k, v) or self.seri_baska_oyun(metin, k, v))
+                        or self.numara_celisir(metin, k, v) or self.seri_baska_oyun(metin, k, v)
+                        or self.baska_anlamda(metin, k, v))
+
+        def elenmis(v):
+            """Oyunun tam adı başlığın bütününde geçiyor ve orada elenmiş mi ("Bloodlines 2")?"""
+            for k in self.tam.get(v, ()):
+                t = next((t for t in (ham_t, roma_t) if " " + k + " " in t), None)
+                if t and not uygun(baslik, t, k, v):
+                    return True
+            return False
         for k, v in self.oyun.items():
             t = ham_t if " " + k + " " in ham_t else roma_t
             if (len(k) >= 4 and " " + k + " " in t and (en is None or len(k) > len(en[0]))
@@ -945,7 +984,7 @@ class Eslestirici:
             # "Kingdom Come: Deliverance 2", "Call of Duty: Warzone Rebirth")
             if (len(k) >= 4 and " " + k + " " in ham_t and (en is None or len(k) > len(en[0]))
                     and not any(" " + a + " " in ham_t for a in self.tam.get(v, ())) and self.ana_uygun(baslik, k)
-                    and not self.numara_celisir(baslik, k, v)):
+                    and not self.numara_celisir(baslik, k, v) and not self.baska_anlamda(baslik, k, v)):
                 en = (k, v)
         if en:
             return en
@@ -953,7 +992,7 @@ class Eslestirici:
         for parca in re.split(r"\s+[-–—|]\s+|[!?(]", baslik):
             v = self.oyun_bul(parca) if len(normal(parca)) >= 8 else None
             tp = " " + normal(parca) + " "
-            if v and all(uygun(parca, tp, k, v)
+            if v and not elenmis(v) and all(uygun(parca, tp, k, v)
                          for k, i in self.oyun.items() if i == v and tp.startswith(" " + k + " ")):
                 return normal(parca), v
         return None
@@ -1338,7 +1377,8 @@ class Gemini:
         istem = (
             "This is a PC game benchmark video. Find every segment where the game is tested with a specific "
             "resolution and graphics preset (the video usually shows the settings menu or a text label before each "
-            "test). For each segment give start and end seconds, the resolution (e.g. 1080p, 1440p, 4K), the preset "
+            "test). For each segment give its start (\"bas\") and end (\"son\") as \"m:ss\" text exactly as on the player's "
+            "clock (e.g. \"11:44\", never 1144 or a number of seconds), the resolution (e.g. 1080p, 1440p, 4K), the preset "
             "name exactly as shown (e.g. Low, Medium, High, Very High, Ultra), the anti-aliasing method if shown "
             "(e.g. TAA, FXAA, SMAA, DLAA, FSR Native AA), the upscaler and its mode if any "
             "(e.g. DLSS Quality, FSR Balanced, or none), whether frame generation is on, and whether DLSS 5 neural rendering is on (write 'DLSS 5' in the label if it is). Then read the FPS from "
@@ -1346,7 +1386,7 @@ class Gemini:
             + (ek_istem or OYNANIS_ISTEM) + LOW1_ISTEM + (MOD_ISTEM if mod else "")
             + "Only report what you can actually read; use null otherwise. Never estimate or guess. "
             "If the video shows two or more GPUs side by side, set \"birden_fazla_gpu\": true.\n"
-            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": 30, "son": 200, '
+            'Answer ONLY with JSON: {"birden_fazla_gpu": false, "bolumler": [{"bolum": 0, "bas": "0:30", "son": "3:20", '
             '"etiket": "1080p Ultra DLSS Quality FG", ' + (MOD_ORNEK if mod else "") + '"okumalar": [' + self._ornek_okuma(ek_istem) + ']}]}'
         )
         c = self._sor(video_id, istem, modeller=modeller) if modeller else self._sor(video_id, istem)
@@ -1355,13 +1395,29 @@ class Gemini:
 
     @staticmethod
     def bolumler_cevaptan(cevap, sure, shader=False):
-        """bul_ve_oku cevabındaki bölümleri, açıklamadan çıkarılmış gibi bölüm listesine çevirir."""
-        bolumler = []
-        for i, b in enumerate(cevap.get("bolumler", [])):
-            b["bolum"] = i
+        """bul_ve_oku cevabındaki bölümleri, açıklamadan çıkarılmış gibi bölüm listesine çevirir. Zamanlar "m:ss" metnidir;
+        sayı gelmişse saniyedir, ama videonun süresini aşıyorsa ve hepsi öyle okunabiliyorsa dakika-saniyedir
+        (11:44 yerine 1144). Videonun sonundan sonra başlayan bölüm atılır."""
+        def oku(x):
+            """(değer, düz sayı mı)"""
+            if isinstance(x, str) and ":" in x:
+                return zaman_saniye(x), False
+            return int(x), True
+        bolumler, zamanlar = [], []
+        for b in cevap.get("bolumler", []):
             try:
-                bas, son = int(b["bas"]), int(b.get("son") or sure)
-            except (KeyError, TypeError, ValueError):
+                zamanlar.append((oku(b["bas"]), oku(b["son"]) if b.get("son") else (sure, False)))
+            except (KeyError, IndexError, TypeError, ValueError):
+                zamanlar.append(None)
+        sayilar = [x for z in zamanlar if z for x, duz in z if duz]
+        dakikali = bool(sayilar) and max(sayilar) > sure + 5 and all(x % 100 < 60 for x in sayilar)
+        for i, (b, z) in enumerate(zip(cevap.get("bolumler", []), zamanlar)):
+            b["bolum"] = i
+            if not z:
+                bolumler.append(None)
+                continue
+            bas, son = (x // 100 * 60 + x % 100 if duz and dakikali else x for x, duz in z)
+            if bas >= sure:
                 bolumler.append(None)
                 continue
             etiket = bolum_etiketi(str(b.get("etiket") or ""), shader)
@@ -2181,15 +2237,17 @@ def ornek_kontrol(gem, olcumler, sayac, en_fazla=ORNEK_PENCERE_ISTEK, bugun=None
 YANLIS_OYUN = "yanlış oyun"   # not: video başka oyunun (bkz. oyun_ram_duzelt); kayıt durur ama hiç yeniden okunmaz
 SURUM_BELIRSIZ = "sürüm belirsiz"   # not: GTA V'in hangi sürümü bilinmiyor (bkz. gta5_surumu); hiç yeniden okunmaz
 
+AYAR_FARKLI = "ayar uygulamada yok"   # not: test uygulamadaki ön ayarla yapılmamış (NIS, mod, 720p); hiç yeniden okunmaz
+
 
 def yanlis_oyun_mu(k):
-    """Kaydın oyunu yanlış ya da belirsiz mi, ya da oyunun eski sürümü mü ("eski_surum")? Yeniden okunmaz; FPS okuması doğru
+    """Kaydın oyunu yanlış ya da belirsiz mi, oyunun eski sürümü mü ("eski_surum") ya da ayarı uygulamada yok mu? Yeniden okunmaz; FPS okuması doğru
     olsa da "kontrol"deki kayıt "kontrol" kalır."""
-    return bool(k.get("eski_surum") or {YANLIS_OYUN, SURUM_BELIRSIZ} & set((k.get("not") or "").split("; ")))
+    return bool(k.get("eski_surum") or {YANLIS_OYUN, SURUM_BELIRSIZ, AYAR_FARKLI} & set((k.get("not") or "").split("; ")))
 
 
 def oyun_yuzunden_kontrol(k, neden):
-    """Kaydı oyunu yüzünden "kontrol"e alır: notuna neden (YANLIS_OYUN / SURUM_BELIRSIZ) yazılır, bekleyen yeniden
+    """Kaydı oyunu ya da ayarı yüzünden "kontrol"e alır: notuna neden (YANLIS_OYUN / SURUM_BELIRSIZ / AYAR_FARKLI) yazılır, bekleyen yeniden
     okumaları kalkar (kaydı geri açamasın, istek harcamasın)."""
     k["durum"] = "kontrol"
     not_ekle(k, neden)
@@ -2917,7 +2975,7 @@ def cpu_bolumleri_ayir(aciklama, sure, esl, baslik="", yayin=None, gpu=None):
         b = {
             "bas": bas, "son": son, "ad_ham": ad, "oyun_id": oyun_id,
             "cozunurluk": coz, "ayar": ayar, "olcekleme": "ozel" if olc else "kapali",
-            "olcekleyici": olc, "fg": bool(re.search(r"\b(fg|frame ?gen(eration)?|mfg)\b", m)),
+            "olcekleyici": olc, "fg": bool(FG.search(m)),
             "rt": bool(re.search(r"\b(rt|ray ?tracing|path ?tracing|pt)\b", m)), "dlss5": dlss5,
             "kenar": kenar_sinifi(m), "degisik": bool(re.search(DEGISIK, m)),
         }

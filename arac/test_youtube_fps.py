@@ -3171,7 +3171,7 @@ class YanlisOyun(unittest.TestCase):
                      "GTX 780 - The Witcher 3: Classic Edition - Old GPU? No Problem!")
         self.bak(dict.fromkeys(basliklar), "2026-09-28T23:59:59Z")
         for yayin in ("2026-09-29T00:00:00Z", None):
-            self.bak(dict.fromkeys(basliklar, 292030), yayin)
+            self.bak({**dict.fromkeys(basliklar, 292030), basliklar[-1]: None}, yayin)     # Classic Edition: hep eski sürüm
 
     def test_video_plani_yayin_tarihini_kullanir(self):
         for yayin, oyun in (("2020-10-10T00:00:00Z", None), ("2024-10-10T00:00:00Z", 2357570)):
@@ -3535,7 +3535,7 @@ class AltBaslik(unittest.TestCase):
             "RTX 4060 - Battlefield 6 - 1080p Low": 2807960,
             # 08.12.2026: "oyun listede yok" diye atlanan ama listede olanlar (":" kuralı, sürüm ekleri, noktalar)
             "GTX 980 Ti - The Witcher 3 Remastered & Next Gen - 11 Year Old GPU POWERHOUSE!": 292030,
-            "GTX 780 - The Witcher 3: Classic Edition - Old GPU? No Problem!": 292030,
+            "GTX 780 - The Witcher 3: Classic Edition - Old GPU? No Problem!": None,     # eski sürüm, tarihe bakılmaz
             "GT 1030 - The Witcher 3 Remastered - The Bare Minimum!": 292030,
             "RTX 4060 - The Witcher 3 Wild Hunt Next Gen!": 292030,
             "RTX 3060 - The Witcher 3: Wild Hunt - 1080p": 292030,
@@ -5082,6 +5082,109 @@ class ButceAc(unittest.TestCase):
         ayni = Y.butce_ac(dict(eski), "2026-12-27")
         self.assertEqual({a: ayni[a] for a in eski}, eski)
         self.assertEqual((ayni["ornek_istek"], ayni["model_istek"], ayni["kanal_istek"]), (0, {}, {}))
+
+
+class BaskaOyunVeAyar(unittest.TestCase):
+    """28.12.2026 denetimi: 25 kayıt yanlış oyuna, 19 kayıt uygulamada olmayan ayarla yazılmıştı."""
+    BASKA = {"RX 580 | Watch Dogs Legion - 1080p - All Settings": 243470,
+             "Uncharted 4 : A Thief's End | RTX 3050 Laptop": 239160,
+             "GTX 1650 Super | COD Black Ops: Cold War / Dirty Bomb mode": 333930,
+             "RTX 3060 Ti | Can It Run Crysis?? (Remastered) - 1080p": 17300,
+             "RTX 3060 | Crysis 2 Remastered - 1080p": 108800,
+             "Vampire: The Masquerade – Bloodlines 2 | RTX 3050 Laptop": 2600,
+             "GTX 1060 | Quake Champions BETA": 2310,
+             "GTX 780 - The Witcher 3: Classic Edition - Old GPU? No Problem!": 292030}
+    AYNI = {"RX 580 | Watch Dogs - 1080p": 243470, "RX 580 | Watch Dogs 2 - 1080p": 447040, "GTX 1060 | Thief - 1080p": 239160,
+            "GTX 1060 | Dirty Bomb": 333930, "GTX 1060 | Quake": 2310, "RTX 3060 | Crysis - 1080p": 17300,
+            "RTX 3060 | Can It Run Crysis?? - 1080p": 17300, "RTX 3060 | Crysis 3 Remastered": 2096610,
+            "RTX 3060 | Vampire: The Masquerade – Bloodlines": 2600, "RTX 3060 - The Witcher 3 Remastered": 292030,
+            "RTX 3060 - Days Gone Remastered": 1259420, "Can the GTX 750 Ti still play Fortnite ??": "Fortnite",
+            "RTX 4070 in Starfield - DLSS": "Starfield",
+            # adın bir geçişi oyunun kendisiyse öteki geçişler engellemez
+            "Thief's Tale | Thief - GTX 1060": 239160}
+
+    @classmethod
+    def setUpClass(cls):
+        oyunlar = json.load(open(os.path.join(Y.KOK, "yayin", "oyunlar.json"), encoding="utf-8"))
+        cls.id = {o["ad"]: o["id"] for o in oyunlar}
+        cls.esl = Y.Eslestirici(oyunlar, {"gpu": [], "cpu": []})
+
+    def test_baska_oyunun_videosu_eslesmez(self):
+        for baslik, eski in self.BASKA.items():
+            self.assertIsNone(self.esl.oyun_basliktan(baslik, "2026-12-01T00:00:00Z"), baslik)
+            self.assertTrue(self.esl.baska_oyun(baslik, eski, "2026-12-01T00:00:00Z"), baslik)
+
+    def test_kendi_videosu_eslesir(self):
+        for baslik, oyun in self.AYNI.items():
+            oyun = self.id.get(oyun, oyun)
+            self.assertEqual(self.esl.oyun_basliktan(baslik, "2026-12-01T00:00:00Z"), oyun, baslik)
+            self.assertFalse(self.esl.baska_oyun(baslik, oyun, "2026-12-01T00:00:00Z"), baslik)
+
+    def test_surum_numarasi_baska_oyun_degil(self):
+        for baslik, oyun in (("Cyberpunk 2077 2.0 on the RTX 3060 Ti!", 1091500), ("GTX 1060 | Dota 2, 7.0 Update | 1080p", 570)):
+            self.assertFalse(self.esl.baska_oyun(baslik, oyun), baslik)
+
+    def test_uygulamada_olmayan_ayar_okunmaz(self):
+        for metin in ("1080p Ultra Low", "1080p Low / NIS", "1080p Minimum NIS Quality Low", "1080p Low RSR", "1080p Low / Half Res",
+                      "1080p Low (interlaced)", "1080p Low Render Resolution", "1080p Low + Graphics Mod", "1080p High mods",
+                      "1080p Modded Ultra", "1080p Low / TAA Q", "1080p Low / TAA Quality", "1080p Low TAA B", "1080p Low TAA Balanced",
+                      "1080p Low TAA P", "1080p Low TAA (Performance)", "1080p Low TAA UP"):
+            self.assertIsNone(Y.bolum_etiketi(metin), metin)
+
+    def test_uygulamadaki_ayar_okunur(self):
+        for metin, ayar in (("1080p Ultra NIS N", "ultra"), ("1080p Ultra NIS Native", "ultra"), ("1080p Low TAA", "dusuk"),
+                            ("1080p TAA Low", "dusuk"), ("1080p High / TAA / Quality textures", "yuksek"), ("1080p Ultra 4xMSAA", "ultra"),
+                            ("1080p Low Performance Mode", "dusuk")):
+            e = Y.bolum_etiketi(metin)
+            self.assertEqual((e["ayar"], e["olcekleme"]), (ayar, "kapali"), metin)
+        self.assertTrue(Y.bolum_etiketi("1080p Low Performance Mode")["performans_modu"])
+        self.assertIsNotNone(Y.bolum_etiketi("1080p High / Sodium mod", shader=True), "Minecraft'ta mod ayrı işlenir")
+
+    def test_afmf_kare_uretimidir(self):
+        for metin in ("1080p Ultra AFMF", "1080p Ultra / AFMF2", "1080p Ultra AFMF 2"):
+            self.assertTrue(Y.bolum_etiketi(metin)["fg"], metin)
+        self.assertEqual(open(Y.__file__, encoding="utf-8").read().count("|mfg)"), 0, "iki yerde de aynı ifade")
+
+    def test_ayar_farkli_kayit_yeniden_okunmaz(self):
+        k = {"durum": "otomatik", "ornek": "bekliyor", "kesit": [1, 2], "not": "x"}
+        Y.oyun_yuzunden_kontrol(k, Y.AYAR_FARKLI)
+        self.assertEqual(k, {"durum": "kontrol", "not": "x; ayar uygulamada yok"})
+        self.assertTrue(Y.yanlis_oyun_mu(k))
+
+
+class BulunanBolumZamani(unittest.TestCase):
+    """bul_ve_oku: Gemini 11:44'ü 1144 yazınca bölüm 1144. saniye sanılıyordu (55 kayıt)."""
+
+    def zaman(self, sure, *ciftler):
+        b = [{"etiket": "1080p Ultra", "bas": bas, **({"son": son} if son is not None else {})} for bas, son in ciftler]
+        return [x and (x["bas"], x["son"]) for x in Y.Gemini.bolumler_cevaptan({"bolumler": b}, sure)]
+
+    def test_dakika_saniye_yazilmis_sayi(self):
+        self.assertEqual([x[0] for x in self.zaman(986, (14, 218), (224, 438), (444, 707), (715, 914), (1409, 1624))],
+                         [14, 144, 284, 435, 849])
+        self.assertEqual(self.zaman(986, (1144, None)), [(704, 986)], "süre çevrilmez")
+
+    def test_saniye_oldugu_gibi(self):
+        self.assertEqual(self.zaman(400, (30, 200), (205, None)), [(30, 200), (205, 400)])
+        self.assertEqual(self.zaman(400, (30, 200), (205, 405)), [(30, 200), (205, 405)], "5 sn taşma olağan")
+        self.assertEqual(self.zaman(400, (30, 175), (180, 420)), [(30, 175), (180, 420)], "175 dakika-saniye olamaz")
+
+    def test_metin(self):
+        self.assertEqual(self.zaman(5000, ("0:30", "3:20"), ("11:44", None), ("1:02:03", "1:05:00")),
+                         [(30, 200), (704, 5000), (3723, 3900)])
+        self.assertEqual(self.zaman(400, ("bozuk", "3:20"), ("1:xx", "3:20"), ("30", "200")), [None, None, (30, 200)])
+
+    def test_videonun_sonundan_sonraki_bolum_atilir(self):
+        self.assertEqual(self.zaman(400, ("6:40", "7:00"), ("0:30", "2:00"), (475, 480)), [None, (30, 120), None])
+
+    def test_istem_dakika_saniye_ister(self):
+        gem, istem = Y.Gemini.__new__(Y.Gemini), []
+        gem.gonderilen = gem.sure = 0
+        gem._sor = lambda v, i, **k: istem.append(i) or {"bolumler": []}
+        gem.bul_ve_oku("v")
+        self.assertIn('"bas": "0:30", "son": "3:20"', istem[0])
+        self.assertIn("m:ss", istem[0])
+        self.assertNotIn("end seconds", istem[0])
 
 
 if __name__ == "__main__":
