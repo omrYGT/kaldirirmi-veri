@@ -388,6 +388,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I7-3610QM",
+   "sayi": 1,
+   "oyunlar": [
+    "Nocturnal"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I7-8650U",
    "sayi": 1,
    "oyunlar": [
@@ -1390,5 +1400,12 @@
   }
  ],
  "okunamayan_toplam": 260,
- "guven_tutarsiz": []
+ "guven_tutarsiz": [
+  {
+   "id": 1172470,
+   "ad": "Apex Legends",
+   "guven": 11,
+   "katilan": 10
+  }
+ ]
 }

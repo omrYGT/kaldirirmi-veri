@@ -852,6 +852,12 @@
    "ad": "Intel Core i3-6100T",
    "puan": 29,
    "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Celeron N4500",
+   "puan": 16,
+   "tarih": "2026-12-28"
   }
  ]
 }
