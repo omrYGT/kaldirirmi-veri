@@ -12316,5 +12316,161 @@
   "pop": 12.339,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 8080,
+  "ad": "Kane and Lynch: Dead Men™",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "13 Dec, 2007",
+  "yakinda": false,
+  "inceleme": 2635,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8080/header.jpg?t=1614294455",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum configuration\n(800x600, detail reduced)\nOS: Windows XP Service Pack 2, Windows Vista\nProcessor: Intel Pentium 4 2Ghz or AMD Athlon XP 1800+\nRAM: 1GB\nVideo card: 128 MB NVIDIA 6600 or better/ATI X1300 or better\nHARD DRIVE SPACE: 7GB\nINPUT DEVICES: 100% Windows 2000/XP compatible mouse and keyboard\nRecommended configuration\n(Up to 1280x960, all features on)\nProcessor: Intel Pentium 4 2.5Ghz or AMD Athlon XP 2400+\nOptimum configuration\n(1600x1200, all features on)\nProcessor: Intel Pentium 4 3Ghz or AMD Athlon XP 3000+\nRAM: 2GB\nVideo card: 128 MB NVIDIA 8300 or better/ATI X1800 or better\nINPUT DEVICES: 100% Windows 2000/XP compatible mouse and keyboard or Xbox 360-compatible controller",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP Service Pack 2, Windows Vista",
+     "islemci": "Intel Pentium 4 3Ghz or AMD Athlon XP 3000+",
+     "ram": "2GB",
+     "ekran_karti": "128 MB NVIDIA 8300 or better/ATI X1800 or better"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.661,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 6100,
+  "ad": "Eets",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "20 Dec, 2006",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6100/b97e6e9de18d08941c872fc73abae7c2dc91ccfe/header.jpg?t=1782411549",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Note: Eets originally ran on Windows 98 / ME / 2000 / XP / Vista, back when we still had beige computer towers. The game itself is extremely lightweight, but modern Steam and Windows have moved on.  If your PC can install and run the current Steam client, it can probably handle Eets.\nOS *: Windows 10 64-bit or later\nProcessor: Any Windows 10 64-bit-compatible processor\nMemory: 4 GB RAM\nGraphics: DirectX-compatible graphics\nDirectX: Version 8.1 or higher\nStorage: 50 MB available space\nSound: Standard audio\n--------------------------------------------",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit or later",
+     "islemci": "Any Windows 10 64-bit-compatible processor",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DirectX-compatible graphics",
+     "directx": "Version 8.1 or higher",
+     "depolama": "50 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3910,
+  "ad": "Sid Meier's Civilization® III Complete",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "25 Oct, 2006",
+  "yakinda": false,
+  "inceleme": 5803,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3910/header.jpg?t=1569013660",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Recommended: Windows® 2000/XP (only), Pentium® II 400 MHz, 128 MB RAM, 1.7 GB Free HDD space, Windows® 2000/XP compatible video card*, Windows® 2000/XP compatible sound card*, DirectX® version 9.0b (included) or higher\n* Indicates device should be compatible with DirectX® version 9.0b or higher.",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.689,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 100,
+  "ad": "Counter-Strike: Condition Zero",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 Mar, 2004",
+  "yakinda": false,
+  "inceleme": 21716,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/80/header.jpg?t=1745368574",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 500 mhz processor, 96mb ram, 16mb video card, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: 800 mhz processor, 128mb ram, 32mb+ video card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 14.408,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 5096190,
+  "ad": "Footy Manager",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Sports",
+   "Strategy",
+   "Early Access"
+  ],
+  "cikis_tarihi": "30 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5096190/39ceb27ab76d0080e541db9505558d9e069e2ccd/header.jpg?t=1790823604",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit (versão 1809 ou superior)\nProcessor: Intel Core i3-4000 / AMD FX-6300 ou superior\nMemory: 4 GB RAM\nGraphics: Placa integrada com suporte a DirectX 11 (Intel HD 4000 ou superior)\nDirectX: Version 11\nStorage: 1 GB available space\nAdditional Notes: Requer resolução mínima de 1280x720.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit (versão 1809 ou superior)",
+     "islemci": "Intel Core i3-4000 / AMD FX-6300 ou superior",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Placa integrada com suporte a DirectX 11 (Intel HD 4000 ou superior)",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64-bit\nProcessor: Intel Core i5-8400 / AMD Ryzen 5 2600 ou superior\nMemory: 8 GB RAM\nGraphics: Placa dedicada com 2 GB\nStorage: 1 GB available space\nAdditional Notes: Requer resolução mínima de 1280x720.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-bit",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 5 2600 ou superior",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Placa dedicada com 2 GB",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]

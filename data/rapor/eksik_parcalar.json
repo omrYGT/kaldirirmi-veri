@@ -249,6 +249,18 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I3-4000",
+   "sayi": 3,
+   "oyunlar": [
+    "We Were Here Forever",
+    "Old Money – Build Your Dynasty",
+    "Footy Manager"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "RYZEN 3 3300U",
    "sayi": 3,
    "oyunlar": [
@@ -498,17 +510,6 @@
     "Finals Week ✍🏻",
     "Scawy Game",
     "Monster Girl Tactics: Oubliette"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I3-4000",
-   "sayi": 2,
-   "oyunlar": [
-    "We Were Here Forever",
-    "Old Money – Build Your Dynasty"
    ],
    "yeni": false
   },
@@ -1354,8 +1355,32 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "NVidia GeForce 800 series"
+  },
+  {
+   "oyun": "Eets",
+   "id": 6100,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Any Windows 10 64-bit-compatible processor"
+  },
+  {
+   "oyun": "Sid Meier's Civilization® III Complete",
+   "id": 3910,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Windows® 2000/XP compatible video card*"
+  },
+  {
+   "oyun": "Counter-Strike: Condition Zero",
+   "id": 100,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "500 mhz processor"
   }
  ],
- "okunamayan_toplam": 256,
+ "okunamayan_toplam": 259,
  "guven_tutarsiz": []
 }

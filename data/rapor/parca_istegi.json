@@ -302,7 +302,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 204,
+ "kuyrukta": 206,
  "eklenen": [
   {
    "tur": "gpu",
@@ -776,6 +776,12 @@
    "tur": "gpu",
    "ad": "315M",
    "puan": 1.0,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD FX-8300",
+   "puan": 30,
    "tarih": "2026-12-28"
   }
  ]
