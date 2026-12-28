@@ -188,6 +188,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 1050 3GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 1060 6GB",
    "kisi": 1
   },
@@ -302,7 +307,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 209,
+ "kuyrukta": 211,
  "eklenen": [
   {
    "tur": "gpu",
@@ -788,6 +793,18 @@
    "tur": "cpu",
    "ad": "Intel Core i3-6098P",
    "puan": 31,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-670",
+   "puan": 26,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-650",
+   "puan": 24,
    "tarih": "2026-12-28"
   }
  ]
