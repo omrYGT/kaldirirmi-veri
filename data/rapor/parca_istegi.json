@@ -203,6 +203,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 750",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 750 Ti 4GB",
    "kisi": 1
   },
@@ -292,7 +297,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 185,
+ "kuyrukta": 186,
  "eklenen": [
   {
    "tur": "gpu",
