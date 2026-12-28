@@ -12195,5 +12195,46 @@
   "pop": 0.0,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5343400,
+  "ad": "Car Flipper",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "12 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 365,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5343400/818c88891127cbc8cfd836c7f1c1e35d1bd0bbb3/header_alt_assets_0.jpg?t=1797720551",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit or Windows 11 64-bit\nProcessor: Intel Core i5-8400 or AMD Ryzen 5 2600\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 (6 GB) or AMD Radeon RX 580 (8 GB)\nDirectX: Version 12\nStorage: 25 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit or Windows 11 64-bit",
+     "islemci": "Intel Core i5-8400 or AMD Ryzen 5 2600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 (6 GB) or AMD Radeon RX 580 (8 GB)",
+     "directx": "Version 12",
+     "depolama": "25 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 64-bit\nProcessor: Intel Core i7-11700 or AMD Ryzen 7 5800X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 3060 (12 GB) or AMD Radeon RX 6700 XT (12 GB)\nStorage: 25 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 64-bit",
+     "islemci": "Intel Core i7-11700 or AMD Ryzen 7 5800X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 (12 GB) or AMD Radeon RX 6700 XT (12 GB)",
+     "depolama": "25 GB available space"
+    }
+   }
+  },
+  "pop": 9.087,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]

@@ -295,9 +295,14 @@
    "tur": "gpu",
    "ad": "RX 9070",
    "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "Radeon 610M",
+   "kisi": 1
   }
  ],
- "kuyrukta": 193,
+ "kuyrukta": 194,
  "eklenen": [
   {
    "tur": "gpu",
@@ -753,6 +758,12 @@
    "tur": "gpu",
    "ad": "GT 420M",
    "puan": 2.0,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "gpu",
+   "ad": "R7 M440",
+   "puan": 4.5,
    "tarih": "2026-12-28"
   }
  ]
