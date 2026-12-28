@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 52,
+  "sayi": 63,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -716,6 +716,16 @@
    "motor": "Creation Engine",
    "sayfa": "Fallout 76",
    "tarih": "2026-12-07"
+  },
+  "1151640": {
+   "bulundu": true,
+   "motor": "Decima",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Horizon Zero Dawn",
+   "tarih": "2026-12-28"
   },
   "1158160": {
    "bulundu": true,
@@ -1509,6 +1519,12 @@
    "motor": "Unity",
    "sayfa": "Labyrinthine",
    "tarih": "2026-12-07"
+  },
+  "1304510": {
+   "bulundu": true,
+   "motor": "Blitz3D",
+   "sayfa": "SCP: Nine-Tailed Fox",
+   "tarih": "2026-12-28"
   },
   "1304930": {
    "bulundu": true,
@@ -2730,6 +2746,12 @@
    "sayfa": "Crab Game",
    "tarih": "2026-12-07"
   },
+  "1782380": {
+   "bulundu": true,
+   "motor": "Blitz3D",
+   "sayfa": "SCP: Containment Breach Multiplayer",
+   "tarih": "2026-12-28"
+  },
   "1783700": {
    "bulundu": false,
    "tarih": "2026-12-27"
@@ -3527,6 +3549,10 @@
    "sayfa": "The Witcher 2: Assassins of Kings",
    "tarih": "2026-12-07"
   },
+  "209650": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "2096610": {
    "bulundu": true,
    "motor": "CryEngine 3",
@@ -3668,6 +3694,18 @@
    "sayfa": "Sifu",
    "tarih": "2026-12-07"
   },
+  "2138720": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Rematch",
+   "tarih": "2026-12-28"
+  },
   "2141730": {
    "bulundu": true,
    "fg": [
@@ -3736,6 +3774,12 @@
    "motor": "MT Framework",
    "sayfa": "Resident Evil 5",
    "tarih": "2026-12-07"
+  },
+  "217920": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Alien Rage - Unlimited",
+   "tarih": "2026-12-28"
   },
   "2181930": {
    "bulundu": true,
@@ -4844,6 +4888,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2500750": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "250320": {
    "bulundu": true,
    "motor": "Telltale Tool",
@@ -5010,6 +5058,11 @@
    "motor": "Unreal Engine 5",
    "sayfa": "Chained Together",
    "tarih": "2026-12-07"
+  },
+  "2570210": {
+   "bulundu": true,
+   "sayfa": "Eden Crafters",
+   "tarih": "2026-12-28"
   },
   "257420": {
    "bulundu": true,
@@ -6347,6 +6400,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "3257000": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "3263320": {
    "bulundu": true,
    "motor": "Unreal Engine 5",
@@ -7318,6 +7375,15 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Tower Unite",
    "tarih": "2026-12-07"
+  },
+  "3949040": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "RV There Yet?",
+   "tarih": "2026-12-28"
   },
   "39500": {
    "bulundu": false,
@@ -11509,6 +11575,16 @@
    ],
    "sayfa": "Anno 1800",
    "tarih": "2026-12-07"
+  },
+  "924970": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Back 4 Blood",
+   "tarih": "2026-12-28"
   },
   "928960": {
    "bulundu": false,

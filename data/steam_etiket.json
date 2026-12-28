@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 55,
+  "sayi": 66,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -2457,6 +2457,31 @@
     "Character Customization"
    ],
    "tarih": "2026-12-13"
+  },
+  "1151640": {
+   "etiket": [
+    "Open World",
+    "Adventure",
+    "Female Protagonist",
+    "Singleplayer",
+    "Story Rich",
+    "RPG",
+    "Action",
+    "Post-apocalyptic",
+    "Sci-fi",
+    "Robots",
+    "Third Person",
+    "Exploration",
+    "Beautiful",
+    "Atmospheric",
+    "Action RPG",
+    "Archery",
+    "Hunting",
+    "Great Soundtrack",
+    "Stealth",
+    "Dinosaurs"
+   ],
+   "tarih": "2026-12-28"
   },
   "1158160": {
    "etiket": [
@@ -5342,6 +5367,31 @@
     "Rogue-lite"
    ],
    "tarih": "2026-12-15"
+  },
+  "1304510": {
+   "etiket": [
+    "Early Access",
+    "Free to Play",
+    "Multiplayer",
+    "Horror",
+    "FPS",
+    "Action",
+    "Exploration",
+    "Survival Horror",
+    "Procedural Generation",
+    "Shooter",
+    "Psychological Horror",
+    "First-Person",
+    "Survival",
+    "Team-Based",
+    "PvE",
+    "Nonlinear",
+    "Surreal",
+    "PvP",
+    "3D",
+    "Realistic"
+   ],
+   "tarih": "2026-12-28"
   },
   "1304930": {
    "etiket": [
@@ -9753,6 +9803,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1782380": {
+   "etiket": [
+    "Horror",
+    "Multiplayer",
+    "Free to Play",
+    "Online Co-Op",
+    "Co-op",
+    "Survival",
+    "Survival Horror",
+    "First-Person",
+    "Singleplayer",
+    "3D",
+    "Psychological Horror",
+    "Exploration",
+    "Local Multiplayer",
+    "Atmospheric",
+    "Massively Multiplayer",
+    "Adventure",
+    "Violent",
+    "Action",
+    "FPS",
+    "PvP"
+   ],
+   "tarih": "2026-12-28"
+  },
   "1783700": {
    "etiket": [
     "Indie",
@@ -12196,6 +12271,31 @@
    ],
    "tarih": "2026-12-13"
   },
+  "209650": {
+   "etiket": [
+    "Dogs",
+    "FPS",
+    "Action",
+    "Multiplayer",
+    "Shooter",
+    "Futuristic",
+    "First-Person",
+    "Sci-fi",
+    "Singleplayer",
+    "Linear",
+    "War",
+    "Quick-Time Events",
+    "Military",
+    "Online Co-Op",
+    "Co-op",
+    "PvP",
+    "Fast-Paced",
+    "Mechs",
+    "Epic",
+    "Story Rich"
+   ],
+   "tarih": "2026-12-28"
+  },
   "2096610": {
    "etiket": [
     "Action",
@@ -12700,6 +12800,10 @@
    ],
    "tarih": "2026-12-14"
   },
+  "2138720": {
+   "etiket": [],
+   "tarih": "2026-12-28"
+  },
   "2141730": {
    "etiket": [
     "Multiplayer",
@@ -12999,6 +13103,22 @@
     "Atmospheric"
    ],
    "tarih": "2026-12-13"
+  },
+  "217920": {
+   "etiket": [
+    "Action",
+    "Shooter",
+    "FPS",
+    "First-Person",
+    "Sci-fi",
+    "Aliens",
+    "Multiplayer",
+    "Singleplayer",
+    "Difficult",
+    "Violent",
+    "Arcade"
+   ],
+   "tarih": "2026-12-28"
   },
   "2181930": {
    "etiket": [
@@ -16918,6 +17038,31 @@
    ],
    "tarih": "2026-12-14"
   },
+  "2500750": {
+   "etiket": [
+    "Precision Platformer",
+    "3D Platformer",
+    "Difficult",
+    "Platformer",
+    "Arcade",
+    "Roguelike",
+    "Character Customization",
+    "3D",
+    "Third Person",
+    "Funny",
+    "Casual",
+    "Simulation",
+    "Fantasy",
+    "Atmospheric",
+    "Multiplayer",
+    "Adventure",
+    "Comedy",
+    "Co-op",
+    "Online Co-Op",
+    "Action"
+   ],
+   "tarih": "2026-12-28"
+  },
   "250320": {
    "etiket": [
     "Adventure",
@@ -17486,6 +17631,31 @@
     "Choices Matter"
    ],
    "tarih": "2026-12-13"
+  },
+  "2570210": {
+   "etiket": [
+    "Early Access",
+    "Open World Survival Craft",
+    "Automation",
+    "Base Building",
+    "Crafting",
+    "Sandbox",
+    "Open World",
+    "Online Co-Op",
+    "Adventure",
+    "Survival",
+    "Building",
+    "Co-op",
+    "Space",
+    "Exploration",
+    "3D",
+    "Resource Management",
+    "Action-Adventure",
+    "Sci-fi",
+    "Strategy",
+    "Colony Sim"
+   ],
+   "tarih": "2026-12-28"
   },
   "257420": {
    "etiket": [
@@ -21937,6 +22107,10 @@
    ],
    "tarih": "2026-12-14"
   },
+  "3257000": {
+   "etiket": [],
+   "tarih": "2026-12-28"
+  },
   "3263320": {
    "etiket": [
     "Co-op",
@@ -25033,6 +25207,10 @@
     "PvP"
    ],
    "tarih": "2026-12-15"
+  },
+  "3949040": {
+   "etiket": [],
+   "tarih": "2026-12-28"
   },
   "39500": {
    "etiket": [
@@ -42810,6 +42988,31 @@
     "War"
    ],
    "tarih": "2026-12-13"
+  },
+  "924970": {
+   "etiket": [
+    "Zombies",
+    "Online Co-Op",
+    "Multiplayer",
+    "FPS",
+    "Gore",
+    "Shooter",
+    "Co-op",
+    "Action",
+    "Horror",
+    "Singleplayer",
+    "First-Person",
+    "Survival",
+    "Violent",
+    "PvE",
+    "Adventure",
+    "Survival Horror",
+    "PvP",
+    "Roguelite",
+    "Replay Value",
+    "Sexual Content"
+   ],
+   "tarih": "2026-12-28"
   },
   "928960": {
    "etiket": [
