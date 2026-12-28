@@ -11810,5 +11810,44 @@
   "pop": 13.071,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 590830,
+  "ad": "s&box",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Racing",
+   "Simulation",
+   "Sports",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "28 Apr, 2026",
+  "yakinda": false,
+  "inceleme": 6468,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590830/950e1a6fc78471d0e622e7f1c41ef2532b0e4ec3/header.jpg?t=1797601248",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Core i5-9600K / Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: Vulkan 1.3 capable GPU with at least 4 GB VRAM. NVIDIA GTX 1060 or newer, AMD Radeon RX 560 or newer, Intel Arc A310 or newer.\nNetwork: Broadband Internet connection\nStorage: 12 GB available space\nVR Support: OpenXR",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Core i5-9600K / Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Vulkan 1.3 capable GPU with at least 4 GB VRAM. NVIDIA GTX 1060 or newer, AMD Radeon RX 560 or newer, Intel Arc A310 or newer.",
+     "depolama": "12 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.83,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]
