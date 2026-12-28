@@ -57,6 +57,11 @@
    "kisi": 2
   },
   {
+   "tur": "gpu",
+   "ad": "RX 580 8GB",
+   "kisi": 2
+  },
+  {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 3500U",
    "kisi": 1
@@ -283,11 +288,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 580 8GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 6700",
    "kisi": 1
   },
@@ -317,7 +317,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 218,
+ "kuyrukta": 220,
  "eklenen": [
   {
    "tur": "gpu",
@@ -839,6 +839,18 @@
    "tur": "cpu",
    "ad": "Intel Core i7-870",
    "puan": 24,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-7100T",
+   "puan": 33,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-6100T",
+   "puan": 29,
    "tarih": "2026-12-28"
   }
  ]

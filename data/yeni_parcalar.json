@@ -106,7 +106,9 @@
   {"ad": "Intel Core i5-7400T", "marka": "Intel", "puan": 41, "laptop": false, "eslesme": ["I5-7400T"], "kaynak": "Parça kataloğu: Technical City 40, Wikipedia (hız, çekirdek, bellek) 42 (kıyas: Core i5-7400, Core i5-4460, Core i5-4430)", "eklenme": "2026-12-28", "katalog": true},
   {"ad": "Intel Core i5-480M", "marka": "Intel", "puan": 14, "laptop": true, "eslesme": ["I5-480M"], "kaynak": "Parça kataloğu: Technical City 15, Notebookcheck 14 (kıyas: Core i3-2100, Core i3-2120, Core 2 Duo E8400)", "eklenme": "2026-12-28", "katalog": true},
   {"ad": "Intel Core i7-7700T", "marka": "Intel", "puan": 51, "laptop": false, "eslesme": ["I7-7700T"], "kaynak": "Parça kataloğu: Technical City 49, Notebookcheck 51, Wikipedia (hız, çekirdek, bellek) 51 (kıyas: Core i7-5775C, Core i7-7700, Xeon E3-1230 v5)", "eklenme": "2026-12-28", "katalog": true},
-  {"ad": "Intel Core i7-870", "marka": "Intel", "puan": 24, "laptop": false, "eslesme": ["I7-870"], "kaynak": "Parça kataloğu: Technical City 24, Wikipedia (hız, çekirdek, bellek) 23 (kıyas: Core i7-920, Core i5-2300, Core i5-750)", "eklenme": "2026-12-28", "katalog": true}
+  {"ad": "Intel Core i7-870", "marka": "Intel", "puan": 24, "laptop": false, "eslesme": ["I7-870"], "kaynak": "Parça kataloğu: Technical City 24, Wikipedia (hız, çekirdek, bellek) 23 (kıyas: Core i7-920, Core i5-2300, Core i5-750)", "eklenme": "2026-12-28", "katalog": true},
+  {"ad": "Intel Core i3-7100T", "marka": "Intel", "puan": 33, "laptop": false, "eslesme": ["I3-7100T"], "kaynak": "Parça kataloğu: Technical City 34, Wikipedia (hız, çekirdek, bellek) 31 (kıyas: Pentium G4560, Pentium Gold G5400, Core i3-7100)", "eklenme": "2026-12-28", "katalog": true},
+  {"ad": "Intel Core i3-6100T", "marka": "Intel", "puan": 29, "laptop": false, "eslesme": ["I3-6100T"], "kaynak": "Parça kataloğu: Technical City 29, Wikipedia (hız, çekirdek, bellek) 28 (kıyas: Core i3-4170, Core i3-4160, Core i3-4150)", "eklenme": "2026-12-28", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
