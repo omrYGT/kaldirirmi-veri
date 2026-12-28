@@ -297,7 +297,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 186,
+ "kuyrukta": 191,
  "eklenen": [
   {
    "tur": "gpu",
@@ -748,6 +748,12 @@
    "ad": "Intel N100",
    "puan": 37,
    "tarih": "2026-12-27"
+  },
+  {
+   "tur": "gpu",
+   "ad": "GT 420M",
+   "puan": 2.0,
+   "tarih": "2026-12-28"
   }
  ]
 }
