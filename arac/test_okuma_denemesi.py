@@ -232,5 +232,18 @@ class Ozet(unittest.TestCase):
         self.assertLess(degisen.index("youtu.be/a"), degisen.index("youtu.be/b"))
 
 
+class Is(unittest.TestCase):
+    def test_yalniz_elle_baslar_gunluk_okumayla_ayni_anda_calismaz(self):
+        klasor = os.path.join(Y.KOK, ".github", "workflows")
+        oku = lambda ad: open(os.path.join(klasor, ad), encoding="utf-8").read()
+        deneme, gunluk = oku("okuma_denemesi.yml"), oku("youtube_fps.yml")
+        self.assertIn("\nname: Okuma denemesi\n", deneme)
+        self.assertEqual(re.search(r"^on:\n((?:[ ].*\n)+)", deneme, re.M).group(1).split(), ["workflow_dispatch:"])
+        grup = lambda m: re.search(r"^concurrency:\n  group: (\S+).*\n  cancel-in-progress: (\w+)", m, re.M).groups()
+        self.assertEqual(grup(deneme), ("youtube-fps", "false"))
+        self.assertEqual(grup(deneme), grup(gunluk))
+        self.assertNotIn("olcumler.json", re.sub(r"#.*", "", deneme))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,51 @@
+# Kaldırır Mı? - Küçük yazı okuma denemesi: FPS sayacı MEDIA_RESOLUTION_HIGH ile daha doğru okunuyor mu?
+# Yalnız elle başlatılır: Actions > "Okuma denemesi" > Run workflow. 24 sabit bölümü (data/youtube/okuma_deneme.json)
+# iki çözünürlükte okutur; hiçbir ayarı değiştirmez, yalnız önerir (arac/okuma_denemesi.py).
+# İstekler ve video süresi günlük okumanın sayaçlarına (data/youtube/butce.json) yazılır. Günlük sınır dolarsa durur;
+# ertesi gün yeniden başlatılınca kaldığı yerden devam eder. "YouTube FPS" ile aynı anda çalışmaz (aynı concurrency grubu).
+# Sonuç "Summary" sayfasında ve data/youtube/okuma_deneme_sonuc.json'da; ölçümlere (olcumler.json) girmez.
+# Anahtarlar GitHub Secrets'tan gelir (YT_API_KEY, GEMINI_API_KEY); koda ASLA yazılmaz.
+name: Okuma denemesi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-fps
+  cancel-in-progress: false
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Bölümleri iki çözünürlükte okut
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python arac/okuma_denemesi.py
+
+      - name: Değişiklik varsa kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/youtube/okuma_deneme_sonuc.json data/youtube/butce.json
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "Okuma denemesi $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
