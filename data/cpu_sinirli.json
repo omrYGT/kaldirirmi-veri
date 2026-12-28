@@ -15,6 +15,20 @@
   "yakinlik": 2.175
  },
  {
+  "ayar": "dusuk",
+  "bas": 5,
+  "cihaz": 3,
+  "cpu": "Intel Core i5-10400F",
+  "fps": 198.0,
+  "gpu": "GT 1030",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": -2,
+  "ram": 16.0,
+  "video": "dGUYRoPUKpA",
+  "yakinlik": 0.939
+ },
+ {
   "ayar": "yuksek",
   "bas": 57,
   "cihaz": 3,
