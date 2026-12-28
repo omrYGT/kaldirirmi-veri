@@ -1199,10 +1199,10 @@ class GereksinimDuzeltme(unittest.TestCase):
                 self.assertTrue(v["not"].strip(), a)
 
     def test_duzeltilen_oyunlar(self):
-        """27.12.2026: 7 oyunun değerleri (yayındaki "ek" biçiminde)"""
+        """27.12.2026: 9 oyunun değerleri (yayındaki "ek" biçiminde)"""
         c = TK.gereksinim_duzeltmeleri()
         for a, gpu, tavan in ((570, 0.43, 0.6), (289070, 1, 0.5), (49520, 1, 0.5), (304930, 0.65, 0.35), (264710, 1, 0.45),
-                              (255710, 1, 0.35), (1030300, 4.0, 1)):
+                              (255710, 1, 0.35), (1030300, 4.0, 1), (231430, 0.6, 1), (394360, 1, 0.3)):
             self.assertAlmostEqual(c[a]["gpu"] * c[a].get("tum", 1), gpu, places=3, msg=a)
             self.assertEqual(c[a].get("tum", 1), tavan, a)
 
