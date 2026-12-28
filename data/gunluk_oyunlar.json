@@ -11888,5 +11888,312 @@
   "pop": 14.519,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 261570,
+  "ad": "Ori and the Blind Forest",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "10 Mar, 2015",
+  "yakinda": false,
+  "inceleme": 51489,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261570/header.jpg?t=1667504148",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: Intel Core 2 Duo E4500 @ 2.2GHz or AMD Athlon 64 X2 5600+ @ 2.8 GHz\nMemory: 4 GB RAM\nGraphics: GeForce 240 GT or Radeon HD 6570 – 1024 MB (1 gig)\nDirectX: Version 9.0c\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Intel Core 2 Duo E4500 @ 2.2GHz or AMD Athlon 64 X2 5600+ @ 2.8 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce 240 GT or Radeon HD 6570 – 1024 MB (1 gig)",
+     "directx": "Version 9.0c",
+     "depolama": "8 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7\nProcessor: Intel Core i5 2300 or AMD FX6120\nMemory: 4 GB RAM\nGraphics: GeForce GTX 550 Ti or Radeon HD 6770\nDirectX: Version 11\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Intel Core i5 2300 or AMD FX6120",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 550 Ti or Radeon HD 6770",
+     "directx": "Version 11",
+     "depolama": "8 GB available space"
+    }
+   }
+  },
+  "pop": 15.533,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 64000,
+  "ad": "Men of War: Assault Squad",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "24 Feb, 2011",
+  "yakinda": false,
+  "inceleme": 4072,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/64000/ed5aeebf0ae481317594e2a168c1729dda365220/header.jpg?t=1773656168",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS *: Windows XP/Vista/7\nProcessor: 2.6GHz Processor or higher\nMemory: 1GB or higher\nGraphics: DX9c compatible GPU\nDirectX®: DX9c\nHard Drive: 4GB\nSound: any OS compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/Vista/7",
+     "islemci": "2.6GHz Processor or higher",
+     "ram": "1GB or higher",
+     "ekran_karti": "DX9c compatible GPU",
+     "depolama": "4GB"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.228,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4358690,
+  "ad": "Graveyard Keeper 2",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "RPG",
+   "Simulation"
+  ],
+  "cikis_tarihi": "22 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 14280,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4358690/d63c37d6289ef7c48d89c0521fb82ac51d7f5ce8/header.jpg?t=1797335129",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64 or higher\nProcessor: Intel Core i3 (13 gen) or similar\nMemory: 6 GB RAM\nGraphics: GeForce GTX 1650 or similar\nDirectX: Version 12\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64 or higher",
+     "islemci": "Intel Core i3 (13 gen) or similar",
+     "ram": "6 GB RAM",
+     "ekran_karti": "GeForce GTX 1650 or similar",
+     "directx": "Version 12",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 x64 or higher\nProcessor: Intel Core i5 (13 gen) or similar\nMemory: 8 GB RAM\nGraphics: GeForce RTX 3060 or similar\nDirectX: Version 12\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 x64 or higher",
+     "islemci": "Intel Core i5 (13 gen) or similar",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce RTX 3060 or similar",
+     "directx": "Version 12",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 13.862,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4333200,
+  "ad": "Lost & Found: A This Bed We Made Story",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure"
+  ],
+  "cikis_tarihi": "5 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 591,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4333200/caf57de3c95418c29f8d3bfdc4e22e8bf87b9cd6/header.jpg?t=1786585491",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 and up\nProcessor: Core i3 7300\nMemory: 8 GB RAM\nGraphics: 760 GTX\nDirectX: Version 9.0\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 and up",
+     "islemci": "Core i3 7300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "760 GTX",
+     "directx": "Version 9.0",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660\nDirectX: Version 12\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660",
+     "directx": "Version 12",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 9.714,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3335310,
+  "ad": "Remothered: Red Nun's Legacy",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "27 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 191,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3335310/36b0a83ca1f760fae7b0d063b89b2f5ad2e7115a/header.jpg?t=1797529746",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11 x64\nProcessor: Ryzen 5 3600X / Core i5 11600K\nMemory: 16 GB RAM\nGraphics: Nvidia 2070 Super / Amd 5700 XT - 1920x1080, 30fps, DLSS/FSR Balanced, Preset LOW\nStorage: 50 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 x64",
+     "islemci": "Ryzen 5 3600X / Core i5 11600K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia 2070 Super / Amd 5700 XT - 1920x1080, 30fps, DLSS/FSR Balanced, Preset LOW",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 x64\nProcessor: Ryzen 7 5800X / Core i5-12600K\nMemory: 24 GB RAM\nGraphics: Nvidia 3080ti / Amd RX 6900 XT - 3840x2160, 60fps, DLSS/FSR Performance, Preset HIGH, Hardware Ray Tracing OFF or 3840x2160, 30fps, DLSS/FSR Performance, Preset HIGH, Hardware Ray Tracing ON\nStorage: 50 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 x64",
+     "islemci": "Ryzen 7 5800X / Core i5-12600K",
+     "ram": "24 GB RAM",
+     "ekran_karti": "Nvidia 3080ti / Amd RX 6900 XT - 3840x2160, 60fps, DLSS/FSR Performance, Preset HIGH, Hardware Ray Tracing OFF or 3840x2160, 30fps, DLSS/FSR Performance, Preset HIGH, Hardware Ray Tracing ON",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 8.246,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3161220,
+  "ad": "Coffee Talk Tokyo",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Sports",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "21 May, 2026",
+  "yakinda": false,
+  "inceleme": 689,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161220/dd7ae7a3c0dd1b36c273155ede27912d106116e0/header.jpg?t=1788922683",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 SP1+\nProcessor: 2.4 GHz or faster processor\nMemory: 2 GB RAM\nGraphics: 512 MB display memory\nDirectX: Version 9.0c",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 SP1+",
+     "islemci": "2.4 GHz or faster processor",
+     "ram": "2 GB RAM",
+     "ekran_karti": "512 MB display memory",
+     "directx": "Version 9.0c"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.914,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2891020,
+  "ad": "Undusted: Letters from the Past",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "13 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 2019,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2891020/fc576b345b2552758883bcb0940d95ad2e3e322e/header.jpg?t=1789740108",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 (64bit)\nProcessor: 1.8 Ghz Processor\nMemory: 2 GB RAM\nGraphics: A DirectX11-compatible GPU (Shader Model 5.0)\nDirectX: Version 11\nStorage: 2 GB available space\nSound Card: Any",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64bit)",
+     "islemci": "1.8 Ghz Processor",
+     "ram": "2 GB RAM",
+     "ekran_karti": "A DirectX11-compatible GPU (Shader Model 5.0)",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/11 (64bit)\nProcessor: 1.8 Ghz Processor\nMemory: 2 GB RAM\nGraphics: A DirectX11-compatible GPU (Shader Model 5.0)\nDirectX: Version 12\nStorage: 2 GB available space\nSound Card: Any",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 (64bit)",
+     "islemci": "1.8 Ghz Processor",
+     "ram": "2 GB RAM",
+     "ekran_karti": "A DirectX11-compatible GPU (Shader Model 5.0)",
+     "directx": "Version 12",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 11.314,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2407240,
+  "ad": "Super Bear: Hunt for the lost beer",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "10 May, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2407240/header.jpg?t=1782217256",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: windows 8\nProcessor: i5\nMemory: 2 GB RAM\nGraphics: NVidia GeForce 800 series\nStorage: 800 MB available space\nSound Card: Direct x9",
+    "alanlar": {
+     "isletim_sistemi": "windows 8",
+     "islemci": "i5",
+     "ram": "2 GB RAM",
+     "ekran_karti": "NVidia GeForce 800 series",
+     "depolama": "800 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 8.1\nProcessor: i5\nMemory: 6 GB RAM\nGraphics: GeForce GTX 960 or Radeon R9 280X\nDirectX: Version 9.0\nStorage: 800 MB available space\nSound Card: Direct x9",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8.1",
+     "islemci": "i5",
+     "ram": "6 GB RAM",
+     "ekran_karti": "GeForce GTX 960 or Radeon R9 280X",
+     "directx": "Version 9.0",
+     "depolama": "800 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]

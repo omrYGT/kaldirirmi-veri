@@ -55,6 +55,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "GTX 800",
+   "sayi": 1,
+   "oyunlar": [
+    "Super Bear: Hunt for the lost beer"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "HD 4500",
    "sayi": 1,
    "oyunlar": [
@@ -1336,8 +1346,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Intel/AMD Singlecore CPU"
+  },
+  {
+   "oyun": "Super Bear: Hunt for the lost beer",
+   "id": 2407240,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "NVidia GeForce 800 series"
   }
  ],
- "okunamayan_toplam": 255,
+ "okunamayan_toplam": 256,
  "guven_tutarsiz": []
 }
