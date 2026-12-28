@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 33,
+  "sayi": 34,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -9252,6 +9252,11 @@
    "dikey": null,
    "steam": "varsayilan",
    "tarih": "2026-12-18"
+  },
+  "960910": {
+   "dikey": null,
+   "steam": "varsayilan",
+   "tarih": "2026-12-28"
   },
   "962130": {
    "dikey": null,

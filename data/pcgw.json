@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 33,
+  "sayi": 34,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -11486,6 +11486,11 @@
    "motor": "Unity",
    "sayfa": "Bloons TD 6",
    "tarih": "2026-12-07"
+  },
+  "960910": {
+   "bulundu": true,
+   "sayfa": "Heavy Rain",
+   "tarih": "2026-12-28"
   },
   "962130": {
    "bulundu": true,

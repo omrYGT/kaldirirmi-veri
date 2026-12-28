@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 36,
+  "sayi": 37,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -42669,6 +42669,31 @@
     "Action"
    ],
    "tarih": "2026-12-12"
+  },
+  "960910": {
+   "etiket": [
+    "Choices Matter",
+    "Story Rich",
+    "Multiple Endings",
+    "Cinematic",
+    "Detective",
+    "Adventure",
+    "Thriller",
+    "Quick-Time Events",
+    "Investigation",
+    "Emotional",
+    "Sexual Content",
+    "Interactive Fiction",
+    "Singleplayer",
+    "Mystery",
+    "Crime",
+    "Dynamic Narration",
+    "Atmospheric",
+    "Violent",
+    "Nudity",
+    "Third Person"
+   ],
+   "tarih": "2026-12-28"
   },
   "962130": {
    "etiket": [
