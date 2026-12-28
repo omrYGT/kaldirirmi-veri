@@ -302,7 +302,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 206,
+ "kuyrukta": 209,
  "eklenen": [
   {
    "tur": "gpu",
@@ -782,6 +782,12 @@
    "tur": "cpu",
    "ad": "AMD FX-8300",
    "puan": 30,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-6098P",
+   "puan": 31,
    "tarih": "2026-12-28"
   }
  ]
