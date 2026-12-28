@@ -3,6 +3,51 @@
  "tarih": "2026-12-28",
  "haberler": [
   {
+   "id": "steam-1852363463770804",
+   "tur": "oyun",
+   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463770804",
+   "tarih": 1798449855,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/7a39bae44846c340f1996f092008d48586592eab.jpg",
+   "diller": {
+    "en": {
+     "baslik": "G.T.I. Security | Notice of penalties for violations",
+     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
+    },
+    "tr": {
+     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
+     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
+    },
+    "es": {
+     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
+     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
+    },
+    "pt": {
+     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
+     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
+    },
+    "de": {
+     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
+     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
+    },
+    "fr": {
+     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
+     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
+    },
+    "ru": {
+     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
+     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463769935",
    "tur": "oyun",
    "baslik": "V1.5.0 – Radyo Alıştırmaları ve Okul Kapısı! İki Yeni Harita, Sınırlı Süreli %35 İndirim",
@@ -1658,51 +1703,6 @@
     "ru": {
      "baslik": "Battlefield 6 — Показатели античита — ноябрь",
      "ozet": "Привет, Солдат! В ноябре продолжается 5-й сезон, и у читеров появляются новые сложности. Мы обновили наши системы обнаружения, внедрив новые механизмы, и начали использовать новые способы комбинирования и построения взаимосвязанных механизмов обнаружения, чтобы вывести их из строя…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463746973",
-   "tur": "oyun",
-   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463746973",
-   "tarih": 1797844824,
-   "kaynak": "Delta Force",
-   "oyunId": 2507950,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/9a757a3d4f5518a0c1e2ca0e2b9cd6adeeb185d1.jpg",
-   "diller": {
-    "en": {
-     "baslik": "G.T.I. Security | Notice of penalties for violations",
-     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
-    },
-    "tr": {
-     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
-    },
-    "es": {
-     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
-     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
-    },
-    "pt": {
-     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
-     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
-    },
-    "de": {
-     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
-     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
-    },
-    "fr": {
-     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
-     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
-    },
-    "ru": {
-     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
-     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
     }
    },
    "ceviri": true

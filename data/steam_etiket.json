@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 18,
+  "sayi": 20,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -17077,6 +17077,31 @@
     "Hentai"
    ],
    "tarih": "2026-12-15"
+  },
+  "2537590": {
+   "etiket": [
+    "Simulation",
+    "Flight",
+    "Realistic",
+    "VR",
+    "Multiplayer",
+    "Hobby Sim",
+    "Singleplayer",
+    "Atmospheric",
+    "Family Friendly",
+    "Exploration",
+    "Sandbox",
+    "Nature",
+    "Relaxing",
+    "Open World",
+    "Nonlinear",
+    "Immersive Sim",
+    "Character Customization",
+    "Physics",
+    "Colorful",
+    "Psychological Horror"
+   ],
+   "tarih": "2026-12-28"
   },
   "254080": {
    "etiket": [
@@ -34166,6 +34191,31 @@
     "Great Soundtrack"
    ],
    "tarih": "2026-12-15"
+  },
+  "590830": {
+   "etiket": [
+    "Sandbox",
+    "Game Development",
+    "Building",
+    "Casual",
+    "Action",
+    "Shooter",
+    "3D Platformer",
+    "FPS",
+    "3D",
+    "Third-Person Shooter",
+    "First-Person",
+    "Stylized",
+    "Third Person",
+    "Funny",
+    "PvP",
+    "Base Building",
+    "Character Customization",
+    "Combat",
+    "Level Editor",
+    "Crafting"
+   ],
+   "tarih": "2026-12-28"
   },
   "594570": {
    "etiket": [

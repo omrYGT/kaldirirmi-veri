@@ -208,5 +208,20 @@
   "ram": 32.0,
   "video": "EbvUfYjzOOA",
   "yakinlik": 1.0
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 17,
+  "cihaz": 3,
+  "cpu": "Intel Core 5 210H",
+  "fps": 60.0,
+  "gpu": "RTX 3050 Laptop 4GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 4084710,
+  "ram": 16.0,
+  "video": "MHw2zv1NNi0",
+  "yakinlik": 1.0
  }
 ]

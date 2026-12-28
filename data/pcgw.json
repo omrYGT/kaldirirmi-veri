@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 15,
+  "sayi": 17,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -4900,6 +4900,20 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2537590": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Zouna",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Microsoft Flight Simulator 2024",
+   "tarih": "2026-12-28"
+  },
   "254080": {
    "bulundu": true,
    "sayfa": "World War III: Black Gold",
@@ -9368,6 +9382,15 @@
    "bulundu": true,
    "sayfa": "Into the Breach",
    "tarih": "2026-12-07"
+  },
+  "590830": {
+   "bulundu": true,
+   "motor": "Source 2",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Sandbox",
+   "tarih": "2026-12-28"
   },
   "594570": {
    "bulundu": false,

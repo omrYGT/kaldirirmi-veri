@@ -30,18 +30,19 @@
   "yakinlik": 1.214
  },
  {
-  "ayar": "ultra",
-  "bas": 8,
+  "ayar": "dusuk",
+  "bas": 520,
   "cihaz": 3,
   "cpu": "Intel Core i7-7700HQ",
-  "fps": 82.5,
+  "fps": 98.6,
   "gpu": "GTX 1050 Laptop 4GB",
   "harita": "",
   "kaynak": "youtube",
+  "kc": 1.174,
   "oyun_id": 570,
   "ram": 16.0,
   "video": "XrdYPS6WERg",
-  "yakinlik": 0.982
+  "yakinlik": 1.174
  },
  {
   "ayar": "dusuk",
