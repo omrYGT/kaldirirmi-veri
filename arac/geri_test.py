@@ -210,7 +210,8 @@ def kalibrasyon_kaynagi(olcumler, haric=True, kanallar=None):
 def elle_kaynagi(veri):
     """Elle okumalardan üretimde kalibrasyona girenler (topluluk_kalibrasyon.elle_gruplari)"""
     return TK.elle_gruplari(TK.elle_okumalar(veri.olcumler), list(veri.oyun.values()),
-                            {"gpu": list(veri.gpu.values()), "cpu": list(veri.cpu.values()), "eskiAdlar": veri.eski})
+                            {"gpu": list(veri.gpu.values()), "cpu": list(veri.cpu.values()), "eskiAdlar": veri.eski},
+                            otomatik=kalibrasyon_kaynagi(veri.olcumler))
 
 
 def secim(veri, kontrol=False):

@@ -80,7 +80,8 @@ Elle okumalar (27.12.2026, data/youtube/elle_okumalar.json): elle eklenen YouTub
 onun yerine oyunun en az 2 farklı kart VE 2 farklı kanaldan okuması olmalı (elle_gruplari). Tahmini düşürecek oyunda
 (ham oranların geometrik ortalaması 1'in altında) ayrıca Düşük ya da Orta ayarda, puanı 35'in altında bir kartla okuma
 gerekir: güçlü kart okumasıyla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor (Orta'da okunan FPS'i
-kart Düşük'te de verir). Tutmayan oyunun okumaları "diger" olur. Videosu olcumler.json'da da olan okuma sayılmaz. Okuma sırasını ve kanal doğrulamasını etkilemez.
+kart Düşük'te de verir). Okumalar oyunun kalibrasyona giren otomatik testlerinden ortalamada düşük değilse oyun düşürülmüyor
+demektir, zayıf kart aranmaz. Tutmayan oyunun okumaları "diger" olur. Videosu olcumler.json'da da olan okuma sayılmaz. Okuma sırasını ve kanal doğrulamasını etkilemez.
 Gereksinim düzeltmesi (27.12.2026, data/gereksinim_duzeltme.json): geliştiricinin yazdığı parçalar gerçek ihtiyacı
 anlatmayan oyunun ekran kartı çarpanı ("gpu") ve işlemci tavanı düzeltmesi ("tavan"; kc tavanı yalnız yükseltebilir).
 Yayındaki "ek" alanına yazılır (gereksinim_duzeltmeleri); k / kc / karma onun üstüne hesaplanır.
@@ -732,18 +733,23 @@ def elle_ham_oranlar(okumalar, oyunlar, parcalar):
     return sonuc
 
 
-def elle_gruplari(okumalar, oyunlar, parcalar, kararlar=None):
+def elle_gruplari(okumalar, oyunlar, parcalar, kararlar=None, otomatik=()):
     """Elle okumalardan kalibrasyona girenler, _yt_grubu biçiminde (kural: modül açıklaması, "Elle okumalar"). Girmeyenin
-    kararı "diger" olur."""
+    kararı "diger" olur. otomatik: kalibrasyona giren otomatik ölçümler; elle okumalar oyunun otomatik testlerinden
+    yüksekse tahmini düşürmez, zayıf kart aranmaz."""
     eski = parcalar.get("eskiAdlar") or {}
     zayif = {g["ad"] for g in parcalar.get("gpu", []) if g["puan"] < ELLE_ZAYIF_KART}
     oyun, giren = {}, set()
     for k, oran in elle_ham_oranlar(okumalar, oyunlar, parcalar):
         oyun.setdefault(k["oyun_id"], []).append((k, eski.get(k["gpu"], k["gpu"]), oran))
-    for liste in oyun.values():
+    testler = {}
+    for k, oran in elle_ham_oranlar([k for k in otomatik if k.get("oyun_id") in oyun], oyunlar, parcalar):
+        testler.setdefault(k["oyun_id"], []).append(oran)
+    for oyun_id, liste in oyun.items():
         yeterli = (len({g for _, g, _ in liste}) >= ELLE_EN_AZ_KART
                    and len({k.get("kanal_adi") for k, _, _ in liste} - {None, ""}) >= ELLE_EN_AZ_KANAL)
-        dusuren = sum(oran for _, _, oran in liste) < 0
+        ortalama, test = sum(oran for _, _, oran in liste) / len(liste), testler.get(oyun_id)
+        dusuren = ortalama < 0 and not (test and ortalama >= sum(test) / len(test))
         if yeterli and (not dusuren or any(k["ayar"] in ("dusuk", "orta") and g in zayif for k, g, _ in liste)):
             giren |= {_karar_anahtari(k) for k, _, _ in liste}
     gruplar = []
@@ -779,7 +785,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
     celiski_isaretle(olcumler, os.path.join(os.path.dirname(olcum_yol), CELISKILER))
     kat = ayar.get("kalibrasyona_kat")
     dogru = dogrulanmis_kanallar(olcumler, ayar.get("kanallar")) if kat else set()
-    gruplar = []
+    gruplar, otomatik = [], []
     for k in olcumler:
         if not isinstance(k, dict):
             continue
@@ -788,6 +794,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
         cpu_disinda_uygun = kat and k.get("kanal") in dogru and model_uygun and _kosullar_uygun(k)
         if cpu_disinda_uygun and k.get("cpu"):
             gruplar.append(_yt_grubu(k))
+            otomatik.append(k)
         else:
             # Uygulamada kanıt olarak görünebilecek ama kalibrasyona hiç girmeyen ölçüm: nedeni (kanıtta gösterilir)
             neden = ("mod" if k.get("mod") else "kanal" if kat and k.get("kanal") not in dogru else
@@ -802,7 +809,7 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
     if okumalar:
         oyunlar = surum_farklari(_yayin_oku("oyunlar.json")) if oyunlar is None else oyunlar
         parcalar = _yayin_oku("parcalar.json") if parcalar is None else parcalar
-        gruplar += elle_gruplari(okumalar, oyunlar, parcalar, kararlar)
+        gruplar += elle_gruplari(okumalar, oyunlar, parcalar, kararlar, otomatik)
     return gruplar
 
 

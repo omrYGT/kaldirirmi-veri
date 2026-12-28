@@ -1027,6 +1027,15 @@ class ElleOkumalar(unittest.TestCase):
         v, _ = self.videolar([self.okuma("GUCLU", "ultra", 1.6, "a", "K1"), self.okuma("ORTA", "yuksek", 0.7, "b", "K2")])
         self.assertEqual(v, ["a", "b"])
 
+    def test_otomatik_testlerden_yuksek_okuma_dusurmez(self):
+        """Otomatik testler tahmini zaten x0,5'e indirmiş oyunda x0,7 okumak yükseltir: zayıf kart aranmaz; x0,4 okumak düşürür"""
+        oto = {**self.okuma("SINIR", "yuksek", 0.5, "o", None), "kanal": TK.REFERANS_KANAL, "durum": "otomatik"}
+        for carpan, girer in ((0.7, True), (0.4, False)):
+            elle = [self.okuma("GUCLU", "ultra", carpan, "a", "K1"), self.okuma("ORTA", "yuksek", carpan, "b", "K2")]
+            with self.subTest(carpan):
+                self.assertEqual(self.videolar(elle, olcumler=[oto])[0], ["o", "a", "b"] if girer else ["o"])
+                self.assertEqual(self.videolar(elle, olcumler=[{**oto, "oyun_id": 2}])[0], ["o"])    # başka oyunun testi sayılmaz
+
     def test_dusurme_karari_carpansiz_tahmine_gore(self):
         """Gereksinim çarpanı (x4) olan oyunda ölçülen, çarpanlı tahminin altında kalsa da oyun tahmini düşürmüyor"""
         elle = [self.okuma("GUCLU", "ultra", 3.0, "a", "K1"), self.okuma("ORTA", "yuksek", 3.2, "b", "K2")]
