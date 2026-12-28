@@ -223,6 +223,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "HD 6000",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "MX110",
    "kisi": 1
   },
@@ -307,7 +312,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 211,
+ "kuyrukta": 215,
  "eklenen": [
   {
    "tur": "gpu",
@@ -805,6 +810,12 @@
    "tur": "cpu",
    "ad": "Intel Core i5-650",
    "puan": 24,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-7400T",
+   "puan": 41,
    "tarih": "2026-12-28"
   }
  ]
