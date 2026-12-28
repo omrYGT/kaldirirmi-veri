@@ -75,6 +75,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "HD 4810",
+   "sayi": 1,
+   "oyunlar": [
+    "Heroes & Generals"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "HD 7540D",
    "sayi": 1,
    "oyunlar": [
@@ -1400,12 +1410,5 @@
   }
  ],
  "okunamayan_toplam": 260,
- "guven_tutarsiz": [
-  {
-   "id": 1172470,
-   "ad": "Apex Legends",
-   "guven": 11,
-   "katilan": 10
-  }
- ]
+ "guven_tutarsiz": []
 }

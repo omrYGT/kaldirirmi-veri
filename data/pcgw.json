@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 34,
+  "sayi": 52,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -2429,6 +2429,12 @@
    "sayfa": "A Little to the Left",
    "tarih": "2026-12-07"
   },
+  "1634080": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Nocturnal",
+   "tarih": "2026-12-28"
+  },
   "1636440": {
    "bulundu": false,
    "tarih": "2026-12-08"
@@ -3937,6 +3943,10 @@
    "sayfa": "Fallout 3",
    "tarih": "2026-12-07"
   },
+  "2231300": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "2231380": {
    "bulundu": true,
    "motor": "AnvilNext",
@@ -4107,6 +4117,11 @@
   "2277560": {
    "bulundu": false,
    "tarih": "2026-12-15"
+  },
+  "227940": {
+   "bulundu": true,
+   "sayfa": "Heroes & Generals",
+   "tarih": "2026-12-28"
   },
   "2280": {
    "bulundu": false,
@@ -4280,6 +4295,16 @@
    "sayfa": "Death Must Die",
    "tarih": "2026-12-07"
   },
+  "2336440": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Once Alive",
+   "tarih": "2026-12-28"
+  },
   "233720": {
    "bulundu": true,
    "motor": "Unity",
@@ -4407,6 +4432,12 @@
    ],
    "sayfa": "Far Cry 6",
    "tarih": "2026-12-07"
+  },
+  "2378620": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Anomaly Agent",
+   "tarih": "2026-12-28"
   },
   "2378900": {
    "bulundu": true,
@@ -4570,6 +4601,12 @@
   "2407270": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "241260": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Sherlock Holmes: Crimes & Punishments",
+   "tarih": "2026-12-28"
   },
   "2415010": {
    "bulundu": false,
@@ -5217,6 +5254,10 @@
    "sayfa": "Red Dead Redemption",
    "tarih": "2026-12-08"
   },
+  "2669320": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "2670630": {
    "bulundu": true,
    "sayfa": "Supermarket Simulator",
@@ -5285,6 +5326,10 @@
    "motor": "Unity",
    "sayfa": "Cuphead",
    "tarih": "2026-12-07"
+  },
+  "2690110": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
   },
   "269210": {
    "bulundu": true,
@@ -5722,6 +5767,10 @@
    "sayfa": "Pillars of Eternity",
    "tarih": "2026-12-07"
   },
+  "2919660": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "292000": {
    "bulundu": true,
    "fg": [
@@ -5875,6 +5924,10 @@
    "sayfa": "Ryse: Son of Rome",
    "tarih": "2026-12-07"
   },
+  "302590": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "302670": {
    "bulundu": true,
    "motor": "GEM 2",
@@ -5886,6 +5939,12 @@
    "motor": "Source",
    "sayfa": "The Beginner's Guide",
    "tarih": "2026-12-07"
+  },
+  "303610": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Suicide Guy",
+   "tarih": "2026-12-28"
   },
   "304050": {
    "bulundu": true,
@@ -7153,6 +7212,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Tekken 7",
    "tarih": "2026-12-07"
+  },
+  "3897800": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
   },
   "39000": {
    "bulundu": true,
@@ -9406,6 +9469,12 @@
    "sayfa": "Sonic Mania",
    "tarih": "2026-12-07"
   },
+  "584980": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Late Shift",
+   "tarih": "2026-12-28"
+  },
   "585420": {
    "bulundu": true,
    "motor": "Unity",
@@ -11302,6 +11371,10 @@
    "sayfa": "Dragon Ball Z: Kakarot",
    "tarih": "2026-12-07"
   },
+  "857350": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "858210": {
    "bulundu": true,
    "fpsKilidi": 60,
@@ -11327,6 +11400,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Tribes of Midgard",
    "tarih": "2026-12-07"
+  },
+  "859570": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
   },
   "862740": {
    "bulundu": true,
@@ -11481,6 +11558,12 @@
    "bulundu": false,
    "tarih": "2026-12-26"
   },
+  "952070": {
+   "bulundu": true,
+   "motor": "RE Engine",
+   "sayfa": "Resident Evil Resistance",
+   "tarih": "2026-12-28"
+  },
   "960090": {
    "bulundu": true,
    "motor": "Unity",
@@ -11490,6 +11573,11 @@
   "960910": {
    "bulundu": true,
    "sayfa": "Heavy Rain",
+   "tarih": "2026-12-28"
+  },
+  "960990": {
+   "bulundu": true,
+   "sayfa": "Beyond: Two Souls",
    "tarih": "2026-12-28"
   },
   "962130": {
@@ -11503,6 +11591,12 @@
    "motor": "Unity",
    "sayfa": "Granny",
    "tarih": "2026-12-25"
+  },
+  "967050": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Pacify",
+   "tarih": "2026-12-28"
   },
   "976310": {
    "bulundu": true,

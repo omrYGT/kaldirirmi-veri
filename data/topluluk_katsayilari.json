@@ -222,19 +222,19 @@
   "youtube": 2
  },
  "1172470": {
-  "cihaz": 33,
+  "cihaz": 30,
   "eski": {
-   "cihaz": 21,
-   "grup": 7,
-   "k": 1.146,
+   "cihaz": 18,
+   "grup": 6,
+   "k": 1.181,
    "kullanici": 0,
-   "youtube": 7
+   "youtube": 6
   },
-  "grup": 10,
-  "k": 1.155,
+  "grup": 9,
+  "k": 1.182,
   "kc": 1.496,
   "kullanici": 0,
-  "youtube": 11
+  "youtube": 10
  },
  "1172620": {
   "cihaz": 9,
