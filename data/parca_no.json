@@ -981,6 +981,9 @@
   "Intel Core i3-6098P": 589,
   "Intel Core i5-670": 590,
   "Intel Core i5-650": 591,
-  "Intel Core i5-7400T": 592
+  "Intel Core i5-7400T": 592,
+  "Intel Core i5-480M": 593,
+  "Intel Core i7-7700T": 594,
+  "Intel Core i7-870": 595
  }
 }

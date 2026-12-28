@@ -1379,8 +1379,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "500 mhz processor"
+  },
+  {
+   "oyun": "Suicide Guy",
+   "id": 303610,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Quad-Core Processor"
   }
  ],
- "okunamayan_toplam": 259,
+ "okunamayan_toplam": 260,
  "guven_tutarsiz": []
 }

@@ -158,6 +158,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-7200U",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-7400",
    "kisi": 1
   },
@@ -312,7 +317,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 215,
+ "kuyrukta": 218,
  "eklenen": [
   {
    "tur": "gpu",
@@ -816,6 +821,24 @@
    "tur": "cpu",
    "ad": "Intel Core i5-7400T",
    "puan": 41,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-480M",
+   "puan": 14,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-7700T",
+   "puan": 51,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-870",
+   "puan": 24,
    "tarih": "2026-12-28"
   }
  ]

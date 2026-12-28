@@ -12552,5 +12552,160 @@
   "pop": 0.0,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 859570,
+  "ad": "Secret Neighbor: Hello Neighbor Multiplayer",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "24 Oct, 2019",
+  "yakinda": false,
+  "inceleme": 15290,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/859570/header.jpg?t=1784143260",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 and up\nProcessor: Intel Core i5-3330 3.0 GHz, AMD FX-8300 3.3 GHz\nMemory: 6 GB RAM\nGraphics: NVIDIA GeForce GTX 760, Radeon R9 270\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space\nSound Card: Stereo. Play with good stereo.\nAdditional Notes: We highly recommend to have a microphone as this game depends on ingame communication.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 and up",
+     "islemci": "Intel Core i5-3330 3.0 GHz, AMD FX-8300 3.3 GHz",
+     "ram": "6 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 760, Radeon R9 270",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5-4690 3.5 GHz, AMD Ryzen 3 1300X 3.5 GHz\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060, Radeon RX 580\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space\nSound Card: Stereo. Play with good stereo.\nAdditional Notes: We highly recommend to have a microphone as this game depends on ingame communication.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5-4690 3.5 GHz, AMD Ryzen 3 1300X 3.5 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060, Radeon RX 580",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 13.951,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 967050,
+  "ad": "Pacify",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "22 Feb, 2019",
+  "yakinda": false,
+  "inceleme": 33097,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/967050/24d904ac2a44db150c4155b5a04901c5b01750d8/header.jpg?t=1777775410",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 - 64 bit or higher\nProcessor: Intel i5 or AMD equivalent (AMD FX 8500+ Series)\nMemory: 4 GB RAM\nGraphics: Graphics: GTX 1050 / RX 580 or equivalent (4 GB)\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 7 GB available space\nAdditional Notes: Direct X 11 feature level 10 required to run.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 - 64 bit or higher",
+     "islemci": "Intel i5 or AMD equivalent (AMD FX 8500+ Series)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Graphics: GTX 1050 / RX 580 or equivalent (4 GB)",
+     "directx": "Version 11",
+     "depolama": "7 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 - 64 bit or higher\nProcessor: Intel i7 or AMD equivalent (AMD FX 9500+ Series)\nMemory: 8 GB RAM\nGraphics: Graphics: GTX 1060 / RX 580 or equivalent (6 GB)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 7 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 - 64 bit or higher",
+     "islemci": "Intel i7 or AMD equivalent (AMD FX 9500+ Series)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Graphics: GTX 1060 / RX 580 or equivalent (6 GB)",
+     "directx": "Version 12",
+     "depolama": "7 GB available space"
+    }
+   }
+  },
+  "pop": 14.957,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 303610,
+  "ad": "Suicide Guy",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "14 Jul, 2017",
+  "yakinda": false,
+  "inceleme": 2857,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/303610/header.jpg?t=1795693494",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP SP3\nProcessor: Intel Dual-Core 2.6 GHz / AMD Dual-Core Athlon 3.0 GHz\nMemory: 1 GB RAM\nGraphics: SM 3.0 with 512MB VRAM; NVIDIA GeForce 8500 GT / AMD Radeon HD 4650 or greater\nDirectX: Version 9.0\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP SP3",
+     "islemci": "Intel Dual-Core 2.6 GHz / AMD Dual-Core Athlon 3.0 GHz",
+     "ram": "1 GB RAM",
+     "ekran_karti": "SM 3.0 with 512MB VRAM; NVIDIA GeForce 8500 GT / AMD Radeon HD 4650 or greater",
+     "directx": "Version 9.0",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7 or higher\nProcessor: Quad-Core Processor\nMemory: 2 GB RAM\nGraphics: SM 3.0 with 1GB VRAM; NVIDIA GeForce GTX 280 / AMD Radeon HD 4830 or greater\nDirectX: Version 10\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or higher",
+     "islemci": "Quad-Core Processor",
+     "ram": "2 GB RAM",
+     "ekran_karti": "SM 3.0 with 1GB VRAM; NVIDIA GeForce GTX 280 / AMD Radeon HD 4830 or greater",
+     "directx": "Version 10",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 11.766,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3897800,
+  "ad": "Poker Night at the Inventory",
+  "ucretsiz": false,
+  "turler": [
+   "Casual"
+  ],
+  "cikis_tarihi": "5 Mar, 2026",
+  "yakinda": false,
+  "inceleme": 11433,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3897800/07bb60dab716568fdc7c8643b2bc8303d9d11d16/header.jpg?t=1774119583",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 and later versions\nProcessor: Intel Core 2 Duo 2.4GHz\nMemory: 2 GB RAM\nGraphics: Nvidia GTS 450+ with 1024MB+ VRAM (excluding GT)\nDirectX: Version 11\nStorage: 1 GB available space\nSound Card: DirectX 11 sound device\nAdditional Notes: Intel integrated graphics not supported",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 and later versions",
+     "islemci": "Intel Core 2 Duo 2.4GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Nvidia GTS 450+ with 1024MB+ VRAM (excluding GT)",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.572,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]
