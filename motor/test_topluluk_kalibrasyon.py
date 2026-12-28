@@ -945,7 +945,8 @@ class Karma(unittest.TestCase):
 
 class ElleOkumalar(unittest.TestCase):
     """data/youtube/elle_okumalar.json (27.12.2026): kanal doğrulaması yerine oyun başına en az 2 kart ve 2 kanal; tahmini
-    düşürecek oyunda ayrıca Düşük ayarda zayıf (35 puanın altı) kart okuması. Kural tutmazsa oyunun kararı "diger"."""
+    düşürecek oyunda ayrıca Düşük ya da Orta ayarda zayıf (35 puanın altı) kart okuması. Kural tutmazsa oyunun kararı
+    "diger"."""
     OYUNLAR = [{"id": i, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}} for i in (1, 2)]
     PARCALAR = {"gpu": [{"ad": "GUCLU", "puan": 100.0}, {"ad": "ORTA", "puan": 60.0}, {"ad": "SINIR", "puan": 35.0},
                         {"ad": "ZAYIF", "puan": 34.0}],
@@ -1008,11 +1009,14 @@ class ElleOkumalar(unittest.TestCase):
         v, kararlar = self.videolar(elle[:2], olcumler=[oto])
         self.assertEqual((v, kararlar), (["a"], {"b@5": "diger"}))
 
-    def test_dusuren_oyunda_dusuk_ayarda_zayif_kart_gerekir(self):
+    def test_dusuren_oyunda_dusuk_ya_da_orta_ayarda_zayif_kart_gerekir(self):
+        """Zayıf kart Orta'da bu FPS'i veriyorsa Düşük'te en az o kadar verir: haksız "Kaldırmaz" riski doğmaz"""
         elle = [self.okuma("GUCLU", "ultra", 0.5, "a", "K1"), self.okuma("ORTA", "yuksek", 0.7, "b", "K2")]
         self.assertEqual(self.videolar(elle), ([], {"a@5": "diger", "b@5": "diger"}))
-        for ad, gpu, ayar, girer in (("zayıf kart Düşük", "ZAYIF", "dusuk", True), ("zayıf kart Orta", "ZAYIF", "orta", False),
-                                     ("35 puan zayıf sayılmaz", "SINIR", "dusuk", False)):
+        for ad, gpu, ayar, girer in (("zayıf kart Düşük", "ZAYIF", "dusuk", True), ("zayıf kart Orta", "ZAYIF", "orta", True),
+                                     ("zayıf kart Yüksek", "ZAYIF", "yuksek", False),
+                                     ("35 puan zayıf sayılmaz", "SINIR", "dusuk", False),
+                                     ("35 puan zayıf sayılmaz, Orta", "SINIR", "orta", False)):
             with self.subTest(ad):
                 v, _ = self.videolar(elle + [self.okuma(gpu, ayar, 0.8, "c", "K3")])
                 self.assertEqual(v, ["a", "b", "c"] if girer else [])

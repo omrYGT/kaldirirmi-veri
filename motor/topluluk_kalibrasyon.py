@@ -78,9 +78,9 @@ kart + ayar, 1080p, ölçeklemesiz; en az 2 cihazın ortancası) kanalın aynı 
 "medyan_fark"}); topluluğun FPS değerleri depoya hiç yazılmaz.
 Elle okumalar (27.12.2026, data/youtube/elle_okumalar.json): elle eklenen YouTube ölçümleri. Kanal doğrulaması aranmaz;
 onun yerine oyunun en az 2 farklı kart VE 2 farklı kanaldan okuması olmalı (elle_gruplari). Tahmini düşürecek oyunda
-(ham oranların geometrik ortalaması 1'in altında) ayrıca Düşük ayarda, puanı 35'in altında bir kartla okuma gerekir: güçlü
-kart okumasıyla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor. Tutmayan oyunun okumaları "diger"
-olur. Videosu olcumler.json'da da olan okuma sayılmaz. Okuma sırasını ve kanal doğrulamasını etkilemez.
+(ham oranların geometrik ortalaması 1'in altında) ayrıca Düşük ya da Orta ayarda, puanı 35'in altında bir kartla okuma
+gerekir: güçlü kart okumasıyla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor (Orta'da okunan FPS'i
+kart Düşük'te de verir). Tutmayan oyunun okumaları "diger" olur. Videosu olcumler.json'da da olan okuma sayılmaz. Okuma sırasını ve kanal doğrulamasını etkilemez.
 Gereksinim düzeltmesi (27.12.2026, data/gereksinim_duzeltme.json): geliştiricinin yazdığı parçalar gerçek ihtiyacı
 anlatmayan oyunun ekran kartı çarpanı ("gpu") ve işlemci tavanı düzeltmesi ("tavan"; kc tavanı yalnız yükseltebilir).
 Yayındaki "ek" alanına yazılır (gereksinim_duzeltmeleri); k / kc / karma onun üstüne hesaplanır.
@@ -112,7 +112,7 @@ KARMA = os.path.join(KOK, "data", "karma_katsayilari.json")
 ELLE_OYUNLAR = os.path.join(KOK, "data", "elle_oyunlar.json")
 ELLE_KART, ELLE_AGIRLIK = "RTX 3050 Laptop 4GB", 2.0   # data/oyun_katsayilari.json bu kartla ölçüldü (karma eğitimi)
 ELLE_EN_AZ_KART, ELLE_EN_AZ_KANAL = 2, 2   # elle okunan oyun: en az bu kadar farklı kart ve kanal
-ELLE_ZAYIF_KART = 35.0                      # tahmini düşüren oyunda bu puanın altında bir kartla Düşük okuma gerekir
+ELLE_ZAYIF_KART = 35.0                      # tahmini düşüren oyunda bu puanın altında bir kartla Düşük / Orta okuma gerekir
 YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
 EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
 MAKS_GRUP_AGIRLIK = 10       # tek bir anonim kullanıcı grubunun alabileceği en yüksek ağırlık
@@ -744,7 +744,7 @@ def elle_gruplari(okumalar, oyunlar, parcalar, kararlar=None):
         yeterli = (len({g for _, g, _ in liste}) >= ELLE_EN_AZ_KART
                    and len({k.get("kanal_adi") for k, _, _ in liste} - {None, ""}) >= ELLE_EN_AZ_KANAL)
         dusuren = sum(oran for _, _, oran in liste) < 0
-        if yeterli and (not dusuren or any(k["ayar"] == "dusuk" and g in zayif for k, g, _ in liste)):
+        if yeterli and (not dusuren or any(k["ayar"] in ("dusuk", "orta") and g in zayif for k, g, _ in liste)):
             giren |= {_karar_anahtari(k) for k, _, _ in liste}
     gruplar = []
     for k in okumalar:
