@@ -235,8 +235,9 @@ class GercekVeri(unittest.TestCase):
         for a in ("1245620", "2622380", "814380", "570940", "236430", "335300", "374320",   # Elden Ring, Nightreign,
                   "389730", "1778820", "524220", "504230", "1150690", "427520"):          # Sekiro, Dark Souls, Tekken,
             self.assertEqual(etkin.get(a), 60, a)                                         # NieR, Celeste, OMORI, Factorio
-        # Oyunun kendi menüsündeki en yüksek değer: Dead by Daylight, FINAL FANTASY VII REMAKE INTERGRADE, Nioh 2
-        for a in ("381210", "1462040", "1325200"):
+        # Oyunun kendi menüsündeki en yüksek değer: Dead by Daylight, FINAL FANTASY VII REMAKE INTERGRADE, Nioh 2,
+        # Persona 5 Royal
+        for a in ("381210", "1462040", "1325200", "1687950"):
             self.assertEqual(etkin.get(a), 120, a)
             self.assertIn(a, fk["notlar"])
         self.assertIn("mod", fk["_aciklama"])
