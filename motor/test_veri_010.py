@@ -329,7 +329,10 @@ class ElleOkumaHatti(unittest.TestCase):
         uzak = kanit.uzaklik_denetimi(oyunlar.values(), {"gpu": list(self.sonra[1].values()), "cpu": list(self.sonra[2].values())})
         gizli = []
         for k in self.okumalar:
-            x = next((x for x in tam_kanit(oyunlar[k["oyun_id"]]) if (x["v"], x["t"]) == (k["video"], k["bas"])), None)
+            liste = tam_kanit(oyunlar[k["oyun_id"]])
+            x = next((x for x in liste if (x["v"], x["t"]) == (k["video"], k["bas"])), None)
+            if x is None and sum("dis" not in y for y in liste) >= kanit.EN_FAZLA_KANIT:
+                continue                  # liste dolu: tahmine katılan okuma da sığmayabilir (sayısı "guven"de)
             if x is None:                 # tahmine katılmayıp tahminden uzak olan (kanit.uzaklik_denetimi)
                 self.assertTrue(uzak(k), k)
                 gizli.append(k)
