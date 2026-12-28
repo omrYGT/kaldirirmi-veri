@@ -35,6 +35,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "GT 9600",
+   "sayi": 1,
+   "oyunlar": [
+    "SCP: Containment Breach Multiplayer"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "GTX 770M",
    "sayi": 1,
    "oyunlar": [
@@ -135,6 +145,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "RTX 1060",
+   "sayi": 1,
+   "oyunlar": [
+    "REMATCH"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "RTX 3000",
    "sayi": 1,
    "oyunlar": [
@@ -166,7 +186,7 @@
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
-   "sayi": 16,
+   "sayi": 17,
    "oyunlar": [
     "Stellaris",
     "Call of Duty®: Black Ops III",
@@ -247,6 +267,19 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I7-3820",
+   "sayi": 4,
+   "oyunlar": [
+    "Finals Week ✍🏻",
+    "Scawy Game",
+    "Monster Girl Tactics: Oubliette",
+    "RV There Yet?"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-3250",
    "sayi": 3,
    "oyunlar": [
@@ -277,6 +310,18 @@
     "Brick Rigs",
     "Asphalt Legends ",
     "Fortnite"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "RYZEN 9 3900XT",
+   "sayi": 3,
+   "oyunlar": [
+    "Finals Week ✍🏻",
+    "Scawy Game",
+    "RV There Yet?"
    ],
    "yeni": true
   },
@@ -524,18 +569,6 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
-   "ad": "I7-3820",
-   "sayi": 3,
-   "oyunlar": [
-    "Finals Week ✍🏻",
-    "Scawy Game",
-    "Monster Girl Tactics: Oubliette"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
    "ad": "I5-6300U",
    "sayi": 2,
    "oyunlar": [
@@ -574,17 +607,6 @@
    "oyunlar": [
     "Foxhole",
     "Tidy Up the Library of Alexandria"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "RYZEN 9 3900XT",
-   "sayi": 2,
-   "oyunlar": [
-    "Finals Week ✍🏻",
-    "Scawy Game"
    ],
    "yeni": false
   },
@@ -1407,8 +1429,24 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "Quad-Core Processor"
+  },
+  {
+   "oyun": "RV There Yet?",
+   "id": 3949040,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "NVidia 3060 or equivalent"
+  },
+  {
+   "oyun": "REMATCH",
+   "id": 2138720,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "AMD Ryzen 3700x / Intel Core 11600k or better"
   }
  ],
- "okunamayan_toplam": 260,
+ "okunamayan_toplam": 262,
  "guven_tutarsiz": []
 }
