@@ -1,7 +1,52 @@
 {
  "sema": 1,
- "tarih": "2026-12-27",
+ "tarih": "2026-12-28",
  "haberler": [
+  {
+   "id": "steam-1852363463769935",
+   "tur": "oyun",
+   "baslik": "V1.5.0 – Radyo Alıştırmaları ve Okul Kapısı! İki Yeni Harita, Sınırlı Süreli %35 İndirim",
+   "ozet": "Merhaba, öğretmenler ve öğrenciler! “Radyo Egzersizleri” ve “Okul Kapısı” geldi! Bu iki yepyeni oyun modunu denemek için asansöre binin, alt sıradaki egzersiz ve okul kapısı simgelerini bulun ve istediğinizi seçin! Ve işte…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463769935",
+   "tarih": 1798423393,
+   "kaynak": "Worst Class Ever",
+   "oyunId": 5175310,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5175310/a53c176293212f69941c443bf595238853135ae3/header.jpg?t=1795427758",
+   "diller": {
+    "en": {
+     "baslik": "V1.5.0 – Radio Exercises & School Gate! Two New Maps, 35% Off for a Limited Time",
+     "ozet": "Hello, teachers and students! Radio Exercises and School Gate are here! To try out these two brand-new game modes, hop in the elevator, look for the exercise and school gate icons on the bottom row, and take your pick! And here's…"
+    },
+    "tr": {
+     "baslik": "V1.5.0 – Radyo Alıştırmaları ve Okul Kapısı! İki Yeni Harita, Sınırlı Süreli %35 İndirim",
+     "ozet": "Merhaba, öğretmenler ve öğrenciler! “Radyo Egzersizleri” ve “Okul Kapısı” geldi! Bu iki yepyeni oyun modunu denemek için asansöre binin, alt sıradaki egzersiz ve okul kapısı simgelerini bulun ve istediğinizi seçin! Ve işte…"
+    },
+    "es": {
+     "baslik": "V1.5.0 – ¡Ejercicios de radio y la puerta del colegio! Dos mapas nuevos, con un 35 % de descuento por tiempo limitado",
+     "ozet": "¡Hola, profesores y alumnos! ¡Ya están aquí «Ejercicios de radio» y «Puerta del colegio»! Para probar estos dos modos de juego totalmente nuevos, subid al ascensor, buscad los iconos de «ejercicio» y «puerta del colegio» en la fila inferior y elegid el que más os guste. Y aquí tenéis…"
+    },
+    "pt": {
+     "baslik": "V1.5.0 – Exercícios de Rádio e Portão da Escola! Dois novos mapas, 35% de desconto por tempo limitado",
+     "ozet": "Olá, professores e alunos! Os modos “Exercícios de Rádio” e “Portão da Escola” já estão disponíveis! Para experimentar esses dois modos de jogo totalmente novos, entre no elevador, procure os ícones de “Exercícios” e “Portão da Escola” na linha inferior e escolha o que preferir! E aqui está…"
+    },
+    "de": {
+     "baslik": "V1.5.0 – „Radio Exercises“ & „School Gate“! Zwei neue Karten, zeitlich begrenzter Rabatt von 35 %",
+     "ozet": "Hallo, liebe Lehrer und Schüler! „Radio-Übungen“ und „Schultor“ sind da! Um diese beiden brandneuen Spielmodi auszuprobieren, steigt einfach in den Aufzug, haltet Ausschau nach den Symbolen für „Übung“ und „Schultor“ in der untersten Reihe und wählt einen aus! Und hier ist…"
+    },
+    "fr": {
+     "baslik": "V1.5.0 – Exercices radio et « School Gate » ! Deux nouvelles cartes, 35 % de réduction pour une durée limitée",
+     "ozet": "Bonjour à tous les professeurs et élèves ! Les modes « Exercices radio » et « Porte de l'école » sont désormais disponibles ! Pour tester ces deux tout nouveaux modes de jeu, montez dans l'ascenseur, repérez les icônes « Exercices » et « Porte de l'école » sur la rangée du bas, et faites votre choix ! Et voici…"
+    },
+    "ru": {
+     "baslik": "Версия 1.5.0 — «Упражнения по радиосвязи» и «Школьные ворота»! Две новые карты, скидка 35 % в течение ограниченного времени",
+     "ozet": "Привет, учителя и ученики! «Радиоупражнения» и «Школьные ворота» уже здесь! Чтобы опробовать эти два совершенно новых игровых режима, запрыгните в лифт, найдите значки «упражнения» и «школьных ворот» в нижнем ряду и выбирайте на свой вкус! А вот…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463764738",
    "tur": "oyun",
@@ -1396,6 +1441,51 @@
    "ceviri": true
   },
   {
+   "id": "steam-1852363463749947",
+   "tur": "oyun",
+   "baslik": "Çamur (Mod) ve Kan 1.0",
+   "ozet": "Vay canına… Herkese iyi günler, ben Urb. Evet, size 1.0 sürümünde görüşeceğimizi söylemiştim. Biraz zamanımı aldı ama işte buradayız. Mud and Blood, Erken Erişim aşamasından çıktı. İlk fark edeceğiniz şey yeni kullanıcı arayüzü olacak. Ve şu Klasik İstatistikleri de unutmayın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463749947",
+   "tarih": 1797908597,
+   "kaynak": "Mud and Blood",
+   "oyunId": 1391530,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/39837552/7552c9277d6ec56e245af7806c41bd7174651410.png",
+   "diller": {
+    "en": {
+     "baslik": "Mud (Mod) and Blood 1.0",
+     "ozet": "hot damn.. Good day folks, Urb here. Well, I told you guys I’d see you at 1.0. Took me a lil while, but here we are. Mud and Blood is out of Early Access. First thing you’ll notice is the new UI . And remember those Classic Stats…"
+    },
+    "tr": {
+     "baslik": "Çamur (Mod) ve Kan 1.0",
+     "ozet": "Vay canına… Herkese iyi günler, ben Urb. Evet, size 1.0 sürümünde görüşeceğimizi söylemiştim. Biraz zamanımı aldı ama işte buradayız. Mud and Blood, Erken Erişim aşamasından çıktı. İlk fark edeceğiniz şey yeni kullanıcı arayüzü olacak. Ve şu Klasik İstatistikleri de unutmayın…"
+    },
+    "es": {
+     "baslik": "Barro (Mod) y Sangre 1.0",
+     "ozet": "¡Vaya! Buenos días a todos, aquí Urb. Bueno, ya os dije que nos veríamos en la versión 1.0. Me ha llevado un poco de tiempo, pero aquí estamos. «Mud and Blood» ya ha salido del acceso anticipado. Lo primero que notaréis es la nueva interfaz de usuario. Y recordad esas estadísticas clásicas…"
+    },
+    "pt": {
+     "baslik": "Lama (Mod) e Sangue 1.0",
+     "ozet": "Nossa... Bom dia, pessoal, aqui é o Urb. Bem, eu tinha dito a vocês que nos veríamos na versão 1.0. Demorei um pouquinho, mas aqui estamos. O “Mud and Blood” saiu do Acesso Antecipado. A primeira coisa que vocês vão notar é a nova interface do usuário. E lembrem-se daquelas estatísticas clássicas…"
+    },
+    "de": {
+     "baslik": "Schlamm (Mod) und Blut 1.0",
+     "ozet": "Verdammt noch mal… Guten Tag, Leute, hier ist Urb. Also, ich hatte euch ja gesagt, dass wir uns bei Version 1.0 wiedersehen würden. Es hat ein bisschen gedauert, aber jetzt sind wir endlich da. „Mud and Blood“ ist nun aus dem Early Access heraus. Das Erste, was euch auffallen wird, ist die neue Benutzeroberfläche. Und denkt an die klassischen Werte…"
+    },
+    "fr": {
+     "baslik": "Boue (Mod) et Sang 1.0",
+     "ozet": "Bon sang… Bonjour à tous, c’est Urb. Je vous avais dit que je vous donnerais rendez-vous à la version 1.0. Ça m’a pris un peu de temps, mais nous y voilà. « Mud and Blood » est désormais sorti de l’accès anticipé. La première chose que vous remarquerez, c’est la nouvelle interface utilisateur. Et n’oubliez pas ces statistiques classiques…"
+    },
+    "ru": {
+     "baslik": "Грязь (мод) и кровь 1.0",
+     "ozet": "Черт возьми… Добрый день, ребята, это Урб. Ну, я же говорил вам, что увидимся в версии 1.0. Потребовалось немного времени, но вот мы и здесь. «Mud and Blood» вышла из раннего доступа. Первое, что вы заметите, — это новый интерфейс. И помните те классические характеристики…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463749711",
    "tur": "oyun",
    "baslik": "Sürüm 2.0.1",
@@ -1481,6 +1571,51 @@
     }
    },
    "detay": false
+  },
+  {
+   "id": "steam-1852363463748326",
+   "tur": "oyun",
+   "baslik": "Laboratuvardan: Mutlu Bayramlar!",
+   "ozet": "Sevgili Vagabondlar! Bir yıl daha neredeyse geride kaldı ve yılbaşı tatili kapımıza dayandı. 2026, inanılmaz derecede yoğun ve olaylarla dolu bir yıl olduğu için, Apog Labs yılbaşı tatili boyunca kısa bir ara vererek 2027’ye…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463748326",
+   "tarih": 1797869557,
+   "kaynak": "ATMOSFAR",
+   "oyunId": 1798230,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1798230/686e219d4c2e8f69b26d248520350cfc54e8dec9/header_alt_assets_0.jpg?t=1797561502",
+   "diller": {
+    "en": {
+     "baslik": "From the Lab: Happy Holidays!",
+     "ozet": "Dear Vagabonds! Another year has almost passed and the Holidays are right at our doorstep. As 2026 has been an incredibly busy and eventful year, Apog Labs are now taking a short break over the Holidays to return to 2027 will…"
+    },
+    "tr": {
+     "baslik": "Laboratuvardan: Mutlu Bayramlar!",
+     "ozet": "Sevgili Vagabondlar! Bir yıl daha neredeyse geride kaldı ve yılbaşı tatili kapımıza dayandı. 2026, inanılmaz derecede yoğun ve olaylarla dolu bir yıl olduğu için, Apog Labs yılbaşı tatili boyunca kısa bir ara vererek 2027’ye…"
+    },
+    "es": {
+     "baslik": "Desde el laboratorio: ¡Felices fiestas!",
+     "ozet": "¡Queridos Vagabundos! Ya casi ha pasado otro año y las fiestas están a la vuelta de la esquina. Dado que 2026 ha sido un año increíblemente ajetreado y lleno de acontecimientos, Apog Labs se tomará ahora un breve descanso durante las fiestas para volver en 2027 con…"
+    },
+    "pt": {
+     "baslik": "Do Laboratório: Boas Festas!",
+     "ozet": "Caros Vagabundos! Mais um ano está quase chegando ao fim e as festas de fim de ano estão bem à nossa porta. Como 2026 foi um ano incrivelmente agitado e repleto de acontecimentos, a Apog Labs vai fazer uma breve pausa durante as festas de fim de ano para voltar em 2027 com…"
+    },
+    "de": {
+     "baslik": "Aus dem Labor: Frohe Feiertage!",
+     "ozet": "Liebe Vagabunden! Ein weiteres Jahr ist fast vorbei und die Feiertage stehen vor der Tür. Da 2026 ein unglaublich arbeitsreiches und ereignisreiches Jahr war, gönnt sich Apog Labs nun über die Feiertage eine kurze Auszeit, um gestärkt ins Jahr 2027 zurückzukehren …"
+    },
+    "fr": {
+     "baslik": "Du laboratoire : Joyeuses fêtes !",
+     "ozet": "Chers Vagabonds ! Une nouvelle année touche à sa fin et les fêtes approchent à grands pas. L’année 2026 ayant été incroyablement chargée et riche en événements, Apog Labs prend désormais une petite pause pendant les fêtes afin de revenir en 2027…"
+    },
+    "ru": {
+     "baslik": "Из лаборатории: С праздниками!",
+     "ozet": "Дорогие «Бродяги»! Ещё один год почти подошёл к концу, и праздники уже на пороге. Поскольку 2026-й год был невероятно насыщенным и богатым событиями, команда Apog Labs решила сделать небольшой перерыв на время праздников, чтобы вернуться в 2027-й год…"
+    }
+   },
+   "ceviri": true
   },
   {
    "id": "steam-1852363463748298",
@@ -2645,6 +2780,51 @@
     "ru": {
      "baslik": "Phasmophobia v0.21.1.0 — Список изменений",
      "ozet": "Добро пожаловать обратно, «Охотники за привидениями»! Вы проделали фантастическую работу, пережив Крампуса и выполнив общественную задачу «Зимняя шутка»! Набор «Удостоверение и значок Крампуса» теперь доступен всем игрокам, которые войдут в игру во время мероприятия. Общие исправления…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463733143",
+   "tur": "oyun",
+   "baslik": "ATMOSFAR EA 1.1-0: Vagabond Güncellemesi",
+   "ozet": "Merhaba Vagabond'lar! Bugün, “The Vagabond Update” ve “ATMOSFAR EA 1.1” güncellemelerinin tamamlandığını ve ardından yayınlandığını duyurmaktan mutluluk duyuyoruz. Bu, son zamanlarda yayınlanmış birkaç küçük güncellemeden oluşan kapsamlı bir güncellemedir…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463733143",
+   "tarih": 1797535076,
+   "kaynak": "ATMOSFAR",
+   "oyunId": 1798230,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/43755698/11fc02962e77a7f638570d4fbe08c62ab5efc04c.png",
+   "diller": {
+    "en": {
+     "baslik": "ATMOSFAR EA 1.1-0: The Vagabond Update",
+     "ozet": "Hello Vagabonds! Today we’re happy to announce the completion, and subsequent release, of The Vagabond Update and ATMOSFAR EA 1.1. This is a large update that is comprised of several minor updates that have been shipped over the…"
+    },
+    "tr": {
+     "baslik": "ATMOSFAR EA 1.1-0: Vagabond Güncellemesi",
+     "ozet": "Merhaba Vagabond'lar! Bugün, “The Vagabond Update” ve “ATMOSFAR EA 1.1” güncellemelerinin tamamlandığını ve ardından yayınlandığını duyurmaktan mutluluk duyuyoruz. Bu, son zamanlarda yayınlanmış birkaç küçük güncellemeden oluşan kapsamlı bir güncellemedir…"
+    },
+    "es": {
+     "baslik": "ATMOSFAR EA 1.1-0: Actualización «The Vagabond»",
+     "ozet": "¡Hola, vagabundos! Hoy nos complace anunciar la finalización y el posterior lanzamiento de «The Vagabond Update» y «ATMOSFAR EA 1.1». Se trata de una gran actualización que engloba varias actualizaciones menores que se han ido lanzando a lo largo de…"
+    },
+    "pt": {
+     "baslik": "ATMOSFAR EA 1.1-0: Atualização “The Vagabond”",
+     "ozet": "Olá, Vagabundos! Hoje temos o prazer de anunciar a conclusão e o consequente lançamento da Atualização Vagabond e do ATMOSFAR EA 1.1. Trata-se de uma grande atualização composta por várias atualizações menores que foram lançadas ao longo do…"
+    },
+    "de": {
+     "baslik": "ATMOSFAR EA 1.1-0: Das „Vagabond“-Update",
+     "ozet": "Hallo, Vagabonds! Wir freuen uns, euch heute die Fertigstellung und die anschließende Veröffentlichung des „Vagabond-Updates“ sowie von „ATMOSFAR EA 1.1“ bekannt zu geben. Es handelt sich um ein umfangreiches Update, das aus mehreren kleineren Updates besteht, die im Laufe der…"
+    },
+    "fr": {
+     "baslik": "ATMOSFAR EA 1.1-0 : Mise à jour « The Vagabond »",
+     "ozet": "Bonjour à tous les Vagabonds ! Aujourd’hui, nous sommes heureux de vous annoncer l’achèvement et la sortie de la mise à jour « The Vagabond » ainsi que de la version 1.1 d’ATMOSFAR EA. Il s’agit d’une mise à jour importante qui regroupe plusieurs mises à jour mineures publiées au cours des…"
+    },
+    "ru": {
+     "baslik": "ATMOSFAR EA 1.1-0: Обновление «Vagabond»",
+     "ozet": "Привет, «Вагабонды»! Сегодня мы рады объявить о завершении разработки и последующем выпуске обновления «The Vagabond Update» и ATMOSFAR EA 1.1. Это крупное обновление, состоящее из нескольких небольших обновлений, которые выпускались в течение…"
     }
    },
    "ceviri": true
@@ -4619,51 +4799,6 @@
     "ru": {
      "baslik": "Обновление Dota 2 — 7 декабря 2026 г.",
      "ozet": "За последние несколько дней мы исправили ряд ошибок и внесли различные улучшения: в игре «Midway of Madness Games» теперь за игру начисляются «Камни видения», а в случае победы над Коглиаччи предоставляется половина переигрыва в «Candyworks»; количество зарабатываемых «Cogs» теперь увеличивается на 10 % за каждый…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567585496",
-   "tur": "oyun",
-   "baslik": "Steam Topluluğu Öğeleri!",
-   "ozet": "Başlık zaten her şeyi açıklıyor! Kartlarda Edmango’nun hazırladığı 5 adet güzel sanat eseri yer alıyor; umarız beğenirsiniz! Kartları aldığınızda, Steam üzerinden sanat eserlerinin tam halini görebileceksiniz. Ayrıca…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567585496",
-   "tarih": 1796594852,
-   "kaynak": "Selkie's Salvage&Co.",
-   "oyunId": 4984870,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46232785/b722100a7e025c8a7f2fedb34c5d7b067d49ac3e.png",
-   "diller": {
-    "en": {
-     "baslik": "Steam Community Items!",
-     "ozet": "The title is pretty self explanatory! The cards feature 5 lovely artworks made by Edmango , we hope you'll like them! Once you get the cards themselves, you'll be able to look at the full artwork through Steam. There are also…"
-    },
-    "tr": {
-     "baslik": "Steam Topluluğu Öğeleri!",
-     "ozet": "Başlık zaten her şeyi açıklıyor! Kartlarda Edmango’nun hazırladığı 5 adet güzel sanat eseri yer alıyor; umarız beğenirsiniz! Kartları aldığınızda, Steam üzerinden sanat eserlerinin tam halini görebileceksiniz. Ayrıca…"
-    },
-    "es": {
-     "baslik": "¡Objetos de la comunidad de Steam!",
-     "ozet": "¡El título lo dice todo! Las tarjetas incluyen 5 preciosas ilustraciones creadas por Edmango; ¡esperamos que te gusten! Cuando tengas las tarjetas, podrás ver las ilustraciones completas a través de Steam. También hay…"
-    },
-    "pt": {
-     "baslik": "Itens da Comunidade do Steam!",
-     "ozet": "O título já diz tudo! Os cartões trazem 5 lindas ilustrações criadas por Edmango; esperamos que você goste delas! Assim que receber os cartões, você poderá ver as ilustrações completas pelo Steam. Há também…"
-    },
-    "de": {
-     "baslik": "Steam-Community-Gegenstände!",
-     "ozet": "Der Titel spricht eigentlich schon für sich! Auf den Karten sind 5 wunderschöne Kunstwerke von Edmango zu sehen – wir hoffen, sie gefallen euch! Sobald ihr die Karten erhalten habt, könnt ihr euch die Kunstwerke in voller Größe über Steam ansehen. Außerdem gibt es…"
-    },
-    "fr": {
-     "baslik": "Objets de la communauté Steam !",
-     "ozet": "Le titre parle de lui-même ! Les cartes présentent 5 superbes illustrations réalisées par Edmango, nous espérons qu'elles vous plairont ! Une fois que vous aurez reçu les cartes, vous pourrez découvrir les illustrations dans leur intégralité sur Steam. Il y a également…"
-    },
-    "ru": {
-     "baslik": "Предметы сообщества Steam!",
-     "ozet": "Название говорит само за себя! На открытках изображены 5 прекрасных иллюстраций, созданных Edmango — надеемся, они вам понравятся! Как только вы получите сами открытки, вы сможете посмотреть полную версию иллюстраций в Steam. Кроме того…"
     }
    },
    "ceviri": true

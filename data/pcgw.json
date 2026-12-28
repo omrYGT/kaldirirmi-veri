@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 95,
-  "tarih": "2026-12-27"
+  "sayi": 15,
+  "tarih": "2026-12-28"
  },
  "oyunlar": {
   "-1": {
@@ -1692,6 +1692,11 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "1369670": {
+   "bulundu": true,
+   "sayfa": "Motor Town: Behind The Wheel",
+   "tarih": "2026-12-28"
+  },
   "1371980": {
    "bulundu": true,
    "motor": "Unity",
@@ -2110,6 +2115,15 @@
   "1520470": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1522870": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Supraland Six Inches Under",
+   "tarih": "2026-12-28"
   },
   "1525700": {
    "bulundu": true,
@@ -2855,6 +2869,22 @@
   "1868140": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1869290": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Supraworld",
+   "tarih": "2026-12-28"
   },
   "1874880": {
    "bulundu": true,
@@ -3663,6 +3693,11 @@
    "sayfa": "WAKFU",
    "tarih": "2026-12-25"
   },
+  "215530": {
+   "bulundu": true,
+   "sayfa": "The Incredible Adventures of Van Helsing",
+   "tarih": "2026-12-28"
+  },
   "2161700": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -4402,6 +4437,12 @@
    "motor": "Unreal Engine 3",
    "sayfa": "Outlast",
    "tarih": "2026-12-07"
+  },
+  "238370": {
+   "bulundu": true,
+   "motor": "Autodesk Stingray Engine",
+   "sayfa": "Magicka 2",
+   "tarih": "2026-12-28"
   },
   "2384580": {
    "bulundu": true,
@@ -6006,6 +6047,12 @@
    "sayfa": "Webfishing",
    "tarih": "2026-12-07"
   },
+  "314660": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Oddworld: New 'n' Tasty!",
+   "tarih": "2026-12-28"
+  },
   "3156330": {
    "bulundu": false,
    "tarih": "2026-12-08"
@@ -6357,6 +6404,12 @@
    "sayfa": "Pragmata",
    "tarih": "2026-12-07"
   },
+  "33620": {
+   "bulundu": true,
+   "motor": "3D Landscape Engine",
+   "sayfa": "Crash Time 3",
+   "tarih": "2026-12-28"
+  },
   "337000": {
    "bulundu": true,
    "motor": "Dawn Engine",
@@ -6691,6 +6744,12 @@
    ],
    "sayfa": "Black Mesa",
    "tarih": "2026-12-07"
+  },
+  "363930": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Dead Age",
+   "tarih": "2026-12-28"
   },
   "363970": {
    "bulundu": true,
@@ -7130,6 +7189,10 @@
    "sayfa": "Tower Unite",
    "tarih": "2026-12-07"
   },
+  "39500": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "39510": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -7446,6 +7509,12 @@
    "sayfa": "Furi",
    "tarih": "2026-12-07"
   },
+  "423650": {
+   "bulundu": true,
+   "motor": "Ren'Py",
+   "sayfa": "Summer Fling",
+   "tarih": "2026-12-28"
+  },
   "424030": {
    "bulundu": true,
    "motor": "CryEngine V",
@@ -7593,6 +7662,10 @@
   "4348910": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4350620": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
   },
   "435150": {
    "bulundu": false,
@@ -7905,6 +7978,12 @@
   "4708030": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "471010": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Seven: The Days Long Gone",
+   "tarih": "2026-12-28"
   },
   "4710800": {
    "bulundu": false,
@@ -8221,6 +8300,11 @@
    "bulundu": true,
    "sayfa": "Mount & Blade: Warband",
    "tarih": "2026-12-07"
+  },
+  "48720": {
+   "bulundu": true,
+   "sayfa": "Mount & Blade: With Fire & Sword",
+   "tarih": "2026-12-28"
   },
   "487220": {
    "bulundu": true,
@@ -8772,6 +8856,11 @@
    ],
    "sayfa": "Scum",
    "tarih": "2026-12-07"
+  },
+  "514460": {
+   "bulundu": true,
+   "sayfa": "Cyberline Racing",
+   "tarih": "2026-12-28"
   },
   "5147000": {
    "bulundu": false,
@@ -9662,6 +9751,10 @@
    "bulundu": true,
    "sayfa": "MX Bikes",
    "tarih": "2026-12-07"
+  },
+  "65600": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
   },
   "657200": {
    "bulundu": true,
