@@ -12236,5 +12236,45 @@
   "pop": 9.087,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2543830,
+  "ad": "Way of the Hunter 2",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Simulation"
+  ],
+  "cikis_tarihi": "29 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 2355,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2543830/710a53f9f052dbcd449e31cebb082767139025a1/header.jpg?t=1796306426",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Ryzen 5 3600X / Core i5-9600K\nMemory: 16 GB RAM\nGraphics: GeForce RTX 2060 / Radeon RX 5600 XT\nDirectX: Version 12\nStorage: 38 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Ryzen 5 3600X / Core i5-9600K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce RTX 2060 / Radeon RX 5600 XT",
+     "directx": "Version 12",
+     "depolama": "38 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Ryzen 5 7600X / Core i5-14600K\nMemory: 16 GB RAM\nGraphics: GeForce RTX 4060 Ti / Radeon RX 7600 XT\nDirectX: Version 12\nStorage: 38 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Ryzen 5 7600X / Core i5-14600K",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce RTX 4060 Ti / Radeon RX 7600 XT",
+     "directx": "Version 12",
+     "depolama": "38 GB available space"
+    }
+   }
+  },
+  "pop": 11.514,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]

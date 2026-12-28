@@ -302,7 +302,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 194,
+ "kuyrukta": 196,
  "eklenen": [
   {
    "tur": "gpu",
@@ -764,6 +764,12 @@
    "tur": "gpu",
    "ad": "R7 M440",
    "puan": 4.5,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 2 Quad Q9500",
+   "puan": 16,
    "tarih": "2026-12-28"
   }
  ]

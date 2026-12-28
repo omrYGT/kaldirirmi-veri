@@ -96,7 +96,8 @@
   {"ad": "Intel Core i3-4030U", "marka": "Intel", "puan": 16, "laptop": true, "eslesme": ["I3-4030U"], "kaynak": "Parça kataloğu: Technical City 17, Notebookcheck 15 (kıyas: Core i3-5005U, Core i5-3337U, Core i3-2100)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "Intel Core i7-4790S", "marka": "Intel", "puan": 43, "laptop": false, "eslesme": ["I7-4790S"], "kaynak": "Parça kataloğu: Technical City 43, Notebookcheck 42, Wikipedia (hız, çekirdek, bellek) 45 (kıyas: Xeon E3-1231 v3, Core i7-4790, Xeon E3-1245 v3)", "eklenme": "2026-12-27", "katalog": true},
   {"ad": "Intel Core i3-330M", "marka": "Intel", "puan": 9, "laptop": true, "eslesme": ["I3-330M"], "kaynak": "Parça kataloğu: Technical City 9.0, Notebookcheck 9.8 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-27", "katalog": true},
-  {"ad": "Intel N100", "marka": "Intel", "puan": 37, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 41, Notebookcheck 33 (kıyas: Core i5-7300HQ, Core i5-10210U, Core i5-8265U)", "eklenme": "2026-12-27", "katalog": true}
+  {"ad": "Intel N100", "marka": "Intel", "puan": 37, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 41, Notebookcheck 33 (kıyas: Core i5-7300HQ, Core i5-10210U, Core i5-8265U)", "eklenme": "2026-12-27", "katalog": true},
+  {"ad": "Intel Core 2 Quad Q9500", "marka": "Intel", "puan": 16, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Wikipedia (hız, çekirdek, bellek) 16 (kıyas: Core 2 Quad Q9550, Core 2 Quad Q6600, Core i3-3220)", "eklenme": "2026-12-28", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
