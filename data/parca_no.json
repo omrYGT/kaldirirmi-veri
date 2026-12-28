@@ -968,6 +968,10 @@
   "Intel Core i5-450M": 579,
   "Intel Core i7-4790S": 580,
   "Intel Core i3-330M": 581,
-  "Intel N100": 582
+  "Intel N100": 582,
+  "Intel Core i9-12900HK": 583,
+  "Intel Core 7 230H": 584,
+  "Intel Core i3-6100U": 585,
+  "AMD Ryzen 9 3900XT": 586
  }
 }

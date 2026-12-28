@@ -11492,5 +11492,86 @@
   "pop": 9.582,
   "eklenme": "2026-12-27",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1522870,
+  "ad": "Supraland Six Inches Under",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure"
+  ],
+  "cikis_tarihi": "14 Jan, 2022",
+  "yakinda": false,
+  "inceleme": 4097,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1522870/header.jpg?t=1725024288",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7\nProcessor: Intel Core2Duo 2.66GHz\nMemory: 8 GB RAM\nGraphics: GTX 780\nDirectX: Version 11\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Intel Core2Duo 2.66GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 780",
+     "directx": "Version 11",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 6600 or AMD Ryzen 1600x\nMemory: 8 GB RAM\nGraphics: NVIDIA Geforce GTX 1060, 3 GB (Legacy: NVIDIA Geforce GTX 780, 4GB) or AMD RX 580, 4 GB (Legacy: AMD R9 290X, 4GB )\nDirectX: Version 12\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 6600 or AMD Ryzen 1600x",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA Geforce GTX 1060, 3 GB (Legacy: NVIDIA Geforce GTX 780, 4GB) or AMD RX 580, 4 GB (Legacy: AMD R9 290X, 4GB )",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 12.236,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1869290,
+  "ad": "Supraworld",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "15 Aug, 2025",
+  "yakinda": false,
+  "inceleme": 1596,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1869290/header.jpg?t=1797219808",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or newer\nProcessor: Intel i5 10600, AMD R5 3600\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 1060 (6gb), AMD: RX5600, Intel Arc A580\nDirectX: Version 12\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or newer",
+     "islemci": "Intel i5 10600, AMD R5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 1060 (6gb), AMD: RX5600, Intel Arc A580",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or newer\nProcessor: CPU: Intel i5 12600, AMD Ryzen 5 5600X\nMemory: 16 GB RAM\nGraphics: Nvidia RTX 2070 Super, AMD:  RX 7600XT,  Intel: Arc B580\nDirectX: Version 12\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or newer",
+     "islemci": "CPU: Intel i5 12600, AMD Ryzen 5 5600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia RTX 2070 Super, AMD:  RX 7600XT,  Intel: Arc B580",
+     "directx": "Version 12",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 11.008,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]
