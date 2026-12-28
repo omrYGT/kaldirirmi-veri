@@ -11573,5 +11573,242 @@
   "pop": 11.008,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 514460,
+  "ad": "Cyberline Racing",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Racing"
+  ],
+  "cikis_tarihi": "22 Mar, 2017",
+  "yakinda": false,
+  "inceleme": 283,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/514460/header.jpg?t=1781884827",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7, 8, 10\nProcessor: Core i3 6100, AMD X4 860 and above (May work on lower specifications)\nMemory: 2 GB RAM\nGraphics: GTX 650Ti, Radeon HD 5870 (May work on lower specifications)\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 2 GB available space\nSound Card: Generic",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, 10",
+     "islemci": "Core i3 6100, AMD X4 860 and above (May work on lower specifications)",
+     "ram": "2 GB RAM",
+     "ekran_karti": "GTX 650Ti, Radeon HD 5870 (May work on lower specifications)",
+     "directx": "Version 9.0c",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7, 8, 10\nProcessor: Core i5-2500, AMD FX-8120 and above (May work on lower specifications)\nMemory: 4 GB RAM\nGraphics: GTX 750, Radeon HD 6950 (May work on lower specifications)\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 2 GB available space\nSound Card: Generic",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, 10",
+     "islemci": "Core i5-2500, AMD FX-8120 and above (May work on lower specifications)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GTX 750, Radeon HD 6950 (May work on lower specifications)",
+     "directx": "Version 9.0c",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 8.756,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 471010,
+  "ad": "Seven: Enhanced Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "1 Dec, 2017",
+  "yakinda": false,
+  "inceleme": 1442,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/471010/header.jpg?t=1776089645",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Microsoft Windows 8.1/10 (64-bit versions)\nProcessor: Intel Core i5-2400, AMD FX-8320\nMemory: 4 GB RAM\nGraphics: GeForce GTX 660 2GB, AMD Radeon 7850 2GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Microsoft Windows 8.1/10 (64-bit versions)",
+     "islemci": "Intel Core i5-2400, AMD FX-8320",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 660 2GB, AMD Radeon 7850 2GB",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Microsoft Windows 10 (64-bit)\nProcessor: Intel i7-2600K, AMD FX-8350\nMemory: 8 GB RAM\nGraphics: GeForce GTX 970 4GB, AMD Radeon R9 290 4GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Microsoft Windows 10 (64-bit)",
+     "islemci": "Intel i7-2600K, AMD FX-8350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 970 4GB, AMD Radeon R9 290 4GB",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 10.875,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 423650,
+  "ad": "Summer Fling",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "16 Jun, 2016",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/423650/header.jpg?t=1793816202",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP\nProcessor: 1.66 Ghz\nMemory: 500 MB RAM\nGraphics: DirectX compatible card\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP",
+     "islemci": "1.66 Ghz",
+     "ram": "500 MB RAM",
+     "ekran_karti": "DirectX compatible card",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 363930,
+  "ad": "Dead Age",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "4 Nov, 2016",
+  "yakinda": false,
+  "inceleme": 4418,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/363930/header.jpg?t=1717749863",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7, Windows 8 (8.1), Windows 10\nProcessor: Intel Core2 Duo 3.00 GHz / AMD CPU 3 GHZ\nMemory: 3 GB RAM\nGraphics: Nvidia GPU GeForce GTX 660 / ATI Radeon HD 3600\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, Windows 8 (8.1), Windows 10",
+     "islemci": "Intel Core2 Duo 3.00 GHz / AMD CPU 3 GHZ",
+     "ram": "3 GB RAM",
+     "ekran_karti": "Nvidia GPU GeForce GTX 660 / ATI Radeon HD 3600",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7, Windows 8 (8.1), Windows 10\nProcessor: Intel CPU Core i7 2.5 GHz / AMD CPU 3,5 GHz\nMemory: 4 GB RAM\nGraphics: Nvidia GPU GeForce GTX 770 / ATI GPU Radeon R9 290\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, Windows 8 (8.1), Windows 10",
+     "islemci": "Intel CPU Core i7 2.5 GHz / AMD CPU 3,5 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia GPU GeForce GTX 770 / ATI GPU Radeon R9 290",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 12.334,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 314660,
+  "ad": "Oddworld: New 'n' Tasty",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "25 Feb, 2015",
+  "yakinda": false,
+  "inceleme": 2923,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/314660/header.jpg?t=1784816461",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: Intel i3-3220 (3.30GHz)\nMemory: 4 GB RAM\nGraphics: Minimum Radeon HD 5770 / NVIDIA GTX 260\nStorage: 10 GB available space\nAdditional Notes: Supported inputs: keyboard, Wired and wireless 360 controller, Xbox One controller, PS4 controller, Logitech F310, F510, F710, XInput. Other controllers may work via manual text file remapping.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Intel i3-3220 (3.30GHz)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Minimum Radeon HD 5770 / NVIDIA GTX 260",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7 (64 bit) Service Pack 1 / Windows 8\nProcessor: Intel i5\nMemory: 4 GB RAM\nGraphics: Recommended Radeon HD 6850 / NVIDIA GTX 560\nStorage: 10 GB available space\nAdditional Notes: Supported inputs: keyboard, Wired and wireless 360 controller, Xbox One controller, PS4 controller, Logitech F310, F510, F710, XInput. Other controllers may work via manual text file remapping.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 (64 bit) Service Pack 1 / Windows 8",
+     "islemci": "Intel i5",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Recommended Radeon HD 6850 / NVIDIA GTX 560",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 11.796,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 215530,
+  "ad": "The Incredible Adventures of Van Helsing",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "22 May, 2013",
+  "yakinda": false,
+  "inceleme": 7783,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/215530/header.jpg?t=1573827571",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *:Windows XP SP3, Windows 7, Windows 8\nProcessor:Dual Core CPU 2.0 GHz\nMemory:2 GB RAM\nGraphics:GeForce 8800, Radeon HD4000, Intel HD4000 (min. 512 MB VRAM)\nDirectX®:9.0c\nHard Drive:20 GB HD space\nSound:DirectX 9.0c compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP SP3, Windows 7, Windows 8",
+     "islemci": "Dual Core CPU 2.0 GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "GeForce 8800, Radeon HD4000, Intel HD4000 (min. 512 MB VRAM)",
+     "depolama": "20 GB HD space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *:Windows 7 (64 bit), Windows 8 (64 bit)\nProcessor:Quad Core CPU 2.5 GHz\nMemory:4 GB RAM\nGraphics:GeForce 560 or Radeon HD5800\nDirectX®:11\nHard Drive:20 GB HD space\nSound:DirectX 11 compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 (64 bit), Windows 8 (64 bit)",
+     "islemci": "Quad Core CPU 2.5 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce 560 or Radeon HD5800",
+     "depolama": "20 GB HD space"
+    }
+   }
+  },
+  "pop": 13.071,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]
