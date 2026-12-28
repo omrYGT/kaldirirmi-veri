@@ -53,6 +53,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 4060",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5060",
    "kisi": 2
   },
@@ -238,6 +243,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "Iris Xe",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "MX110",
    "kisi": 1
   },
@@ -268,7 +278,17 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 4060",
+   "ad": "RTX 4070",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RTX 4070 Super",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RTX 4070 Ti",
    "kisi": 1
   },
   {
@@ -289,6 +309,11 @@
   {
    "tur": "gpu",
    "ad": "RX 6700",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RX 6750 XT",
    "kisi": 1
   },
   {
