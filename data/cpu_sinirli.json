@@ -31,7 +31,7 @@
  },
  {
   "ayar": "dusuk",
-  "bas": 520,
+  "bas": 320,
   "cihaz": 3,
   "cpu": "Intel Core i7-7700HQ",
   "fps": 98.6,
@@ -132,6 +132,21 @@
  },
  {
   "ayar": "ultra",
+  "bas": 33,
+  "cihaz": 3,
+  "cpu": "Intel Core i7-2600K",
+  "fps": 96.0,
+  "gpu": "RTX 3060 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.307,
+  "oyun_id": 412020,
+  "ram": 16.0,
+  "video": "uBxK99J-b00",
+  "yakinlik": 1.307
+ },
+ {
+  "ayar": "ultra",
   "bas": 40,
   "cihaz": 3,
   "cpu": "Intel Core i5-10400F",
@@ -176,7 +191,7 @@
  },
  {
   "ayar": "orta",
-  "bas": 234,
+  "bas": 154,
   "cihaz": 3,
   "cpu": "AMD Ryzen 7 1700",
   "fps": 74.0,
@@ -191,7 +206,7 @@
  },
  {
   "ayar": "yuksek",
-  "bas": 504,
+  "bas": 304,
   "cihaz": 3,
   "cpu": "AMD Ryzen 7 1700",
   "fps": 73.0,
