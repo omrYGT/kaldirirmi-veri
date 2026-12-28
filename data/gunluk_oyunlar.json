@@ -13602,5 +13602,39 @@
   "pop": 0.0,
   "eklenme": "2026-12-28",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2570210,
+  "ad": "Eden Crafters",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "7 May, 2026",
+  "yakinda": false,
+  "inceleme": 2754,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2570210/9887c3a4f9b82d9e32c14b07bfe122c63326b707/header.jpg?t=1791903755",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7/8/10/11\nProcessor: 3 GHz\nMemory: 8 GB RAM\nGraphics: nVidia® GTX 1050 or better / AMD® RX 560 or better\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10/11",
+     "islemci": "3 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "nVidia® GTX 1050 or better / AMD® RX 560 or better",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.718,
+  "eklenme": "2026-12-28",
+  "kaynak": "gunluk"
  }
 ]
