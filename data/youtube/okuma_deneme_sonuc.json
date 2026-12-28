@@ -1,0 +1,126 @@
+{
+ "referans": {
+  "CA0MUgK3wXE:43": {
+   "lite": 43.0,
+   "kontrol": 35.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "E-TMWS1_sko:30": {
+   "lite": 42.0,
+   "kontrol": 15.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "5QyG-Rjqnbo:347": {
+   "lite": 38.0,
+   "kontrol": 32.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "3M9xOzHmqns:265": {
+   "lite": 106.0,
+   "kontrol": 74.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "L5hOFeSlQaE:1385": {
+   "lite": 127.0,
+   "kontrol": 110.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "DU9_Pm9zK88:41": {
+   "lite": 472.0,
+   "kontrol": 2.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "Rz7NDkBKsjU:32": {
+   "lite": 221.0,
+   "kontrol": 162.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "86kQ8Dwyiy8:484": {
+   "lite": 117.0,
+   "kontrol": 101.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "0Pv7Pl1IU0o:64": {
+   "lite": 28.0,
+   "kontrol": 8.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "N_XEJYV6dcQ:283": {
+   "lite": 137.0,
+   "kontrol": 114.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "QMVg_ZzBB4M:398": {
+   "lite": 236.0,
+   "kontrol": 295.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "8Gqzp3vNYC4:886": {
+   "lite": 50.0,
+   "kontrol": 62.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "4dxctkBUOAg:1319": {
+   "lite": 62.0,
+   "kontrol": 61.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "o36jdNYInoA:0": {
+   "lite": 46.0,
+   "kontrol": 48.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "0SxSuWSjnIU:15": {
+   "lite": 60.0,
+   "kontrol": 60.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "LyA1JvNEl3g:135": {
+   "lite": 128.0,
+   "kontrol": 128.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "1D3JkMZ2gxg:239": {
+   "lite": 93.0,
+   "kontrol": 92.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "AFxs1AJRIt8:181": {
+   "lite": 117.0,
+   "kontrol": 123.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "CUZroF1U4Xg:12": {
+   "lite": 131.0,
+   "kontrol": 133.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "EJw2T1p3IRM:303": {
+   "lite": 460.0,
+   "kontrol": 448.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "1V5KPm0q6EI:29": {
+   "lite": 30.0,
+   "kontrol": 31.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "T6vKgiXzAAo:618": {
+   "lite": 289.0,
+   "kontrol": 294.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  },
+  "5QyG-Rjqnbo:552": {
+   "lite": 39.0,
+   "kontrol": 40.0,
+   "kontrol_modeli": "gemini-4-hydrogen"
+  },
+  "Erw7M3bckwU:43": {
+   "lite": 48.0,
+   "kontrol": 47.0,
+   "kontrol_modeli": "gemini-3.8-flash"
+  }
+ },
+ "kesitler": {},
+ "okumalar": {}
+}

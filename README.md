@@ -50,6 +50,7 @@ Tahmini gerçek testten uzak olan oyuna YouTube videosundan okuduğun değer `da
 | `arac/gunluk.py` | Günlük iş |
 | `arac/oyun_istegi.py`, `arac/parca_istegi.py` | Uygulamadan gelen oyun ve parça istekleri |
 | `arac/youtube_fps.py` | YouTube videolarından FPS ölçümü |
+| `arac/okuma_denemesi.py` | Elle başlatılan deneme: FPS sayacı yüksek çözünürlükte daha doğru okunuyor mu? Sonucu hesaba girmez |
 | `motor/uygulama_verisi.py` | Oyun listelerini birleştirir, uygulamanın okuduğu listeyi üretir (`--cikti klasör`) |
 | `motor/parcalar.py`, `motor/parca_uret.py` | Gereksinimlerdeki donanım adlarını eşleştirir, parça listesini üretir |
 | `motor/olcekleme_eslestir.py` | DLSS / FSR / XeSS destek listelerini oyunlarla eşleştirir |

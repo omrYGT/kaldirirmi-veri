@@ -1,0 +1,174 @@
+{
+ "ayrilan": [
+  {
+   "video": "CA0MUgK3wXE",
+   "bas": 43,
+   "oyun_id": 1928980,
+   "gpu": "RTX 4060",
+   "ayar": "ultra"
+  },
+  {
+   "video": "E-TMWS1_sko",
+   "bas": 30,
+   "oyun_id": 220240,
+   "gpu": "HD 4000",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "5QyG-Rjqnbo",
+   "bas": 347,
+   "oyun_id": 1182900,
+   "gpu": "RTX 3050 8GB",
+   "ayar": "yuksek"
+  },
+  {
+   "video": "3M9xOzHmqns",
+   "bas": 265,
+   "oyun_id": 381210,
+   "gpu": "GTX 1050 Ti",
+   "ayar": "orta"
+  },
+  {
+   "video": "L5hOFeSlQaE",
+   "bas": 1385,
+   "oyun_id": 1091500,
+   "gpu": "RTX 4070 Ti",
+   "ayar": "ultra"
+  },
+  {
+   "video": "DU9_Pm9zK88",
+   "bas": 41,
+   "oyun_id": 1285190,
+   "gpu": "GT 1030",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "Rz7NDkBKsjU",
+   "bas": 32,
+   "oyun_id": 1332010,
+   "gpu": "RTX 3060 Ti",
+   "ayar": "yuksek"
+  },
+  {
+   "video": "86kQ8Dwyiy8",
+   "bas": 484,
+   "oyun_id": 1196590,
+   "gpu": "RX 570 8GB",
+   "ayar": "yuksek"
+  },
+  {
+   "video": "0Pv7Pl1IU0o",
+   "bas": 64,
+   "oyun_id": 1196590,
+   "gpu": "GT 710",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "N_XEJYV6dcQ",
+   "bas": 283,
+   "oyun_id": 1172470,
+   "gpu": "RTX 2060 Super",
+   "ayar": "yuksek"
+  },
+  {
+   "video": "QMVg_ZzBB4M",
+   "bas": 398,
+   "oyun_id": 1172470,
+   "gpu": "RTX 3070",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "8Gqzp3vNYC4",
+   "bas": 886,
+   "oyun_id": 990080,
+   "gpu": "RX Vega 56",
+   "ayar": "yuksek"
+  }
+ ],
+ "anlasan": [
+  {
+   "video": "4dxctkBUOAg",
+   "bas": 1319,
+   "oyun_id": 1643320,
+   "gpu": "RTX 4070",
+   "ayar": "ultra"
+  },
+  {
+   "video": "o36jdNYInoA",
+   "bas": 0,
+   "oyun_id": -2,
+   "gpu": "GTX 760 2GB",
+   "ayar": "ultra"
+  },
+  {
+   "video": "0SxSuWSjnIU",
+   "bas": 15,
+   "oyun_id": 381210,
+   "gpu": "GTX 1060 6GB",
+   "ayar": "ultra"
+  },
+  {
+   "video": "LyA1JvNEl3g",
+   "bas": 135,
+   "oyun_id": 1238810,
+   "gpu": "RTX 2060 Super",
+   "ayar": "ultra"
+  },
+  {
+   "video": "1D3JkMZ2gxg",
+   "bas": 239,
+   "oyun_id": -1,
+   "gpu": "GT 710",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "AFxs1AJRIt8",
+   "bas": 181,
+   "oyun_id": 782330,
+   "gpu": "GTX 980",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "CUZroF1U4Xg",
+   "bas": 12,
+   "oyun_id": 1938090,
+   "gpu": "GTX 1080 Ti",
+   "ayar": "yuksek"
+  },
+  {
+   "video": "EJw2T1p3IRM",
+   "bas": 303,
+   "oyun_id": 359550,
+   "gpu": "RTX 3060 Ti",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "1V5KPm0q6EI",
+   "bas": 29,
+   "oyun_id": 2807960,
+   "gpu": "GTX 1050 Ti",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "T6vKgiXzAAo",
+   "bas": 618,
+   "oyun_id": 1172470,
+   "gpu": "RTX 3080 10GB",
+   "ayar": "dusuk"
+  },
+  {
+   "video": "5QyG-Rjqnbo",
+   "bas": 552,
+   "oyun_id": 1182900,
+   "gpu": "RTX 3050 8GB",
+   "ayar": "orta"
+  },
+  {
+   "video": "Erw7M3bckwU",
+   "bas": 43,
+   "oyun_id": 4465480,
+   "gpu": "HD 4000",
+   "ayar": "dusuk"
+  }
+ ]
+}
