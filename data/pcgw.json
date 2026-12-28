@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 17,
+  "sayi": 33,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -100,6 +100,12 @@
    "motor": "GoldSrc",
    "sayfa": "Counter-Strike",
    "tarih": "2026-12-07"
+  },
+  "100": {
+   "bulundu": true,
+   "motor": "GoldSrc",
+   "sayfa": "Counter-Strike: Condition Zero",
+   "tarih": "2026-12-28"
   },
   "10090": {
    "bulundu": true,
@@ -1766,6 +1772,12 @@
   "1391530": {
    "bulundu": false,
    "tarih": "2026-12-22"
+  },
+  "1392060": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Erzurum",
+   "tarih": "2026-12-28"
   },
   "1392820": {
    "bulundu": false,
@@ -4551,6 +4563,10 @@
    "sayfa": "Getting Over It with Bennett Foddy",
    "tarih": "2026-12-07"
   },
+  "2407240": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "2407270": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -4919,6 +4935,10 @@
    "sayfa": "World War III: Black Gold",
    "tarih": "2026-12-27"
   },
+  "2543830": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "254700": {
    "bulundu": true,
    "sayfa": "Resident Evil 4 Ultimate HD Edition",
@@ -5020,6 +5040,12 @@
    "bulundu": true,
    "sayfa": "Mount & Blade II: Bannerlord",
    "tarih": "2026-12-07"
+  },
+  "261570": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ori and the Blind Forest",
+   "tarih": "2026-12-28"
   },
   "261640": {
    "bulundu": true,
@@ -5666,6 +5692,10 @@
    "bulundu": false,
    "tarih": "2026-12-25"
   },
+  "2891020": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "289130": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -6101,6 +6131,11 @@
    "sayfa": "Assassin's Creed Shadows",
    "tarih": "2026-12-07"
   },
+  "3161220": {
+   "bulundu": true,
+   "sayfa": "Coffee Talk Tokyo",
+   "tarih": "2026-12-28"
+  },
   "3164380": {
    "bulundu": false,
    "tarih": "2026-12-27"
@@ -6365,6 +6400,19 @@
    "bulundu": true,
    "sayfa": "Cossacks 3",
    "tarih": "2026-12-07"
+  },
+  "3335310": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Remothered: Red Nun's Legacy",
+   "tarih": "2026-12-28"
   },
   "333600": {
    "bulundu": true,
@@ -7112,6 +7160,11 @@
    "sayfa": "Moonbase Alpha",
    "tarih": "2026-12-07"
   },
+  "3910": {
+   "bulundu": true,
+   "sayfa": "Sid Meier's Civilization III",
+   "tarih": "2026-12-28"
+  },
   "391220": {
    "bulundu": true,
    "motor": "Crystal Engine",
@@ -7649,6 +7702,10 @@
    "sayfa": "Earn to Die 2",
    "tarih": "2026-12-27"
   },
+  "4333200": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "433340": {
    "bulundu": true,
    "motor": "Unity",
@@ -7684,6 +7741,12 @@
   "435150": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4358690": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Graveyard Keeper 2",
+   "tarih": "2026-12-28"
   },
   "437920": {
    "bulundu": true,
@@ -8796,6 +8859,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "5096190": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
+  },
   "509980": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -8992,6 +9059,10 @@
   "5335510": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "5343400": {
+   "bulundu": false,
+   "tarih": "2026-12-28"
   },
   "534380": {
    "bulundu": false,
@@ -9507,6 +9578,13 @@
    "sayfa": "FAR: Lone Sails",
    "tarih": "2026-12-07"
   },
+  "6100": {
+   "bulundu": true,
+   "fpsKilidi": 30,
+   "kilitNotu": "60 fps=false: Capped at 30 FPS",
+   "sayfa": "Eets",
+   "tarih": "2026-12-28"
+  },
   "610370": {
    "bulundu": true,
    "motor": "Unity",
@@ -9692,6 +9770,12 @@
    "motor": "PhyreEngine",
    "sayfa": "Journey",
    "tarih": "2026-12-07"
+  },
+  "64000": {
+   "bulundu": true,
+   "motor": "GEM 2",
+   "sayfa": "Men of War: Assault Squad",
+   "tarih": "2026-12-28"
   },
   "640820": {
    "bulundu": false,
@@ -11045,6 +11129,12 @@
    ],
    "sayfa": "Assetto Corsa Competizione",
    "tarih": "2026-12-07"
+  },
+  "8080": {
+   "bulundu": true,
+   "motor": "Glacier",
+   "sayfa": "Kane & Lynch: Dead Men",
+   "tarih": "2026-12-28"
   },
   "812140": {
    "bulundu": true,

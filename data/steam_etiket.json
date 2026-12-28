@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 20,
+  "sayi": 36,
   "tarih": "2026-12-28"
  },
  "oyunlar": {
@@ -28,6 +28,31 @@
     "Nostalgia"
    ],
    "tarih": "2026-12-12"
+  },
+  "100": {
+   "etiket": [
+    "Action",
+    "FPS",
+    "Shooter",
+    "Multiplayer",
+    "First-Person",
+    "Classic",
+    "Singleplayer",
+    "Tactical",
+    "Team-Based",
+    "Competitive",
+    "Strategy",
+    "Online Co-Op",
+    "Military",
+    "Masterpiece",
+    "Adventure",
+    "Survival",
+    "Atmospheric",
+    "Open World",
+    "Simulation",
+    "Dark"
+   ],
+   "tarih": "2026-12-28"
   },
   "10090": {
    "etiket": [
@@ -6290,6 +6315,31 @@
     "Adventure"
    ],
    "tarih": "2026-12-22"
+  },
+  "1392060": {
+   "etiket": [
+    "Survival",
+    "Open World",
+    "Crafting",
+    "Multiplayer",
+    "Exploration",
+    "Post-apocalyptic",
+    "Realistic",
+    "Atmospheric",
+    "First-Person",
+    "Nature",
+    "Adventure",
+    "Sandbox",
+    "FPS",
+    "Third Person",
+    "Singleplayer",
+    "Third-Person Shooter",
+    "Action-Adventure",
+    "Thriller",
+    "3D",
+    "Mystery"
+   ],
+   "tarih": "2026-12-28"
   },
   "1392820": {
    "etiket": [
@@ -15856,6 +15906,29 @@
    ],
    "tarih": "2026-12-12"
   },
+  "2407240": {
+   "etiket": [
+    "Adventure",
+    "Action",
+    "3D Fighter",
+    "Beat 'em up",
+    "Roguelike",
+    "Action Roguelike",
+    "Hidden Object",
+    "Hack and Slash",
+    "Top-Down Shooter",
+    "3D",
+    "Colorful",
+    "Top-Down",
+    "Surreal",
+    "Fantasy",
+    "Singleplayer",
+    "Linear",
+    "Swordplay",
+    "Indie"
+   ],
+   "tarih": "2026-12-28"
+  },
   "2407270": {
    "etiket": [
     "Souls-like",
@@ -17113,6 +17186,10 @@
    ],
    "tarih": "2026-12-27"
   },
+  "2543830": {
+   "etiket": [],
+   "tarih": "2026-12-28"
+  },
   "254700": {
    "etiket": [
     "Inventory Management",
@@ -17536,6 +17613,31 @@
     "Early Access"
    ],
    "tarih": "2026-12-12"
+  },
+  "261570": {
+   "etiket": [
+    "Great Soundtrack",
+    "Atmospheric",
+    "Platformer",
+    "Adventure",
+    "Metroidvania",
+    "Story Rich",
+    "Fantasy",
+    "2D",
+    "Cute",
+    "Singleplayer",
+    "Difficult",
+    "Action",
+    "Indie",
+    "Puzzle Platformer",
+    "Exploration",
+    "Puzzle",
+    "Side Scroller",
+    "Open World",
+    "Family Friendly",
+    "RPG"
+   ],
+   "tarih": "2026-12-28"
   },
   "261640": {
    "etiket": [
@@ -19520,6 +19622,10 @@
    ],
    "tarih": "2026-12-25"
   },
+  "2891020": {
+   "etiket": [],
+   "tarih": "2026-12-28"
+  },
   "289130": {
    "etiket": [
     "Strategy",
@@ -20975,6 +21081,10 @@
    "etiket": [],
    "tarih": "2026-12-26"
   },
+  "3161220": {
+   "etiket": [],
+   "tarih": "2026-12-28"
+  },
   "3164380": {
    "etiket": [],
    "tarih": "2026-12-27"
@@ -21844,6 +21954,10 @@
     "Real-Time with Pause"
    ],
    "tarih": "2026-12-15"
+  },
+  "3335310": {
+   "etiket": [],
+   "tarih": "2026-12-28"
   },
   "333600": {
    "etiket": [
@@ -24314,6 +24428,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "3910": {
+   "etiket": [
+    "Strategy",
+    "Turn-Based Strategy",
+    "Turn-Based",
+    "Classic",
+    "4X",
+    "Historical",
+    "Singleplayer",
+    "Multiplayer",
+    "Replay Value",
+    "Grand Strategy",
+    "Simulation",
+    "Military",
+    "Exploration",
+    "Addictive",
+    "City Builder",
+    "Old School",
+    "War",
+    "Diplomacy",
+    "Isometric",
+    "Alternate History"
+   ],
+   "tarih": "2026-12-28"
+  },
   "391220": {
    "etiket": [
     "Adventure",
@@ -26255,6 +26394,10 @@
    ],
    "tarih": "2026-12-27"
   },
+  "4333200": {
+   "etiket": [],
+   "tarih": "2026-12-28"
+  },
   "433340": {
    "etiket": [
     "Cute",
@@ -26429,6 +26572,10 @@
     "Funny"
    ],
    "tarih": "2026-12-12"
+  },
+  "4358690": {
+   "etiket": [],
+   "tarih": "2026-12-28"
   },
   "437920": {
    "etiket": [
@@ -31900,6 +32047,10 @@
    ],
    "tarih": "2026-12-17"
   },
+  "5096190": {
+   "etiket": [],
+   "tarih": "2026-12-28"
+  },
   "509980": {
    "etiket": [
     "Early Access",
@@ -32734,6 +32885,10 @@
     "Strategy"
    ],
    "tarih": "2026-12-12"
+  },
+  "5343400": {
+   "etiket": [],
+   "tarih": "2026-12-28"
   },
   "534380": {
    "etiket": [
@@ -34692,6 +34847,19 @@
    ],
    "tarih": "2026-12-14"
   },
+  "6100": {
+   "etiket": [
+    "Indie",
+    "Casual",
+    "Strategy",
+    "Free to Play",
+    "Puzzle",
+    "Singleplayer",
+    "Lemmings",
+    "Emotional"
+   ],
+   "tarih": "2026-12-28"
+  },
   "610370": {
    "etiket": [
     "Real Time Tactics",
@@ -35441,6 +35609,31 @@
     "3D"
    ],
    "tarih": "2026-12-14"
+  },
+  "64000": {
+   "etiket": [
+    "Strategy",
+    "World War II",
+    "War",
+    "Tactical",
+    "RTS",
+    "Military",
+    "Multiplayer",
+    "Realistic",
+    "Real Time Tactics",
+    "Action",
+    "Co-op",
+    "Historical",
+    "Simulation",
+    "Moddable",
+    "Tanks",
+    "Destruction",
+    "Singleplayer",
+    "Level Editor",
+    "Epic",
+    "Sandbox"
+   ],
+   "tarih": "2026-12-28"
   },
   "640820": {
    "etiket": [
@@ -41090,6 +41283,31 @@
     "PvP"
    ],
    "tarih": "2026-12-14"
+  },
+  "8080": {
+   "etiket": [
+    "Action",
+    "Crime",
+    "Third-Person Shooter",
+    "Co-op",
+    "Shooter",
+    "Local Co-Op",
+    "Third Person",
+    "Violent",
+    "Story Rich",
+    "Atmospheric",
+    "Heist",
+    "Singleplayer",
+    "Split Screen",
+    "Multiplayer",
+    "Controller",
+    "Mature",
+    "Great Soundtrack",
+    "Adventure",
+    "Co-op Campaign",
+    "Open World"
+   ],
+   "tarih": "2026-12-28"
   },
   "812140": {
    "etiket": [
