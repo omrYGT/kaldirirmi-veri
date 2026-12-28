@@ -108,7 +108,7 @@ DAHILI = [  # dahili (entegre) grafikler — (ad, puan, marka)
  ("Radeon Vega 3", 5, "AMD"),
  ("Arc 140V (Lunar Lake)", 35, "Intel"), ("Arc 130V (Lunar Lake)", 29, "Intel"), ("Arc 140T", 35, "Intel"),
  ("Arc 130T", 29, "Intel"), ("Arc Graphics (Core Ultra)", 28, "Intel"), ("Iris Xe", 12, "Intel"),
- ("Iris Plus", 7, "Intel"), ("UHD 770", 6, "Intel"), ("UHD 750", 6, "Intel"), ("UHD 730", 5, "Intel"),
+ ("Iris Plus", 7, "Intel"), ("UHD 770", 9, "Intel"), ("UHD 750", 7, "Intel"), ("UHD 730", 5, "Intel"),
  ("UHD 630", 5, "Intel"), ("UHD 620", 4, "Intel"), ("UHD 600", 2, "Intel"), ("HD 630", 5, "Intel"),
  ("HD 620", 4, "Intel"), ("HD 530", 4, "Intel"), ("HD 520", 3, "Intel"), ("HD 6000", 3, "Intel"),
  ("HD 5500", 2.5, "Intel"), ("HD 4600", 3, "Intel"), ("HD 4400", 2, "Intel"), ("HD 4000", 2, "Intel"),
