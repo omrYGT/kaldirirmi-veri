@@ -8,12 +8,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "GT 730 4GB",
-   "kisi": 4
+   "ad": "RTX 5090",
+   "kisi": 5
   },
   {
    "tur": "gpu",
-   "ad": "RTX 5090",
+   "ad": "GT 730 4GB",
    "kisi": 4
   },
   {
