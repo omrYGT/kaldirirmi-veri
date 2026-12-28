@@ -14,11 +14,16 @@
   {
    "tur": "gpu",
    "ad": "RTX 5090",
-   "kisi": 3
+   "kisi": 4
   },
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X3D",
+   "kisi": 2
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-3470",
    "kisi": 2
   },
   {
@@ -149,11 +154,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-14400F",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i5-3470",
    "kisi": 1
   },
   {
@@ -302,7 +302,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 196,
+ "kuyrukta": 198,
  "eklenen": [
   {
    "tur": "gpu",
@@ -770,6 +770,12 @@
    "tur": "cpu",
    "ad": "Intel Core 2 Quad Q9500",
    "puan": 16,
+   "tarih": "2026-12-28"
+  },
+  {
+   "tur": "gpu",
+   "ad": "315M",
+   "puan": 1.0,
    "tarih": "2026-12-28"
   }
  ]
