@@ -1,9 +1,9 @@
 {
  "tarih": "2026-12-28",
- "saniye": 24852,
+ "saniye": 25194,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 153,
+ "istek": 185,
  "populer": 4,
  "populer_oyunlar": [
   578080,
@@ -22,18 +22,18 @@
   "normal": 5
  },
  "model_istek": {
-  "gemini-3.5-flash-lite": 128,
-  "gemini-4-hydrogen": 13,
-  "gemini-3.8-flash": 12
+  "gemini-3.5-flash-lite": 156,
+  "gemini-4-hydrogen": 15,
+  "gemini-3.8-flash": 14
  },
  "model_dolu": {},
- "ornek_istek": 7,
+ "ornek_istek": 11,
  "kanal_dogrulama": 2,
  "kanal_istek": {
   "UCAB89lnjc4d84tWcJ3T01gw": 10
  },
  "laptop_saniye": 1147,
- "yt_birim": 1943,
+ "yt_birim": 2177,
  "kart_aranan": [
   "GT 430",
   "HD 8730M",
@@ -43,15 +43,30 @@
  ],
  "kart_istek": 6,
  "atlanan_503": 5,
- "bekleyen": 1314,
- "kontrol_yeniden_saniye": 190,
+ "bekleyen": 1369,
+ "kontrol_yeniden_saniye": 2981,
  "kontrol_yeniden": {
-  "okunan": 2,
-  "kabul": 2,
-  "okunamadi": 0,
+  "okunan": 29,
+  "kabul": 17,
+  "okunamadi": 1,
   "fark": [
    11.8,
-   0.8
+   0.8,
+   15.1,
+   31.8,
+   21.2,
+   9.8,
+   15.0,
+   2.0,
+   1.8,
+   23.3,
+   14.0,
+   15.8,
+   0.7,
+   8.6,
+   17.6,
+   104.5,
+   20.5
   ]
  }
 }
