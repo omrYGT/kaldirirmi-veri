@@ -10,7 +10,7 @@
  },
  "-3": {
   "hata": 18.2,
-  "karma_hata": 15.6,
+  "karma_hata": 15.8,
   "video": 25
  },
  "1030300": {
@@ -30,12 +30,12 @@
  },
  "1086940": {
   "hata": 23.7,
-  "karma_hata": 13.2,
+  "karma_hata": 15.8,
   "video": 3
  },
  "1088850": {
   "hata": 13.5,
-  "karma_hata": 16.3,
+  "karma_hata": 15.6,
   "video": 1
  },
  "1091500": {
@@ -45,27 +45,27 @@
  },
  "1097150": {
   "hata": 21.9,
-  "karma_hata": 32.6,
+  "karma_hata": 31.2,
   "video": 2
  },
  "1151340": {
   "hata": 27.4,
-  "karma_hata": 28.2,
+  "karma_hata": 27.4,
   "video": 1
  },
  "1172470": {
-  "hata": 11.4,
-  "karma_hata": 12.6,
+  "hata": 10.0,
+  "karma_hata": 11.4,
   "video": 7
  },
  "1174180": {
-  "hata": 14.0,
-  "karma_hata": 11.3,
-  "video": 17
+  "hata": 16.1,
+  "karma_hata": 11.1,
+  "video": 16
  },
  "1182900": {
   "hata": 15.4,
-  "karma_hata": 25.6,
+  "karma_hata": 23.1,
   "video": 2
  },
  "1196590": {
@@ -75,7 +75,7 @@
  },
  "1203220": {
   "hata": 17.6,
-  "karma_hata": 9.5,
+  "karma_hata": 10.8,
   "video": 1
  },
  "1222140": {
@@ -85,17 +85,17 @@
  },
  "1222680": {
   "hata": 14.4,
-  "karma_hata": 14.3,
+  "karma_hata": 15.2,
   "video": 1
  },
  "1237950": {
   "hata": 13.2,
-  "karma_hata": 25.8,
+  "karma_hata": 25.1,
   "video": 3
  },
  "1237970": {
   "hata": 34.5,
-  "karma_hata": 37.9,
+  "karma_hata": 36.2,
   "video": 1
  },
  "1238810": {
@@ -130,7 +130,7 @@
  },
  "1250410": {
   "hata": 53.5,
-  "karma_hata": 54.4,
+  "karma_hata": 53.5,
   "video": 1
  },
  "1252330": {
@@ -140,7 +140,7 @@
  },
  "1259420": {
   "hata": 8.9,
-  "karma_hata": 6.7,
+  "karma_hata": 7.4,
   "video": 8
  },
  "1282100": {
@@ -149,8 +149,8 @@
   "video": 4
  },
  "1285190": {
-  "hata": 19.4,
-  "karma_hata": 11.5,
+  "hata": 18.3,
+  "karma_hata": 14.6,
   "video": 6
  },
  "1326470": {
@@ -175,12 +175,12 @@
  },
  "1475810": {
   "hata": 32.3,
-  "karma_hata": 41.2,
+  "karma_hata": 40.5,
   "video": 4
  },
  "1517290": {
-  "hata": 12.2,
-  "karma_hata": 11.4,
+  "hata": 11.3,
+  "karma_hata": 9.2,
   "video": 18
  },
  "1551360": {
@@ -190,12 +190,12 @@
  },
  "1593500": {
   "hata": 4.7,
-  "karma_hata": 8.6,
+  "karma_hata": 10.2,
   "video": 4
  },
  "1623730": {
   "hata": 18.2,
-  "karma_hata": 13.9,
+  "karma_hata": 14.1,
   "video": 3
  },
  "1636440": {
@@ -204,18 +204,18 @@
   "video": 2
  },
  "1643320": {
-  "hata": 10.6,
-  "karma_hata": 8.3,
+  "hata": 11.5,
+  "karma_hata": 9.3,
   "video": 20
  },
  "1716740": {
   "hata": 11.2,
-  "karma_hata": 12.7,
+  "karma_hata": 13.5,
   "video": 17
  },
  "1771300": {
   "hata": 19.6,
-  "karma_hata": 18.8,
+  "karma_hata": 19.8,
   "video": 8
  },
  "1774580": {
@@ -229,9 +229,9 @@
   "video": 4
  },
  "1817070": {
-  "hata": 18.2,
-  "karma_hata": 18.2,
-  "video": 12
+  "hata": 15.3,
+  "karma_hata": 15.1,
+  "video": 11
  },
  "1824220": {
   "hata": 20.7,
@@ -240,17 +240,17 @@
  },
  "1846380": {
   "hata": 7.3,
-  "karma_hata": 7.8,
+  "karma_hata": 9.8,
   "video": 3
  },
  "1850570": {
   "hata": 16.8,
-  "karma_hata": 9.1,
+  "karma_hata": 9.2,
   "video": 1
  },
  "1888160": {
   "hata": 12.4,
-  "karma_hata": 6.2,
+  "karma_hata": 7.1,
   "video": 1
  },
  "1888930": {
@@ -260,7 +260,7 @@
  },
  "1903340": {
   "hata": 3.6,
-  "karma_hata": 4.9,
+  "karma_hata": 3.7,
   "video": 1
  },
  "1928980": {
@@ -315,7 +315,7 @@
  },
  "2215430": {
   "hata": 16.7,
-  "karma_hata": 7.0,
+  "karma_hata": 9.3,
   "video": 12
  },
  "2246340": {
@@ -325,12 +325,12 @@
  },
  "232090": {
   "hata": 78.8,
-  "karma_hata": 73.7,
+  "karma_hata": 74.5,
   "video": 1
  },
  "2322010": {
   "hata": 8.3,
-  "karma_hata": 10.1,
+  "karma_hata": 9.5,
   "video": 8
  },
  "2344520": {
@@ -340,7 +340,7 @@
  },
  "2357570": {
   "hata": 25.2,
-  "karma_hata": 18.2,
+  "karma_hata": 18.6,
   "video": 4
  },
  "2358720": {
@@ -370,7 +370,7 @@
  },
  "2399830": {
   "hata": 56.4,
-  "karma_hata": 57.5,
+  "karma_hata": 56.9,
   "video": 2
  },
  "2406770": {
@@ -385,22 +385,22 @@
  },
  "242760": {
   "hata": 83.3,
-  "karma_hata": 113.4,
+  "karma_hata": 116.3,
   "video": 2
  },
  "2479810": {
   "hata": 18.0,
-  "karma_hata": 12.9,
+  "karma_hata": 12.2,
   "video": 10
  },
  "2483190": {
   "hata": 15.6,
-  "karma_hata": 11.5,
+  "karma_hata": 10.7,
   "video": 9
  },
  "2507950": {
-  "hata": 22.6,
-  "karma_hata": 19.9,
+  "hata": 21.7,
+  "karma_hata": 16.4,
   "video": 8
  },
  "251570": {
@@ -410,12 +410,12 @@
  },
  "252490": {
   "hata": 3.5,
-  "karma_hata": 7.6,
+  "karma_hata": 7.1,
   "video": 3
  },
  "252950": {
   "hata": 44.2,
-  "karma_hata": 49.8,
+  "karma_hata": 49.6,
   "video": 2
  },
  "2531310": {
@@ -440,12 +440,12 @@
  },
  "2668510": {
   "hata": 15.1,
-  "karma_hata": 11.5,
+  "karma_hata": 12.0,
   "video": 1
  },
  "2677660": {
   "hata": 40.3,
-  "karma_hata": 34.2,
+  "karma_hata": 35.1,
   "video": 1
  },
  "268500": {
@@ -474,13 +474,13 @@
   "video": 4
  },
  "2807960": {
-  "hata": 13.8,
-  "karma_hata": 13.7,
+  "hata": 14.7,
+  "karma_hata": 13.1,
   "video": 26
  },
  "2840770": {
   "hata": 21.8,
-  "karma_hata": 22.5,
+  "karma_hata": 21.8,
   "video": 2
  },
  "2909400": {
@@ -495,7 +495,7 @@
  },
  "2933620": {
   "hata": 6.4,
-  "karma_hata": 5.7,
+  "karma_hata": 7.0,
   "video": 8
  },
  "3008130": {
@@ -515,7 +515,7 @@
  },
  "3159330": {
   "hata": 6.9,
-  "karma_hata": 10.3,
+  "karma_hata": 6.9,
   "video": 1
  },
  "3240220": {
@@ -540,7 +540,7 @@
  },
  "346110": {
   "hata": 20.4,
-  "karma_hata": 15.1,
+  "karma_hata": 14.5,
   "video": 7
  },
  "3489700": {
@@ -550,12 +550,12 @@
  },
  "359550": {
   "hata": 33.5,
-  "karma_hata": 25.7,
+  "karma_hata": 25.9,
   "video": 2
  },
  "3606480": {
   "hata": 14.4,
-  "karma_hata": 18.1,
+  "karma_hata": 17.5,
   "video": 3
  },
  "3751260": {
@@ -595,7 +595,7 @@
  },
  "4084710": {
   "hata": 3.6,
-  "karma_hata": 10.4,
+  "karma_hata": 9.5,
   "video": 1
  },
  "4115450": {
@@ -660,7 +660,7 @@
  },
  "578080": {
   "hata": 12.5,
-  "karma_hata": 7.6,
+  "karma_hata": 7.1,
   "video": 10
  },
  "581320": {
@@ -675,12 +675,12 @@
  },
  "646910": {
   "hata": 11.8,
-  "karma_hata": 13.6,
+  "karma_hata": 12.7,
   "video": 1
  },
  "671860": {
   "hata": 15.9,
-  "karma_hata": 14.2,
+  "karma_hata": 13.8,
   "video": 2
  },
  "686810": {
@@ -705,12 +705,12 @@
  },
  "782330": {
   "hata": 31.7,
-  "karma_hata": 26.1,
+  "karma_hata": 27.1,
   "video": 1
  },
  "812140": {
   "hata": 15.9,
-  "karma_hata": 17.4,
+  "karma_hata": 15.9,
   "video": 1
  },
  "8870": {
@@ -720,7 +720,7 @@
  },
  "892970": {
   "hata": 15.9,
-  "karma_hata": 17.9,
+  "karma_hata": 16.8,
   "video": 2
  },
  "934700": {
@@ -730,7 +730,7 @@
  },
  "990080": {
   "hata": 11.9,
-  "karma_hata": 8.0,
+  "karma_hata": 8.2,
   "video": 19
  }
 }
