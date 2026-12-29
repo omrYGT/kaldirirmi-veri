@@ -88,6 +88,15 @@ class EslestirmeKurallari(unittest.TestCase):
         self.assertEqual(self.bul("gpu", "gt 430"), ("kuyruk", None))
         self.assertEqual(self.bul("gpu", "gt 425"), ("kuyruk", None))  # GT 420'nin yazım hatası sanılmaz
 
+    def test_ryzen_kisaltmasi(self):
+        """"R5 5600" Ryzen 5 5600'dür; yalnız işlemcide ve dört haneli modelde (R7 240 ekran kartıdır)"""
+        for metin in ("R5 5600", "r5-5600", "R55600", "amd r5 5600"):
+            self.assertEqual(self.bul("cpu", metin), ("listede", "AMD Ryzen 5 5600"), metin)
+        self.assertEqual(self.bul("gpu", "R5 5600"), ("kuyruk", None))
+        self.assertEqual(self.bul("cpu", "R7 5600"), ("kuyruk", None))      # öyle bir model yok
+        self.assertEqual(self.bul("cpu", "R5 240"), ("kuyruk", None))
+        self.assertEqual(self.bul("cpu", "işlemcim", "R5 5600"), ("listede", "AMD Ryzen 5 5600"))
+
     def test_kuyruk_nedeni(self):
         """Onay kuyruğundaki istekler Summary'de nedenine göre sayılır (metin yazılmaz)"""
         for tur, metin, neden in (("gpu", "ekran kartım", "model_yok"), ("gpu", "rtx", "model_yok"),

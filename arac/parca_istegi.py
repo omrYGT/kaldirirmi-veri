@@ -176,6 +176,9 @@ class Eslestirici:
             return {ad}
         if ad in self.takma[tur]:
             return {self.takma[tur][ad]}
+        ryzen = re.fullmatch(r"r([3579]\d{4}[a-z0-9]*)", ad) if tur == "cpu" else None     # "R5 5600": Ryzen 5 5600
+        if ryzen:
+            return self.kesin(tur, "ryzen" + ryzen[1])
         return self.kisa[tur].get(ad, set())
 
     def yakin(self, tur, ad):
