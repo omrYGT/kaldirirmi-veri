@@ -362,7 +362,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 238,
+ "kuyrukta": 240,
  "eklenen": [
   {
    "tur": "gpu",
@@ -926,6 +926,12 @@
    "tur": "cpu",
    "ad": "AMD Ryzen 7 8745HS",
    "puan": 99,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-13645HX",
+   "puan": 124,
    "tarih": "2026-12-29"
   }
  ]
