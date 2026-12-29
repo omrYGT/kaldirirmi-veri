@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.join(KOK, "site"))
 import fps_motoru as F  # noqa: E402  (uygulamadaki tahminin aynısı)
 sys.path.insert(0, os.path.join(KOK, "arac"))
 from youtube_fps import KANALLAR  # noqa: E402  (kanal kimliği -> görünen ad)
+import surum_duyurusu  # noqa: E402  (yayındaki uygulama sürümü)
 import topluluk_kalibrasyon  # noqa: E402  (elle okumalar)
 
 ONAYLI = ("otomatik", "onayli")
@@ -86,11 +87,17 @@ def _karar(kararlar, k):
     return kararlar.get(f"{k['video']}@{k.get('bas') or 0}")
 
 
+def yayin_kurali(oyunlar):
+    """Oyun satırları, yayındaki uygulamanın işlemci tavanı kuralıyla: ayara göre tavan ve "kcAyar" ancak 0.12.2 iki mağazada
+    da yayındayken (F.tavan_kurali). Günlük denetimler kullanıcının gördüğü sayıyla karşılaştırsın."""
+    return F.tavan_kurali(oyunlar, surum_duyurusu.magazada(surum_duyurusu.yayindaki_uygulama(), F.TAVAN_SURUMU))
+
+
 def uzaklik_denetimi(oyunlar, parcalar):
     """f(ölçüm): ölçüm, aynı kart, işlemci, RAM ve ayar için YAYINLANAN tahminden UZAK_ORAN kattan fazla uzaksa o tahmin,
     değilse None. oyunlar: yayına yazılacak kayıtlar (karma dahil), parcalar: parcalar.json içeriği. İşlemcisi bilinmeyen
     (ya da listede olmayan) testte işlemci tavanı sayılmaz. Tahmini olmayan ölçümde (4K, tanınmayan kart, ayarı yok) None."""
-    oyun = {o["id"]: o for o in oyunlar}
+    oyun = {o["id"]: o for o in yayin_kurali(oyunlar)}
     gpu, cpu = ({p["ad"]: p for p in parcalar[a]} for a in ("gpu", "cpu"))
     eski = parcalar.get("eskiAdlar") or {}
 

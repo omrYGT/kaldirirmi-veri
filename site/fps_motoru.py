@@ -9,6 +9,10 @@ tavanını aştığında (motor/topluluk_kalibrasyon.py "kc") oyunda ayrıca "ka
 ondan alınır (uygulama: Oyun.fromJson). Üst düzey k / guven bu oyunlarda kc'yi okumayan eski sürümler içindir.
 k ya da kc varsa tahmin "kalibre" sayılır ve minimum gereksinim tabanı uygulanmaz (FpsMotoru.kaynak).
 
+İşlemci tavanı grafik ayarına göre değişir (uygulama 0.12.2+): TAVAN_AYAR. "kalibrasyon"da isteğe bağlı "kcAyar" (aynı
+ölçümlerden, tavan ayarın çarpanıyla çarpılarak öğrenilen kc) varsa kc'nin yerine o kullanılır. 0.12.2 yayınlanana kadar
+site ve günlük denetimler tavan_kurali(..., False) ile eski kuralı kullanır (motor/kanit.py yayin_kurali).
+
 Karma model (uygulama 0.12.0+, isteğe bağlı; motor/karma_model.py): oyunlar.json "karma": {"k", "ayar", "yuksek"} varsa
 k yerine karma.k ve oyuna özel ayar çarpanları kullanılır, kc yine "kalibrasyon"dan gelir. parcalar.json "fk" (kart
 düzeltmesi) yalnız ekran kartı tarafını çarpar: karma varsa ya da oyunun hiçbir katsayısı (k, kc, ek) yoksa.
@@ -19,6 +23,9 @@ import re
 
 AYAR = {"dusuk": 1.5, "orta": 1.2, "yuksek": 1.0, "ultra": 0.83}
 AYAR_SIRA = ["dusuk", "orta", "yuksek", "ultra"]
+# İşlemci tavanının çarpanı (uygulama: Ayar.tavanCarpani): yüksek ayar işlemciyi de yorar (görüş mesafesi, gölge, kalabalık)
+TAVAN_AYAR = {"dusuk": 1.10, "orta": 1.05, "yuksek": 1.0, "ultra": 0.95}
+TAVAN_SURUMU = (0, 12, 2)   # TAVAN_AYAR ve "kcAyar"ı kullanan ilk uygulama sürümü
 _US, _K_IKISI, _K_ONER, _K_MIN, _MAKS_ORAN, _BILGISIZ_GPU = 0.9, 46.0, 59.0, 31.0, 2.5, 4.0
 _VRAM_MIN = {"ultra": 0.75, "yuksek": 0.85, "orta": 0.93, "dusuk": 1.0}
 _VRAM_REC = {"ultra": 0.88, "yuksek": 0.95, "orta": 1.0, "dusuk": 1.0}
@@ -85,6 +92,29 @@ def _k_degeri(o):
 def _kc_degeri(o):
     kal = _kal(o)
     return float(kal["kc"]) if kal else None
+
+
+def tavan_kc(o):
+    """İşlemci tavanı katsayısı (uygulama: Oyun.tavanKc): geçerli nesnede "kcAyar" 1-10 arası sayıysa o, yoksa kc."""
+    kal = _kal(o)
+    if not kal:
+        return 1.0
+    kc_ayar = kal.get("kcAyar")
+    return float(kc_ayar if _sayi(kc_ayar) and 1 <= kc_ayar <= 10 and not o.get("_eskiTavan") else kal["kc"])
+
+
+def eski_tavan(o):
+    """Oyun satırının 0.12.1 ve öncesinin tavan kuralıyla (bütün ayarlarda aynı tavan, kc) hesaplanan kopyası"""
+    return {**o, "_eskiTavan": True}
+
+
+def tavan_kurali(oyunlar, acik):
+    """Oyun satırları, acik değilse eski_tavan kopyalarıyla. "_" ile başlayan alan yayına yazılmaz."""
+    return list(oyunlar) if acik else [eski_tavan(o) for o in oyunlar]
+
+
+def tavan_carpani(o, ayar):
+    return 1.0 if o.get("_eskiTavan") else TAVAN_AYAR[ayar]
 
 
 def karma(o):
@@ -250,8 +280,9 @@ def _ham(o, pc, ayar, coz):
         cpu_tavan = 100 * c / rec["cpu"]
     elif mn["cpu"] is not None and mn["cpu"] > 0:
         cpu_tavan = 60 * c / mn["cpu"]
-    if cpu_tavan is not None:   # oyunun işlemci tavanı katsayısı (gerçek ölçüm tavanı aştıysa)
-        cpu_tavan *= _kc_degeri(o) or 1.0
+    if cpu_tavan is not None:   # oyunun işlemci tavanı katsayısı (gerçek ölçüm tavanı aştıysa), sonra ayarın tavan çarpanı
+        cpu_tavan *= tavan_kc(o)
+        cpu_tavan *= tavan_carpani(o, ayar)
 
     fps = gpu_fps * ayar_carpani(o, ayar)   # ölçekleme kapalı
     sinir = "gpu"
@@ -310,7 +341,8 @@ def tahmin(o, pc, ayar="yuksek", coz=1080):
     """Uygulamadaki FpsMotoru.tahmin ile aynı (ölçekleme kapalı, kullanıcı düzeltmesi yok). -> (fps, sınırlayan)"""
     taban = 1.0
     if kaynak(o) == "gereksinim" and karsilar(pc, _gereksinim(o.get("min"))):
-        dusuk = _ham(o, pc, "dusuk", 1080)[0]
+        # Taban tavanın ayar çarpanı olmadan: yoksa Düşük'ün tavanı yükselince Orta, Yüksek ve Ultra düşerdi
+        dusuk = _ham(eski_tavan(o), pc, "dusuk", 1080)[0]
         if 0 < dusuk < 30:
             taban = 30 / dusuk
     fps, sinir, _ = _ham(o, pc, ayar, coz)

@@ -195,7 +195,7 @@ class CpuSinirli(unittest.TestCase):
         """YouTube: ölçülen 110 > tavan 100, kart tahmini 150: ölçümü (düzeltilmiş) işlemci tavanı belirlemiş
         olabilir, k'ya girmez; ama tavanı en az 110'a çıkarır. Oyun yine de kalibre sayılır (kc)."""
         sonuc, cpu = self.hesapla(150, olcum=110, kaynak="youtube")
-        self.assertEqual(sonuc["1"], {"k": 1.0, "kc": 1.1, "cihaz": TK.YT_AGIRLIK, "grup": 0,
+        self.assertEqual(sonuc["1"], {"k": 1.0, "kc": 1.1, "kcAyar": 1.1, "cihaz": TK.YT_AGIRLIK, "grup": 0,
                                       "kullanici": 0, "youtube": 1})
         self.assertEqual(len(cpu), 1)
         self.assertEqual((cpu[0]["kc"], cpu[0]["fps"], cpu[0]["kaynak"]), (1.1, 110.0, "youtube"))
@@ -234,6 +234,37 @@ class CpuSinirli(unittest.TestCase):
         cpu, kararlar = [], {}
         sonuc = TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {}, None, cpu, kararlar=kararlar)
         return sonuc, cpu, kararlar
+
+    def ayarli(self, olcumler):
+        """olcumler: [(ayar, ölçülen FPS)]; kart tahmini ölçümle aynı, tavan 100. -> (sonuç, cpu, kararlar)"""
+        gruplar, parcalar = self.coklu_girdi([(fps / TK.AYAR[ayar], fps) for ayar, fps in olcumler])
+        gruplar = [{**g, "ayar": ayar} for g, (ayar, _) in zip(gruplar, olcumler)]
+        cpu, kararlar = [], {}
+        return TK.katsayilari_hesapla(gruplar, [self.OYUN], parcalar, {}, None, cpu, kararlar=kararlar), cpu, kararlar
+
+    def test_kcAyar_tavanin_ayar_carpaniyla_ogrenilir(self):
+        """kc = en büyük (ölçülen / tavan); kcAyar = en büyük (ölçülen / (tavan x ayarın çarpanı)), en az 1"""
+        for olcumler, kc, kc_ayar in (([("yuksek", 130)], 1.3, 1.3), ([("dusuk", 130)], 1.3, 1.182), ([("orta", 130)], 1.3, 1.238),
+                                      ([("ultra", 130)], 1.3, 1.368), ([("dusuk", 130), ("ultra", 120)], 1.3, 1.263),
+                                      ([("dusuk", 104)], 1.04, 1.0)):
+            kayit = self.ayarli(olcumler)[0]["1"]
+            self.assertEqual((kayit["kc"], kayit["kcAyar"]), (kc, kc_ayar), olcumler)
+
+    def test_kcAyar_ust_siniri_ve_tavani_asmayan_oyunda_yok(self):
+        self.assertEqual(self.hesapla(800, olcum=700, kaynak="youtube")[0]["1"]["kcAyar"], TK.KC_SINIR[1])
+        # Ultra 98: ham tavanın (100) altında, Ultra tavanının (95) üstünde: seçim kc ile aynı, ikisi de yok
+        sonuc, cpu, _ = self.ayarli([("ultra", 98), ("yuksek", 60)])
+        self.assertNotIn("kc", sonuc["1"])
+        self.assertNotIn("kcAyar", sonuc["1"])
+        self.assertEqual(len(cpu), 1)
+
+    def test_ayar_carpani_k_kc_ve_kararlari_degistirmez(self):
+        olcumler = [("dusuk", 130), ("dusuk", 112), ("ultra", 91), ("ultra", 88), ("orta", 104), ("yuksek", 95), ("yuksek", 70)]
+        def sade(sonuc, cpu, kararlar):
+            return {a: {x: y for x, y in v.items() if x != "kcAyar"} for a, v in sonuc.items()}, cpu, kararlar
+        yeni = sade(*self.ayarli(olcumler))
+        with mock.patch.dict(TK.TAVAN_AYAR, {a: 1.0 for a in TK.AYAR}):
+            self.assertEqual(yeni, sade(*self.ayarli(olcumler)))
 
     def test_yuzde_90_kurali_duzeltilmis_tavana_gore(self):
         """Tavanı 105'e çıkaran ölçüm varken 92 FPS (düzeltilmiş tavanın %88'i) k'ya girer; yokken işlemci sınırlı."""
@@ -287,7 +318,7 @@ class CpuSinirli(unittest.TestCase):
 
     def test_okuyucular_kc_li_oyunda_eski_anlami_verir(self):
         kayitlar = {"1": {"k": 1.3, "kc": 2.0, "cihaz": 6, "grup": 1, "kullanici": 0, "youtube": 2, "eski": None},
-                    "2": {"k": 1.1, "kc": 1.5, "cihaz": 9, "grup": 3, "kullanici": 0, "youtube": 3,
+                    "2": {"k": 1.1, "kc": 1.5, "kcAyar": 1.4, "cihaz": 9, "grup": 3, "kullanici": 0, "youtube": 3,
                           "haritalar": {"m": {"c": 1.2, "cihaz": 5}},
                           "eski": {"k": 1.05, "cihaz": 3, "grup": 1, "kullanici": 0, "youtube": 1,
                                    "haritalar": {"m": {"c": 1.1, "cihaz": 5}}}},
@@ -302,7 +333,7 @@ class CpuSinirli(unittest.TestCase):
             self.assertEqual(TK.harita_katsayilari(yol), {"2": {"m": 1.1}})
             self.assertEqual(TK.tavanli_kalibrasyonlar(yol), {
                 "1": {"k": 1.3, "kc": 2.0, "kullanici": 0, "youtube": 2, "haritalar": {}},
-                "2": {"k": 1.1, "kc": 1.5, "kullanici": 0, "youtube": 3, "haritalar": {"m": 1.2}}})
+                "2": {"k": 1.1, "kc": 1.5, "kcAyar": 1.4, "kullanici": 0, "youtube": 3, "haritalar": {"m": 1.2}}})
 
     def test_kararlar(self):
         _, _, kararlar = self.coklu([(85, 60), (150, 110), (85, 110), (20, 110), (95, 92)])
@@ -350,6 +381,7 @@ class CpuSinirli(unittest.TestCase):
         self.assertEqual(kararlar, {"HHvKIoDgYwA@40": "k", "HHvKIoDgYwA@657": "k"})
         self.assertGreater(kayit["k"], 1.1)
         self.assertGreater(kayit["kc"], 2.5)                        # 377 / ~145
+        self.assertAlmostEqual(kayit["kcAyar"], kayit["kc"] / 1.1, places=2)      # 377 Düşük'te ölçüldü
         # kc'yi okumayan sürümler için kc'siz kural: iki ölçüm de tavanı aşıyor, hiçbiri k'ya girmez (eskisi gibi)
         self.assertEqual(TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, {}, tavan_duzeltmesi=False), {})
 
@@ -367,6 +399,10 @@ class CpuSinirli(unittest.TestCase):
             tavanli = TK.tavanli_kalibrasyonlar(cikti)
             self.assertEqual(set(tavanli), {a for a, v in k.items() if "kc" in v})
             self.assertTrue(all("eski" in v for v in k.values() if "kc" in v))
+            self.assertEqual({a for a, v in k.items() if "kcAyar" in v}, set(tavanli))
+            for a, v in tavanli.items():
+                self.assertEqual(v["kcAyar"], k[a]["kcAyar"])
+                self.assertTrue(1 <= v["kcAyar"] <= TK.KC_SINIR[1], (a, v))
             # kc'yi okumayan sürümlerin k'sı: kc'li oyunda "eski" (yoksa oyun hiç yok), diğerlerinde kaydın kendisi
             beklenen = {a: (v["eski"]["k"] if "kc" in v else v["k"]) for a, v in k.items()
                         if "kc" not in v or v["eski"]}

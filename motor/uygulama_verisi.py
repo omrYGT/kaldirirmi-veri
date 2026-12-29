@@ -254,12 +254,13 @@ def haric_oyunlar(yol=None):
 
 def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
     """İşlemci tavanı düzeltilen oyunun kc'yi bilen sürümler için kalibrasyonu (yayindaki "kalibrasyon" alanı):
-    {"k", "kc", "guven": {"olcum", "kullanici", "youtube", "elle", ["yuksek"]}, "aralik", ["haritalar": {"harita_id": c}]}.
+    {"k", "kc", ["kcAyar"], "guven": {"olcum", "kullanici", "youtube", "elle", ["yuksek"]}, "aralik", ["haritalar": {"harita_id": c}]}.
+    kcAyar: işlemci tavanı ayara göre değişen sürümlerin (0.12.2+) kc yerine kullandığı katsayı; öncekiler okumaz.
     Bu sürümler (uygulama Oyun.fromJson, site/fps_motoru) nesne geçerliyse k, guven, aralik ve harita katsayılarını
     buradan alır; eski sürümler alanı tanımaz ve üst düzey (kc'siz kuralla hesaplanmış) değerleri kullanır.
     t: topluluk_kalibrasyon.tavanli_kalibrasyonlar() kaydı; elle: oyunun elle ölçülmüş katsayısı var mı."""
     olcum = t.get('kullanici', 0) + t.get('youtube', 0) + (1 if elle else 0)
-    n = {'k': t['k'], 'kc': t['kc'],
+    n = {'k': t['k'], 'kc': t['kc'], **({'kcAyar': t['kcAyar']} if 'kcAyar' in t else {}),
          'guven': {'olcum': olcum, 'kullanici': t.get('kullanici', 0), 'youtube': t.get('youtube', 0), 'elle': elle},
          'aralik': kanit.aralik(olcum, elle)}
     if harita_listesi:
@@ -330,7 +331,8 @@ def temel_katsayilari(out, temeller):
     (topluluk_kalibrasyon.surumleri_kur): "ek" yine ana oyunla birleştirilir.
     Ana oyunun kc'si varsa onun k / kc'si de aynı biçimde "ek"e taşınır ("kalibrasyon" k = kc = 1, üst düzey k varsa
     1 olur): FPS'i değişmez, ama kc'yi okumayan 0.10.3 ve öncesi de aynı FPS'i görür; yoksa orada ana oyun işlemci
-    tavanında kalıp shader'lı sürümünün altına düşerdi."""
+    tavanında kalıp shader'lı sürümünün altına düşerdi. "ek" bütün sürümlerin okuduğu tek sayıdır: ana oyunun kcAyar'ı
+    ona sığmaz, yazılmaz (kalsaydı tavan iki kez çarpılırdı); bu ailede tavan kc ve ayarın çarpanıyla çarpılır."""
     idler = {o['id']: o for o in out}
     analar = {}
     for surum, temel in temeller.items():
@@ -354,7 +356,7 @@ def temel_katsayilari(out, temeller):
         t = idler[temel]
         if 'k' in t:
             t['k'] = 1.0
-        t['kalibrasyon'] = {**t['kalibrasyon'], 'k': 1.0, 'kc': 1.0}
+        t['kalibrasyon'] = {**{a: v for a, v in t['kalibrasyon'].items() if a != 'kcAyar'}, 'k': 1.0, 'kc': 1.0}
         ek = topluluk_kalibrasyon.temel_eki(t.pop('ek', None), k, kc)
         if ek:
             t['ek'] = ek

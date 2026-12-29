@@ -116,7 +116,7 @@ def yaz(celisen, yol=YOL):
 def gunluk(yol=YOL, oyunlar=None, parcalar=None):
     """Denetler ve celiskiler.json'u yazar. olcumler.json işaretsiz okunur: henüz işlenmemiş çelişki yarın da listede kalsın."""
     with open(G.OLCUMLER, encoding="utf-8") as f:
-        sonuc = denetle(G.Veri(json.load(f), oyunlar, parcalar))
+        sonuc = denetle(G.yayindaki(G.Veri(json.load(f), oyunlar, parcalar)))
     yaz(sonuc["celisen"], yol)
     return sonuc
 
@@ -137,4 +137,4 @@ def rapor_satirlari(sonuc):
 
 
 if __name__ == "__main__":
-    print("\n".join(rapor_satirlari(denetle(G.Veri()))))
+    print("\n".join(rapor_satirlari(denetle(G.yayindaki(G.Veri())))))

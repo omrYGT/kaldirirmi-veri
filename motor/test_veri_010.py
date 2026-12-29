@@ -249,10 +249,10 @@ class Kanit(unittest.TestCase):
         oyun = {"id": 100, "min": {"gpu": 20.0, "cpu": 20.0, "ram": 8.0}, "oner": {"gpu": 50.0, "cpu": 50.0, "ram": 16.0}}
         parcalar = {"gpu": [{"ad": "G", "puan": 100.0, "vram": 8}], "cpu": [{"ad": "C", "puan": 20.0}], "eskiAdlar": {"Eski G": "G"}}
         uzak = kanit.uzaklik_denetimi([oyun], parcalar)
-        k = olcum(gpu="G", cpu="C", ayar="ultra", ram=16)
+        k = olcum(gpu="G", cpu="C", ayar="yuksek", ram=16)   # Yüksek: işlemci tavanı iki kuralda da aynı (F.TAVAN_AYAR 1,0)
         self.assertEqual([uzak({**k, "fps": f}) for f in (26, 27, 40, 60, 61)], [40, None, None, None, 40])     # işlemci tavanı 40
         self.assertEqual(uzak({**k, "gpu": "Eski G", "fps": 100}), 40)
-        kart = kanit.F.tahmin(oyun, kanit.F.pc_olustur(parcalar["gpu"][0], {"puan": 999.0}), "ultra")[0]
+        kart = kanit.F.tahmin(oyun, kanit.F.pc_olustur(parcalar["gpu"][0], {"puan": 999.0}), "yuksek")[0]
         self.assertGreater(kart, 60)
         self.assertIsNone(uzak({**k, "cpu": None, "fps": kart}), "işlemcisi bilinmeyen testte işlemci tavanı sayılmaz")
         self.assertEqual(uzak({**k, "cpu": None, "fps": 40}), kart)
@@ -486,7 +486,7 @@ class TemelSurum(unittest.TestCase):
         return m
 
     def test_k_ve_kc_eke_eklenir(self):
-        out = [{"id": -4, "k": 1.5, "kalibrasyon": {"k": 2.0, "kc": 4.0}},
+        out = [{"id": -4, "k": 1.5, "kalibrasyon": {"k": 2.0, "kc": 4.0, "kcAyar": 3.6}},   # kcAyar kalsaydı iki kez çarpılırdı
                {"id": -11, "ek": {"tum": 2.2}}, {"id": -13, "ek": {"gpu": 0.35}},
                {"id": -14, "ek": {"tum": 1.4}, "k": 1.1},   # kendi ölçümü de var: fark yine ana oyunun üstüne
                {"id": -15, "kalibrasyon": {"kanit": []}}]    # yalnız test listesi: ölçüm sayılmaz
@@ -637,6 +637,9 @@ class AralikVeLow(unittest.TestCase):
         for youtube, elle, beklenen in ((1, False, 0.40), (0, True, 0.25), (1, True, 0.25), (2, False, 0.25), (5, False, 0.20)):
             n = uygulama_verisi.kalibrasyon_nesnesi({"k": 1.2, "kc": 2.0, "youtube": youtube}, elle)
             self.assertEqual((n["k"], n["kc"], n["aralik"]), (1.2, 2.0, beklenen), (youtube, elle))
+            self.assertNotIn("kcAyar", n)
+        n = uygulama_verisi.kalibrasyon_nesnesi({"k": 1.2, "kc": 2.0, "kcAyar": 1.8, "youtube": 1}, False)
+        self.assertEqual((n["kc"], n["kcAyar"]), (2.0, 1.8))
 
     def test_yuksek_guven_kurali(self):
         """en az 5 ölçüm, 3 video ve geri test medyan hatası en çok %15"""
@@ -1179,10 +1182,11 @@ class YayinDosyalari(unittest.TestCase):
             t = tavanli[str(o["id"])]
             if o["id"] == -4:    # sürümlü ana oyun (Minecraft): k / kc bütün sürümlerin okuduğu "ek"te
                 self.assertEqual((kal["k"], kal["kc"], o.get("k", 1.0)), (1.0, 1.0, 1.0))
+                self.assertNotIn("kcAyar", kal)
                 elle = topluluk_kalibrasyon.surum_farklari([{"id": -4}])[0].get("ek")   # başlangıç çarpanı
                 self.assertEqual(o["ek"], topluluk_kalibrasyon.temel_eki(elle, t["k"], t["kc"]))
             else:
-                self.assertEqual((kal["k"], kal["kc"]), (t["k"], t["kc"]), o["ad"])
+                self.assertEqual((kal["k"], kal["kc"], kal.get("kcAyar")), (t["k"], t["kc"], t.get("kcAyar")), o["ad"])
                 self.assertTrue(kal["k"] > 0 and 1 < kal["kc"] <= 10, o["ad"])
             g = kal["guven"]
             self.assertEqual((g["kullanici"], g["youtube"]), (t["kullanici"], t["youtube"]), o["ad"])
@@ -1218,6 +1222,7 @@ class Overwatch2(unittest.TestCase):
             ow2 = next(o for o in oku(os.path.join(g, "oyunlar.json")) if o["id"] == 2357570)
         self.assertGreater(ow2["kalibrasyon"]["k"], 1.1)
         self.assertGreater(ow2["kalibrasyon"]["kc"], 2.5)
+        self.assertAlmostEqual(ow2["kalibrasyon"]["kcAyar"], ow2["kalibrasyon"]["kc"] / 1.1, places=2)   # Düşük 377
         self.assertEqual(ow2["kalibrasyon"]["guven"]["youtube"], 2)
         self.assertEqual(len(tam_kanit(ow2)), 2)
         self.assertFalse([x for x in tam_kanit(ow2) if "dis" in x])

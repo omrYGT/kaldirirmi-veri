@@ -141,6 +141,7 @@ ON_AGIRLIK_HARITA = 3        # haritalar.json'daki tahmini harita katsayısı = 
 
 # --- FPS motoru (fps_motoru.dart ile aynı; 1080p, ölçekleme kapalı) -----------------------------
 AYAR = {"dusuk": 1.5, "orta": 1.2, "yuksek": 1.0, "ultra": 0.83}
+TAVAN_AYAR = {"dusuk": 1.10, "orta": 1.05, "yuksek": 1.0, "ultra": 0.95}   # işlemci tavanının ayar çarpanı (uygulama 0.12.2+)
 VMIN = {"ultra": .75, "yuksek": .85, "orta": .93, "dusuk": 1.0}
 VREC = {"ultra": .88, "yuksek": .95, "orta": 1.0, "dusuk": 1.0}
 K_IKISI, K_ONER, K_MIN, BILGISIZ_GPU, US, MAKS_ORAN = 46.0, 59.0, 31.0, 4, 0.9, 2.5
@@ -154,7 +155,7 @@ def pc_olustur(gpu, cpu, ram, watt):
 
 
 def _gpu_ve_tavan(o, p, ayar):
-    """(ekran kartının vereceği FPS (ayar dahil, ek.tum hariç), işlemci tavanı ya da None)"""
+    """(ekran kartının vereceği FPS (ayar dahil, ek.tum hariç), işlemci tavanı (TAVAN_AYAR'sız) ya da None)"""
     rec = o.get("oner") or {}
     mn = o.get("min") or {}
     g = p["g"]
@@ -223,6 +224,8 @@ def ham_tahmin(o, p, ayar):
     mn = o.get("min") or {}
     ek = o.get("ek") or {}
     f, tavan = _gpu_ve_tavan(o, p, ayar)
+    if tavan is not None:
+        tavan *= TAVAN_AYAR[ayar]
     sin = "GPU"
     if tavan is not None and f > tavan:
         f, sin = tavan, "CPU"
@@ -268,8 +271,8 @@ def _sinir_kaydi(s, o, g, c, ram, ayar, fps, n, yakin, **ek):
 
 
 def olcum_tavani(o, p, ayar):
-    """Ölçülen FPS'in karşılaştırılacağı işlemci tavanı: motorun kc'siz tavanı x ek.tum (olcum_yakinligi'nin
-    paydası). Oyunun işlemci gereksinimi yoksa None."""
+    """Ölçülen FPS'in karşılaştırılacağı işlemci tavanı: motorun kc'siz ve ayar çarpansız (TAVAN_AYAR) tavanı x ek.tum
+    (olcum_yakinligi'nin paydası). Oyunun işlemci gereksinimi yoksa None."""
     _, tavan = _gpu_ve_tavan(o, p, ayar)
     return tavan * (o.get("ek") or {}).get("tum", 1.0) if tavan else None
 
@@ -287,7 +290,7 @@ def _karar(kararlar, s, karar):
 
 def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_sinirli=None, onceki=None,
                         kilit_sinirli=None, kararlar=None, tavan_duzeltmesi=True, karma_satirlari=None):
-    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", ["kc"], "cihaz", "grup", ["haritalar"]}}
+    """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", ["kc", "kcAyar"], "cihaz", "grup", ["haritalar"]}}
     cpu_sinirli: liste verilirse işlemci sınırlı (k'ya girmeyen) gruplar buna eklenir.
     kilit_sinirli: liste verilirse oyunun FPS kilidine dayanmış (k'ya girmeyen) gruplar buna eklenir.
     onceki: bir önceki topluluk_katsayilari.json sözlüğü verilirse kullanıcı kaynaklı ani sıçramalar sınırlanır.
@@ -295,6 +298,8 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     karma_satirlari: liste verilirse k'ya giren her YouTube ölçümü karma eğitim satırı olarak eklenir (karma_model.ogren).
     İki geçiş: 1) oyun başına işlemci tavanı katsayısı kc = en büyük (ölçülen / motorun tavanı), sadece tavanı aşan
     ve oranı makul (ORAN_SINIRI) ölçümlerden; 2) k, tavanı kc ile düzeltilmiş motora göre (modül açıklaması).
+    kcAyar: aynı ölçümlerden en büyük (ölçülen / (tavan x TAVAN_AYAR)); tavanı ayara göre değişen motor (0.12.2+) kc yerine
+    onu kullanır. Yalnız sonuca yazılır: k, kc ve kararlar ona bakmaz.
     tavan_duzeltmesi=False: kc'siz (14.12.2026 öncesi) kural; kc'yi okumayan uygulama sürümleri için "eski" kayıt."""
     haritalar = haritalar or {}
     gpu = {g["ad"]: g for g in parcalar.get("gpu", [])}
@@ -320,6 +325,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     # 1. geçiş: grupları ayıkla, oyun başına işlemci tavanı katsayısını (kc) bul
     adaylar = []
     kc_ham = {}   # appid -> en büyük ölçülen / tavan (sadece tavanı aşan, oranı makul ölçümler)
+    kc_ayar = {}  # appid -> aynı ölçümlerde en büyük ölçülen / (tavan x TAVAN_AYAR)
     for s in gruplar:
         try:
             o = oyun.get(int(s["oyun_id"]))
@@ -348,6 +354,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
         makul = sin == "GPU" and tahmin > 0 and alt_oran <= fps / tahmin <= ust_oran
         if tavan and fps > tavan and makul and yt_mi:   # kc yalnızca doğrulanmış kanalların ölçümlerinden
             kc_ham[o["id"]] = max(kc_ham.get(o["id"], 1.0), fps / tavan)
+            kc_ayar[o["id"]] = max(kc_ayar.get(o["id"], 1.0), fps / (tavan * TAVAN_AYAR[ayar]))
         adaylar.append((s, o, g, c, ram, ayar, fps, n, yt_mi, tavan, tahmin, sin, makul))
     kc = {a: min(KC_SINIR[1], max(KC_SINIR[0], v)) for a, v in kc_ham.items() if v > KC_SINIR[0]}
     if not tavan_duzeltmesi:
@@ -418,6 +425,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
                  **say}
         if appid in kc:
             kayit["kc"] = round(kc[appid], 3)
+            kayit["kcAyar"] = round(min(KC_SINIR[1], kc_ayar[appid]), 3)
         tablo = haritalar.get(str(appid), {})
         hs = {}
         for h, hl in harita.get(appid, {}).items():
@@ -1088,13 +1096,13 @@ def katsayilar(yol=CIKTI):
 
 def tavanli_kalibrasyonlar(yol=CIKTI):
     """uygulama_verisi.py için, yalnız işlemci tavanı düzeltilen (kc > 1) oyunlar: kc'yi bilen sürümlerin kullanacağı
-    {"appid": {"k", "kc", "kullanici", "youtube", "haritalar": {"harita_id": c}}}"""
+    {"appid": {"k", "kc", ["kcAyar"], "kullanici", "youtube", "haritalar": {"harita_id": c}}}"""
     sonuc = {}
     for a, v in _oku_cikti(yol).items():
         if not (isinstance(v, dict) and isinstance(v.get("kc"), (int, float)) and v["kc"] > 1
                 and isinstance(v.get("k"), (int, float))):
             continue
-        sonuc[a] = {"k": v["k"], "kc": v["kc"], "kullanici": v.get("kullanici", 0), "youtube": v.get("youtube", 0),
+        sonuc[a] = {"k": v["k"], "kc": v["kc"], **({"kcAyar": v["kcAyar"]} if "kcAyar" in v else {}), "kullanici": v.get("kullanici", 0), "youtube": v.get("youtube", 0),
                     "haritalar": {h: x["c"] for h, x in (v.get("haritalar") or {}).items()}}
     return sonuc
 

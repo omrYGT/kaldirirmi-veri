@@ -8,7 +8,8 @@ FPS motorunun üç kopyası aynı sonucu veriyor mu?
      Overwatch 2 ölçüme yakın mı -> KalibreKayit
   4. Mağazadaki / incelemedeki eski sürümlerin (0.10.2, 0.10.3; kc'yi ve "kalibrasyon" nesnesini bilmez) motoru
      yeni yayında: tahmini "kalibrasyon"suz kayıtla Python motoruyla aynı, rozeti tahminle çelişmiyor, gösterdiği
-     YouTube testleri rozetle ve tahminle çelişmiyor -> EskiSurumUyumu
+     YouTube testleri rozetle ve tahminle çelişmiyor; 0.12.1 "kcAyar"lı yayını eskisi gibi okuyor (Python'un eski tavan
+     kuralı, F.tavan_kurali) -> EskiSurumUyumu
   5. Tahmin kaynağı (rozet, güven seviyesi, ölçüm sayıları, aralık): uygulamanın kaynakDurumu (lib/motor/
      kaynak_durumu.dart) ile site/fps_motoru.kaynak_durumu her oyunda ve bozuk veri örneklerinde aynı; sitenin rozet
      metni uygulamanın rozet metniyle (app_tr.arb / app_en.arb) aynı -> KaynakDurumuAyni
@@ -159,10 +160,11 @@ DART_0104 = DART_ANA.replace(
     ", hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);", "]);")
 assert DART_0104 != DART_ANA and "hedefte" not in DART_0104 and "minimumAlti" not in DART_0104
 # 0.10.4 kalibrasyon nesnesini (kc) okur: yayının tamamıyla karşılaştırılır; rozet alanlarını üretmez
-ESKI_SURUCU = {"0.10.4": DART_0104}  # verilmeyen sürümler DART_ESKI ile ve kalibrasyonsuz görünümle
+ESKI_SURUCU = {"0.10.4": DART_0104, "0.12.1": DART_ANA}  # verilmeyen sürümler DART_ESKI ile ve kalibrasyonsuz görünümle
 
-# Yayındaki eski sürümlerin (0.10.2, 0.10.3, 0.10.4) uygulama deposundaki commit'leri
-ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1", "0.10.4": "237001f"}
+# Yayındaki eski sürümlerin (0.10.2, 0.10.3, 0.10.4, 0.12.1) uygulama deposundaki commit'leri
+ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1", "0.10.4": "237001f", "0.12.1": "c4ef9f9"}
+KARMA_BILEN = {"0.12.1"}             # "karma" / "fk"yi okur; seviye, "hedefte" ve minimum altı bugünkü kuralla
 
 # Motor, ../dil.dart'tan sadece l10n'u kullanır (enum etiketleri, Seviye adları gibi görünen metinler).
 DART_DIL = """// Test için boş dil dosyası: hesaplarda l10n hiç çağrılmaz; çağrılırsa test hata verir.
@@ -183,12 +185,17 @@ def karmasiz(oyunlar, parcalar):
 
 def karmali_yayin():
     """yayin/ (oyunlar, parcalar), günlük işin data/karma_katsayilari.json'dan yazacağı "karma" ve "fk" ile (aynı
-    işlevler). Böylece eşitlik, alanlar yayına henüz yazılmamışken de gerçek karma verisiyle denetlenir."""
+    işlevler). Böylece eşitlik, alanlar yayına henüz yazılmamışken de gerçek karma verisiyle denetlenir. kc'li oyunda
+    "kcAyar" yayında henüz yoksa örnek değerle (Düşük'te ölçülmüş gibi: kc / 1,1)."""
     oyunlar, p = karmasiz(_oku(os.path.join(KOK, "yayin", "oyunlar.json")),
                           _oku(os.path.join(KOK, "yayin", "parcalar.json")))
     karma = TK.karma_oku()
     parca_uret.fk_ekle(p["gpu"], karma["kart"])
     uygulama_verisi.karma_ekle(oyunlar, karma["oyun"], kanit.guven_olcutleri())
+    for o in oyunlar:
+        kal = o.get("kalibrasyon") or {}
+        if kal.get("kc", 1) > 1:
+            kal.setdefault("kcAyar", max(1, round(kal["kc"] / 1.1, 3)))
     return oyunlar, p
 
 
@@ -684,6 +691,16 @@ class KalibreKayit(unittest.TestCase):
         ({"k": 1.1, "karma": {"k": 1.083, "ayar": {**KARMA["ayar"], "dusuk": 4.01}}}, "kalibre"),         # 31
         ({"k": 1.1, "karma": {"k": 1.083, "ayar": {**KARMA["ayar"], "yuksek": True}}}, "kalibre"),        # 32
         ({"karma": "x"}, "gereksinim"),                                             # 33
+        # kcAyar (0.12.2): geçerliyse (1-10 sayı) tavanda kc'nin yerine; yok ya da bozuksa kc
+        ({"kalibrasyon": {**KAL, "kcAyar": 1.4}}, "kalibre"),                       # 34
+        ({"kalibrasyon": {**KAL, "kcAyar": 1}, "karma": KARMA}, "kalibre"),         # 35
+        ({"kalibrasyon": {**KAL, "kcAyar": 0.99}}, "kalibre"),                      # 36
+        ({"kalibrasyon": {**KAL, "kcAyar": 10.01}}, "kalibre"),                     # 37
+        ({"kalibrasyon": {**KAL, "kcAyar": "1.4"}}, "kalibre"),                     # 38
+        ({"kalibrasyon": {**KAL, "kcAyar": True}}, "kalibre"),                      # 39
+        ({"kalibrasyon": {**KAL, "kcAyar": None}}, "kalibre"),                      # 40
+        ({"kalibrasyon": {"k": 1.276, "kc": 0.5, "kcAyar": 1.4}}, "gereksinim"),    # 41 nesne geçersiz
+        ({"kcAyar": 1.4}, "gereksinim"),                                            # 42 üst düzeyde okunmaz
     ]
     # Bozuk ya da sınır dışı fk 1 sayılır (Dart: 0,7-1,4 arası sayı)
     FKLER = [(0.7, 0.7), (1.4, 1.4), (1, 1.0), (0.69, 1.0), (1.41, 1.0), ("1.1", 1.0), (True, 1.0), (None, 1.0)]
@@ -812,18 +829,22 @@ class EskiSurumUyumu(unittest.TestCase):
 
     def test_eski_surumler(self):
         # Eski sürümler "karma" ve "fk" alanlarını okumaz: Python tarafı alansız kayıtla hesaplar
-        yayin_gorunumu, p = karmasiz(self.oyunlar, self.parcalar)
-        gpu = {g["ad"]: g for g in p["gpu"]}
+        # 0.12.2 öncesinde işlemci tavanı ayara göre değişmez ve "kcAyar" okunmaz: Python eski tavan kuralıyla
+        yeni_oyunlar = F.tavan_kurali(self.oyunlar, False)
+        self.assertGreater(sum("kcAyar" in (o.get("kalibrasyon") or {}) for o in yeni_oyunlar), 20)
+        yayin_gorunumu, p = karmasiz(yeni_oyunlar, self.parcalar)
         eski_gorunum = [{a: v for a, v in o.items() if a != "kalibrasyon"} for o in yayin_gorunumu]
         kalibrasyonlu = {o["id"] for o in self.oyunlar if "kalibrasyon" in o}
         for surum, ref in ESKI_SURUMLER.items():
             with self.subTest(surum=surum):
-                yeni_kc = surum in ESKI_SURUCU
+                yeni_kc, karma_bilen = surum in ESKI_SURUCU, surum in KARMA_BILEN
+                gpu = {g["ad"]: g for g in (self.parcalar if karma_bilen else p)["gpu"]}
                 sonuc = dart_calistir(self.dart, self.oyunlar, self.parcalar, self.durumlar,
                                       motor=self.motor(ref), ana=ESKI_SURUCU.get(surum, DART_ESKI))
                 self.assertEqual(len(sonuc), len(self.durumlar) * len(self.oyunlar))
-                sayi, farklar = karsilastir(sonuc, yayin_gorunumu if yeni_kc else eski_gorunum, self.durumlar,
-                                            gpu, self.cpu, seviye=seviye_eski, ek=False)
+                sayi, farklar = karsilastir(
+                    sonuc, yeni_oyunlar if karma_bilen else yayin_gorunumu if yeni_kc else eski_gorunum, self.durumlar, gpu,
+                    self.cpu, seviye=F.seviye if karma_bilen else seviye_eski, ek=karma_bilen)
                 print(f"\n{surum} ({ref}) yeni yayında: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
                 if farklar:
                     self.fail(f"{surum}: {len(farklar)} fark (ilk 25):\n" + "\n".join(farklar[:25]))

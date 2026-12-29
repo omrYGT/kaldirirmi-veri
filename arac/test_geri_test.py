@@ -69,14 +69,21 @@ class MotorAyni(Ortak):
                             for coz in (1080, 1440):
                                 if F._ham(o, pc, ayar, coz) != G.ham(o, pc, ayar, coz):
                                     farklar.append(("ham", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz))
-                                for k, kc in ((None, None), (0.8, None), (1.0, 1.5)):   # kc: işlemci tavanı
-                                    ok = G.kayit(o, k, kc)
+                                for k, kc, *ek in ((None, None), (0.8, None), (1.0, 1.5, 1.2), (1.0, 1.5)):   # kc, kcAyar: işlemci tavanı
+                                    ok = G.kayit(o, k, kc, *ek)
                                     if F._ham(ok, pc, ayar, coz) != G.ham(ok, pc, ayar, coz):
                                         farklar.append(("ham", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz, k, kc))
                                     if F.tahmin(ok, pc, ayar, coz) != G.tahmin(ok, pc, ayar, coz):
                                         farklar.append(("tahmin", o["id"], gpu["ad"], cpu["ad"], ram, ayar, coz, k, kc))
         if farklar:
             self.fail(f"{len(farklar)} fark, ilk 10: {farklar[:10]}")
+
+    def test_eski_tavan_kurali_site_motoruyla_birebir(self):
+        """0.12.1 ve öncesinin tavanı (F.tavan_kurali): günlük denetimler, 0.12.2 yayınlanana kadar"""
+        pc = F.pc_olustur(self.gpular[3], self.cpular[2], 16)
+        for o in F.tavan_kurali([G.kayit(o, 1.0, 1.5, 1.2) for o in self.oyunlar] + self.oyunlar, False):
+            for ayar in F.AYAR_SIRA:
+                self.assertEqual(F.tahmin(o, pc, ayar), G.tahmin(o, pc, ayar), (o["id"], ayar))
 
     def test_karma_ve_fk_site_motoruyla_birebir(self):
         """Karma (oyuna özel k + ayar çarpanları) ve kart düzeltmesi (fk) iki motorda da aynı uygulanır"""
@@ -121,9 +128,12 @@ class KalibrasyonAyni(Ortak):
         oyunlar = TK.surumleri_kur(gruplar, self.oyunlar, parcalar, self.veri.elle)
         uretim = TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, self.veri.elle)
         self.assertTrue(uretim)
-        ks, kcs = G.katsayilar_ve_tavanlar(self.veri, kaynak)
+        ks, kcs, kc_ayar = G.katsayilar_ve_tavanlar(self.veri, kaynak)
         self.assertEqual(ks, {int(a): v["k"] for a, v in uretim.items()})
         self.assertEqual(kcs, {int(a): v["kc"] for a, v in uretim.items() if "kc" in v})
+        ana = set(self.veri.temel.values())      # Minecraft'ın kc'si "ek"e taşınır, kcAyar'ı yayına yazılmaz
+        self.assertEqual(kc_ayar, {int(a): v["kcAyar"] for a, v in uretim.items() if "kcAyar" in v and int(a) not in ana})
+        self.assertTrue(any(kc_ayar[a] != kcs[a] for a in kc_ayar))
         self.assertEqual(G.katsayilar(self.veri, kaynak), ks)
 
     def test_onaysiz_olcumler_uretimle_ayni(self):
@@ -144,10 +154,10 @@ class KalibrasyonAyni(Ortak):
             with mock.patch.object(G, "genis_ayari", lambda: {"acik": True, "tahmine_kat": kat}):
                 kaynak = G.kalibrasyon_kaynagi(olcumler) + G.elle_kaynagi(veri)
             self.assertEqual([k["video"] for k in kaynak if k.get("onaysiz")], beklenen)
-            ks, _, m = G.karma_ogren(veri, kaynak)
+            ks, _, _, m = G.karma_ogren(veri, kaynak)
             self.assertEqual((o["id"] in ks, o["id"] in m["oyun"]), (kat, False))
             if kat:
-                self.assertEqual(m["kart"], G.karma_ogren(veri, [k for k in kaynak if not k.get("onaysiz")])[2]["kart"])
+                self.assertEqual(m["kart"], G.karma_ogren(veri, [k for k in kaynak if not k.get("onaysiz")])[-1]["kart"])
 
     def test_surum_satirlari_uretimle_ayni(self):
         """Minecraft sürümleri: geri testin sabit ölçümlerle (MINECRAFT) kurduğu satır (ana oyunun k / kc'si + fark) ve
@@ -156,7 +166,7 @@ class KalibrasyonAyni(Ortak):
         veri = G.Veri(MINECRAFT)
         kaynak = G.kalibrasyon_kaynagi(veri.olcumler)
         self.assertEqual(len(kaynak), len(MINECRAFT))
-        ks, kcs = G.katsayilar_ve_tavanlar(veri, kaynak)
+        ks, kcs, _ = G.katsayilar_ve_tavanlar(veri, kaynak)
         satirlar = G.surum_kayitlari(veri, kaynak)
         self.assertEqual(sorted(satirlar), [-13, -12, -11])
         gruplar = [{"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"], "ram": k["ram"],
@@ -395,7 +405,7 @@ class Karma(Ortak):
         G.katsayilar_ve_tavanlar(self.veri, self.kaynak, karma_satirlari=geri)
         self.assertGreater(len(geri), 500)
         self.assertEqual([{**s, "y": round(s["y"], 9)} for s in geri], [{**s, "y": round(s["y"], 9)} for s in uretim])
-        m = G.karma_ogren(self.veri, self.kaynak)[2]
+        m = G.karma_ogren(self.veri, self.kaynak)[-1]
         u = TK.karma_hesapla(uretim, sonuc, parcalar, self.veri.elle, self.veri.temel)
         self.assertEqual((m["kart"], {str(a): v for a, v in m["oyun"].items()}), (u["kart"], u["oyun"]))
 
@@ -578,10 +588,10 @@ class Rapor(Ortak):
         veri.oyun = {**self.veri.oyun, 999: oyun}
         veri.olcumler = COD + islemci
         kaynak = G.kalibrasyon_kaynagi(veri.olcumler)
-        ks, kcs = G.katsayilar_ve_tavanlar(veri, kaynak)
+        ks, kcs, _ = G.katsayilar_ve_tavanlar(veri, kaynak)
         self.assertEqual(ks[999], 1.0)
         self.assertGreater(kcs[999], 1.0)
-        ks0, kcs0 = G.katsayilar_ve_tavanlar(veri, kaynak, {**G.VARSAYILAN, "on": 0})
+        ks0, kcs0, _ = G.katsayilar_ve_tavanlar(veri, kaynak, {**G.VARSAYILAN, "on": 0})
         self.assertNotIn(999, ks0)
         self.assertIn(4435490, ks0)                  # k'ya giren ölçümü olan oyun etkilenmez
         self.assertEqual(kcs0, kcs)

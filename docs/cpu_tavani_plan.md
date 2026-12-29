@@ -96,7 +96,7 @@ Sadece **işlemcinin gerçekten sınırladığı** ölçümler. Şartlar:
    - tür bazlı iki sabit;
    - en az 3 ölçümlü oyunlarda, `k` gibi oyun bazlı CPU düzeltmesi.
    Önce tek sabit denenir.
-4. **Ayar etkisi.** CPU videoları genelde 1080p Düşük/Orta ayarda çekilir. Motor CPU tavanında ayarı yok sayıyor. Hatalar ayara göre ayrı raporlanır. Belirgin fark yoksa böyle kalır.
+4. **Ayar etkisi.** CPU videoları genelde 1080p Düşük/Orta ayarda çekilir. Uygulama 0.12.2'den beri tavan ayara göre çarpılır (`F.TAVAN_AYAR`: Düşük 1,10 · Orta 1,05 · Yüksek 1,00 · Ultra 0,95); önceki sürümler ayarı yok sayar. `C` hesaplanırken ölçülen FPS önce bu çarpana bölünür. Hatalar ayara göre ayrı raporlanır.
 
 ### c) Karar kuralı (geri test ile aynı)
 

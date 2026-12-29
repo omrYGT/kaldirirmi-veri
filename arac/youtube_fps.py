@@ -3419,13 +3419,14 @@ def yasak_kanal_mi(ad):
 def hafif_oyunlar(oyunlar, parcalar):
     """Yüksek ayarda, en güçlü işlemciyle, her kartta (HAFIF_KART puanın altındakiler hariç) HAFIF_FPS'in üstünde tahmin
     edilen oyunların kimlikleri: kart farkı az şey anlatır, en son aranırlar."""
+    from kanit import yayin_kurali      # kanit de bu modülü içe aktarır
     F = fps_motoru()
     kartlar = sorted((g for g in parcalar.get("gpu", []) if (g.get("puan") or 0) >= HAFIF_KART), key=lambda g: g["puan"])
     cpu = max((c for c in parcalar.get("cpu", []) if c.get("puan")), key=lambda c: c["puan"], default=None)
     if not kartlar or not cpu:
         return set()
     pc = [F.pc_olustur(g, cpu, 32) for g in kartlar]
-    return {o["id"] for o in oyunlar if (o.get("min") or o.get("oner")) and all(F.tahmin(o, p, "yuksek", 1080)[0] > HAFIF_FPS for p in pc)}
+    return {o["id"] for o in yayin_kurali(oyunlar) if (o.get("min") or o.get("oner")) and all(F.tahmin(o, p, "yuksek", 1080)[0] > HAFIF_FPS for p in pc)}
 
 
 def genis_sirasi(oyunlar, video_sayisi, depo, bugun, hafif=(), videolu=()):
@@ -3620,8 +3621,9 @@ def kart_tahmini(oyun, gpu, cpu, ram, ayar):
 def puan_onerileri(olcumler, onayli, kartlar, oyunlar, parcalar):
     """Kabul edilen, ekran kartının sınırladığı en az KART_ONERI_OLCUM ölçümü tahminden (ortanca) KART_ONERI_FARK'tan fazla
     sapan kartlar için önerilen puan. Yalnız rapora yazılır; puan hiçbir yerde değiştirilmez."""
+    from kanit import yayin_kurali      # kanit de bu modülü içe aktarır
     gpu, cpu = ({p["ad"]: p for p in parcalar.get(tur, []) if p.get("puan")} for tur in ("gpu", "cpu"))
-    oyun = {o["id"]: o for o in oyunlar if "id" in o}
+    oyun = {o["id"]: o for o in yayin_kurali(oyunlar) if "id" in o}
     oranlar = {}
     for k in olcumler:
         if (k.get("gpu") not in kartlar or k["gpu"] not in gpu or not kabul_edilen(k, onayli) or k.get("cpu") not in cpu

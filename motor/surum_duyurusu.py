@@ -36,6 +36,21 @@ def surum_sayisi(s):
     return tuple(int(x) for x in s.strip().split("."))
 
 
+def magazada(uygulama, surum):
+    """uygulama.json içeriğinde android ve windows "son" sürümlerinin ikisi de surum ((0, 12, 2)) ya da üstü mü? Eksik ya da
+    bozuk bilgide hayır (site ve denetimler uygulamadan farklı sayı göstermesin)."""
+    def uygun(platform):
+        bilgi = uygulama.get(platform) if isinstance(uygulama, dict) else None
+        son = surum_sayisi(bilgi.get("son")) if isinstance(bilgi, dict) else None
+        return son is not None and (son + (0, 0, 0))[:3] >= surum
+    return uygun("android") and uygun("windows")
+
+
+def yayindaki_uygulama():
+    """yayin/uygulama.json; okunamazsa None"""
+    return _oku(UYGULAMA, None)
+
+
 def en_yeni_surum(uygulama):
     """uygulama.json'daki platformların "son" sürümlerinin en büyüğü ("0.10.1"); yoksa None."""
     adaylar = [p.get("son") for p in (uygulama or {}).values() if isinstance(p, dict)]
