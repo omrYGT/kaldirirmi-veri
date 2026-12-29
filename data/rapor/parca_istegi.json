@@ -67,6 +67,11 @@
    "kisi": 2
   },
   {
+   "tur": "gpu",
+   "ad": "RX 9070",
+   "kisi": 2
+  },
+  {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 3500U",
    "kisi": 1
@@ -348,16 +353,11 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 9070",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "Radeon 610M",
    "kisi": 1
   }
  ],
- "kuyrukta": 232,
+ "kuyrukta": 234,
  "eklenen": [
   {
    "tur": "gpu",

@@ -1,60 +1,347 @@
 {
- "12170": "2026-12-27",
- "35420": "2026-12-22",
- "205930": "2026-12-25",
- "228980": "2026-12-08",
- "231120": "2026-12-28",
- "239450": "2026-12-25",
- "366580": "2026-12-27",
- "407250": "2026-12-27",
- "425840": "2026-12-28",
- "715130": "2026-12-27",
+ "12170": {
+  "neden": "magazada_yok",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "35420": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "205930": {
+  "neden": "magazada_yok",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "228980": {
+  "neden": "magazada_yok",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "231120": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "239450": {
+  "neden": "magazada_yok",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "293800": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Classroom Aquatic",
+  "istendi": true
+ },
+ "366580": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "407250": {
+  "neden": "magazada_yok",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "425840": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "715130": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "760950": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Black Powder",
+  "istendi": true
+ },
  "1176257": "2026-12-06",
- "1239190": "2026-12-24",
+ "1239190": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "1388550": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Human Fall Flat 2",
+  "istendi": true
+ },
  "1420310": "2026-11-29",
- "1924720": "2026-12-25",
- "2015890": "2026-12-28",
+ "1731290": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "SPINE - This is Gun Fu",
+  "istendi": true
+ },
+ "1846700": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Witchbrook",
+  "istendi": true
+ },
+ "1924720": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "2015890": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "2079620": "2026-12-21",
  "2138330": "2026-11-29",
- "2231770": "2026-12-25",
+ "2161710": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "NO LAW",
+  "istendi": true
+ },
+ "2231770": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "2237220": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Cuttlefish",
+  "istendi": true
+ },
+ "2381520": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Unrecord",
+  "istendi": true
+ },
  "2607340": "2026-12-24",
- "2869070": "2026-12-26",
- "3081410": "2026-12-08",
+ "2769570": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Fable",
+  "istendi": true
+ },
+ "2861080": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Haunted Paws",
+  "istendi": true
+ },
+ "2869070": {
+  "neden": "magazada_yok",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "2882720": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Koshmar: The Last Reverie",
+  "istendi": true
+ },
+ "2924540": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Crazy Taxi: World Tour",
+  "istendi": true
+ },
+ "2935800": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Chalk Warfare",
+  "istendi": true
+ },
+ "3023930": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "UFL™",
+  "istendi": true
+ },
+ "3035270": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Backrooms",
+  "istendi": true
+ },
+ "3081410": {
+  "neden": "gereksinim_yok",
+  "tarih": "2026-12-29",
+  "ad": "Battlefield™ 6 Open Beta",
+  "istendi": true
+ },
  "3124600": "2026-12-21",
- "3557890": "2026-12-28",
- "3564500": "2026-12-28",
- "3588520": "2026-12-19",
+ "3199500": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "My Time at Evershine",
+  "istendi": true
+ },
+ "3223070": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Thief Simulator 3",
+  "istendi": true
+ },
+ "3255110": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Grave Seasons",
+  "istendi": true
+ },
+ "3348370": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Ship Graveyard Simulator 3",
+  "istendi": true
+ },
+ "3426150": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "I Have No Change",
+  "istendi": true
+ },
+ "3557890": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "3564500": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "3588520": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "3714450": "2026-12-02",
  "3718890": "2026-12-18",
+ "3754050": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Silvanis",
+  "istendi": true
+ },
  "3793190": "2026-12-15",
- "3809270": "2026-12-06",
- "3950270": "2026-12-26",
- "4051340": "2026-12-27",
+ "3809270": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "3839180": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "POSTAL 2 Redux",
+  "istendi": true
+ },
+ "3845210": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Papa Needs a Headshot",
+  "istendi": true
+ },
+ "3950270": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "4051340": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "4124760": "2026-12-14",
+ "4190350": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Countryball Football Online",
+  "istendi": true
+ },
  "4207920": "2026-12-03",
- "4307740": "2026-12-26",
+ "4258880": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Basement To The Sky",
+  "istendi": true
+ },
+ "4297900": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Let There Be Istanbul",
+  "istendi": true
+ },
+ "4307740": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "4312310": "2026-12-19",
  "4314910": "2026-11-29",
  "4399600": "2026-12-01",
- "4407750": "2026-12-26",
+ "4407750": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "4413150": "2026-12-11",
  "4421260": "2026-12-03",
  "4421420": "2026-12-03",
- "4439790": "2026-12-27",
+ "4439790": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "4490930": "2026-12-26",
- "4530410": "2026-12-28",
+ "4530410": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "4556380": "2026-12-03",
  "4556500": "2026-12-22",
- "4568400": "2026-12-26",
+ "4568400": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "4626260": "2026-12-03",
  "4742120": "2026-12-01",
- "4783780": "2026-12-28",
+ "4783780": {
+  "neden": "magazada_yok",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "4824610": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Resident Evil Veronica",
+  "istendi": true
+ },
  "4835630": "2026-12-03",
  "4874500": "2026-12-14",
  "4876450": "2026-12-08",
+ "4900890": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Grr Grr Gnomes",
+  "istendi": true
+ },
  "4918450": "2026-12-08",
  "4925870": "2026-12-17",
  "4934160": "2026-12-03",
+ "4941400": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Ice Cream Express",
+  "istendi": true
+ },
  "4978240": "2026-12-03",
  "5002710": "2026-12-17",
  "5004900": "2026-12-03",
@@ -69,7 +356,11 @@
  "5164050": "2026-12-08",
  "5182250": "2026-12-11",
  "5208130": "2026-12-17",
- "5232750": "2026-12-26",
+ "5232750": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "5238650": "2026-12-12",
  "5251640": "2026-12-12",
  "5277090": "2026-12-17",
@@ -77,7 +368,11 @@
  "5296580": "2026-12-08",
  "5296590": "2026-12-08",
  "5311410": "2026-12-15",
- "5321100": "2026-12-24",
+ "5321100": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-29",
+  "istendi": true
+ },
  "5325160": "2026-12-11",
  "5333260": "2026-12-17",
  "5346510": "2026-12-08",
@@ -95,6 +390,18 @@
  "5511350": "2026-12-16",
  "5515200": "2026-12-08",
  "5524540": "2026-12-11",
+ "5538020": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "Greenbound",
+  "istendi": true
+ },
+ "5545700": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-29",
+  "ad": "DEAD ZONE: Idle Arsenal RPG",
+  "istendi": true
+ },
  "5547230": "2026-12-22",
  "5548340": "2026-12-17",
  "5557300": "2026-12-04",
