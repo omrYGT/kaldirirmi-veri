@@ -27,6 +27,11 @@
    "kisi": 3
   },
   {
+   "tur": "gpu",
+   "ad": "RX 580 8GB",
+   "kisi": 3
+  },
+  {
    "tur": "cpu",
    "ad": "Intel Core i5-3470",
    "kisi": 2
@@ -59,11 +64,6 @@
   {
    "tur": "gpu",
    "ad": "RTX 5060",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "RX 580 8GB",
    "kisi": 2
   },
   {
