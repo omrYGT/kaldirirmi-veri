@@ -127,6 +127,7 @@ import urllib.request
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(KOK, "motor"))
 import topluluk_kalibrasyon as TK  # noqa: E402  (kanal doğrulaması)
+from arama_takma import ARAMA_TAKMA  # noqa: E402
 
 KLASOR = os.path.join(KOK, "data", "youtube")
 AYAR_DOSYA = os.path.join(KLASOR, "ayar.json")
@@ -762,7 +763,8 @@ class Eslestirici:
         self.tam = {}            # {oyun id: [normal() tam adlar]}: ":" sonrası oyunun kendi adının devamı mı?
         ana_aday = {}            # {ana ad: {oyun id}}
         for o in oyunlar:
-            for i, ad in enumerate([o["ad"]] + (o.get("takma") or [])):
+            yalniz_arama = ARAMA_TAKMA.get(o["id"], ())     # uygulamadaki arama için; videoda başka oyun olabilir
+            for i, ad in enumerate([o["ad"]] + [t for t in o.get("takma") or [] if t not in yalniz_arama]):
                 for k in dict.fromkeys((normal(ad), roma_rakam(normal(ad)))):
                     if k:
                         self.tam.setdefault(o["id"], []).append(k)

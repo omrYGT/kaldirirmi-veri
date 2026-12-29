@@ -3061,6 +3061,19 @@ class YanlisOyun(unittest.TestCase):
             "Battlefield V : Ryzen 5 3600 + GTX 1660 Super | 1080p": 1238810,
             "Red Dead Redemption 2 :  i9 10900K + RTX 2080 | 1080p": 1174180})
 
+    def test_yalniz_aramada_kullanilan_takma_adlar_videoda_aranmaz(self):
+        """Uygulamadaki aramada "gta san andreas" Definitive Edition'ı bulur; video ise 2004'teki oyunun olabilir"""
+        e = Y.Eslestirici([{"id": 1547000, "ad": "Grand Theft Auto: San Andreas – The Definitive Edition",
+                            "takma": ["gta san andreas", "san andreas"]},
+                           {"id": 1262560, "ad": "Need for Speed Most Wanted", "takma": ["nfs most wanted"]},
+                           {"id": 730, "ad": "Counter-Strike 2", "takma": ["csgo", "cs go", "cs", "counter strike go"]}],
+                          {"gpu": [], "cpu": []})
+        for baslik, oyun in {"GTA San Andreas - GT 730": None, "NFS Most Wanted | GT 1030 - 1080p": None,
+                             "GTX 1060 | Counter Strike GO [FX 6350 OC]": None, "CSGO - RTX 3060": 730,
+                             "GTA San Andreas Definitive Edition - RTX 3060": None,
+                             "Grand Theft Auto: San Andreas – The Definitive Edition - RTX 3060": 1547000}.items():
+            self.assertEqual(e.oyun_basliktan(baslik, "2026-12-01"), oyun, baslik)
+
     def test_devam_numarasi_celisiyorsa_kisa_ada_dusmez(self):
         self.bak({
             "Battlefield 5 - RTX 2060 Super": 1238810, "Red Dead Redemption II - RTX 2080 Ti": 1174180,

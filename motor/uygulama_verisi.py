@@ -24,6 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import parcalar as P  # noqa: E402
+from arama_takma import ARAMA_TAKMA  # noqa: E402
 import kapak_duzelt  # noqa: E402
 import kanit  # noqa: E402
 import parca_uret  # noqa: E402
@@ -43,7 +44,8 @@ YETISKIN = {'Sexual Content', 'Nudity'}
 TR = {'Action': 'Aksiyon', 'Adventure': 'Macera', 'Indie': 'Bağımsız', 'Simulation': 'Simülasyon', 'RPG': 'RPG',
       'Strategy': 'Strateji', 'Massively Multiplayer': 'MMO', 'Casual': 'Gündelik', 'Racing': 'Yarış', 'Sports': 'Spor'}
 
-# Aramada kullanılan yaygın takma adlar (Steam uygulama numarasına göre)
+# Aramada ve video başlıklarında kullanılan yaygın takma adlar (Steam uygulama numarasına göre). Yalnız aramada
+# kullanılacak ad motor/arama_takma.py'ye yazılır.
 TAKMA = {
     730: ["csgo", "cs go", "cs"], 359550: ["r6", "rainbow six", "siege"], 3240220: ["gta 5", "gta v", "gta"],
     271590: ["gta 5", "gta v", "gta"], 1172470: ["apex"], 381210: ["dbd"], 227300: ["ets", "euro truck"],
@@ -53,6 +55,36 @@ TAKMA = {
     1771300: ["kcd2", "kingdom come"],
     4080220: ["fifa", "fifa27", "fc27", "eafc"],   # EA SPORTS FC 27 (FC 26'daki "fifa" de kalır)
 }
+_ROMA = {r: str(i) for i, r in enumerate("II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI".split(), 2)}
+
+
+def rakamli_ad(ad):
+    """Roma rakamlı oyun adının Arap rakamlı yazılışı, yoksa None: "DARK SOULS III" -> "DARK SOULS 3". Uygulamadaki
+    arama "dark souls 3" yazınca adı "III" olan oyunu bulamıyor. V ve X yalnız adın sonunda ya da ":" / "-" ve sürüm
+    ekinden önce rakam sayılır ("SONIC X SHADOW" değişmez)."""
+    k = ad.split()
+    for i in range(1, len(k)):
+        t = k[i].rstrip(":")
+        son = i == len(k) - 1 or k[i].endswith(":") or k[i + 1] in ("-", "–", "—", "Legacy", "Enhanced")
+        if t in _ROMA and (son or t not in ("V", "X")):
+            k[i] = _ROMA[t] + k[i][len(t):]
+        elif t == "I" and (son or k[i - 1] == "Part"):
+            k[i] = "1" + k[i][1:]
+    yeni = " ".join(k)
+    return yeni if yeni != " ".join(ad.split()) else None
+
+
+def takma_adlar(g, ad):
+    """Oyunun aramada kullanılan bütün takma adları: TAKMA, veri dosyasındaki "takma", ARAMA_TAKMA ve rakamli_ad."""
+    return list(dict.fromkeys(TAKMA.get(g['appid'], []) + (g.get('takma') or []) + ARAMA_TAKMA.get(g['appid'], [])
+                              + [r.lower() for r in [rakamli_ad(ad)] if r]))
+
+
+def yayinlanir(g, istisna=()):
+    """Veri dosyasındaki kayıt oyun listesine girer mi? Programlar, türü bilinmeyenler ve yetişkin içerik girmez."""
+    turler = set(g.get('turler') or [])
+    return bool(turler) and not turler & YAZILIM and (g['appid'] in istisna or not turler & YETISKIN)
+
 
 # Popülerlik sırasında elle öne alma: {appid: önüne geçeceği appid}. Uygulama aramada sonuçları liste
 # sırasında gösterdiği için ortak takma adlı serilerde yeni oyun eskisinin hemen önüne konur.
@@ -409,9 +441,7 @@ def main(cikti=None):
     okunamayan = []
     temeller = {}   # sürüm satırı -> ana oyun (data/elle_oyunlar.json "temel")
     for i, g in enumerate(d):
-        if set(g['turler']) & YAZILIM or not g['turler']:
-            continue
-        if set(g['turler']) & YETISKIN and g['appid'] not in istisna:   # Play Store içerik politikası: yetişkin içerikli oyunlar listelenmez
+        if not yayinlanir(g, istisna):   # Play Store içerik politikası: yetişkin içerikli oyunlar listelenmez
             continue
         mn_a = alanlari_ayir(g['gereksinim']['minimum']['ham'])
         on_a = alanlari_ayir(g['gereksinim']['onerilen']['ham'])
@@ -451,7 +481,7 @@ def main(cikti=None):
             'minYazi': {k: mn_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')},
             'onerYazi': {k: on_a.get(k) for k in ('islemci', 'ekran_karti', 'ram')} if on_a else None,
             'kapakUrl': kapak_duzelt_adresleri.get(str(g['appid'])) or g.get('kapak'),
-            'takma': TAKMA.get(g['appid'], []) + [t for t in g.get('takma', []) if t not in TAKMA.get(g['appid'], [])],
+            'takma': takma_adlar(g, gorunen_ad.temizle(g['ad'])),
         })
         if str(g['appid']) in katsayi:
             out[-1]['k'] = katsayi[str(g['appid'])]
