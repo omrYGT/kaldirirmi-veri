@@ -42,6 +42,20 @@ def oku(yol):
         return json.load(f)
 
 
+def hafif_mi(o):
+    """Kural A'nın bağımsız yazımı: oyun kendiliğinden "ek": {"gpu": 1.6} alır mı (yayındaki satırdan; "ek"ine bakılmaz)"""
+    kal = o.get("kalibrasyon") or {}
+    if "k" in o or "karma" in o or "k" in kal or "kc" in kal:
+        return False
+    hafif = ("metroidvania pixel_graphics 2d_platformer side_scroller card_game deckbuilding roguelike_deckbuilder hand_drawn "
+             "board_game idler visual_novel bullet_hell").split()
+    agir = ("first_person third_person third_person_shooter fps 3d_platformer realistic vr automobile_sim flight racing driving "
+            "open_world_survival_craft immersive_sim walking_simulator massively_multiplayer mmorpg voxel cinematic space "
+            "character_action_game spectacle_fighter 2d_fighter fighting").split()
+    e = o.get("etiket") or []
+    return any(x in e for x in hafif) and not any(x in e for x in agir) and ((o.get("min") or {}).get("gpu") or 0) <= 20
+
+
 def olcum(**k):
     o = {"video": "vid1", "kanal": ZWORMZ, "bas": 30, "oyun_id": 100, "gpu": "RTX 4060", "cpu": "AMD Ryzen 7 9800X3D",
          "ram": 32, "cozunurluk": 1080, "ayar": "ultra", "olcekleme": "kapali", "olcekleyici": None, "fg": False,
@@ -413,7 +427,7 @@ class ElleOkumaHatti(unittest.TestCase):
         aile = {*temeller, *temeller.values()}
         elle = {o["id"]: o.get("ek") for o in TK.surum_farklari([{"id": a} for a in aile])}
         for hat in (self.once[0], oyunlar):
-            self.assertEqual({a for a, o in hat.items() if "ek" in o and a not in carpanlar}, aile)
+            self.assertEqual({a for a, o in hat.items() if "ek" in o and a not in carpanlar and not hafif_mi(o)}, aile)
         self.assertEqual({a: self.once[0][a]["ek"] for a in aile}, elle)
         tum = oyunlar[-4]["ek"]["tum"]
         for a in aile:
@@ -1102,10 +1116,12 @@ class YayinDosyalari(unittest.TestCase):
         temelli = {i for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
                    if o.get("temel") is not None for i in (o["appid"], o["temel"])}
         # Gereksinim çarpanı (data/gereksinim_duzeltme.json) yayına ertesi günlük işte girer
+        # Kalan "ek"ler yalnız hafif_ekle'nin yazdığı (HafifOyunlar)
         carpanlar = topluluk_kalibrasyon.gereksinim_duzeltmeleri()
         for o in self.oyunlar:
             if o["id"] not in temelli:
-                self.assertEqual(o.get("ek"), carpanlar.get(o["id"]), o["ad"])
+                bekle = carpanlar.get(o["id"]) or (topluluk_kalibrasyon.HAFIF_EK if hafif_mi(o) else None)
+                self.assertEqual(o.get("ek"), bekle, o["ad"])
 
         # Ölçümden gelen alanlar da her yeni ölçümde değişir: yayındakiyle değil, aşağıda hesaplanan katsayıyla karşılaştırılır
         olcumden = {"k", "guven", "kalibrasyon"}
@@ -1125,7 +1141,7 @@ class YayinDosyalari(unittest.TestCase):
 
         def sade(o):
             s = {k: v for k, v in o.items()
-                 if k not in YENI_ALANLAR | olcumden | {"takma", "sira"} and not (k == "ek" and (o["id"] in temelli or o["id"] in carpanlar))}
+                 if k not in YENI_ALANLAR | olcumden | {"takma", "sira", "ek"}}      # "ek" yukarıda denetlendi
             if puan_degisti:
                 s.update({a: {**s[a], "gpu": None} for a in ("min", "oner") if s.get(a)})
             return s
@@ -1264,6 +1280,55 @@ class KarmaAlani(unittest.TestCase):
         # işlemci tavanı düzeltilen oyunda yeni sürümün okuduğu guven (kalibrasyon.guven) sayılır
         o = {"k": 1.1, "guven": {**self.G5, "olcum": 2}, "kalibrasyon": {"k": 1.1, "kc": 1.5, "guven": self.G5}}
         self.assertIs(self.ekle(o)["yuksek"], True)
+
+
+class HafifOyunlar(unittest.TestCase):
+    """30.12.2026: ölçümsüz iki boyutlu / hafif oyuna kendiliğinden "ek": {"gpu": 1.6}; ölçüm gelince kalkar."""
+    EK = {"gpu": 1.6}
+
+    def ek(self, surumlu=(), **alan):
+        o = {"id": 1, "ad": "A", "min": {"gpu": 10}, "etiket": ["metroidvania", "difficult"], **alan}
+        uygulama_verisi.hafif_ekle([o], surumlu)
+        return o.get("ek")
+
+    def test_kosullar(self):
+        self.assertEqual(topluluk_kalibrasyon.HAFIF_EK, self.EK)
+        self.assertEqual(self.ek(), self.EK)
+        self.assertEqual(self.ek(min={"gpu": 20}), self.EK)
+        self.assertEqual(self.ek(min={"cpu": 5}), self.EK)                     # minimum kartı bilinmiyor
+        self.assertEqual(self.ek(kalibrasyon={"kanit": []}), self.EK)          # yalnız test listesi: ölçüm sayılmaz
+        for alan in ({"min": {"gpu": 20.1}}, {"etiket": ["difficult"]}, {"etiket": []}, {"etiket": None},
+                     {"etiket": ["pixel_graphics", "first_person"]}, {"etiket": ["voxel", "pixel_graphics"]},
+                     {"k": 1.0}, {"kalibrasyon": {"k": 1.0, "kc": 1.0}},
+                     {"karma": {"k": 1.1, "ayar": KarmaAlani.AYAR, "yuksek": False}}, {"surumlu": {1}}):
+            self.assertIsNone(self.ek(**alan), alan)
+
+    def test_elle_yazilan_ek_degismez(self):
+        self.assertEqual(self.ek(ek={"gpu": 0.9}), {"gpu": 0.9})
+        self.assertEqual(self.ek(ek={"tum": 1.4}), {"tum": 1.4})
+
+    def test_olcum_gelince_kalkar_ve_hesaba_karismaz(self):
+        """Yayında "ek"i olan oyuna ölçüm gelir: k "ek" hiç yokmuş gibi hesaplanır, yeni listede "ek" yoktur."""
+        yayin = oku(os.path.join(topluluk_kalibrasyon.KOK, "yayin", "oyunlar.json"))
+        hedef = next(o["id"] for o in yayin if hafif_mi(o) and o["min"].get("gpu") and not o.get("fpsKilidi"))
+        olcumler = [olcum(oyun_id=hedef, video=f"hafif{i}", gpu=g, fps=f) for i, (g, f) in
+                    enumerate((("GTX 1650", 150.0), ("GTX 1060 6GB", 210.0), ("RTX 3060", 320.0)))]
+        sonuc = []
+        for ek in (None, self.EK):
+            liste = [{**{a: v for a, v in o.items() if a != "ek"}, **({"ek": ek} if ek else {})} if o["id"] == hedef else o
+                     for o in yayin]
+            with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+                kok = os.path.join(d, "kok")
+                os.makedirs(os.path.join(kok, "yayin"))
+                with open(os.path.join(kok, "yayin", "oyunlar.json"), "w", encoding="utf-8") as f:
+                    json.dump(liste, f)
+                shutil.copy(os.path.join(topluluk_kalibrasyon.KOK, "yayin", "parcalar.json"), os.path.join(kok, "yayin"))
+                with mock.patch.object(topluluk_kalibrasyon, "KOK", kok), gunluk_hat(d, olcumler):
+                    uygulama_verisi.main(d)
+                sonuc.append(next(o for o in oku(os.path.join(d, "oyunlar.json")) if o["id"] == hedef))
+        self.assertEqual(sonuc[0], sonuc[1])
+        self.assertIn("k", sonuc[1])
+        self.assertNotIn("ek", sonuc[1])
 
 
 class KarmaGunluk(unittest.TestCase):

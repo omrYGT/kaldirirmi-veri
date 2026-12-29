@@ -470,6 +470,15 @@ class SurumFarki(unittest.TestCase):
         self.assertEqual([o.get("ek") for o in sonuc], [None, {"gpu": 0.35}, {"gpu": 0.9}])
         self.assertEqual(oyunlar[1]["ek"], {"gpu": 0.176, "tum": 3.912}, "yayındaki liste değişmez")
 
+    def test_hafif_oyunun_eki_hesaba_girmez(self):
+        """Kendiliğinden yazılan "ek" (HAFIF_EK) ayıklanır; elle yazılmış aynı değer ve Minecraft'ın farkı kalır"""
+        ek = dict(TK.HAFIF_EK)
+        oyunlar = [{"id": 1, "ek": ek}, {"id": 2, "ek": ek}, {"id": 3, "ek": ek}, {"id": -13, "ek": ek}, {"id": 4, "ek": {"gpu": 1.7}}]
+        elle = [{"appid": 2, "ek": ek}, {"appid": -4}, {"appid": -13, "temel": -4, "ek": ek}]
+        sonuc = TK.surum_farklari(oyunlar, elle, {3: ek})
+        self.assertEqual([o.get("ek") for o in sonuc], [None, ek, ek, ek, {"gpu": 1.7}])
+        self.assertEqual(oyunlar[0]["ek"], ek, "yayındaki liste değişmez")
+
     def test_surumun_kendi_katsayisi_ana_oyunun_ustune(self):
         """Fark, ana oyunun k / kc'sinin üstüne kurulur; sürümün kendi ölçümü yalnız kalan sapmayı düzeltir."""
         self.assertEqual(TK.temel_eki({"gpu": 0.35}, 2.0, 4.0), {"gpu": 0.175, "tum": 4.0})

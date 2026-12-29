@@ -362,6 +362,28 @@ def temel_katsayilari(out, temeller):
             t['ek'] = ek
 
 
+# İki boyutlu ve hafif oyun: HAFIF_ETIKETLER'den en az biri var, AGIR_ETIKETLER'den hiçbiri yok (yayındaki "etiket")
+HAFIF_ETIKETLER = {'metroidvania', 'pixel_graphics', '2d_platformer', 'side_scroller', 'card_game', 'deckbuilding',
+                   'roguelike_deckbuilder', 'hand_drawn', 'board_game', 'idler', 'visual_novel', 'bullet_hell'}
+AGIR_ETIKETLER = {'first_person', 'third_person', 'third_person_shooter', 'fps', '3d_platformer', 'realistic', 'vr',
+                  'automobile_sim', 'flight', 'racing', 'driving', 'open_world_survival_craft', 'immersive_sim',
+                  'walking_simulator', 'massively_multiplayer', 'mmorpg', 'voxel', 'cinematic', 'space',
+                  'character_action_game', 'spectacle_fighter', '2d_fighter', 'fighting'}
+HAFIF_MIN_GPU = 20      # minimum ekran kartı puanı bunun üstündeyse oyun hafif sayılmaz
+
+
+def hafif_ekle(out, surumlu=()):
+    """30.12.2026+: ölçümsüz iki boyutlu ve hafif oyunlara "ek": {"gpu": 1.6} (topluluk_kalibrasyon.HAFIF_EK). Geliştiriciler bu
+    oyunlara gerçek ihtiyacın çok üstünde kart yazıyor (Dead Cells, GT 1030, Yüksek: ölçülen 307, tahmin 55; Hollow Knight,
+    Vega 8, Orta: 45'e karşı 36). Yalnız kaynağı "gereksinim" olan (k, kc, karma yok), elle yazılmış "ek"i olmayan oyuna;
+    surumlu: Minecraft ailesi, almaz. Her üretimde yeniden yazılır: oyun ölçülünce kendiliğinden kalkar."""
+    for o in out:
+        etiket, gpu = set(o.get('etiket') or ()), (o.get('min') or {}).get('gpu')
+        if (kanit.F.kaynak(o) == 'gereksinim' and not o.get('ek') and o['id'] not in surumlu
+                and etiket & HAFIF_ETIKETLER and not etiket & AGIR_ETIKETLER and (gpu is None or gpu <= HAFIF_MIN_GPU)):
+            o['ek'] = dict(topluluk_kalibrasyon.HAFIF_EK)
+
+
 def karma_ekle(out, karma, olcutler):
     """25.12.2026+: isteğe bağlı "karma": {"k", "ayar", "yuksek"} (motor/karma_model.py; data/karma_katsayilari.json
     "oyun"). Yalnız k'si ya da kc'si olan ve sürüm farkı ("ek") olmayan oyuna; gereksinim çarpanı (data/gereksinim_duzeltme.json,
@@ -555,6 +577,7 @@ def main(cikti=None):
         if gv and kanit.yuksek_guven(gv['olcum'], olcutler.get(str(o['id']))):
             gv['yuksek'] = True
     karma_ekle(out, topluluk_kalibrasyon.karma_oku()['oyun'], olcutler)
+    hafif_ekle(out, surumlu)   # karmadan sonra: yalnız hiç ölçümü olmayan oyuna
     gizlenen_kanit = kanit_ekle(out, yt_olcumler)
 
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre

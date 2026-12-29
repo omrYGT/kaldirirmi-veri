@@ -91,6 +91,7 @@ ve kanal onayına katılmaz; o oyuna karma yazılmaz (karma bu ölçümleri bilm
 Gereksinim düzeltmesi (27.12.2026, data/gereksinim_duzeltme.json): geliştiricinin yazdığı parçalar gerçek ihtiyacı
 anlatmayan oyunun ekran kartı çarpanı ("gpu") ve işlemci tavanı düzeltmesi ("tavan"; kc tavanı yalnız yükseltebilir).
 Yayındaki "ek" alanına yazılır (gereksinim_duzeltmeleri); k / kc / karma onun üstüne hesaplanır.
+Hafif oyunların çarpanı (HAFIF_EK; uygulama_verisi.hafif_ekle) aynı alandadır ama hesaba katılmaz: surum_farklari ayıklar.
 """
 import datetime
 import json
@@ -136,6 +137,7 @@ HARITA_SINIR = (0.6, 1.6)
 CPU_YAKIN = 0.9              # ölçülen FPS işlemci tavanının bu oranını geçerse grup "cpu_sinirli"
 KILIT_YAKIN = 0.95           # ölçülen FPS oyunun FPS kilidinin (fpsKilidi) bu oranına ulaşırsa grup "kilit_sinirli"
 KC_SINIR = (1.0, 5.0)        # işlemci tavanı katsayısı (kc) sınırları; uygulama 1-10 arasını kabul eder
+HAFIF_EK = {"gpu": 1.6}      # ölçümsüz iki boyutlu ve hafif oyunların yayındaki "ek"i (uygulama_verisi.hafif_ekle)
 TAVAN_SINIR = (0.2, 1.0)     # elle yazılan tavan düzeltmesi (data/gereksinim_duzeltme.json "tavan")
 ON_AGIRLIK_HARITA = 3        # haritalar.json'daki tahmini harita katsayısı = 3 cihazlık bilgi
 
@@ -973,12 +975,15 @@ def surum_farklari(oyunlar, elle_oyunlar=None, carpanlar=None):
     Gereksinimi düzeltilen oyunda (carpanlar; None: gereksinim_duzeltmeleri) "ek" o çarpandır: yayındaki listede henüz yoksa
     eklenir, varsa üst üste binmez.
     Yayındaki "ek" ana oyunun k / kc'sini de içerir (temel_eki); hesap her gün yalnız farktan başlar, yoksa ana oyunun
-    katsayısı üst üste binerdi. Verilen liste değişmez."""
+    katsayısı üst üste binerdi. Hafif oyunun kendiliğinden yazılan "ek"i (HAFIF_EK) çıkarılır: ölçüm gelince yayından
+    kalkar, k onun üstüne öğrenilirse tahmin 1,6 kat düşük kalırdı. Verilen liste değişmez."""
     if elle_oyunlar is None:
         elle_oyunlar = _elle_oyunlar()
     aile = {i for e in elle_oyunlar if e.get("temel") is not None for i in (e["appid"], e["temel"])}
     fark = {**(gereksinim_duzeltmeleri() if carpanlar is None else carpanlar),
             **{i: next((e.get("ek") for e in elle_oyunlar if e["appid"] == i), None) for i in aile}}
+    elle_ekli = {e["appid"] for e in elle_oyunlar if e.get("ek")}
+    fark.update({o["id"]: None for o in oyunlar if o.get("ek") == HAFIF_EK and o["id"] not in fark and o["id"] not in elle_ekli})
     return [{**{a: v for a, v in o.items() if a != "ek"}, **({"ek": fark[o["id"]]} if fark[o["id"]] else {})}
             if o["id"] in fark else o for o in oyunlar]
 
