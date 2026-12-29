@@ -894,6 +894,18 @@
    "ad": "Intel Core Ultra 9 386H",
    "puan": 119,
    "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 3 3250U",
+   "puan": 26,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-3250",
+   "puan": 26,
+   "tarih": "2026-12-29"
   }
  ]
 }
