@@ -43,7 +43,8 @@
   },
   "GT 430": {
    "eklenme": "2026-12-26",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-29"
   },
   "Radeon 620": {
    "eklenme": "2026-12-26",
@@ -57,7 +58,8 @@
   },
   "HD 4870": {
    "eklenme": "2026-12-26",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-29"
   },
   "HD 8670M": {
    "eklenme": "2026-12-26",
@@ -71,15 +73,18 @@
   },
   "GT 130M": {
    "eklenme": "2026-12-27",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-29"
   },
   "820M": {
    "eklenme": "2026-12-26",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-29"
   },
   "9650M GT": {
    "eklenme": "2026-12-27",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-29"
   },
   "320M": {
    "eklenme": "2026-12-27",
