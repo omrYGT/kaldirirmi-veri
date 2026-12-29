@@ -1060,10 +1060,14 @@ class YayinDosyalari(unittest.TestCase):
         # Yeni takma ad (uygulama_verisi.TAKMA, motor/arama_takma.py) yayına ertesi günlük işte girer; yayındaki ad kaybolmaz
         for o in self.oyunlar:
             self.assertLessEqual(set(eski.get(o["id"], {}).get("takma", [])), set(o["takma"]), o["ad"])
+        # Listeye oyun girince sonrakilerin sıra numarası kayar (yayına ertesi günlük işte girer): göreli sıra aynı kalmalı
+        yeni_id = {o["id"] for o in self.oyunlar}
+        self.assertEqual([o["id"] for o in sorted(self.oyunlar, key=lambda o: o["sira"]) if o["id"] in eski],
+                         [o["id"] for o in sorted(eski.values(), key=lambda o: o["sira"]) if o["id"] in yeni_id])
 
         def sade(o):
             s = {k: v for k, v in o.items()
-                 if k not in YENI_ALANLAR | olcumden | {"takma"} and not (k == "ek" and (o["id"] in temelli or o["id"] in carpanlar))}
+                 if k not in YENI_ALANLAR | olcumden | {"takma", "sira"} and not (k == "ek" and (o["id"] in temelli or o["id"] in carpanlar))}
             if puan_degisti:
                 s.update({a: {**s[a], "gpu": None} for a in ("min", "oner") if s.get(a)})
             return s

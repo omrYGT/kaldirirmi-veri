@@ -242,11 +242,15 @@ def _listedeki_oyunlar():
     """Uygulamada görünen oyunların kayıtları. Verisi olup gösterilmeyenler (program, türü boş, yetişkin içerik) girmez."""
     haric, istisna = uygulama_verisi.haric_oyunlar(_haric_yolu()), yetiskin.istisnalar(_haric_yolu())
     s = {}
-    for yol in (os.path.join(DATA, "oyunlar.json"), os.path.join(DATA, "ek_steam_oyunlari.json"), GUNLUK, _elle_yolu()):
+    for yol in _veri_yollari():
         for g in oku(yol, []):
             if g.get("ad") and int(g["appid"]) not in haric and uygulama_verisi.yayinlanir(g, istisna):
                 s.setdefault(int(g["appid"]), g)
     return s
+
+
+def _veri_yollari():
+    return (os.path.join(DATA, "oyunlar.json"), os.path.join(DATA, "ek_steam_oyunlari.json"), GUNLUK, _elle_yolu())
 
 
 def _elle_yolu():
@@ -505,6 +509,18 @@ def yeniden_bakilir(kayit, bugun):
         return k["neden"] is None
     gun = (datetime.date.fromisoformat(bugun) - datetime.date.fromisoformat(k["tarih"])).days
     return gun >= (1 if k["neden"] == "cikmadi" else TEKRAR_GUN)
+
+
+def tursuz_satirlari():
+    """Günlük raporun uyarısı: Steam türü boş döndürdüğü için uygulamada görünmeyen oyunlar. Türü veri dosyasına elle
+    yazılana kadar her gün çıkar (tür bilinmeden yetişkin içerik ve program ayrımı yapılamaz, oyun kendiliğinden açılmaz)."""
+    haric, veri = uygulama_verisi.haric_oyunlar(_haric_yolu()), {}
+    for yol in _veri_yollari():
+        for g in oku(yol, []):
+            veri.setdefault(int(g["appid"]), g)
+    bos = [f"{g.get('ad')} ({a})" for a, g in veri.items() if not g.get("turler") and a not in haric]
+    return [f"- UYARI: Steam türü boş olduğu için listede görünmeyen {len(bos)} oyun (data/oyunlar.json ya da "
+            f"data/gunluk_oyunlar.json'daki \"turler\"e elle yaz): {', '.join(bos[:20])}"] if bos else []
 
 
 def yeni_oyunlari_topla(bugun):
@@ -921,6 +937,7 @@ def main():
         f"## Günlük güncelleme ({bugun})",
         f"- Supabase: {'yanıt verdi' if supabase else 'ulaşılamadı ya da atlandı'}",
         f"- Yeni eklenen oyun: {len(eklenen)}" + (f" ({', '.join(eklenen[:20])})" if eklenen else ""),
+        *tursuz_satirlari(),
         *yetiskin_satirlari(bugun),
         yetiskin_satiri,
         f"- Listedeki oyun: {surum.get('sayi')}, parça: {surum.get('parcaSayi')}, sürüm: {surum.get('surum')}",

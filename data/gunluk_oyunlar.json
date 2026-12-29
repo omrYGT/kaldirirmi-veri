@@ -345,7 +345,11 @@
   "appid": 1049590,
   "ad": "Eternal Return",
   "ucretsiz": true,
-  "turler": [],
+  "turler": [
+   "Action",
+   "Strategy",
+   "Free To Play"
+  ],
   "cikis_tarihi": "19 Jul, 2023",
   "yakinda": false,
   "inceleme": 113,

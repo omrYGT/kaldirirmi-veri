@@ -351,6 +351,19 @@ class Summary(Ortam):
             G.yeni_oyunlari_topla(BUGUN)
         self.assertEqual(G.istek_satirlari()[0], uyari)
 
+    def test_turu_bos_oyun_raporda_uyari_verir(self):
+        """Steam bazen türü boş döndürür: oyun listede görünmez ama artık sessizce kaybolmaz (Shadow of Mordor, 29.12.2026)"""
+        G.yaz(G.GUNLUK, [{"appid": 103, "ad": "Yeni™ Oyun", "turler": []}, {"appid": 104, "ad": "Çıkarılmış", "turler": []}])
+        G.yaz(os.path.join(self.d, "haric_oyunlar.json"), {"oyunlar": {"104": {"ad": "Çıkarılmış"}}})
+        s = G.tursuz_satirlari()
+        self.assertEqual(len(s), 1)
+        self.assertTrue(s[0].startswith("- UYARI: Steam türü boş olduğu için listede görünmeyen 2 oyun"), s)
+        for ad in ("Türü Boş Oyun (101)", "Yeni™ Oyun (103)"):
+            self.assertIn(ad, s[0])
+        G.yaz(G.GUNLUK, [])
+        G.yaz(os.path.join(self.d, "oyunlar.json"), [{"appid": 100, "ad": "Assetto Corsa", "turler": ["Racing"]}])
+        self.assertEqual(G.tursuz_satirlari(), [])
+
     def test_sinir_ve_sunucu_siniri(self):
         adlar = [f"bilinmeyen oyun {chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(500)]
         s = self.hizli(adlar)

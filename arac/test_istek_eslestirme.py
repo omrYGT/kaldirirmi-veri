@@ -121,10 +121,11 @@ class ListedeBenzeri(unittest.TestCase):
         for metin in ("gta 6", "gta vi", "fifa 23", "halfh", "asett", "eldens zer", "alan wake remastered", "grid", ""):
             self.assertIsNone(self.dizin.bul(metin), metin)
 
-    def test_listede_gosterilmeyen_oyun_sayilmaz(self):
+    def test_uygulamada_gorunen_her_oyun_sayilir(self):
         yayinda = {o["id"] for o in G.oku(os.path.join(G.YAYIN, "oyunlar.json"), [])}
         self.assertLessEqual(yayinda, set(G._listedeki_oyunlar()))      # uygulamada görünen her oyun sayılır
-        self.assertNotIn(241930, self.adlar.values())                  # türü boş: verisi var, uygulamada yok
+        # Steam türlerini boş döndürüyor, elle yazıldı (29.12.2026). Gizli oyunun sayılmadığı: test_istek_akisi.py
+        self.assertLessEqual({241930, 1371580, 71250, 1049590}, set(self.adlar.values()))
 
 
 class IstenenOyunlar(unittest.TestCase):
