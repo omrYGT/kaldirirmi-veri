@@ -393,7 +393,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 272,
+ "kuyrukta": 273,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1011,6 +1011,12 @@
    "tur": "cpu",
    "ad": "Intel Core i7-3632QM",
    "puan": 33,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel N97",
+   "puan": 41,
    "tarih": "2026-12-29"
   }
  ]
