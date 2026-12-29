@@ -88,6 +88,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 5 5600",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 5 7235HS",
    "kisi": 1
   },
