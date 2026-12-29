@@ -362,7 +362,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 245,
+ "kuyrukta": 248,
  "eklenen": [
   {
    "tur": "gpu",
@@ -938,6 +938,12 @@
    "tur": "cpu",
    "ad": "AMD A10-9600P",
    "puan": 15,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD A8-3870K",
+   "puan": 14,
    "tarih": "2026-12-29"
   }
  ]
