@@ -240,6 +240,9 @@ class GercekVeri(unittest.TestCase):
         for a in ("381210", "1462040", "1325200", "1687950"):
             self.assertEqual(etkin.get(a), 120, a)
             self.assertIn(a, fk["notlar"])
+        # Sonic Adventure DX: PCGW "Gameplay is capped at 60 FPS" (29.12.2026, Ömer sayfadan doğruladı)
+        self.assertEqual(etkin.get("71250"), 60)
+        self.assertIn("Gameplay is capped at 60 FPS", fk["notlar"]["71250"])
         self.assertIn("mod", fk["_aciklama"])
         self.assertTrue(set(fk.get("haric_notlar", {})) <= haric)
 

@@ -41,6 +41,7 @@
   "1364780": 60,
   "45760": 60,
   "245170": 60,
+  "71250": 60,
   "271590": 188
  },
  "haric": [
@@ -101,6 +102,7 @@
   "1364780": "Street Fighter 6 (PCGW 120 fps=limited: 'Fighting Ground, online fights and Game Center are locked to 60 FPS')",
   "45760": "Ultra Street Fighter IV (PCGW Super Street Fighter IV: Arcade Edition: 'Locked to 60 FPS')",
   "245170": "Skullgirls 2nd Encore (PCGW 120 fps=false: 'Frame rate is capped at 60 FPS')",
+  "71250": "Sonic Adventure DX (PCGW: 'Gameplay is capped at 60 FPS')",
   "271590": "Grand Theft Auto V Legacy (188 FPS motor sınırı: ölçümlerimizde RTX 3070, RX 6700 XT, RTX 4060, 4070, 4080 hepsi 183-188'de duruyor; yalnız üçüncü taraf modla kalkıyor)"
  },
  "haric_notlar": {
