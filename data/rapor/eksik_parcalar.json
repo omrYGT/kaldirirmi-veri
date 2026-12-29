@@ -1489,8 +1489,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "At least Dual Core"
+  },
+  {
+   "oyun": "Cave Story+",
+   "id": 200900,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel Core Solo"
   }
  ],
- "okunamayan_toplam": 266,
+ "okunamayan_toplam": 267,
  "guven_tutarsiz": []
 }
