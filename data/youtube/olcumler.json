@@ -3548,13 +3548,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 83.0,
-  "low1": 70.0,
+  "fps": 69.0,
+  "low1": null,
   "okuma": 7,
-  "yayilim": 0.1,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-24",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 69.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "3GJG5Cx2Fv8",
@@ -8902,13 +8904,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 44.0,
-  "low1": 40.0,
+  "fps": 22.0,
+  "low1": null,
   "okuma": 7,
-  "yayilim": 0.02,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-17",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 22.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "9HDr0TNdVVk",
@@ -16034,13 +16038,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 377.0,
-  "low1": 257.0,
+  "fps": 332.0,
+  "low1": null,
   "okuma": 5,
-  "yayilim": 0.2,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-14",
-  "model": "gemini-3.8-flash"
+  "model": "gemini-3.8-flash",
+  "avg": 332.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "HQNJcuFGHUo",
@@ -18339,13 +18345,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 59.0,
-  "low1": 39.0,
+  "fps": 49.0,
+  "low1": null,
   "okuma": 7,
-  "yayilim": 0.08,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-24",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 49.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "K_GAg8hK1F0",
@@ -19412,20 +19420,22 @@
   "cpu": "AMD Ryzen 9 7950X3D",
   "ram": 32,
   "cozunurluk": 1080,
-  "ayar": "orta",
+  "ayar": "dusuk",
   "olcekleme": "kapali",
   "olcekleyici": null,
   "fg": false,
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 25.0,
+  "fps": 26.0,
   "low1": null,
   "okuma": 7,
-  "yayilim": 0.2,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-24",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 26.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "LjhO49cDrMc",
@@ -24520,13 +24530,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "fxaa",
-  "fps": 103.0,
-  "low1": 78.0,
+  "fps": 90.0,
+  "low1": null,
   "okuma": 7,
-  "yayilim": 0.06,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-19",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 90.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "RdxC7j4xxtQ",
@@ -26424,13 +26436,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 84.0,
-  "low1": 68.0,
+  "fps": 117.0,
+  "low1": null,
   "okuma": 5,
-  "yayilim": 0.17,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-16",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 117.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "UK3WpStdU4s",
@@ -28792,13 +28806,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 110.0,
-  "low1": 79.0,
+  "fps": 93.0,
+  "low1": null,
   "okuma": 7,
-  "yayilim": 0.12,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-19",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 93.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "Wnc9pzKYHGs",
@@ -36085,15 +36101,10 @@
   "low1": null,
   "okuma": 5,
   "yayilim": 0.24,
-  "durum": "otomatik",
-  "not": "low1 şüpheli (13, FPS 72), kaydedilmedi",
+  "durum": "kontrol",
+  "not": "low1 şüpheli (13, FPS 72), kaydedilmedi; ayar uygulamada yok",
   "tarih": "2026-12-26",
-  "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   924,
-   1044
-  ]
+  "model": "gemini-3.5-flash-lite"
  },
  {
   "video": "eWsK9RLK9Gw",
@@ -36111,18 +36122,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 62.0,
-  "low1": 14.0,
+  "fps": 65.0,
+  "low1": null,
   "okuma": 5,
-  "yayilim": 0.27,
-  "durum": "kontrol",
+  "durum": "onayli",
   "tarih": "2026-12-26",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "bekliyor",
-  "kesit": [
-   925,
-   1045
-  ]
+  "avg": 65.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "ebWxwuSuYk0",
@@ -39638,13 +39646,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 107.0,
-  "low1": 74.0,
+  "fps": 93.0,
+  "low1": null,
   "okuma": 7,
-  "yayilim": 0.03,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-19",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 93.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "iJ2cZ-L0138",
@@ -45633,13 +45643,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 105.0,
-  "low1": 56.0,
+  "fps": 90.0,
+  "low1": null,
   "okuma": 7,
-  "yayilim": 0.1,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-18",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "avg": 90.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "p7-zkSiPktw",
@@ -46882,13 +46894,15 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 78.0,
-  "low1": 56.0,
+  "fps": 69.0,
+  "low1": null,
   "okuma": 5,
-  "yayilim": 0.14,
-  "durum": "otomatik",
+  "durum": "onayli",
   "tarih": "2026-12-08",
-  "model": "gemini-3.7-flash"
+  "model": "gemini-3.7-flash",
+  "avg": 69.0,
+  "yontem": 2,
+  "not": "elle düzeltildi"
  },
  {
   "video": "rEQGPt3JXEg",
@@ -55151,9 +55165,10 @@
   "low1": 45.0,
   "okuma": 7,
   "yayilim": 0.18,
-  "durum": "otomatik",
+  "durum": "kontrol",
   "tarih": "2026-12-18",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "not": "ayar uygulamada yok"
  },
  {
   "video": "zTLVFSqSslk",
