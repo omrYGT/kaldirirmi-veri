@@ -19,7 +19,7 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X3D",
-   "kisi": 2
+   "kisi": 3
   },
   {
    "tur": "cpu",
@@ -352,7 +352,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 228,
+ "kuyrukta": 229,
  "eklenen": [
   {
    "tur": "gpu",
