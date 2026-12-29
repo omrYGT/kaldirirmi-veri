@@ -105,6 +105,14 @@ SERI = {
 }
 
 
+# Onay kuyruğunda kalma nedeni -> Summary'deki adı
+KUYRUK_NEDENLERI = {
+    "model_yok": "Model numarası yok", "cok_model": "Birden çok modele uyuyor", "marka": "Markası belirsiz",
+    "onay": "Katalogda var, onay bekliyor", "bilgisi_yok": "Gerçek parça ama katalogda bilgisi yok",
+    "benzeri_yok": "Hiç benzeri yok",
+}
+
+
 class Eslestirici:
     """Sadeleştirilmiş ad -> ("listede", parça) | ("ekle", katalog kaydı) | ("kuyruk", None)
 
@@ -189,17 +197,35 @@ class Eslestirici:
             bulunan.add(a)
         return bulunan
 
-    def bul(self, tur, ad, laptop=False, alg_ad="", alg_laptop=False):
-        """ad: kullanıcının yazdığı; alg_ad: uygulamanın bilgisayarda algıladığı (ikisi de sadeleştirilmiş)."""
+    def _model(self, tur, ad, laptop, alg_ad, alg_laptop):
+        """İsteğin gösterdiği tek model: (anahtar, laptop mu); yoksa ya da belirsizse None"""
         adaylar = (self.kesin(tur, ad) or self.yakin(tur, ad)) if ad else set()
         if len(adaylar) == 1:
-            return self._sec(tur, next(iter(adaylar)), laptop)
+            return next(iter(adaylar)), laptop
         # Algılanan ad, yalnız yazılan metin parça adı değilse ("ekran kartım") ya da belirsiz modellerden birini
         # doğruluyorsa kullanılır; açıkça başka bir parça yazılmışsa istek kuyruğa kalır
         alg = self.kesin(tur, alg_ad) if alg_ad else set()
         if len(alg) == 1 and (alg <= adaylar or len(re.findall(r"\d", ad)) < 3):
-            return self._sec(tur, next(iter(alg)), alg_laptop)
-        return "kuyruk", None
+            return next(iter(alg)), alg_laptop
+        return None
+
+    def bul(self, tur, ad, laptop=False, alg_ad="", alg_laptop=False):
+        """ad: kullanıcının yazdığı; alg_ad: uygulamanın bilgisayarda algıladığı (ikisi de sadeleştirilmiş)."""
+        model = self._model(tur, ad, laptop, alg_ad, alg_laptop)
+        return self._sec(tur, *model) if model else ("kuyruk", None)
+
+    def kuyruk_nedeni(self, tur, ad, laptop=False, alg_ad="", alg_laptop=False):
+        """bul "kuyruk" dediyse nedeni (KUYRUK_NEDENLERI anahtarı)."""
+        model = self._model(tur, ad, laptop, alg_ad, alg_laptop)
+        if model:
+            m = self.model[tur][model[0]]
+            listede, katalogda = ({p["marka"] for p in m[yer]} for yer in ("liste", "katalog"))
+            if katalogda - listede and len(listede | katalogda) > 1:
+                return "marka"
+            return "onay" if m["katalog"] else "bilgisi_yok"
+        if len(re.findall(r"\d", ad)) < 2:
+            return "model_yok"
+        return "cok_model" if len(self.kesin(tur, ad) or self.yakin(tur, ad)) > 1 else "benzeri_yok"
 
 
 # --- Dosyalar
@@ -267,7 +293,7 @@ def _gecerli(satir):
 
 
 def istekleri_isle(satirlar, bugun):
-    """Dönüş: {"istek", "eklenen": [ad], "kuyrukta": sayı, "surum": yeni sürüm ya da None}"""
+    """Dönüş: {"istek", "eklenen": [ad], "kuyrukta": sayı, "nedenler": {neden: sayı}, "surum": yeni sürüm ya da None}"""
     parcalar = G.oku(os.path.join(G.YAYIN, "parcalar.json"), {"gpu": [], "cpu": [], "eskiAdlar": {}})
     katalog = G.oku(os.path.join(G.DATA, "parca_katalogu.json"), {"gpu": [], "cpu": []})
     kayitli = G.oku(os.path.join(G.DATA, "yeni_parcalar.json"), {"gpu": [], "cpu": []})
@@ -276,7 +302,7 @@ def istekleri_isle(satirlar, bugun):
     taze = {(t, p["ad"]) for t in TURLER for p in kayitli[t] if p.get("katalog") and p["eklenme"] >= sinir}
     e = Eslestirici(parcalar, katalog)
     istekler = [s for s in map(_gecerli, satirlar) if s]
-    eklenen, bulunamayan, sonuclar, kuyrukta = {}, {}, [], 0
+    eklenen, bulunamayan, sonuclar, nedenler = {}, {}, [], dict.fromkeys(KUYRUK_NEDENLERI, 0)
     for s in istekler:
         durum, p = e.bul(s["tur"], s["sade"], s["laptop"], s["alg_sade"], s["alg_laptop"])
         if durum == "ekle":
@@ -291,9 +317,9 @@ def istekleri_isle(satirlar, bugun):
                 bulunamayan[(s["tur"], p["ad"])] = bulunamayan.get((s["tur"], p["ad"]), 0) + s["kisi"]
         else:
             sonuc = "kuyrukta"
-            kuyrukta += 1
+            nedenler[e.kuyruk_nedeni(s["tur"], s["sade"], s["laptop"], s["alg_sade"], s["alg_laptop"])] += 1
         sonuclar.append({**{a: s[a] for a in ANAHTAR}, "sonuc": sonuc})
-    surum = None
+    surum, kuyrukta = None, sum(nedenler.values())
     if eklenen:
         for (tur, _), p in eklenen.items():
             listeye_tasi(tur, p, katalog, parcalar, bugun)
@@ -314,7 +340,7 @@ def istekleri_isle(satirlar, bugun):
     if sonuclar:
         G._supabase_cagir("parca_sonuc_yaz", {"p_sonuclar": sonuclar})
     return {"istek": len(istekler), "eklenen": [f"{a} ({p['puan']:g} puan)" for (_, a), p in eklenen.items()],
-            "arama": sum(bulunamayan.values()), "kuyrukta": kuyrukta, "surum": surum}
+            "arama": sum(bulunamayan.values()), "kuyrukta": kuyrukta, "nedenler": nedenler, "surum": surum}
 
 
 def main(bugun=None):
@@ -331,8 +357,9 @@ def main(bugun=None):
     ozet = [f"## Parça istekleri ({bugun})",
             f"- Farklı istek (son {ISTEK_GUN} gün): {s['istek']}",
             f"- Eklenen: {len(s['eklenen'])}" + (f" ({', '.join(s['eklenen'])})" if s["eklenen"] else ""),
-            f"- Listede olduğu halde istenen (arama bulamadı): {s['arama']}",
+            f"- Listede olduğu halde istenen: {s['arama']} kişi (parçalar: data/rapor/parca_istegi.json)",
             f"- Onay kuyruğunda: {s['kuyrukta']} (adlar yalnız Supabase'de: sunucu/parca_onay_kuyrugu.sql)",
+            *(f"  - {KUYRUK_NEDENLERI[n]}: {k}" for n, k in s["nedenler"].items() if k),
             f"- Yeni liste sürümü: {s['surum'] or 'değişmedi'}"]
     print("\n".join(ozet))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

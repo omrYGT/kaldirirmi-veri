@@ -88,6 +88,20 @@ class EslestirmeKurallari(unittest.TestCase):
         self.assertEqual(self.bul("gpu", "gt 430"), ("kuyruk", None))
         self.assertEqual(self.bul("gpu", "gt 425"), ("kuyruk", None))  # GT 420'nin yazım hatası sanılmaz
 
+    def test_kuyruk_nedeni(self):
+        """Onay kuyruğundaki istekler Summary'de nedenine göre sayılır (metin yazılmaz)"""
+        for tur, metin, neden in (("gpu", "ekran kartım", "model_yok"), ("gpu", "rtx", "model_yok"),
+                                  ("gpu", "gtx 1560", "cok_model"), ("gpu", "gt 42o", "cok_model"),
+                                  ("gpu", "gt 430", "onay"), ("gpu", "gt 425", "bilgisi_yok"),
+                                  ("gpu", "voodoo 3000", "benzeri_yok"), ("cpu", "rtx 3060", "benzeri_yok")):
+            ad = PI.sade(metin, tur)
+            self.assertEqual(self.e.bul(tur, ad)[0], "kuyruk", metin)
+            self.assertEqual(self.e.kuyruk_nedeni(tur, ad), neden, metin)
+            self.assertIn(neden, PI.KUYRUK_NEDENLERI)
+        self.parcalar["gpu"], self.katalog["gpu"] = [gpu("820M", marka="AMD")], [katalog_kaydi(gpu("820M"))]
+        e = PI.Eslestirici(self.parcalar, self.katalog)
+        self.assertEqual((e.bul("gpu", "820m")[0], e.kuyruk_nedeni("gpu", "820m")), ("kuyruk", "marka"))
+
     def test_gpu_istegi_yalniz_kartlarda_cpu_istegi_yalniz_islemcilerde(self):
         self.assertEqual(self.bul("cpu", "rtx 3060"), ("kuyruk", None))
         self.assertEqual(self.bul("gpu", "ryzen 5 5600"), ("kuyruk", None))
@@ -554,6 +568,8 @@ class Akis(unittest.TestCase):
         self.assertEqual({(s["sade"], s["sonuc"]) for s in self.gonderilen[0]}, {("zxq9999", "kuyrukta"), ("gt430", "kuyrukta")})
         r = G.oku(self.yol("data", "rapor", "parca_istegi.json"), {})
         self.assertEqual((r["kuyrukta"], r["arama_bulamadi"], r["eklenen"]), (2, [], []))
+        self.assertIn("- Onay kuyruğunda: 2 ", cikti)
+        self.assertIn("  - Katalogda var, onay bekliyor: 1\n  - Hiç benzeri yok: 1\n", cikti)
         self.assertNotIn("zxq", cikti.lower())
         for y in self.dosyalar():
             if once.get(y) != icerik(y):
