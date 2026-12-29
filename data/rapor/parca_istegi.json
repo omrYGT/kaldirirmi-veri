@@ -388,7 +388,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 265,
+ "kuyrukta": 267,
  "eklenen": [
   {
    "tur": "gpu",
@@ -994,6 +994,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-550",
    "puan": 20,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "gpu",
+   "ad": "Arc A530M",
+   "puan": 40,
    "tarih": "2026-12-29"
   }
  ]
