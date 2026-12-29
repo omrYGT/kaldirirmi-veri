@@ -14244,5 +14244,83 @@
   "pop": 12.579,
   "eklenme": "2026-12-29",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1130410,
+  "ad": "Cyber Hook",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie"
+  ],
+  "cikis_tarihi": "24 Sep, 2020",
+  "yakinda": false,
+  "inceleme": 3130,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1130410/header.jpg?t=1755126094",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows XP, 7, 8 or 10\nProcessor: Dual Core 2 Ghz CPU\nMemory: 2 GB RAM\nGraphics: Graphics card with DX10 capabilites\nDirectX: Version 10\nStorage: 1300 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP, 7, 8 or 10",
+     "islemci": "Dual Core 2 Ghz CPU",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Graphics card with DX10 capabilites",
+     "directx": "Version 10",
+     "depolama": "1300 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Dual Core 2 Ghz CPU\nMemory: 4 GB RAM\nGraphics: Geforce GTX 970 or AMD Radeon R9 290\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 1300 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Dual Core 2 Ghz CPU",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Geforce GTX 970 or AMD Radeon R9 290",
+     "directx": "Version 11",
+     "depolama": "1300 MB available space"
+    }
+   }
+  },
+  "pop": 11.885,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 252530,
+  "ad": "OMSI 2: Steam Edition",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Simulation"
+  ],
+  "cikis_tarihi": "11 Dec, 2013",
+  "yakinda": false,
+  "inceleme": 8883,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252530/header.jpg?t=1784012447",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7/8\nProcessor: 2.6 GHz\nMemory: 2 GB RAM\nGraphics: GeForce or comparable AMD with minimum 512 MB\nDirectX: Version 9.0c",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8",
+     "islemci": "2.6 GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "GeForce or comparable AMD with minimum 512 MB",
+     "directx": "Version 9.0c"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7/8\nProcessor: Dual core processor with 2.8 GHz\nMemory: 4 GB RAM\nGraphics: GeForce or comparable AMD with 1024 MB\nDirectX: Version 9.0c",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8",
+     "islemci": "Dual core processor with 2.8 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce or comparable AMD with 1024 MB",
+     "directx": "Version 9.0c"
+    }
+   }
+  },
+  "pop": 13.244,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
  }
 ]

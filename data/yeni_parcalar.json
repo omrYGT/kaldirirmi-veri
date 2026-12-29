@@ -119,7 +119,8 @@
   {"ad": "AMD A10-9600P", "marka": "AMD", "puan": 15, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Notebookcheck 13, Wikipedia (hız, çekirdek, bellek) 15 (kıyas: Core 2 Quad Q9550, Athlon II X4 640, FX-4100)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "AMD A8-3870K", "marka": "AMD", "puan": 14, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Wikipedia (hız, çekirdek, bellek) 13 (kıyas: FX-4100, Athlon II X4 640, Phenom II X4 965)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "Intel Core i7-3820", "marka": "Intel", "puan": 35, "laptop": false, "eslesme": ["I7-3820"], "kaynak": "Parça kataloğu: Technical City 35, Wikipedia (hız, çekirdek, bellek) 35 (kıyas: Xeon E3-1230 v2, Core i7-2700K, Xeon E3-1240 v2)", "eklenme": "2026-12-29", "katalog": true},
-  {"ad": "Intel Core 3 N355", "marka": "Intel", "puan": 57, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 57, Notebookcheck 58 (kıyas: Core i3-1315U, Core i3-1215U, Core i5-11300H)", "eklenme": "2026-12-29", "katalog": true}
+  {"ad": "Intel Core 3 N355", "marka": "Intel", "puan": 57, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 57, Notebookcheck 58 (kıyas: Core i3-1315U, Core i3-1215U, Core i5-11300H)", "eklenme": "2026-12-29", "katalog": true},
+  {"ad": "Intel Core i3-550", "marka": "Intel", "puan": 20, "laptop": false, "eslesme": ["I3-550"], "kaynak": "Parça kataloğu: Technical City 19, Wikipedia (hız, çekirdek, bellek) 22 (kıyas: Core i3-2100, Core i3-2120, Core i3-2130)", "eklenme": "2026-12-29", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
