@@ -120,6 +120,21 @@
   "yakinlik": 1.0
  },
  {
+  "ayar": "yuksek",
+  "bas": 213,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 3600X",
+  "fps": 60.0,
+  "gpu": "RX 580 8GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kilit": 60,
+  "oyun_id": 646910,
+  "ram": 16.0,
+  "video": "R4dw0nHc0vs",
+  "yakinlik": 1.0
+ },
+ {
   "ayar": "ultra",
   "bas": 42,
   "cihaz": 3,

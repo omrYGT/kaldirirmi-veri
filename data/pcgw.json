@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 18,
+  "sayi": 38,
   "tarih": "2026-12-29"
  },
  "oyunlar": {
@@ -155,6 +155,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "10190": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "1020790": {
    "bulundu": false,
    "tarih": "2026-12-26"
@@ -163,6 +167,10 @@
    "bulundu": true,
    "sayfa": "War Selection",
    "tarih": "2026-12-14"
+  },
+  "1029550": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
   },
   "1029690": {
    "bulundu": true,
@@ -243,6 +251,12 @@
   "10500": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1053710": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "The Red Lantern",
+   "tarih": "2026-12-29"
   },
   "1055540": {
    "bulundu": true,
@@ -597,6 +611,12 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Medieval Dynasty",
    "tarih": "2026-12-07"
+  },
+  "1130410": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cyber Hook",
+   "tarih": "2026-12-29"
   },
   "113200": {
    "bulundu": true,
@@ -1494,6 +1514,12 @@
    "motor": "Unity",
    "sayfa": "Townscaper",
    "tarih": "2026-12-07"
+  },
+  "1293830": {
+   "bulundu": true,
+   "motor": "ForzaTech",
+   "sayfa": "Forza Horizon 4",
+   "tarih": "2026-12-29"
   },
   "1295660": {
    "bulundu": true,
@@ -3308,6 +3334,11 @@
    "sayfa": "Torchlight II",
    "tarih": "2026-12-07"
   },
+  "200900": {
+   "bulundu": true,
+   "sayfa": "Cave Story+",
+   "tarih": "2026-12-29"
+  },
   "201790": {
    "bulundu": true,
    "motor": "Vision",
@@ -5019,6 +5050,11 @@
    "sayfa": "Rust",
    "tarih": "2026-12-07"
   },
+  "252530": {
+   "bulundu": true,
+   "sayfa": "OMSI 2: The Bus Simulator",
+   "tarih": "2026-12-29"
+  },
   "2527500": {
    "bulundu": true,
    "motor": "Unity",
@@ -5137,6 +5173,12 @@
    "sayfa": "Hyper Light Drifter",
    "tarih": "2026-12-07"
   },
+  "258180": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Deus Ex: The Fall",
+   "tarih": "2026-12-29"
+  },
   "25890": {
    "bulundu": true,
    "motor": "Clausewitz",
@@ -5166,6 +5208,10 @@
    "motor": "Source",
    "sayfa": "Vampire: The Masquerade - Bloodlines",
    "tarih": "2026-12-07"
+  },
+  "260210": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
   },
   "260230": {
    "bulundu": false,
@@ -5867,6 +5913,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "291480": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "291550": {
    "bulundu": true,
    "motor": "Adobe AIR",
@@ -6170,6 +6220,12 @@
   },
   "3098890": {
    "bulundu": false,
+   "tarih": "2026-12-29"
+  },
+  "310560": {
+   "bulundu": true,
+   "motor": "EGO",
+   "sayfa": "DiRT Rally",
    "tarih": "2026-12-29"
   },
   "3107330": {
@@ -7244,6 +7300,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "383180": {
+   "bulundu": true,
+   "motor": "Chrome Engine",
+   "sayfa": "Dead Island: Riptide Definitive Edition",
+   "tarih": "2026-12-29"
+  },
   "383870": {
    "bulundu": true,
    "motor": "Unity",
@@ -7560,6 +7622,10 @@
    "sayfa": "Machinarium",
    "tarih": "2026-12-07"
   },
+  "407530": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "40800": {
    "bulundu": true,
    "motor": "Tommunism Engine",
@@ -7603,6 +7669,12 @@
    "motor": "Unreal Engine 2.5",
    "sayfa": "BioShock 2 Remastered",
    "tarih": "2026-12-07"
+  },
+  "40990": {
+   "bulundu": true,
+   "motor": "LS3D",
+   "sayfa": "Mafia",
+   "tarih": "2026-12-29"
   },
   "410340": {
    "bulundu": true,
@@ -7885,6 +7957,12 @@
    "kilitNotu": "120 fps=false: Capped at 60 FPS",
    "sayfa": "Tales of Berseria",
    "tarih": "2026-12-07"
+  },
+  "43110": {
+   "bulundu": true,
+   "motor": "4A Engine",
+   "sayfa": "Metro 2033",
+   "tarih": "2026-12-29"
   },
   "4312190": {
    "bulundu": true,
@@ -8185,6 +8263,12 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Empires of the Undergrowth",
    "tarih": "2026-12-07"
+  },
+  "466240": {
+   "bulundu": true,
+   "motor": "CryEngine V",
+   "sayfa": "Deceit",
+   "tarih": "2026-12-29"
   },
   "466560": {
    "bulundu": false,
@@ -9466,6 +9550,12 @@
    "sayfa": "Pillars of Eternity II: Deadfire",
    "tarih": "2026-12-07"
   },
+  "560430": {
+   "bulundu": true,
+   "motor": "Slayer",
+   "sayfa": "Indiana Jones and the Emperor's Tomb",
+   "tarih": "2026-12-29"
+  },
   "561450": {
    "bulundu": true,
    "sayfa": "Mutant Fighting Cup 2",
@@ -9831,6 +9921,12 @@
    "sayfa": "Chrono Trigger",
    "tarih": "2026-12-07"
   },
+  "616560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ultimate Epic Battle Simulator",
+   "tarih": "2026-12-29"
+  },
   "617290": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -10174,6 +10270,12 @@
    "sayfa": "Splitgate",
    "tarih": "2026-12-07"
   },
+  "678890": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Airport Simulator 2019",
+   "tarih": "2026-12-29"
+  },
   "678950": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -10268,6 +10370,12 @@
    ],
    "sayfa": "Deus Ex",
    "tarih": "2026-12-07"
+  },
+  "6920": {
+   "bulundu": true,
+   "motor": "Unreal Engine 2",
+   "sayfa": "Deus Ex: Invisible War",
+   "tarih": "2026-12-29"
   },
   "692850": {
    "bulundu": true,
