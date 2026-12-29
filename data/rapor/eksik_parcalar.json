@@ -4,6 +4,18 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "R7 265X",
+   "sayi": 3,
+   "oyunlar": [
+    "Retail Company Simulator: Prologue",
+    "Smart Factory Tycoon",
+    "Toy Tinker Simulator"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "GT 540",
    "sayi": 2,
    "oyunlar": [
@@ -75,6 +87,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "GTX 940",
+   "sayi": 1,
+   "oyunlar": [
+    "Bunny Guys!"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "HD 4500",
    "sayi": 1,
    "oyunlar": [
@@ -129,16 +151,6 @@
    "sayi": 1,
    "oyunlar": [
     "Easy Red 2"
-   ],
-   "yeni": true
-  },
-  {
-   "tur": "gpu",
-   "durum": "taninmadi",
-   "ad": "R7 265X",
-   "sayi": 1,
-   "oyunlar": [
-    "Retail Company Simulator: Prologue"
    ],
    "yeni": true
   },
@@ -1461,8 +1473,24 @@
    "gereksinim": "önerilen",
    "alan": "gpu",
    "metin": "Intel HD Graphics"
+  },
+  {
+   "oyun": "SOS OPS!",
+   "id": 2475460,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel HD Graphics"
+  },
+  {
+   "oyun": "AESIR Online",
+   "id": 2324940,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "At least Dual Core"
   }
  ],
- "okunamayan_toplam": 264,
+ "okunamayan_toplam": 266,
  "guven_tutarsiz": []
 }

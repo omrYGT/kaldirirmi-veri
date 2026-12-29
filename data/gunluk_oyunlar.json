@@ -13902,5 +13902,308 @@
   "pop": 0.0,
   "eklenme": "2026-12-29",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3098890,
+  "ad": "World Crafter TD",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "18 Nov, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3098890/header.jpg?t=1791112167",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10+\nProcessor: Intel Core i5-7400 @ 3.3 GHz or AMD Ryzen 3 3300X\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050-TI or AMD Radeon RX 5500 XT\nStorage: 14 GB available space\nAdditional Notes: Minimum requirements are an estimate for 30-60 FPS.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10+",
+     "islemci": "Intel Core i5-7400 @ 3.3 GHz or AMD Ryzen 3 3300X",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050-TI or AMD Radeon RX 5500 XT",
+     "depolama": "14 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2623090,
+  "ad": "Battle Simulator: Counter Stickman",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "8 Dec, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2623090/header.jpg?t=1780138561",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit\nProcessor: AMD Phenom II X2 550 or equivalent\nMemory: 8 GB RAM\nGraphics: GT 730 2GB DDR3 or equivalent\nDirectX: Version 11\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "AMD Phenom II X2 550 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GT 730 2GB DDR3 or equivalent",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64-bit\nProcessor: Intel Core I3-8100 or equivalent\nMemory: 12 GB RAM\nGraphics: GTX 1050 2GB GDDR5 or equivalent\nDirectX: Version 12\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core I3-8100 or equivalent",
+     "ram": "12 GB RAM",
+     "ekran_karti": "GTX 1050 2GB GDDR5 or equivalent",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2475460,
+  "ad": "SOS OPS!",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "30 Nov, 2023",
+  "yakinda": false,
+  "inceleme": 6751,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2475460/11b79fd0302a182c7d3263bcaf8ec1f5dbf149ea/header.jpg?t=1797599720",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7/8/8.1/10/11 x64\nProcessor: Intel i3-10100F or equivalent\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics\nDirectX: Version 11\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/8.1/10/11 x64",
+     "islemci": "Intel i3-10100F or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD Graphics",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11 x64\nProcessor: Ryzen 5 2600 or equivalent\nMemory: 8 GB RAM\nGraphics: GTX 1060\nDirectX: Version 11\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11 x64",
+     "islemci": "Ryzen 5 2600 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 1060",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 12.886,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2218460,
+  "ad": "Bunny Guys!",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "1 Sep, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218460/1d4db4556e9f768ca95d2d7f843f91dd3ed75a0c/header.jpg?t=1794369095",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 - 64Bit\nProcessor: AMD FX Six Core / Intel Core i5 or better\nMemory: 6 GB RAM\nGraphics: NVIDIA GTX 940 4GB or better\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space\nAdditional Notes: Online Connection: P2P-Network / Internet is required for the Global Ranking",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 - 64Bit",
+     "islemci": "AMD FX Six Core / Intel Core i5 or better",
+     "ram": "6 GB RAM",
+     "ekran_karti": "NVIDIA GTX 940 4GB or better",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 - 64Bit\nProcessor: AMD Ryzen 5 / Intel Core i7\nMemory: 12 GB RAM\nGraphics: NVIDIA GTX 1060 6GB / NVIDIA GTX 1080 8GB\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 5 GB available space\nAdditional Notes: Online Connection: P2P-Network / Internet is required for the Global Ranking",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 - 64Bit",
+     "islemci": "AMD Ryzen 5 / Intel Core i7",
+     "ram": "12 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1060 6GB / NVIDIA GTX 1080 8GB",
+     "directx": "Version 12",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1986840,
+  "ad": "POPGOES Arcade",
+  "ucretsiz": false,
+  "turler": [
+   "RPG"
+  ],
+  "cikis_tarihi": "1 Jul, 2022",
+  "yakinda": false,
+  "inceleme": 1457,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1986840/7e87fc84a2060c1a2783538ac0d95e6e6a0dc1bd/header.jpg?t=1782494624",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows Vista or later\nProcessor: Dual Core 2.0 GHz\nMemory: 2 GB RAM\nGraphics: Minimum 512 MB card\nDirectX: Version 9.0\nStorage: 200 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows Vista or later",
+     "islemci": "Dual Core 2.0 GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Minimum 512 MB card",
+     "directx": "Version 9.0",
+     "depolama": "200 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.889,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1755300,
+  "ad": "Smart Factory Tycoon",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "26 Mar, 2022",
+  "yakinda": false,
+  "inceleme": 198,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1755300/header.jpg?t=1798038307",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit\nProcessor: Intel Core i3-6100T | AMD FX-6100\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 650 | AMD Radeon R7-250X\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit",
+     "islemci": "Intel Core i3-6100T | AMD FX-6100",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 650 | AMD Radeon R7-250X",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit\nProcessor: Intel Core i5-4460 | AMD FX-6350\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 750 | AMD Radeon R7-265X\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit",
+     "islemci": "Intel Core i5-4460 | AMD FX-6350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 750 | AMD Radeon R7-265X",
+     "depolama": "500 MB available space"
+    }
+   }
+  },
+  "pop": 8.292,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1510580,
+  "ad": "Toy Tinker Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "20 Nov, 2021",
+  "yakinda": false,
+  "inceleme": 296,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1510580/header.jpg?t=1798039843",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit\nProcessor: Intel Core i3-6100T | AMD FX-6100\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 650 | AMD Radeon R7-250X\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit",
+     "islemci": "Intel Core i3-6100T | AMD FX-6100",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 650 | AMD Radeon R7-250X",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit\nProcessor: Intel Core i5-4460 | AMD FX-6350\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 750 | AMD Radeon R7-265X\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit | Windows 8 64-bit | Windows 10 64-bit",
+     "islemci": "Intel Core i5-4460 | AMD FX-6350",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 750 | AMD Radeon R7-265X",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 8.815,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2324940,
+  "ad": "AESIR Online",
+  "ucretsiz": true,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "8 Nov, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2324940/header.jpg?t=1744809560",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: 10\nProcessor: At least Dual Core\nMemory: 4 GB RAM\nGraphics: Compatible with OpenGL3, dedicated preferred",
+    "alanlar": {
+     "isletim_sistemi": "10",
+     "islemci": "At least Dual Core",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Compatible with OpenGL3, dedicated preferred"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
  }
 ]

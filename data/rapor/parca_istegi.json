@@ -193,6 +193,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-9400",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i7-11700K",
    "kisi": 1
   },
@@ -214,6 +219,16 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i7-9750H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i9-13900",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i9-13900H",
    "kisi": 1
   },
   {
@@ -367,7 +382,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 250,
+ "kuyrukta": 253,
  "eklenen": [
   {
    "tur": "gpu",
@@ -955,6 +970,12 @@
    "tur": "cpu",
    "ad": "Intel Core i7-3820",
    "puan": 35,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 3 N355",
+   "puan": 57,
    "tarih": "2026-12-29"
   }
  ]
