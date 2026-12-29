@@ -185,6 +185,7 @@ class AmdAdlari(unittest.TestCase):
                          ["AMD Ryzen AI 9 HX 370 w/ Radeon 890M", "AMD Ryzen AI 9 HX 370 w/ Radeon 890M Graphics"])
         self.assertEqual(A("AMD FX-8350"), ["AMD FX-8350 Eight-Core Processor"])
         self.assertEqual(A("AMD A8-7600"), ["AMD A8-7600 Radeon R7, 10 Compute Cores 4C+6G"])
+        self.assertEqual(A("AMD A8-3870K"), ["AMD A8-3870 APU with Radeon HD Graphics"])     # Windows "K" yazmıyor
         for ad in ("AMD Ryzen 5 5600", "AMD Ryzen 7 7840HX", "AMD Ryzen 99 9999U", "Intel Core i5-9500"):
             self.assertEqual(A(ad), [])
 
@@ -201,12 +202,27 @@ class AmdAdlari(unittest.TestCase):
                           "AMD FX-8300 Eight-Core Processor": "AMD FX-8300",
                           "AMD A10-5800K APU with Radeon HD Graphics": "AMD A10-5800K"})
 
+    @staticmethod
+    def elle_eksik(cpular, yeni):
+        """Windows adı eksik işlemcilerden parça isteğiyle (otomatik) eklenmemiş olanlar"""
+        oto = {p["ad"] for p in yeni if p.get("katalog")}
+        return [ad for ad in PI.windows_adi_eksik(cpular) if ad not in oto]
+
     def test_ekli_ad_bildiren_her_islemcinin_adi_var(self):
-        """Ekli ad bildiren ailelerden listeye giren işlemcinin adı tabloda olmalı; yoksa uygulama onu tanımaz"""
-        aile = re.compile(r"Ryzen AI |Ryzen \d (7\d4\d(U|HS?)|8[5-9]\d\dG|8\d4\d(U|HS?)|2\d\d|[12]\d00X?)$|AMD (FX|A\d+)-|Athlon X4")
-        eksik = [c["ad"] for c in self.parcalar["cpu"] if aile.search(c["ad"]) and not G.parca_uret.amd_adlari(c["ad"])]
-        self.assertEqual(eksik, [])
-        self.assertGreater(sum(1 for c in self.parcalar["cpu"] if aile.search(c["ad"])), 50)
+        """Ekli ad bildiren ailelerden listeye giren işlemcinin adı tabloda olmalı; yoksa uygulama onu tanımaz. Parça
+        isteğiyle otomatik eklenen testi kırmızı yapmaz: data/rapor/parca_istegi.json "windows_adi_eksik"te listelenir."""
+        self.assertEqual(self.elle_eksik(self.parcalar["cpu"], oku("data", "yeni_parcalar.json")["cpu"]), [])
+        self.assertGreater(sum(1 for c in self.parcalar["cpu"] if PI.EKLI_AD.search(c["ad"])), 50)
+
+    def test_yalniz_otomatik_eklenenin_eksik_adi_hos_gorulur(self):
+        adlar = ["AMD A8-9999K", "AMD FX-9999", "AMD Athlon X4 999", "AMD Ryzen AI 9 999", "AMD Ryzen 5 7949HS"]
+        tanidik = ["AMD FX-8350", "AMD Ryzen 5 5600", "Intel Core i5-9500"]     # adı tabloda ya da ek bildirmiyor
+        cpular = [cpu(a) for a in (*adlar, *tanidik)]
+        self.assertEqual(PI.windows_adi_eksik(cpular), adlar)
+        self.assertEqual(self.elle_eksik(cpular, []), adlar)
+        elle = [{"ad": a} for a in adlar]                                       # yeni_parcalar.json'a elle yazılan
+        self.assertEqual(self.elle_eksik(cpular, elle), adlar)
+        self.assertEqual(self.elle_eksik(cpular, [{**elle[0], "katalog": True}, *elle[1:]]), adlar[1:])
 
     def test_kendiliginden_eklenebilen_ryzenin_adi_var(self):
         """Aynı kural katalogda: istenince listeye girecek Ryzen'in ekli adı da şimdiden tabloda olmalı"""
@@ -547,6 +563,32 @@ class Akis(unittest.TestCase):
         # Dosya elle düzenlenebilir kalsın: her parça tek satırda
         self.assertIn(b'\n  {"ad": "GT 420", ', icerik(self.yol("data", "yeni_parcalar.json")))
         self.assertEqual({(s["sade"], s["sonuc"]) for s in self.gonderilen[0]}, {("gt420", "eklendi"), ("3020e", "eklendi")})
+
+    def test_windows_adi_bilinmeyen_otomatik_islemci_listelenir(self):
+        """Eksik ad işi durdurmaz: raporda ve günlük özette görünür, adı tabloya yazılınca kendiliğinden düşer"""
+        k = G.oku(self.yol("data", "parca_katalogu.json"), {})
+        k["cpu"].append(katalog_kaydi(cpu("AMD A8-9999K", 14)))
+        PI.katalog_yaz(k, self.yol("data", "parca_katalogu.json"))
+        y = G.oku(self.yol("data", "yeni_parcalar.json"), {})
+        y["cpu"].append(cpu("AMD FX-9999"))                          # elle eklenen: burada değil, testte yakalanır
+        G.yaz(self.yol("data", "yeni_parcalar.json"), y)
+
+        def rapor():
+            return G.oku(self.yol("data", "rapor", "parca_istegi.json"), {})["windows_adi_eksik"]
+
+        satir = "- Windows adı eksik (data/amd_adlari.json'a eklenmeli): AMD A8-9999K"
+        kod, cikti = self.calistir([self.satir("cpu", "AMD A8-9999K"), self.satir("cpu", "AMD 3020e")])
+        self.assertEqual((kod, rapor()), (0, ["AMD A8-9999K"]))
+        self.assertIn(satir, cikti)
+        os.remove(self.yol("ozet.md"))
+        _, cikti = self.calistir([], "2026-12-27")                    # eklemesiz günde de unutulmaz
+        self.assertEqual(rapor(), ["AMD A8-9999K"])
+        self.assertIn(satir, cikti)
+        os.remove(self.yol("ozet.md"))
+        with mock.patch.dict(G.parca_uret.AMD_ADLARI, {"AMD A8-9999K": ["AMD A8-9999 APU with Radeon HD Graphics"]}):
+            _, cikti = self.calistir([], "2026-12-28")
+        self.assertEqual(rapor(), [])
+        self.assertNotIn("Windows adı eksik", cikti)
 
     def test_dahili_grafik_eklenir(self):
         self.calistir([self.satir("gpu", "Intel HD Graphics 630")])

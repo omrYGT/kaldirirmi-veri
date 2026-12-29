@@ -11,6 +11,8 @@ istekleriyle aynı iş akışında, ayrı adımda çalışır (.github/workflows
      alır, yayin/ yeniden üretilir. Yeni ayrı ekran kartı YouTube FPS okuyucusunun öncelikli listesine de girer.
   4. Kesin eşleşme yoksa harf farkına bakılır (Eslestirici.yakin). Tek model en yakınsa o parça sayılır.
   5. Kalanlar ve kataloğun "onay" bekleyen parçaları otomatik seçilmez: istek onay kuyruğunda kalır.
+  6. Otomatik eklenen AMD işlemcinin Windows'ta görünen adı data/amd_adlari.json'da yoksa uygulama onu bilgisayarda
+     tanıyamayabilir: her çalıştırmada raporda ("windows_adi_eksik") ve özette listelenir. Ad uydurulmaz, elle eklenir.
 
 GİZLİLİK: depo ve Actions kayıtları herkese açık. Kullanıcının yazdığı metin, sadeleştirilmiş hali ve cihaz kimliği
 hiçbir dosyaya ya da çıktıya YAZILMAZ; yalnız bizim listemizdeki / kataloğumuzdaki adlar ve sayılar yazılır. Kuyruk
@@ -28,6 +30,8 @@ import gunluk as G  # noqa: E402
 EN_FAZLA_EKLEME = 10   # bir çalıştırmada listeye eklenen parça; kalanlar sonraki çalıştırmada
 ISTEK_GUN = 30         # sunucudan okunan istek penceresi (gün)
 TURLER = ("gpu", "cpu")
+# Windows'ta adına uygulamanın atamadığı bir ek ("w/ Radeon 780M Graphics", "Eight-Core Processor") yazılan AMD aileleri
+EKLI_AD = re.compile(r"Ryzen AI |Ryzen \d (7\d4\d(U|HS?)|8[5-9]\d\dG|8\d4\d(U|HS?)|2\d\d|[12]\d00X?)$|AMD (FX|A\d+)-|Athlon X4")
 
 # --- Sadeleştirme: sunucudaki public.parca_sade ile AYNI kurallar, aynı sırayla (ortak örnekler:
 # sunucu/parca_sade_ornek.json). Biri değişirse öteki de değişmeli.
@@ -258,6 +262,11 @@ def gecici_fk(puan, kartlar):
     return round(min(max(1.0, alt / puan ** us), ust / puan ** us), 3)
 
 
+def windows_adi_eksik(cpular):
+    """Ekli ad bildiren ailelerden, Windows adı data/amd_adlari.json'da olmayan işlemciler: [ad]"""
+    return [c["ad"] for c in cpular if EKLI_AD.search(c["ad"]) and not G.parca_uret.amd_adlari(c["ad"])]
+
+
 def listeye_tasi(tur, parca, katalog, parcalar, bugun):
     """Katalog kaydını data/yeni_parcalar.json'a (listeye) taşır. YouTube FPS işi yeni ekran kartını oradan görüp
     data/youtube/oncelikli_kartlar.json'a kendisi ekler: iki iş aynı dosyayı yazıp push'ta çakışmasın."""
@@ -296,7 +305,8 @@ def _gecerli(satir):
 
 
 def istekleri_isle(satirlar, bugun):
-    """Dönüş: {"istek", "eklenen": [ad], "kuyrukta": sayı, "nedenler": {neden: sayı}, "surum": yeni sürüm ya da None}"""
+    """Dönüş: {"istek", "eklenen": [ad], "kuyrukta": sayı, "nedenler": {neden: sayı}, "surum": yeni sürüm ya da None,
+    "adsiz": Windows adı eksik otomatik işlemciler}"""
     parcalar = G.oku(os.path.join(G.YAYIN, "parcalar.json"), {"gpu": [], "cpu": [], "eskiAdlar": {}})
     katalog = G.oku(os.path.join(G.DATA, "parca_katalogu.json"), {"gpu": [], "cpu": []})
     kayitli = G.oku(os.path.join(G.DATA, "yeni_parcalar.json"), {"gpu": [], "cpu": []})
@@ -331,19 +341,23 @@ def istekleri_isle(satirlar, bugun):
         G.oyun_listesini_yaz(kalibrasyon_sonra=True)
         yeni = G.oku(os.path.join(G.YAYIN, "surum.json"), {}).get("surum")
         surum = yeni if yeni != onceki else None
+    otomatik = [p for p in G.oku(os.path.join(G.DATA, "yeni_parcalar.json"), {}).get("cpu", []) if p.get("katalog")]
+    adsiz = windows_adi_eksik(otomatik)      # elle eklenenin eksik adını test yakalar (arac/test_parca_istegi.py)
     ryol = os.path.join(G.DATA, "rapor", "parca_istegi.json")
     tum = G.oku(ryol, {}).get("eklenen", []) + [{"tur": t, "ad": a, "puan": p["puan"], "tarih": bugun}
                                                for (t, a), p in eklenen.items()]
     _yaz_degistiyse(ryol, {
         "aciklama": "Parça istekleri (arac/parca_istegi.py). arama_bulamadi: parça listede olduğu halde istenmiş (son 30"
-                    " gün, kişi sayısı). Yalnız bizim parça adlarımız ve sayılar; kullanıcı metni yazılmaz.",
+                    " gün, kişi sayısı). windows_adi_eksik: otomatik eklenen, Windows'ta görünen adı data/amd_adlari.json'a"
+                    " yazılması gereken işlemciler. Yalnız bizim parça adlarımız ve sayılar; kullanıcı metni yazılmaz.",
         "arama_bulamadi": [{"tur": t, "ad": a, "kisi": n}
                            for (t, a), n in sorted(bulunamayan.items(), key=lambda x: (-x[1], x[0]))],
-        "kuyrukta": kuyrukta, "eklenen": tum})
+        "windows_adi_eksik": adsiz, "kuyrukta": kuyrukta, "eklenen": tum})
     if sonuclar:
         G._supabase_cagir("parca_sonuc_yaz", {"p_sonuclar": sonuclar})
     return {"istek": len(istekler), "eklenen": [f"{a} ({p['puan']:g} puan)" for (_, a), p in eklenen.items()],
-            "arama": sum(bulunamayan.values()), "kuyrukta": kuyrukta, "nedenler": nedenler, "surum": surum}
+            "arama": sum(bulunamayan.values()), "kuyrukta": kuyrukta, "nedenler": nedenler, "surum": surum,
+            "adsiz": adsiz}
 
 
 def main(bugun=None):
@@ -363,6 +377,7 @@ def main(bugun=None):
             f"- Listede olduğu halde istenen: {s['arama']} kişi (parçalar: data/rapor/parca_istegi.json)",
             f"- Onay kuyruğunda: {s['kuyrukta']} (adlar yalnız Supabase'de: sunucu/parca_onay_kuyrugu.sql)",
             *(f"  - {KUYRUK_NEDENLERI[n]}: {k}" for n, k in s["nedenler"].items() if k),
+            *([f"- Windows adı eksik (data/amd_adlari.json'a eklenmeli): {', '.join(s['adsiz'])}"] if s["adsiz"] else []),
             f"- Yeni liste sürümü: {s['surum'] or 'değişmedi'}"]
     print("\n".join(ozet))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
