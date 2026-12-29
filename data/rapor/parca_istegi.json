@@ -888,6 +888,12 @@
    "ad": "Intel Celeron N4500",
    "puan": 16,
    "tarih": "2026-12-28"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core Ultra 9 386H",
+   "puan": 119,
+   "tarih": "2026-12-29"
   }
  ]
 }
