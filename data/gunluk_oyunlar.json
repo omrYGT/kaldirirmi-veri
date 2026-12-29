@@ -14322,5 +14322,109 @@
   "pop": 13.244,
   "eklenme": "2026-12-29",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1053710,
+  "ad": "The Red Lantern",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "8 Dec, 2021",
+  "yakinda": false,
+  "inceleme": 983,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1053710/header.jpg?t=1782202640",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7+ (64 bit)\nProcessor: Dual Core 2.5 GHz\nMemory: 4 GB RAM\nGraphics: Nvidia 9600GT or equivalent / 1 GB VRAM\nDirectX: Version 10\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7+ (64 bit)",
+     "islemci": "Dual Core 2.5 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia 9600GT or equivalent / 1 GB VRAM",
+     "directx": "Version 10",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Microsoft® Windows® 7 SP1\nMemory: 4 GB RAM",
+    "alanlar": {
+     "isletim_sistemi": "Microsoft® Windows® 7 SP1",
+     "ram": "4 GB RAM"
+    }
+   }
+  },
+  "pop": 10.377,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 6920,
+  "ad": "Deus Ex: Invisible War",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "29 Mar, 2007",
+  "yakinda": false,
+  "inceleme": 2226,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6920/header.jpg?t=1762984154",
+  "gereksinim": {
+   "minimum": {
+    "ham": "MINIMUM:\nPentium IV, 1.3GHz (Or AMD Athlon XP equivalent) processor\n100% DirectX 9 32MB 3D Accelerated video card with Pixel Shader v1.1 Capability\n256 MB System RAM\n100% DirectX 9 Compatible Sound Card\n2GB free uncompressed hard drive space (additional space may be necessary for saved games)",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "RECOMMENDED:\nPentium IV, 1.5 Ghz (or AMD Athlon XPequivalent) or greater processor\n512 MB System RAM\n100% DirectX 9 128MB 3D Graphics Card\n2GB of Hard Drive Space\nSupported Video Chipsets:\nnVidia GeForce 3Ti/4Ti/FX\nATI Radeon 8500/9xxx or higher.",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.441,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 258180,
+  "ad": "Deus Ex: The Fall",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "cikis_tarihi": "17 Mar, 2014",
+  "yakinda": false,
+  "inceleme": 3799,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/258180/header.jpg?t=1729010458",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP SP2\nProcessor: 2GHz dual core\nMemory: 2 GB RAM\nGraphics: DirectX 9.0c compatible graphics card\nDirectX: Version 9.0c\nStorage: 4 GB available space\nSound Card: Integrated audio interface",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP SP2",
+     "islemci": "2GHz dual core",
+     "ram": "2 GB RAM",
+     "ekran_karti": "DirectX 9.0c compatible graphics card",
+     "directx": "Version 9.0c",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7 SP 1\nProcessor: Quad Core 2.66GHz CPU Intel or AMD\nMemory: 4 GB RAM\nGraphics: GeForce 500 Series or Radeon 7000 Series, 1 GB Graphics memory\nDirectX: Version 9.0c\nStorage: 4 GB available space\nSound Card: Integrated audio interface",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 SP 1",
+     "islemci": "Quad Core 2.66GHz CPU Intel or AMD",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce 500 Series or Radeon 7000 Series, 1 GB Graphics memory",
+     "directx": "Version 9.0c",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 12.137,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
  }
 ]
