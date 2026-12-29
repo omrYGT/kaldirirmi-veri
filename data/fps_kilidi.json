@@ -42,7 +42,11 @@
   "45760": 60,
   "245170": 60,
   "71250": 60,
-  "271590": 188
+  "271590": 188,
+  "646910": 60,
+  "960990": 60,
+  "460790": 60,
+  "2161700": 120
  },
  "haric": [
   "739630",
@@ -103,7 +107,11 @@
   "45760": "Ultra Street Fighter IV (PCGW Super Street Fighter IV: Arcade Edition: 'Locked to 60 FPS')",
   "245170": "Skullgirls 2nd Encore (PCGW 120 fps=false: 'Frame rate is capped at 60 FPS')",
   "71250": "Sonic Adventure DX (PCGW: 'Gameplay is capped at 60 FPS')",
-  "271590": "Grand Theft Auto V Legacy (188 FPS motor sınırı: ölçümlerimizde RTX 3070, RX 6700 XT, RTX 4060, 4070, 4080 hepsi 183-188'de duruyor; yalnız üçüncü taraf modla kalkıyor)"
+  "271590": "Grand Theft Auto V Legacy (188 FPS motor sınırı: ölçümlerimizde RTX 3070, RX 6700 XT, RTX 4060, 4070, 4080 hepsi 183-188'de duruyor; yalnız üçüncü taraf modla kalkıyor)",
+  "646910": "The Crew 2 (ayarlarda 30 ya da 60 FPS, açılamıyor)",
+  "960990": "Beyond: Two Souls (ayarlarda 30 ya da 60 FPS; yalnız yama aracıyla açılıyor)",
+  "460790": "Bayonetta (60 FPS motor kilidi; yalnız mod ile açılıyor)",
+  "2161700": "Persona 3 Reload (ayarlarda en çok 120 FPS; yalnız mod ile açılıyor)"
  },
  "haric_notlar": {
   "-5": "Genshin Impact: PCGW 120 fps = hackable (oyun içi 30/45/60, açma yöntemi var)",
