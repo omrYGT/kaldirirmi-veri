@@ -65,6 +65,10 @@ NV_LAPTOP = [  # (ad, puan, vram, tipik watt)
  ("940MX", 5, 2, 20), ("940M", 4.5, 2, 30), ("930MX", 4, 2, 20), ("930M", 3.5, 2, 30), ("920MX", 3, 2, 20),
  ("920M", 3, 2, 30), ("840M", 3.5, 2, 30), ("GT 750M", 4, 2, 45), ("GT 740M", 3, 2, 35),
 ]
+# Listedeki watt'ın üstü FPS kazandırmayan laptop kartları: parcalar.json'da isteğe bağlı "wattTavan" = "watt" (uygulama
+# 0.12.2+). Notebookcheck, tek laptopta RTX 4050 Laptop, Cyberpunk: 80 W 63, 100 W 65, 115 W 65 FPS. 4080 / 4090 Laptop, 50
+# serisi ve öteki kartlar girmez.
+WATT_TAVANLI = ("RTX 4050 Laptop", "RTX 4060 Laptop", "RTX 4070 Laptop")
 AMD_MASAUSTU = [
  ("RX 9070 XT", 300, 16), ("RX 9070", 270, 16), ("RX 9070 GRE", 230, 12), ("RX 9060 XT 16GB", 160, 16),
  ("RX 9060 XT 8GB", 155, 8), ("RX 9060", 135, 8),
@@ -250,7 +254,11 @@ def gpular():
         out.append({"ad": ad, "marka": "Intel", "puan": p, "vram": v, "laptop": True, "watt": w})
     for ad, p, m in DAHILI:
         out.append({"ad": ad, "marka": m, "puan": p, "vram": 0, "laptop": False, "dahili": True})
-    return _yenileri_ekle(out, yeni_parcalar().get("gpu", []), True)
+    out = _yenileri_ekle(out, yeni_parcalar().get("gpu", []), True)
+    for g in out:
+        if g["ad"] in WATT_TAVANLI:
+            g["wattTavan"] = g["watt"]
+    return out
 
 
 # =====================================================================  İŞLEMCİLER

@@ -17,6 +17,8 @@ Karma model (uygulama 0.12.0+, isteğe bağlı; motor/karma_model.py): oyunlar.j
 k yerine karma.k ve oyuna özel ayar çarpanları kullanılır, kc yine "kalibrasyon"dan gelir. parcalar.json "fk" (kart
 düzeltmesi) yalnız ekran kartı tarafını çarpar: karma varsa ya da oyunun hiçbir katsayısı (k, kc, ek) yoksa.
 Site bu alanları ancak uygulama yayındayken kullanır (site/uret.py karma_acik).
+
+Laptop watt sınırı (uygulama 0.12.2+, isteğe bağlı): parcalar.json "wattTavan" (watt_siniri). Site 0.12.2 yayınlanınca okur.
 """
 import math
 import re
@@ -39,11 +41,18 @@ def _vram_eki(coz):
     return 0.5 if coz == 1440 else 0.0
 
 
+def watt_siniri(gpu, watt):
+    """Hesapta sayılan watt: kartın isteğe bağlı "wattTavan"ı (pozitif tam sayı) girilenden küçükse o, değilse girilen"""
+    tavan = gpu.get("wattTavan")
+    return min(watt, tavan) if type(tavan) is int and tavan > 0 else watt
+
+
 def pc_olustur(gpu, cpu, ram=16, watt=None):
-    """gpu/cpu: parcalar.json kayıtları. Laptop kartında watt verilirse puan (watt/kart watt)^0.33 ile ölçeklenir."""
+    """gpu/cpu: parcalar.json kayıtları. Laptop kartında watt verilirse puan (watt/kart watt)^0.33 ile ölçeklenir; kartta
+    "wattTavan" varsa üstü sayılmaz (uygulama 0.12.2+, Parca.wattTavan)."""
     puan = gpu["puan"]
     if gpu.get("laptop") and watt and gpu.get("watt"):
-        puan = puan * (watt / gpu["watt"]) ** 0.33
+        puan = puan * (watt_siniri(gpu, watt) / gpu["watt"]) ** 0.33
     fk = gpu.get("fk")   # kart düzeltmesi (uygulama Parca.fk): 0,7-1,4 arası sayı, yoksa ya da bozuksa 1; puana girmez
     return {"gpu": puan, "cpu": cpu["puan"], "ram": float(ram), "vram": float(gpu.get("vram") or 0),
             "fk": float(fk) if _sayi(fk) and 0.7 <= fk <= 1.4 else 1.0}

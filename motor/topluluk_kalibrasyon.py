@@ -152,7 +152,9 @@ K_IKISI, K_ONER, K_MIN, BILGISIZ_GPU, US, MAKS_ORAN = 46.0, 59.0, 31.0, 4, 0.9, 
 def pc_olustur(gpu, cpu, ram, watt):
     g_puan = gpu["puan"]
     if gpu.get("laptop") and watt and gpu.get("watt"):
-        g_puan = gpu["puan"] * (watt / gpu["watt"]) ** 0.33
+        tavan = gpu.get("wattTavan")            # bu watt'ın üstü FPS kazandırmaz (uygulama 0.12.2+, Pc.gpuPuan)
+        w = min(watt, tavan) if type(tavan) is int and tavan > 0 else watt
+        g_puan = gpu["puan"] * (w / gpu["watt"]) ** 0.33
     return {"g": g_puan, "c": cpu["puan"], "r": float(ram), "v": gpu.get("vram", 0) or 0}
 
 

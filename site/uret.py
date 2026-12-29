@@ -530,7 +530,7 @@ def karma_acik(uygulama):
 def yayin_verisi(klasor=os.path.join(KOK, "yayin")):
     """(oyunlar, parcalar). Karma'yı okuyan uygulama iki mağazada da yayında değilse "karma" ve "fk" atılır, 0.12.2
     yayında değilse satırlar eski işlemci tavanı kuralıyla işaretlenir (F.tavan_kurali): site o güne kadar yayındaki
-    motorun sayılarını gösterir; uygulama.json güncellenince kendiliğinden geçer."""
+    motorun sayılarını gösterir; uygulama.json güncellenince kendiliğinden geçer. "wattTavan" da 0.12.2'yle okunur."""
     def oku(ad):
         with open(os.path.join(klasor, ad), encoding="utf-8") as f:
             return json.load(f)
@@ -543,7 +543,11 @@ def yayin_verisi(klasor=os.path.join(KOK, "yayin")):
         for kayitlar, alan in ((oyunlar, "karma"), (parcalar["gpu"], "fk")):
             for x in kayitlar:
                 x.pop(alan, None)
-    return F.tavan_kurali(oyunlar, magazada(uygulama, F.TAVAN_SURUMU)), parcalar
+    acik = magazada(uygulama, F.TAVAN_SURUMU)
+    if not acik:
+        for g in parcalar["gpu"]:
+            g.pop("wattTavan", None)
+    return F.tavan_kurali(oyunlar, acik), parcalar
 
 
 class Site:
