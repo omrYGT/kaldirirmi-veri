@@ -304,11 +304,11 @@
   "youtube": 1
  },
  "1174180": {
-  "cihaz": 180,
-  "grup": 60,
-  "k": 0.681,
+  "cihaz": 177,
+  "grup": 59,
+  "k": 0.684,
   "kullanici": 0,
-  "youtube": 60
+  "youtube": 59
  },
  "1178830": {
   "cihaz": 6,
@@ -2048,11 +2048,11 @@
   "youtube": 4
  },
  "548430": {
-  "cihaz": 12,
-  "grup": 4,
-  "k": 1.521,
+  "cihaz": 9,
+  "grup": 3,
+  "k": 1.43,
   "kullanici": 0,
-  "youtube": 4
+  "youtube": 3
  },
  "550": {
   "cihaz": 3,
