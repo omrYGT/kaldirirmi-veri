@@ -48,7 +48,7 @@ class Temizle(unittest.TestCase):
         fonksiyonlar = {
             "olcekleme": olcekleme_eslestir.normal, "pcgw": pcgw._normal_ad,
             "pcgw_baslik": lambda a: re.sub(r"\s+", " ", pcgw._sayfa_basligi(a)),   # MediaWiki boşlukları teke indirir
-            "youtube": youtube_fps.normal, "youtube_sorgu": youtube_fps.arama_sorgusu, "gunluk": gunluk._sadele}
+            "youtube": youtube_fps.normal, "youtube_sorgu": youtube_fps.arama_sorgusu, "gunluk": gunluk.oyun_adi.anahtar}
         adlar = [a for a in _ham_adlar() if gorunen_ad.temizle(a) != a]
         self.assertGreater(len(adlar), 100)
         for ad_, f in fonksiyonlar.items():

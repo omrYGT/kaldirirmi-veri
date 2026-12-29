@@ -12,6 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gunluk as G  # noqa: E402
+from oyun_adi import Dizin, ozet  # noqa: E402
 
 # Steam'in "grid" araması (2026-12-05, cc=TR) gerçek yanıtı
 GRID_ARAMA = [
@@ -91,27 +92,39 @@ class SteamEslestir(unittest.TestCase):
 
 
 class ListedeBenzeri(unittest.TestCase):
-    ADLAR = {G._artikelsiz(G._sadele(a)): i for i, a in [
-        (244210, "Assetto Corsa"), (805550, "Assetto Corsa Competizione"), (2669320, "Call of Duty: Black Ops 6"),
-        (2195250, "EA SPORTS FC 25"), (292030, "The Witcher 3: Wild Hunt"), (271590, "Grand Theft Auto V"),
-    ]}
+    """Depodaki gerçek liste ve takma adlarla (kuralın kendisi motor/test_oyun_adi.py'de)"""
 
-    def test_yazim_hatasi_listede(self):
-        b = lambda m: G.listede_benzeri(m, self.ADLAR)  # noqa: E731
-        self.assertEqual(b("asetto corsa"), 244210)
-        self.assertEqual(b("Assetto Corsa"), 244210)
-        self.assertEqual(b("assetto corsa competizone"), 805550)
-        self.assertEqual(b("witcher 3: wild hunt"), 292030)  # baştaki "the" olmadan
-        self.assertEqual(b("call of duty black ops6"), 2669320)
+    @classmethod
+    def setUpClass(cls):
+        cls.adlar = G.liste_adlari()
+        cls.dizin = Dizin(cls.adlar)
+
+    def test_listedeki_oyunlar_bulunur(self):
+        for metin, appid in {
+            "asetto corsa": 244210, "assetto corsa competizone": 805550, "witcher 3: wild hunt": 292030,
+            "call of duty black ops6": 2933620, "cod black ops cold war": 1985810, "cod modern warfare": 2000950,
+            "cod warzone": 1938090, "gta vice city": 1546990, "gta san andres": 1547000, "cs 1.6": 10, "cs16": 10,
+            "flight 2024": 2537590, "the last of us part 1": 1888930, "resident evil 4 remake": 2050650,
+            "resident evil 4 (2005)": 254700, "call of duty: modern warfare (2019)": 2000950, "aseta korsa": 244210,
+            "call of dury": 1938090, "assassin vallhala": 2208920, "way of hunter 2": 2543830, "combat maste": 2281730,
+            "trakmania": 2225070,
+        }.items():
+            self.assertEqual(self.dizin.bul(metin), appid, metin)
+
+    def test_steam_disi_oyunlar_da_sayilir(self):
+        elle = {g["ad"]: g["appid"] for g in G.oku(os.path.join(G.DATA, "elle_oyunlar.json"), [])}
+        for ad, appid in elle.items():
+            self.assertEqual(self.dizin.bul(ad), appid, ad)
+        self.assertEqual(self.dizin.bul("volarant"), elle["VALORANT"])
 
     def test_farkli_oyunlar_baglanmaz(self):
-        b = lambda m: G.listede_benzeri(m, self.ADLAR)  # noqa: E731
-        self.assertIsNone(b("call of duty black ops 7"))  # sayı farklı
-        self.assertIsNone(b("ea sports fc 26"))
-        self.assertIsNone(b("assetto corsa evo"))  # ayrı oyun, benzerlik %90'ın altında
-        self.assertIsNone(b("gta 6"))
-        self.assertIsNone(b("grid"))
-        self.assertIsNone(b(""))
+        for metin in ("gta 6", "gta vi", "fifa 23", "halfh", "asett", "eldens zer", "alan wake remastered", "grid", ""):
+            self.assertIsNone(self.dizin.bul(metin), metin)
+
+    def test_listede_gosterilmeyen_oyun_sayilmaz(self):
+        yayinda = {o["id"] for o in G.oku(os.path.join(G.YAYIN, "oyunlar.json"), [])}
+        self.assertLessEqual(yayinda, set(G._listedeki_oyunlar()))      # uygulamada görünen her oyun sayılır
+        self.assertNotIn(241930, self.adlar.values())                  # türü boş: verisi var, uygulamada yok
 
 
 class IstenenOyunlar(unittest.TestCase):
@@ -121,10 +134,11 @@ class IstenenOyunlar(unittest.TestCase):
         self.k = tempfile.TemporaryDirectory()
         d = os.path.join(self.k.name, "data")
         os.makedirs(d)
-        G.yaz(os.path.join(d, "oyunlar.json"), [{"appid": 244210, "ad": "Assetto Corsa"}])
+        G.yaz(os.path.join(d, "oyunlar.json"), [{"appid": 244210, "ad": "Assetto Corsa", "turler": ["Racing"]}])
         G.yaz(os.path.join(d, "oyun_istekleri.json"),
               {"cozulen": {}, "bulunamayan": {"asetto corsa": "2026-12-05", "gta 6": "2026-12-04"}})
-        self.yama = mock.patch.multiple(G, DATA=d, GUNLUK=os.path.join(d, "gunluk_oyunlar.json"),
+        self.yama = mock.patch.multiple(G, DATA=d, YAYIN=os.path.join(self.k.name, "yayin"),
+                                        ATLANAN=os.path.join(d, "gunluk_atlanan.json"), GUNLUK=os.path.join(d, "gunluk_oyunlar.json"),
                                         ISTEKLER=os.path.join(d, "oyun_istekleri.json"),
                                         YOUTUBE_ISTEKLER=os.path.join(d, "youtube", "oyun_istekleri.json"))
         self.yama.start()
@@ -155,10 +169,10 @@ class IstenenOyunlar(unittest.TestCase):
     def test_yazim_hatali_istek_zaten_var_olarak_kapanir_ve_engeli_kalkar(self):
         bulunan, aranan = self.calistir(["asetto corsa", "gta 6", "grid"], {"grid": GRID_ARAMA})
         kayit = G.oku(G.ISTEKLER, {})
-        self.assertEqual(kayit["zaten_var"], {"asetto corsa": 244210})
-        self.assertNotIn("asetto corsa", kayit["bulunamayan"])  # 7 günlük engel kalktı
-        self.assertEqual(kayit["bulunamayan"], {"gta 6": "2026-12-04"})  # süresi dolmayan bekler
-        self.assertEqual(kayit["cozulen"], {"grid": 1307710})  # Power Rangers değil
+        self.assertEqual(kayit["zaten_var"], {ozet("asetto corsa"): 244210})
+        self.assertNotIn(ozet("asetto corsa"), kayit["bulunamayan"])  # 7 günlük engel kalktı
+        self.assertEqual(kayit["bulunamayan"], {ozet("gta 6"): "2026-12-04"})  # süresi dolmayan bekler
+        self.assertEqual(kayit["cozulen"], {ozet("grid"): 1307710})  # Power Rangers değil
         self.assertEqual(bulunan, [1307710])
         self.assertEqual(len(aranan), 1)  # sadece "grid" Steam'de arandı
         self.assertEqual(G.ISTEK_RAPORU["zaten_var"], 1)
@@ -173,7 +187,7 @@ class IstenenOyunlar(unittest.TestCase):
         bulunan, aranan = self.calistir(["steam:1091500", "STEAM:730", "steam:abc", "steam:1 2"], {})
         self.assertEqual(bulunan, [1091500, 730])
         self.assertEqual(len(aranan), 2)  # geçersiz olanlar ad gibi aranır (bulunamaz)
-        self.assertNotIn("steam:1091500", G.oku(G.ISTEKLER, {}).get("cozulen", {}))
+        self.assertEqual(G.oku(G.ISTEKLER, {})["cozulen"], {})
 
     def test_youtube_istekleri_ayni_akistan_gecer(self):
         """YouTube FPS'in "oyun listede yok" videolarından açtığı istekler: uygulama isteklerinden sonra aranır,
@@ -185,10 +199,10 @@ class IstenenOyunlar(unittest.TestCase):
         terimler = [u.split("term=")[1].split("&")[0] for u in aranan]
         self.assertEqual(terimler, ["hades", "bilinmeyen%20oyun%20xyz", "grid"], "önce uygulama istekleri")
         kayit = G.oku(G.ISTEKLER, {})
-        self.assertEqual(kayit["cozulen"], {"grid": 1307710})
-        self.assertEqual(kayit["zaten_var"], {"asetto corsa": 244210})
-        self.assertEqual(kayit["bulunamayan"]["bilinmeyen oyun xyz"], "2026-12-05")
-        self.assertNotIn("eski oyun", str(kayit))
+        self.assertEqual(kayit["cozulen"], {ozet("grid"): 1307710})
+        self.assertEqual(kayit["zaten_var"], {ozet("asetto corsa"): 244210})
+        self.assertEqual(kayit["bulunamayan"][ozet("bilinmeyen oyun xyz")], "2026-12-05")
+        self.assertNotIn(ozet("eski oyun"), str(kayit))
         self.assertEqual(bulunan, [1307710])
         self.assertEqual((G.ISTEK_RAPORU["istek"], G.ISTEK_RAPORU["youtube"]), (1, 3))
 
@@ -199,11 +213,11 @@ class IstenenOyunlar(unittest.TestCase):
                 mock.patch.object(G, "adaylar", return_value={}), \
                 mock.patch.object(G, "_supabase_cagir", return_value=[{"metin": "grid"}]), \
                 mock.patch.object(G.S, "indir", return_value={"items": ogeler(GRID_ARAMA)}), \
-                mock.patch.object(G.time, "sleep"), mock.patch.object(G, "ATLANAN", os.path.join(G.DATA, "a.json")):
+                mock.patch.object(G.time, "sleep"):
             G.yeni_oyunlari_topla("2026-12-05")
         ist.assert_called_once()
         esl.assert_called_once()
-        self.assertEqual(G.oku(G.ISTEKLER, {})["cozulen"], {"grid": 1307710})
+        self.assertEqual(G.oku(G.ISTEKLER, {})["cozulen"], {ozet("grid"): 1307710})
 
     # Süre sınırı (hızlı iş): dolunca kalan istekler aranmaz ve sonraki çalıştırmaya kalır
     def test_sure_dolunca_arama_durur(self):
@@ -213,8 +227,8 @@ class IstenenOyunlar(unittest.TestCase):
         self.assertEqual(len(aranan), 1)  # sadece "grid"
         self.assertTrue(G.ISTEK_RAPORU["sure_doldu"])
         kayit = G.oku(G.ISTEKLER, {})
-        self.assertNotIn("hades", kayit["bulunamayan"])  # aranmadı: bir sonraki çalıştırmada aranır
-        self.assertNotIn("celeste", kayit["bulunamayan"])
+        self.assertNotIn(ozet("hades"), kayit["bulunamayan"])  # aranmadı: bir sonraki çalıştırmada aranır
+        self.assertNotIn(ozet("celeste"), kayit["bulunamayan"])
 
     def test_populerlik_onbellekten(self):
         G.steam_ek.yaz({"oyunlar": {"1307710": {"tarih": "2026-12-05", "inceleme": 3012, "mod": []},
@@ -280,12 +294,11 @@ class Populerlik(unittest.TestCase):
 
 class GercekKayit(unittest.TestCase):
     def test_depodaki_kayit_duzeltildi(self):
-        k = G.oku(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "oyun_istekleri.json"), {})
+        k = G.istek_kaydi()     # dosya eski (ad) ya da yeni (özet) biçimde olabilir
         # Eski kuralın yanlış eşleşmesi (Power Rangers: Battle for the Grid, 1110100) silindi; yeni kural
         # "grid"i yeniden çözer: istekle başlayan adaylardan en çok incelemeli GRID Legends (1307710).
-        self.assertNotEqual(k.get("cozulen", {}).get("grid"), 1110100)
-        self.assertIn(k.get("cozulen", {}).get("grid"), (None, 1307710))
-        self.assertNotIn("asetto corsa", k.get("bulunamayan", {}))
+        self.assertIn(k["cozulen"].get(ozet("grid")), (None, 1307710))
+        self.assertNotIn(ozet("asetto corsa"), k["bulunamayan"])
 
 
 if __name__ == "__main__":

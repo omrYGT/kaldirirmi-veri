@@ -116,14 +116,29 @@ def alanlari_ayir(metin):
     return sonuc
 
 
+def oyun_sorgula(appid, deneme=5):
+    """Steam'e oyunu sorar. Dönüş: (durum, ayrıntı); ayrıntı yalnız "tamam"da dolu.
+    "tamam": oyun; "oyun_degil": DLC, demo, müzik, program (kesin); "magazada_yok": ne Türkiye ne ABD mağazasında var;
+    "cevapsiz": Steam cevap vermedi, oyun hakkında bir şey söylemez (yeniden sorulmalı)."""
+    for ulke in ("tr", "us"):       # Türkiye'de satılmayan oyun bir kez de ABD mağazasında sorulur
+        if ulke == "us":
+            time.sleep(BEKLEME_SANIYE)
+        veri = indir(f"https://store.steampowered.com/api/appdetails?appids={appid}&cc={ulke}&l=english", deneme=deneme)
+        kayit = veri.get(str(appid)) if isinstance(veri, dict) else None
+        if not kayit:
+            return "cevapsiz", None
+        if kayit.get("success"):
+            d = kayit["data"]
+            return ("tamam", _ayrinti(appid, d)) if d.get("type") == "game" else ("oyun_degil", None)
+    return "magazada_yok", None
+
+
 def oyun_detayi(appid):
-    url = f"https://store.steampowered.com/api/appdetails?appids={appid}&cc=tr&l=english"
-    veri = indir(url)
-    if not veri or not veri.get(str(appid), {}).get("success"):
-        return None
-    d = veri[str(appid)]["data"]
-    if d.get("type") != "game":
-        return None
+    """Oyunun ayrıntısı; hangi nedenle olursa olsun alınamadıysa None (nedeni gereken yer oyun_sorgula kullanır)."""
+    return oyun_sorgula(appid)[1]
+
+
+def _ayrinti(appid, d):
     gereksinim = d.get("pc_requirements") or {}
     if isinstance(gereksinim, list):  # bazı oyunlarda boş liste geliyor
         gereksinim = {}

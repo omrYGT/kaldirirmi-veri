@@ -14,11 +14,12 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(KOK, "arac"))
 import gunluk as G  # noqa: E402
 import oyun_istegi  # noqa: E402
+from oyun_adi import ozet  # noqa: E402
 
 
 def detay(appid, ad, gereksinim=True):
     ham = "GPU: RTX 3060" if gereksinim else ""
-    return {"appid": appid, "ad": ad, "inceleme": 5,
+    return {"appid": appid, "ad": ad, "inceleme": 5, "turler": ["Action"],
             "gereksinim": {"minimum": {"ham": ham}, "onerilen": {"ham": ""}}}
 
 
@@ -28,8 +29,8 @@ class OyunIstegi(unittest.TestCase):
         k = self.klasor.name
         os.makedirs(os.path.join(k, "data"))
         os.makedirs(os.path.join(k, "yayin"))
-        G.yaz(os.path.join(k, "data", "oyunlar.json"), [{"appid": 100, "ad": "Listede"}])
-        G.yaz(os.path.join(k, "data", "gunluk_atlanan.json"), {"300": "2026-11-01"})
+        G.yaz(os.path.join(k, "data", "oyunlar.json"), [{"appid": 100, "ad": "Listede", "turler": ["Action"]}])
+        G.yaz(os.path.join(k, "data", "gunluk_atlanan.json"), {"300": {"neden": "gereksinim_yok", "tarih": "2026-12-01"}})
         G.yaz(os.path.join(k, "yayin", "surum.json"), {"surum": 2026120100})
         self.yamalar = [
             mock.patch.multiple(G, DATA=os.path.join(k, "data"), YAYIN=os.path.join(k, "yayin"),
@@ -78,7 +79,8 @@ class OyunIstegi(unittest.TestCase):
 
         with mock.patch.object(G, "_supabase_cagir", side_effect=supabase), \
                 mock.patch.object(G.S, "indir", side_effect=indir), \
-                mock.patch.object(G.S, "oyun_detayi", side_effect=lambda a: detaylar.get(a)), \
+                mock.patch.object(G.S, "oyun_sorgula", side_effect=lambda a, **_: (
+                    ("tamam", detaylar[a]) if a in detaylar else ("cevapsiz", None))), \
                 mock.patch.object(G.time, "sleep"):
             return oyun_istegi.calistir("2026-12-05", **k)
 
@@ -90,9 +92,9 @@ class OyunIstegi(unittest.TestCase):
         self.assertEqual(self.uretilen, [])
         self.assertFalse(os.path.exists(G.GUNLUK))
         kayit = G.oku(G.ISTEKLER, {})
-        self.assertEqual(kayit["zaten_var"], {"listede": 100})  # listede olan Steam'de aranmaz
-        self.assertEqual(kayit["cozulen"], {"atlanan": 300})
-        self.assertIn("bulunmayan oyun", kayit["bulunamayan"])
+        self.assertEqual(kayit["zaten_var"], {ozet("listede"): 100})  # listede olan Steam'de aranmaz
+        self.assertEqual(kayit["cozulen"], {ozet("atlanan"): 300})
+        self.assertIn(ozet("bulunmayan oyun"), kayit["bulunamayan"])
 
     def test_istenen_oyun_eklenir_ve_liste_yenilenir(self):
         s = self.calistir(["yeni oyun", "gereksinimsiz"],
@@ -105,8 +107,8 @@ class OyunIstegi(unittest.TestCase):
         gunluk = G.oku(G.GUNLUK, [])
         self.assertEqual([g["appid"] for g in gunluk], [200])
         self.assertEqual((gunluk[0]["kaynak"], gunluk[0]["eklenme"]), ("gunluk", "2026-12-05"))
-        # Gereksinimi olmayan oyun bir daha bakılmasın diye atlananlara yazılır
-        self.assertIn("400", G.oku(G.ATLANAN, {}))
+        # Gereksinimi olmayan oyuna her çalıştırmada bakılmasın diye atlananlara yazılır
+        self.assertEqual(G.oku(G.ATLANAN, {})["400"]["neden"], "gereksinim_yok")
 
         # İkinci çalıştırma: artık bekleyen yok
         self.uretilen.clear()

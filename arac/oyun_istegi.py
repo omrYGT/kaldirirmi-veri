@@ -28,18 +28,21 @@ SURE_SINIRI = 6 * 60   # saniye
 
 
 def bekleyen_istekler(bugun, bitis=None):
-    """Steam'de bulunan ama listede olmayan (ve atlanmamış) istenen oyunların appid'leri, istek sırasıyla."""
+    """Steam'de bulunan ama listede olmayan, bugün bakılacak istenen oyunların appid'leri, istek sırasıyla. Daha önce
+    listeye girememiş olana (çıkmamış, gereksinimi yok) ancak vakti gelince yeniden bakılır (G.yeniden_bakilir)."""
     istenen = G.istenen_oyunlar(bugun, bitis)
     bilinen, atlanan = G.bilinen_oyunlar()
-    return list(dict.fromkeys(int(a) for a in istenen if int(a) not in bilinen and int(a) not in atlanan))
+    return list(dict.fromkeys(int(a) for a in istenen if int(a) not in bilinen
+                              and (int(a) not in atlanan or G.yeniden_bakilir(atlanan[int(a)], bugun))))
 
 
 def calistir(bugun, sure_siniri=SURE_SINIRI):
     """Dönüş: {"bekleyen": [...appid], "eklenen": [...ad], "surum": yeni sürüm ya da None}"""
     bitis = time.monotonic() + sure_siniri
+    G.SONUC.clear()
     bekleyen = bekleyen_istekler(bugun, bitis)
-    print(f"Listede olmayan istenen oyun: {len(bekleyen)}")
-    eklenen = G.oyunlari_ekle({a: "elle" for a in bekleyen}, bugun, bitis) if bekleyen else []
+    print(f"Bugün bakılacak istenen oyun: {len(bekleyen)}")
+    eklenen = G.oyunlari_ekle({a: "elle" for a in bekleyen}, bugun, bitis, tekrar=False) if bekleyen else []
     surum = None
     if eklenen:
         onceki = G.oku(os.path.join(G.YAYIN, "surum.json"), {}).get("surum")
@@ -50,16 +53,20 @@ def calistir(bugun, sure_siniri=SURE_SINIRI):
     return {"bekleyen": bekleyen, "eklenen": eklenen, "surum": surum}
 
 
-def main():
-    bugun = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+def main(bugun=None):
+    bugun = bugun or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     print(f"Oyun istekleri: {bugun}")
-    s = calistir(bugun)
+    try:
+        s = calistir(bugun)
+    except Exception as e:  # noqa: BLE001 - iş kırmızı biter ama istisna metni (istenen ad geçebilir) loga yazılmaz
+        hata = G.hata_yeri(e)
+        print(f"Oyun istekleri işlenemedi: {hata}")
+        raise SystemExit(1) from None
     ozet = [
         f"## Oyun istekleri ({bugun})",
-        f"- İstek (son 30 gün): {G.ISTEK_RAPORU['istek']} + YouTube'dan otomatik: {G.ISTEK_RAPORU['youtube']}, Steam'de eşleşen: {G.ISTEK_RAPORU['eslesen']}, "
-        f"listede zaten olan: {G.ISTEK_RAPORU['zaten_var']}, bu çalıştırmada aranan: {G.ISTEK_RAPORU['aranan']}",
-        f"- Listede olmayan istenen oyun: {len(s['bekleyen'])}",
-        f"- Eklenen: {len(s['eklenen'])}" + (f" ({', '.join(s['eklenen'][:20])})" if s["eklenen"] else ""),
+        f"- Eklenen: {len(s['eklenen'])} " + (f"({', '.join(s['eklenen'][:20])})" if s["eklenen"]
+                                             else f"— {G.eklenmeme_nedeni()}"),
+        *G.istek_satirlari(),
         *G.yetiskin_satirlari(bugun),
         f"- Yeni liste sürümü: {s['surum'] or 'değişmedi'}",
     ]

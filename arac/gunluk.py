@@ -38,23 +38,25 @@ Ne yapar?
      oyun, 30 günde bir yenilenir, popüler oyunlar önce).
 """
 import datetime
-import difflib
 import json
 import math
 import os
 import sys
 import re
 import time
+import traceback
 import urllib.parse
 import urllib.request
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, KOK)
 sys.path.insert(0, os.path.join(KOK, "motor"))
+import gorunen_ad  # noqa: E402
 import haberler  # noqa: E402
 import kapak_duzelt  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 import olcekleme_eslestir  # noqa: E402
+import oyun_adi  # noqa: E402
 import parca_uret  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
@@ -79,6 +81,9 @@ ATLANAN = os.path.join(DATA, "gunluk_atlanan.json")
 
 EN_FAZLA_ISTEK = 80     # bir günde en fazla bu kadar oyunun ayrıntısı çekilir (Steam'i yormamak için)
 RAPOR_GUN = 7           # yetişkin içerik kuralının elediği oyun bu kadar gün raporda yazar
+EN_FAZLA_TEKRAR = 5     # listeye girmemiş eski kayıtlardan çalıştırma başına bu kadarına yeniden bakılır
+EN_FAZLA_CIKMAMIS = 40  # istenmiş ama listeye girememiş (çoğu henüz çıkmamış) oyunlardan çalıştırma başına
+TEKRAR_GUN = 30         # gereksinimi yazılmamış ya da mağazada olmayan oyuna bu kadar günde bir yeniden bakılır
 EN_AZ_INCELEME = 100    # çok satanlarda olmayan yeni bir oyunun listeye girmesi için gereken inceleme sayısı
 BEKLEME = 1.5
 
@@ -123,9 +128,17 @@ ELLE = os.path.join(DATA, "elle_eklenecek.json")
 ISTEKLER = os.path.join(DATA, "oyun_istekleri.json")
 # YouTube FPS işinin "oyun listede yok" videolarından açtığı otomatik istekler: {metin: son görülme günü}
 YOUTUBE_ISTEKLER = os.path.join(DATA, "youtube", "oyun_istekleri.json")
-ISTEK_RAPORU = {"istek": 0, "youtube": 0, "eslesen": 0, "aranan": 0, "zaten_var": 0, "sure_doldu": False}
+# istenen_oyunlar'ın son sonucu. "appidler": istenen Steam oyunları; "bulunamayan", "sinir", "cevapsiz": Steam'de
+# bulunamayan / bu çalıştırmada sıra gelmeyen / Steam cevap vermediği için bakılamayan ad sayısı
+ISTEK_RAPORU = {"okunamadi": False, "istek": 0, "youtube": 0, "eslesen": 0, "aranan": 0, "zaten_var": 0, "yeni_zaten": 0,
+                "bulunamayan": 0, "sinir": 0, "cevapsiz": 0, "sure_doldu": False, "appidler": []}
+SONUC = {}            # oyunlari_ekle'nin son çalıştırmada baktığı oyunlar: {appid: "eklendi" ya da neden}
+EN_FAZLA_ARAMA = 25   # bir çalıştırmada en fazla bu kadar ad Steam'de aranır
+EN_FAZLA_CEVAPSIZ = 3  # Steam üst üste bu kadar cevap vermezse o çalıştırmada zorlanmaz
+SUNUCU_SINIRI = 500   # oyun_istekleri_ozeti en fazla bu kadar satır döndürür
 EN_AZ_KAPSAMA = 0.5   # kısmi eşleşmede istek, oyun adının en az yarısı kadar olmalı
-YAKINLIK = 0.9        # yazım hatası: istek ile listedeki ad arasındaki en düşük benzerlik oranı
+# Steam aramasında çıkan ama oyunun kendisi olmayan kayıtlar (adın sonu)
+OYUN_DEGIL = re.compile(r" (demo|playtest|soundtrack|ost|friends pass|season pass|dedicated server)$")
 
 
 def _supabase_cagir(fonksiyon, govde):
@@ -148,54 +161,52 @@ def _supabase_cagir(fonksiyon, govde):
         return None
 
 
-def _sadele(metin):
-    """Karşılaştırma için: küçük harf, sadece harf ve rakam, tek boşluk ("Hollow Knight™: Silksong" -> "hollow knight silksong")."""
-    m = (metin or "").lower().replace("™", "").replace("®", "")
-    m = re.sub(r"[^\w\s]", " ", m)
-    return re.sub(r"\s+", " ", m).strip()
-
-
-def _artikelsiz(ad):
-    """Baştaki "the" atılır: "the witcher 3 wild hunt" -> "witcher 3 wild hunt" (sadeleştirilmiş adlar için)."""
-    return ad[4:] if ad.startswith("the ") else ad
+def hata_yeri(e):
+    """Log için istisnanın türü ve yeri. İstisnanın metni yazılmaz: kullanıcının yazdığı oyun adı geçebilir."""
+    son = (traceback.extract_tb(e.__traceback__) or [None])[-1]
+    return type(e).__name__ + (f", {os.path.basename(son.filename)}:{son.lineno}" if son else "")
 
 
 def eslesme_asamasi(istek, ad):
-    """Sadeleştirilmiş istek ile Steam'deki sadeleştirilmiş ad: 1 = birebir, 2 = ad istekle başlıyor,
-    3 = kısmi (istek adın içinde kelime olarak geçiyor ve adın en az yarısı kadar), None = eşleşmiyor.
-    Baştaki "the" iki tarafta da yok sayılır."""
-    i, a = _artikelsiz(istek or ""), _artikelsiz(ad or "")
+    """İstek ile Steam'deki ad (oyun_adi.anahtar biçiminde karşılaştırılır): 1 = birebir, 2 = ad istekle başlıyor,
+    3 = kısmi (istek adın içinde kelime olarak geçiyor ve adın en az yarısı kadar), None = eşleşmiyor."""
+    i, a = oyun_adi.anahtar(istek), oyun_adi.anahtar(ad)
     if not i or not a:
         return None
     if a == i:
         return 1
     if a.startswith(i + " "):
         return 2
-    if re.search(r"(^| )" + re.escape(i) + r"( |$)", a) and len(i) / len(a) >= EN_AZ_KAPSAMA:
+    if a.startswith("lego "):
+        return None     # "LEGO Star Wars", "Star Wars" değildir
+    if re.search(r"(^| )" + re.escape(i) + r"( |$)", a) and len(i) / len(oyun_adi.sadele(ad)) >= EN_AZ_KAPSAMA:
         return 3
     return None
 
 
-def steam_eslestir(metin, ogeler, inceleme_sayilari):
+def steam_eslestir(metin, ogeler, inceleme_sayilari, haric=(), tek=False):
     """Steam araması sonuçlarından ([{"type", "id", "name"}]) isteğe en uygun oyunun appid'i; yoksa None.
     Önce birebir ad, sonra istekle başlayan ad, sonra kısmi eşleşme (bkz. eslesme_asamasi). Kazanan aşamada birden
     fazla aday kalırsa (ör. "grid" için GRID Legends, GRID Autosport) inceleme sayısı en yüksek olan seçilir;
     eşitlikte (ya da sayı alınamazsa) Steam'in sırası. inceleme_sayilari([appid]) -> {appid: n} sadece birden
-    fazla aday kalınca, bir kez çağrılır.
+    fazla aday kalınca, bir kez çağrılır. haric: oyun olmadığı bilinen appid'ler (DLC, demo). tek: birden fazla aday
+    kalırsa hiçbiri seçilmez (yazımı düzeltilmiş ad zaten tahmindir).
     Günlük iş ve hızlı oyun isteği işi bu kuralı birlikte kullanır (istenen_oyunlar)."""
-    istek = _sadele(metin)
     asamalar = {}
     for oge in (ogeler or [])[:10]:
-        if oge.get("type") != "app" or not oge.get("id"):
+        if oge.get("type") != "app" or not oge.get("id") or int(oge["id"]) in haric:
             continue
-        asama = eslesme_asamasi(istek, _sadele(oge.get("name", "")))
-        if asama and int(oge["id"]) not in asamalar.get(asama, []):
+        ad = oyun_adi.sadele(oge.get("name", ""))
+        asama = eslesme_asamasi(metin, ad)
+        if asama and (asama == 1 or not OYUN_DEGIL.search(ad)) and int(oge["id"]) not in asamalar.get(asama, []):
             asamalar.setdefault(asama, []).append(int(oge["id"]))
     if not asamalar:
         return None
     adaylar = asamalar[min(asamalar)][:5]
     if len(adaylar) == 1:
         return adaylar[0]
+    if tek:
+        return None
     sayilar = inceleme_sayilari(adaylar) or {}
     return max(adaylar, key=lambda a: (sayilar.get(a) or 0, -adaylar.index(a)))
 
@@ -227,37 +238,28 @@ def _haric_yolu():
     return os.path.join(DATA, "haric_oyunlar.json")
 
 
-def liste_adlari():
-    """Listedeki oyunlar: {sadeleştirilmiş ad (baştaki "the" atılmış): appid}."""
-    adlar, haric = {}, uygulama_verisi.haric_oyunlar(_haric_yolu())
-    for yol in (os.path.join(DATA, "oyunlar.json"), os.path.join(DATA, "ek_steam_oyunlari.json"), GUNLUK):
+def _listedeki_oyunlar():
+    """Uygulamada görünen oyunların kayıtları. Verisi olup gösterilmeyenler (program, türü boş, yetişkin içerik) girmez."""
+    haric, istisna = uygulama_verisi.haric_oyunlar(_haric_yolu()), yetiskin.istisnalar(_haric_yolu())
+    s = {}
+    for yol in (os.path.join(DATA, "oyunlar.json"), os.path.join(DATA, "ek_steam_oyunlari.json"), GUNLUK, _elle_yolu()):
         for g in oku(yol, []):
-            ad = _artikelsiz(_sadele(g.get("ad")))
-            if ad and g.get("appid") and int(g["appid"]) not in haric:
-                adlar.setdefault(ad, int(g["appid"]))
-    return adlar
+            if g.get("ad") and int(g["appid"]) not in haric and uygulama_verisi.yayinlanir(g, istisna):
+                s.setdefault(int(g["appid"]), g)
+    return s
 
 
-def listede_benzeri(metin, adlar):
-    """İstek (yazım hatasıyla da olsa) listedeki bir oyun mu? appid ya da None.
-    Benzerlik en az YAKINLIK olmalı ve adlardaki sayılar birebir aynı olmalı ("black ops 7" isteği
-    listedeki "black ops 6"ya, "fifa 23" "fifa 22"ye bağlanmasın). ("asetto corsa" -> Assetto Corsa)"""
-    i = _artikelsiz(_sadele(metin))
-    if not i:
-        return None
-    if i in adlar:
-        return adlar[i]
-    sayilar = re.findall(r"\d+", i)
-    en, en_oran = None, YAKINLIK
-    for ad, appid in adlar.items():
-        if 2 * min(len(ad), len(i)) / (len(ad) + len(i)) < YAKINLIK:
-            continue  # uzunluk farkı yüzünden zaten yeterince benzer olamaz
-        if re.findall(r"\d+", ad) != sayilar:
-            continue
-        oran = difflib.SequenceMatcher(None, i, ad).ratio()
-        if oran > en_oran or (en is None and oran >= en_oran):
-            en, en_oran = appid, oran
-    return en
+def _elle_yolu():
+    return os.path.join(DATA, "elle_oyunlar.json")     # Steam'de olmayan oyunlar (VALORANT, Fortnite...)
+
+
+def liste_adlari():
+    """Listedeki oyunların bütün adları (Steam adı, uygulamada görünen ad, takma adlar): {oyun_adi.anahtar: appid}."""
+    oyunlar = _listedeki_oyunlar()
+    sira = {o["id"]: o.get("sira", 10 ** 9) for o in oku(os.path.join(YAYIN, "oyunlar.json"), [])}
+    gorunen = {a: gorunen_ad.temizle(g["ad"]) for a, g in oyunlar.items()}
+    return oyun_adi.adlar([(a, ad) for a, g in oyunlar.items() for ad in dict.fromkeys((g["ad"], gorunen[a]))],
+                          {a: uygulama_verisi.takma_adlar(g, gorunen[a]) for a, g in oyunlar.items()}, sira)
 
 
 def _sure_doldu(bitis):
@@ -267,76 +269,184 @@ def _sure_doldu(bitis):
 STEAM_ISTEGI = re.compile(r"steam:(\d{1,10})", re.I)   # uygulamanın içe aktarmadan gönderdiği appid isteği
 
 
+def istek_kaydi(dizin=None):
+    """data/oyun_istekleri.json: {"cozulen": {özet: appid}, "zaten_var": {özet: appid}, "bulunamayan": {özet: gün}}.
+    Depo herkese açık olduğu için kullanıcının yazdığı ad yerine oyun_adi.ozet durur. Eski dosyada (29.12.2026 öncesi)
+    ad düz yazılıydı: okunurken çevrilir. dizin verilirse çevrilirken eski kuralın yanlış "zaten_var"ları bırakılır
+    (o istek yeniden değerlendirilir)."""
+    kayit = oku(ISTEKLER, {})
+    yeni = {"anahtar": "sha256", **{b: dict(kayit.get(b) or {}) for b in ("cozulen", "zaten_var", "bulunamayan")}}
+    if kayit.get("anahtar") == "sha256":
+        return yeni
+    if dizin:
+        yeni["zaten_var"] = {m: a for m, a in yeni["zaten_var"].items() if dizin.bul(m) == a}
+    # Aynı ada düşen iki yazılıştan sonuncusu kalır; bulunamayanda yeni tarihli olan
+    for bolum, sirala in (("cozulen", None), ("zaten_var", None), ("bulunamayan", lambda o: o[1])):
+        ogeler = yeni[bolum].items()
+        yeni[bolum] = {oyun_adi.ozet(m): d for m, d in (sorted(ogeler, key=sirala) if sirala else ogeler)}
+    return yeni
+
+
+def _steamde_ara(ad, dizin, populerlik, haric):
+    """Adı Steam'de arar: önce yazıldığı gibi, bulunamazsa kısaltması açılmış ve yazımı düzeltilmiş haliyle
+    ("gta 3" -> "grand theft auto 3"). Dönüş: appid, 0 (bulunamadı) ya da None (Steam cevap vermedi)."""
+    duzgun = dizin.duzelt(ad)
+    for terim in [ad] + [duzgun] * (duzgun != oyun_adi.anahtar(ad)):
+        time.sleep(BEKLEME)
+        v = S.indir("https://store.steampowered.com/api/storesearch/?term="
+                    + urllib.parse.quote(terim, errors="replace") + "&l=english&cc=TR", deneme=2)
+        if v is None:
+            return None
+        secilen = steam_eslestir(terim, v.get("items"), populerlik, haric, tek=terim is not ad)
+        if secilen:
+            return secilen
+    return 0
+
+
 def istenen_oyunlar(bugun, bitis=None):
     """Uygulamadaki "Oyun iste" isteklerini işler, Steam'de bulunanların appid'lerini döndürür.
-    - Listede zaten olan oyun (yazım hatasıyla istense de, bkz. listede_benzeri) Steam'de aranmaz;
+    - Listede zaten olan oyun (kısaltmayla ya da yazım hatasıyla istense de, bkz. motor/oyun_adi.py) Steam'de aranmaz;
       istek "zaten_var" olarak kapanır.
     - Kalanlar Steam'de aranır ve steam_eslestir kuralıyla eşleştirilir.
     - "steam:<appid>" biçimindeki istekler (uygulamada "Steam'den içe aktar" > listede olmayan oyunlar) aranmaz:
       appid doğrudan kullanılır. Oyun değilse (DLC, program) ya da şartları tutmuyorsa oyunlari_ekle eklemez.
-    Kayıt: data/oyun_istekleri.json (cozulen, zaten_var, bulunamayan). Bulunamayan bir ada 7 gün sonra tekrar bakılır.
+    Kayıt: data/oyun_istekleri.json (istek_kaydi). Bulunamayan bir ada 7 gün sonra tekrar bakılır; Steam cevap vermediyse
+    kayıt yazılmaz, sonraki çalıştırmada yeniden aranır.
     YouTube FPS işinin otomatik istekleri (data/youtube/oyun_istekleri.json, son 30 gün) uygulama isteklerinden
-    sonra aynı kurallarla işlenir; Steam'de bulunamayan sessizce "bulunamayan"a düşer.
-    bitis: time.monotonic() cinsinden süre sınırı (hızlı iş); dolunca kalan istekler Steam'de aranmaz, sonraki
-    çalıştırmaya kalır."""
-    kayit = oku(ISTEKLER, {})
-    cozulen = kayit.setdefault("cozulen", {})
-    zaten_var = kayit.setdefault("zaten_var", {})
-    bulunamayan = kayit.setdefault("bulunamayan", {})
-    ozet = _supabase_cagir("oyun_istekleri_ozeti", {"p_gun": 30}) or []
-    sinir = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=30)).isoformat()
-    youtube = [m for m, g in sorted(oku(YOUTUBE_ISTEKLER, {}).items()) if g >= sinir
-               and m not in {(s or {}).get("metin") for s in ozet}]
-    ozet = list(ozet) + [{"metin": m} for m in youtube]
-    adlar = liste_adlari() if ozet else {}
-    bulunan, aranan, zaten, doldu = [], 0, 0, False
+    sonra aynı kurallarla işlenir; başlıktan kalan yorum sözcükleri atılır (oyun_adi.youtube_kirp).
+    Arama sınırı (EN_FAZLA_ARAMA) ve bitis (time.monotonic() cinsinden süre sınırı, hızlı iş) yalnız yeni aramayı
+    durdurur: appid'si bilinen istekler yine işlenir, aranmayanlar sonraki çalıştırmaya kalır.
+    Kullanıcının yazdığı ad loga, dosyaya ve rapora yazılmaz."""
+    ham = _supabase_cagir("oyun_istekleri_ozeti", {"p_gun": 30})
+    metinler = [m for m in ((s or {}).get("metin") for s in ham or []) if m]
+    sinir_gun = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=30)).isoformat()
+    youtube = [m for m, g in sorted(oku(YOUTUBE_ISTEKLER, {}).items()) if g >= sinir_gun and m not in metinler]
+    istekler = [(m, m) for m in metinler] + [(m, oyun_adi.youtube_kirp(m)) for m in youtube]
+    dizin = oyun_adi.Dizin(liste_adlari() if istekler else {})
+    kayit = istek_kaydi(dizin if istekler else None)
+    cozulen, zaten_var, bulunamayan = kayit["cozulen"], kayit["zaten_var"], kayit["bulunamayan"]
+    degil = {int(a) for a, k in oku(ATLANAN, {}).items() if _atlanma(k)["neden"] == "oyun_degil"}
     populerlik = _populerlik_sorucu(bugun, bitis)
-    for satir in ozet:
-        metin = (satir or {}).get("metin") or ""
-        if not metin:
-            continue
+    bulunan, ust_uste = [], 0
+    r = dict.fromkeys(("aranan", "zaten_var", "yeni_zaten", "bulunamayan", "sinir", "cevapsiz"), 0)
+    doldu = False
+    for metin, ad in istekler:
         appid = STEAM_ISTEGI.fullmatch(metin.strip())
         if appid:
             bulunan.append(int(appid.group(1)))
             continue
-        if metin in cozulen:
-            bulunan.append(int(cozulen[metin]))
+        if not oyun_adi.sadele(metin):
+            continue    # yalnız simge / noktalama
+        anahtar = oyun_adi.ozet(metin)
+        if cozulen.get(anahtar) in degil:
+            del cozulen[anahtar]    # seçilen kayıt oyun çıkmadı (DLC, demo): ad yeniden aranır
+        if anahtar in cozulen:
+            bulunan.append(int(cozulen[anahtar]))
             continue
-        if metin in zaten_var:
-            zaten += 1
+        if anahtar not in zaten_var:
+            benzer = dizin.bul(ad)
+            if benzer:
+                zaten_var[anahtar] = benzer
+                bulunamayan.pop(anahtar, None)  # 7 günlük bekleme de kalkar
+                r["yeni_zaten"] += 1
+        if anahtar in zaten_var:
+            r["zaten_var"] += 1
             continue
-        benzer = listede_benzeri(metin, adlar)
-        if benzer:
-            zaten_var[metin] = benzer
-            bulunamayan.pop(metin, None)  # 7 günlük bekleme de kalkar
-            zaten += 1
-            continue
-        son = bulunamayan.get(metin)
+        son = bulunamayan.get(anahtar)
         if son and (datetime.date.fromisoformat(bugun) - datetime.date.fromisoformat(son)).days < 7:
+            r["bulunamayan"] += 1
             continue
-        if aranan >= 25:  # günde en fazla 25 arama
-            break
-        if _sure_doldu(bitis):
-            doldu = True
-            break
-        aranan += 1
-        time.sleep(BEKLEME)
-        v = S.indir("https://store.steampowered.com/api/storesearch/?term="
-                    + urllib.parse.quote(metin) + "&l=english&cc=TR") or {}
-        secilen = steam_eslestir(metin, v.get("items"), populerlik)
-        if secilen:
-            cozulen[metin] = secilen
-            bulunamayan.pop(metin, None)
+        if ust_uste >= EN_FAZLA_CEVAPSIZ:
+            r["cevapsiz"] += 1
+            continue
+        if r["aranan"] >= EN_FAZLA_ARAMA or _sure_doldu(bitis):
+            doldu = doldu or r["aranan"] < EN_FAZLA_ARAMA
+            r["sinir"] += 1
+            continue
+        r["aranan"] += 1
+        secilen = _steamde_ara(ad, dizin, populerlik, degil)
+        ust_uste = ust_uste + 1 if secilen is None else 0
+        if secilen is None:
+            r["cevapsiz"] += 1
+        elif secilen:
+            cozulen[anahtar] = secilen
+            bulunamayan.pop(anahtar, None)
             bulunan.append(secilen)
         else:
-            bulunamayan[metin] = bugun
-    if ozet or os.path.exists(ISTEKLER):
+            bulunamayan[anahtar] = bugun
+            r["bulunamayan"] += 1
+    if istekler or os.path.exists(ISTEKLER):
         yaz(ISTEKLER, kayit)
-    ISTEK_RAPORU.update(istek=len(ozet) - len(youtube), youtube=len(youtube), eslesen=len(bulunan), aranan=aranan,
-                        zaten_var=zaten, sure_doldu=doldu)
-    print(f"Oyun istekleri: {len(ozet)} istek, Steam'de eşleşen: {len(bulunan)}, listede zaten olan: {zaten}, "
-          f"bugün aranan: {aranan}")
+    ISTEK_RAPORU.update(r, okunamadi=ham is None, istek=len(metinler), youtube=len(youtube), eslesen=len(bulunan),
+                        sure_doldu=doldu, appidler=list(dict.fromkeys(bulunan)))
+    print(f"Oyun istekleri: {len(istekler)} istek, Steam'de eşleşen: {len(bulunan)}, listede zaten olan: "
+          f"{r['zaten_var']}, bugün aranan: {r['aranan']}")
     return bulunan
+
+
+NEDENLER = {    # istenen oyunun listeye girmeme nedeni -> Summary'deki adı
+    "cikmadi": "Henüz çıkmadı", "gereksinim_yok": "Sistem gereksinimi yok",
+    "cevapsiz": "Steam cevap vermedi, sonraki çalıştırmada yeniden bakılacak",
+    "yetiskin": "Yetişkin içerik ya da elle çıkarılmış", "oyun_degil": "Oyun değil (DLC, demo, program)",
+    "magazada_yok": "Steam mağazasında yok", "gizli": "Verisi var ama listede gösterilmiyor (türü boş ya da program)",
+    "sinir": "Sınır doldu, sonraki çalıştırmada bakılacak",
+}
+
+
+def istek_durumlari():
+    """İstenen Steam oyunlarından listede olmayanlar: {neden: [Steam adı ya da None]} (NEDENLER sırasıyla)."""
+    listede, veride = _listedeki_oyunlar(), bilinen_oyunlar()[0]
+    haric = uygulama_verisi.haric_oyunlar(_haric_yolu())
+    atlanan = {int(a): _atlanma(k) for a, k in oku(ATLANAN, {}).items()}
+    s = {n: [] for n in NEDENLER}
+    for a in ISTEK_RAPORU["appidler"]:
+        if a in listede:
+            continue
+        k = atlanan.get(a, {})
+        neden = ("yetiskin" if a in haric else "gizli" if a in veride else
+                 SONUC.get(a) or (k.get("neden") if k.get("neden") in NEDENLER else "sinir"))
+        s[neden].append(k.get("ad") if neden in ("cikmadi", "gereksinim_yok") else None)
+    return {n: v for n, v in s.items() if v}
+
+
+def istek_satirlari():
+    """Oyun isteklerinin Summary satırları (hızlı iş ve günlük iş). Yalnız sayı ve oyunun Steam'deki adı yazılır."""
+    r, durum = ISTEK_RAPORU, istek_durumlari()
+    satirlar = (["- UYARI: oyun istekleri okunamadı, sonraki çalıştırmada yeniden denenecek"] if r["okunamadi"] else [])
+    satirlar += [f"- Oyun istekleri (son 30 gün): {r['istek']} + YouTube'dan otomatik: {r['youtube']}, listede zaten olan: "
+                f"{r['zaten_var']}, Steam'de eşleşen: {r['eslesen']}, bu çalıştırmada aranan: {r['aranan']}",
+                f"- İstenip listede olmayan oyun: {sum(map(len, durum.values()))}"]
+    for neden, adlar in durum.items():
+        bilinen = [a for a in adlar if a]
+        satirlar.append(f"  - {NEDENLER[neden]}: {len(adlar)}" + (f" ({', '.join(bilinen[:40])})" if bilinen else ""))
+    satirlar.append(f"- Steam'de bulunamayan ad: {r['bulunamayan']} (7 günde bir yeniden aranır)")
+    if r["cevapsiz"]:
+        satirlar.append(f"- Steam cevap vermediği için aranamayan ad: {r['cevapsiz']} (sonraki çalıştırmada yeniden)")
+    if r["sinir"]:
+        satirlar.append(f"- Sınır dolduğu için sonraki çalıştırmaya kalan ad: {r['sinir']}")
+    if r["istek"] >= SUNUCU_SINIRI:
+        satirlar.append(f"- UYARI: sunucu en fazla {SUNUCU_SINIRI} istek döndürüyor; daha eski istekler görülmüyor olabilir")
+    return satirlar
+
+
+def eklenmeme_nedeni():
+    """Hiç oyun eklenmediyse nedeni, tek cümle."""
+    r = ISTEK_RAPORU
+    if r["okunamadi"]:
+        return "istekler okunamadı (Supabase cevap vermedi)"
+    bakilan = [SONUC[a] for a in r["appidler"] if a in SONUC]
+    if bakilan:
+        en_cok = NEDENLER[max(dict.fromkeys(bakilan), key=bakilan.count)]
+        return f"bakılan {len(bakilan)} oyun eklenemedi (en çok: {en_cok[0].lower() + en_cok[1:]})"
+    if r["cevapsiz"]:
+        return "Steam cevap vermedi, sonraki çalıştırmada yeniden aranacak"
+    if r["aranan"]:
+        return "yeni istenen adlar Steam'de bulunamadı"
+    if r["sinir"]:
+        return "sınır doldu, kalanlara sonraki çalıştırmada bakılacak"
+    if r["yeni_zaten"]:
+        return "istenen oyunlar zaten listede"
+    return "yeni istek yok" if r["istek"] + r["youtube"] else "istek yok"
 
 
 def adaylar(istenen=()):
@@ -370,20 +480,39 @@ def populerlik(inceleme):
 
 
 def bilinen_oyunlar():
-    """Listede zaten olan (ya da bir daha bakılmayacak) oyunlar: (bilinen appid'ler, {appid: atlanma günü})."""
+    """Verisi zaten olan ya da listeden çıkarılmış oyunlar ve listeye girememiş olanlar:
+    (bilinen appid'ler, {appid: data/gunluk_atlanan.json kaydı})."""
     bilinen = {int(g["appid"]) for g in oku(os.path.join(DATA, "oyunlar.json"), [])}
     bilinen |= {int(g["appid"]) for g in oku(os.path.join(DATA, "ek_steam_oyunlari.json"), [])}
     bilinen |= {int(g["appid"]) for g in oku(GUNLUK, [])}
+    bilinen |= {int(g["appid"]) for g in oku(_elle_yolu(), [])}
     bilinen |= uygulama_verisi.haric_oyunlar(_haric_yolu())   # oyun olmayan ya da yetişkin içerikli (data/haric_oyunlar.json)
     atlanan = {int(k): v for k, v in oku(ATLANAN, {}).items()}
     return bilinen, atlanan
+
+
+def _atlanma(kayit):
+    """data/gunluk_atlanan.json kaydı: {"neden", "tarih", "istendi"?, "ad"?}. 29.12.2026 öncesinin kayıtları yalnız
+    tarihti (nedeni bilinmiyor: Steam cevap vermemiş de olabilir)."""
+    return kayit if isinstance(kayit, dict) else {"neden": None, "tarih": kayit}
+
+
+def yeniden_bakilir(kayit, bugun):
+    """Listeye girememiş oyuna bugün yeniden bakılmalı mı? "Oyun değil" kesindir, bir daha bakılmaz. Çıkmamış oyuna her
+    gün, gereksinimi olmayana ve mağazada bulunmayana TEKRAR_GUN günde bir, nedeni bilinmeyen eski kayda hemen."""
+    k = _atlanma(kayit)
+    if k["neden"] in ("oyun_degil", None):
+        return k["neden"] is None
+    gun = (datetime.date.fromisoformat(bugun) - datetime.date.fromisoformat(k["tarih"])).days
+    return gun >= (1 if k["neden"] == "cikmadi" else TEKRAR_GUN)
 
 
 def yeni_oyunlari_topla(bugun):
     try:
         istenen = istenen_oyunlar(bugun)
     except Exception as e:  # noqa: BLE001 - istekler hiçbir zaman günlük işi durdurmamalı
-        print(f"Oyun istekleri okunamadı: {e}")
+        print(f"Oyun istekleri okunamadı: {hata_yeri(e)}")
+        ISTEK_RAPORU["okunamadi"] = True
         istenen = []
     return oyunlari_ekle(adaylar(istenen), bugun)
 
@@ -430,33 +559,66 @@ def yetiskin_satirlari(bugun):
     return satirlar
 
 
-def oyunlari_ekle(aday, bugun, bitis=None):
+def oyunlari_ekle(aday, bugun, bitis=None, tekrar=True):
     """aday: {appid: kaynak}. Listede olmayanların Steam ayrıntısını çeker; uygun olanları data/gunluk_oyunlar.json'a
-    ekler. Sistem gereksinimi olmayanlar data/gunluk_atlanan.json'a, yetişkin içerik kuralına takılanlar
+    ekler. Listeye giremeyenler nedeniyle data/gunluk_atlanan.json'a, yetişkin içerik kuralına takılanlar
     (motor/yetiskin.py) data/haric_oyunlar.json'a yazılır. Dönüş: eklenen oyunların adları.
+    Steam cevap vermezse hiçbir şey yazılmaz: sonraki çalıştırmada yeniden bakılır. tekrar: adaylardan başka, vakti gelen
+    eski kayıtlara da bakılır (yeniden_bakilir): önce istenmiş oyunlar (EN_FAZLA_CIKMAMIS), sonra en eskiler
+    (EN_FAZLA_TEKRAR). Sonuç nedenleri SONUC'ta (Summary için).
     Günlük iş ve hızlı oyun isteği işi (arac/oyun_istegi.py) aynı kuralları kullanır. bitis: time.monotonic() cinsinden
     süre sınırı; dolunca kalan adaylara bakılmaz (sonraki çalıştırmada yine aday olurlar)."""
     bilinen, atlanan = bilinen_oyunlar()
     gunluk = oku(GUNLUK, [])
-    yeni_aday = [a for a in aday if a not in bilinen and a not in atlanan]
-    print(f"Aday: {len(aday)}, listede olmayan: {len(yeni_aday)}")
+    cozulen = {int(a) for a in (oku(ISTEKLER, {}).get("cozulen") or {}).values()}
+
+    def istendi(a):
+        return aday.get(a) == "elle" or a in cozulen or bool(_atlanma(atlanan.get(a, "")).get("istendi"))
+
+    yeni = [a for a in aday if a not in bilinen and a not in atlanan][:EN_FAZLA_ISTEK]
+    vakti = sorted((a for a, k in atlanan.items() if a not in bilinen and yeniden_bakilir(k, bugun)
+                    and (tekrar or aday.get(a) == "elle")), key=lambda a: _atlanma(atlanan[a])["tarih"])
+    eski = [a for a in vakti if istendi(a)][:EN_FAZLA_CIKMAMIS] + [a for a in vakti if not istendi(a)][:EN_FAZLA_TEKRAR]
+    bakilacak = sorted(yeni + eski, key=lambda a: aday.get(a) != "elle")    # istenenler önce
+    print(f"Aday: {len(aday)}, listede olmayan: {len(yeni)}, yeniden bakılan: {len(eski)}")
+
+    def atla(a, neden, ad=None):
+        atlanan[a] = {"neden": neden, "tarih": bugun, **({"ad": ad} if ad else {}), **({"istendi": True} if istendi(a) else {})}
+        SONUC[a] = neden
 
     istisna = yetiskin.istisnalar(_haric_yolu())
     YETISKIN_RAPORU.update(cevapsiz=[], supheli=[])
-    eklenen, cevapsiz = [], 0
-    for appid in yeni_aday[:EN_FAZLA_ISTEK]:
+    SONUC.clear()
+    eklenen, cevapsiz, steam_cevapsiz = [], 0, 0
+    for appid in bakilacak:
         if _sure_doldu(bitis):
             ISTEK_RAPORU["sure_doldu"] = True
             print("Süre sınırı doldu; kalan adaylara sonraki çalıştırmada bakılacak")
             break
+        if steam_cevapsiz >= EN_FAZLA_CEVAPSIZ:
+            SONUC[appid] = "cevapsiz"
+            continue
         time.sleep(BEKLEME)
-        o = S.oyun_detayi(appid)
-        if o is None or not (o["gereksinim"]["minimum"]["ham"] or o["gereksinim"]["onerilen"]["ham"]):
-            atlanan[appid] = bugun  # oyun değil ya da sistem gereksinimi yok: bir daha bakılmaz
+        durum, o = S.oyun_sorgula(appid, deneme=3)
+        steam_cevapsiz = steam_cevapsiz + 1 if durum == "cevapsiz" else 0
+        if durum == "cevapsiz":
+            SONUC[appid] = durum
+            continue
+        if durum != "tamam":
+            atla(appid, durum)
             continue
         if o.get("yakinda"):
-            continue  # henüz çıkmadı; çıkınca yine listelerde görünür
-        if aday[appid] not in ("elle", "cok_satan", "steamspy") and (o.get("inceleme") or 0) < EN_AZ_INCELEME:
+            if istendi(appid):
+                atla(appid, "cikmadi", o["ad"])     # istek 30 günde düşse de çıkana kadar izlenir
+            else:
+                atlanan.pop(appid, None)            # çıkınca yine listelerde görünür
+            continue
+        if not (o["gereksinim"]["minimum"]["ham"] or o["gereksinim"]["onerilen"]["ham"]):
+            atla(appid, "gereksinim_yok", o["ad"])
+            continue
+        if not istendi(appid) and aday.get(appid) not in ("cok_satan", "steamspy") \
+                and (o.get("inceleme") or 0) < EN_AZ_INCELEME:
+            atlanan.pop(appid, None)
             continue  # şimdilik az ilgi görüyor; listelerde kalırsa sonraki günlerde tekrar bakılır
         if appid not in istisna:
             try:
@@ -464,6 +626,7 @@ def oyunlari_ekle(aday, bugun, bitis=None):
                 cevapsiz = 0
             except (yetiskin.YanitYok, LookupError) as e:   # bilinmeden eklenmez; sonraki çalıştırmada yine aday
                 YETISKIN_RAPORU["cevapsiz"].append(f"{o['ad']} ({appid})")
+                SONUC[appid] = "cevapsiz"
                 cevapsiz = cevapsiz + 1 if isinstance(e, yetiskin.YanitYok) else 0
                 if cevapsiz >= yetiskin.EN_FAZLA_HATA:
                     print("Steam içerik bilgisi alınamıyor; kalan adaylara sonraki çalıştırmada bakılacak")
@@ -471,8 +634,11 @@ def oyunlari_ekle(aday, bugun, bitis=None):
                 continue
             if neden:
                 yetiskin.elenen_kaydet(appid, o["ad"], neden, bugun, _haric_yolu())
+                atlanan.pop(appid, None)
+                SONUC[appid] = "yetiskin"
                 print(f"  - yetişkin içerik, eklenmedi: {o['ad']} ({appid}): {neden}")
                 continue
+        atlanan.pop(appid, None)
         o["pop"] = round(populerlik(o.get("inceleme")), 3)
         o["eklenme"] = bugun
         o["kaynak"] = "gunluk"
@@ -761,8 +927,7 @@ def main():
         f"- Yeni oyunlarda tanınmayan parça: {len(taninmayan_yeni)}"
         + (f" ({', '.join(taninmayan_yeni[:20])})" if taninmayan_yeni else ""),
         f"- Yeni oyunlarda okunamayan gereksinim satırı: {len(rapor['okunamayan'])}",
-        f"- Oyun istekleri (son 30 gün): {ISTEK_RAPORU['istek']} + YouTube'dan otomatik: {ISTEK_RAPORU['youtube']}, Steam'de eşleşen: {ISTEK_RAPORU['eslesen']}, "
-        f"listede zaten olan: {ISTEK_RAPORU['zaten_var']}",
+        *istek_satirlari(),
         kapak_satiri,
         igdb_satiri,
         kal_satiri,

@@ -112,7 +112,7 @@ class Gunluk(unittest.TestCase):
         for y in (mock.patch.multiple(G, DATA=self.d, YAYIN=self.y, GUNLUK=os.path.join(self.d, "gunluk_oyunlar.json"),
                                       ATLANAN=os.path.join(self.d, "gunluk_atlanan.json"), BEKLEME=0),
                   mock.patch.object(G.time, "sleep"),
-                  mock.patch.object(G.S, "oyun_detayi", side_effect=self.detay)):
+                  mock.patch.object(G.S, "oyun_sorgula", side_effect=lambda a, **_: ("tamam", self.detay(a)))):
             y.start()
             self.addCleanup(y.stop)
         self.turler = {}
@@ -163,7 +163,7 @@ class Gunluk(unittest.TestCase):
 
     def test_steam_yanit_vermezse_oyun_ertesi_gune_kalir(self):
         self.assertEqual(self.ekle([201, 202, 203, 204, 205], lambda u: None), [])
-        self.assertEqual(G.S.oyun_detayi.call_count, 3)      # üst üste 3 yanıtsızda durur, işi uzatmaz
+        self.assertEqual(G.S.oyun_sorgula.call_count, 3)      # üst üste 3 yanıtsızda durur, işi uzatmaz
         self.assertEqual(G.oku(G.ATLANAN, {}), {})
         self.assertEqual(set(self.haric()["oyunlar"]), {"500"})
         self.assertIn("Oyun 201", self.rapor())
