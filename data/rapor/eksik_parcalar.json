@@ -1445,8 +1445,24 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "AMD Ryzen 3700x / Intel Core 11600k or better"
+  },
+  {
+   "oyun": "Catto Boi Collection",
+   "id": 3955550,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel HD Graphics"
+  },
+  {
+   "oyun": "Catto Boi Collection",
+   "id": 3955550,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "Intel HD Graphics"
   }
  ],
- "okunamayan_toplam": 262,
+ "okunamayan_toplam": 264,
  "guven_tutarsiz": []
 }

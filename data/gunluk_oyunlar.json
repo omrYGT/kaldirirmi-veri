@@ -13862,5 +13862,45 @@
   "pop": 0.0,
   "eklenme": "2026-12-29",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3955550,
+  "ad": "Catto Boi Collection",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "9 Sep, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3955550/13656757e6ce9f130f174c05e6da9230759207ff/header.jpg?t=1786672612",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i3 5th Gen\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics\nDirectX: Version 11\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i3 5th Gen",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD Graphics",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 5th Gen\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics\nDirectX: Version 11\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 5th Gen",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD Graphics",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
  }
 ]
