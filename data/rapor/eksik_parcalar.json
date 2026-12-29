@@ -198,7 +198,7 @@
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
-   "sayi": 17,
+   "sayi": 18,
    "oyunlar": [
     "Stellaris",
     "Call of Duty®: Black Ops III",
@@ -253,6 +253,34 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I3-2105",
+   "sayi": 5,
+   "oyunlar": [
+    "Europa Universalis IV",
+    "BATTLETECH",
+    "Borderlands Game of the Year Enhanced",
+    "Age of Empires III: Definitive Edition",
+    "Assassin’s Creed® Liberation HD"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I7-3820",
+   "sayi": 5,
+   "oyunlar": [
+    "Finals Week ✍🏻",
+    "Scawy Game",
+    "Monster Girl Tactics: Oubliette",
+    "RV There Yet?",
+    "Forza Horizon 4"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-540",
    "sayi": 4,
    "oyunlar": [
@@ -273,19 +301,6 @@
     "Trepang2",
     "Mafia: Definitive Edition",
     "LEGO® Voyagers"
-   ],
-   "yeni": true
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I7-3820",
-   "sayi": 4,
-   "oyunlar": [
-    "Finals Week ✍🏻",
-    "Scawy Game",
-    "Monster Girl Tactics: Oubliette",
-    "RV There Yet?"
    ],
    "yeni": true
   },
@@ -513,19 +528,6 @@
     "Hand Simulator",
     "RuinsGate Survivors",
     "Cardsharp"
-   ],
-   "yeni": false
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I3-2105",
-   "sayi": 4,
-   "oyunlar": [
-    "Europa Universalis IV",
-    "BATTLETECH",
-    "Borderlands Game of the Year Enhanced",
-    "Age of Empires III: Definitive Edition"
    ],
    "yeni": false
   },
@@ -1497,8 +1499,24 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Intel Core Solo"
+  },
+  {
+   "oyun": "Metro 2033",
+   "id": 43110,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Dual core CPU (any Core 2 Duo or better)"
+  },
+  {
+   "oyun": "Metro 2033",
+   "id": 43110,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Any Quad Core or 3.0+ GHz Dual Core CPU"
   }
  ],
- "okunamayan_toplam": 267,
+ "okunamayan_toplam": 269,
  "guven_tutarsiz": []
 }

@@ -123,6 +123,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 5800",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 7 7735HS",
    "kisi": 1
   },
@@ -388,7 +393,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 271,
+ "kuyrukta": 272,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1000,6 +1005,12 @@
    "tur": "gpu",
    "ad": "Arc A530M",
    "puan": 40,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-3632QM",
+   "puan": 33,
    "tarih": "2026-12-29"
   }
  ]
