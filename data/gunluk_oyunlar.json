@@ -13711,5 +13711,37 @@
   "pop": 14.971,
   "eklenme": "2026-12-29",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5538620,
+  "ad": "Pigeon Agents",
+  "ucretsiz": true,
+  "turler": [
+   "Free To Play"
+  ],
+  "cikis_tarihi": "11 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5538620/10d1d8c7171c68c2a584bbd54e686dc05e17c5e1/header.jpg?t=1798262301",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Quad-core CPU, 2.5 GHz\nMemory: 8 GB RAM\nGraphics: DirectX 12 or Vulkan capable GPU, GTX 1050 / RX 560 or better\nDirectX: Version 12\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Quad-core CPU, 2.5 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "DirectX 12 or Vulkan capable GPU, GTX 1050 / RX 560 or better",
+     "directx": "Version 12",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-29",
+  "kaynak": "gunluk"
  }
 ]
