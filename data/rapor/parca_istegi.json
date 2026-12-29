@@ -12,14 +12,14 @@
    "kisi": 5
   },
   {
-   "tur": "gpu",
-   "ad": "GT 730 4GB",
+   "tur": "cpu",
+   "ad": "AMD Ryzen 9 9950X3D",
    "kisi": 4
   },
   {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 9 9950X3D",
-   "kisi": 3
+   "tur": "gpu",
+   "ad": "GT 730 4GB",
+   "kisi": 4
   },
   {
    "tur": "cpu",
