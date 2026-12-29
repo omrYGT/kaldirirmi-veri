@@ -114,7 +114,8 @@
   {"ad": "AMD Ryzen 3 3250U", "marka": "AMD", "puan": 26, "laptop": true, "eslesme": ["RYZEN 3 3250U"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 31, Wikipedia (hız, çekirdek) 26 (kıyas: Athlon 200GE, Athlon 3000G, Core i7-7500U)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "Intel Core i3-3250", "marka": "Intel", "puan": 26, "laptop": false, "eslesme": ["I3-3250"], "kaynak": "Parça kataloğu: Technical City 26, Wikipedia (hız, çekirdek, bellek) 26 (kıyas: Core i3-3240, Core i3-3220, Pentium G4400)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "AMD Ryzen 7 8745HS", "marka": "AMD", "puan": 99, "laptop": true, "eslesme": ["RYZEN 7 8745HS"], "kaynak": "Parça kataloğu: Technical City 114, Notebookcheck 99, Wikipedia (hız, çekirdek, bellek) 99 (kıyas: Ryzen 7 8845HS, Ryzen 7 7840HS, Ryzen 9 8945HS)", "eklenme": "2026-12-29", "katalog": true},
-  {"ad": "Intel Core i7-13645HX", "marka": "Intel", "puan": 124, "laptop": true, "eslesme": ["I7-13645HX"], "kaynak": "Parça kataloğu: Technical City 126, BOINC (Whetstone testi) 121 (kıyas: Core i7-13650HX, Core i9-12900H, Core i7-12800HX)", "eklenme": "2026-12-29", "katalog": true}
+  {"ad": "Intel Core i7-13645HX", "marka": "Intel", "puan": 124, "laptop": true, "eslesme": ["I7-13645HX"], "kaynak": "Parça kataloğu: Technical City 126, BOINC (Whetstone testi) 121 (kıyas: Core i7-13650HX, Core i9-12900H, Core i7-12800HX)", "eklenme": "2026-12-29", "katalog": true},
+  {"ad": "AMD A10-9600P", "marka": "AMD", "puan": 15, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Notebookcheck 13, Wikipedia (hız, çekirdek, bellek) 15 (kıyas: Core 2 Quad Q9550, Athlon II X4 640, FX-4100)", "eklenme": "2026-12-29", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

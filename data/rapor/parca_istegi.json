@@ -22,6 +22,11 @@
    "kisi": 4
   },
   {
+   "tur": "gpu",
+   "ad": "RTX 4050 Laptop",
+   "kisi": 3
+  },
+  {
    "tur": "cpu",
    "ad": "Intel Core i5-3470",
    "kisi": 2
@@ -44,11 +49,6 @@
   {
    "tur": "gpu",
    "ad": "HD 6570",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 4050 Laptop",
    "kisi": 2
   },
   {
@@ -362,7 +362,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 240,
+ "kuyrukta": 245,
  "eklenen": [
   {
    "tur": "gpu",
@@ -932,6 +932,12 @@
    "tur": "cpu",
    "ad": "Intel Core i7-13645HX",
    "puan": 124,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD A10-9600P",
+   "puan": 15,
    "tarih": "2026-12-29"
   }
  ]
