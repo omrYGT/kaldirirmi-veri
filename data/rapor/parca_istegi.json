@@ -318,6 +318,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RX 6400",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 6700",
    "kisi": 1
   },
@@ -352,7 +357,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 230,
+ "kuyrukta": 232,
  "eklenen": [
   {
    "tur": "gpu",
