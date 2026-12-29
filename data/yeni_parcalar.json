@@ -116,7 +116,8 @@
   {"ad": "AMD Ryzen 7 8745HS", "marka": "AMD", "puan": 99, "laptop": true, "eslesme": ["RYZEN 7 8745HS"], "kaynak": "Parça kataloğu: Technical City 114, Notebookcheck 99, Wikipedia (hız, çekirdek, bellek) 99 (kıyas: Ryzen 7 8845HS, Ryzen 7 7840HS, Ryzen 9 8945HS)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "Intel Core i7-13645HX", "marka": "Intel", "puan": 124, "laptop": true, "eslesme": ["I7-13645HX"], "kaynak": "Parça kataloğu: Technical City 126, BOINC (Whetstone testi) 121 (kıyas: Core i7-13650HX, Core i9-12900H, Core i7-12800HX)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "AMD A10-9600P", "marka": "AMD", "puan": 15, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Notebookcheck 13, Wikipedia (hız, çekirdek, bellek) 15 (kıyas: Core 2 Quad Q9550, Athlon II X4 640, FX-4100)", "eklenme": "2026-12-29", "katalog": true},
-  {"ad": "AMD A8-3870K", "marka": "AMD", "puan": 14, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Wikipedia (hız, çekirdek, bellek) 13 (kıyas: FX-4100, Athlon II X4 640, Phenom II X4 965)", "eklenme": "2026-12-29", "katalog": true}
+  {"ad": "AMD A8-3870K", "marka": "AMD", "puan": 14, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 15, Wikipedia (hız, çekirdek, bellek) 13 (kıyas: FX-4100, Athlon II X4 640, Phenom II X4 965)", "eklenme": "2026-12-29", "katalog": true},
+  {"ad": "Intel Core i7-3820", "marka": "Intel", "puan": 35, "laptop": false, "eslesme": ["I7-3820"], "kaynak": "Parça kataloğu: Technical City 35, Wikipedia (hız, çekirdek, bellek) 35 (kıyas: Xeon E3-1230 v2, Core i7-2700K, Xeon E3-1240 v2)", "eklenme": "2026-12-29", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

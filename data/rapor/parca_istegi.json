@@ -328,6 +328,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RX 590",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 6400",
    "kisi": 1
   },
@@ -362,7 +367,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 248,
+ "kuyrukta": 250,
  "eklenen": [
   {
    "tur": "gpu",
@@ -944,6 +949,12 @@
    "tur": "cpu",
    "ad": "AMD A8-3870K",
    "puan": 14,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-3820",
+   "puan": 35,
    "tarih": "2026-12-29"
   }
  ]
