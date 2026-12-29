@@ -469,6 +469,24 @@
     "saniye": 39,
     "tarih": "2026-12-28",
     "yanit_sn": 2.5
+   },
+   "kontrol_yuksek": {
+    "medya": "yuksek",
+    "fps": 116.0,
+    "avg": 116.0,
+    "low1": null,
+    "okuma": 4,
+    "yayilim": 0.25,
+    "durum": "otomatik",
+    "yontem": 2,
+    "anlik": 118.0,
+    "model": "gemini-4-hydrogen",
+    "an": 4,
+    "an_okunan": 4,
+    "an_avg": 2,
+    "token": 4138,
+    "saniye": 39,
+    "tarih": "2026-12-29"
    }
   },
   "DU9_Pm9zK88:41": {
