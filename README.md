@@ -34,6 +34,15 @@ GitHub, 60 gün boyunca hiçbir değişiklik olmayan depolarda zamanlanmış iş
 
 Tahmini gerçek testten uzak olan oyuna YouTube videosundan okuduğun değer `data/youtube/elle_okumalar.json`'a bir satır olarak eklenir (alanlar dosyadaki diğer satırlarla aynı; video başlığı, açıklaması ve yayın tarihi yazılmaz). Oyunun **en az iki farklı kart ve iki farklı kanaldan** okuması olmalı, yoksa o oyunun okumaları hiç kullanılmaz. Test 1080p olmalı; ölçekleme, kare üretme ve ışın izleme kapalı olmalı. **AVG kuralı:** ekranda AVG varsa AVG yazılır, yoksa aynı ayardaki okumaların aritmetik ortalaması. Okumalar tahmini **düşürüyorsa** bir şart daha var: Düşük ya da Orta ayarda ve puanı 35'in altında zayıf bir kartla (ör. UHD 630, Radeon 610M) en az bir okuma; güçlü kartla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor. Kart ve işlemci adı `yayin/parcalar.json`'daki adla birebir aynı yazılır. Aynı video `olcumler.json`'da da varsa elle okuma sayılmaz. Okumalar iki kart ve iki kanalla tahminin 2,2 katından fazlaysa geliştiricinin yazdığı ekran kartı yanıltıcıdır: oyuna `data/gereksinim_duzeltme.json`'da başlangıç çarpanı (`gpu`) verilebilir. Yazılan işlemci çok eskiyse tahmin güçlü kartlarda bütün ayarlarda aynı ve gerçeğin 2-3 katı çıkar; o zaman aynı dosyaya `tavan` yazılır (kurallar dosyanın başında). Yeni değerler bir sonraki günlük işten sonra yayına girer.
 
+## Ölçümsüz oyunları bütün YouTube'da aramak
+
+YouTube işi hiç ölçümü olmayan ya da tek videosu olan oyunları her gün bütün YouTube'da arar (günde en fazla 20 oyun). Ayarı `data/youtube/ayar.json`'daki `genis_arama`:
+
+- `"acik"`: `false` yapılırsa arama durur.
+- `"tahmine_kat"`: `false` iken bulunan ölçümler yalnız toplanır, uygulamadaki tahminler değişmez. `true` yapılınca **en az iki farklı kart ve iki farklı kanaldan** okunan ve kanalları birbirinden en çok %25 ayrı olan oyunların tahminine girer.
+
+Sonuçlar her çalıştırmanın Actions özetinde, **Öncelik** başlığının altındadır: aranan ve bulunamayan oyunlar, kabul edilen ölçüm, çelişen oyunlar, ölçümsüz oyun sayısının düne göre farkı.
+
 ## Klasörler
 
 | Klasör / dosya | Ne işe yarar |
@@ -44,6 +53,7 @@ Tahmini gerçek testten uzak olan oyuna YouTube videosundan okuduğun değer `da
 | `data/amd_adlari.json` | AMD işlemcilerin Windows'ta görünen adları ("w/ Radeon 780M Graphics", "Eight-Core Processor"); uygulama işlemciyi bu adlarla tanır |
 | `data/cikis_duzeltme.json` | Elle doğrulanmış çıkış tarihleri; Steam'in tarihini ezer, günlük iş değiştirmez |
 | `data/youtube/elle_okumalar.json` | Elle okunan FPS testleri ("Elle FPS okuması eklemek"); günlük iş değiştirmez |
+| `data/youtube/genis_arama.json` | Geniş aramanın durumu ("Ölçümsüz oyunları bütün YouTube'da aramak"); YouTube işi yazar |
 | `data/youtube/celiskiler.json` | Tahminle 1,8 kattan fazla çelişen testler (`arac/celiski.py`). Günlük iş yazar; bu testler doğrulanana kadar hesaba girmez, YouTube işi onları güçlü modelle yeniden okur |
 | `data/gereksinim_duzeltme.json` | Gereksinimi yanıltıcı oyunların ekran kartı çarpanı ve işlemci tavanı düzeltmesi; günlük iş değiştirmez |
 | `data/rapor/eksik_parcalar.json` | Günlük işin raporu: tanınmayan parçalar ve okunamayan gereksinimler |

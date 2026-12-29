@@ -49,13 +49,12 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
 5. Ekran kartı bulunan ama oyunu listede olmayan videonun oyun adı otomatik oyun isteği olur
    (data/youtube/oyun_istekleri.json -> arac/gunluk.py istenen_oyunlar; konsol videoları ve GTA 6 hariç). Oyun
    Steam'de bulunup eklenince video sonraki çalıştırmada okunur; bulunamazsa istek sessizce düşer.
-6. Popüler oyun kotası: günlük 20 isteğin en az 5, en fazla 10'u "sira"sı en iyi 100 oyuna (Steam dışı dahil).
+6. Popüler oyun kotası: günlük isteğin en az 5, en fazla 10'u "sira"sı en iyi 100 oyuna (Steam dışı dahil).
    Her pencere önce bu kotayı (en az 5) doldurur: oyunlar ağırlıklı rastgele seçilir (kabul edilen videosu olmayan
-   en önde, 11+ videolu en geride; 7 gün tekrar seçilmez). Önce kanalların son 50 videosunda (2 birim), yoksa
-   search.list ile (100 birim; günde en fazla 20) aranır; sıra önce onaylı kanal (zWORMz), sonra "kontrol"
-   kanalları (kanal doğrulanana kadar ölçümleri k'ya girmez, çakışmaları doğrulama sayacına yazılır). Hiçbir
-   kanalda video bulunamazsa Gemini isteği harcanmaz, oyun 14 gün aranmaz
-   (data/youtube/populer.json). 10'a ulaşınca havuz oyunlarının videoları o gün okunmaz. Diğer kurallar (hafif
+   en önde, çok videolu en geride; 7 gün tekrar seçilmez). Yalnız kanalların son 50 videosuna bakılır (2 birim); arama
+   hakkı 2026-12-29'dan beri geniş aramanındır (13). Sıra önce onaylı kanal (zWORMz), sonra "kontrol"
+   kanalları (kanal doğrulanana kadar ölçümleri k'ya girmez, çakışmaları doğrulama sayacına yazılır). Seçilen oyunlar
+   data/youtube/populer.json'dadır. Diğer kurallar (hafif
    model "kontrol", kanal doğrulaması, cpu_sinirli / kilit_sinirli) aynen geçerlidir.
 
 7. Okuyucu model ve örneklem kontrolü (2026-12-15): okumaları OKUYUCU_MODEL (gemini-3.5-flash-lite, günde 500 istek)
@@ -67,12 +66,16 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    Koruma: bir kanalda son LITE_KORUMA_GUN gündeki örneklem kontrollerinin (en az LITE_KORUMA_EN_AZ kontrol)
    %LITE_KORUMA_ORAN'ından fazlası %15'ten farklıysa o kanalda Lite ana okuyucu olmaz: kanalın videoları kontrol
    modelleriyle (3.8 Flash + Hydrogen bütçesi) okunur; Günlük raporda uyarı çıkar (lite_orneklem_ozeti).
-8. Okuma sırası (kapsam): onaylı kanalların bütün bekleyen videoları tek listede, oyunun kabul edilen ölçümü olan
-   FARKLI VİDEO sayısına (v) göre sıralanır: öncelikli listede "canli" olan (sürekli güncellenen) ve son 3 yıldan
+8. Okuma sırası (kapsam): onaylı kanalların bütün bekleyen videoları tek listede, oyunun FARKLI VİDEO sayısına (v) göre
+   sıralanır. v = kabul edilen otomatik ölçümler + kalibrasyona giren elle okumalar (elle_okumalar.json); aynı video bir
+   kez sayılır, bütün öncelik kuralları ve Actions özeti bunu kullanır. Sıra: öncelikli listede "canli" olan (sürekli güncellenen) ve son 3 yıldan
    kabul edilen ölçümü CANLI_HEDEF'ten az oyunların yeni videoları; öncelikli listedeki v<2 oyunlar; v=0 (popülerlik sırasıyla); v=1
-   (popülerlik sırasıyla, ilk videodakinden farklı kart önce); v 2-10 (kabul edilen ölçümü az olan kart, sonra az
-   videolu oyun, sonra popülerlik); v 11+ ("doymuş") en sonda ve yalnız kartın kabul edilen ölçümü 15'in altındaysa.
-   Doymuş oyunun öteki videoları, v>=2 oyunun 3 yıldan eski videoları ve oyunun çıkışından önce yayımlanmış bu
+   (popülerlik sırasıyla, ilk videodakinden farklı kart önce); v 2-5 (kabul edilen ölçümü az olan kart, o karttan az
+   videosu olan oyun, sonra popülerlik); v 6+ yalnız eksik kart grubu için. v >= DOYMUS_VIDEO (6) ve en az 3 farklı kart,
+   biri zayıf (< 40 puan) biri güçlü (>= 60) ise oyun "doymuş"tur: yeni videosu okunmaz. Kart çeşidi eksikse yalnız eksik
+   gruptan kart okunur. Ölçümü gereken kartın (öncelikli ya da az temsil edilen) başka videosu yoksa doymuş oyundan en
+   fazla DOYMUS_KART_VIDEO video okunur. "canli" oyun bunlara takılmaz. Bir günde aynı oyundan en fazla OYUN_GUNLUK_VIDEO video.
+   Doymuş oyunun videoları, v>=2 oyunun 3 yıldan eski videoları ve oyunun çıkışından önce yayımlanmış bu
    kadar eski videolar (serinin eski oyunu: "FIFA 17" -> FC 27) okunmaz, bekleyende kalır (işlendi sayılmaz; yayın tarihi hiçbir dosyaya yazılmaz). Sıra her okumadan sonra yeniden hesaplanır. Onaylı kanalda
    oyun + kart + ayarı daha önce ölçülmüş bölüm ikinci kez okunmaz.
 9. Kanal doğrulaması: "kontrol"deki kanallara günde KANAL_DOGRULAMA_GUNLUK istek ayrılır. Laptop olmayan kanalda
@@ -82,8 +85,8 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
    kanala hiçbir yoldan istek harcanmaz (arşiv, popüler arama, çakışma, örneklem, yeniden okuma); ölçümleri durur.
 10. Öncelikli kartlar: data/yeni_parcalar.json'a eklenen ekran kartı data/youtube/oncelikli_kartlar.json'a girer.
    Mevcut kanallarda okunabilir videosu varsa kapsam sırasında en önce o okunur; yoksa bütün YouTube'da aranır (günde
-   en fazla KART_GUNLUK_ARAMA kart, kart başına 1 search.list; popüler aramanın hakkından harcanmaz). Listemizde
-   olmayan kanalın ölçümü "onaysiz" işaretlenir ve hep "kontrol" kalır: k'ya, fk'ye ve kanal onayına girmez.
+   en fazla KART_GUNLUK_ARAMA kart, kart başına 1 search.list; geniş aramanın hakkından harcanmaz). Listemizde
+   olmayan kanalın ölçümü "onaysiz" işaretlenir ve hep "kontrol" kalır; tahmine girişi 13. maddede.
    Bulunamayan kart VIDEO_YOK_GUN gün aranmaz, KART_EN_FAZLA_DENEME denemede düşer; kabul edilen ölçümü
    KART_HEDEF_VIDEO farklı videodan gelince listeden çıkar.
 11. Çok oyunlu videolar ("bir kart, 20 oyun"; bölüm = oyun adı): yalnız ayar.json'da "cok_oyunlu": true ise okunur. Oyun
@@ -93,9 +96,20 @@ Kaldırır Mı? - YouTube benchmark videolarından FPS okuma
 
 12. Eski "kontrol" kayıtları: ayar.json'da "kontrol_yeniden": true ise zWORMz'un eski yöntemle okunmuş "kontrol" kayıtları
    popüler oyundan başlayarak yeni yöntemle yeniden okunur. Yeni videoların günlük payından (GUNLUK_VIDEO_SANIYE)
-   harcamaz: onlar bitince ya da payları dolunca başlar, KONTROL_TAVAN'a kadar kalan süreyi (en fazla
-   KONTROL_YENIDEN_SANIYE) kullanır. Yalnız kabul edilen ("otomatik") yeni okuma eskisinin yerine geçer, eski değer
+   harcamaz: onlar bitince ya da payları dolunca başlar, KONTROL_TAVAN'a kadar kalan süreyi (günde en fazla
+   KONTROL_YENIDEN_SANIYE: 30 dk) kullanır. Doymuş oyunların kaydı okunmaz, tahminden 1,5 kattan uzak kayıtlar önce. Yalnız kabul edilen ("otomatik") yeni okuma eskisinin yerine geçer, eski değer
    "onceki_fps"te kalır; yeni okuma da "kontrol" çıkarsa eski kayıt korunur ve bir daha okunmaz.
+
+13. Geniş arama (2026-12-29, ayar.json "genis_arama": {"acik": true}): v=0, sonra v=1 oyunlar popülerlik sırasıyla bütün
+   YouTube'da aranır (günde en fazla GUNLUK_ARAMA oyun, oyun başına 1 search.list). FPS kilidi olan ve her kartta HAFIF_FPS
+   üstü tahmin edilen oyunlar en sonda; aranan oyun VIDEO_YOK_GUN gün, onaylı kanalda bekleyen videosu olan ya da okumaları
+   zaten yeterli / çelişen oyun hiç aranmaz. Bir aramadan en fazla GENIS_VIDEO video: hepsi farklı kanaldan, mümkünse biri
+   zayıf biri güçlü kart. Video şartları genis_plani'nda; YASAK_KANALLAR ve elle okunan videolar okunmaz. Günlük 7 saatin
+   GENIS_GUNLUK_SANIYE'si (3,5 saat) önce bu işindir, kullanmadığı süre 8. maddedeki sıraya kalır.
+   Ölçümler "onaysiz" işaretli ve "kontrol" kalır. Okuma ekrandaki AVG ile doğrulanır ("okuma_onayi": "avg"); AVG yoksa kontrol
+   modeli aynı kesiti okur, %15 içindeyse "model", değilse "tutmadi" (günde en fazla GENIS_KONTROL_GUNLUK istek). Doğrulanan
+   ölçüm tahmine yalnız "tahmine_kat": true iken ve motor/topluluk_kalibrasyon.py'nin "Onaysız ölçümler" kuralıyla girer
+   (2 kart, 2 kanal, kanallar arası en çok %25 fark); fk'ye, genel ayar çarpanlarına ve kanal onayına hiç girmez.
 
 Kalıcı olarak sadece kendi çıkardığımız sayılar ve video kimliği saklanır (YouTube API kuralları:
 başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalıştırma raporunda görünür.
@@ -109,6 +123,8 @@ başlık/açıklama gibi ham veri kalıcı saklanmaz). Başlıklar sadece çalı
   data/youtube/oyun_istekleri.json  listede olmayan oyunlar için otomatik istekler {ad: son görülme günü}
   data/youtube/oncelikli_kartlar.json  yeni eklenen kartların arama durumu (yalnız bu betik yazar)
   data/youtube/cok_oyunlu.json  çok oyunlu videoların bakılmış bölümleri: {video: {bölüm saniyesi: "okundu" | elenme nedeni}}
+  data/youtube/genis_arama.json  geniş aramanın durumu: aranan oyunlar, okunmayı bekleyen videolar, çelişen oyunlar, günlük
+                               ölçümsüz oyun sayıları (yalnız bu betik yazar)
 Kullanım: python arac/youtube_fps.py [video_sayisi]      (varsayılan 3)
 """
 import datetime
@@ -137,6 +153,7 @@ BUTCE = os.path.join(KLASOR, "butce.json")
 OLCEKLEME = os.path.join(KLASOR, "olcekleme.json")
 HATALAR = os.path.join(KLASOR, "hatalar.json")
 COK_OYUNLU = os.path.join(KLASOR, "cok_oyunlu.json")
+GENIS = os.path.join(KLASOR, "genis_arama.json")
 
 # Kanal kimlikleri (isimle değil kimlikle eşleşir; kopya kanallar karışmasın)
 KANALLAR = {
@@ -200,8 +217,8 @@ EN_FAZLA_SAYFA = 200               # güvenlik sınırı: kanal arşivinde en fa
 KISA_SAYFA = 40                    # günlük YouTube kotası payı tam gezmeye yetmezse kanal başına bu kadar sayfa
 # YouTube Data API günlük kotası 10.000 birim; en fazla %60'ı kullanılır. Bir tam gezme (2026-12-26): 112 sayfa
 # (zWORMz 82, Ancient Gameplays 24, Benchmark Blitzz 6; elle "kontrol" olan Tech Imperium ve Testing Games gezilmez)
-# + sayfa başına en çok 1 ayrıntı isteği + küçük işler = en çok ~240 birim; günde 9 çalıştırma + 20 arama (2000) =
-# en çok ~4200 birim.
+# + sayfa başına en çok 1 ayrıntı isteği + küçük işler = en çok ~240 birim; günde 9 çalıştırma + 20 oyun araması +
+# 5 kart araması (arama ve ayrıntıları 101'er birim) = en çok ~4700 birim.
 YT_GUNLUK_BIRIM = 6000
 TAM_GEZME_BIRIM = 400              # bir tam gezme için ayrılan pay (~320 + büyüme payı)
 EN_FAZLA_HATA = 3                  # bu kadar başarısız okumadan sonra video kalıcı olarak atlanır
@@ -214,7 +231,7 @@ EN_FAZLA_GECICI = 1                # devre kesici: bir video bütün modellerde 
 # Popüler oyun kotası: günlük istek bütçesinin en az POPULER_EN_AZ, en fazla POPULER_EN_FAZLA'sı "sira"sı en iyi
 # POPULER_HAVUZ oyuna. Her pencere önce bu kotayı (en az) doldurmaya çalışır; en fazlaya ulaşınca o gün havuzdaki
 # oyunların videoları okunmaz. Oyunlar ağırlıklı rastgele seçilir (YouTube ölçümü az olan önce), 7 gün tekrar
-# seçilmez; onaylı kanallarda video bulunamayan oyun 14 gün aranmaz (search.list = 100 YouTube kota birimi).
+# seçilmez; yalnız kanalların son 50 videosuna bakılır (arama yok).
 POPULER = os.path.join(KLASOR, "populer.json")
 ONCELIKLI = os.path.join(KLASOR, "oncelikli_oyunlar.json")   # ölçümü az popüler oyunlar: hepsinden önce okunur
 ONCELIKLI_KARTLAR = os.path.join(KLASOR, "oncelikli_kartlar.json")   # yeni eklenen kartlar: videosu aranır
@@ -232,7 +249,19 @@ POPULER_EN_FAZLA = 10
 POPULER_TEKRAR_GUN = 7
 VIDEO_YOK_GUN = 14
 ARAMA_BIRIM = 100                  # YouTube Data API search.list maliyeti
-GUNLUK_ARAMA = 20                  # günde en fazla bu kadar search.list (2000 birim; günlük kota 10.000)
+GUNLUK_ARAMA = 20                  # geniş aramada günde en fazla bu kadar oyun, oyun başına 1 search.list (2000 birim)
+# Geniş arama (13. madde): v < AZ_VIDEO olan oyunlar bütün YouTube'da
+GENIS_GUNLUK_SANIYE = GUNLUK_VIDEO_SANIYE // 2     # günlük video süresinin önce bu işe ayrılan payı (3,5 saat)
+GENIS_SONUC = 50                   # bir aramadan bakılan sonuç (search.list'in en çoğu; birimi değiştirmez)
+GENIS_VIDEO = 3                    # bir aramadan en fazla bu kadar video, hepsi farklı kanaldan
+OLCUMSUZ_ILK = (100, 200, 500)     # Actions özeti: en popüler kaç oyunda ölçümü olmayanlar sayılır
+OLCUMSUZ_GUN = 30                  # günlük sayılar bu kadar gün tutulur (genis_arama.json "olcumsuz")
+GENIS_VIDEO_SANIYE = 40 * 60       # bundan uzun video okunmaz
+SHORTS_SANIYE = 180                # YouTube Shorts'un en uzunu; bu ve altındaki videolara bakılmaz
+GENIS_KONTROL_GUNLUK = 10          # onaysız okumaların doğrulanmasına günde en fazla bu kadar 3.8 Flash / Hydrogen isteği
+HAFIF_FPS, HAFIF_KART = 200, 20    # her kartta (HAFIF_KART puanın altı hariç) bunun üstünde tahmin edilen oyun en son aranır
+# Hiçbir aramada okunmayan kanallar (adıyla; kopya kanallar da): kapalı olanlar ve elle listede yasak olanlar
+YASAK_KANALLAR = ("Tech Imperium", "Testing Games", "Hardware Tested", "QualityTechSG", "Jansn Benchmarks")
 # Ekran kartı önceliği: eski/orta nesil kartların ölçümleri çoğalsın, en yeni nesil azalsın (tamamen kesilmeden).
 # CPU karşılaştırma videoları (KANAL_TUR "cpu") bu ağırlığa ve üst sınıra takılmaz; CPU payı kurallarıyla okunur.
 GPU_AGIRLIK = {"yuksek": 3.0, "normal": 1.5, "dusuk": 0.5, None: 1.0}
@@ -265,7 +294,7 @@ AZ_VIDEO = 2                       # v bundan azsa oyunun videosu yetersiz: önc
 DOYMUS_VIDEO = 6                   # v bu kadar olunca oyunun yalnız eksik kart grubundan videosu okunur; eksik yoksa "doymuş"
 DOYMUS_KART = 3                    # doymuş oyunda en az bu kadar farklı kart: biri zayıf, biri güçlü
 ZAYIF_KART, GUCLU_KART = 40, 60    # puanı bunun altındaki kart zayıf; bu ve üstündeki güçlü
-OYUN_GUNLUK_VIDEO = 2              # bir günde aynı oyundan en fazla bu kadar video
+OYUN_GUNLUK_VIDEO = 2              # bir günde aynı oyundan en fazla bu kadar video (geniş aramanın üçüncüsü ertesi gün)
 DOYMUS_KART_VIDEO = 3              # ölçümü gereken kartın doymuş oyunlardan en fazla bu kadar videosu okunur
 ESKI_VIDEO_YIL = 3                 # bundan eski video yalnız v < AZ_VIDEO olan oyun için okunur
 CANLI_HEDEF = 5                    # "canli" öncelikli oyun: son ESKI_VIDEO_YIL yıldan kabul edilen ölçümü bundan azsa öncelikli
@@ -1237,6 +1266,7 @@ class Gemini:
         self.gunluk_dolu = set(self.dolu_kaydi)   # bugün günlük sınırı dolan modeller (önceki çalıştırmalar dahil)
         self.istek_hakki = istek_hakki   # bu çalıştırmada atılabilecek en fazla istek (günlük toplamdan kalan)
         self.gonderilen = 0   # bu çalıştırmada Gemini'ye gönderilen video saniyesi
+        self.video_saniye = {}   # aynısı video başına (sure_dagit oyunlara dağıtır)
         self.sure = 0
         self.istek = 0        # bu çalıştırmada generateContent'e giden istek (hatalılar dahil)
         self.basarili = 0     # bunlardan cevap (HTTP 200) alınanlar
@@ -1395,7 +1425,7 @@ class Gemini:
             '"etiket": "1080p Ultra DLSS Quality FG", ' + (MOD_ORNEK if mod else "") + '"okumalar": [' + self._ornek_okuma(ek_istem) + ']}]}'
         )
         c = self._sor(video_id, istem, modeller=modeller) if modeller else self._sor(video_id, istem)
-        self.gonderilen += self.sure
+        self._gonderildi(video_id, self.sure)
         return c
 
     @staticmethod
@@ -1463,7 +1493,7 @@ class Gemini:
         )
         c = (self._sor(video_id, istem, kesitler=kesitler, yalniz_ana=yalniz_ana, modeller=modeller) if modeller
              else self._sor(video_id, istem, kesitler=kesitler, yalniz_ana=yalniz_ana))
-        self.gonderilen += sum(s_ - b for b, s_ in kesitler)
+        self._gonderildi(video_id, sum(s_ - b for b, s_ in kesitler))
         return {"birden_fazla_gpu": bool(c.get("birden_fazla_gpu")), "bolumler": c.get("bolumler") or []}
 
     def cpu_oku(self, video_id, bolumler, cpular, yalniz_ana=False, modeller=None):
@@ -1484,8 +1514,13 @@ class Gemini:
         )
         c = (self._sor(video_id, istem, kesitler=kesitler, yalniz_ana=yalniz_ana, modeller=modeller) if modeller
              else self._sor(video_id, istem, kesitler=kesitler, yalniz_ana=yalniz_ana))
-        self.gonderilen += sum(s_ - b for b, s_ in kesitler)
+        self._gonderildi(video_id, sum(s_ - b for b, s_ in kesitler))
         return {"bolumler": c.get("bolumler") or []}
+
+    def _gonderildi(self, video_id, saniye):
+        self.gonderilen += saniye
+        d = self.__dict__.setdefault("video_saniye", {})
+        d[video_id] = d.get(video_id, 0) + saniye
 
 
 def _hata_ayrintisi(e):
@@ -2008,8 +2043,9 @@ def cok_oyunlu_geri_al(islenen, olcumler, yt, esl):
     return sayi
 
 
-def video_plani(v, kanal_id, esl, olculen):
+def video_plani(v, kanal_id, esl, olculen, varsayilan_coz=None):
     """Bir video için ne yapılacağı; Gemini'ye istek atılmaz (kuru çalıştırma da bunu kullanır).
+    varsayilan_coz: adında çözünürlük yazmayan bölümlerin çözünürlüğü.
     durum: "oku"   -> gruplar: her biri tek istek (bölüm listesi; None = bölümleri Gemini bulsun)
            "bitti" -> işlendi sayılır, istek gerekmez
            "atla"  -> şimdilik atlanır (eşleştirme ileride iyileşirse tekrar denenir; 1 kota birimi)"""
@@ -2025,7 +2061,7 @@ def video_plani(v, kanal_id, esl, olculen):
         cpu = esl.cpu_bul(varsayilan) if varsayilan else None
     lap = KANAL_LAPTOP.get(kanal_id)
     minecraft = oyun_id in MINECRAFT_JAVA
-    tum = bolumleri_ayir(aciklama, sure, 1080 if lap and FHD_NOTU.search(aciklama or "") else None, minecraft)
+    tum = bolumleri_ayir(aciklama, sure, 1080 if lap and FHD_NOTU.search(aciklama or "") else varsayilan_coz, minecraft)
     if kanal_id in KANAL_ISTEM:       # kendi okuma kuralı: kesiti de eskisi gibi
         for b in tum:
             b["menusuz"] = True
@@ -2562,14 +2598,25 @@ def model_sayac_satiri(butce):
     return ", ".join(parca)
 
 
-def kontrol_modeli_kalani(gem, butce):
-    """3.8 Flash + Hydrogen'in bugün kalan isteği, örneklem kontrolü ve kanal paylarının (Benchmark Blitzz, kanal
-    doğrulaması) kalanları ayrıldıktan sonra: Lite'ın "kontrol" okumalarının yeniden okunmasına kalan."""
+def _kontrol_kalan(gem, butce):
+    """3.8 Flash + Hydrogen'in bugün kalan isteği, kanal paylarının (Benchmark Blitzz, kanal doğrulaması) kalanı hariç."""
     kalan = sum(max(0, min(gem.model_kalan(m), MODEL_GUNLUK.get(m, 0))) for m in getattr(gem, "kontrolcular", None) or [])
-    rezerv = max(0, ORNEK_GUNLUK - butce.get("ornek_istek", 0))
-    rezerv += sum(max(0, KANAL_GUNLUK_ISTEK.get(a, 0) - butce.get("kanal_istek", {}).get(a, 0)) for a in KANAL_MODELLER)
-    rezerv += max(0, KANAL_DOGRULAMA_GUNLUK - butce.get("kanal_dogrulama", 0))
-    return max(0, kalan - rezerv)
+    return (kalan - sum(max(0, KANAL_GUNLUK_ISTEK.get(a, 0) - butce.get("kanal_istek", {}).get(a, 0)) for a in KANAL_MODELLER)
+            - max(0, KANAL_DOGRULAMA_GUNLUK - butce.get("kanal_dogrulama", 0)))
+
+
+def genis_kontrol_hakki(gem, butce):
+    """Onaysız okumaların doğrulanmasına bugün kalan kontrol modeli isteği."""
+    return max(0, min(GENIS_KONTROL_GUNLUK - butce["genis"].get("kontrol_istek", 0), _kontrol_kalan(gem, butce)))
+
+
+def kontrol_modeli_kalani(gem, butce, genis=False):
+    """3.8 Flash + Hydrogen'in bugün kalan isteği, örneklem kontrolü ve kanal payları ayrıldıktan sonra: Lite'ın "kontrol"
+    okumalarının yeniden okunmasına kalan. genis: geniş arama açık; okumaların yarısı örnekleme girmediği için örneklem
+    payından GENIS_KONTROL_GUNLUK'ü onaysız okumalara ayrılır."""
+    ornek = ORNEK_GUNLUK - (GENIS_KONTROL_GUNLUK if genis else 0) - butce.get("ornek_istek", 0)
+    ayrilan = GENIS_KONTROL_GUNLUK - butce["genis"].get("kontrol_istek", 0) if genis else 0
+    return max(0, _kontrol_kalan(gem, butce) - max(0, ornek) - max(0, ayrilan))
 
 
 # ------------------------------------------------------------------ kapsam önceliği ve kanal doğrulaması
@@ -2595,16 +2642,33 @@ def uclu(k):
     return (k.get("oyun_id"), k.get("gpu"), k.get("ayar"))
 
 
-def elle_sayilanlar(olcumler, onayli, oyunlar, parcalar):
-    """Kalibrasyona giren elle okumalar (topluluk_kalibrasyon.elle_gruplari; elle_okumalar.json olcumler.json'un yanında);
-    kalibrasyon kapalıysa boş."""
-    if not (_oku(AYAR_DOSYA, {}) or {}).get("kalibrasyona_kat"):
-        return []
+def _elle_gruplari(olcumler, onayli, oyunlar, parcalar, onaysiz_kat, celisen=None):
+    """topluluk_kalibrasyon.elle_gruplari: elle okumalar (elle_okumalar.json, olcumler.json'un yanında) ve onaysiz_kat ise
+    geniş aramanın doğrulanmış onaysız ölçümleri"""
     okumalar = TK.elle_okumalar(olcumler, os.path.join(os.path.dirname(OLCUMLER), os.path.basename(TK.ELLE_OKUMALAR)))
-    if not okumalar:
+    onaysiz = TK.onaysiz_olcumler(olcumler, okumalar) if onaysiz_kat else []
+    if not okumalar and not onaysiz:
         return []
     return TK.elle_gruplari(okumalar, TK.surum_farklari(oyunlar), parcalar, None,
-                            [k for k in olcumler if kabul_edilen(k, onayli)])
+                            [k for k in olcumler if kabul_edilen(k, onayli)], onaysiz, celisen)
+
+
+def elle_sayilanlar(olcumler, onayli, oyunlar, parcalar):
+    """Kalibrasyona giren elle okumalar ("tahmine_kat" açıksa tahmine giren onaysız ölçümler de); kalibrasyon kapalıysa boş."""
+    ayar = _oku(AYAR_DOSYA, {}) or {}
+    return _elle_gruplari(olcumler, onayli, oyunlar, parcalar, TK.onaysiz_acik_mi(ayar)) if ayar.get("kalibrasyona_kat") else []
+
+
+def onaysiz_durumu(olcumler, onayli, oyunlar, parcalar):
+    """"tahmine_kat"tan bağımsız: ({onaysız ölçümüyle tahmine girebilecek oyunlar}, {çelişen oyun: {kanal: oran}})"""
+    celisen = {}
+    gruplar = _elle_gruplari(olcumler, onayli, oyunlar, parcalar, True, celisen)
+    return {g["oyun_id"] for g in gruplar if g.get("onaysiz")}, celisen
+
+
+def elle_videolar():
+    """Elle okunan bütün videolar: aramada okunmaz (videonun otomatik kaydı elle okumayı kalibrasyondan çıkarırdı)"""
+    return {k.get("video") for k in TK.elle_okumalar([], os.path.join(os.path.dirname(OLCUMLER), os.path.basename(TK.ELLE_OKUMALAR)))}
 
 
 def kapsam_sayimi(olcumler, onayli, elle=()):
@@ -2998,7 +3062,7 @@ def video_oku(gem, p, kanal_id, bugun):
                 **d, "tarih": bugun, "model": gem.son_model or gem.model}, gem, kesit(b)))
             ornek_isaretle(s["kayitlar"][-1], gem, kesit(b))
             k_son = s["kayitlar"][-1]
-            if k_son["durum"] == "kontrol" and k_son.get("model") == OKUYUCU_MODEL and not k_son.get("kesit"):
+            if (kanal_id not in KANALLAR or k_son["durum"] == "kontrol" and k_son.get("model") == OKUYUCU_MODEL) and not k_son.get("kesit"):
                 k_son["kesit"] = list(kesit(b))      # kontrol modelleriyle yeniden okunabilsin
     if cok_gpu:
         for k in s["kayitlar"]:
@@ -3193,15 +3257,14 @@ def _gun_once(gun, tarih, sure):
 
 def populer_sirasi(havuz, video_sayisi, depo, gun, rng=None, oncelikli=()):
     """Bugün denenecek popüler oyunlar, ağırlıklı rastgele sırada (Efraimidis-Spirakis: anahtar u^(1/w)).
-    Son POPULER_TEKRAR_GUN günde seçilen ve son VIDEO_YOK_GUN günde videosu bulunamayan oyunlar çıkar.
+    Son POPULER_TEKRAR_GUN günde seçilen oyunlar çıkar.
     rng verilmezse günün tarihiyle tohumlanır: aynı gündeki pencereler aynı sırayı görür.
-    oncelikli: listedeki oyunlar verilen sırayla en başa (tekrar ve video yok süreleri onlarda da geçerli)."""
+    oncelikli: listedeki oyunlar verilen sırayla en başa (tekrar süresi onlarda da geçerli)."""
     rng = rng or random.Random(gun)
     adaylar = []
     for o in havuz:
         a = str(o["id"])
-        if (_gun_once(gun, depo.get("secilen", {}).get(a), POPULER_TEKRAR_GUN)
-                or _gun_once(gun, depo.get("video_yok", {}).get(a), VIDEO_YOK_GUN)):
+        if _gun_once(gun, depo.get("secilen", {}).get(a), POPULER_TEKRAR_GUN):
             continue
         adaylar.append((rng.random() ** (1 / populer_agirlik(video_sayisi.get(o["id"], 0))), o))
     yer = {a: i for i, a in enumerate(oncelikli)}
@@ -3305,21 +3368,249 @@ def kart_video_plani(v, kanal_id, kart, esl, olculen):
     return {**video_plani(v, kanal_id, esl, olculen), "baslik": baslik}
 
 
-def onaysiz_isaretle(kayitlar):
-    """Listemizde olmayan kanalın ölçümü: hep "kontrol" (yeniden okuma, örneklem ve doğrulama adımlarına da girmez)."""
+def onaysiz_isaretle(kayitlar, kanal_adi=None):
+    """Listemizde olmayan kanalın ölçümü: hep "kontrol" (Lite'ın yeniden okuma, örneklem ve doğrulama adımlarına da girmez).
+    Tahmine ancak topluluk_kalibrasyon.elle_gruplari'nın kuralıyla girer; bunun için kanalın adı ("kanal_adi"; elle
+    okumalarla karşılaştırılır) ve okumanın kendisinin doğruluğu ("okuma_onayi") yazılır: "avg" ekrandaki AVG anlık
+    okumalarla uyuşuyor, "bekliyor" kontrol modeli aynı kesiti okuyacak (sonucu okuma_onayla yazar)."""
     for k in kayitlar:
-        k.update(durum="kontrol", onaysiz=True)
-        for a in ("ornek", "dogrulama", "kesit"):
+        k["okuma_onayi"] = ("tutmadi" if "birden fazla kart" in (k.get("not") or "") else
+                            "avg" if k.get("avg") and k["durum"] == "otomatik" else "bekliyor")
+        k.update(durum="kontrol", onaysiz=True, **({"kanal_adi": kanal_adi} if kanal_adi else {}))
+        for a in ("ornek", "dogrulama") + (() if k["okuma_onayi"] == "bekliyor" else ("kesit",)):
             k.pop(a, None)
         not_ekle(k, "onaysız kanal")
 
 
-def kart_tahmini(oyun, gpu, cpu, ram, ayar):
-    """Uygulamanın 1080p tahmini (yuvarlanmamış); sonucu ekran kartı sınırlamıyorsa None."""
+def okuma_onayla(k, d, model):
+    """Onaysız okumanın kontrol modelinin aynı kesitten okumasıyla (d) karşılaştırılması. Dönüş: "tuttu" | "tutmadi"."""
+    fark = abs(k["fps"] - d["fps"]) / d["fps"] if d.get("fps") else 1.0
+    tuttu = fark <= ORNEK_FARK
+    k.update(okuma_onayi="model" if tuttu else "tutmadi", onay_model=model, onay_fps=d["fps"], onay_fark=round(fark, 3))
+    k.pop("kesit", None)
+    return "tuttu" if tuttu else "tutmadi"
+
+
+def onay_bekleyenler(olcumler, sira):
+    """Kontrol modelinin okuyacağı onaysız kayıtlar, popüler oyundan başlayarak."""
+    return sorted((k for k in olcumler if k.get("okuma_onayi") == "bekliyor" and k.get("kesit")
+                   and k.get("yeniden_deneme", 0) < YENIDEN_EN_FAZLA_DENEME),
+                  key=lambda k: (sira.get(k["oyun_id"], 10 ** 9), k["video"], k["bas"]))
+
+
+def fps_motoru():
+    """site/fps_motoru.py (uygulamadaki tahminin aynısı)"""
     yol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
     if yol not in sys.path:
         sys.path.append(yol)
     import fps_motoru as F
+    return F
+
+
+# ------------------------------------------------------------------ geniş arama (v < AZ_VIDEO olan oyunlar, bütün YouTube)
+def oyun_sorgusu(ad):
+    return f"{arama_sorgusu(ad)} FPS test 1080p"
+
+
+def yasak_kanal_mi(ad):
+    return TK.kanal_anahtari(ad) in {TK.kanal_anahtari(x) for x in YASAK_KANALLAR}
+
+
+def hafif_oyunlar(oyunlar, parcalar):
+    """Yüksek ayarda, en güçlü işlemciyle, her kartta (HAFIF_KART puanın altındakiler hariç) HAFIF_FPS'in üstünde tahmin
+    edilen oyunların kimlikleri: kart farkı az şey anlatır, en son aranırlar."""
+    F = fps_motoru()
+    kartlar = sorted((g for g in parcalar.get("gpu", []) if (g.get("puan") or 0) >= HAFIF_KART), key=lambda g: g["puan"])
+    cpu = max((c for c in parcalar.get("cpu", []) if c.get("puan")), key=lambda c: c["puan"], default=None)
+    if not kartlar or not cpu:
+        return set()
+    pc = [F.pc_olustur(g, cpu, 32) for g in kartlar]
+    return {o["id"] for o in oyunlar if (o.get("min") or o.get("oner")) and all(F.tahmin(o, p, "yuksek", 1080)[0] > HAFIF_FPS for p in pc)}
+
+
+def genis_sirasi(oyunlar, video_sayisi, depo, bugun, hafif=(), videolu=()):
+    """Bütün YouTube'da aranacak oyunlar: önce v=0, sonra v=1, içlerinde popülerlikle; FPS kilidi olan ve hafif oyunlar en
+    sonda. Son VIDEO_YOK_GUN günde arananlar (bulunsa da: aynı arama aynı sonucu verir), daha çıkmamış oyunlar ve videolu
+    (okunacak videosu bekleyen ya da onaysız okumaları yeterli / çelişen oyunlar) aranmaz."""
+    def sira(o):
+        return bool(o.get("fpsKilidi")) or o["id"] in hafif, video_sayisi.get(o["id"], 0), o.get("sira", 10 ** 9)
+    return sorted((o for o in oyunlar if "id" in o and o.get("ad") and video_sayisi.get(o["id"], 0) < AZ_VIDEO
+                   and o["id"] not in videolu and (o.get("cikis") or "") <= bugun
+                   and not _gun_once(bugun, depo["aranan"].get(str(o["id"])), VIDEO_YOK_GUN)), key=sira)
+
+
+# Ön ayarla yapılmamış test: "Optimized Settings", "Best Graphics Settings", modlu oyun
+ELENEN_BASLIK = re.compile(r"\boptimi[sz]\w*|\bbest\b.{0,30}\bsettings?\b|\bsettings? guide\b|\bfps boost\b|\b(?:mods?|modded|modpack|reshade)\b", re.I)
+OYUN_SATIRI = re.compile(r"^\W*(?:game|oyun)\s*[:\-–]\s*(.+?)\s*$", re.I | re.M)
+AYAR_SATIRI = re.compile(r"^\W*(?:(?:graphics?|game|video|in-?game)\s+)?(?:settings?|preset|quality|ayarlar)\s*[:\-–]\s*(.+?)\s*$", re.I | re.M)
+# Bölümlerden ayrı bir satırda açık olduğu yazan ölçekleme / kare üretme ("Upscaling: DLSS Quality", "Frame Generation: On")
+OLCEK_ACIK = re.compile(r"\b(?:dlss|fsr|xess)\b[^\n]{0,20}\b(?:quality|balanced|performance|on|enabled)\b"
+                        r"|\b(?:fg|frame ?gen(?:eration)?)\b[^\n]{0,12}\b(?:on|enabled|x[234]|[234]x)\b", re.I)
+
+
+def yazan_cozunurluk(baslik, aciklama):
+    """Başlıkta (yoksa açıklamada) yazan tek çözünürlük; birden fazlaysa ya da 1080p değilse 0, hiç yazmıyorsa None."""
+    for metin in (baslik.lower(), aciklama.lower()):
+        bulunan = {c for r, c in COZ if re.search(r, metin)} | ({1080} if FHD_NOTU.search(metin) else set())
+        if bulunan:
+            return 1080 if bulunan == {1080} else 0
+    return None
+
+
+def tek_ayar_bolumu(aciklama, sure):
+    """Bölüm listesi olmayan videoda ayar açıklamada tek değer olarak yazıyorsa ("Settings: High") bütün videoyu kapsayan
+    bölüm; yazmıyorsa ya da birden fazlaysa None."""
+    satir = AYAR_SATIRI.search(aciklama)
+    etiket = bolum_etiketi("1080p " + satir.group(1)) if satir else None
+    if not etiket:
+        return None
+    bulunan = satir.group(1).lower()
+    for r, a in AYAR:
+        if re.search(r, bulunan):
+            bulunan = re.sub(r, " ", bulunan, count=1)
+            break
+    if any(re.search(r, bulunan) for r, _ in AYAR):
+        return None
+    return {"bas": 0, "son": sure, "ad_ham": satir.group(1), **etiket, "ayar": "ultra" if etiket["ayar"] == "cok_yuksek" else etiket["ayar"]}
+
+
+def genis_plani(v, oyun_id, esl, olculen):
+    """Bütün YouTube'da bulunan video için (okuma planı, None) ya da (None, elenme nedeni). Oyun ve kart başlıkta, yoksa
+    açıklamada; ayar ve 1080p bölüm adında, açıklamada ya da (bölüm listesi yoksa) ekranda; işlemci başlıkta ya da
+    açıklamada yazmalı. Oyun eşleştirmesi oyun_basliktan'ın kurallarıyla."""
+    sn, sure = v["snippet"], sure_saniye(v["contentDetails"]["duration"])
+    baslik, aciklama, kanal_id = sn["title"], sn.get("description") or "", sn.get("channelId")
+    if not kanal_id or kanal_id in KANALLAR or yasak_kanal_mi(sn.get("channelTitle")):
+        return None, "kanal"
+    if sure <= SHORTS_SANIYE or re.search(r"#shorts?\b", baslik + " " + aciklama, re.I):
+        return None, "Shorts"
+    if sure > GENIS_VIDEO_SANIYE:
+        return None, f"{GENIS_VIDEO_SANIYE // 60} dakikadan uzun"
+    if ELENEN_BASLIK.search(baslik):
+        return None, "ön ayarla yapılmamış test"
+    tam, oyun_satiri = baslik, OYUN_SATIRI.search(aciklama)
+    if oyun_satiri and esl.oyun_basliktan(baslik, sn.get("publishedAt")) is None and not esl.baska_oyun(baslik, oyun_id, sn.get("publishedAt")):
+        tam = f"{oyun_satiri.group(1)} | {tam}"
+    kartlar = _kartlar(baslik, esl)
+    if not kartlar:
+        kartlar = [k for k in [cok_oyunlu_kart(baslik, aciklama, esl)[0]] if k]
+        tam = " | ".join(kartlar + [tam])
+    if len(kartlar) != 1 or not kartlar[0]:
+        return None, "tek ekran kartı yazmıyor"
+    p = {**video_plani({**v, "snippet": {**sn, "title": tam}}, kanal_id, esl, olculen, yazan_cozunurluk(baslik, aciklama)),
+         "baslik": baslik}
+    if p["oyun_id"] != oyun_id:
+        return None, "başka oyun"
+    if p["durum"] != "oku":
+        return None, p["neden"]
+    if p["gruplar"] == [None]:
+        if yazan_cozunurluk(baslik, aciklama) == 0:
+            return None, "1080p değil"
+        tek = tek_ayar_bolumu(aciklama, sure)
+        if tek and not gonderilir(tek):
+            return None, "ölçekleme / kare üretme açık ya da ayar değiştirilmiş"
+        if tek:
+            p.update(tum=[tek], uygun=[tek], gruplar=[[tek]], tahmini=kesit(tek)[1] - kesit(tek)[0])
+    bolumler = {ad for _, ad in bolum_satirlari(aciklama)}
+    if not any(OLCEK_ADI.search(ad) for ad in bolumler):       # hangi bölümde açık olduğu belli değil
+        diger = "\n".join(x for x in aciklama.splitlines() if not any(r.match(x) for r in BOLUM_RE))
+        if OLCEK_ADI.search(re.sub(NATIVE_AA, " ", baslik.lower())) or OLCEK_ACIK.search(re.sub(NATIVE_AA, " ", diger.lower())):
+            return None, "ölçekleme / kare üretme açık"
+    cpu, ham, ram = cok_oyunlu_islemci(baslik, aciklama, p["gpu"], esl)
+    if not cpu:
+        return None, "işlemci yazmıyor ya da tanınmıyor"
+    return {**p, "cpu": cpu, "cpu_ham": ham, "ram": ram}, None
+
+
+OLCEK_ADI = re.compile(r"\b(?:dlss|fsr|xess)\b|" + FG.pattern, re.I)
+
+
+def genis_sec(adaylar, puan, n=GENIS_VIDEO):
+    """adaylar: [(plan, kanal kimliği, kanal adı)], arama sırasıyla -> en fazla n video, hepsi farklı kanaldan; mümkünse ilk
+    ikisi biri zayıf (ELLE_ZAYIF_KART'ın altındaki önce: tahmini düşürme kuralı onu ister), biri güçlü kart. Bölüm listesi
+    olmayan (bütün video gönderilir) ve günlük payı sınırlı RTX 50 / RX 9000 videoları sonda."""
+    adaylar = sorted(adaylar, key=lambda a: (yeni_nesil_mi(a[0]), a[0]["gruplar"] == [None]))
+
+    def ayni_kanal(a, b):
+        return a[1] == b[1] or TK.kanal_anahtari(a[2]) == TK.kanal_anahtari(b[2])
+    zayif = sorted((a for a in adaylar if puan.get(a[0]["gpu"], ZAYIF_KART) < ZAYIF_KART),
+                   key=lambda a: puan[a[0]["gpu"]] >= TK.ELLE_ZAYIF_KART)
+    guclu = [a for a in adaylar if puan.get(a[0]["gpu"], 0) >= GUCLU_KART]
+    secilen = next(([z, g] for z in zayif for g in guclu if not ayni_kanal(z, g)), []) or zayif[:1]
+    while len(secilen) < n:
+        kalan = [a for a in adaylar if not any(ayni_kanal(a, b) for b in secilen)]
+        if not kalan:
+            break
+        olan = {b[0]["gpu"] for b in secilen}
+        secilen.append(next((a for a in kalan if a[0]["gpu"] not in olan), kalan[0]))
+    return secilen[:n]
+
+
+GENIS_ACIKLAMA = ("Geniş arama (arac/youtube_fps.py, 13. madde): aranan {oyun: son arama günü}, aday {oyun: okunmayı bekleyen "
+                  "video kimlikleri}, olcumsuz {gün: {ilk N oyun: ölçümü olmayan sayısı}}, celiski {oyun: {kanal: gerçek / tahmin}}. "
+                  "Yalnız bu betik yazar.")
+
+
+def genis_ac(depo, bugun):
+    """data/youtube/genis_arama.json: eksik alanlar tamamlanır, süresi geçen aramalar atılır."""
+    depo = depo if isinstance(depo, dict) else {}
+    return {"aciklama": GENIS_ACIKLAMA,
+            "aranan": {o: t for o, t in (depo.get("aranan") or {}).items() if _gun_once(bugun, t, VIDEO_YOK_GUN)},
+            "aday": dict(depo.get("aday") or {}), "celiski": dict(depo.get("celiski") or {}),
+            "olcumsuz": {g: n for g, n in (depo.get("olcumsuz") or {}).items() if _gun_once(bugun, g, OLCUMSUZ_GUN)}}
+
+
+def dagilim_sirasi(v):
+    """Actions özetindeki dağılım: 0 / 1 / 2-5 / 6+ videolu oyun"""
+    return min(v, 2) if v < DOYMUS_VIDEO else 3
+
+
+def sure_dagit(gem, butce, video_oyun, olcumler):
+    """Gönderilen video saniyelerini (yeni ve yeniden okumalar) butce["oyun_saniye"]e oyun başına ekler. Oyunu okunan plandan
+    (video_oyun), yoksa videonun ölçümlerinden; CPU karşılaştırması gibi tek oyunu olmayan video sayılmaz."""
+    oyunlar = {**{k["video"]: k.get("oyun_id") for k in olcumler if k.get("tur") != "cpu"}, **video_oyun}
+    kayit = getattr(gem, "video_saniye", {})
+    for vid in list(kayit):
+        saniye, oyun = kayit.pop(vid), oyunlar.get(vid)
+        if oyun is not None and saniye:
+            butce["oyun_saniye"][str(oyun)] = butce["oyun_saniye"].get(str(oyun), 0) + saniye
+
+
+def oncelik_satirlari(butce, genis_depo, bugun, oyun_ad, olcumler, giren, acik, tahmine_kat):
+    """Actions özeti: günün okuma dağılımı, ölçümsüz oyun sayıları ve düne göre farkı, geniş arama (açıksa), çelişen oyunlar,
+    en çok süre harcanan 5 oyun. giren: onaysiz_durumu'nun tahmine girebilecek oyunları."""
+    def ad(i):
+        return oyun_ad.get(int(i), str(i))
+    d, sayilar = butce["dagilim"], genis_depo["olcumsuz"].get(bugun, {})
+    onceki = max((g for g in genis_depo["olcumsuz"] if g < bugun), default=None)
+    fark = {n: s - genis_depo["olcumsuz"][onceki][n] for n, s in sayilar.items() if n in genis_depo["olcumsuz"][onceki]} if onceki else {}
+    r = ["", "### Öncelik", "",
+         f"Bugün okunan {sum(d)} video: 0 videolu oyundan {d[0]} · 1 videoludan {d[1]} · 2-{DOYMUS_VIDEO - 1} videoludan {d[2]} · "
+         f"{DOYMUS_VIDEO}+ videoludan {d[3]}",
+         "", "Ölçümsüz oyun: " + " · ".join(
+             f"ilk {n}: {s}" + (f" ({fark[n]:+d})" if fark.get(n) else " (0)" if n in fark else "")
+             for n, s in sayilar.items()) + (f", {onceki} gününe göre" if onceki else " (önceki gün kaydı yok)")]
+    if acik:
+        g, videolar = butce["genis"], set(butce["genis"]["video"])
+        onay = [k.get("okuma_onayi") for k in olcumler if k.get("onaysiz") and k["video"] in videolar]
+        r += ["", f"Geniş arama (bugün): aranan {len(g['aranan'])} oyun, bulunan {g['bulunan']} video, okunan {len(videolar)}; kabul edilen "
+                  f"(okuması doğrulanan) {sum(o in ('avg', 'model') for o in onay)} ölçüm, kontrol modelini bekleyen "
+                  f"{onay.count('bekliyor')}, tutmayan {onay.count('tutmadi')} · süre {g['saniye'] // 60}/{GENIS_GUNLUK_SANIYE // 60} dk · "
+                  f"tahmine girebilecek oyun: {len(giren)}"
+                  + (f" ({', '.join(ad(i) for i in sorted(giren, key=ad))})" if giren else "")
+                  + ("" if tahmine_kat else "; tahmine_kat kapalı, girmiyor")]
+        if g["bulunamayan"]:
+            r += ["", f"Geniş aramada videosu bulunamayan {len(g['bulunamayan'])} oyun: " + ", ".join(map(ad, g["bulunamayan"]))]
+    if genis_depo["celiski"]:
+        r += ["", f"Çelişki (kanalların gerçek / tahmin oranı %{round((TK.ONAYSIZ_KANAL_FARK - 1) * 100)}'ten fazla ayrı, tahmine girmez): "
+              + " · ".join(f"{ad(i)} ({', '.join(f'{a} {x}' for a, x in o.items())})" for i, o in genis_depo["celiski"].items())]
+    en_cok = sorted(butce["oyun_saniye"].items(), key=lambda x: (-x[1], ad(x[0])))[:5]
+    return r + ["", "Bugün en çok süre harcanan 5 oyun: " + (", ".join(f"{ad(i)} {round(s / 60)} dk" for i, s in en_cok) or "—")]
+
+
+def kart_tahmini(oyun, gpu, cpu, ram, ayar):
+    """Uygulamanın 1080p tahmini (yuvarlanmamış); sonucu ekran kartı sınırlamıyorsa None."""
+    F = fps_motoru()
     pc = F.pc_olustur(gpu, cpu, ram)
     fps, sinir = F.tahmin(oyun, pc, ayar, 1080)
     ham = F._ham(oyun, pc, ayar, 1080)[0]
@@ -3409,12 +3700,12 @@ def plan_oyunlari(p, tum=False):
 
 
 def populer_temizle(depo, gun):
-    """Süresi geçen "secilen" / "video_yok" kayıtlarını atar."""
-    for alan, sure in (("secilen", POPULER_TEKRAR_GUN), ("video_yok", VIDEO_YOK_GUN)):
-        d = depo.setdefault(alan, {})
-        for a in [a for a, t in d.items() if not _gun_once(gun, t, sure)]:
-            del d[a]
-    return depo
+    """Süresi geçen "secilen" kayıtlarını atar."""
+    return {"secilen": {a: t for a, t in (depo.get("secilen") or {}).items() if _gun_once(gun, t, POPULER_TEKRAR_GUN)}}
+
+
+# Geniş aramanın günlük sayaçları: aranan ve bulunamayan oyunlar, bulunan video sayısı, okunan videolar
+GENIS_SAYAC = {"saniye": 0, "kontrol_istek": 0, "aranan": (), "bulunamayan": (), "bulunan": 0, "video": ()}
 
 
 def butce_ac(butce, gun):
@@ -3424,13 +3715,16 @@ def butce_ac(butce, gun):
                  "populer": 0, "populer_oyunlar": [], "populer_kanal": {}, "arama": 0, "yeni_nesil": 0,
                  "gpu_dagilim": {}, "model_istek": {}, "model_dolu": {}, "ornek_istek": 0, "kanal_dogrulama": 0,
                  "kanal_istek": {}, "laptop_saniye": 0, "yt_birim": 0, "kart_aranan": [], "kart_istek": 0,
-                 "oyun_video": {}}
+                 "oyun_video": {}, "oyun_saniye": {}, "dagilim": [0, 0, 0, 0], "genis": dict(GENIS_SAYAC)}
     else:
         for a in ("saniye", "cpu_saniye", "cpu_istek", "istek", "populer", "arama", "yeni_nesil", "ornek_istek",
                   "kanal_dogrulama", "laptop_saniye", "yt_birim", "kart_istek"):
             butce.setdefault(a, 0)
         butce.setdefault("kart_aranan", [])
         butce.setdefault("oyun_video", {})
+        butce.setdefault("oyun_saniye", {})
+        butce.setdefault("dagilim", [0, 0, 0, 0])
+        butce["genis"] = {**GENIS_SAYAC, **(butce.get("genis") or {})}
         butce.setdefault("populer_oyunlar", [])
         butce.setdefault("gpu_dagilim", {})
         butce.setdefault("model_istek", {})
@@ -3546,6 +3840,7 @@ def calistir(adet=3, sure_dk=None):
     bugun = datetime.date.today().isoformat()
     yeni_gpu = (_oku(YENI_PARCALAR, {}) or {}).get("gpu") or []
     kart_depo = kart_listesi(_oku(ONCELIKLI_KARTLAR, {}), yeni_gpu, bugun)
+    genis, genis_depo = butce["genis"], genis_ac(_oku(GENIS, {}), bugun)
 
     def kart_arama_hakki():
         return min(KART_GUNLUK_ARAMA - len(butce["kart_aranan"]),
@@ -3577,7 +3872,6 @@ def calistir(adet=3, sure_dk=None):
     havuz_id = {o["id"] for o in havuz}
     oyun_ad = {o["id"]: o.get("ad", str(o["id"])) for o in oyunlar_listesi if "id" in o}
     pop_depo = populer_temizle(_oku(POPULER, {}), bugun)
-    pop_video_yok = []      # bu pencerede onaylı kanallarda videosu bulunamayan popüler oyunlar
     pop_yeni_nesil = []     # videosu yalnız günlük payı dolmuş RTX 50 / RX 9000 kartlarla olan popüler oyunlar
 
     rapor = [f"# YouTube FPS okuma — {bugun}",
@@ -3647,6 +3941,7 @@ def calistir(adet=3, sure_dk=None):
     durdurulan = durdurulan_kanallar()
     istek_olcumleri = [k for k in olcumler if k.get("kanal") not in durdurulan]    # yeniden okunabilecek kayıtlar
     elle_okunan = elle_sayilanlar(olcumler, onayli, oyunlar_listesi, parcalar)
+    elle_video = elle_videolar()
     sayim = kapsam_sayimi(olcumler, onayli, elle_okunan)      # her okumadan sonra yenilenir (sayim_yenile)
     kart_tamamla(kart_depo, kart_videolari(olcumler, onayli), bugun)
     kart_bulunamayan = []
@@ -3708,6 +4003,7 @@ def calistir(adet=3, sure_dk=None):
             (k in kart_depo["kartlar"] or az_temsil_mi({"gpu": k})) and k not in acik_kartlar
             and doymus_kart_videosu(k) < DOYMUS_KART_VIDEO for k in plan_kartlari(p))
 
+    video_oyun = {}   # bu çalıştırmada okunan video -> oyun (sure_dagit)
     denenen = set()   # bu çalıştırmada planı çıkarılan videolar (öncelikli geçişte bakılanlar tekrar bakılmaz)
 
     def cok_depo_yaz():
@@ -3722,7 +4018,9 @@ def calistir(adet=3, sure_dk=None):
         _yaz(ISLENEN, sorted(islenen))
         _yaz(HATALAR, dict(sorted(hatalar.items())))
         cok_depo_yaz()
+        _yaz(GENIS, genis_depo)
         butce["yt_birim"] = yt_onceki + yt.birim
+        sure_dagit(gem, butce, video_oyun, olcumler)
         _yaz(BUTCE, butce)
 
     def planla(v, kanal_id, kanal_tur, istek_ac=True):
@@ -3835,7 +4133,7 @@ def calistir(adet=3, sure_dk=None):
                           + f" · İşlemci: {p['cpu'] or p['cpu_ham'] or '?'} · RAM: {p['ram'] or '?'} GB"
                           + (f" · {len(p['uygun'])} bölüm, {istek} istek" if p["uygun"]
                              else " · _bölümleri Gemini videodan buldu_")
-                          + f" · Kanal: {KANALLAR.get(kanal_id, kanal_id)}" + oncelikli,
+                          + f" · Kanal: {KANALLAR.get(kanal_id) or p.get('kanal_adi') or kanal_id}" + oncelikli,
                           "", "| Bölüm | FPS | 1% low | Okuma | Durum |", "|---|---|---|---|---|"])
         print(f">> {durum['okunan']}/{adet} okunuyor: {p['baslik'][:70]} ({p['sure'] // 60} dk, {istek} istek)",
               flush=True)
@@ -3847,8 +4145,10 @@ def calistir(adet=3, sure_dk=None):
             butce["laptop_saniye"] += harcanan_sn
         if kanal_tur != "cpu" and harcanan_sn:
             okunan_ = butce["oyun_video"].setdefault(str(p["oyun_id"]), [])
+            video_oyun[vid] = p["oyun_id"]
             if vid not in okunan_:
                 okunan_.append(vid)
+                butce["dagilim"][dagilim_sirasi(sayim["video"].get(p["oyun_id"], 0))] += 1
         butce["istek"] += gem.istek - once_istek
         if kanal_id in KANAL_MODELLER:
             butce["kanal_istek"][kanal_id] = butce["kanal_istek"].get(kanal_id, 0) + gem.istek - once_istek
@@ -3868,7 +4168,7 @@ def calistir(adet=3, sure_dk=None):
             butce["gpu_dagilim"][sinif] = butce["gpu_dagilim"].get(sinif, 0) + 1
             butce["yeni_nesil"] += sinif == "dusuk"
         if kanal_id not in KANALLAR:
-            onaysiz_isaretle(s["kayitlar"])
+            onaysiz_isaretle(s["kayitlar"], p.get("kanal_adi"))
         yeni.extend(s["kayitlar"])
         if s.get("bakilan"):
             cok_depo.setdefault(vid, {}).update({str(b): n for b, n in sorted(s["bakilan"].items())})
@@ -3876,6 +4176,9 @@ def calistir(adet=3, sure_dk=None):
         if kanal_tur != "cpu":
             sira_kontrol([k for k in olcumler + yeni if k["video"] == vid])
         for k in s["kayitlar"]:
+            if k.get("onaysiz") and "ayar sırası tutarsız" in (k.get("not") or ""):
+                k["okuma_onayi"] = "tutmadi"
+                k.pop("kesit", None)
             etiket = s["adlar"].get(k["bas"], "?")
             if k.get("tur") == "cpu":
                 etiket = f"{etiket} ({k['cpu']})"
@@ -3922,15 +4225,14 @@ def calistir(adet=3, sure_dk=None):
         hatalar.pop(vid, None)
         return None
 
-    # P) Popüler kota: günün en az POPULER_EN_AZ isteği havuz oyunlarına; her pencere önce bunu doldurur.
-    # Aday oyun için önce kanalların son 50 videosunda (playlistItems + videos.list, kanal başına 2 birim, pencere
-    # başına bir kez) eşleşme aranır; yoksa search.list (100 birim) önce onaylı, sonra kontrol kanallarında.
+    # P) Popüler kota: günün en az POPULER_EN_AZ isteği havuz oyunlarına; her pencere önce bunu doldurur. Oyunun videosuna
+    # yalnız kanalların son 50 videosunda bakılır (playlistItems + videos.list, kanal başına 2 birim, pencere başına bir kez).
     # Öncelikli (ölçümü az popüler) oyunlar başta gelir ve onlar için kota POPULER_EN_FAZLA'ya kadar sürer.
     oncelikli = oncelikli_oyunlar(sayim["video"], sayim["guncel"])
     canli_eksik = [i for i in oncelikli if i in canli]
     if butce["populer"] < (POPULER_EN_FAZLA if oncelikli else POPULER_EN_AZ):
         kanal_sirasi = [k for k in populer_kanallari() if k not in durdurulan]
-        son50, bekletilen = {}, set()      # bekletilen: videosu var ama bekletme_nedeni olan oyunlar
+        son50 = {}
 
         def son50_al(kanal_id):
             if kanal_id not in son50:
@@ -3955,9 +4257,7 @@ def calistir(adet=3, sure_dk=None):
                 elif pl["durum"] == "oku" and oid in plan_oyunlari(pl):
                     if kanal_id in onayli and bekletme(pl) != "cikis":
                         videosu_olan.add(oid)
-                    if bekletme(pl) or (oid in canli_eksik and not canli_yeni(pl)):
-                        bekletilen.add(oid)
-                    else:
+                    if not bekletme(pl) and (oid not in canli_eksik or canli_yeni(pl)):
                         bulunan.append(pl)
             return bulunan
 
@@ -3975,44 +4275,12 @@ def calistir(adet=3, sure_dk=None):
         for o in populer_sirasi(havuz, sayim["video"], pop_depo, bugun, None, oncelikli):
             if butce["populer"] >= (POPULER_EN_FAZLA if o["id"] in oncelikli else POPULER_EN_AZ) or durum["dur"]:
                 break
-            # 1) bütün kanalların son 50 videosu (ucuz): aynı oyunun adayları arasında yüksek ağırlıklı kart önce
+            # aynı oyunun adayları arasında yüksek ağırlıklı kart önce
             adaylar, bekleyen = sec([(pl, kanal_id, ki, n) for ki, kanal_id in enumerate(kanal_sirasi)
                                      for n, pl in enumerate(uygun_videolar(son50_al(kanal_id), kanal_id, o["id"]))])
-            tam_arandi = True
-            # doymuş oyun için arama (100 birim) harcanmaz; canlı oyunun yeni videosunu da 2. adımdaki arşiv gezmesi bulur
-            doymus = sayim["video"].get(o["id"], 0) >= DOYMUS_VIDEO or o["id"] in canli_eksik
-            if not adaylar and not doymus:
-                for ki, kanal_id in enumerate(kanal_sirasi):      # 2) search.list, okunabilir aday bulunana kadar
-                    if butce["arama"] >= GUNLUK_ARAMA:
-                        tam_arandi = False
-                        break
-                    ids = yt.ara(kanal_id, arama_sorgusu(o.get("ad")))
-                    butce["arama"] += 1
-                    ids = [i for i in ids if i not in islenen and i not in kalici and i not in denenen]
-                    a, b = sec([(pl, kanal_id, ki, n)
-                                for n, pl in enumerate(uygun_videolar(yt.detaylar(ids), kanal_id, o["id"]))])
-                    bekleyen += b
-                    if a:
-                        adaylar = a
-                        break
-            if not adaylar:
-                if bekleyen:
-                    # videosu var ama yalnız RTX 50 / RX 9000 ile ve bugünkü payları doldu: yarın yine aday
-                    pop_yeni_nesil.append(o.get("ad", str(o["id"])))
-                    continue
-                if doymus:
-                    continue
-                if not tam_arandi:
-                    rapor.append(f"- Günlük YouTube arama sınırı ({GUNLUK_ARAMA} search.list) doldu; popüler kota "
-                                 "sonraki pencereye / yarına kaldı.")
-                    break
-                if o["id"] in bekletilen:       # videosu var, yalnız eski: "video yok" değil, 7 gün yeniden aranmaz
-                    pop_depo.setdefault("secilen", {})[str(o["id"])] = bugun
-                    continue
-                # "video yok" ancak bütün kanallarda (son 50 + arama) bulunamazsa: 14 gün aranmaz
-                pop_depo.setdefault("video_yok", {})[str(o["id"])] = bugun
-                pop_video_yok.append(o.get("ad", str(o["id"])))
-                continue
+            if not adaylar and bekleyen:
+                # videosu var ama yalnız RTX 50 / RX 9000 ile ve bugünkü payları doldu: yarın yine aday
+                pop_yeni_nesil.append(o.get("ad", str(o["id"])))
             for pl, kanal_id, _, _ in adaylar:
                 once_okunan = durum["okunan"]
                 sonuc = oku({**pl, "populer_kota": True}, f"https://youtu.be/{pl['vid']}", kanal_id,
@@ -4106,9 +4374,10 @@ def calistir(adet=3, sure_dk=None):
         planlar = []            # (oyunun videosu yetiyor mu, oyunun bu karttan videosu, oyunun videosu, arama sırası, plan)
         for n, v in enumerate(videolar):
             kanal_id = v["snippet"].get("channelId")
-            if not kanal_id or kanal_id in KANALLAR:        # mevcut kanalların arşivine yukarıda bakıldı
+            if (not kanal_id or kanal_id in KANALLAR        # mevcut kanalların arşivine yukarıda bakıldı
+                    or yasak_kanal_mi(v["snippet"].get("channelTitle")) or v["id"] in elle_video):
                 continue
-            p = kart_video_plani(v, kanal_id, kart, esl, olculen)
+            p = {**kart_video_plani(v, kanal_id, kart, esl, olculen), "kanal_adi": v["snippet"].get("channelTitle")}
             if (p["durum"] != "oku" or kart not in plan_kartlari(p) or p["sure"] > KART_VIDEO_SANIYE
                     or bekletme(p) == "cikis"):
                 continue
@@ -4142,6 +4411,92 @@ def calistir(adet=3, sure_dk=None):
         if tamam and not any(k["gpu"] == kart for k in yeni[once_sayi:]):
             kart_bulunamadi(kart_depo, kart, bugun)
             kart_bulunamayan.append(kart)
+
+    # G) Geniş arama (13. madde): v < AZ_VIDEO olan ve onaylı kanallarda okunacak videosu olmayan oyunlar bütün YouTube'da.
+    #    Eski sıradan (2b) önce: günlük sürenin GENIS_GUNLUK_SANIYE'si dolana kadar; kullanmadığı süre 2b'ye kalır.
+    genis_acik = isinstance(ayar, dict) and (ayar.get("genis_arama") or {}).get("acik") is True
+
+    def genis_say(alan, deger):
+        genis[alan] = [*genis[alan], deger]
+
+    def genis_planlari(oyun_id, videolar):
+        sonuc = []
+        for v in videolar:
+            if v["id"] in islenen or v["id"] in kalici or v["id"] in denenen or v["id"] in elle_video:
+                continue
+            p, _ = genis_plani(v, oyun_id, esl, olculen)
+            if p and bekletme(p) != "cikis":
+                sonuc.append((p, v["snippet"]["channelId"], v["snippet"].get("channelTitle")))
+        return sonuc
+
+    def genis_oku(oyun_id, planlar):
+        """Oyunun bekleyen videolarını (genis_depo["aday"]) okur; okunan listeden çıkar, geçici hata alan, günlük sınıra
+        takılan ya da yarım kalan durur. Dönüş: geniş arama bu çalıştırmada sürsün mü."""
+        bekleyen = genis_depo["aday"][str(oyun_id)] = [p["vid"] for p, _, _ in planlar]
+        for p, kanal_id, kanal_adi in planlar:
+            if gunluk_doldu(p):
+                break
+            if genis["saniye"] + p["tahmini"] > GENIS_GUNLUK_SANIYE:
+                return False
+            vid, once, once_okunan = p["vid"], gem.gonderilen, durum["okunan"]
+            denenen.add(vid)
+            sonuc = oku({**p, "kanal_adi": kanal_adi}, f"https://youtu.be/{vid}", kanal_id, "gpu")
+            genis["saniye"] += gem.gonderilen - once
+            if hatalar.get(vid, {}).get("gecici"):
+                hatalar.pop(vid)
+            elif sonuc != "dur" and durum["okunan"] > once_okunan:
+                bekleyen.remove(vid)
+                genis_say("video", vid)
+            if sonuc == "dur":
+                durum["dur"] = True
+                return False
+        if not bekleyen:
+            del genis_depo["aday"][str(oyun_id)]
+        return True
+
+    if genis_acik and not durum["dur"]:
+        surer = True
+        try:
+            ids = sorted({i for liste in genis_depo["aday"].values() for i in liste})
+            detay = {v["id"]: v for i in range(0, len(ids), 50) for v in yt.detaylar(ids[i:i + 50])}
+            for a in sorted(genis_depo["aday"], key=lambda a: (sayim["video"].get(int(a), 0), oyun_sira.get(int(a), 10 ** 9))):
+                videolar = [detay[i] for i in genis_depo["aday"][a] if i in detay]      # silinen video düşer
+                planlar = genis_planlari(int(a), videolar) if sayim["video"].get(int(a), 0) < AZ_VIDEO else []
+                surer = surer and genis_oku(int(a), planlar)
+            az_videolu = [o for o in oyunlar_listesi if sayim["video"].get(o.get("id"), 0) < AZ_VIDEO]
+            yeterli, celisen_ = onaysiz_durumu(olcumler + yeni, onayli, oyunlar_listesi, parcalar)
+            for o in genis_sirasi(az_videolu, sayim["video"], genis_depo, bugun, hafif_oyunlar(az_videolu, parcalar),
+                                  {p["oyun_id"] for p, _, _ in adaylar if not bekletme(p)} | {int(a) for a in genis_depo["aday"]}
+                                  | yeterli | set(celisen_)):
+                if not surer or butce["arama"] >= GUNLUK_ARAMA:
+                    break
+                if yt_onceki + yt.birim + ARAMA_BIRIM + 1 + TAM_GEZME_BIRIM > YT_GUNLUK_BIRIM:
+                    rapor.append("- Günlük YouTube payı doldu; geniş arama yarına kaldı.")
+                    break
+                butce["arama"] += 1
+                planlar = genis_sec(genis_planlari(o["id"], yt.detaylar(yt.ara(None, oyun_sorgusu(o["ad"]), GENIS_SONUC))), puan)
+                genis_depo["aranan"][str(o["id"])] = bugun
+                genis_say("aranan", o["id"])
+                if not planlar:
+                    genis_say("bulunamayan", o["id"])
+                    continue
+                genis["bulunan"] += len(planlar)
+                surer = genis_oku(o["id"], planlar)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:     # kota / ağ: okumalar kaybolmasın
+            rapor.append(f"- Geniş arama yapılamadı ({type(e).__name__}); oyun aranmış sayılmadı.")
+
+    # G2) Onaysız okumalardan ekrandaki AVG'nin doğrulamadıkları kontrol modeliyle (aynı kesit). 7 saatlik sınır aşılmasın
+    #     diye kalan süreye en uzun isteklerle sığacak kadar.
+    onay = {"tuttu": 0, "tutmadi": 0, "okunamadi": 0, "istek": 0}
+    onay_hak = 0 if durum["dur"] or not genis_acik else min(
+        genis_kontrol_hakki(gem, butce), (GUNLUK_VIDEO_SANIYE - butce["saniye"]) // (ISTEK_BASI_BOLUM * BOLUM_EN_FAZLA))
+    if onay_hak > 0:
+        once = gem.gonderilen
+        lite_kontrol_yeniden(gem, olcumler, onay, onay_hak, yt, onay_bekleyenler(olcumler + yeni, oyun_sira), okuma_onayla)
+        butce["saniye"] += gem.gonderilen - once
+        genis["saniye"] += gem.gonderilen - once
+        butce["istek"] += onay["istek"]
+        genis["kontrol_istek"] += onay["istek"]
 
     def yeni_olcumleri_say(once_sayi):
         for k in yeni[once_sayi:]:
@@ -4300,7 +4655,7 @@ def calistir(adet=3, sure_dk=None):
     #    okunur (tutarlıysa "otomatik"). Henüz okunmamış çelişen değer ayar sırası denetiminde kardeşini düşürmez.
     yeniden = {"tuttu": 0, "tutmadi": 0, "okunamadi": 0, "istek": 0, "dogrulandi": 0, "degisti": 0}
     celisen_once = sum(k.get("celiski_deneme", 0) for k in istek_olcumleri)
-    yeniden_hak = kontrol_modeli_kalani(gem, butce)
+    yeniden_hak = kontrol_modeli_kalani(gem, butce, genis_acik)
     if yeniden_hak:
         once = gem.gonderilen
         for vid in lite_kontrol_yeniden(gem, istek_olcumleri, yeniden, yeniden_hak, yt):
@@ -4342,6 +4697,14 @@ def calistir(adet=3, sure_dk=None):
     _yaz(ISLENEN, sorted(islenen))
     _yaz(HATALAR, dict(sorted(hatalar.items())))
     cok_depo_yaz()
+    elle_okunan = elle_sayilanlar(olcumler, onayli, oyunlar_listesi, parcalar)
+    video_sayisi = kapsam_sayimi(olcumler, onayli, elle_okunan)["video"]
+    genis_depo["olcumsuz"][bugun] = {str(n): sum(not video_sayisi.get(o["id"]) for o in populer_havuz(oyunlar_listesi, n))
+                                     for n in OLCUMSUZ_ILK}
+    onaysiz_giren, celisen_oyunlar = onaysiz_durumu(olcumler, onayli, oyunlar_listesi, parcalar)
+    genis_depo["celiski"] = {str(a): o for a, o in celisen_oyunlar.items()}
+    _yaz(GENIS, genis_depo)
+    sure_dagit(gem, butce, video_oyun, olcumler)
     if set(gem.zincir) <= gem.gunluk_dolu or butce["istek"] >= GUNLUK_ISTEK:
         butce["dolu"] = True       # bu kota gününün sonraki çalıştırmaları hiç istek atmadan biter
     if getattr(gem, "gunluk_sayac", None) is not butce["model_istek"]:   # sayacı bütçeye anında yazmayan Gemini
@@ -4355,7 +4718,7 @@ def calistir(adet=3, sure_dk=None):
     _yaz(ONCELIKLI_KARTLAR, kart_depo)
     if istenen or os.path.exists(ISTENEN):
         _yaz(ISTENEN, dict(sorted(istenen.items())))
-    _yaz(POPULER, {a: dict(sorted(pop_depo.get(a, {}).items())) for a in ("secilen", "video_yok")})
+    _yaz(POPULER, {"secilen": dict(sorted(pop_depo["secilen"].items()))})
     kaydedilen = sum(_olcum_anahtar(k) in eski for k in olcumler)
     # Kanal doğrulaması: referans dışı kanallar zWORMz ile çapraz kontrol edilene kadar "kontrol" (k'ya girmez)
     kanallar = TK.kanal_durumlarini_kaydet(OLCUMLER, AYAR_DOSYA, adlar=KANALLAR)
@@ -4377,9 +4740,7 @@ def calistir(adet=3, sure_dk=None):
                "", f"Popüler: {butce['populer']}/{POPULER_EN_AZ}-{POPULER_EN_FAZLA} okundu ("
                    + (", ".join(f"{oyun_ad.get(i, str(i))} [{butce.get('populer_kanal', {}).get(str(i), '?')}]"
                                 for i in butce["populer_oyunlar"]) or "—")
-                   + "), video bulunamayan: " + (", ".join(pop_video_yok) or "—")
-                   + f" (önbellekte {len(pop_depo.get('video_yok', {}))} oyun, {VIDEO_YOK_GUN} gün aranmaz)"
-                   + (f", yalnız RTX 50 / RX 9000 videosu olan (yarın): {', '.join(pop_yeni_nesil)}"
+                   + ")" + (f", yalnız RTX 50 / RX 9000 videosu olan (yarın): {', '.join(pop_yeni_nesil)}"
                       if pop_yeni_nesil else ""),
                "", gpu_dagilim_satiri(butce),
                "", f"Gemini'ye giden istek: {gem.istek} (başarılı {gem.basarili}) · "
@@ -4414,9 +4775,8 @@ def calistir(adet=3, sure_dk=None):
     rapor += kart_satirlari(kart_depo, kart_video, butce, kart_bulunamayan, puan_onerileri(
         olcumler, onayli, [g["ad"] for g in yeni_gpu if not g.get("dahili")], oyunlar_listesi,
         parcalar)) + [""]
-    elle_okunan = elle_sayilanlar(olcumler, onayli, oyunlar_listesi, parcalar)
-    rapor += kapsam_tablosu(oyunlar_listesi, kapsam_sayimi(olcumler, onayli, elle_okunan)["video"], videosu_olan,
-                            butce["bekleyen"], nedenler)
+    rapor += kapsam_tablosu(oyunlar_listesi, video_sayisi, videosu_olan, butce["bekleyen"], nedenler)
+    rapor += oncelik_satirlari(butce, genis_depo, bugun, oyun_ad, olcumler, onaysiz_giren, genis_acik, TK.onaysiz_acik_mi(ayar))
     if kilit_yeni:
         rapor += ["", f"Kısmi FPS kilidi: eski okumalardan {kilit_yeni} tanesi kilide takılmış işaretlendi (k'ya girmez)"]
     rapor += [""] + lite_orneklem_satirlari(olcumler, bugun)

@@ -1111,6 +1111,124 @@ class ElleOkumaDosyasi(unittest.TestCase):
                          {a: v for a, v in once.items() if a not in okunan})
 
 
+class OnaysizOlcumler(unittest.TestCase):
+    """Geniş aramanın onaysız kanallardan okudukları ("onaysiz"): yalnız ayar.json "genis_arama.tahmine_kat" açıkken, okuması
+    doğrulanmışsa ve elle okumalarla aynı kuralla (2 kart, 2 kanal, düşürende zayıf kart) tahmine girer; ayrıca kanalların
+    gerçek / tahmin oranları en çok %25 ayrı olmalı. fk'ye, genel ayar çarpanlarına ve kanal onayına hiç katılmaz."""
+    OYUNLAR, PARCALAR, okuma = ElleOkumalar.OYUNLAR, ElleOkumalar.PARCALAR, ElleOkumalar.okuma
+
+    def onaysiz(self, gpu, ayar, carpan, video, kanal, onay="avg", **ek):
+        return {**self.okuma(gpu, ayar, carpan, video, kanal), "kanal": "UC" + kanal, "onaysiz": True, "durum": "kontrol",
+                "okuma_onayi": onay, **ek}
+
+    def gruplar(self, olcumler, elle=(), kat=True, genis=True):
+        """-> ([(video, onaysız işaretli mi)], kararlar, çelişenler)"""
+        kararlar, celisen = {}, {}
+        with tempfile.TemporaryDirectory() as d:
+            ayar = {"kalibrasyona_kat": True, **({"genis_arama": {"acik": True, "tahmine_kat": kat}} if genis else {})}
+            for ad, veri in (("olcumler", list(olcumler)), ("ayar", ayar), ("elle_okumalar", list(elle))):
+                with open(os.path.join(d, ad + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(veri, f)
+            g = TK.youtube_gruplari(os.path.join(d, "olcumler.json"), os.path.join(d, "ayar.json"), kararlar,
+                                    oyunlar=self.OYUNLAR, parcalar=self.PARCALAR, celisen=celisen)
+        return [(x["video"], x.get("onaysiz", False)) for x in g], kararlar, celisen
+
+    def test_iki_kart_iki_kanal_girer(self):
+        o = [self.onaysiz("GUCLU", "ultra", 1.5, "a", "K1"), self.onaysiz("ORTA", "yuksek", 1.6, "b", "K2", "model")]
+        self.assertEqual(self.gruplar(o), ([("a", True), ("b", True)], {}, {}))
+
+    def test_tek_kanaldan_iki_video_girmez(self):
+        o = [self.onaysiz("GUCLU", "ultra", 1.5, "a", "K1"), self.onaysiz("ORTA", "yuksek", 1.5, "b", "K1")]
+        self.assertEqual(self.gruplar(o), ([], {"a@5": "kanal", "b@5": "kanal"}, {}))
+        o[1]["kanal_adi"] = "k 1"        # aynı ad, farklı yazılış (kopya kanal): yine tek kanal
+        self.assertEqual(self.gruplar(o)[0], [])
+        o[1].update(kanal_adi="K2", gpu="GUCLU", fps=o[0]["fps"], ayar="ultra")
+        self.assertEqual(self.gruplar(o)[0], [], "iki kanal, tek kart")
+
+    def test_okumasi_dogrulanmayan_girmez(self):
+        a = self.onaysiz("GUCLU", "ultra", 1.5, "a", "K1")
+        for onay in ("bekliyor", "tutmadi", None):
+            self.assertEqual(self.gruplar([a, self.onaysiz("ORTA", "yuksek", 1.5, "b", "K2", onay)])[0], [], onay)
+
+    def test_dusuren_oyunda_zayif_kart_sarti(self):
+        o = [self.onaysiz("GUCLU", "ultra", 0.7, "a", "K1"), self.onaysiz("ORTA", "yuksek", 0.7, "b", "K2")]
+        self.assertEqual(self.gruplar(o)[0], [])
+        self.assertEqual(self.gruplar(o + [self.onaysiz("ZAYIF", "yuksek", 0.7, "c", "K3")])[0], [], "Yüksek ayar yetmez")
+        self.assertEqual(len(self.gruplar(o + [self.onaysiz("ZAYIF", "dusuk", 0.7, "c", "K3")])[0]), 3)
+
+    def test_elle_okuma_ile_birbirini_tamamlar(self):
+        """Elle okuma onaysız ölçüm sayesinde giriyorsa o da işaretli: fk'yi dolaylı olarak da değiştirmesin"""
+        elle, o = [self.okuma("GUCLU", "ultra", 1.5, "a", "K1")], [self.onaysiz("ORTA", "yuksek", 1.5, "b", "K2")]
+        self.assertEqual(self.gruplar([], elle), ([], {"a@5": "diger"}, {}))
+        self.assertEqual(self.gruplar(o, elle), ([("a", True), ("b", True)], {}, {}))
+        elle.append(self.okuma("ORTA", "orta", 1.5, "c", "K3"))
+        self.assertEqual(self.gruplar(o, elle)[0], [("a", False), ("c", False), ("b", True)], "zaten giren elle okuma aynen kalır")
+
+    def test_yuzde_25ten_ayri_iki_kanal_celiski(self):
+        def ciftler(carpan, elle=()):
+            return self.gruplar([self.onaysiz("GUCLU", "ultra", 1.6, "a", "K1"), self.onaysiz("ORTA", "yuksek", carpan, "b", "K2")], elle)
+        self.assertEqual(len(ciftler(1.6 * 1.24)[0]), 2)
+        self.assertEqual(len(ciftler(1.6 / 1.24)[0]), 2)
+        giren, kararlar, celisen = ciftler(1.6 * 1.27)
+        self.assertEqual((giren, kararlar), ([], {"a@5": "kanal", "b@5": "kanal"}))
+        self.assertEqual(celisen, {1: {"K1": 1.6, "K2": 2.03}})
+        # Kendi başına giren elle okumalar çelişen onaysız ölçüm yüzünden çıkmaz
+        elle = [self.okuma("GUCLU", "ultra", 1.6, "e1", "E1"), self.okuma("ORTA", "yuksek", 1.6, "e2", "E2")]
+        giren, _, celisen = ciftler(1.6 * 1.27, elle)
+        self.assertEqual((giren, set(celisen[1])), ([("e1", False), ("e2", False)], {"K1", "K2", "E1", "E2"}))
+
+    def test_kapaliyken_hicbir_sey_degismez(self):
+        o = [self.onaysiz("GUCLU", "ultra", 1.5, "a", "K1"), self.onaysiz("ORTA", "yuksek", 1.5, "b", "K2")]
+        elle = [self.okuma("GUCLU", "ultra", 1.5, "e", "K3")]
+        for k in ({"kat": False}, {"genis": False}, {"kat": "evet"}):
+            self.assertEqual(self.gruplar(o, elle, **k), ([], {"a@5": "kanal", "b@5": "kanal", "e@5": "diger"}, {}), k)
+
+    def test_elle_okunan_videonun_onaysiz_kaydi_sayilmaz(self):
+        """Onaysız okuma elle okumayı kalibrasyondan çıkarmaz; aynı videodan elle okuma kalır"""
+        elle = [self.okuma("GUCLU", "ultra", 1.5, "a", "K1"), self.okuma("ORTA", "yuksek", 1.5, "b", "K2")]
+        o = [self.onaysiz("GUCLU", "ultra", 9.0, "a", "K1", bas=90)]
+        for kat in (True, False):
+            self.assertEqual(self.gruplar(o, elle, kat=kat), ([("a", False), ("b", False)], {"a@90": "kanal"}, {}))
+
+    def test_kart_duzeltmesine_ve_ayar_carpanlarina_katilmaz(self):
+        parcalar = {"gpu": [{"ad": a, "puan": p, "vram": 8} for a, p in (("RTX 4060", 118.0), ("RTX 3060 12GB", 100.0), ("GTX 1650", 37.0))],
+                    "cpu": self.PARCALAR["cpu"]}
+        oyunlar = [{"id": i, "oner": {"gpu": 50.0, "cpu": 100.0}, "min": {}} for i in range(1, 9)]
+
+        def grup(oyun, gpu, ayar, fps, video, **ek):
+            return {**_youtube(oyun, gpu, "C", ayar, fps, video, 5), **ek}
+        onayli = [grup(i, a, s, f + i, f"v{i}{a}") for i in range(1, 7) for a, s, f in
+                  (("RTX 4060", "yuksek", 150), ("RTX 3060 12GB", "ultra", 90), ("GTX 1650", "dusuk", 75))]
+        ek = [grup(o, a, s, f, f"o{o}{a}", onaysiz=True) for o in (1, 7) for a, s, f in
+              (("RTX 4060", "dusuk", 400), ("GTX 1650", "ultra", 90))]
+
+        def hesapla(gruplar):
+            satirlar = []
+            sonuc = TK.katsayilari_hesapla(gruplar, oyunlar, parcalar, {}, karma_satirlari=satirlar)
+            return sonuc, TK.karma_hesapla(satirlar, sonuc, parcalar, {}, {})
+        (once, km_once), (sonra, km_sonra) = hesapla(onayli), hesapla(onayli + ek)
+        self.assertEqual(km_sonra["kart"], km_once["kart"])
+        self.assertEqual({a: v for a, v in km_once["oyun"].items() if a != "1"}, km_sonra["oyun"],
+                         "onaysız ölçümün girdiği oyunda karma yazılmaz: karma onu bilmez, uygulama k'yi kullanır")
+        self.assertEqual({a: v for a, v in sonra.items() if a not in ("1", "7")}, {a: v for a, v in once.items() if a != "1"})
+        self.assertNotEqual(sonra["1"]["k"], once["1"]["k"])
+        self.assertEqual((sonra["7"]["youtube"], sonra["7"]["onaysiz"]), (2, 2))
+        self.assertNotIn("onaysiz", sonra["2"])
+        self.assertEqual(km_sonra["kullanici"], [])
+
+    def test_kanal_onayina_ve_kanal_degisimine_katilmaz(self):
+        o = [self.onaysiz("GUCLU", "ultra", 1.5, f"v{i}", "K1", oyun_id=1 + i % 2) for i in range(6)]
+        zw = [{**self.okuma("GUCLU", "ultra", 1.5, f"z{i}", ""), "kanal": TK.REFERANS_KANAL, "oyun_id": 1 + i % 2} for i in range(2)]
+        self.assertNotIn("UCK1", TK.kanal_dogrulamasi(o + zw))
+        with tempfile.TemporaryDirectory() as d:
+            yol = [os.path.join(d, a) for a in ("olcumler.json", "ayar.json")]
+            for y, veri in zip(yol, (o, {"kalibrasyona_kat": True})):
+                with open(y, "w", encoding="utf-8") as f:
+                    json.dump(veri, f)
+            eski, yeni = ({f"v{i}@5": karar for i in range(6)} for karar in ("kanal", "k"))
+            self.assertEqual(TK.kanal_degisimleri(eski, yeni, *yol), [], "kanal onaylandı sanılmaz")
+
+
 class GereksinimDuzeltme(unittest.TestCase):
     """data/gereksinim_duzeltme.json: gereksinimi yanıltıcı oyunun başlangıç çarpanı ("gpu") ve işlemci tavanı düzeltmesi
     ("tavan"); yayındaki "ek": {"gpu": gpu / tavan, "tum": tavan}. Kalibrasyondan önce de uygulanır; yayında zaten varsa

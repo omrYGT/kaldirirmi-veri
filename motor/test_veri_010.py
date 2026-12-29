@@ -51,7 +51,7 @@ def olcum(**k):
 
 
 @contextlib.contextmanager
-def gunluk_hat(klasor, olcumler=None, elle=()):
+def gunluk_hat(klasor, olcumler=None, elle=(), ayar=None):
     """Günlük işin sırası geçici klasörde: ölçümler -> topluluk_kalibrasyon.calistir -> (blok içinde)
     uygulama_verisi.main. Üretim, data/'daki son günlük güncellemenin katsayılarını değil bu ölçümlerden hesaplananları
     okur: YouTube işi yeni ölçüm kaydedip günlük güncelleme henüz çalışmamışken de ölçüm ile katsayı tutarlıdır.
@@ -67,7 +67,7 @@ def gunluk_hat(klasor, olcumler=None, elle=()):
                 shutil.copyfile(asil, yol[ad])
     else:
         yol["olcumler"], yol["elle"] = os.path.join(klasor, "olcumler.json"), os.path.join(klasor, "elle_okumalar.json")
-        for ad, veri in (("olcumler", olcumler), ("elle", list(elle)), ("ayar", {"kalibrasyona_kat": True})):
+        for ad, veri in (("olcumler", olcumler), ("elle", list(elle)), ("ayar", ayar or {"kalibrasyona_kat": True})):
             with open(yol[ad], "w", encoding="utf-8") as f:
                 json.dump(veri, f)
         yamalar += [mock.patch.object(TK, "youtube_gruplari",
@@ -84,6 +84,49 @@ def gunluk_hat(klasor, olcumler=None, elle=()):
                     cpu_cikti=yol["cpu"], son_ozet=yol["son"], kilit_cikti=yol["kilit"], kararlar_cikti=yol["karar"],
                     karma_cikti=yol["karma"])
         yield
+
+
+class OnaysizTahmineKapali(unittest.TestCase):
+    """ayar.json "genis_arama.tahmine_kat" false: gerçek ölçümlere girebilecek onaysız okumalar eklense de katsayılar, kararların
+    geri kalanı ve yayin/ birebir aynı kalır; true iken aynı okumalar tahmine girer (deneme gerçekten bir şey ölçüyor)."""
+
+    def uret(self, ek, kat):
+        olcumler, elle = (oku(os.path.join(uygulama_verisi.KOK, "data", "youtube", a)) for a in ("olcumler.json", "elle_okumalar.json"))
+        asil = oku(os.path.join(uygulama_verisi.KOK, "data", "youtube", "ayar.json"))
+        with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), \
+                gunluk_hat(g, olcumler + ek, elle, {**asil, "genis_arama": {"acik": True, "tahmine_kat": kat}}):
+            uygulama_verisi.main(g)
+            cikti = {}
+            for ad in ("oyunlar.json", "hat_katsayi.json", "hat_karma.json", "hat_cpu.json", "hat_kilit.json", "hat_karar.json"):
+                with open(os.path.join(g, ad), "rb") as f:
+                    cikti[ad] = f.read()
+        return cikti
+
+    def test_kapaliyken_yayin_ve_katsayilar_birebir_ayni(self):
+        oyunlar = oku(os.path.join(uygulama_verisi.KOK, "yayin", "oyunlar.json"))
+        olculen = {k["oyun_id"] for k in kanit.olcumleri_oku()}
+        o = next(o for o in oyunlar if o["id"] not in olculen and "k" not in o and not o.get("fpsKilidi") and not o.get("ek")
+                 and (o.get("oner") or {}).get("gpu", 0) > 60 and (o.get("oner") or {}).get("cpu", 0) < 80)
+        parca = oku(os.path.join(uygulama_verisi.KOK, "yayin", "parcalar.json"))
+        TK, cpu = topluluk_kalibrasyon, next(c for c in parca["cpu"] if c["ad"] == "AMD Ryzen 7 9800X3D")
+
+        def kayit(gpu, video, kanal):
+            g = next(x for x in parca["gpu"] if x["ad"] == gpu)
+            t = TK.gpu_tahmini(o, TK.pc_olustur(g, cpu, 16, None), "yuksek")[0]
+            return olcum(video=video, kanal="UC" + kanal, kanal_adi=kanal, onaysiz=True, durum="kontrol", okuma_onayi="avg",
+                         oyun_id=o["id"], gpu=gpu, cpu=cpu["ad"], ram=16, ayar="yuksek", fps=round(t * 1.2, 1))
+        ek = [kayit("GTX 1650", "onaysizVid1", "Kanal A"), kayit("RTX 3060 12GB", "onaysizVid2", "Kanal B")]
+        once, kapali, acik = self.uret([], False), self.uret(ek, False), self.uret(ek, True)
+        karar = {ad: json.loads(c.pop("hat_karar.json")) for ad, c in (("once", once), ("kapali", kapali), ("acik", acik))}
+        self.assertEqual(karar["kapali"], {**karar["once"], "onaysizVid1@30": "kanal", "onaysizVid2@30": "kanal"})
+        for ad, icerik in once.items():
+            self.assertTrue(icerik == kapali[ad], f"{ad} değişti")      # assertEqual megabaytlarca fark yazardı
+        yeni = {x["id"]: x for x in json.loads(acik["oyunlar.json"])}
+        eski = {x["id"]: x for x in json.loads(once["oyunlar.json"])}
+        self.assertEqual([i for i in eski if eski[i] != yeni[i]], [o["id"]], "açıkken yalnız o oyunun kaydı değişir")
+        self.assertGreater(yeni[o["id"]]["k"], 1)
+        self.assertEqual({x["kanal"] for x in tam_kanit(yeni[o["id"]])}, {"Kanal A", "Kanal B"})
+        self.assertEqual(once["hat_karma.json"], acik["hat_karma.json"], "kart düzeltmesi ve ayar çarpanları aynı")
 
 
 class FifaTakmaVeSira(unittest.TestCase):
@@ -256,6 +299,18 @@ class ElleOkumaKaniti(unittest.TestCase):
         katılmış gibi gösterilirse sayılar çelişir ve liste hiç yazılmaz."""
         self.assertNotIn(100, kanit.kanitlar(self.oku([], [self.ELLE]), {"baska@1": "k"}))
         self.assertNotIn(100, kanit.kanitlar(self.oku([], [self.ELLE]), {}))
+
+    def test_onaysiz_olcum_ancak_tahmine_girince_gorunur(self):
+        """Geniş aramayla bulunan kanal ("onaysiz"): adı kanal kimliği değil "kanal_adi"; aynı video elle okunduysa elle okuma"""
+        o = olcum(video="yab", kanal="UCyabanci", kanal_adi="Yabancı Kanal", onaysiz=True, durum="kontrol", okuma_onayi="avg")
+        for karar in ("kanal", "cpu", "diger", None):
+            self.assertNotIn(100, kanit.kanitlar(self.oku([o], []), {"x@1": "k", **({"yab@30": karar} if karar else {})}), karar)
+        for karar in ("k", "kc"):
+            d = kanit.kanitlar(self.oku([o], []), {"yab@30": karar})[100]
+            self.assertEqual([(x["v"], x["kanal"], "dis" in x) for x in d], [("yab", "Yabancı Kanal", False)])
+        ayni = {**o, "video": "elle1", "bas": 36, "fps": 999.0}
+        self.assertEqual([x["fps"] for x in kanit.kanitlar(self.oku([ayni], [self.ELLE]), {"elle1@36": "k"})[100]], [205])
+        self.assertEqual(kanit.low_oranlari([o] * 5), ({}, kanit.VARSAYILAN_LOW), "%1 low oranına katılmaz")
 
     def test_ayni_video_bir_kez(self):
         oto = olcum(video="elle1", bas=90)

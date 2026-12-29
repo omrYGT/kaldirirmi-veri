@@ -207,11 +207,22 @@ def kalibrasyon_kaynagi(olcumler, haric=True, kanallar=None):
                 and k.get("oyun_id") and k.get("gpu") and k.get("cpu") and k.get("ayar") in TK.AYAR)]
 
 
+def genis_ayari(yol=TK.YT_AYAR):
+    """data/youtube/ayar.json "genis_arama" (onaysız ölçümler tahmine katılıyor mu)."""
+    try:
+        return json.load(open(yol, encoding="utf-8")).get("genis_arama") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
 def elle_kaynagi(veri):
-    """Elle okumalardan üretimde kalibrasyona girenler (topluluk_kalibrasyon.elle_gruplari)"""
-    return TK.elle_gruplari(TK.elle_okumalar(veri.olcumler), list(veri.oyun.values()),
+    """Elle okumalardan ve ("tahmine_kat" açıksa) geniş aramanın onaysız ölçümlerinden üretimde kalibrasyona girenler
+    (topluluk_kalibrasyon.elle_gruplari)"""
+    okumalar = TK.elle_okumalar(veri.olcumler)
+    return TK.elle_gruplari(okumalar, list(veri.oyun.values()),
                             {"gpu": list(veri.gpu.values()), "cpu": list(veri.cpu.values()), "eskiAdlar": veri.eski},
-                            otomatik=kalibrasyon_kaynagi(veri.olcumler))
+                            otomatik=kalibrasyon_kaynagi(veri.olcumler),
+                            onaysiz=TK.onaysiz_olcumler(veri.olcumler, okumalar) if TK.onaysiz_acik_mi({"genis_arama": genis_ayari()}) else ())
 
 
 def secim(veri, kontrol=False):
@@ -339,9 +350,9 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN, karma_satirlari=None):
         makul = sin == "gpu" and f > 0 and TK.ORAN_SINIRI[0] <= fps / f <= TK.ORAN_SINIRI[1]
         if tavan and fps > tavan and makul:
             kc_ham[o["id"]] = max(kc_ham.get(o["id"], 1.0), fps / tavan)
-        adaylar.append((o, fps, tavan, f, makul, g["ad"], k["ayar"]))
+        adaylar.append((o, fps, tavan, f, makul, g["ad"], k["ayar"], k.get("onaysiz")))
     kc = {a: min(TK.KC_SINIR[1], max(TK.KC_SINIR[0], v)) for a, v in kc_ham.items() if v > TK.KC_SINIR[0]}
-    for o, fps, tavan, f, makul, kart, ayar in adaylar:
+    for o, fps, tavan, f, makul, kart, ayar, onaysiz in adaylar:
         if tavan and fps >= TK.CPU_YAKIN * tavan * kc.get(o["id"], 1.0):   # düzeltilmiş tavana yakın
             asti = fps > tavan
             if asti and not makul:                 # uç oran
@@ -351,7 +362,7 @@ def katsayilar_ve_tavanlar(veri, kaynak, P=VARSAYILAN, karma_satirlari=None):
         if not makul:
             continue
         toplam.setdefault(o["id"], []).append((math.log(fps / f), TK.YT_AGIRLIK))
-        if karma_satirlari is not None:
+        if karma_satirlari is not None and not onaysiz:
             karma_satirlari.append({"oyun": o["id"], "kart": kart, "ayar": ayar, "y": math.log(fps / f), "agirlik": 1.0})
     sonuc = {}
     for appid in sorted(set(toplam) | set(kc)):
@@ -422,7 +433,9 @@ def karma_ogren(veri, kaynak):
     """Yalnız bu ölçümlerden -> ({appid: k}, {appid: kc}, karma_model.ogren sonucu); üretimdeki hesabın aynısı."""
     satirlar = []
     ks, kcs = katsayilar_ve_tavanlar(veri, kaynak, karma_satirlari=satirlar)
-    return ks, kcs, karma_model.ogren(TK.karma_egitimi(satirlar, veri.elle, veri.temel), list(veri.gpu.values()), TK.AYAR)
+    m = karma_model.ogren(TK.karma_egitimi(satirlar, veri.elle, veri.temel), list(veri.gpu.values()), TK.AYAR)
+    onaysiz = {k["oyun_id"] for k in kaynak if k.get("onaysiz")}      # bu oyunlara karma yazılmaz (TK.karma_hesapla)
+    return ks, kcs, {**m, "oyun": {a: v for a, v in m["oyun"].items() if a not in onaysiz}}
 
 
 def karma_modeli(veri, kaynak):

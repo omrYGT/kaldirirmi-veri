@@ -110,7 +110,7 @@ class KalibrasyonAyni(Ortak):
         with tempfile.TemporaryDirectory() as d:
             ayar = os.path.join(d, "ayar.json")
             with open(ayar, "w", encoding="utf-8") as f:
-                json.dump({"kalibrasyona_kat": True, "kanallar": kanallar}, f)
+                json.dump({"kalibrasyona_kat": True, "kanallar": kanallar, "genis_arama": G.genis_ayari()}, f)
             gruplar = TK.youtube_gruplari(G.OLCUMLER, ayar)
         # Üretim: otomatik ölçümler + elle okumalar (geri test ikisini ayrı tutar)
         kaynak = G.kalibrasyon_kaynagi(self.veri.olcumler, haric=False, kanallar=kanallar) + G.elle_kaynagi(self.veri)
@@ -125,6 +125,29 @@ class KalibrasyonAyni(Ortak):
         self.assertEqual(ks, {int(a): v["k"] for a, v in uretim.items()})
         self.assertEqual(kcs, {int(a): v["kc"] for a, v in uretim.items() if "kc" in v})
         self.assertEqual(G.katsayilar(self.veri, kaynak), ks)
+
+    def test_onaysiz_olcumler_uretimle_ayni(self):
+        """"tahmine_kat" açıkken geniş aramanın ölçümleri geri testte de aynı oyunda k'ya girer, karmaya girmez; kapalıyken yok"""
+        olculen = {k["oyun_id"] for k in self.veri.olcumler} | {k["oyun_id"] for k in TK.elle_okumalar([])}
+        o = next(o for o in self.veri.oyun.values() if o["id"] not in olculen and "k" not in o and not o.get("fpsKilidi")
+                 and not o.get("ek") and (o.get("oner") or {}).get("gpu", 0) > 60 and (o.get("oner") or {}).get("cpu", 0) < 80)
+        cpu = "AMD Ryzen 7 9800X3D"
+        ek = [{"video": f"onaysiz{i}", "kanal": f"UC{i}", "kanal_adi": f"Kanal {i}", "onaysiz": True, "durum": "kontrol",
+               "okuma_onayi": "avg", "bas": 5, "oyun_id": o["id"], "gpu": gpu, "cpu": cpu, "ram": 16, "cozunurluk": 1080,
+               "ayar": "yuksek", "olcekleme": "kapali", "fg": False, "rt": False,
+               "fps": 1.2 * TK.gpu_tahmini(o, TK.pc_olustur(self.veri.gpu[gpu], self.veri.cpu[cpu], 16, None), "yuksek")[0]}
+              for i, gpu in enumerate(("GTX 1650", "RTX 3060 12GB"))]
+        olcumler = self.veri.olcumler + ek
+        veri = G.Veri(olcumler, list(self.veri.oyun.values()),
+                      {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()), "eskiAdlar": self.veri.eski}, self.veri.elle)
+        for kat, beklenen in ((True, ["onaysiz0", "onaysiz1"]), (False, [])):
+            with mock.patch.object(G, "genis_ayari", lambda: {"acik": True, "tahmine_kat": kat}):
+                kaynak = G.kalibrasyon_kaynagi(olcumler) + G.elle_kaynagi(veri)
+            self.assertEqual([k["video"] for k in kaynak if k.get("onaysiz")], beklenen)
+            ks, _, m = G.karma_ogren(veri, kaynak)
+            self.assertEqual((o["id"] in ks, o["id"] in m["oyun"]), (kat, False))
+            if kat:
+                self.assertEqual(m["kart"], G.karma_ogren(veri, [k for k in kaynak if not k.get("onaysiz")])[2]["kart"])
 
     def test_surum_satirlari_uretimle_ayni(self):
         """Minecraft sürümleri: geri testin sabit ölçümlerle (MINECRAFT) kurduğu satır (ana oyunun k / kc'si + fark) ve

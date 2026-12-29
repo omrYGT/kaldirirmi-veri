@@ -81,7 +81,13 @@ onun yerine oyunun en az 2 farklı kart VE 2 farklı kanaldan okuması olmalı (
 (ham oranların geometrik ortalaması 1'in altında) ayrıca Düşük ya da Orta ayarda, puanı 35'in altında bir kartla okuma
 gerekir: güçlü kart okumasıyla düşürülen oyun zayıf bilgisayarda haksız yere "Kaldırmaz"a düşebiliyor (Orta'da okunan FPS'i
 kart Düşük'te de verir). Okumalar oyunun kalibrasyona giren otomatik testlerinden ortalamada düşük değilse oyun düşürülmüyor
-demektir, zayıf kart aranmaz. Tutmayan oyunun okumaları "diger" olur. Videosu olcumler.json'da da olan okuma sayılmaz. Okuma sırasını ve kanal doğrulamasını etkilemez.
+demektir, zayıf kart aranmaz. Tutmayan oyunun okumaları "diger" olur. Videosu olcumler.json'da da olan okuma sayılmaz. Kanal doğrulamasını etkilemez.
+Onaysız ölçümler (29.12.2026, olcumler.json'da "onaysiz": true): geniş aramanın listemizde olmayan kanallardan okudukları.
+Yalnız ayar.json "genis_arama": {"tahmine_kat": true} iken ve okuması doğrulanmışsa ("okuma_onayi": "avg" ekrandaki AVG,
+"model" kontrol modeli) kullanılır. Kural elle okumalarınkiyle aynı, ikisi birbirini tamamlayabilir; ek şart: kanalların
+gerçek / tahmin oranları birbirinden en çok ONAYSIZ_KANAL_FARK kat ayrı. Ayrıysa oyun "çelişki"dir, onaysız ölçümü girmez
+(elle okumalar kendi başına giriyorsa kalır). Girince yalnız o oyunun k / kc'sini değiştirir: fk'ye, genel ayar çarpanlarına
+ve kanal onayına katılmaz; o oyuna karma yazılmaz (karma bu ölçümleri bilmez), uygulama k'yi kullanır.
 Gereksinim düzeltmesi (27.12.2026, data/gereksinim_duzeltme.json): geliştiricinin yazdığı parçalar gerçek ihtiyacı
 anlatmayan oyunun ekran kartı çarpanı ("gpu") ve işlemci tavanı düzeltmesi ("tavan"; kc tavanı yalnız yükseltebilir).
 Yayındaki "ek" alanına yazılır (gereksinim_duzeltmeleri); k / kc / karma onun üstüne hesaplanır.
@@ -90,6 +96,7 @@ import datetime
 import json
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -113,6 +120,7 @@ KARMA = os.path.join(KOK, "data", "karma_katsayilari.json")
 ELLE_OYUNLAR = os.path.join(KOK, "data", "elle_oyunlar.json")
 ELLE_KART, ELLE_AGIRLIK = "RTX 3050 Laptop 4GB", 2.0   # data/oyun_katsayilari.json bu kartla ölçüldü (karma eğitimi)
 ELLE_EN_AZ_KART, ELLE_EN_AZ_KANAL = 2, 2   # elle okunan oyun: en az bu kadar farklı kart ve kanal
+ONAYSIZ_KANAL_FARK = 1.25                    # onaysız ölçümle: iki kanalın gerçek / tahmin oranı en çok bu kat ayrı
 ELLE_ZAYIF_KART = 35.0                      # tahmini düşüren oyunda bu puanın altında bir kartla Düşük / Orta okuma gerekir
 YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bildirimi kadar bilgi
 EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
@@ -302,6 +310,8 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     def say_ekle(o, n, yt_mi):
         cihaz_toplam[o["id"]] = cihaz_toplam.get(o["id"], 0) + n
         say = kaynak_sayisi.setdefault(o["id"], {"kullanici": 0, "youtube": 0})
+        if s.get("onaysiz"):
+            say["onaysiz"] = say.get("onaysiz", 0) + 1     # "youtube"un kaçı (karma_hesapla o oyuna karma yazmaz)
         if yt_mi:
             say["youtube"] += 1                  # bir YouTube ölçümü (ağırlığı YT_AGIRLIK)
         else:
@@ -385,7 +395,7 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
             oran /= tablo[h]        # oyun katsayısı için harita etkisini çıkar
         toplam.setdefault(o["id"], []).append((math.log(oran), agirlik))
         say_ekle(o, n, yt_mi)
-        if karma_satirlari is not None and yt_mi:
+        if karma_satirlari is not None and yt_mi and not s.get("onaysiz"):
             karma_satirlari.append({"oyun": o["id"], "kart": g["ad"], "ayar": ayar, "y": math.log(oran), "agirlik": 1.0})
         _karar(kararlar, s, "k")
     sonuc = {}
@@ -433,11 +443,13 @@ def karma_egitimi(satirlar, elle, temeller):
 
 def karma_hesapla(satirlar, sonuc, parcalar, elle, temeller=None):
     """{"kart": {ad: fk}, "oyun": {"appid": {"k", "ayar"}}, "kullanici": [appid, ...]}. sonuc: katsayilari_hesapla'nın
-    çıktısı. "kullanici": k'sına kullanıcı grubu girdiği için karma almayan oyunlar (karma o bildirimleri bilmez)."""
+    çıktısı. "kullanici": k'sına kullanıcı grubu girdiği için karma almayan oyunlar (karma o bildirimleri bilmez). Onaysız
+    kanalın ölçümü giren oyun da karma almaz."""
     m = karma_model.ogren(karma_egitimi(satirlar, elle, surum_temelleri() if temeller is None else temeller),
                           parcalar.get("gpu", []), AYAR)
     kullanici = sorted(a for a, v in sonuc.items() if v.get("kullanici", 0) > 0)
-    return {"kart": m["kart"], "oyun": {str(a): v for a, v in m["oyun"].items() if str(a) not in kullanici},
+    bilmedigi = set(kullanici) | {a for a, v in sonuc.items() if v.get("onaysiz")}
+    return {"kart": m["kart"], "oyun": {str(a): v for a, v in m["oyun"].items() if str(a) not in bilmedigi},
             "kullanici": kullanici}
 
 
@@ -640,7 +652,7 @@ def kanal_degisimleri(eski, yeni, olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR):
         return []
     kanal_olcumleri = {}
     for k in olcumler:
-        if k.get("kanal") and _karar_anahtari(k):
+        if k.get("kanal") and not k.get("onaysiz") and _karar_anahtari(k):
             kanal_olcumleri.setdefault(k["kanal"], set()).add(_karar_anahtari(k))
     sonuc = []
     for kanal, anahtarlar in sorted(kanal_olcumleri.items()):
@@ -677,7 +689,7 @@ def _yt_grubu(k):
     """YouTube ölçümü -> kalibrasyon_ozeti satırı biçiminde grup"""
     return {"oyun_id": k["oyun_id"], "gpu": k["gpu"], "gpu_watt": None, "cpu": k["cpu"], "ram": k.get("ram") or 16,
             "ayar": k["ayar"], "harita": "", "fps": k["fps"], "cihaz_sayisi": YT_AGIRLIK, "kaynak": "youtube",
-            "video": k.get("video"), "bas": k.get("bas")}
+            "video": k.get("video"), "bas": k.get("bas"), **({"onaysiz": True} if k.get("onaysiz") else {})}
 
 
 def celiski_isaretle(olcumler, yol=None):
@@ -701,15 +713,34 @@ def celiski_isaretle(olcumler, yol=None):
     return sonuc
 
 
+def kanal_anahtari(ad):
+    """Kanal adının karşılaştırma biçimi: "Jansn  Benchmarks" = "jansnbenchmarks" (elle okumada kanalın yalnız adı var)"""
+    return re.sub(r"[\W_]+", "", (ad or "").casefold())
+
+
 def elle_okumalar(olcumler, yol=ELLE_OKUMALAR):
-    """data/youtube/elle_okumalar.json; videosu olcumler.json'da da olan okuma atlanır (aynı test iki kez sayılmasın)."""
+    """data/youtube/elle_okumalar.json; videosu olcumler.json'da da olan okuma atlanır (aynı test iki kez sayılmasın).
+    Onaysız kanalın kaydı elle okumayı düşürmez (onun yerine onaysiz_olcumler onu atlar)."""
     try:
         with open(yol, encoding="utf-8") as f:
             okumalar = json.load(f)
     except (OSError, ValueError):
         return []
-    otomatik = {k.get("video") for k in olcumler if isinstance(k, dict)}
+    otomatik = {k.get("video") for k in olcumler if isinstance(k, dict) and not k.get("onaysiz")}
     return [k for k in okumalar if k.get("video") not in otomatik]
+
+
+def onaysiz_olcumler(olcumler, okumalar):
+    """Geniş aramanın okuması doğrulanmış ölçümleri (modül açıklaması, "Onaysız ölçümler"), kuralın değerlendireceği biçimde
+    ("durum": "otomatik"); videosu elle de okunmuşsa (okumalar) atlanır."""
+    elle = {k.get("video") for k in okumalar}
+    return [{**k, "durum": "otomatik"} for k in olcumler if isinstance(k, dict) and k.get("onaysiz")
+            and k.get("okuma_onayi") in ("avg", "model") and k.get("video") not in elle]
+
+
+def onaysiz_acik_mi(ayar):
+    genis = ayar.get("genis_arama") if isinstance(ayar, dict) else None
+    return isinstance(genis, dict) and genis.get("tahmine_kat") is True
 
 
 def elle_ham_oranlar(okumalar, oyunlar, parcalar):
@@ -733,31 +764,63 @@ def elle_ham_oranlar(okumalar, oyunlar, parcalar):
     return sonuc
 
 
-def elle_gruplari(okumalar, oyunlar, parcalar, kararlar=None, otomatik=()):
+def _kanal_oranlari(liste):
+    """[(ölçüm, kart, ln oran)] -> {kanal adı: gerçek / tahmin oranlarının geometrik ortalaması}"""
+    kanal, ad = {}, {}
+    for k, _, oran in liste:
+        a = kanal_anahtari(k.get("kanal_adi"))
+        ad.setdefault(a, k.get("kanal_adi"))
+        kanal.setdefault(a, []).append(oran)
+    return {ad[a]: math.exp(sum(v) / len(v)) for a, v in kanal.items()}
+
+
+def elle_gruplari(okumalar, oyunlar, parcalar, kararlar=None, otomatik=(), onaysiz=(), celisen=None):
     """Elle okumalardan kalibrasyona girenler, _yt_grubu biçiminde (kural: modül açıklaması, "Elle okumalar"). Girmeyenin
     kararı "diger" olur. otomatik: kalibrasyona giren otomatik ölçümler; elle okumalar oyunun otomatik testlerinden
-    yüksekse tahmini düşürmez, zayıf kart aranmaz."""
+    yüksekse tahmini düşürmez, zayıf kart aranmaz.
+    onaysiz: onaysiz_olcumler; aynı kuralla ve kanal farkı şartıyla, elle okumalarla birlikte. Onlar sayesinde girenler (elle
+    okuma dahil) "onaysiz" işaretlidir. celisen: sözlük verilirse kanalları ayrışan oyunlar {oyun: {kanal adı: oran}}."""
     eski = parcalar.get("eskiAdlar") or {}
     zayif = {g["ad"] for g in parcalar.get("gpu", []) if g["puan"] < ELLE_ZAYIF_KART}
-    oyun, giren = {}, set()
-    for k, oran in elle_ham_oranlar(okumalar, oyunlar, parcalar):
-        oyun.setdefault(k["oyun_id"], []).append((k, eski.get(k["gpu"], k["gpu"]), oran))
+    oyun, yabanci, giren, birlikte = {}, {}, set(), set()
+    for kayitlar, tablo in ((okumalar, oyun), (onaysiz, yabanci)):
+        for k, oran in elle_ham_oranlar(kayitlar, oyunlar, parcalar):
+            tablo.setdefault(k["oyun_id"], []).append((k, eski.get(k["gpu"], k["gpu"]), oran))
     testler = {}
-    for k, oran in elle_ham_oranlar([k for k in otomatik if k.get("oyun_id") in oyun], oyunlar, parcalar):
+    for k, oran in elle_ham_oranlar([k for k in otomatik if k.get("oyun_id") in oyun or k.get("oyun_id") in yabanci], oyunlar, parcalar):
         testler.setdefault(k["oyun_id"], []).append(oran)
-    for oyun_id, liste in oyun.items():
-        yeterli = (len({g for _, g, _ in liste}) >= ELLE_EN_AZ_KART
-                   and len({k.get("kanal_adi") for k, _, _ in liste} - {None, ""}) >= ELLE_EN_AZ_KANAL)
+
+    def uygun(oyun_id, liste, kanallar):
+        yeterli = len({g for _, g, _ in liste}) >= ELLE_EN_AZ_KART and len(kanallar - {None, ""}) >= ELLE_EN_AZ_KANAL
         ortalama, test = sum(oran for _, _, oran in liste) / len(liste), testler.get(oyun_id)
         dusuren = ortalama < 0 and not (test and ortalama >= sum(test) / len(test))
-        if yeterli and (not dusuren or any(k["ayar"] in ("dusuk", "orta") and g in zayif for k, g, _ in liste)):
+        return yeterli and (not dusuren or any(k["ayar"] in ("dusuk", "orta") and g in zayif for k, g, _ in liste))
+    for oyun_id, liste in oyun.items():
+        if uygun(oyun_id, liste, {k.get("kanal_adi") for k, _, _ in liste}):
             giren |= {_karar_anahtari(k) for k, _, _ in liste}
+    for oyun_id, liste in yabanci.items():
+        liste = oyun.get(oyun_id, []) + liste
+        if not uygun(oyun_id, liste, {kanal_anahtari(k.get("kanal_adi")) for k, _, _ in liste}):
+            continue
+        oranlar = _kanal_oranlari(liste)
+        if max(oranlar.values()) / min(oranlar.values()) > ONAYSIZ_KANAL_FARK:
+            if celisen is not None:
+                celisen[oyun_id] = {a: round(v, 2) for a, v in oranlar.items()}
+        else:
+            birlikte |= {_karar_anahtari(k) for k, _, _ in liste}
     gruplar = []
     for k in okumalar:
         if _karar_anahtari(k) in giren:
             gruplar.append(_yt_grubu(k))
+        elif _karar_anahtari(k) in birlikte:
+            gruplar.append(_yt_grubu({**k, "onaysiz": True}))
         else:
             _karar(kararlar, k, "diger")
+    for k in onaysiz:                          # girmeyenin kararı "kanal" kalır (youtube_gruplari)
+        if _karar_anahtari(k) in birlikte:
+            gruplar.append(_yt_grubu(k))
+            if kararlar is not None:
+                kararlar.pop(_karar_anahtari(k), None)
     return gruplar
 
 
@@ -767,14 +830,15 @@ def _yayin_oku(ad):
 
 
 def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu_taninmayan=None, oyunlar=None,
-                     parcalar=None):
+                     parcalar=None, celisen=None):
     """data/youtube/olcumler.json + yanındaki elle_okumalar.json -> kalibrasyon_ozeti satırı biçiminde gruplar.
     Sadece data/youtube/ayar.json'da "kalibrasyona_kat": true ise. Kullanılanlar: 1080p, ölçekleme/FG/RT
     kapalı, FPS sınırına takılmamış, otomatik onaylı ya da elle onaylanmış, doğrulanmış kanaldan ölçümler.
     kararlar: sözlük verilirse burada elenen ölçümlerin kararı yazılır ("kanal", "coz", "mod", "diger"; anahtar "video@bas").
     cpu_taninmayan: liste verilirse yalnız işlemcisi boş (tanınmamış) olduğu için elenen ölçümler eklenir
     ({"video", "bas", "oyun_id", "cpu_ham", "cpu_denendi"}); günlük çıktıda uyarı olarak listelenir.
-    oyunlar, parcalar: elle okumaların kuralı için (elle_gruplari); verilmezse yayin/ klasöründen okunur."""
+    oyunlar, parcalar: elle okumaların kuralı için (elle_gruplari); verilmezse yayin/ klasöründen okunur.
+    Onaysız kanalların ölçümleri yalnız "genis_arama": {"tahmine_kat": true} iken katılır (celisen: elle_gruplari)."""
     try:
         ayar = json.load(open(ayar_yol, encoding="utf-8"))
         olcumler = json.load(open(olcum_yol, encoding="utf-8"))
@@ -806,10 +870,11 @@ def youtube_gruplari(olcum_yol=YT_OLCUMLER, ayar_yol=YT_AYAR, kararlar=None, cpu
     if not kat:
         return []
     okumalar = elle_okumalar(olcumler, os.path.join(os.path.dirname(olcum_yol), os.path.basename(ELLE_OKUMALAR)))
-    if okumalar:
+    onaysiz = onaysiz_olcumler(olcumler, okumalar) if onaysiz_acik_mi(ayar) else []
+    if okumalar or onaysiz:
         oyunlar = surum_farklari(_yayin_oku("oyunlar.json")) if oyunlar is None else oyunlar
         parcalar = _yayin_oku("parcalar.json") if parcalar is None else parcalar
-        gruplar += elle_gruplari(okumalar, oyunlar, parcalar, kararlar, otomatik)
+        gruplar += elle_gruplari(okumalar, oyunlar, parcalar, kararlar, otomatik, onaysiz, celisen)
     return gruplar
 
 

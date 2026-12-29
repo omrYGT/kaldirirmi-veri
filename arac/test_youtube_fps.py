@@ -173,13 +173,22 @@ class SahteGemini(Y.Gemini):
         return c(kesitler)
 
 
+# Testte yamalanmayan yollar: yalnız okunur (elle yazılan dosya)
+YALNIZ_OKUNAN = {"ELLE_KONTROL"}
+
+
+def gercek_yollar():
+    """youtube_fps'in şu anda gerçek depoyu gösteren dosya yolları (yamalanmamış sabitler)"""
+    return {ad for ad, d in vars(Y).items() if isinstance(d, str) and d.endswith(".json") and d.startswith(GERCEK_KOK)}
+
+
 class Akis(unittest.TestCase):
     def setUp(self):
         self.gecici = tempfile.TemporaryDirectory()
         k = self.gecici.name
         self.yollar = {ad: os.path.join(k, ad + ".json")
                        for ad in ("olcumler", "islenen", "butce", "hatalar", "olcekleme", "ayar", "istenen",
-                                  "populer", "oncelikli", "kartlar", "yeni_parcalar", "cok_oyunlu")}
+                                  "populer", "oncelikli", "kartlar", "yeni_parcalar", "cok_oyunlu", "genis")}
         os.makedirs(os.path.join(k, "yayin"))
         Y._yaz(os.path.join(k, "yayin", "oyunlar.json"), ORNEK_OYUNLAR)
         Y._yaz(os.path.join(k, "yayin", "parcalar.json"), ORNEK_PARCALAR)
@@ -196,6 +205,7 @@ class Akis(unittest.TestCase):
                   mock.patch.object(Y, "ONCELIKLI_KARTLAR", self.yollar["kartlar"]),
                   mock.patch.object(Y, "YENI_PARCALAR", self.yollar["yeni_parcalar"]),
                   mock.patch.object(Y, "COK_OYUNLU", self.yollar["cok_oyunlu"]),
+                  mock.patch.object(Y, "GENIS", self.yollar["genis"]),
                   mock.patch.object(Y, "POPULER_EN_AZ", 0),
                   mock.patch.object(Y, "OKUMASI_DURDURULAN", {}),   # laptop kanalı testleri okuma mekaniğini sınar
                   mock.patch.object(Y, "bekle_503", lambda: None),
@@ -796,7 +806,7 @@ class Akis(unittest.TestCase):
 
     def test_kart_aramasi_populer_kotayi_ve_sinirlari_bozmaz(self):
         """Popüler kota önce dolar; kart videosu havuzdaki bir oyunun olsa da popüler sayaca ve 7 günlük seçilme
-        yasağına yazılmaz; popüler aramanın 20'lik hakkından harcanmaz."""
+        yasağına yazılmaz; geniş aramanın 20'lik hakkından harcanmaz."""
         self.populer_kur(videolu={730: 1})
         SahteYT.videolar["y1"] = self.yabanci_video("y1", oyun="Dota 2")
         SahteYT.aramalar[(None, Y.kart_sorgusu("GTX 1650"))] = ["y1"]
@@ -805,7 +815,7 @@ class Akis(unittest.TestCase):
         self.assertEqual([v for v, _ in gem.istekler], ["p730_0", "y1"], "önce popüler kota")
         b = self.oku("butce", {})
         self.assertEqual((b["populer"], b["populer_oyunlar"], b["kart_aranan"]), (1, [730], ["GTX 1650"]))
-        self.assertEqual(b["arama"], len(self.HAVUZ), "kart araması ayrı sayılır")
+        self.assertEqual(b["arama"], 0, "kart araması ayrı sayılır")
         self.assertNotIn("570", self.oku("populer", {})["secilen"])
 
     def test_youtube_birim_siniri_dolarsa_kart_aranmaz_deneme_sayilmaz(self):
@@ -892,21 +902,20 @@ class Akis(unittest.TestCase):
              413150: "Stardew Valley", -1: "VALORANT"}
 
     def populer_kur(self, videolu=None, kanal_sayfasi=()):
-        """Havuz = HAVUZ'daki oyunlar; videolu: {oyun id: video sayısı} (aramada bulunur). kanal_sayfasi: kanalın
-        yüklemelerindeki videolar ({kimlik: başlık})."""
+        """Havuz = HAVUZ'daki oyunlar; videolu: {oyun id: video sayısı} (kanalın son 50 videosunda). kanal_sayfasi: kanalın
+        öteki videoları ({kimlik: başlık})."""
         videolu = {i: 1 for i in self.HAVUZ} if videolu is None else videolu
         for p in (mock.patch.object(Y, "POPULER_EN_AZ", 5),
                   mock.patch.object(Y, "populer_havuz", lambda oyunlar, n=100: [o for o in oyunlar if o["id"] in self.HAVUZ])):
             p.start()
             self.addCleanup(p.stop)
-        SahteYT.videolar, SahteYT.aramalar = {}, {}
+        SahteYT.videolar, SahteYT.sayfalar = {}, [list(kanal_sayfasi)]
         for oid, adet in (videolu.items() if isinstance(videolu, dict) else ((o, 1) for o in videolu)):
             ad = self.HAVUZ[oid]
             ids = [f"p{oid}_{i}" for i in range(adet)]
-            SahteYT.aramalar[ad] = ids
+            SahteYT.sayfalar[0] += ids
             for v in ids:
                 SahteYT.videolar[v] = video(v, baslik=f"RTX 3060 - {ad} - 1080p Low, Medium, High, Ultra")
-        SahteYT.sayfalar = [list(kanal_sayfasi)]
         for v, baslik in dict(kanal_sayfasi).items():
             SahteYT.videolar[v] = video(v, baslik=baslik)
 
@@ -915,21 +924,15 @@ class Akis(unittest.TestCase):
         Y._yaz(self.yollar["ayar"], {"kanallar": {"UCYcVUqtQ0Bjl_h9qyWu969Q": {"durum": "dogrulandi"}}})
         yt, gem = self.calistir(adet=20)
         okunan = [v for v, _ in gem.istekler]
-        self.assertEqual(len([v for v in okunan if v.startswith("p")]), 5, "en az 5 popüler; sonra kanal akışı")
         self.assertTrue(all(v.startswith("p") for v in okunan[:5]), "popüler kota pencerenin başında")
+        self.assertIn("Kapsam sırası: bu pencerede 3 video", self.rapor, "popüler kota 5 oyunda durur; kalan 2 + n1 kapsam sırasında")
+        self.assertEqual(sorted(okunan), sorted([f"p{i}_0" for i in self.HAVUZ] + ["n1"]), "her video bir kez")
         butce = self.oku("butce", {})
-        self.assertEqual(butce["populer"], 5)
-        self.assertEqual(len(butce["populer_oyunlar"]), 5)
-        secilen = self.oku("populer", {})["secilen"]
-        self.assertEqual(len(secilen), 5)
-        self.assertEqual({a[0] for a in yt.arama_istekleri}, {"UCYcVUqtQ0Bjl_h9qyWu969Q"})
-        self.assertEqual(len(yt.arama_istekleri), 5, "5 oyun bulununca arama durur")
-        self.assertIn("Popüler: 5/5-10 okundu (", self.rapor)
-        self.assertIn("search.list: 5 × 100", self.rapor)
-        self.assertGreaterEqual(yt.birim, 500)
-        # aynı gün sonraki pencere: kota (en az) dolu, popüler arama yapılmaz
-        yt2, _ = self.calistir(adet=20)
-        self.assertEqual(yt2.arama_istekleri, [])
+        self.assertEqual((butce["populer"], len(butce["populer_oyunlar"])), (7, 7), "sayaç kapsam sırasında da sayar")
+        self.assertIn("Popüler: 7/5-10 okundu (", self.rapor)
+        self.assertEqual((yt.arama_istekleri, butce["arama"]), ([], 0), "popüler oyun için search.list yok")
+        self.assertIn("search.list: 0 × 100", self.rapor)
+        self.assertLess(yt.birim, Y.ARAMA_BIRIM)
 
     def test_populer_ust_sinir_kapsam_sirasini_durdurmaz(self):
         """Popüler sayaç 10'a ulaşsa da kapsam sırası (onaylı kanalların bekleyen videoları) havuz oyunlarını okumaya
@@ -955,31 +958,20 @@ class Akis(unittest.TestCase):
         self.assertEqual([v[0] for v, _ in gem.istekler], ["p", "p", "p"], "geçici video bile popülerden sonra")
         self.assertEqual(self.oku("butce", {})["populer"], 5)
 
-    def test_video_yok_onbellegi_14_gun(self):
+    def test_kanallarda_videosu_olmayan_populer_oyun_istek_ve_arama_harcamaz(self):
+        """Eski "video_yok" önbelleği (14 gün) kalktı: bakış ucuz, oyunu geniş arama arar (14 gün kuralı test_genis_arama'da)."""
         self.populer_kur(videolu={730: 1})
-        _, gem = self.calistir(adet=20)
-        depo = self.oku("populer", {})
-        self.assertEqual(len(depo["video_yok"]), len(self.HAVUZ) - 1, "videosu olmayan her oyun önbelleğe")
-        self.assertEqual(depo["secilen"], {"730": Y.datetime.date.today().isoformat()})
+        Y._yaz(self.yollar["populer"], {"secilen": {}, "video_yok": {"570": Y.datetime.date.today().isoformat()}})
+        yt, gem = self.calistir(adet=20)
         self.assertEqual([v for v, _ in gem.istekler], ["p730_0"], "video bulunamayan oyuna Gemini isteği gitmez")
-        self.assertIn("video bulunamayan: ", self.rapor)
-        self.assertIn("VALORANT", self.rapor.split("video bulunamayan: ")[1])
-        # ertesi pencere: hepsi ya seçildi (7 gün) ya video yok (14 gün): hiç arama yapılmaz
-        yt2, _ = self.calistir(adet=20)
-        self.assertEqual(yt2.arama_istekleri, [])
-
-    def test_gunluk_arama_siniri(self):
-        self.populer_kur(videolu={})
-        with mock.patch.object(Y, "GUNLUK_ARAMA", 3):
-            yt, _ = self.calistir(adet=20)
-        self.assertEqual(len(yt.arama_istekleri), 3)
-        self.assertIn("arama sınırı", self.rapor)
-        self.assertEqual(len(self.oku("populer", {})["video_yok"]), 3)
+        self.assertEqual(self.oku("populer", {}), {"secilen": {"730": Y.datetime.date.today().isoformat()}})
+        yt2, gem2 = self.calistir(adet=20)
+        self.assertEqual((yt.arama_istekleri, yt2.arama_istekleri, gem2.istekler), ([], [], []))
 
     # ---- popüler arama kapsamı: onaylı kanal -> kontrol kanalları, son 50 video önbelleği
     ZW, TI, TG = "UCYcVUqtQ0Bjl_h9qyWu969Q", "UCTRVJFBQxb-aCNzBQ--g4pg", "UCueyCLPsCxjk1ZwtAmu6Gvw"
 
-    def uc_kanal(self, aramalar=None, kanal_sayfalari=None):
+    def uc_kanal(self, kanal_sayfalari=None):
         for p in (mock.patch.object(Y, "KANALLAR", {self.ZW: "zWORMz Gaming", self.TI: "Tech Imperium",
                                                     self.TG: "Testing Games"}),
                   mock.patch.object(Y, "KANAL_TUR", {self.TG: "cpu"}),
@@ -991,39 +983,36 @@ class Akis(unittest.TestCase):
         Y._yaz(self.yollar["ayar"], {"kanallar": {self.ZW: {"durum": "dogrulandi"}, self.TI: {"durum": "kontrol"},
                                                   self.TG: {"durum": "kontrol"}}})
         SahteYT.sayfalar, SahteYT.kanal_sayfalari = [], kanal_sayfalari or {}
-        SahteYT.aramalar = aramalar or {}
         SahteYT.videolar = {"ti730": video("ti730", baslik="Counter-Strike 2 - RTX 3060 + R5 5600X - 1080p"),
                             "zw730": video("zw730", baslik="RTX 3060 - Counter-Strike 2 - 1080p")}
 
     def test_onayli_kanalda_yoksa_kontrol_kanalindan_okunur(self):
-        self.uc_kanal(aramalar={(self.TI, "Counter-Strike 2"): ["ti730"]})
+        self.uc_kanal(kanal_sayfalari={self.TI: [["ti730"]]})
         with mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 730)):
             yt, gem = self.calistir(adet=5)
-        self.assertEqual([c for c, _ in yt.arama_istekleri], [self.ZW, self.TI], "önce onaylı kanal, sonra kontrol")
+        self.assertEqual(yt.arama_istekleri, [])
         self.assertEqual([v for v, _ in gem.istekler], ["ti730"])
         self.assertIn("Counter-Strike 2 [Tech Imperium]", self.rapor)
         self.assertIn("Kanal: Tech Imperium", self.rapor)
         k = self.oku("olcumler", [])
         self.assertEqual({x["kanal"] for x in k}, {self.TI})
-        self.assertNotIn("730", self.oku("populer", {}).get("video_yok", {}))
 
-    def test_video_yok_ancak_uc_kanalda_da_yoksa(self):
-        self.uc_kanal(aramalar={(self.TG, "Dota 2"): []})
-        with mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 570)):
-            yt, gem = self.calistir(adet=5)
-        dota = [c for c, q in yt.arama_istekleri if q == "Dota 2"]
-        self.assertEqual(dota, [self.ZW, self.TI, self.TG], "üç kanalın hepsinde aranır")
-        self.assertIn("570", self.oku("populer", {})["video_yok"])
-        self.assertEqual(gem.istekler, [])
-
-    def test_arama_siniri_kanallarin_ortasinda_dolarsa_video_yok_yazilmaz(self):
+    def test_populer_oyun_icin_uc_kanalin_da_son_50_videosuna_bir_kez_bakilir(self):
         self.uc_kanal()
-        with mock.patch.object(Y, "GUNLUK_ARAMA", 2), \
-                mock.patch.object(Y, "populer_sirasi", lambda havuz, *a: sorted(havuz, key=lambda o: o["id"] != 570)):
-            yt, _ = self.calistir(adet=5)
-        self.assertEqual(len(yt.arama_istekleri), 2)
-        self.assertNotIn("570", self.oku("populer", {}).get("video_yok", {}), "TG'de aranmadı: önbelleğe yazılmaz")
-        self.assertIn("arama sınırı", self.rapor)
+        bakilan, asil = [], Y.YouTube.yuklemeler
+
+        def yuklemeler(yt, kanal, en_fazla_sayfa=200):
+            if en_fazla_sayfa == 1:
+                bakilan.append(kanal)
+            return asil(yt, kanal, en_fazla_sayfa=en_fazla_sayfa)
+        with mock.patch.object(Y.YouTube, "yuklemeler", yuklemeler):
+            yt, gem = self.calistir(adet=5)
+        self.assertEqual(bakilan, [self.ZW, self.TI, self.TG], "önce onaylı kanal; iki oyun için de aynı liste kullanılır")
+        self.assertEqual((yt.arama_istekleri, gem.istekler), ([], []))
+
+    def test_calistirma_gercek_depoya_yazmaz(self):
+        """Yeni bir dosya yolu eklenip setUp'ta yamalanmazsa testler gerçek data/youtube'a yazar (genis_arama.json yazmıştı)."""
+        self.assertEqual(gercek_yollar() - YALNIZ_OKUNAN, set())
 
     def test_son_50_videoda_bulunursa_search_list_kullanilmaz(self):
         self.uc_kanal(kanal_sayfalari={self.ZW: [["zw730", "x"]]})
@@ -1367,8 +1356,9 @@ class Akis(unittest.TestCase):
         Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": i} for i in sonuncu]})
         Y._yaz(self.yollar["butce"], {"tarih": Y.kota_gunu(), "istek": 0, "populer": 4})
         _, gem = self.calistir(adet=20)
-        self.assertEqual([v for v, _ in gem.istekler], [f"p{i}_0" for i in sonuncu],
-                         "en az kota (5) dolsa da öncelikli oyunlar sürer; diğerleri 5'te durur")
+        self.assertEqual([v for v, _ in gem.istekler][:2], [f"p{i}_0" for i in sonuncu])
+        self.assertIn(f"Kapsam sırası: bu pencerede {len(self.HAVUZ) - 2} video", self.rapor,
+                      "en az kota (5) dolsa da öncelikli oyunlar sürer; diğerleri 5'te durur, onları kapsam sırası okur")
 
     def test_oncelikli_oyun_olculunce_listeden_duser(self):
         liste = {"oyunlar": [{"id": 730}, {"id": 570}, {"id": 440}, {"id": "bozuk"}, 5]}
@@ -1397,7 +1387,9 @@ class Akis(unittest.TestCase):
                 if os.path.exists(self.yollar[a]):
                     os.remove(self.yollar[a])
             _, gem = self.calistir(adet=20)
-            self.assertEqual([v for v, _ in gem.istekler], ["p730_0"] * kac, len(olcumler))
+            okunan = [v for v, _ in gem.istekler]
+            self.assertEqual(okunan.index("p730_0"), 0 if kac else len(self.HAVUZ) - 1, "öncelikli değilse sırası en son")
+            self.assertIn(f"Kapsam sırası: bu pencerede {len(self.HAVUZ) - kac} video", self.rapor, len(olcumler))
             self.assertIn(f"öncelikli oyun (2 videonun altında): {kac}", self.rapor)
 
     def test_oncelikli_oyun_kapsam_sirasinda_en_onde(self):
@@ -1444,13 +1436,13 @@ class Akis(unittest.TestCase):
         _, gem = self.calistir(adet=10)
         self.assertEqual([v for v, _ in gem.istekler], ["a"])
 
-    def test_doymus_oyun_populer_kotada_aranmaz_video_yok_yazilmaz(self):
+    def test_doymus_oyun_populer_kotada_okunmaz(self):
         self.populer_kur(videolu={730: 1})
         Y._yaz(self.yollar["olcumler"], self.cok_videolu(730, "RTX 3060 12GB", 15))
         yt, gem = self.calistir(adet=20)
-        self.assertNotIn("Counter-Strike 2", [q for _, q in yt.arama_istekleri])
-        self.assertNotIn("p730_0", [v for v, _ in gem.istekler])
-        self.assertNotIn("730", self.oku("populer", {})["video_yok"])
+        self.assertEqual((yt.arama_istekleri, gem.istekler), ([], []))
+        self.assertIn("p730_0", sum(yt.detay_istekleri, []), "videosu görüldü ama bekletildi")
+        self.assertNotIn("p730_0", self.oku("islenen", []))
 
     def test_3_yildan_eski_video_yalniz_2den_az_videolu_oyun_icin(self):
         bugun = Y.datetime.date.today()
@@ -1487,17 +1479,17 @@ class Akis(unittest.TestCase):
         self.assertIn("oyunun çıkışından önceki eski video diye bekletilen: 1", self.rapor)
         self.assertIn("Valheim", next(x for x in self.rapor.splitlines() if "videosu bulunamayan en popüler" in x))
 
-    def test_yalniz_bekletilen_videosu_olan_oyun_7_gun_yeniden_aranmaz(self):
-        """Aramada yalnız eski videosu çıkan oyun "video yok" sayılmaz ama her pencerede 100'er birim de harcamaz."""
+    def test_yalniz_bekletilen_videosu_olan_oyun_secilmis_sayilmaz(self):
+        """Son 50 videoda yalnız eski videosu olan oyun okunmaz, "seçildi" de yazılmaz: yeni videosu çıkınca beklemeden okunur."""
         self.populer_kur(videolu={570: 1})
         SahteYT.videolar["p570_0"]["snippet"]["publishedAt"] = "2018-01-01T00:00:00Z"
         Y._yaz(self.yollar["olcumler"], self.cok_videolu(570, "GTX 1650", 2))
-        self.calistir(adet=20)
-        depo = self.oku("populer", {})
-        self.assertNotIn("570", depo["video_yok"])
-        self.assertIn("570", depo["secilen"])
-        yt, _ = self.calistir(adet=20)
-        self.assertNotIn("Dota 2", [q for _, q in yt.arama_istekleri])
+        yt, gem = self.calistir(adet=20)
+        self.assertEqual((yt.arama_istekleri, gem.istekler, self.oku("populer", {})), ([], [], {"secilen": {}}))
+        SahteYT.sayfalar[0].insert(0, "yeni")
+        SahteYT.videolar["yeni"] = self.kartli("yeni", "RTX 4060", "Dota 2")
+        _, gem = self.calistir(adet=20)
+        self.assertEqual([v for v, _ in gem.istekler], ["yeni"])
 
     def test_eski_ve_doymus_gecici_video_da_bekletilir(self):
         """Önceki pencerede 503 alan video önce denenir, ama bekletme kuralları onda da geçerli."""
@@ -1754,7 +1746,7 @@ class Akis(unittest.TestCase):
 
     # ---- 2026-12-26: elle "kontrol"e alınan kanala istek gitmez; canlı oyunların yeni videoları önce
     def elle_kontrol_kur(self, elle):
-        """Tech Imperium'un her okuma yolunda bekleyeni var: arşiv, arama, 503, örneklem, çakışma, yeniden okuma."""
+        """Tech Imperium'un her okuma yolunda bekleyeni var: arşiv, son 50 video, 503, örneklem, çakışma, yeniden okuma."""
         self.populer_kur(videolu={})
         SahteGemini.kontrolcular_ayar = list(Y.KONTROL_MODELLERI)
         ti = lambda oyun, vid, **ek: {**self.kabul_olcum(oyun, "GTX 1660 Super", "yuksek", kanal=self.TI, video_id=vid),  # noqa: E731
@@ -1766,10 +1758,9 @@ class Akis(unittest.TestCase):
         Y._yaz(self.yollar["ayar"], {"kalibrasyona_kat": True, "kanallar": {
             self.TI: {"ad": "Tech Imperium", "durum": "kontrol", **({"elle": "kontrol"} if elle else {})}}})
         Y._yaz(self.yollar["hatalar"], {"gecici": {"sayi": 0, "gecici": "2026-12-25"}})
-        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.TI: [["arsiv"]]}
-        SahteYT.aramalar = {(self.TI, ad): ["aranan"] for ad in self.HAVUZ.values()}
+        SahteYT.kanal_sayfalari = {"UCYcVUqtQ0Bjl_h9qyWu969Q": [[]], self.TI: [["arsiv", "populer"]]}
         SahteYT.videolar = {v: video_bolumlu(v, [(30, "1080p High")], 200, baslik=f"GTX 1660 Super | {oyun}")
-                            for v, oyun in (("arsiv", "Cyberpunk 2077"), ("aranan", "Counter-Strike 2"),
+                            for v, oyun in (("arsiv", "Cyberpunk 2077"), ("populer", "Counter-Strike 2"),
                                             ("gecici", "Hogwarts Legacy"))}
         for v in SahteYT.videolar.values():
             v["snippet"]["channelId"] = self.TI
@@ -1780,8 +1771,7 @@ class Akis(unittest.TestCase):
     def test_elle_kontrol_kanalina_hicbir_yoldan_istek_gitmez_olcumleri_kalir(self):
         eski, yt, gem = self.elle_kontrol_kur(elle=True)
         self.assertEqual(gem.istekler, [], "çakışmanın zWORMz tarafı da yeniden okunmaz")
-        self.assertNotIn(self.TI, [k for k, _ in yt.arama_istekleri])
-        self.assertNotIn("arsiv", [v for d in yt.detay_istekleri for v in d], "arşivi gezilmez")
+        self.assertFalse({"arsiv", "populer"} & {v for d in yt.detay_istekleri for v in d}, "videolarına bakılmaz")
         self.assertEqual([k for k in self.oku("olcumler", []) if k["kanal"] == self.TI],
                          sorted(eski, key=lambda k: k["video"]), "kayıtlar değişmez")
         self.assertIn("Okuması durdurulan kanal: Tech Imperium — elle", self.rapor)
@@ -1790,9 +1780,9 @@ class Akis(unittest.TestCase):
         """Yukarıdaki testin düzeni gerçekten istek doğuruyor: "elle" satırı yoksa kanal her yoldan okunur."""
         _, yt, gem = self.elle_kontrol_kur(elle=False)
         okunan = {v for v, _ in gem.istekler}
-        self.assertLessEqual({"aranan", "gecici", "orneklem", "yeniden", "hafif"}, okunan)
+        self.assertLessEqual({"populer", "gecici", "orneklem", "yeniden", "hafif"}, okunan)
         self.assertTrue({"cakisan", "zw", "arsiv"} & okunan, "kanal doğrulaması payı")
-        self.assertIn(self.TI, [k for k, _ in yt.arama_istekleri])
+        self.assertEqual(yt.arama_istekleri, [])
 
     def test_durdurulan_kanallar_elle_kontrolden_gelir(self):
         Y._yaz(self.yollar["ayar"], {"kanallar": {"a": {"elle": "kontrol"}, "b": {"elle": "dogrulandi"},
@@ -1851,9 +1841,9 @@ class Akis(unittest.TestCase):
             with mock.patch.object(Y.YouTube, "yuklemeler", lambda s, k, en_fazla_sayfa=200: iter(
                     [["v"]] if en_fazla_sayfa == 1 else [])):       # yalnız popüler kotanın baktığı son 50 video
                 yt, gem = self.calistir(adet=20)
-            self.assertNotIn("Dota 2", [q for _, q in yt.arama_istekleri])
+            self.assertEqual(yt.arama_istekleri, [])
             self.assertEqual([v for v, _ in gem.istekler], beklenen)
-            self.assertNotIn("570", self.oku("populer", {})["video_yok"])
+            self.assertEqual(list(self.oku("populer", {})["secilen"]), ["570"] if beklenen else [])
 
     def test_oncelikli_canli_oyun_yeni_olcum_sayisina_gore_kalir(self):
         Y._yaz(self.yollar["oncelikli"], {"oyunlar": [{"id": 730, "canli": True}, {"id": 570, "canli": True}, {"id": 440}]})
@@ -2171,7 +2161,6 @@ class Akis(unittest.TestCase):
         self.assertNotIn("zw730", [v for v, _ in gem.istekler])
         depo = self.oku("populer", {})
         self.assertEqual(set(depo["secilen"]), {"730"})
-        self.assertNotIn("570", depo.get("video_yok", {}), "videosu var, yalnız bugünkü payı dolu")
         self.assertIn("yalnız RTX 50 / RX 9000 videosu olan (yarın): Dota 2", self.rapor)
         b = self.oku("butce", {})
         self.assertEqual((b["populer"], b["yeni_nesil"]), (1, 3), "popüler kota sayacı yine işler; pay aşılmaz")
@@ -2863,14 +2852,13 @@ class PopulerSecim(unittest.TestCase):
         self.assertEqual(a, [o["id"] for o in Y.populer_sirasi(havuz, {}, {}, "2026-12-10")])
         self.assertNotEqual(a, [o["id"] for o in Y.populer_sirasi(havuz, {}, {}, "2026-12-11")])
 
-    def test_7_gun_tekrar_yasagi_ve_14_gun_video_yok(self):
+    def test_7_gun_tekrar_yasagi(self):
         havuz = self.havuz(1, 2, 3, 4)
         depo = {"secilen": {"1": "2026-12-04", "2": "2026-12-03"},      # 6 gün önce: yasak; 7 gün önce: serbest
-                "video_yok": {"3": "2026-11-27", "4": "2026-11-26"}}   # 13 gün önce: aranmaz; 14 gün önce: aranır
+                "video_yok": {"3": "2026-12-09"}}      # eski dosyada kalmış alan: sıradan çıkarmaz, dosyadan atılır
         ids = {o["id"] for o in Y.populer_sirasi(havuz, {}, depo, "2026-12-10")}
-        self.assertEqual(ids, {2, 4})
-        Y.populer_temizle(depo, "2026-12-10")
-        self.assertEqual(depo, {"secilen": {"1": "2026-12-04"}, "video_yok": {"3": "2026-11-27"}})
+        self.assertEqual(ids, {2, 3, 4})
+        self.assertEqual(Y.populer_temizle(depo, "2026-12-10"), {"secilen": {"1": "2026-12-04"}})
 
     def test_arama_sorgusu_ve_onayli_kanallar(self):
         self.assertEqual(Y.arama_sorgusu("Minecraft: Java Edition 1.8.9 (PvP)"), "Minecraft: Java Edition 1.8.9")
@@ -3996,10 +3984,14 @@ class CpuVideolari(unittest.TestCase):
                  mock.patch.object(Y, "POPULER", os.path.join(td, "populer.json")), \
                  mock.patch.object(Y, "ONCELIKLI_KARTLAR", os.path.join(td, "kartlar.json")), \
                  mock.patch.object(Y, "YENI_PARCALAR", os.path.join(td, "yeni_parcalar.json")), \
+                 mock.patch.object(Y, "GENIS", os.path.join(td, "genis_arama.json")), \
+                 mock.patch.object(Y, "ONCELIKLI", os.path.join(td, "oncelikli.json")), \
+                 mock.patch.object(Y, "COK_OYUNLU", os.path.join(td, "cok_oyunlu.json")), \
                  mock.patch.object(Y, "POPULER_EN_AZ", 0), \
                  mock.patch.object(Y, "YouTube", SahteYT), \
                  mock.patch.object(Y, "Gemini", SahteGemini), \
                  mock.patch.dict(os.environ, {"YT_API_KEY": "sahte", "GEMINI_API_KEY": "sahte"}):
+                self.assertEqual(gercek_yollar() - YALNIZ_OKUNAN, set(), "gerçek depoya yazılmaz")
                 with contextlib.redirect_stdout(io.StringIO()) as out:
                     Y.calistir(adet=3)
             self.assertEqual(SahteGemini.son.istek, 0, "CPU günlük süre payı dolunca istek atılmamalı")

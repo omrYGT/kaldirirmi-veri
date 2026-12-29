@@ -53,7 +53,9 @@ def olcumleri_oku(yol=OLCUMLER):
     topluluk_kalibrasyon.celiski_isaretle(veri, os.path.join(os.path.dirname(yol), topluluk_kalibrasyon.CELISKILER))
     elle = topluluk_kalibrasyon.elle_okumalar(
         veri, os.path.join(os.path.dirname(yol), os.path.basename(topluluk_kalibrasyon.ELLE_OKUMALAR)))
-    return veri + [{**k, "elle": True} for k in elle]
+    elle_video = {k.get("video") for k in elle}      # elle okunan videonun onaysız kaydı gösterilmez
+    return ([k for k in veri if not (k.get("onaysiz") and k.get("video") in elle_video)] if elle_video else veri) + [
+        {**k, "elle": True} for k in elle]
 
 
 def _sayi(x):
@@ -111,6 +113,7 @@ def kanitlar(olcumler, kararlar=None, uzak=None, gizlenen=None):
     aynı anahtarda kalibrasyona giren bir ölçüm varsa girmeyen hiç gösterilmez (onun yerini alamaz).
     12'yi aşarsa önce kalibrasyona girenler alınır.
     Elle okuma, kalibrasyon kararını verene kadar gösterilmez: güven sayısında henüz yok, liste onunla çelişirdi.
+    Onaysız kanalın ölçümü (geniş arama, "onaysiz") yalnız tahmine girince ("k" / "kc") gösterilir.
     "mod": Minecraft'ın modsuz sayfasında Sodium / Iris / OptiFine kurulu test; sayfayı anlatmaz, kalibrasyon bıraktığı anda
     gösterilmez. "eski_surum" (oyun yenilenmeden önce çekilmiş video; ör. The Witcher 3 Remastered) da öyle.
     uzak: uzaklik_denetimi; tahmine katılmayıp yayınlanan tahminden uzak olan test listeye girmez (yerine aynı anahtarın
@@ -118,6 +121,8 @@ def kanitlar(olcumler, kararlar=None, uzak=None, gizlenen=None):
     kararlar = kararlar or {}
     giren, secilen, uzaklar = [], {}, []   # secilen: (appid, gpu, coz, ayar) -> girmeyen ölçüm
     for k in olcumler:
+        if k.get("onaysiz") and _karar(kararlar, k) in ("k", "kc"):
+            k = {**k, "durum": "otomatik", "kanal": k.get("kanal_adi") or k.get("kanal")}
         if not (_onayli(k) and _yerli(k) and k.get("gpu") and k.get("video")):
             continue
         if k.get("elle") and not _karar(kararlar, k) or (k.get("mod") or k.get("eski_surum")) and _karar(kararlar, k) not in ("k", "kc"):
