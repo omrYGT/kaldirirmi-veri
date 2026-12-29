@@ -44,16 +44,16 @@ ORNEK_OYUNLAR = [{**o, "sira": i} for i, o in enumerate([
     {"id": 990080, "ad": "Hogwarts Legacy", "takma": [], "k": 0.98},
 ])]
 ORNEK_PARCALAR = {
-    "gpu": [{"ad": ad, "vram": vram, "laptop": "Laptop" in ad} for ad, vram in (
-        ("GTX 1050 Ti", 4), ("GTX 1060 3GB", 3), ("GTX 1060 6GB", 6), ("GTX 1080 Ti", 11), ("GTX 1650", 4),
-        ("GTX 1660 Super", 6), ("RTX 2060 6GB", 6), ("RTX 2080 Ti", 11), ("RTX 3050 Laptop 4GB", 4),
-        ("RTX 3060 8GB", 8), ("RTX 3060 12GB", 12), ("RTX 3060 Laptop", 6), ("RTX 3070", 8), ("RTX 3080 Ti", 12),
-        ("RTX 4060", 8), ("RTX 4060 Laptop", 8), ("RTX 4070", 12), ("RTX 5050 Laptop", 8), ("RTX 5060", 8),
-        ("RTX 5070", 12), ("RTX 5070 Ti", 16), ("RTX 5080", 16), ("RTX 5090", 32), ("RX 6600", 8),
-        ("RX 6700 XT", 12), ("RX 7600", 8), ("RX 9070 XT", 16))],
-    "cpu": [{"ad": ad, "laptop": ad.endswith("H")} for ad in (
-        "AMD Ryzen 5 3600", "AMD Ryzen 5 5600", "AMD Ryzen 5 7600", "AMD Ryzen 7 9800X3D", "Intel Core i5-12400",
-        "Intel Core i5-11400H")],
+    "gpu": [{"ad": ad, "vram": vram, "laptop": "Laptop" in ad, "puan": puan} for ad, vram, puan in (
+        ("GTX 1050 Ti", 4, 31), ("GTX 1060 3GB", 3, 45), ("GTX 1060 6GB", 6, 50), ("GTX 1080 Ti", 11, 110), ("GTX 1650", 4, 37),
+        ("GTX 1660 Super", 6, 64), ("RTX 2060 6GB", 6, 76), ("RTX 2080 Ti", 11, 145), ("RTX 3050 Laptop 4GB", 4, 56),
+        ("RTX 3060 8GB", 8, 90), ("RTX 3060 12GB", 12, 100), ("RTX 3060 Laptop", 6, 88), ("RTX 3070", 8, 150), ("RTX 3080 Ti", 12, 225),
+        ("RTX 4060", 8, 118), ("RTX 4060 Laptop", 8, 100), ("RTX 4070", 12, 185), ("RTX 5050 Laptop", 8, 95), ("RTX 5060", 8, 141),
+        ("RTX 5070", 12, 225), ("RTX 5070 Ti", 16, 290), ("RTX 5080", 16, 330), ("RTX 5090", 32, 450), ("RX 6600", 8, 92),
+        ("RX 6700 XT", 12, 132), ("RX 7600", 8, 116), ("RX 9070 XT", 16, 300))],
+    "cpu": [{"ad": ad, "laptop": ad.endswith("H"), "puan": puan} for ad, puan in (
+        ("AMD Ryzen 5 3600", 76), ("AMD Ryzen 5 5600", 100), ("AMD Ryzen 5 7600", 135), ("AMD Ryzen 7 9800X3D", 195),
+        ("Intel Core i5-12400", 105), ("Intel Core i5-11400H", 78))],
 }
 GERCEK_KOK = Y.KOK
 
@@ -470,6 +470,8 @@ class Akis(unittest.TestCase):
         self.assertNotIn("Devre kesici", self.rapor)
         self.assertIn("503 nedeniyle atlanan video: 1", self.rapor)
 
+    @mock.patch.object(Y, "OYUN_GUNLUK_VIDEO", 99)
+    @mock.patch.object(Y, "DOYMUS_VIDEO", 99)
     def test_sure_siniri_ve_ara_kayit(self):
         ids = [f"s{i}" for i in range(12)]
         kartlar = ["RTX 3060", "GTX 1650", "RTX 4060", "RX 6600", "GTX 1080 Ti", "RX 6700 XT", "RTX 3070", "GTX 1050 Ti",
@@ -1420,17 +1422,17 @@ class Akis(unittest.TestCase):
         _, gem = self.calistir(adet=2)
         self.assertEqual([v for v, _ in gem.istekler], ["h", "d"])
 
-    def test_doymus_oyun_yalniz_az_olculen_kartla_ve_en_sonda(self):
+    def test_cok_videolu_oyun_yalniz_eksik_kart_grubuyla_ve_en_sonda(self):
         SahteYT.sayfalar = [["doymus", "nadir", "ikili"]]
-        SahteYT.videolar = {"doymus": self.kartli("doymus", "RTX 4060"), "nadir": self.kartli("nadir", "RX 6600"),
+        SahteYT.videolar = {"doymus": self.kartli("doymus", "GTX 1650"), "nadir": self.kartli("nadir", "RX 6600"),
                             "ikili": self.kartli("ikili", "RTX 4060", "Dota 2")}
         Y._yaz(self.yollar["olcumler"], self.cok_videolu(1091500, "GTX 1650", 11) + self.cok_videolu(570, "GTX 1650", 2)
                + self.cok_videolu(730, "RTX 4060", 15))
         _, gem = self.calistir(adet=10)
-        self.assertEqual([v for v, _ in gem.istekler], ["ikili", "nadir"], "doymuş oyun en sonda, yalnız nadir kartla")
+        self.assertEqual([v for v, _ in gem.istekler], ["ikili", "nadir"], "11 videolu oyun en sonda, yalnız güçlü kartla")
         self.assertNotIn("doymus", self.oku("islenen", []), "bekletilen video işlenmiş sayılmaz")
         self.assertEqual(self.oku("butce", {})["bekleyen"], 1)
-        self.assertIn("doymuş oyun diye bekletilen: 1", self.rapor)
+        self.assertIn("kart grubu zaten ölçülmüş diye bekletilen: 1", self.rapor)
 
     def test_kart_15_olcume_calistirma_icinde_ulasinca_doymus_oyun_durur(self):
         """14 ölçümlü kart: ilk video okunur (4 ölçüm daha), aynı kartın ikinci videosu artık bekletilir."""
@@ -1817,7 +1819,7 @@ class Akis(unittest.TestCase):
         okunan = [v for v, _ in gem.istekler]
         self.assertEqual(set(okunan[:2]) - {"y1", "y2", "y3"}, set(), "ölçümsüz oyundan önce")
         self.assertEqual(okunan[2], "olcumsuz", "5 yeni ölçümden (2 video, 8 ölçüm) sonra sıra normale döner")
-        self.assertEqual(len(okunan), 4, "eski video okunmaz")
+        self.assertEqual(len(okunan), 3, "eski video hiç, Dota 2'nin üçüncü videosu bugün okunmaz (günde oyun başına 2)")
         self.assertNotIn("eski", okunan)
         for ad, yol in self.yollar.items():
             if os.path.exists(yol):
@@ -2098,6 +2100,7 @@ class Akis(unittest.TestCase):
     def kartli(self, vid, kart, oyun="Cyberpunk 2077"):
         return video(vid, baslik=f"{kart} | {oyun} - 1080p Low, Medium, High, Ultra")
 
+    @mock.patch.object(Y, "OYUN_GUNLUK_VIDEO", 99)
     def test_kanal_gecisi_ayni_oyunda_yuksek_agirlikli_kart_once(self):
         SahteYT.sayfalar = [["r5", "r4", "g10", "rx9"]]
         SahteYT.videolar = {"r5": self.kartli("r5", "RTX 5070"), "r4": self.kartli("r4", "RTX 4060"),
@@ -2110,6 +2113,7 @@ class Akis(unittest.TestCase):
         self.assertEqual(b["gpu_dagilim"], {"yuksek": 1, "normal": 1, "dusuk": 2})
         self.assertIn("GPU dağılımı bugün: GTX/RTX20-30: 1, RTX40/RX7000: 1, RTX50/RX9000: 2/3", self.rapor)
 
+    @mock.patch.object(Y, "OYUN_GUNLUK_VIDEO", 99)
     def test_gunluk_3_siniri_butce_harcamadan_atlar_ertesi_gun_aday(self):
         ids = ["n1", "n2", "n3", "n4", "n5"]
         SahteYT.sayfalar = [ids + ["eski"]]
@@ -2327,11 +2331,11 @@ class OkuyucuVeOrneklem(unittest.TestCase):
         self.assertNotIn("kesit", k2)
 
     def test_kapsam_anahtari_katmanlari(self):
-        """Farklı video sayısı v: öncelikli (v<2), v=0, v=1 (farklı kart önce), 2-10 (az ölçülen kart önce), 11+."""
+        """Farklı video sayısı v: öncelikli (v<2), v=0, v=1 (farklı kart önce), 2-5 (az ölçülen kart önce), 6+."""
         def p(oid, kart):
             return {"oyun_id": oid, "gpu": kart, "kartlar": [kart]}
         sira = {1: 0, 2: 50, 3: 10, 4: 5, 5: 1, 6: 20, 7: 99}
-        v = {3: 1, 4: 1, 5: 2, 6: 10, 1: 11, 7: 1}
+        v = {3: 1, 4: 1, 5: 2, 6: 5, 1: 6, 7: 1}
         kart = {"RTX 4060": 40, "RX 6600": 3, "GTX 1650": 3}
         oyun_kart = {4: {"RTX 4060"}, 3: {"RTX 4060"}}
         beklenen = [(7, "RTX 4060"), (2, "RTX 4060"), (4, "RX 6600"), (4, "RTX 4060"), (3, "RX 6600"),
@@ -2350,23 +2354,26 @@ class OkuyucuVeOrneklem(unittest.TestCase):
              {**temel, "video": "b", "gpu": "Y"}, {**temel, "video": "c", "gpu": "Z", "durum": "kontrol"},
              {**temel, "video": "d", "gpu": "Z", "kanal": "onaysiz"}, {**temel, "video": "e", "gpu": "Z", "tur": "cpu"}]
         self.assertEqual(Y.kapsam_sayimi(o, {Y.TK.REFERANS_KANAL}),
-                         {"video": {1: 2}, "kart": {"X": 2, "Y": 1}, "oyun_kart": {1: {"X", "Y"}}})
+                         {"video": {1: 2}, "kart": {"X": 2, "Y": 1}, "oyun_kart": {1: {"X", "Y"}},
+                          "kart_video": {(1, "X"): 1, (1, "Y"): 1}})
 
     def test_bekletme_nedeni(self):
         p = lambda yayin=None, **ek: {"oyun_id": 1, "gpu": "X", "yayin": yayin, **ek}  # noqa: E731
-        n = lambda plan, v, kart=0: Y.bekletme_nedeni(plan, {1: v}, {"X": kart}, "2026-12-25")  # noqa: E731
-        self.assertEqual((Y.DOYMUS_VIDEO, Y.DOYMUS_KART_OLCUM), (11, 15))
-        self.assertEqual([n(p(), 10, 99), n(p(), 11, 14), n(p(), 11, 15)], [None, None, "doymus"])
+        puan = {"X": 100, "Y": 50, "Z": 30}
+        sayim = lambda v, kartlar="XYZ": {"video": {1: v}, "oyun_kart": {1: set(kartlar)}}  # noqa: E731
+        n = lambda plan, v: Y.bekletme_nedeni(plan, sayim(v), puan, "2026-12-25")  # noqa: E731
+        self.assertEqual((Y.DOYMUS_VIDEO, Y.DOYMUS_KART, Y.ZAYIF_KART, Y.GUCLU_KART), (6, 3, 40, 60))
+        self.assertEqual([n(p(), 5), n(p(), 6), n(p(), 11)], [None, "doymus", "doymus"])
         self.assertEqual([n(p("2023-12-24T23:00:00Z"), v) for v in (0, 1, 2)], [None, None, "eski"])
         self.assertIsNone(n(p("2023-12-25T00:00:00Z"), 5), "tam 3 yıl eski sayılmaz")
-        self.assertIsNone(n(p("2019-01-01T00:00:00Z", tur="cpu"), 20, 99), "CPU videolarına uygulanmaz")
-        c = lambda yayin, cikis: Y.bekletme_nedeni(p(yayin), {}, {}, "2026-12-25", {1: cikis})  # noqa: E731
+        self.assertIsNone(n(p("2019-01-01T00:00:00Z", tur="cpu"), 20), "CPU videolarına uygulanmaz")
+        c = lambda yayin, cikis: Y.bekletme_nedeni(p(yayin), sayim(0, ""), puan, "2026-12-25", {1: cikis})  # noqa: E731
         self.assertEqual([c("2020-05-31T00:00:00Z", "2020-06-01"), c("2020-06-01T00:00:00Z", "2020-06-01"),
                           c("2020-06-15T00:00:00Z", "2020-06"), c("2020-05-01T00:00:00Z", None),
                           c("2026-07-27T00:00:00Z", "2026-07-28")], ["cikis", None, None, None, None],
                          "yalnız 3 yıldan eski videoda; yeni oyunun erken kopya / beta videosu eskisi gibi okunur")
-        self.assertEqual(Y.bekletme_nedeni(p(kartlar=["X", "Y"]), {1: 11}, {"X": 99, "Y": 3}, "2026-12-25"), None,
-                         "iki kartlı videoda az ölçülen kart yeter")
+        self.assertEqual([Y.bekletme_nedeni(p(kartlar=k), sayim(11, "XY"), puan, "2026-12-25") for k in (["X", "Z"], ["X", "Y"])],
+                         [None, "kart"], "iki kartlı videoda eksik grubun kartı yeter")
 
     def test_elle_kontrol_listesi(self):
         olcumler = [{"video": f"v{i}", "kanal": "K", "bas": 100 + i, "oyun_id": 1, "gpu": "RTX 3050 Laptop 4GB",
@@ -2835,8 +2842,8 @@ class PopulerSecim(unittest.TestCase):
         self.assertNotIn(999, [o["id"] for o in h], "sirası olmayan alınmaz")
 
     def test_agirlik(self):
-        """Farklı video sayısına göre: 0, 1, 2-10, doymuş (11+)."""
-        self.assertEqual([Y.populer_agirlik(n) for n in (0, 1, 2, 10, 11, 30)], [8, 4, 2, 2, 1, 1])
+        """Farklı video sayısına göre: 0, 1, 2-5, 6+."""
+        self.assertEqual([Y.populer_agirlik(n) for n in (0, 1, 2, 5, 6, 30)], [8, 4, 2, 2, 1, 1])
 
     def test_agirlikli_secim_olcumsuz_once(self):
         """Videosu olmayan (ağırlık 8) ile 11+ videolu (ağırlık 1): ilki ~%89 olasılıkla önde."""
