@@ -249,6 +249,21 @@
   "yakinlik": 1.698
  },
  {
+  "ayar": "yuksek",
+  "bas": 47,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 9 5900X",
+  "fps": 125.0,
+  "gpu": "RTX 3080 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.472,
+  "oyun_id": 1091500,
+  "ram": 32.0,
+  "video": "RxaLjSw4-wM",
+  "yakinlik": 1.449
+ },
+ {
   "ayar": "ultra",
   "bas": 40,
   "cihaz": 3,
@@ -271,7 +286,7 @@
   "gpu": "RTX 3060 Ti",
   "harita": "",
   "kaynak": "youtube",
-  "kc": 1.496,
+  "kc": 1.649,
   "oyun_id": 1172470,
   "ram": 32.0,
   "video": "PPGYNBpan8E",
