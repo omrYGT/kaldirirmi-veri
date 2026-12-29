@@ -19,6 +19,7 @@ düzeltmesi) yalnız ekran kartı tarafını çarpar: karma varsa ya da oyunun h
 Site bu alanları ancak uygulama yayındayken kullanır (site/uret.py karma_acik).
 
 Laptop watt sınırı (uygulama 0.12.2+, isteğe bağlı): parcalar.json "wattTavan" (watt_siniri). Site 0.12.2 yayınlanınca okur.
+Dahili grafik (uygulama 0.12.2+, isteğe bağlı): oyunlar.json min.dahili (dahili_yeter). Eski tavan kuralıyla okunmaz.
 """
 import math
 import re
@@ -75,6 +76,16 @@ def karsilar(pc, r):
     if pc["vram"] > 0 and r["vram"] is not None and pc["vram"] < r["vram"]:
         return False
     return True
+
+
+def dahili_yeter(o, pc):
+    """Geliştiricinin minimumda yazdığı dahili grafiğe (isteğe bağlı min.dahili: pozitif sayı) kartın puanı, minimum RAM'e
+    RAM'i yetiyor mu (uygulama 0.12.2+: FpsMotoru.dahiliYeter). İşlemciye ve ekran belleğine bakılmaz."""
+    mn = o.get("min") or {}
+    dahili = mn.get("dahili")
+    if o.get("_eskiTavan") or not _sayi(dahili) or dahili <= 0:
+        return False
+    return pc["gpu"] >= dahili and (mn.get("ram") is None or pc["ram"] >= mn["ram"])
 
 
 def _sayi(x):
@@ -261,8 +272,21 @@ def kaynak_durumu(o):
     return d
 
 
+def islemci_tavani(o, pc, ayar):
+    """İşlemcinin bu ayardaki FPS tavanı (sürüm farkı "ek.tum" hariç); oyunun işlemci gereksinimi bilinmiyorsa None"""
+    c, mn, rec = pc["cpu"], _gereksinim(o.get("min")), _gereksinim(o.get("oner"))
+    if (rec["cpu"] or 0) > 0:
+        tavan = 100 * c / rec["cpu"]
+    elif (mn["cpu"] or 0) > 0:
+        tavan = 60 * c / mn["cpu"]
+    else:
+        return None
+    tavan *= tavan_kc(o)   # oyunun işlemci tavanı katsayısı (gerçek ölçüm tavanı aştıysa), sonra ayarın tavan çarpanı
+    return tavan * tavan_carpani(o, ayar)
+
+
 def _ham(o, pc, ayar, coz):
-    g, c, r = pc["gpu"], pc["cpu"], pc["ram"]
+    g, r = pc["gpu"], pc["ram"]
     mn = _gereksinim(o.get("min"))
     rec = _gereksinim(o.get("oner")) if o.get("oner") else None
     ek = o.get("ek") or {}
@@ -284,15 +308,7 @@ def _ham(o, pc, ayar, coz):
     if fk_uygulanir(o):
         gpu_fps *= pc["fk"]
 
-    cpu_tavan = None
-    if rec and rec["cpu"] is not None and rec["cpu"] > 0:
-        cpu_tavan = 100 * c / rec["cpu"]
-    elif mn["cpu"] is not None and mn["cpu"] > 0:
-        cpu_tavan = 60 * c / mn["cpu"]
-    if cpu_tavan is not None:   # oyunun işlemci tavanı katsayısı (gerçek ölçüm tavanı aştıysa), sonra ayarın tavan çarpanı
-        cpu_tavan *= tavan_kc(o)
-        cpu_tavan *= tavan_carpani(o, ayar)
-
+    cpu_tavan = islemci_tavani(o, pc, ayar)
     fps = gpu_fps * ayar_carpani(o, ayar)   # ölçekleme kapalı
     sinir = "gpu"
     if cpu_tavan is not None and fps > cpu_tavan:
@@ -346,17 +362,34 @@ def etkin_hedef(o, hedef=60):
     return kilit if kilit is not None and kilit < h else h
 
 
+def taban_uygula(o, pc, ayar, fps, sinir, ham_dusuk):
+    """Ölçümü olmayan oyunda 30 FPS tabanı -> (fps, sınırlayan). ham_dusuk(oyun): Düşük 1080p ham FPS.
+    Minimumu karşılayan bilgisayarda bütün ayarlar 30 / Düşük oranıyla çarpılır. Karşılamıyor ama min.dahili'ye yetiyorsa
+    (dahili_yeter) aynı oran, o ayarın işlemci tavanını geçmeden. İkisi birlikte sağlanırsa ilki geçerli: hiç küçük değil."""
+    if kaynak(o) != "gereksinim":
+        return fps, sinir
+    minimum = karsilar(pc, _gereksinim(o.get("min")))
+    if not minimum and not dahili_yeter(o, pc):
+        return fps, sinir
+    # Oran tavanın ayar çarpanı olmadan: yoksa Düşük'ün tavanı yükselince Orta, Yüksek ve Ultra düşerdi
+    dusuk = ham_dusuk(eski_tavan(o))
+    if not 0 < dusuk < 30:
+        return fps, sinir
+    yeni = fps * (30 / dusuk)
+    tavan = None if minimum else islemci_tavani(o, pc, ayar)
+    if tavan is not None:
+        tavan *= float((o.get("ek") or {}).get("tum", 1.0))
+        if yeni > tavan:
+            return max(fps, tavan), "cpu"
+    return yeni, sinir
+
+
 def tahmin(o, pc, ayar="yuksek", coz=1080):
     """Uygulamadaki FpsMotoru.tahmin ile aynı (ölçekleme kapalı, kullanıcı düzeltmesi yok). -> (fps, sınırlayan)"""
-    taban = 1.0
-    if kaynak(o) == "gereksinim" and karsilar(pc, _gereksinim(o.get("min"))):
-        # Taban tavanın ayar çarpanı olmadan: yoksa Düşük'ün tavanı yükselince Orta, Yüksek ve Ultra düşerdi
-        dusuk = _ham(eski_tavan(o), pc, "dusuk", 1080)[0]
-        if 0 < dusuk < 30:
-            taban = 30 / dusuk
     fps, sinir, _ = _ham(o, pc, ayar, coz)
+    fps, sinir = taban_uygula(o, pc, ayar, fps, sinir, lambda x: _ham(x, pc, "dusuk", 1080)[0])
     # Dart: (h.fps * carpan).round() — Dart round() yarıyı sıfırdan uzağa yuvarlar
-    sonuc = max(1, min(999, int(math.floor(fps * taban + 0.5))))
+    sonuc = max(1, min(999, int(math.floor(fps + 0.5))))
     kilit = _kilit_degeri(o)
     if kilit is not None and sonuc > kilit:
         sonuc = kilit

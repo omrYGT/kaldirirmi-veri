@@ -488,6 +488,32 @@ def vr_ayikla(metin):
     return re.split(r"[\s.;,(]+VR\s*(?:[:\-]|mode|için|requires|users)", metin, maxsplit=1, flags=re.I)[0]
 
 
+# Üretici adı ya da model: "HD 4600" gibi numaralar Intel'de de AMD'de de var, sahibi metinde en son geçen üreticidir
+_DAHILI = re.compile(r"\b(?:(?P<intel>INTEL)|(?P<amd>AMD|ATI|RADEON)|(?P<nvidia>NVIDIA|GEFORCE)|UHD ?(?P<uhd>\d{3})"
+                     r"|HD ?(?P<hd>\d{3,4})|(?P<iris>IRIS XE)|VEGA ?(?P<vega>\d{1,2})|(?P<apu>\d{3})M)\b")
+
+
+def dahili_grafik(metin):
+    """Metinde adı geçen en güçlü dahili grafiğin puanı (GPU tablosunda belleği 0 olan Intel HD / UHD / Iris Xe, Vega,
+    Radeon 680M...), yoksa None. gereksinim_cozumle'nin seçimini değiştirmez (uygulama_verisi.dahili_ekle kullanır).
+    "Radeon HD 4000 Series", "AMD HD 4600" Intel HD sayılmaz."""
+    t = re.sub(r"[®™]|\((?:R|TM)\)|\bGRAPHICS?\b", " ", (vr_ayikla(metin) or "").upper())
+    t = re.sub(r"\s+", " ", re.sub(r"(?<=[A-Z])-(?=\d)", " ", t))
+    uretici, puanlar = None, []
+    for m in _DAHILI.finditer(t):
+        tur, no = m.lastgroup, m[m.lastgroup]
+        if tur in ("intel", "amd", "nvidia"):
+            uretici = tur
+            continue
+        if tur == "hd" and uretici != "intel" or tur == "apu" and uretici != "amd":
+            continue
+        puan, bellek = GPU.get({"uhd": f"UHD {no}", "hd": f"HD {no}", "iris": no, "vega": f"VEGA {no}",
+                                "apu": f"RADEON {no}M"}[tur], (0, 1))
+        if bellek == 0:
+            puanlar.append(puan)
+    return max(puanlar, default=None)
+
+
 def gereksinim_cozumle(alanlar):
     """Bir gereksinim bloğunu (min veya önerilen) puanlara çevirir."""
     gpu_m, cpu_m = vr_ayikla(alanlar.get("ekran_karti", "") or ""), alanlar.get("islemci", "") or ""

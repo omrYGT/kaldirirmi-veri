@@ -1142,6 +1142,7 @@ class YayinDosyalari(unittest.TestCase):
         def sade(o):
             s = {k: v for k, v in o.items()
                  if k not in YENI_ALANLAR | olcumden | {"takma", "sira", "ek"}}      # "ek" yukarıda denetlendi
+            s["min"] = {a: v for a, v in s["min"].items() if a != "dahili"}   # isteğe bağlı alan (site/test_dahili_grafik.py)
             if puan_degisti:
                 s.update({a: {**s[a], "gpu": None} for a in ("min", "oner") if s.get(a)})
             return s

@@ -150,13 +150,9 @@ def ham(o, pc, ayar, coz, P=VARSAYILAN):
 
 def tahmin(o, pc, ayar="yuksek", coz=1080, P=VARSAYILAN):
     """site/fps_motoru.tahmin'in parametreli kopyası (30 FPS tabanı ve Dart yuvarlaması dahil)."""
-    taban = 1.0
-    if F.kaynak(o) == "gereksinim" and F.karsilar(pc, F._gereksinim(o.get("min"))):
-        dusuk = ham(F.eski_tavan(o), pc, "dusuk", 1080, P)[0]
-        if 0 < dusuk < 30:
-            taban = 30 / dusuk
     fps, sinir, _ = ham(o, pc, ayar, coz, P)
-    sonuc = max(1, min(999, int(math.floor(fps * taban + 0.5))))
+    fps, sinir = F.taban_uygula(o, pc, ayar, fps, sinir, lambda x: ham(x, pc, "dusuk", 1080, P)[0])
+    sonuc = max(1, min(999, int(math.floor(fps + 0.5))))
     kilit = F._kilit_degeri(o)
     if kilit is not None and sonuc > kilit:
         sonuc = kilit

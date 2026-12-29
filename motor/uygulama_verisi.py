@@ -362,6 +362,26 @@ def temel_katsayilari(out, temeller):
             t['ek'] = ek
 
 
+# min.dahili: geliştiricinin minimumda ayrı kartın yanında adını yazdığı dahili grafik
+DAHILI_PAY = 0.8                   # o grafiğin puanının bu kadarı yeter (aynı seviyedeki komşu modeller de sayılsın)
+DAHILI_ARALIK = (1.3, 5)           # min.gpu bu grafiğin puanının 1,3 katından çok, en fazla 5 katı olmalı
+DAHILI_ENGEL = re.compile(r'720|does not run|not support', re.I)   # yalnız 720p için yazılmış ya da desteklenmiyor
+
+
+def dahili_ekle(out):
+    """30.12.2026+: isteğe bağlı min.dahili. "GTX 660 ya da Intel HD 630" yazan oyunda min.gpu yalnız GTX 660'tır
+    (parcalar.gereksinim_cozumle); burada yazan dahili grafiğin puanı x DAHILI_PAY durur. Motor (uygulama 0.12.2+), kartı
+    buna yeten bilgisayara da Düşük'te 30 FPS tabanı uygular (fps_motoru.dahili_yeter). Yalnız kaynağı "gereksinim" olan,
+    "ek"i olmayan oyuna; hafif_ekle'den önce çağrılır (onun yazdığı "ek" engel değildir). Eski sürümler okumaz."""
+    for o in out:
+        metin, gpu = (o.get('minYazi') or {}).get('ekran_karti') or '', (o.get('min') or {}).get('gpu')
+        if not gpu or o.get('ek') or kanit.F.kaynak(o) != 'gereksinim' or DAHILI_ENGEL.search(metin):
+            continue
+        puan = P.dahili_grafik(metin)
+        if puan and DAHILI_ARALIK[0] * puan < gpu <= DAHILI_ARALIK[1] * puan:
+            o['min']['dahili'] = round(puan * DAHILI_PAY, 1)
+
+
 # İki boyutlu ve hafif oyun: HAFIF_ETIKETLER'den en az biri var, AGIR_ETIKETLER'den hiçbiri yok (yayındaki "etiket")
 HAFIF_ETIKETLER = {'metroidvania', 'pixel_graphics', '2d_platformer', 'side_scroller', 'card_game', 'deckbuilding',
                    'roguelike_deckbuilder', 'hand_drawn', 'board_game', 'idler', 'visual_novel', 'bullet_hell'}
@@ -577,6 +597,7 @@ def main(cikti=None):
         if gv and kanit.yuksek_guven(gv['olcum'], olcutler.get(str(o['id']))):
             gv['yuksek'] = True
     karma_ekle(out, topluluk_kalibrasyon.karma_oku()['oyun'], olcutler)
+    dahili_ekle(out)           # hafif_ekle'den önce: yalnız onun yazdığı "ek" engel değil
     hafif_ekle(out, surumlu)   # karmadan sonra: yalnız hiç ölçümü olmayan oyuna
     gizlenen_kanit = kanit_ekle(out, yt_olcumler)
 
