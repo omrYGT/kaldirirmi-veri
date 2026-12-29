@@ -113,6 +113,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 8845HS",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 7 9800X3D",
    "kisi": 1
   },
@@ -347,7 +352,7 @@
    "kisi": 1
   }
  ],
- "kuyrukta": 224,
+ "kuyrukta": 225,
  "eklenen": [
   {
    "tur": "gpu",
@@ -905,6 +910,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-3250",
    "puan": 26,
+   "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 8745HS",
+   "puan": 99,
    "tarih": "2026-12-29"
   }
  ]
