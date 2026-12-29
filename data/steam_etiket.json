@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 9,
+  "sayi": 24,
   "tarih": "2026-12-29"
  },
  "oyunlar": {
@@ -1603,6 +1603,31 @@
     "Family Friendly"
    ],
    "tarih": "2026-12-14"
+  },
+  "1107320": {
+   "etiket": [
+    "Simulation",
+    "Realistic",
+    "Nature",
+    "Multiplayer",
+    "Open World",
+    "Science",
+    "Early Access",
+    "Immersive Sim",
+    "Atmospheric",
+    "Adventure",
+    "Strategy",
+    "Action",
+    "Singleplayer",
+    "Indie",
+    "First-Person",
+    "Casual",
+    "Exploration",
+    "Action-Adventure",
+    "Destruction",
+    "3D"
+   ],
+   "tarih": "2026-12-29"
   },
   "110800": {
    "etiket": [
@@ -6116,6 +6141,31 @@
    ],
    "tarih": "2026-12-28"
   },
+  "1371580": {
+   "etiket": [
+    "Building",
+    "Open World Survival Craft",
+    "Sandbox",
+    "MMORPG",
+    "Open World",
+    "Survival",
+    "Base Building",
+    "Multiplayer",
+    "War",
+    "Character Customization",
+    "Hack and Slash",
+    "Strategy",
+    "Online Co-Op",
+    "Co-op",
+    "Medieval",
+    "RPG",
+    "Third Person",
+    "3D",
+    "Action-Adventure",
+    "Shooter"
+   ],
+   "tarih": "2026-12-29"
+  },
   "1371980": {
    "etiket": [
     "Early Access",
@@ -7640,6 +7690,31 @@
     "Soundtrack"
    ],
    "tarih": "2026-12-15"
+  },
+  "1510580": {
+   "etiket": [
+    "Simulation",
+    "Building",
+    "Realistic",
+    "First-Person",
+    "Trading",
+    "Singleplayer",
+    "Sandbox",
+    "Relaxing",
+    "Family Friendly",
+    "Inventory Management",
+    "Indie",
+    "3D",
+    "Funny",
+    "Cute",
+    "Design & Illustration",
+    "FPS",
+    "Resource Management",
+    "Immersive Sim",
+    "Historical",
+    "Anime"
+   ],
+   "tarih": "2026-12-29"
   },
   "1515210": {
    "etiket": [
@@ -9578,6 +9653,31 @@
    "etiket": [],
    "tarih": "2026-12-26"
   },
+  "1755300": {
+   "etiket": [
+    "Simulation",
+    "Strategy",
+    "Resource Management",
+    "Management",
+    "Base Building",
+    "Singleplayer",
+    "Sandbox",
+    "City Builder",
+    "Building",
+    "Design & Illustration",
+    "Casual",
+    "Replay Value",
+    "Immersive Sim",
+    "Time Management",
+    "Robots",
+    "Isometric",
+    "Automation",
+    "Economy",
+    "Indie",
+    "Stylized"
+   ],
+   "tarih": "2026-12-29"
+  },
   "1761390": {
    "etiket": [
     "Rhythm",
@@ -11096,6 +11196,26 @@
     "Sexual Content"
    ],
    "tarih": "2026-12-15"
+  },
+  "1986840": {
+   "etiket": [
+    "RPG",
+    "Horror",
+    "Singleplayer",
+    "Pixel Graphics",
+    "Action RPG",
+    "Exploration",
+    "Indie",
+    "Arcade",
+    "2D",
+    "Great Soundtrack",
+    "Robots",
+    "Funny",
+    "Adventure",
+    "Retro",
+    "Dogs"
+   ],
+   "tarih": "2026-12-29"
   },
   "1987080": {
    "etiket": [
@@ -13770,6 +13890,31 @@
    ],
    "tarih": "2026-12-16"
   },
+  "2218460": {
+   "etiket": [
+    "Multiplayer",
+    "PvP",
+    "Competitive",
+    "Fast-Paced",
+    "Arcade",
+    "Parkour",
+    "Platformer",
+    "Precision Platformer",
+    "Metroidvania",
+    "3D",
+    "Cute",
+    "Third Person",
+    "Controller",
+    "Funny",
+    "Action",
+    "Action-Adventure",
+    "Adventure",
+    "Atmospheric",
+    "Family Friendly",
+    "3D Platformer"
+   ],
+   "tarih": "2026-12-29"
+  },
   "2218750": {
    "etiket": [
     "Action Roguelike",
@@ -15021,6 +15166,29 @@
     "Realistic"
    ],
    "tarih": "2026-12-16"
+  },
+  "2324940": {
+   "etiket": [
+    "Adventure",
+    "RPG",
+    "MMORPG",
+    "Party-Based RPG",
+    "Strategy RPG",
+    "Massively Multiplayer",
+    "2D Platformer",
+    "2D",
+    "Pixel Graphics",
+    "Top-Down",
+    "Medieval",
+    "Free to Play",
+    "Combat",
+    "Indie",
+    "PvE",
+    "PvP",
+    "Story Rich",
+    "Singleplayer"
+   ],
+   "tarih": "2026-12-29"
   },
   "232770": {
    "etiket": [
@@ -16305,6 +16473,31 @@
    ],
    "tarih": "2026-12-22"
   },
+  "241930": {
+   "etiket": [
+    "Open World",
+    "Action",
+    "Fantasy",
+    "Adventure",
+    "Third Person",
+    "Stealth",
+    "Singleplayer",
+    "RPG",
+    "Action RPG",
+    "Assassins",
+    "Hack and Slash",
+    "Gore",
+    "Parkour",
+    "Story Rich",
+    "Atmospheric",
+    "Dark Fantasy",
+    "Magic",
+    "Lore-Rich",
+    "Based On A Novel",
+    "Sandbox"
+   ],
+   "tarih": "2026-12-29"
+  },
   "24200": {
    "etiket": [
     "Free to Play",
@@ -16862,6 +17055,31 @@
     "Retro"
    ],
    "tarih": "2026-12-14"
+  },
+  "2475460": {
+   "etiket": [
+    "Parody ",
+    "Third Person",
+    "Co-op",
+    "Funny",
+    "Physics",
+    "Party",
+    "Puzzle",
+    "Multiplayer",
+    "Cute",
+    "Character Customization",
+    "Logic",
+    "Online Co-Op",
+    "Adventure",
+    "Colorful",
+    "Party Game",
+    "Parkour",
+    "3D",
+    "3D Platformer",
+    "Cartoon",
+    "Action-Adventure"
+   ],
+   "tarih": "2026-12-29"
   },
   "2475490": {
    "etiket": [
@@ -18037,6 +18255,31 @@
     "Dating Sim"
    ],
    "tarih": "2026-12-12"
+  },
+  "2623090": {
+   "etiket": [
+    "Simulation",
+    "Strategy",
+    "Sandbox",
+    "RTS",
+    "Action RTS",
+    "Real Time Tactics",
+    "Turn-Based Tactics",
+    "Wargame",
+    "3D",
+    "Cartoony",
+    "Colorful",
+    "Minimalist",
+    "Stylized",
+    "Top-Down",
+    "Military",
+    "Modern",
+    "Sniper",
+    "Tactical",
+    "War",
+    "Class-Based"
+   ],
+   "tarih": "2026-12-29"
   },
   "2623190": {
    "etiket": [
@@ -21045,6 +21288,31 @@
    ],
    "tarih": "2026-12-13"
   },
+  "3098890": {
+   "etiket": [
+    "Open World Survival Craft",
+    "Tower Defense",
+    "Crafting",
+    "Resource Management",
+    "Base Building",
+    "Adventure",
+    "Automation",
+    "Exploration",
+    "Survival",
+    "Open World",
+    "Simulation",
+    "Farming Sim",
+    "Strategy",
+    "Third-Person Shooter",
+    "Casual",
+    "Action-Adventure",
+    "Singleplayer",
+    "Indie",
+    "Third Person",
+    "Sandbox"
+   ],
+   "tarih": "2026-12-29"
+  },
   "3107330": {
    "etiket": [
     "Incremental",
@@ -23772,6 +24040,10 @@
    ],
    "tarih": "2026-12-13"
   },
+  "3665520": {
+   "etiket": [],
+   "tarih": "2026-12-29"
+  },
   "3669870": {
    "etiket": [],
    "tarih": "2026-12-27"
@@ -25308,6 +25580,10 @@
     "Elves"
    ],
    "tarih": "2026-12-25"
+  },
+  "3955550": {
+   "etiket": [],
+   "tarih": "2026-12-29"
   },
   "397540": {
    "etiket": [
@@ -37722,6 +37998,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "71250": {
+   "etiket": [
+    "Platformer",
+    "Great Soundtrack",
+    "3D Platformer",
+    "Adventure",
+    "Classic",
+    "Singleplayer",
+    "Action",
+    "Fast-Paced",
+    "Retro",
+    "Third Person",
+    "Family Friendly",
+    "3D",
+    "Open World",
+    "1990's",
+    "Replay Value",
+    "Controller",
+    "Story Rich",
+    "Memes",
+    "Moddable",
+    "Racing"
+   ],
+   "tarih": "2026-12-29"
+  },
   "714010": {
    "etiket": [
     "FPS",
@@ -42475,6 +42776,31 @@
     "Great Soundtrack"
    ],
    "tarih": "2026-12-13"
+  },
+  "855740": {
+   "etiket": [
+    "Simulation",
+    "Adventure",
+    "Action",
+    "Survival",
+    "Open World",
+    "Funny",
+    "Singleplayer",
+    "Sandbox",
+    "First-Person",
+    "Co-op",
+    "Base Building",
+    "Comedy",
+    "Realistic",
+    "Memes",
+    "Crafting",
+    "Building",
+    "Physics",
+    "Sexual Content",
+    "Dark Humor",
+    "Casual"
+   ],
+   "tarih": "2026-12-29"
   },
   "857350": {
    "etiket": [

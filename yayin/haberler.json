@@ -3,6 +3,141 @@
  "tarih": "2026-12-29",
  "haberler": [
   {
+   "id": "steam-1852363463775142",
+   "tur": "oyun",
+   "baslik": "2.63.0.50 Güncellemesi",
+   "ozet": "Su-30SM uçağı — uçağın radarı RWR veritabanlarına eklendi. RWR’ler artık Su-30SM’yi doğru bir şekilde tanıyacak ve pilotlara kendilerine bir füze fırlatıldığında uyarıda bulunabilecek. ( Rapor ). P-47 (N hariç tüm varyantlar) — yaw…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463775142",
+   "tarih": 1798559549,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/e66f43eccf872a1c26ae4ddbed208c8b3cbdc440.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Update 2.63.0.50",
+     "ozet": "Aircraft Su-30SM — the aircraft’s radar has been added to RWR databases. RWRs will now correctly identify the Su-30SM and can alert pilots when a missile is launched at them. ( Report ). P-47 (all variants except the N) — the yaw…"
+    },
+    "tr": {
+     "baslik": "2.63.0.50 Güncellemesi",
+     "ozet": "Su-30SM uçağı — uçağın radarı RWR veritabanlarına eklendi. RWR’ler artık Su-30SM’yi doğru bir şekilde tanıyacak ve pilotlara kendilerine bir füze fırlatıldığında uyarıda bulunabilecek. ( Rapor ). P-47 (N hariç tüm varyantlar) — yaw…"
+    },
+    "es": {
+     "baslik": "Actualización 2.63.0.50",
+     "ozet": "Avión Su-30SM: se ha añadido el radar de este avión a las bases de datos de los RWR. Ahora, los RWR identificarán correctamente el Su-30SM y podrán alertar a los pilotos cuando se les lance un misil. (Informe). P-47 (todas las variantes excepto la N): el giro…"
+    },
+    "pt": {
+     "baslik": "Atualização 2.63.0.50",
+     "ozet": "Aeronave Su-30SM — o radar da aeronave foi adicionado aos bancos de dados dos RWRs. Os RWRs agora identificarão corretamente o Su-30SM e poderão alertar os pilotos quando um míssil for lançado contra eles. (Relatório). P-47 (todas as variantes, exceto a N) — o guinada…"
+    },
+    "de": {
+     "baslik": "Update 2.63.0.50",
+     "ozet": "Flugzeug Su-30SM – Das Radar des Flugzeugs wurde in die RWR-Datenbanken aufgenommen. RWRs erkennen die Su-30SM nun korrekt und können Piloten warnen, wenn eine Rakete auf sie abgefeuert wird. (Bericht). P-47 (alle Varianten außer der N) – Die Gier…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 2.63.0.50",
+     "ozet": "Avion Su-30SM — le radar de cet appareil a été ajouté aux bases de données des avertisseurs de missiles (RWR). Les RWR identifieront désormais correctement le Su-30SM et pourront alerter les pilotes lorsqu'un missile est lancé dans leur direction. ( Rapport ). P-47 (toutes les versions sauf la N) — le lacet…"
+    },
+    "ru": {
+     "baslik": "Обновление 2.63.0.50",
+     "ozet": "Самолет Су-30СМ — данные о радиолокационной станции самолета добавлены в базы данных систем предупреждения о ракетном нападении (RWR). Теперь системы RWR будут корректно распознавать Су-30СМ и смогут предупреждать пилотов о запуске ракеты в их сторону. (Отчет). P-47 (все модификации, кроме N) — угол рыскания…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463774556",
+   "tur": "oyun",
+   "baslik": "Küçük Bir Güncelleme",
+   "ozet": "Herkese merhaba! ROB RUN için birkaç küçük güncelleme hazırladık: Sicario, DeBank ve Coach sözleşmeleri artık Kişiselleştirme bölümünde mevcut. Sezonluk para birimi kazanarak seçtiğiniz sözleşmeden ücretsiz öğelerin kilidini açın. Bir…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463774556",
+   "tarih": 1798547861,
+   "kaynak": "ROB RUN",
+   "oyunId": 4262460,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46131078/db459aa8a618c59df84b8b71db5e4233ba846908.png",
+   "diller": {
+    "en": {
+     "baslik": "Small Update",
+     "ozet": "Hey everyone! We've prepared a few small updates for ROB RUN: The Sicario, DeBank, and Coach contracts are now available in the Customization section. Earn seasonal currency to unlock free items from your chosen contract. With a…"
+    },
+    "tr": {
+     "baslik": "Küçük Bir Güncelleme",
+     "ozet": "Herkese merhaba! ROB RUN için birkaç küçük güncelleme hazırladık: Sicario, DeBank ve Coach sözleşmeleri artık Kişiselleştirme bölümünde mevcut. Sezonluk para birimi kazanarak seçtiğiniz sözleşmeden ücretsiz öğelerin kilidini açın. Bir…"
+    },
+    "es": {
+     "baslik": "Pequeña actualización",
+     "ozet": "¡Hola a todos! Hemos preparado algunas pequeñas novedades para ROB RUN: los contratos «Sicario», «DeBank» y «Coach» ya están disponibles en la sección «Personalización». Gana moneda de temporada para desbloquear objetos gratuitos del contrato que elijas. Con un…"
+    },
+    "pt": {
+     "baslik": "Pequena atualização",
+     "ozet": "Olá, pessoal! Preparamos algumas pequenas atualizações para o ROB RUN: os contratos Sicario, DeBank e Coach já estão disponíveis na seção “Personalização”. Ganhe a moeda sazonal para desbloquear itens gratuitos do contrato que você escolher. Com um…"
+    },
+    "de": {
+     "baslik": "Kleines Update",
+     "ozet": "Hallo zusammen! Wir haben ein paar kleine Updates für ROB RUN vorbereitet: Die Verträge „Sicario“, „DeBank“ und „Coach“ sind nun im Bereich „Anpassung“ verfügbar. Sammelt Saisonwährung, um kostenlose Gegenstände aus dem Vertrag eurer Wahl freizuschalten. Mit einem…"
+    },
+    "fr": {
+     "baslik": "Petite mise à jour",
+     "ozet": "Salut à tous ! Nous avons préparé quelques petites mises à jour pour ROB RUN : les contrats « Sicario », « DeBank » et « Coach » sont désormais disponibles dans la section « Personnalisation ». Gagnez de la monnaie saisonnière pour débloquer des objets gratuits issus du contrat de votre choix. Avec un…"
+    },
+    "ru": {
+     "baslik": "Небольшое обновление",
+     "ozet": "Привет всем! Мы подготовили несколько небольших обновлений для ROB RUN: в разделе «Настройки» теперь доступны контракты «Sicario», «DeBank» и «Coach». Зарабатывайте сезонную валюту, чтобы разблокировать бесплатные предметы по выбранному вами контракту. С помощью…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463774233",
+   "tur": "oyun",
+   "baslik": "Mağaza Güncellemesi 2.12.0",
+   "ozet": "Merhaba Raiders! 2.12.0 Mağaza Güncellemesi şu anda yayına giriyor ve Sandwalker Seti için iki yeni renk seçeneği (Kırmızı ve Beyaz/Mavi) getiriyor. Bu güncelleme için yeniden başlatma gerekmiyor! Ayrıca, şu konuda küçük değişiklikler yapıldı…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463774233",
+   "tarih": 1798538630,
+   "kaynak": "ARC Raiders",
+   "oyunId": 1808500,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/41624047/970f6fd717c2111f44d254bf60fb021a48b56e44.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Store Update 2.12.0",
+     "ozet": "Hello Raiders! Store Update 2.12.0 is going live now, bringing two new color variants for the Sandwalker Set (Red and White/Blue). There is no restart required for this one! Additionally, there have been slight changes to the…"
+    },
+    "tr": {
+     "baslik": "Mağaza Güncellemesi 2.12.0",
+     "ozet": "Merhaba Raiders! 2.12.0 Mağaza Güncellemesi şu anda yayına giriyor ve Sandwalker Seti için iki yeni renk seçeneği (Kırmızı ve Beyaz/Mavi) getiriyor. Bu güncelleme için yeniden başlatma gerekmiyor! Ayrıca, şu konuda küçük değişiklikler yapıldı…"
+    },
+    "es": {
+     "baslik": "Actualización de la tienda 2.12.0",
+     "ozet": "¡Hola, Raiders! La actualización 2.12.0 de la tienda ya está disponible y trae dos nuevas variantes de color para el conjunto Sandwalker (rojo y blanco/azul). ¡No es necesario reiniciar el juego para esta actualización! Además, se han introducido ligeros cambios en el…"
+    },
+    "pt": {
+     "baslik": "Atualização da Loja 2.12.0",
+     "ozet": "Olá, Raiders! A atualização 2.12.0 da loja está sendo lançada agora, trazendo duas novas variantes de cor para o Conjunto Sandwalker (vermelho e branco/azul). Não é necessário reiniciar o jogo para essa atualização! Além disso, houve pequenas alterações no…"
+    },
+    "de": {
+     "baslik": "Store-Update 2.12.0",
+     "ozet": "Hallo Raiders! Das Store-Update 2.12.0 geht jetzt live und bringt zwei neue Farbvarianten für das Sandwalker-Set (Rot und Weiß/Blau). Für dieses Update ist kein Neustart erforderlich! Außerdem gab es geringfügige Änderungen an der…"
+    },
+    "fr": {
+     "baslik": "Mise à jour de la boutique 2.12.0",
+     "ozet": "Bonjour à tous les Raiders ! La mise à jour 2.12.0 de la boutique est désormais disponible. Elle propose deux nouvelles variantes de couleur pour l'ensemble Sandwalker (rouge et blanc/bleu). Aucun redémarrage n'est nécessaire pour cette mise à jour ! De plus, de légères modifications ont été apportées à…"
+    },
+    "ru": {
+     "baslik": "Обновление магазина 2.12.0",
+     "ozet": "Привет, Рейдеры! Обновление магазина 2.12.0 выходит прямо сейчас и приносит два новых цветовых варианта набора «Песчаный странник» (красный и бело-синий). Для этого обновления перезапуск не требуется! Кроме того, были внесены небольшие изменения в…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463770804",
    "tur": "oyun",
    "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
@@ -179,51 +314,6 @@
    },
    "detay": true,
    "kapak": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-1/kapak.webp"
-  },
-  {
-   "id": "steam-1852363463762609",
-   "tur": "oyun",
-   "baslik": "2.63.0.47 Güncellemesi",
-   "ozet": "F-35 uçağı (tüm varyantları) — yetersiz yaw kararlılığı sorunu giderildi; bu sorun, keskin manevralarda akış ayrılmasına ve stall’a yol açıyordu. ☢F-16CM — karşı önlem yüklemesinde sadece flarelerin bulunmasına ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463762609",
-   "tarih": 1798203336,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/a289ff88ba7c7167c0fc15bca123edd708117c48.png",
-   "diller": {
-    "en": {
-     "baslik": "Update 2.63.0.47",
-     "ozet": "Aircraft F-35 (all variants) — insufficient yaw stability has been corrected, it used to lead to flow separation and stalls in sharp maneuvers. ☢F-16CM — a bug that caused the countermeasure loadout to have only flares and no…"
-    },
-    "tr": {
-     "baslik": "2.63.0.47 Güncellemesi",
-     "ozet": "F-35 uçağı (tüm varyantları) — yetersiz yaw kararlılığı sorunu giderildi; bu sorun, keskin manevralarda akış ayrılmasına ve stall’a yol açıyordu. ☢F-16CM — karşı önlem yüklemesinde sadece flarelerin bulunmasına ve…"
-    },
-    "es": {
-     "baslik": "Actualización 2.63.0.47",
-     "ozet": "Avión F-35 (todas las variantes): se ha corregido la estabilidad de guiñada insuficiente, que solía provocar la separación del flujo y pérdidas en maniobras bruscas. ☢F-16CM: se ha corregido un error que hacía que la carga de contramedidas solo incluyera bengalas y no…"
-    },
-    "pt": {
-     "baslik": "Atualização 2.63.0.47",
-     "ozet": "Aeronave F-35 (todas as variantes) — a estabilidade de guinada insuficiente foi corrigida; isso costumava causar separação do fluxo e estolagens em manobras bruscas. ☢F-16CM — um bug que fazia com que o conjunto de contramedidas contivesse apenas flares e nenhum…"
-    },
-    "de": {
-     "baslik": "Update 2.63.0.47",
-     "ozet": "Flugzeug F-35 (alle Varianten) – Die unzureichende Gierstabilität wurde behoben; diese führte zuvor bei scharfen Manövern zu Strömungsablösungen und Strömungsabrissen. ☢F-16CM – Ein Fehler, der dazu führte, dass die Gegenmaßnahmenausrüstung nur Leuchtraketen und keine…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 2.63.0.47",
-     "ozet": "Avion F-35 (toutes versions) — la stabilité en lacet insuffisante a été corrigée ; elle entraînait auparavant une séparation du flux et des décrochages lors de manœuvres brusques. ☢F-16CM — un bug qui faisait que l'armement de contre-mesures ne comprenait que des leurres et pas…"
-    },
-    "ru": {
-     "baslik": "Обновление 2.63.0.47",
-     "ozet": "Самолет F-35 (все модификации) — устранена проблема с недостаточной устойчивостью по курсу, которая ранее приводила к отрыву потока и сваливанию при резких маневрах. ☢F-16CM — исправлена ошибка, из-за которой в комплекте средств противодействия присутствовали только тепловые ловушки, а не…"
-    }
-   },
-   "ceviri": true
   },
   {
    "id": "steam-1852363463761735",
@@ -2425,51 +2515,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463736765",
-   "tur": "oyun",
-   "baslik": "Finale kaldık!",
-   "ozet": "Adaylıklarınız sayesinde ROB RUN, Steam Awards 2026’da “Tarif Edilemez” kategorisinde finalist oldu. Polisler, haydutlar, siviller ve hiçbir kaçışın planlandığı gibi gitmediği bir şehir — açıkçası, bunu hiç tarif edemedik…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463736765",
-   "tarih": 1797594884,
-   "kaynak": "ROB RUN",
-   "oyunId": 4262460,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46131078/81e32da09e80b65aa61d9ca621ca3697a9a7d9ff.jpg",
-   "diller": {
-    "en": {
-     "baslik": "We made the finals!",
-     "ozet": "Thanks to your nominations, ROB RUN is a finalist in the Steam Awards 2026 in the \" Defies Description\" category. Cops, bandits, civilians, and a city where no run goes as planned — honestly, we've never managed to describe it in…"
-    },
-    "tr": {
-     "baslik": "Finale kaldık!",
-     "ozet": "Adaylıklarınız sayesinde ROB RUN, Steam Awards 2026’da “Tarif Edilemez” kategorisinde finalist oldu. Polisler, haydutlar, siviller ve hiçbir kaçışın planlandığı gibi gitmediği bir şehir — açıkçası, bunu hiç tarif edemedik…"
-    },
-    "es": {
-     "baslik": "¡Hemos llegado a la final!",
-     "ozet": "Gracias a vuestras nominaciones, ROB RUN es finalista en los Steam Awards 2026 en la categoría «Indescriptible». Policías, bandidos, civiles y una ciudad en la que ninguna huida sale según lo previsto… Sinceramente, nunca hemos conseguido describirlo en…"
-    },
-    "pt": {
-     "baslik": "Chegamos à final!",
-     "ozet": "Graças às suas indicações, ROB RUN está entre os finalistas do Steam Awards 2026 na categoria “Defies Description”. Policiais, bandidos, civis e uma cidade onde nenhuma corrida sai como planejado — sinceramente, nunca conseguimos descrevê-la em…"
-    },
-    "de": {
-     "baslik": "Wir haben es ins Finale geschafft!",
-     "ozet": "Dank eurer Nominierungen ist ROB RUN Finalist bei den Steam Awards 2026 in der Kategorie „Defies Description“. Polizisten, Banditen, Zivilisten und eine Stadt, in der kein Lauf so verläuft, wie geplant – ehrlich gesagt, wir haben es noch nie geschafft, das in …"
-    },
-    "fr": {
-     "baslik": "On est en finale !",
-     "ozet": "Grâce à vos votes, ROB RUN figure parmi les finalistes des Steam Awards 2026 dans la catégorie « Indescriptible ». Des flics, des bandits, des civils et une ville où aucune course ne se déroule comme prévu… Honnêtement, on n’a jamais réussi à la décrire en…"
-    },
-    "ru": {
-     "baslik": "Мы вышли в финал!",
-     "ozet": "Благодаря вашим номинациям игра ROB RUN вошла в число финалистов премии Steam Awards 2026 в номинации «Неподдающееся описанию». Полицейские, бандиты, мирные жители и город, где ни одна погоня не проходит так, как запланировано — честно говоря, нам так и не удалось описать это в…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463736583",
    "tur": "oyun",
    "baslik": "V1.1.7 Güncelleme Notları",
@@ -3955,51 +4000,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1851729137132783",
-   "tur": "oyun",
-   "baslik": "Mağaza Güncellemesi 2.10.0",
-   "ozet": "Raiders! 2.10.0 güncellemesi, Remnant Şablon Seti, birkaç düzeltme ve değişiklik ile birlikte çeşitli eşleştirme iyileştirmelerini içeren bu güncelleme şu anda yayına giriyor. AB konsol oyuncuları için yeni bir eşleştirme seçeneği kullanıma sunuldu: Yalnızca Konsol Çapraz Oynama. Biz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137132783",
-   "tarih": 1797329008,
-   "kaynak": "ARC Raiders",
-   "oyunId": 1808500,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/41624047/c1bfdafa2651ded4a0fcab7b4f9e335528d4f9e2.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Store Update 2.10.0",
-     "ozet": "Raiders! Update 2.10.0 is going live right now with the Remnant Stencil Set, a few fixes & changes and several matchmaking improvements. A new matchmaking option is available for EU console players: Console-Only Crossplay. We…"
-    },
-    "tr": {
-     "baslik": "Mağaza Güncellemesi 2.10.0",
-     "ozet": "Raiders! 2.10.0 güncellemesi, Remnant Şablon Seti, birkaç düzeltme ve değişiklik ile birlikte çeşitli eşleştirme iyileştirmelerini içeren bu güncelleme şu anda yayına giriyor. AB konsol oyuncuları için yeni bir eşleştirme seçeneği kullanıma sunuldu: Yalnızca Konsol Çapraz Oynama. Biz…"
-    },
-    "es": {
-     "baslik": "Actualización de la tienda 2.10.0",
-     "ozet": "¡Raiders! La actualización 2.10.0 se está lanzando en estos momentos con el conjunto de plantillas «Remnant», algunas correcciones y cambios, y varias mejoras en el emparejamiento. Hay una nueva opción de emparejamiento disponible para los jugadores de consola de la UE: «Crossplay solo para consolas». Nosotros…"
-    },
-    "pt": {
-     "baslik": "Atualização da Loja 2.10.0",
-     "ozet": "Raiders! A atualização 2.10.0 está sendo lançada neste momento com o Conjunto de Estênceis Remnant, algumas correções e alterações, além de várias melhorias no sistema de emparelhamento. Uma nova opção de emparelhamento está disponível para jogadores de console da UE: Crossplay exclusivo para consoles. Nós…"
-    },
-    "de": {
-     "baslik": "Store-Update 2.10.0",
-     "ozet": "Raiders! Das Update 2.10.0 geht gerade live und enthält das „Remnant“-Stencil-Set, einige Fehlerbehebungen und Änderungen sowie verschiedene Verbesserungen beim Matchmaking. Für EU-Konsolenspieler steht eine neue Matchmaking-Option zur Verfügung: „Console-Only Crossplay“. Wir…"
-    },
-    "fr": {
-     "baslik": "Mise à jour de la boutique 2.10.0",
-     "ozet": "Raiders ! La mise à jour 2.10.0 est disponible dès maintenant. Elle inclut le pack de pochoirs « Remnant », quelques corrections et modifications, ainsi que plusieurs améliorations du système de matchmaking. Une nouvelle option de matchmaking est désormais disponible pour les joueurs européens sur console : le crossplay réservé aux consoles. Nous…"
-    },
-    "ru": {
-     "baslik": "Обновление магазина 2.10.0",
-     "ozet": "«Raiders!» Обновление 2.10.0 выходит прямо сейчас и включает набор трафаретов «Remnant», несколько исправлений и изменений, а также ряд улучшений системы подбора игроков. Для игроков на консолях из Европы доступна новая опция подбора игроков: кроссплатформенная игра только для консолей. Мы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1851729137131989",
    "tur": "oyun",
    "baslik": "Black Myth: Wukong Kış İndirimi — %30 İndirim",
@@ -4709,96 +4709,6 @@
     "ru": {
      "baslik": "«Выстрел в темноте» | Трейлер фильма «Герой Хадсона»",
      "ozet": "«Выстрел в темноте» | Трейлер героя Хадсона Вторжение «Нull Sector» может и осталось позади, но последствия, которые оно нанесло Омникам, до сих пор дают о себе знать. Присоединяйтесь к Хадсону, который размышляет о деле своего пропавшего напарника Ригби, в нашем новейшем трейлере героя…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567591013",
-   "tur": "oyun",
-   "baslik": "Phasmophobia v0.21.0.0 - Aralık Güncellemesi Yama Notları",
-   "ozet": "Hoş geldiniz, Hayalet Avcıları. Bugün, 2026 yılının son Phasmophobia güncellemesini yayınladık. Bu güncellemede iki önemli içerik yer alıyor: 42 Edgefield Road’un yeniden düzenlenmesi ve Oyuncu Karakteri Görsel Güncellemesi (birçok yeni kozmetik öğe içeren…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591013",
-   "tarih": 1796731248,
-   "kaynak": "Phasmophobia",
-   "oyunId": 739630,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/37002678/a6de78ec9a5e678ad8454628cf8821a71e911b5f.png",
-   "diller": {
-    "en": {
-     "baslik": "Phasmophobia v0.21.0.0 - December Update Patch Notes",
-     "ozet": "Welcome back, Ghost Hunters. Today, we have released the last Phasmophobia update for 2026, featuring two major content drops; the 42 Edgefield Road rework and our Player Character Visual Update (featuring lots of new cosmetic…"
-    },
-    "tr": {
-     "baslik": "Phasmophobia v0.21.0.0 - Aralık Güncellemesi Yama Notları",
-     "ozet": "Hoş geldiniz, Hayalet Avcıları. Bugün, 2026 yılının son Phasmophobia güncellemesini yayınladık. Bu güncellemede iki önemli içerik yer alıyor: 42 Edgefield Road’un yeniden düzenlenmesi ve Oyuncu Karakteri Görsel Güncellemesi (birçok yeni kozmetik öğe içeren…"
-    },
-    "es": {
-     "baslik": "Phasmophobia v0.21.0.0 - Notas del parche de la actualización de diciembre",
-     "ozet": "Bienvenidos de nuevo, cazafantasmas. Hoy hemos lanzado la última actualización de Phasmophobia para 2026, que incluye dos grandes novedades: la remodelación de 42 Edgefield Road y nuestra actualización visual de los personajes de los jugadores (con un montón de nuevos elementos cosméticos…"
-    },
-    "pt": {
-     "baslik": "Phasmophobia v0.21.0.0 – Notas da atualização de dezembro",
-     "ozet": "Bem-vindos de volta, Caçadores de Fantasmas. Hoje, lançamos a última atualização do Phasmophobia para 2026, que traz duas grandes novidades: a reformulação do 42 Edgefield Road e nossa Atualização Visual dos Personagens dos Jogadores (com muitos novos itens cosméticos…"
-    },
-    "de": {
-     "baslik": "Phasmophobia v0.21.0.0 – Patch-Hinweise zum Dezember-Update",
-     "ozet": "Willkommen zurück, Ghost Hunters. Heute haben wir das letzte Phasmophobia-Update für das Jahr 2026 veröffentlicht, das zwei große Inhaltsupdates enthält: die Überarbeitung von „42 Edgefield Road“ und unser visuelles Update für die Spielercharaktere (mit vielen neuen kosmetischen …"
-    },
-    "fr": {
-     "baslik": "Phasmophobia v0.21.0.0 - Notes de mise à jour de décembre",
-     "ozet": "Bon retour parmi nous, chasseurs de fantômes. Aujourd’hui, nous avons publié la dernière mise à jour de Phasmophobia pour 2026, qui comprend deux ajouts majeurs : la refonte de 42 Edgefield Road et la mise à jour visuelle des personnages joueurs (avec de nombreux nouveaux éléments cosmétiques…"
-    },
-    "ru": {
-     "baslik": "Phasmophobia v0.21.0.0 — Сведения об обновлении за декабрь",
-     "ozet": "С возвращением, «Охотники за привидениями»! Сегодня мы выпустили последнее обновление Phasmophobia в 2026 году, в котором представлены два крупных обновления контента: переработка локации «42 Edgefield Road» и обновление внешнего вида персонажей игроков (с множеством новых косметических…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567590846",
-   "tur": "oyun",
-   "baslik": "2.51 numaralı güncelleme Cyberpunk 2077’ye geldi!",
-   "ozet": "O parlak kromunuzu her zaman güncel tutmalısınız, dostlar! Cyberpunk 2077 için 2.51 numaralı güncelleme artık kullanıma sunuldu ve Night City genelinde bir dizi düzeltme ve iyileştirme getiriyor. Bunlar arasında Iconic silahlarına ve çift…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590846",
-   "tarih": 1796728272,
-   "kaynak": "Cyberpunk 2077",
-   "oyunId": 1091500,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/48a93d6445a67520ea49833c93dae8f2e68fc540/header_alt_assets_9.jpg?t=1794474878",
-   "diller": {
-    "en": {
-     "baslik": "Patch 2.51 hits Cyberpunk 2077!",
-     "ozet": "Gotta keep that shiny chrome of yours up-to-date, chooms! Patch 2.51 for Cyberpunk 2077 is now available and brings a range of fixes and improvements across Night City. These include adjustments to Iconic weapons and dual…"
-    },
-    "tr": {
-     "baslik": "2.51 numaralı güncelleme Cyberpunk 2077’ye geldi!",
-     "ozet": "O parlak kromunuzu her zaman güncel tutmalısınız, dostlar! Cyberpunk 2077 için 2.51 numaralı güncelleme artık kullanıma sunuldu ve Night City genelinde bir dizi düzeltme ve iyileştirme getiriyor. Bunlar arasında Iconic silahlarına ve çift…"
-    },
-    "es": {
-     "baslik": "¡Ya está disponible el parche 2.51 para Cyberpunk 2077!",
-     "ozet": "¡Tenéis que mantener a punto ese cromo brillante que tenéis, chooms! El parche 2.51 de Cyberpunk 2077 ya está disponible y trae consigo una serie de correcciones y mejoras en toda Night City. Entre ellas se incluyen ajustes en las armas «Iconic» y el sistema de doble…"
-    },
-    "pt": {
-     "baslik": "A atualização 2.51 chega ao Cyberpunk 2077!",
-     "ozet": "É preciso manter esse cromo brilhante de vocês em dia, galera! A atualização 2.51 para Cyberpunk 2077 já está disponível e traz uma série de correções e melhorias por toda Night City. Entre elas, estão ajustes nas armas icônicas e no sistema de dupla…"
-    },
-    "de": {
-     "baslik": "Patch 2.51 ist für Cyberpunk 2077 da!",
-     "ozet": "Ihr müsst euer glänzendes Chrom auf dem neuesten Stand halten, Leute! Patch 2.51 für Cyberpunk 2077 ist jetzt verfügbar und bringt eine Reihe von Fehlerbehebungen und Verbesserungen in ganz Night City mit sich. Dazu gehören Anpassungen an den „Iconic“-Waffen und dem Dual-…"
-    },
-    "fr": {
-     "baslik": "La mise à jour 2.51 débarque sur Cyberpunk 2077 !",
-     "ozet": "Il faut que vous gardiez votre chrome bien brillant, les chooms ! La mise à jour 2.51 de Cyberpunk 2077 est désormais disponible et apporte toute une série de corrections et d’améliorations à travers Night City. Parmi celles-ci, on trouve des ajustements concernant les armes emblématiques et le combat à deux armes…"
-    },
-    "ru": {
-     "baslik": "Обновление 2.51 вышло для Cyberpunk 2077!",
-     "ozet": "Не забывайте поддерживать свой блестящий хром в идеальном состоянии, друзья! Вышел патч 2.51 для Cyberpunk 2077, который приносит целый ряд исправлений и улучшений по всему Найт-Сити. Среди них — изменения, касающиеся культового оружия и двойного…"
     }
    },
    "ceviri": true

@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 3,
+  "sayi": 18,
   "tarih": "2026-12-29"
  },
  "oyunlar": {
@@ -489,6 +489,12 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Hydroneer",
    "tarih": "2026-12-07"
+  },
+  "1107320": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "OUTBRK",
+   "tarih": "2026-12-29"
   },
   "110800": {
    "bulundu": true,
@@ -1719,6 +1725,11 @@
    "sayfa": "Motor Town: Behind The Wheel",
    "tarih": "2026-12-28"
   },
+  "1371580": {
+   "bulundu": true,
+   "sayfa": "Myth of Empires",
+   "tarih": "2026-12-29"
+  },
   "1371980": {
    "bulundu": true,
    "motor": "Unity",
@@ -2118,6 +2129,12 @@
   "15100": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1510580": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Toy Tinker Simulator",
+   "tarih": "2026-12-29"
   },
   "1515210": {
    "bulundu": true,
@@ -2682,6 +2699,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "1755300": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Smart Factory Tycoon",
+   "tarih": "2026-12-29"
+  },
   "1761390": {
    "bulundu": true,
    "sayfa": "Hatsune Miku: Project DIVA Mega Mix+",
@@ -3201,6 +3224,11 @@
    ],
    "sayfa": "Call of Duty: Black Ops Cold War",
    "tarih": "2026-12-07"
+  },
+  "1986840": {
+   "bulundu": true,
+   "sayfa": "POPGOES Arcade",
+   "tarih": "2026-12-29"
   },
   "1987080": {
    "bulundu": true,
@@ -3951,6 +3979,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2218460": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "2218750": {
    "bulundu": true,
    "motor": "Godot",
@@ -4309,6 +4341,10 @@
    "motor": "Unity",
    "sayfa": "Gone Home",
    "tarih": "2026-12-07"
+  },
+  "2324940": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
   },
   "232770": {
    "bulundu": false,
@@ -4687,6 +4723,12 @@
    "sayfa": "Goodbye Deponia",
    "tarih": "2026-12-22"
   },
+  "241930": {
+   "bulundu": true,
+   "motor": "LithTech Jupiter EX",
+   "sayfa": "Middle-earth: Shadow of Mordor",
+   "tarih": "2026-12-29"
+  },
   "24200": {
    "bulundu": true,
    "motor": "Unreal Engine 3",
@@ -4838,6 +4880,10 @@
    "motor": "Monkey X",
    "sayfa": "Crypt of the NecroDancer",
    "tarih": "2026-12-07"
+  },
+  "2475460": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
   },
   "2475490": {
    "bulundu": true,
@@ -5161,6 +5207,10 @@
    "bulundu": true,
    "sayfa": "Elden Ring Nightreign",
    "tarih": "2026-12-07"
+  },
+  "2623090": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
   },
   "2623190": {
    "bulundu": true,
@@ -6118,6 +6168,10 @@
    "sayfa": "Liar's Bar",
    "tarih": "2026-12-07"
   },
+  "3098890": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "3107330": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -6965,6 +7019,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "3665520": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "3669870": {
    "bulundu": false,
    "tarih": "2026-12-27"
@@ -7411,6 +7469,10 @@
   "39540": {
    "bulundu": false,
    "tarih": "2026-12-25"
+  },
+  "3955550": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
   },
   "397540": {
    "bulundu": true,
@@ -10301,6 +10363,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "71250": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "714010": {
    "bulundu": true,
    "motor": "Unity",
@@ -11454,6 +11520,11 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Dragon Ball Z: Kakarot",
    "tarih": "2026-12-07"
+  },
+  "855740": {
+   "bulundu": true,
+   "sayfa": "Bum Simulator",
+   "tarih": "2026-12-29"
   },
   "857350": {
    "bulundu": false,
