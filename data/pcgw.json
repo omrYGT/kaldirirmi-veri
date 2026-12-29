@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 63,
-  "tarih": "2026-12-28"
+  "sayi": 3,
+  "tarih": "2026-12-29"
  },
  "oyunlar": {
   "-1": {
@@ -4589,6 +4589,15 @@
    "kilitNotu": "120 fps=false: Frame rate is capped at 60 FPS",
    "sayfa": "Spelunky",
    "tarih": "2026-12-07"
+  },
+  "2397300": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Half Sword",
+   "tarih": "2026-12-29"
   },
   "239820": {
    "bulundu": true,
@@ -9346,6 +9355,10 @@
    "sayfa": "Helldivers 2",
    "tarih": "2026-12-07"
   },
+  "5538620": {
+   "bulundu": false,
+   "tarih": "2026-12-29"
+  },
   "554620": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -10154,6 +10167,11 @@
    "bulundu": true,
    "sayfa": "Tasty Planet",
    "tarih": "2026-12-27"
+  },
+  "687750": {
+   "bulundu": true,
+   "sayfa": "Yandere School",
+   "tarih": "2026-12-29"
   },
   "688420": {
    "bulundu": false,

@@ -1,6 +1,6 @@
 {
  "sema": 1,
- "tarih": "2026-12-28",
+ "tarih": "2026-12-29",
  "haberler": [
   {
    "id": "steam-1852363463770804",
@@ -4267,6 +4267,51 @@
    "ceviri": true
   },
   {
+   "id": "steam-1851729137119837",
+   "tur": "oyun",
+   "baslik": "1.0.13 Güncellemesi",
+   "ozet": "Naber Gleepers. Sizinle paylaşmak istediğim heyecan verici bir güncelleme var! Bugünkü yamada önemli performans iyileştirmeleri, değişken pencere boyutlandırma özelliği ve bazı çivilerde oranların işleyişine yönelik bazı değişiklikler yer alıyor. Değişiklik Günlüğü’ne Eklenenler: Ultrawide monitörler…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119837",
+   "tarih": 1797002078,
+   "kaynak": "JOHN GLEEP",
+   "oyunId": 4739500,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4739500/277e381de9e54a69696e3aa6c2d80035302777fc/header.jpg?t=1795121563",
+   "diller": {
+    "en": {
+     "baslik": "Patch 1.0.13",
+     "ozet": "What up Gleepers. I have an exciting update to share! Today's patch has some major performance improvements, variable window sizing, and some rework to how odds work for some pegs. Changelog Additions Ultrawide monitors are…"
+    },
+    "tr": {
+     "baslik": "1.0.13 Güncellemesi",
+     "ozet": "Naber Gleepers. Sizinle paylaşmak istediğim heyecan verici bir güncelleme var! Bugünkü yamada önemli performans iyileştirmeleri, değişken pencere boyutlandırma özelliği ve bazı çivilerde oranların işleyişine yönelik bazı değişiklikler yer alıyor. Değişiklik Günlüğü’ne Eklenenler: Ultrawide monitörler…"
+    },
+    "es": {
+     "baslik": "Parche 1.0.13",
+     "ozet": "¿Qué tal, Gleepers? ¡Tengo una novedad emocionante que compartir con vosotros! La actualización de hoy incluye importantes mejoras de rendimiento, el tamaño variable de las ventanas y algunos cambios en el funcionamiento de las probabilidades de algunos pegs. Novedades del registro de cambios: Los monitores ultrawide son…"
+    },
+    "pt": {
+     "baslik": "Atualização 1.0.13",
+     "ozet": "E aí, Gleepers. Tenho uma novidade empolgante para compartilhar! A atualização de hoje traz melhorias significativas de desempenho, redimensionamento variável da janela e algumas mudanças na forma como as probabilidades funcionam para alguns pinos. Adições ao registro de alterações: Os monitores ultrawide são…"
+    },
+    "de": {
+     "baslik": "Patch 1.0.13",
+     "ozet": "Was geht, Gleepers? Ich habe spannende Neuigkeiten für euch! Der heutige Patch bringt einige bedeutende Leistungsverbesserungen, variable Fenstergrößen und eine Überarbeitung der Quotenberechnung für bestimmte Pegs. Ergänzungen zum Changelog: Ultrawide-Monitore sind…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 1.0.13",
+     "ozet": "Salut les Gleepers. J’ai une nouvelle passionnante à vous annoncer ! La mise à jour d’aujourd’hui apporte des améliorations majeures en termes de performances, la possibilité de redimensionner les fenêtres et une refonte du fonctionnement des cotes pour certains pegs. Nouveautés du journal des modifications : les écrans ultra-larges sont…"
+    },
+    "ru": {
+     "baslik": "Обновление 1.0.13",
+     "ozet": "Привет, Gleepers. У меня есть захватывающие новости! В сегодняшнем обновлении реализованы значительные улучшения производительности, возможность изменения размера окна, а также переработан механизм определения шансов для некоторых колышков. Дополнения к списку изменений: Ультраширокие мониторы…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1851729137117814",
    "tur": "oyun",
    "baslik": "[STEAM] Steam İstemcisi Başlatma Sorunu Çözüldü",
@@ -4754,51 +4799,6 @@
     "ru": {
      "baslik": "Обновление 2.51 вышло для Cyberpunk 2077!",
      "ozet": "Не забывайте поддерживать свой блестящий хром в идеальном состоянии, друзья! Вышел патч 2.51 для Cyberpunk 2077, который приносит целый ряд исправлений и улучшений по всему Найт-Сити. Среди них — изменения, касающиеся культового оружия и двойного…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851095567589435",
-   "tur": "oyun",
-   "baslik": "Dota 2 Güncellemesi - 7 Aralık 2026",
-   "ozet": "Son birkaç gün içinde çeşitli hata düzeltmeleri ve iyileştirmeler yaptık: Midway of Madness Games artık oyuna katıldığınızda Görme Taşları veriyor ve Cogliacci yenildiğinde yarım Candyworks yeniden atma hakkı veriyor. Kazanılan Cogs artık her bir… için %10 oranında artıyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435",
-   "tarih": 1796687563,
-   "kaynak": "Dota 2",
-   "oyunId": 570,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1791407503",
-   "diller": {
-    "en": {
-     "baslik": "Dota 2 Update - 12/7/2026",
-     "ozet": "Over the past few days we've made various bug fixes and improvements: Midway of Madness Games now award Seeing Stones for playing and half a candyworks reroll if Cogliacci is defeated Cogs earned now scale by 10% for each…"
-    },
-    "tr": {
-     "baslik": "Dota 2 Güncellemesi - 7 Aralık 2026",
-     "ozet": "Son birkaç gün içinde çeşitli hata düzeltmeleri ve iyileştirmeler yaptık: Midway of Madness Games artık oyuna katıldığınızda Görme Taşları veriyor ve Cogliacci yenildiğinde yarım Candyworks yeniden atma hakkı veriyor. Kazanılan Cogs artık her bir… için %10 oranında artıyor…"
-    },
-    "es": {
-     "baslik": "Actualización de Dota 2 - 7 de diciembre de 2026",
-     "ozet": "En los últimos días hemos realizado varias correcciones de errores y mejoras: Midway of Madness Games ahora otorga «Seeing Stones» por jugar y media repetición de tirada en Candyworks si se derrota a Cogliacci. Los «Cogs» obtenidos ahora aumentan un 10 % por cada…"
-    },
-    "pt": {
-     "baslik": "Atualização do Dota 2 – 7/12/2026",
-     "ozet": "Nos últimos dias, fizemos várias correções de bugs e melhorias: o Midway of Madness Games agora concede Pedras da Visão por jogar e meia chance de repetir a jogada na Candyworks se o Cogliacci for derrotado. Os Cogs ganhos agora aumentam em 10% para cada…"
-    },
-    "de": {
-     "baslik": "Dota 2-Update – 7.12.2026",
-     "ozet": "In den letzten Tagen haben wir verschiedene Fehlerbehebungen und Verbesserungen vorgenommen: Bei „Midway of Madness Games“ gibt es nun „Seeing Stones“ für das Spielen und einen halben „Candyworks“-Neustart, wenn Cogliacci besiegt wird. Die verdienten „Cogs“ skalieren nun um 10 % für jeden…"
-    },
-    "fr": {
-     "baslik": "Mise à jour de Dota 2 - 7 décembre 2026",
-     "ozet": "Au cours des derniers jours, nous avons apporté diverses corrections de bugs et améliorations : les jeux « Midway of Madness » rapportent désormais des « Seeing Stones » lorsque vous y jouez, ainsi qu’un demi-relance de « Candyworks » si Cogliacci est vaincu. Les « Cogs » gagnés augmentent désormais de 10 % pour chaque…"
-    },
-    "ru": {
-     "baslik": "Обновление Dota 2 — 7 декабря 2026 г.",
-     "ozet": "За последние несколько дней мы исправили ряд ошибок и внесли различные улучшения: в игре «Midway of Madness Games» теперь за игру начисляются «Камни видения», а в случае победы над Коглиаччи предоставляется половина переигрыва в «Candyworks»; количество зарабатываемых «Cogs» теперь увеличивается на 10 % за каждый…"
     }
    },
    "ceviri": true

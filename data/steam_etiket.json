@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 66,
-  "tarih": "2026-12-28"
+  "sayi": 9,
+  "tarih": "2026-12-29"
  },
  "oyunlar": {
   "10": {
@@ -14521,7 +14521,7 @@
   },
   "2277560": {
    "etiket": [],
-   "tarih": "2026-12-22"
+   "tarih": "2026-12-29"
   },
   "227940": {
    "etiket": [
@@ -16000,6 +16000,10 @@
     "Side Scroller"
    ],
    "tarih": "2026-12-15"
+  },
+  "2397300": {
+   "etiket": [],
+   "tarih": "2026-12-29"
   },
   "239820": {
    "etiket": [
@@ -23044,7 +23048,7 @@
   },
   "3489700": {
    "etiket": [],
-   "tarih": "2026-12-22"
+   "tarih": "2026-12-29"
   },
   "349040": {
    "etiket": [
@@ -23330,7 +23334,7 @@
   },
   "3585490": {
    "etiket": [],
-   "tarih": "2026-12-22"
+   "tarih": "2026-12-29"
   },
   "3590": {
    "etiket": [
@@ -28270,7 +28274,7 @@
   },
   "4704690": {
    "etiket": [],
-   "tarih": "2026-12-22"
+   "tarih": "2026-12-29"
   },
   "4708030": {
    "etiket": [
@@ -30269,7 +30273,7 @@
   },
   "4893850": {
    "etiket": [],
-   "tarih": "2026-12-22"
+   "tarih": "2026-12-29"
   },
   "489520": {
    "etiket": [
@@ -33865,6 +33869,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "5538620": {
+   "etiket": [
+    "Social Deduction",
+    "Third-Person Shooter",
+    "Multiplayer",
+    "Stealth",
+    "Espionage",
+    "Free to Play",
+    "PvP",
+    "Birds",
+    "Funny",
+    "Party Game",
+    "Shooter",
+    "Assassins",
+    "Competitive",
+    "Action",
+    "Indie",
+    "Investigation",
+    "Comedy",
+    "Animals",
+    "Third Person",
+    "3D"
+   ],
+   "tarih": "2026-12-29"
+  },
   "554620": {
    "etiket": [
     "Story Rich",
@@ -34141,8 +34170,29 @@
    "tarih": "2026-12-26"
   },
   "5659500": {
-   "etiket": [],
-   "tarih": "2026-12-22"
+   "etiket": [
+    "Action",
+    "RPG",
+    "Action RPG",
+    "Side Scroller",
+    "Hack and Slash",
+    "2D",
+    "Pixel Graphics",
+    "Medieval",
+    "Gothic",
+    "Demons",
+    "Loot",
+    "Magic",
+    "Dark Fantasy",
+    "Indie",
+    "Combat",
+    "Artificial Intelligence",
+    "PvE",
+    "Class-Based",
+    "Co-op",
+    "Singleplayer"
+   ],
+   "tarih": "2026-12-29"
   },
   "567640": {
    "etiket": [
@@ -37154,6 +37204,23 @@
     "Addictive"
    ],
    "tarih": "2026-12-27"
+  },
+  "687750": {
+   "etiket": [
+    "Anime",
+    "Sexual Content",
+    "Action",
+    "Violent",
+    "Indie",
+    "Nudity",
+    "Female Protagonist",
+    "Psychological Horror",
+    "Gore",
+    "Funny",
+    "Hentai",
+    "Stealth"
+   ],
+   "tarih": "2026-12-29"
   },
   "688420": {
    "etiket": [
