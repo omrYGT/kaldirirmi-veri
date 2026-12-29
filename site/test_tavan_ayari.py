@@ -119,10 +119,12 @@ class ButunOyunlar(unittest.TestCase):
         self.assertEqual(kotu, [])
 
     def test_yuksek_yalniz_kcAyar_li_oyunda_degisebilir(self):
-        eskiler = {o["id"]: o for o in F.tavan_kurali(self.oyunlar, False)}
+        # min.dahili'siz: eski kural onu da okumaz, burada yalnız tavanın farkına bakılır (site/test_dahili_grafik.py)
+        oyunlar = [{**o, "min": {a: v for a, v in o["min"].items() if a != "dahili"}} for o in self.oyunlar]
+        eskiler = F.tavan_kurali(oyunlar, False)
         ayarli = {o["id"] for o in self.oyunlar if "kcAyar" in (o.get("kalibrasyon") or {})}
         for ad, pc in self.pcler.items():
-            degisen = {i for i, f in self.fps[ad].items() if f[2] != F.tahmin(eskiler[i], pc, "yuksek")[0]}
+            degisen = {o["id"] for o, e in zip(oyunlar, eskiler) if F.tahmin(o, pc, "yuksek") != F.tahmin(e, pc, "yuksek")}
             self.assertLessEqual(degisen, ayarli, ad)
 
 
