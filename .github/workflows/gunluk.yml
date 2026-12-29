@@ -28,6 +28,9 @@ permissions:
 concurrency:
   group: gunluk
   cancel-in-progress: false
+  # Varsayılanda aynı grupta yalnız bir iş bekleyebilir, yeni gelen bekleyeni iptal eder (16.12.2026'da "Oyun istekleri"
+  # bekleyen "Günlük güncelleme"yi iptal etti). max: hepsi sırada bekler (en çok 100), sırayla çalışır.
+  queue: max
 
 jobs:
   yedek_kontrol:
@@ -59,6 +62,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Yazılmazsa iş sıraya girdiği andaki commit'i alır; öndeki işin yazdığı dosyalar eksik kalır
+          ref: ${{ github.event.repository.default_branch }}
 
       - uses: actions/setup-python@v7
         with:

@@ -19,6 +19,9 @@ permissions:
 concurrency:
   group: gunluk
   cancel-in-progress: false
+  # Varsayılanda aynı grupta yalnız bir iş bekleyebilir, yeni gelen bekleyeni iptal eder (16.12.2026'da "Oyun istekleri"
+  # bekleyen "Günlük güncelleme"yi iptal etti). max: hepsi sırada bekler (en çok 100), sırayla çalışır.
+  queue: max
 
 jobs:
   isle:
