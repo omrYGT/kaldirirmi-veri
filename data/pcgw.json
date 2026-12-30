@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 13,
+  "sayi": 18,
   "tarih": "2026-12-30"
  },
  "oyunlar": {
@@ -2214,6 +2214,10 @@
    "sayfa": "Supraland Six Inches Under",
    "tarih": "2026-12-28"
   },
+  "1524630": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
+  },
   "1525700": {
    "bulundu": true,
    "motor": "Unity",
@@ -2541,6 +2545,12 @@
   "1647220": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1650010": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Ride 5",
+   "tarih": "2026-12-30"
   },
   "1657090": {
    "bulundu": true,
@@ -4577,6 +4587,10 @@
    "sayfa": "Pseudoregalia",
    "tarih": "2026-12-07"
   },
+  "2368190": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
+  },
   "236850": {
    "bulundu": true,
    "motor": "Clausewitz",
@@ -6036,6 +6050,10 @@
    "sayfa": "Prologue: Go Wayback!",
    "tarih": "2026-12-27"
   },
+  "2948190": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
+  },
   "2957720": {
    "bulundu": true,
    "motor": "Unity",
@@ -6364,6 +6382,10 @@
    "bulundu": true,
    "sayfa": "Microsoft Flight Simulator X",
    "tarih": "2026-12-07"
+  },
+  "3144230": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
   },
   "314650": {
    "bulundu": true,

@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 16,
+  "sayi": 21,
   "tarih": "2026-12-30"
  },
  "oyunlar": {
@@ -8066,6 +8066,31 @@
    ],
    "tarih": "2026-12-28"
   },
+  "1524630": {
+   "etiket": [
+    "Open World Survival Craft",
+    "Survival",
+    "Open World",
+    "Sandbox",
+    "Base Building",
+    "Crafting",
+    "Exploration",
+    "Co-op",
+    "Online Co-Op",
+    "PvE",
+    "Singleplayer",
+    "Resource Management",
+    "Building",
+    "Atmospheric",
+    "Third Person",
+    "First-Person",
+    "Nature",
+    "Relaxing",
+    "Inventory Management",
+    "Multiplayer"
+   ],
+   "tarih": "2026-12-30"
+  },
   "1525700": {
    "etiket": [
     "Management",
@@ -9151,6 +9176,31 @@
     "1990's"
    ],
    "tarih": "2026-12-12"
+  },
+  "1650010": {
+   "etiket": [
+    "Racing",
+    "Simulation",
+    "Motorbike",
+    "Sports",
+    "Split Screen",
+    "Bikes",
+    "Multiplayer",
+    "Driving",
+    "Realistic",
+    "Local Multiplayer",
+    "Singleplayer",
+    "Controller",
+    "First-Person",
+    "Third Person",
+    "PvP",
+    "Family Friendly",
+    "Physics",
+    "Character Customization",
+    "Artificial Intelligence",
+    "Tutorial"
+   ],
+   "tarih": "2026-12-30"
   },
   "1657090": {
    "etiket": [
@@ -16065,6 +16115,29 @@
    ],
    "tarih": "2026-12-15"
   },
+  "2368190": {
+   "etiket": [
+    "Indie",
+    "Story Rich",
+    "Singleplayer",
+    "Pixel Graphics",
+    "Multiple Endings",
+    "Psychological Horror",
+    "Dark",
+    "Cute",
+    "Retro",
+    "Gore",
+    "Violent",
+    "Horror",
+    "Soundtrack",
+    "2D",
+    "Farming Sim",
+    "Life Sim",
+    "Choices Matter",
+    "Casual"
+   ],
+   "tarih": "2026-12-30"
+  },
   "236850": {
    "etiket": [
     "Grand Strategy",
@@ -21063,6 +21136,10 @@
    "etiket": [],
    "tarih": "2026-12-27"
   },
+  "2948190": {
+   "etiket": [],
+   "tarih": "2026-12-30"
+  },
   "2957720": {
    "etiket": [],
    "tarih": "2026-12-26"
@@ -22205,6 +22282,10 @@
     "Local Multiplayer"
    ],
    "tarih": "2026-12-14"
+  },
+  "3144230": {
+   "etiket": [],
+   "tarih": "2026-12-30"
   },
   "314650": {
    "etiket": [
