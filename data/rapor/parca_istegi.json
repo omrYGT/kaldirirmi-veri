@@ -28,6 +28,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 3050 8GB",
+   "kisi": 3
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 4050 Laptop",
    "kisi": 3
   },
@@ -58,6 +63,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 1050 3GB",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 1060 6GB",
    "kisi": 2
   },
@@ -69,11 +79,6 @@
   {
    "tur": "gpu",
    "ad": "HD 8570",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 3050 8GB",
    "kisi": 2
   },
   {
@@ -94,11 +99,6 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 3500U",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 5500",
    "kisi": 1
   },
   {
@@ -193,11 +193,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "Intel Core i5-12450H",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core i5-14400F",
    "kisi": 1
   },
@@ -258,11 +253,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "GTX 1050 3GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "GTX 1080 Ti",
    "kisi": 1
   },
@@ -304,6 +294,11 @@
   {
    "tur": "gpu",
    "ad": "MX110",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "MX450",
    "kisi": 1
   },
   {
@@ -398,7 +393,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 292,
+ "kuyrukta": 295,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1070,6 +1065,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-3110M",
    "puan": 18,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Celeron N4020",
+   "puan": 12,
    "tarih": "2026-12-30"
   }
  ]
