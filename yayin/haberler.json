@@ -3,6 +3,51 @@
  "tarih": "2026-12-30",
  "haberler": [
   {
+   "id": "steam-1852363463778598",
+   "tur": "oyun",
+   "baslik": "İngiltere Yeniden Düzenlemesi: Portsmouth",
+   "ozet": "Kendinize bir porsiyon balık ve patates kızartması alın, o sinir bozucu martılara dikkat edin ve “UK Rework” projemiz kapsamında gelen yepyeni bir şehir olan Portsmouth’a ilk kez göz atarken bize katılın; bu proje, Euro… sahibi olan herkes için ücretsiz bir güncelleme olacak…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463778598",
+   "tarih": 1798646459,
+   "kaynak": "Euro Truck Simulator 2",
+   "oyunId": 227300,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4419325/e7b6e9a3b622b776d9348f27367f11b35cc7b904.jpg",
+   "diller": {
+    "en": {
+     "baslik": "UK Rework: Portsmouth",
+     "ozet": "Grab yourself some fish and chips, watch out for those pesky seagulls, and join us as we take a first look at Portsmouth, a brand new city coming with our UK Rework project , which will be a free update for all owners of Euro…"
+    },
+    "tr": {
+     "baslik": "İngiltere Yeniden Düzenlemesi: Portsmouth",
+     "ozet": "Kendinize bir porsiyon balık ve patates kızartması alın, o sinir bozucu martılara dikkat edin ve “UK Rework” projemiz kapsamında gelen yepyeni bir şehir olan Portsmouth’a ilk kez göz atarken bize katılın; bu proje, Euro… sahibi olan herkes için ücretsiz bir güncelleme olacak…"
+    },
+    "es": {
+     "baslik": "Reelaboración del Reino Unido: Portsmouth",
+     "ozet": "Pídete un plato de fish and chips, ten cuidado con esas molestas gaviotas y acompáñanos en este primer vistazo a Portsmouth, una ciudad totalmente nueva que llega con nuestro proyecto «UK Rework», que será una actualización gratuita para todos los propietarios de Euro…"
+    },
+    "pt": {
+     "baslik": "Reedição no Reino Unido: Portsmouth",
+     "ozet": "Compre um fish and chips, tome cuidado com aquelas gaivotas irritantes e junte-se a nós para dar uma primeira olhada em Portsmouth, uma cidade totalmente nova que vem com nosso projeto “UK Rework”, que será uma atualização gratuita para todos os donos do Euro…"
+    },
+    "de": {
+     "baslik": "Überarbeitung für Großbritannien: Portsmouth",
+     "ozet": "Holt euch ein Fish and Chips, hütet euch vor den lästigen Möwen und begleitet uns bei einem ersten Blick auf Portsmouth, eine brandneue Stadt, die im Rahmen unseres „UK Rework“-Projekts erscheint – ein kostenloses Update für alle Besitzer von Euro…"
+    },
+    "fr": {
+     "baslik": "Réédition britannique : Portsmouth",
+     "ozet": "Prenez un fish and chips, méfiez-vous de ces mouettes agaçantes, et rejoignez-nous pour découvrir en avant-première Portsmouth, une toute nouvelle ville issue de notre projet « UK Rework », qui fera l'objet d'une mise à jour gratuite pour tous les possesseurs d'Euro…"
+    },
+    "ru": {
+     "baslik": "Переработка для Великобритании: Портсмут",
+     "ozet": "Купите себе рыбу с картошкой, остерегайтесь этих надоедливых чаек и присоединяйтесь к нам, чтобы впервые взглянуть на Портсмут — совершенно новый город, который появится в рамках нашего проекта «UK Rework» и станет бесплатным обновлением для всех владельцев Euro…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463778316",
    "tur": "oyun",
    "baslik": "Tesis Duyurusu 1.0.11: Takip ve Düzenleme",
@@ -2241,51 +2286,6 @@
     "ru": {
      "baslik": "Оперативное уведомление 1.0.9: Проверка запасов",
      "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.9 Уважаемый сотрудник отдела инвентаризации! Отдел управления объектами проверил запасы и успокоил ночную смену. Просьба принять к сведению. Зимние мероприятия в торговом центре вызывают меньше опасений…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463741748",
-   "tur": "oyun",
-   "baslik": "Xzone tarafından desteklenen yeni ürün mağazası",
-   "ozet": "Tüm Euro Truck Simulator 2 ve American Truck Simulator hayranlarına heyecan verici bir haberimiz var! Size özel bir çevrimiçi mağaza sunan dostlarımız ve iş ortaklarımız Xzone ile resmi işbirliğimizi duyurmaktan mutluluk duyuyoruz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463741748",
-   "tarih": 1797696052,
-   "kaynak": "Euro Truck Simulator 2",
-   "oyunId": 227300,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4036972/f91ad227942b5570c60c1516104ea1ea50449c3e.jpg",
-   "diller": {
-    "en": {
-     "baslik": "New Merch Store Powered by Xzone",
-     "ozet": "We have some exciting news for all Euro Truck Simulator 2 and American Truck Simulator fans! We're happy to announce our official cooperation with our friends and partners at Xzone , who are bringing you a dedicated online store…"
-    },
-    "tr": {
-     "baslik": "Xzone tarafından desteklenen yeni ürün mağazası",
-     "ozet": "Tüm Euro Truck Simulator 2 ve American Truck Simulator hayranlarına heyecan verici bir haberimiz var! Size özel bir çevrimiçi mağaza sunan dostlarımız ve iş ortaklarımız Xzone ile resmi işbirliğimizi duyurmaktan mutluluk duyuyoruz…"
-    },
-    "es": {
-     "baslik": "Nueva tienda de merchandising con tecnología de Xzone",
-     "ozet": "¡Tenemos noticias emocionantes para todos los aficionados a Euro Truck Simulator 2 y American Truck Simulator! Nos complace anunciar nuestra colaboración oficial con nuestros amigos y socios de Xzone, que os ofrecen una tienda online exclusiva…"
-    },
-    "pt": {
-     "baslik": "Nova loja de produtos oficiais com tecnologia da Xzone",
-     "ozet": "Temos novidades empolgantes para todos os fãs do Euro Truck Simulator 2 e do American Truck Simulator! Temos o prazer de anunciar nossa parceria oficial com nossos amigos e parceiros da Xzone, que estão lançando uma loja online exclusiva para vocês…"
-    },
-    "de": {
-     "baslik": "Neuer Merch-Shop, betrieben von Xzone",
-     "ozet": "Wir haben spannende Neuigkeiten für alle Fans von „Euro Truck Simulator 2“ und „American Truck Simulator“! Wir freuen uns, unsere offizielle Zusammenarbeit mit unseren Freunden und Partnern von Xzone bekannt zu geben, die euch einen eigenen Online-Shop bieten werden…"
-    },
-    "fr": {
-     "baslik": "Nouvelle boutique de produits dérivés, optimisée par Xzone",
-     "ozet": "Nous avons une excellente nouvelle pour tous les fans d’Euro Truck Simulator 2 et d’American Truck Simulator ! Nous sommes ravis d’annoncer notre collaboration officielle avec nos amis et partenaires de Xzone, qui vous proposent une boutique en ligne dédiée…"
-    },
-    "ru": {
-     "baslik": "Новый магазин сувенирной продукции на платформе Xzone",
-     "ozet": "У нас есть отличные новости для всех поклонников Euro Truck Simulator 2 и American Truck Simulator! Мы рады объявить об официальном сотрудничестве с нашими друзьями и партнерами из Xzone, которые открывают для вас специализированный интернет-магазин…"
     }
    },
    "ceviri": true

@@ -2,37 +2,15 @@
  "_aciklama": "Tahminden 1,8 kattan fazla ayrılan onaylı YouTube testleri. Günlük iş her gün baştan yazar (arac/celiski.py), elle değiştirme. Buradaki test tahmine katılmaz; YouTube işi daha güçlü modelle yeniden okur.",
  "kayitlar": [
   {
-   "video": "gN0lhokD8YA",
-   "bas": 114,
-   "oyun_id": 238090,
-   "ad": "Sniper Elite 3",
-   "gpu": "GTX 750 Ti 2GB",
-   "cpu": "Intel Core i3-6100",
-   "ayar": "orta",
-   "fps": 50.0,
-   "tahmin": 92
-  },
-  {
-   "video": "vOCwU88IP54",
-   "bas": 42,
-   "oyun_id": 393380,
-   "ad": "Squad",
-   "gpu": "RTX 4060",
-   "cpu": "AMD Ryzen 9 7950X3D",
-   "ayar": "ultra",
-   "fps": 109.0,
-   "tahmin": 60
-  },
-  {
-   "video": "ueWouAEo25A",
-   "bas": 31,
-   "oyun_id": 1326470,
-   "ad": "Sons Of The Forest",
-   "gpu": "RTX 3060 Ti",
-   "cpu": "AMD Ryzen 7 5800X3D",
-   "ayar": "ultra",
-   "fps": 111.0,
-   "tahmin": 61
+   "video": "CgnQIaZIGlg",
+   "bas": 1753,
+   "oyun_id": 2399830,
+   "ad": "ARK: Survival Ascended",
+   "gpu": "RTX 4080",
+   "cpu": "Intel Core i5-13600K",
+   "ayar": "dusuk",
+   "fps": 92.0,
+   "tahmin": 166
   }
  ]
 }
