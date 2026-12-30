@@ -15643,5 +15643,45 @@
   "pop": 7.432,
   "eklenme": "2026-12-30",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1328660,
+  "ad": "Need for Speed™ Hot Pursuit Remastered",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Racing"
+  ],
+  "cikis_tarihi": "6 Nov, 2020",
+  "yakinda": false,
+  "inceleme": 14227,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1328660/header.jpg?t=1779987591",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: WIndows 10, 64 Bit\nProcessor: (AMD) Phenom II X4 965 or equivalent (Intel) Corei3-2120 or equivalent\nMemory: 8 GB RAM\nGraphics: (AMD) Radeon HD 5870 or equivalent (Nvidia) GeForce GT 640 or equivalent\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 45 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "WIndows 10, 64 Bit",
+     "islemci": "(AMD) Phenom II X4 965 or equivalent (Intel) Corei3-2120 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "(AMD) Radeon HD 5870 or equivalent (Nvidia) GeForce GT 640 or equivalent",
+     "directx": "Version 11",
+     "depolama": "45 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: WIndows 10, 64 Bit\nProcessor: (AMD) FX-8350 or equivalent (Intel) Core i5-350K or equivalent\nMemory: 8 GB RAM\nGraphics: (AMD) Radeon R9 270x or equivalent (Nvidia) GeForce GTX 660 or Equivalent\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 45 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "WIndows 10, 64 Bit",
+     "islemci": "(AMD) FX-8350 or equivalent (Intel) Core i5-350K or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "(AMD) Radeon R9 270x or equivalent (Nvidia) GeForce GTX 660 or Equivalent",
+     "directx": "Version 11",
+     "depolama": "45 GB available space"
+    }
+   }
+  },
+  "pop": 13.857,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
  }
 ]
