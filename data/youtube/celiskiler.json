@@ -2,6 +2,17 @@
  "_aciklama": "Tahminden 1,8 kattan fazla ayrılan onaylı YouTube testleri. Günlük iş her gün baştan yazar (arac/celiski.py), elle değiştirme. Buradaki test tahmine katılmaz; YouTube işi daha güçlü modelle yeniden okur.",
  "kayitlar": [
   {
+   "video": "gN0lhokD8YA",
+   "bas": 114,
+   "oyun_id": 238090,
+   "ad": "Sniper Elite 3",
+   "gpu": "GTX 750 Ti 2GB",
+   "cpu": "Intel Core i3-6100",
+   "ayar": "orta",
+   "fps": 50.0,
+   "tahmin": 92
+  },
+  {
    "video": "vOCwU88IP54",
    "bas": 42,
    "oyun_id": 393380,

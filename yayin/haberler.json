@@ -3,6 +3,141 @@
  "tarih": "2026-12-30",
  "haberler": [
   {
+   "id": "steam-1852363463778316",
+   "tur": "oyun",
+   "baslik": "Tesis Duyurusu 1.0.11: Takip ve Düzenleme",
+   "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.11 Sayın Envanter Sorumlusu, Tesis Yönetimi, alışveriş merkezindeki envanter tarayıcısını yeniden kalibre etmiş ve binanın depo alanını iyice düzenlemiştir. Lütfen…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463778316",
+   "tarih": 1798641312,
+   "kaynak": "Playrooms",
+   "oyunId": 5037510,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
+   "diller": {
+    "en": {
+     "baslik": "Facility Notice 1.0.11: Tracking and Tidying",
+     "ozet": "From: Facility Management Subject: Maintenance work, version 1.0.11 Dear Inventory Associate, Facility Management has recalibrated the Inventory Scanner in the mall and thoroughly compacted the building's storage. Please take…"
+    },
+    "tr": {
+     "baslik": "Tesis Duyurusu 1.0.11: Takip ve Düzenleme",
+     "ozet": "Gönderen: Tesis Yönetimi Konu: Bakım çalışmaları, sürüm 1.0.11 Sayın Envanter Sorumlusu, Tesis Yönetimi, alışveriş merkezindeki envanter tarayıcısını yeniden kalibre etmiş ve binanın depo alanını iyice düzenlemiştir. Lütfen…"
+    },
+    "es": {
+     "baslik": "Aviso sobre las instalaciones 1.0.11: Seguimiento y orden",
+     "ozet": "De: Gestión de Instalaciones Asunto: Trabajos de mantenimiento, versión 1.0.11 Estimado responsable de inventario: El departamento de Gestión de Instalaciones ha recalibrado el escáner de inventario del centro comercial y ha ordenado a fondo el almacén del edificio. Por favor, haz…"
+    },
+    "pt": {
+     "baslik": "Aviso da Instituição 1.0.11: Acompanhamento e Organização",
+     "ozet": "De: Gestão de Instalações Assunto: Trabalhos de manutenção, versão 1.0.11 Prezado(a) funcionário(a) do estoque, A Gestão de Instalações recalibrou o leitor de código de barras do estoque no shopping e organizou minuciosamente o depósito do prédio. Por favor, verifique…"
+    },
+    "de": {
+     "baslik": "Ankündigung der Einrichtung 1.0.11: Nachverfolgung und Aufräumen",
+     "ozet": "Von: Facility Management Betreff: Wartungsarbeiten, Version 1.0.11 Sehr geehrte(r) Mitarbeiter(in) der Bestandsverwaltung, das Facility Management hat den Bestandsscanner im Einkaufszentrum neu kalibriert und den Lagerraum des Gebäudes gründlich aufgeräumt. Bitte beachten Sie…"
+    },
+    "fr": {
+     "baslik": "Avis relatif aux installations 1.0.11 : Suivi et rangement",
+     "ozet": "De : Service de gestion des installations Objet : Travaux d'entretien, version 1.0.11 Cher collaborateur chargé de l'inventaire, le service de gestion des installations a recalibré le scanner d'inventaire du centre commercial et a entièrement réorganisé l'espace de stockage du bâtiment. Veuillez…"
+    },
+    "ru": {
+     "baslik": "Уведомление об объекте 1.0.11: Отслеживание и наведение порядка",
+     "ozet": "От: Отдел эксплуатации зданий Тема: Работы по техническому обслуживанию, версия 1.0.11 Уважаемый сотрудник отдела инвентаризации! Отдел эксплуатации зданий провел повторную калибровку сканера инвентаризации в торговом центре и тщательно упорядочил складские помещения здания. Просим вас…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463778042",
+   "tur": "oyun",
+   "baslik": "Yılbaşı Güncellemesi | Gece Yarısı Havai Fişek Gösterisi ve Kırmızı MandelBricks’in Geri Dönüşü",
+   "ozet": "Merhaba Operatörler: 2026 yılı sona ererken, bu yılı bizimle geçirdiğiniz için sizlere teşekkür etmek istiyoruz. Yan yana mücadele ettiniz, toplulukta hikayelerinizi paylaştınız ve bize samimi geri bildirimlerde bulundunuz. Desteğiniz sayesinde bu yıl… için harika bir yıl oldu.",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463778042",
+   "tarih": 1798635648,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/4e310ccdd6752c13ddbec55726c9db6d5fd39708.jpg",
+   "diller": {
+    "en": {
+     "baslik": "New Year Update | Midnight Fireworks and the Return of Red MandelBricks",
+     "ozet": "Hello, Operators: As 2026 draws to a close, we want to thank you for spending the year with us. You fought side by side, shared your stories in the community, and gave us honest feedback. Your support made this a great year for…"
+    },
+    "tr": {
+     "baslik": "Yılbaşı Güncellemesi | Gece Yarısı Havai Fişek Gösterisi ve Kırmızı MandelBricks’in Geri Dönüşü",
+     "ozet": "Merhaba Operatörler: 2026 yılı sona ererken, bu yılı bizimle geçirdiğiniz için sizlere teşekkür etmek istiyoruz. Yan yana mücadele ettiniz, toplulukta hikayelerinizi paylaştınız ve bize samimi geri bildirimlerde bulundunuz. Desteğiniz sayesinde bu yıl… için harika bir yıl oldu."
+    },
+    "es": {
+     "baslik": "Actualización de Año Nuevo | Fuegos artificiales de medianoche y el regreso de los MandelBricks rojos",
+     "ozet": "Hola, operadores: Ahora que el año 2026 llega a su fin, queremos daros las gracias por haber pasado este año con nosotros. Habéis luchado codo con codo, habéis compartido vuestras historias en la comunidad y nos habéis dado vuestra opinión sincera. Vuestro apoyo ha hecho que este haya sido un año fantástico para…"
+    },
+    "pt": {
+     "baslik": "Atualização de Ano Novo | Fogos de artifício à meia-noite e o retorno dos MandelBricks vermelhos",
+     "ozet": "Olá, Operadores: À medida que 2026 chega ao fim, gostaríamos de agradecer a vocês por terem passado este ano conosco. Vocês lutaram lado a lado, compartilharam suas histórias na comunidade e nos deram feedback sincero. O apoio de vocês fez deste um ótimo ano para…"
+    },
+    "de": {
+     "baslik": "Neujahrs-Update | Mitternachtsfeuerwerk und die Rückkehr der roten MandelBricks",
+     "ozet": "Hallo, Operatoren: Da sich das Jahr 2026 nun dem Ende zuneigt, möchten wir uns bei euch dafür bedanken, dass ihr das Jahr mit uns verbracht habt. Ihr habt Seite an Seite gekämpft, eure Geschichten in der Community geteilt und uns ehrliches Feedback gegeben. Eure Unterstützung hat dieses Jahr zu einem großartigen Jahr für … gemacht."
+    },
+    "fr": {
+     "baslik": "Actualités du Nouvel An | Feux d'artifice de minuit et retour des MandelBricks rouges",
+     "ozet": "Bonjour à tous les opérateurs : Alors que l'année 2026 touche à sa fin, nous tenons à vous remercier de nous avoir accompagnés tout au long de cette année. Vous vous êtes battus à nos côtés, vous avez partagé vos expériences au sein de la communauté et vous nous avez fait part de vos commentaires sincères. Grâce à votre soutien, cette année a été formidable pour…"
+    },
+    "ru": {
+     "baslik": "Новогоднее обновление | Полуночный фейерверк и возвращение красных «МандельБриков»",
+     "ozet": "Здравствуйте, операторы! Поскольку 2026 год подходит к концу, мы хотим поблагодарить вас за то, что вы провели этот год вместе с нами. Вы сражались бок о бок, делились своими историями в сообществе и оставляли нам честные отзывы. Благодаря вашей поддержке этот год стал замечательным для…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463777776",
+   "tur": "oyun",
+   "baslik": "Şenlikli bir yükleme ekranı edinin!",
+   "ozet": "Yeni Yıl kapıda ve Noel Baba son bir uçuş için hazırlanıyor! Kızağı titiz denetimlerden geçti ve son hediyeler de sağlam bir şekilde bağlandı. Bu yıl yapacağı son bir durak kaldı: sizin…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463777776",
+   "tarih": 1798629881,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/ae0b755352c9c31144537588f8a2153a6cba4e28.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Get a Festive Loading Screen!",
+     "ozet": "The New Year is just around the corner, and Santa’s getting ready for one last flight! His sleigh has passed rigorous inspections, and the last bunch of presents are securely strapped in. He has one more stop left this year, your…"
+    },
+    "tr": {
+     "baslik": "Şenlikli bir yükleme ekranı edinin!",
+     "ozet": "Yeni Yıl kapıda ve Noel Baba son bir uçuş için hazırlanıyor! Kızağı titiz denetimlerden geçti ve son hediyeler de sağlam bir şekilde bağlandı. Bu yıl yapacağı son bir durak kaldı: sizin…"
+    },
+    "es": {
+     "baslik": "¡Consigue una pantalla de carga festiva!",
+     "ozet": "¡El Año Nuevo está a la vuelta de la esquina y Papá Noel se está preparando para su último vuelo! Su trineo ha superado rigurosas inspecciones y los últimos regalos ya están bien sujetos. Solo le queda una parada más este año: la tuya…"
+    },
+    "pt": {
+     "baslik": "Tenha uma tela de carregamento festiva!",
+     "ozet": "O Ano Novo está chegando, e o Papai Noel está se preparando para seu último voo! Seu trenó passou por rigorosas inspeções, e os últimos presentes já estão bem presos. Ele tem mais uma parada para fazer este ano: a sua…"
+    },
+    "de": {
+     "baslik": "Hol dir einen festlichen Ladebildschirm!",
+     "ozet": "Das neue Jahr steht vor der Tür, und der Weihnachtsmann bereitet sich auf seinen letzten Flug vor! Sein Schlitten hat strenge Kontrollen bestanden, und die letzten Geschenke sind sicher festgezurrt. Er hat dieses Jahr noch einen Stopp vor sich, nämlich bei euch…"
+    },
+    "fr": {
+     "baslik": "Profitez d'un écran de chargement festif !",
+     "ozet": "La nouvelle année approche à grands pas, et le Père Noël se prépare pour son dernier vol ! Son traîneau a passé avec succès des contrôles rigoureux, et les derniers paquets de cadeaux sont solidement arrimés. Il lui reste encore un arrêt à faire cette année, chez vous…"
+    },
+    "ru": {
+     "baslik": "Получите праздничный экран загрузки!",
+     "ozet": "Новый год уже не за горами, и Санта готовится к последнему полёту! Его сани прошли тщательную проверку, а последние подарки надёжно закреплены. В этом году у него осталась ещё одна остановка — у вас…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463776712",
    "tur": "oyun",
    "baslik": "V1.5.1 Güncelleme Notları",
@@ -91,6 +226,49 @@
     }
    },
    "ceviri": true
+  },
+  {
+   "id": "duyuru-surum-0-12-2",
+   "tur": "duyuru",
+   "baslik": "0.12.2 yayında: Ayara göre FPS ve ölçümlü oyunlar",
+   "ozet": "Düşükten Ultra'ya FPS farkı artık işlemcinin sınırladığı oyunlarda da görünüyor. Gerçek FPS testi olan oyunları tek filtrede görebilirsin. Hafif oyunlar zayıf bilgisayarlarda haksız yere \"Kaldırmaz\" çıkmıyor.",
+   "url": "",
+   "tarih": 1798588800,
+   "kaynak": "Kaldırır Mı?",
+   "dil": "tr",
+   "orijinal": "tr",
+   "diller": {
+    "tr": {
+     "baslik": "0.12.2 yayında: Ayara göre FPS ve ölçümlü oyunlar",
+     "ozet": "Düşükten Ultra'ya FPS farkı artık işlemcinin sınırladığı oyunlarda da görünüyor. Gerçek FPS testi olan oyunları tek filtrede görebilirsin. Hafif oyunlar zayıf bilgisayarlarda haksız yere \"Kaldırmaz\" çıkmıyor."
+    },
+    "en": {
+     "baslik": "0.12.2 is out: FPS for every setting and measured games",
+     "ozet": "The FPS difference from Low to Ultra now shows in games limited by the CPU too. You can see the games with real FPS tests in one filter. Light games no longer show \"Can't run\" by mistake on weaker PCs."
+    },
+    "es": {
+     "baslik": "0.12.2 ya está aquí: FPS según el ajuste y juegos con mediciones",
+     "ozet": "La diferencia de FPS entre Bajo y Ultra ahora también se ve en los juegos limitados por el procesador. Puedes ver en un solo filtro los juegos con pruebas de FPS reales. Los juegos ligeros ya no muestran por error \"No funciona\" en ordenadores modestos."
+    },
+    "pt": {
+     "baslik": "0.12.2 chegou: FPS por configuração e jogos com medições",
+     "ozet": "A diferença de FPS entre Baixo e Ultra agora também aparece nos jogos limitados pelo processador. Você pode ver em um só filtro os jogos com testes reais de FPS. Jogos leves não mostram mais \"Não roda\" por engano em computadores mais fracos."
+    },
+    "de": {
+     "baslik": "0.12.2 ist da: FPS je Einstellung und Spiele mit Messungen",
+     "ozet": "Der FPS-Unterschied von Niedrig bis Ultra ist jetzt auch in Spielen sichtbar, die der Prozessor begrenzt. Spiele mit echten FPS-Tests findest du in einem Filter. Genügsame Spiele zeigen auf schwächeren PCs nicht mehr zu Unrecht „Läuft nicht“."
+    },
+    "fr": {
+     "baslik": "0.12.2 est disponible : FPS selon le réglage et jeux avec mesures",
+     "ozet": "L'écart de FPS entre Bas et Ultra se voit maintenant aussi dans les jeux limités par le processeur. Tu peux voir dans un seul filtre les jeux avec de vrais tests de FPS. Les jeux légers n'affichent plus « Ne tourne pas » à tort sur les PC modestes."
+    },
+    "ru": {
+     "baslik": "0.12.2 уже вышла: FPS для каждой настройки и игры с замерами",
+     "ozet": "Разница в FPS между «Низкими» и «Ультра» теперь видна и в играх, где всё упирается в процессор. Игры с реальными тестами FPS можно посмотреть в одном фильтре. Лёгкие игры больше не получают на слабых ПК ошибочное «Не потянет»."
+    }
+   },
+   "detay": true,
+   "kapak": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-2/kapak.webp"
   },
   {
    "id": "steam-1852363463775142",
@@ -403,51 +581,6 @@
     "ru": {
      "baslik": "Версия 1.5.0 — «Упражнения по радиосвязи» и «Школьные ворота»! Две новые карты, скидка 35 % в течение ограниченного времени",
      "ozet": "Привет, учителя и ученики! «Радиоупражнения» и «Школьные ворота» уже здесь! Чтобы опробовать эти два совершенно новых игровых режима, запрыгните в лифт, найдите значки «упражнения» и «школьных ворот» в нижнем ряду и выбирайте на свой вкус! А вот…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463764738",
-   "tur": "oyun",
-   "baslik": "Ekran Görüntüsü Yarışması – Cepheden!",
-   "ozet": "256. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçtiğimiz hafta gönderdiğiniz tüm harika ekran görüntülerini görmekten büyük keyif aldık! Bu haftaki ekran görüntüsü yarışması, seçtiğiniz herhangi bir araca açıktır. Pek çok etkinlik var ki…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463764738",
-   "tarih": 1798267226,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/d66fbf64694823ff8108572f51a5f97fb097c0db.png",
-   "diller": {
-    "en": {
-     "baslik": "Screenshot Competition – From the Frontlines!",
-     "ozet": "Welcome to the 256th War Thunder Steam Screenshot Competition! We loved seeing all of your great screenshots this past week! This week's screenshot competition is open to any vehicle of your choice. There are many events that…"
-    },
-    "tr": {
-     "baslik": "Ekran Görüntüsü Yarışması – Cepheden!",
-     "ozet": "256. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçtiğimiz hafta gönderdiğiniz tüm harika ekran görüntülerini görmekten büyük keyif aldık! Bu haftaki ekran görüntüsü yarışması, seçtiğiniz herhangi bir araca açıktır. Pek çok etkinlik var ki…"
-    },
-    "es": {
-     "baslik": "Concurso de capturas de pantalla: ¡Desde el frente!",
-     "ozet": "¡Bienvenidos al 256.º Concurso de capturas de pantalla de War Thunder en Steam! ¡Nos ha encantado ver todas vuestras fantásticas capturas de pantalla de la semana pasada! El concurso de capturas de pantalla de esta semana está abierto a cualquier vehículo que elijáis. Hay muchos eventos que…"
-    },
-    "pt": {
-     "baslik": "Concurso de Capturas de Tela – Direto da linha de frente!",
-     "ozet": "Bem-vindos ao 256º Concurso de Capturas de Tela do War Thunder no Steam! Adoramos ver todas as suas incríveis capturas de tela na semana passada! O concurso de capturas de tela desta semana está aberto a qualquer veículo de sua escolha. Há muitos eventos que…"
-    },
-    "de": {
-     "baslik": "Screenshot-Wettbewerb – Direkt von der Front!",
-     "ozet": "Willkommen zum 256. War Thunder-Steam-Screenshot-Wettbewerb! Wir haben uns sehr über all eure tollen Screenshots in der vergangenen Woche gefreut! Der Screenshot-Wettbewerb dieser Woche steht allen Fahrzeugen eurer Wahl offen. Es gibt viele Events, die…"
-    },
-    "fr": {
-     "baslik": "Concours de captures d'écran – En direct du front !",
-     "ozet": "Bienvenue au 256e concours de captures d'écran War Thunder sur Steam ! Nous avons adoré découvrir toutes vos superbes captures d'écran cette semaine ! Le concours de cette semaine est ouvert à tous les véhicules de votre choix. Il y a de nombreux événements qui…"
-    },
-    "ru": {
-     "baslik": "Конкурс скриншотов — с передовой!",
-     "ozet": "Добро пожаловать на 256-й конкурс скриншотов War Thunder в Steam! Нам было очень приятно посмотреть все ваши замечательные скриншоты за прошедшую неделю! В конкурсе скриншотов на этой неделе можно участвовать с любой техникой на ваш выбор. Есть много событий, которые…"
     }
    },
    "ceviri": true
@@ -1076,51 +1209,6 @@
     "ru": {
      "baslik": "Рождественское обновление уже здесь!",
      "ozet": "На станции наступил праздничный сезон! Мы подготовили небольшое обновление с праздничными украшениями, функцией автосохранения и целым рядом улучшений и исправлений. Кроме того, доктор Джексон наконец-то заметил, что вы продавали ему его же акции по его собственной…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463755065",
-   "tur": "oyun",
-   "baslik": "Yılbaşı Havai Fişek Hazırlıkları Devam Ediyor, Ahsarah Essence Cilt Çekilişi Canlı Yayında!",
-   "ozet": "Merhaba, Operatörler: 24 Aralık’ta, hizmet kesintisi olmadan bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463755065",
-   "tarih": 1798027230,
-   "kaynak": "Delta Force",
-   "oyunId": 2507950,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/f714d2b2cc87f0bc94f8ce4c988d783a6176a23e.png",
-   "diller": {
-    "en": {
-     "baslik": "New Year's Fireworks Prep Underway, Ahsarah Essence Skin Draw Live!",
-     "ozet": "Hello, Operators: We'll be rolling out an update on 12/24 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the…"
-    },
-    "tr": {
-     "baslik": "Yılbaşı Havai Fişek Hazırlıkları Devam Ediyor, Ahsarah Essence Cilt Çekilişi Canlı Yayında!",
-     "ozet": "Merhaba, Operatörler: 24 Aralık’ta, hizmet kesintisi olmadan bir güncelleme yayınlayacağız. Güncelleme sırasında oyun deneyimi ve eşleştirme sistemi etkilenmeyecektir. Güncellemeden sonra herhangi bir sorunla karşılaşırsanız, lütfen oyunu yeniden başlatarak…"
-    },
-    "es": {
-     "baslik": "¡Ya están en marcha los preparativos para los fuegos artificiales de Año Nuevo y el sorteo en directo de Ahsarah Essence Skin!",
-     "ozet": "Hola, operadores: El 24 de diciembre lanzaremos una actualización sin tiempo de inactividad. La jugabilidad y el emparejamiento no se verán afectados durante la actualización. Si experimentáis algún problema tras la actualización, reiniciad el juego para completar el…"
-    },
-    "pt": {
-     "baslik": "Preparações para os fogos de artifício de Ano Novo já estão em andamento; sorteio ao vivo da Ahsarah Essence Skin!",
-     "ozet": "Olá, jogadores: Estaremos lançando uma atualização no dia 24/12, sem tempo de inatividade. A jogabilidade e o emparelhamento não serão afetados durante a atualização. Se você encontrar algum problema após a atualização, reinicie o jogo para concluir o…"
-    },
-    "de": {
-     "baslik": "Vorbereitungen für das Silvesterfeuerwerk laufen, „Ahsarah Essence Skin“-Verlosung live!",
-     "ozet": "Hallo, Spieler: Am 24.12. werden wir ein Update ohne Ausfallzeiten veröffentlichen. Das Gameplay und das Matchmaking werden während des Updates nicht beeinträchtigt. Sollten nach dem Update Probleme auftreten, starten Sie das Spiel bitte neu, um den Vorgang abzuschließen…"
-    },
-    "fr": {
-     "baslik": "Les préparatifs pour le feu d'artifice du Nouvel An battent leur plein, tirage au sort en direct « Ahsarah Essence Skin » !",
-     "ozet": "Bonjour à tous les opérateurs : nous allons déployer une mise à jour le 24 décembre, sans interruption de service. Le gameplay et le matchmaking ne seront pas affectés pendant la mise à jour. Si vous rencontrez des problèmes après la mise à jour, veuillez redémarrer le jeu pour terminer la…"
-    },
-    "ru": {
-     "baslik": "Идут приготовления к новогодним фейерверкам, прямая трансляция розыгрыша призов от Ahsarah Essence Skin!",
-     "ozet": "Здравствуйте, игроки! 24 декабря мы проведем обновление без остановки серверов. Обновление не повлияет на игровой процесс и подбор игроков. Если после обновления у вас возникнут какие-либо проблемы, пожалуйста, перезапустите игру, чтобы завершить…"
     }
    },
    "ceviri": true
@@ -2153,51 +2241,6 @@
     "ru": {
      "baslik": "Оперативное уведомление 1.0.9: Проверка запасов",
      "ozet": "От: Отдел управления объектами Тема: Работы по техническому обслуживанию, версия 1.0.9 Уважаемый сотрудник отдела инвентаризации! Отдел управления объектами проверил запасы и успокоил ночную смену. Просьба принять к сведению. Зимние мероприятия в торговом центре вызывают меньше опасений…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463742108",
-   "tur": "oyun",
-   "baslik": "1.0.9 Yaması hazır, ancak bunu yayına alamıyoruz",
-   "ozet": "Merhaba millet, Perşembe gününden beri yayınlanmaya hazır başka bir güncellememiz var, ancak ne yazık ki şu anda bunu sizlere sunamıyoruz. Neler oluyor? Bir sürümü yayına almak için Steam bize bir onay kodu gönderir. Bu kod bize ulaşmıyor…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463742108",
-   "tarih": 1797704960,
-   "kaynak": "Playrooms",
-   "oyunId": 5037510,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5037510/aa50da281292d0776241c58beef540614f4f6191/header.jpg?t=1794567340",
-   "diller": {
-    "en": {
-     "baslik": "Patch 1.0.9 is ready, but we can't set it live",
-     "ozet": "Hey everyone, since Thursday we have had another patch ready to go, but unfortunately we can't release it to you right now. What's going on? To set a build live, Steam sends us a confirmation code. That code simply isn't reaching…"
-    },
-    "tr": {
-     "baslik": "1.0.9 Yaması hazır, ancak bunu yayına alamıyoruz",
-     "ozet": "Merhaba millet, Perşembe gününden beri yayınlanmaya hazır başka bir güncellememiz var, ancak ne yazık ki şu anda bunu sizlere sunamıyoruz. Neler oluyor? Bir sürümü yayına almak için Steam bize bir onay kodu gönderir. Bu kod bize ulaşmıyor…"
-    },
-    "es": {
-     "baslik": "El parche 1.0.9 ya está listo, pero no podemos ponerlo en producción",
-     "ozet": "Hola a todos, desde el jueves tenemos lista otra actualización, pero, por desgracia, de momento no podemos publicarla. ¿Qué está pasando? Para publicar una versión, Steam nos envía un código de confirmación. Ese código simplemente no nos llega…"
-    },
-    "pt": {
-     "baslik": "A atualização 1.0.9 está pronta, mas não podemos colocá-la no ar",
-     "ozet": "Olá a todos, desde quinta-feira já temos outra atualização pronta, mas, infelizmente, não podemos lançá-la para vocês neste momento. O que está acontecendo? Para colocar uma versão no ar, o Steam nos envia um código de confirmação. Esse código simplesmente não está chegando…"
-    },
-    "de": {
-     "baslik": "Patch 1.0.9 ist fertig, aber wir können ihn noch nicht live schalten",
-     "ozet": "Hallo zusammen, seit Donnerstag haben wir bereits einen weiteren Patch fertig, aber leider können wir ihn euch im Moment noch nicht zur Verfügung stellen. Was ist los? Um einen Build live zu schalten, sendet uns Steam einen Bestätigungscode. Dieser Code kommt einfach nicht an…"
-    },
-    "fr": {
-     "baslik": "La mise à jour 1.0.9 est prête, mais nous ne pouvons pas la mettre en ligne",
-     "ozet": "Salut à tous, depuis jeudi, nous avons une nouvelle mise à jour prête à être déployée, mais malheureusement, nous ne pouvons pas encore vous la proposer. Que se passe-t-il ? Pour mettre une version en ligne, Steam nous envoie un code de confirmation. Or, ce code ne nous parvient tout simplement pas…"
-    },
-    "ru": {
-     "baslik": "Патч 1.0.9 готов, но мы не можем запустить его в производственной среде",
-     "ozet": "Привет всем! С четверга у нас уже готов очередной патч, но, к сожалению, мы пока не можем его выпустить. В чём дело? Чтобы запустить сборку в эксплуатацию, Steam отправляет нам код подтверждения. Но этот код просто не доходит…"
     }
    },
    "ceviri": true
