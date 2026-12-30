@@ -36,6 +36,19 @@ class Uret(unittest.TestCase):
         for ad in ("fps", "arama_bul", "arama_iste", "yilbasi"):
             self.assertEqual([p["dil"] for p in plan if p["ad"] == ad], list(U.DILLER))
 
+    def test_plan_sade_temada_gun_oyun_ve_bilgisayar(self):
+        ayar = U.ayar_oku("0.12.2")
+        plan = U.cekim_plani(ayar, ["kapak", "fps", "olcumlu", "hafif"])
+        self.assertEqual({p["tarih"] for p in plan}, {"2027-01-05T12:00:00"})           # yılbaşı dönemi bitti: kar yok
+        self.assertNotIn("kapak_atki", [p["ad"] for p in plan])
+        for g in ayar["gorseller"]:
+            bu = [p for p in plan if p["ad"] == g["ad"]]
+            self.assertEqual([p["dil"] for p in bu], list(U.DILLER))
+            self.assertTrue(all((p.get("oyun"), p.get("pc")) == (g.get("oyun"), g.get("pc")) for p in bu))
+        self.assertTrue(plan[0]["kaydir"])                                              # telefonda FPS kartı görünsün
+        self.assertTrue(all("tarih" not in p for p in U.cekim_plani(U.ayar_oku("0.12.1"), ["kapak", "fps"])
+                            if p["ad"] != "kapak_atki"))
+
     def test_push_edilmis_gorsel_degisirse_yeni_ad(self):
         self.assertEqual(U.dosya_adi(self.d, "kapak", b"a", lambda y: True), "kapak.webp")
         (self.d / "kapak.webp").write_bytes(b"a")

@@ -1,8 +1,18 @@
 {
- "aciklama": "Sürüm haberi görsellerinin ayarları (arac/haber_gorseli/uret.py). Sürüm burada yoksa 'varsayilan' ile yalnız kapak çizilir. renkler: iki vurgu rengi (sağ üst, sol alt). simgeler: uret.py'deki SIMGELER'den 2-3 tane. telefon / arka: uygulama reposundaki tool/ekran_goruntuleri.dart'ın ekran adları; 'kose' arka kartta görünen yerin sol üstü ([x, y] ya da 'fpsBasligi' gibi bir kutu). tema: sade | yilbasi. gorseller: metin içi görseller; ad dosya adıdır, sablon: fps | arama | ekran.",
+ "aciklama": "Sürüm haberi görsellerinin ayarları (arac/haber_gorseli/uret.py). Sürüm burada yoksa 'varsayilan' ile yalnız kapak çizilir. renkler: iki vurgu rengi (sağ üst, sol alt). simgeler: uret.py'deki SIMGELER'den 2-3 tane. telefon / arka: uygulama reposundaki tool/ekran_goruntuleri.dart'ın ekran adları; 'kose' arka kartta görünen yerin sol üstü ([x, y] ya da 'fpsBasligi' gibi bir kutu), 'boy' kartın yüksekliği (satır ortasından kesilmesin). tema: sade | yilbasi. gorseller: metin içi görseller; ad dosya adıdır, sablon: fps | karar | liste | arama | ekran. fps ve karar: \"oyun\" (numarası) ve \"pc\" verilebilir; telefon da böyle bir nesne olabilir. tema sade iken tarih: bütün ekranların çekildiği gün.",
  "varsayilan": {
   "tema": "sade", "renkler": ["#1f7a48", "#123f6b"], "simgeler": ["fps", "oyun", "ara"],
   "telefon": "cyberpunk_2077", "arka": {"ekran": "oyunlar", "kose": [0, 188]}, "gorseller": []
+ },
+ "0.12.2": {
+  "tema": "sade", "renkler": ["#7c3aed", "#0e7490"], "simgeler": ["fps", "filtre", "oyun"], "tarih": "2027-01-05T12:00:00",
+  "telefon": {"oyun": 1172470, "pc": {"gpu": "RTX 4070", "cpu": "AMD Ryzen 5 5600", "ram": 16}},
+  "arka": {"ekran": "olcumlu_oyunlar", "kose": [12, 130], "boy": 368},
+  "gorseller": [
+   {"ad": "fps", "sablon": "fps", "renk": "#5b2bb0", "oyun": 1172470, "pc": {"gpu": "RTX 4070", "cpu": "AMD Ryzen 5 5600", "ram": 16}},
+   {"ad": "olcumlu", "sablon": "liste", "renk": "#0e6377"},
+   {"ad": "hafif", "sablon": "karar", "renk": "#7a4b12", "oyun": 646570, "pc": {"gpu": "UHD 620", "cpu": "Intel Core i5-8250U", "ram": 8, "laptop": true}}
+  ]
  },
  "0.12.1": {
   "tema": "yilbasi", "renkler": ["#244c93", "#1c6b3d"], "simgeler": ["kar", "fps", "ara"],

@@ -121,11 +121,24 @@ def cekim_plani(ayar, adlar):
     """İstenen görseller için çekilecek ekranlar. Kapak tek adres olduğu için yalnız Türkçe."""
     plan = []
 
-    def ekle(ad, ekran, dil, en, boy, keskinlik, tarih=None):
+    # Sade temada "tarih" bütün ekranların günüdür (yılbaşı dönemi dışında kar ve geri sayım çıkmaz)
+    gun = ayar.get("tarih") if ayar["tema"] == "sade" else None
+
+    def ekle(ad, ekran, dil, en, boy, keskinlik, tarih=None, **ek):
+        tarih = tarih or gun
         plan.append({"ad": ad, "ekran": ekran, "dil": dil, "en": en, "boy": boy, "keskinlik": keskinlik,
-                     **({"tarih": tarih} if tarih else {})})
+                     **({"tarih": tarih} if tarih else {}), **ek})
+
+    def oyun(g):
+        """Oyun sayfası: {"oyun": numara, "pc": {...}} verildiyse o oyun ve bilgisayar."""
+        return ("oyun", {a: g[a] for a in ("oyun", "pc") if a in g}) if "oyun" in g else ("cyberpunk_2077", {})
     if "kapak" in adlar:
-        ekle("kapak_telefon", ayar["telefon"], "tr", 390, 844, 3)
+        tel = ayar["telefon"]           # ekran adı ya da {"oyun": numara, "pc": {...}}: karar cümlesi ve FPS kartı
+        if isinstance(tel, dict):
+            ekran, ek = oyun(tel)
+            ekle("kapak_telefon", ekran, "tr", 390, 844, 3, **ek, kaydir=True)
+        else:
+            ekle("kapak_telefon", tel, "tr", 390, 844, 3)
         ekle("kapak_arka", ayar["arka"]["ekran"], "tr", 390, 844, 3)
         if ayar["tema"] == "yilbasi":
             ekle("kapak_atki", "atki", "tr", 1060, 140, 3, ayar["tarih"])
@@ -133,8 +146,11 @@ def cekim_plani(ayar, adlar):
         if g["ad"] not in adlar:
             continue
         for dil in DILLER:
-            if g["sablon"] == "fps":
-                ekle(g["ad"], "cyberpunk_2077", dil, 340, 1000, 4)
+            if g["sablon"] in ("fps", "karar"):
+                ekran, ek = oyun(g)
+                ekle(g["ad"], ekran, dil, 340 if g["sablon"] == "fps" else 390, 1000, 4, **ek)
+            elif g["sablon"] == "liste":
+                ekle(g["ad"], "olcumlu_oyunlar", dil, 380, 900, 4)
             elif g["sablon"] == "arama":
                 ekle(g["ad"] + "_bul", "parca_arama", dil, 280, 640, 3)
                 ekle(g["ad"] + "_iste", "parca_iste", dil, 280, 640, 3)
@@ -201,6 +217,7 @@ def kapak(surum, ayar, klasor, uygulama):
     x, y = [v / k - 16 for v in arka.kutular[kose][:2]] if isinstance(kose, str) else kose
     yb = ayar["tema"] == "yilbasi"
     dy = 0 if yb else -34
+    tel_ust = 172 if yb else 84      # sade temada üstte atkı ve kar yok: telefonun daha çoğu görünür
     v1, v2 = ayar["renkler"]
     ikon = (uygulama / "ikon_e2/ikon_yuvarlak_1024.png").as_uri()
     en_yazi = 182 if len(surum) <= 6 else 150      # 0.12.10 da sola sığsın
@@ -218,8 +235,8 @@ body{{background:radial-gradient(860px 600px at 84% 22%,{v1} 0,{v1}66 34%,transp
 .v{{font-size:{en_yazi}px;font-weight:600;letter-spacing:-8px;line-height:1;margin:26px 0 34px -7px;background:linear-gradient(180deg,#fff 30%,#c9ced8);-webkit-background-clip:text;color:transparent;padding-right:14px}}
 .c{{display:flex;gap:14px}}.c span{{width:80px;height:80px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff24;display:grid;place-items:center}}
 .c svg{{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}}
-.tw{{position:absolute;right:110px;top:{172 + dy * 1.6:.0f}px;width:356px;height:770px;transform:rotate(7deg)}}
-.kw{{position:absolute;right:394px;top:{236 + dy}px;width:372px;height:352px;transform:rotate(-6deg)}}
+.tw{{position:absolute;right:110px;top:{tel_ust}px;width:356px;height:770px;transform:rotate(7deg)}}
+.kw{{position:absolute;right:394px;top:{236 + dy}px;width:372px;height:{ayar['arka'].get('boy', 352)}px;transform:rotate(-6deg)}}
 .tw svg,.kw svg{{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 5px 5px #0008)}}
 .tel{{position:absolute;inset:0;border-radius:54px;background:linear-gradient(135deg,#5a5d66,#1d1e22 30%,#3b3d44);padding:9px;box-shadow:0 50px 100px #000d,0 0 0 1px #0008}}
 .tel div{{width:100%;height:100%;border-radius:46px;background:#09090A url({tel.yol.as_uri()}) 0 6px/100% auto no-repeat}}
@@ -235,17 +252,62 @@ def _zemin(renk, yer):
             "#tuval{display:flex;align-items:center;justify-content:center}")
 
 
+def _oyun_solu(c, g):
+    """Solda kapak, oyun adı, (ayarda verildiyse) bilgisayar ve karar cümlesindeki ayarın FPS'i."""
+    pc = f"<i>{html.escape(c.yazilar['pc'])}</i>" if g.get("pc") else ""
+    return (f"""<div class="a sig">{c.parca(*c.kutular['kapak'], 180, 'k')}<b>{html.escape(c.yazilar['oyun'])}</b>{pc}"""
+            f"""<span style="color:{c.yazilar['renk']}">{html.escape(c.yazilar['fps'])}</span></div>""")
+
+
+SOL = """.k{border-radius:27px;box-shadow:0 21px 45px #0009}
+.a{width:400px}.a b{display:block;font-size:50px;font-weight:600;margin:30px 0 8px;letter-spacing:-.9px;white-space:nowrap}
+.a i{display:block;font-style:normal;font-size:28px;color:#A1A1AA;margin:0 0 14px;white-space:nowrap}
+.a span{display:block;font-size:69px;font-weight:600;letter-spacing:-2px;white-space:nowrap}"""
+
+
 def fps(g, dil, klasor):
     """Solda oyun ve FPS'i, sağda ayarlara göre FPS satırları (oyun sayfasından kesilir)."""
     c = Cekim(klasor, dil, g["ad"])
     bx, by, bs, ba = c.kutular["fpsBasligi"]
     sx, sy, ss, sa = c.kutular["fpsSatirlari"]
-    return f"""<style>{_zemin(g['renk'], '82% 24%')}#tuval{{gap:64px}}.k{{border-radius:27px;box-shadow:0 21px 45px #0009}}
-.a{{width:400px}}.a b{{display:block;font-size:50px;font-weight:600;margin:30px 0 8px;letter-spacing:-.9px;white-space:nowrap}}
-.a span{{color:#4ADE80;font-size:69px;font-weight:600;letter-spacing:-2px;white-space:nowrap}}
+    return f"""<style>{_zemin(g['renk'], '82% 24%')}#tuval{{gap:64px}}{SOL}
 .b{{background:{KART};border-radius:39px;box-shadow:0 0 0 1.5px #ffffff26,0 45px 90px #000a;padding:36px 30px 30px}}.b img+img{{margin-top:20px}}</style>
-<div class="a sig">{c.parca(*c.kutular['kapak'], 180, 'k')}<b>{html.escape(c.yazilar['oyun'])}</b><span>{html.escape(c.yazilar['fps'])}</span></div>
+{_oyun_solu(c, g)}
 <div class="b">{c.parca(bx, by, bs, ba, 742)}{c.parca(sx, sy, ss, sa, 742)}</div>""", 705
+
+
+def karar(g, dil, klasor):
+    """Solda oyun, bilgisayar ve FPS'i, sağda sayfadaki karar cümlesi ve ayar çubuğu."""
+    c = Cekim(klasor, dil, g["ad"])
+    k = c.keskinlik
+    kx, ky, ks, ka = c.kutular["karar"]
+    _, ay, _, aa = c.kutular["ayarAdlari"]
+    sag = max(ks, c.en - 20 * k)
+    return f"""<style>{_zemin(g['renk'], '82% 24%')}#tuval{{gap:64px}}{SOL}
+.b{{background:#09090A;border-radius:39px;box-shadow:0 0 0 1.5px #ffffff26,0 45px 90px #000a;padding:44px 36px 40px}}.b img+img{{margin-top:44px}}</style>
+{_oyun_solu(c, g)}
+<div class="b">{c.parca(kx, ky, sag, ka, 740)}{c.parca(kx, ay - 14 * k, sag, aa + 2 * k, 740)}</div>""", 705
+
+
+def liste(g, dil, klasor):
+    """Solda filtrenin adı ve oyun sayısı, sağda listenin ilk satırları (Oyunlar sayfasından kesilir)."""
+    c = Cekim(klasor, dil, g["ad"])
+    k = c.keskinlik
+    _, sy, _, sa = c.kutular["olcumSiralama"]
+    parcalar = [(sy, sa)]
+    for i in range(g.get("satir", 5)):
+        _, y0, _, y1 = c.kutular[f"satir{i}"]
+        parcalar.append((y0, y1))
+    ic = "".join(c.parca(8 * k, y0, c.en - 8 * k, y1, 800) for y0, y1 in parcalar)
+    boy = sum(round((y1 - y0) * 800 / (c.en - 16 * k)) for y0, y1 in parcalar) + 44
+    return f"""<style>{_zemin(g['renk'], '82% 24%')}#tuval{{gap:52px}}
+.a{{width:400px}}.a div{{width:112px;height:112px;border-radius:33px;background:#ffffff12;border:1.5px solid #ffffff24;display:grid;place-items:center}}
+.a svg{{width:58px;height:58px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round}}
+.a b{{display:block;font-size:54px;line-height:1.15;font-weight:600;margin:34px 0 14px;letter-spacing:-1px}}
+.a span{{color:#4ADE80;font-size:46px;font-weight:600;letter-spacing:-1px;white-space:nowrap}}
+.b{{background:#09090A;border-radius:39px;overflow:hidden;box-shadow:0 0 0 1.5px #ffffff26,0 45px 90px #000a;padding:22px 0;width:800px;height:{boy}px}}</style>
+<div class="a sig"><div><svg viewBox="0 0 24 24">{SIMGELER['filtre']}</svg></div><b>{html.escape(c.yazilar['filtre'])}</b><span>{html.escape(c.yazilar['sayi'])}</span></div>
+<div class="b">{ic}</div>""", boy + 100
 
 
 def arama(g, dil, klasor):
@@ -271,7 +333,7 @@ def ekran(g, dil, klasor):
     return c.parca(0, 0, c.en, alt, EN), round(alt * EN / c.en)
 
 
-SABLONLAR = {"fps": fps, "arama": arama, "ekran": ekran}
+SABLONLAR = {"fps": fps, "karar": karar, "liste": liste, "arama": arama, "ekran": ekran}
 
 
 # ---------------------------------------------------------------- çizim
