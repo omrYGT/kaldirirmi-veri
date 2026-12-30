@@ -14948,5 +14948,196 @@
   "pop": 12.792,
   "eklenme": "2026-12-29",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2085660,
+  "ad": "Devices Tycoon",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "16 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 607,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2085660/cfbec389b36849ce4a04b5f19e4a88ca68c73d16/header.jpg?t=1792166456",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows® 7 Home 32 Bit\nProcessor: 2.0 GHz Single Core\nMemory: 2 GB RAM\nGraphics: Hardware Accelerated Graphics with dedicated memory\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7 Home 32 Bit",
+     "islemci": "2.0 GHz Single Core",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Hardware Accelerated Graphics with dedicated memory",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows® 7 Home 64 Bit\nProcessor: Intel® Core™ 2 Duo 3.0 Ghz\nMemory: 4 GB RAM\nGraphics: NVIDIA GTX 460 1GB\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7 Home 64 Bit",
+     "islemci": "Intel® Core™ 2 Duo 3.0 Ghz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GTX 460 1GB",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 9.749,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1977530,
+  "ad": "One-armed cook",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "30 Aug, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1977530/header.jpg?t=1726551686",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 or 10\nProcessor: Intel® Core™ i5-4590\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 760\nNetwork: Broadband Internet connection\nStorage: 300 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or 10",
+     "islemci": "Intel® Core™ i5-4590",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 760",
+     "depolama": "300 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel® Core™ i5-7400\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050\nNetwork: Broadband Internet connection\nStorage: 300 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel® Core™ i5-7400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050",
+     "depolama": "300 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1850160,
+  "ad": "Poly Bridge 3",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation"
+  ],
+  "cikis_tarihi": "30 May, 2023",
+  "yakinda": false,
+  "inceleme": 2184,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850160/header.jpg?t=1793309670",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 (SP1+), Windows 10 and Windows 11\nProcessor: Intel/AMD\nMemory: 4 GB RAM\nGraphics: DX10, DX11, or DX12 capable GPU\nDirectX: Version 10\nStorage: 1000 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 (SP1+), Windows 10 and Windows 11",
+     "islemci": "Intel/AMD",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DX10, DX11, or DX12 capable GPU",
+     "directx": "Version 10",
+     "depolama": "1000 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.416,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1397390,
+  "ad": "The Break-In",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "29 May, 2025",
+  "yakinda": false,
+  "inceleme": 2056,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1397390/a2da861f3bbf89f64e32d2b8410a9d41bedebaf3/header.jpg?t=1794227139",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 64Bit\nProcessor: Intel Core i5-4590 / AMD FX 8350\nMemory: 4 GB RAM\nGraphics: NVIDIA GTX 970\nStorage: 6 GB available space\nVR Support: SteamVR. Standing or Room Scale",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64Bit",
+     "islemci": "Intel Core i5-4590 / AMD FX 8350",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GTX 970",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64Bit\nProcessor: Intel Core i7\nMemory: 6 GB RAM\nGraphics: NVIDIA GTX 1050\nStorage: 6 GB available space\nVR Support: SteamVR. Standing or Room Scale",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64Bit",
+     "islemci": "Intel Core i7",
+     "ram": "6 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1050",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 11.337,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1279510,
+  "ad": "Screw Drivers",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Racing",
+   "Simulation"
+  ],
+  "cikis_tarihi": "20 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 128,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1279510/13dc01d9869a0e60b92062c522d1eec6bbb7737f/header.jpg?t=1798024173",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64 Bit\nProcessor: 3.1 GHz quad-core\nMemory: 4 GB RAM\nGraphics: GTX 980\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 18 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit",
+     "islemci": "3.1 GHz quad-core",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GTX 980",
+     "directx": "Version 11",
+     "depolama": "18 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64 Bit\nProcessor: 3.2 GHz quad-core\nMemory: 8 GB RAM\nGraphics: RTX 2060\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 18 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 Bit",
+     "islemci": "3.2 GHz quad-core",
+     "ram": "8 GB RAM",
+     "ekran_karti": "RTX 2060",
+     "directx": "Version 11",
+     "depolama": "18 GB available space"
+    }
+   }
+  },
+  "pop": 7.726,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
  }
 ]

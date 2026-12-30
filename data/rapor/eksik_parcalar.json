@@ -1515,8 +1515,16 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "Any Quad Core or 3.0+ GHz Dual Core CPU"
+  },
+  {
+   "oyun": "Poly Bridge 3",
+   "id": 1850160,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel/AMD"
   }
  ],
- "okunamayan_toplam": 269,
+ "okunamayan_toplam": 270,
  "guven_tutarsiz": []
 }

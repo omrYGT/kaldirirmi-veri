@@ -1018,6 +1018,12 @@
    "ad": "Intel N97",
    "puan": 41,
    "tarih": "2026-12-29"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Pentium P6100",
+   "puan": 8,
+   "tarih": "2026-12-30"
   }
  ]
 }
