@@ -4,7 +4,7 @@
   {
    "tur": "gpu",
    "ad": "R7 240",
-   "kisi": 7
+   "kisi": 8
   },
   {
    "tur": "gpu",
@@ -159,11 +159,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core 5 210H",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core Ultra 5 225F",
    "kisi": 1
   },
   {
@@ -1133,6 +1128,24 @@
    "tur": "cpu",
    "ad": "Intel Core i7-4600M",
    "puan": 28,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 5 205H",
+   "puan": 93,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 PRO 5750G",
+   "puan": 91,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-6006U",
+   "puan": 19,
    "tarih": "2026-12-30"
   }
  ]
