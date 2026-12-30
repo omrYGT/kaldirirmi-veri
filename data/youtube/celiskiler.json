@@ -1,4 +1,27 @@
 {
  "_aciklama": "Tahminden 1,8 kattan fazla ayrılan onaylı YouTube testleri. Günlük iş her gün baştan yazar (arac/celiski.py), elle değiştirme. Buradaki test tahmine katılmaz; YouTube işi daha güçlü modelle yeniden okur.",
- "kayitlar": []
+ "kayitlar": [
+  {
+   "video": "vOCwU88IP54",
+   "bas": 42,
+   "oyun_id": 393380,
+   "ad": "Squad",
+   "gpu": "RTX 4060",
+   "cpu": "AMD Ryzen 9 7950X3D",
+   "ayar": "ultra",
+   "fps": 109.0,
+   "tahmin": 60
+  },
+  {
+   "video": "ueWouAEo25A",
+   "bas": 31,
+   "oyun_id": 1326470,
+   "ad": "Sons Of The Forest",
+   "gpu": "RTX 3060 Ti",
+   "cpu": "AMD Ryzen 7 5800X3D",
+   "ayar": "ultra",
+   "fps": 111.0,
+   "tahmin": 61
+  }
+ ]
 }

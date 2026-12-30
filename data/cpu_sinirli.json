@@ -421,5 +421,20 @@
   "ram": 32.0,
   "video": "Z36NPE4xH-g",
   "yakinlik": 3.184
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 105,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 3700X",
+  "fps": 446.0,
+  "gpu": "RX 5700 XT",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.813,
+  "oyun_id": 4465480,
+  "ram": 16.0,
+  "video": "g3jcPyU-lNA",
+  "yakinlik": 1.813
  }
 ]

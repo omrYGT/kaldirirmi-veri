@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 0,
+  "sayi": 13,
   "tarih": "2026-12-30"
  },
  "oyunlar": {
@@ -1404,6 +1404,10 @@
    "sayfa": "Bloons TD Battles 2",
    "tarih": "2026-12-23"
   },
+  "1279510": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
+  },
   "1280770": {
    "bulundu": false,
    "tarih": "2026-12-26"
@@ -1639,6 +1643,10 @@
    "sayfa": "Stray",
    "tarih": "2026-12-07"
   },
+  "1334010": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
+  },
   "1335200": {
    "bulundu": true,
    "motor": "Unity",
@@ -1787,6 +1795,12 @@
    "sayfa": "RuneScape: Dragonwilds",
    "tarih": "2026-12-07"
   },
+  "1382070": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Viewfinder",
+   "tarih": "2026-12-30"
+  },
   "1382330": {
    "bulundu": true,
    "motor": "Katana Engine",
@@ -1835,6 +1849,10 @@
   "1392820": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1397390": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
   },
   "1397920": {
    "bulundu": true,
@@ -2929,6 +2947,12 @@
    "sayfa": "Need for Speed Unbound",
    "tarih": "2026-12-07"
   },
+  "1850160": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Poly Bridge 3",
+   "tarih": "2026-12-30"
+  },
   "1850570": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -3241,6 +3265,16 @@
    ],
    "sayfa": "Mortal Kombat 1",
    "tarih": "2026-12-07"
+  },
+  "1973530": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Limbus Company",
+   "tarih": "2026-12-30"
+  },
+  "1977530": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
   },
   "1985810": {
    "bulundu": true,
@@ -3569,6 +3603,10 @@
    "motor": "Unity",
    "sayfa": "Sunkenland",
    "tarih": "2026-12-07"
+  },
+  "2085660": {
+   "bulundu": false,
+   "tarih": "2026-12-30"
   },
   "208580": {
    "bulundu": false,
@@ -4257,6 +4295,16 @@
    "motor": "ROMU Engine",
    "sayfa": "Wreckfest",
    "tarih": "2026-12-07"
+  },
+  "2287220": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "F1 Manager 2023",
+   "tarih": "2026-12-30"
   },
   "2288340": {
    "bulundu": false,
@@ -5855,6 +5903,12 @@
    "sayfa": "Metal Gear Solid V: The Phantom Pain",
    "tarih": "2026-12-07"
   },
+  "2878980": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "NBA 2K25",
+   "tarih": "2026-12-30"
+  },
   "287980": {
    "bulundu": true,
    "motor": "Unity",
@@ -7017,6 +7071,11 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Astroneer",
    "tarih": "2026-12-07"
+  },
+  "3616550": {
+   "bulundu": true,
+   "sayfa": "Car Dealership Simulator 2",
+   "tarih": "2026-12-30"
   },
   "362490": {
    "bulundu": true,
@@ -9526,6 +9585,13 @@
    "sayfa": "Infestation: The New Z",
    "tarih": "2026-12-07"
   },
+  "555950": {
+   "bulundu": true,
+   "fpsKilidi": 67,
+   "kilitNotu": "120 fps=false: Locked to 67 FPS",
+   "sayfa": "Danganronpa Another Episode: Ultra Despair Girls",
+   "tarih": "2026-12-30"
+  },
   "557340": {
    "bulundu": true,
    "motor": "Unity",
@@ -9581,6 +9647,12 @@
   "5641690": {
    "bulundu": false,
    "tarih": "2026-12-27"
+  },
+  "564230": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Fire Pro Wrestling World",
+   "tarih": "2026-12-30"
   },
   "5659500": {
    "bulundu": false,
