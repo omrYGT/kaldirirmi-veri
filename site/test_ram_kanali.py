@@ -100,6 +100,13 @@ class ButunOyunlar(unittest.TestCase):
                     fark += a != b
             self.assertEqual(fark > 0, tek["kanal"] < 1, g)
 
+    def test_elle_kurulan_pc_carpansiz(self):
+        """pc_olustur'dan geçmeyen, "kanal" alanı olmayan bilgisayar da hesaplanır"""
+        pc = F.pc_olustur(self.gpu["Radeon Vega 8"], self.cpu["AMD Ryzen 3 3200G"], 16)
+        elle = {a: v for a, v in pc.items() if a != "kanal"}
+        for o in self.oyunlar[:50]:
+            self.assertEqual(fpsler(o, elle), fpsler(o, pc), o["ad"])
+
     def test_dart_ile_ayni(self):
         durumlar = [{"gpu": g, "cpu": c, "ram": r, "watt": None, "hedefler": [0, 60], "tek": t}
                     for g, c, r in PCLER for t in (False, True)]

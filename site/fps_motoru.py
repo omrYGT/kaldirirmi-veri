@@ -320,7 +320,7 @@ def _ham(o, pc, ayar, coz):
     gpu_fps *= (k if k is not None else 1.0) * ek_gpu * _coz_carpani(coz)
     if fk_uygulanir(o):
         gpu_fps *= pc["fk"]
-    gpu_fps *= pc["kanal"]
+    gpu_fps *= pc.get("kanal", 1.0)
 
     cpu_tavan = islemci_tavani(o, pc, ayar)
     fps = gpu_fps * ayar_carpani(o, ayar)   # ölçekleme kapalı
