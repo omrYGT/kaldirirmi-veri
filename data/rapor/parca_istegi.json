@@ -143,6 +143,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 9 8940HX",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X",
    "kisi": 1
   },
