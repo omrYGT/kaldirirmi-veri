@@ -1,16 +1,4 @@
 {
  "_aciklama": "Tahminden 1,8 kattan fazla ayrılan onaylı YouTube testleri. Günlük iş her gün baştan yazar (arac/celiski.py), elle değiştirme. Buradaki test tahmine katılmaz; YouTube işi daha güçlü modelle yeniden okur.",
- "kayitlar": [
-  {
-   "video": "CgnQIaZIGlg",
-   "bas": 1753,
-   "oyun_id": 2399830,
-   "ad": "ARK: Survival Ascended",
-   "gpu": "RTX 4080",
-   "cpu": "Intel Core i5-13600K",
-   "ayar": "dusuk",
-   "fps": 92.0,
-   "tahmin": 166
-  }
- ]
+ "kayitlar": []
 }
