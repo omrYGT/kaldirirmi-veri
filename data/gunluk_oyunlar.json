@@ -15484,5 +15484,46 @@
   "pop": 0.0,
   "eklenme": "2026-12-30",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1524630,
+  "ad": "KeepUp Survival",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "5 Mar, 2024",
+  "yakinda": false,
+  "inceleme": 694,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1524630/23ee722bb179a83101f1e8501fd359eeadeb264c/header.jpg?t=1794737554",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 - 64Bit\nProcessor: 6 Cores or better (Example Ryzen 5 o. Intel Core i5)\nMemory: 8 GB RAM\nGraphics: 6GB Vram or better (Example AMD RX 580 o. Nvidia GTX 1070)\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 18 GB available space\nAdditional Notes: SSD Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 - 64Bit",
+     "islemci": "6 Cores or better (Example Ryzen 5 o. Intel Core i5)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "6GB Vram or better (Example AMD RX 580 o. Nvidia GTX 1070)",
+     "directx": "Version 11",
+     "depolama": "18 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 / 11 - 64Bit\nProcessor: 8 Cores or better (Example Ryzen 7 o. Intel Core i7)\nMemory: 12 GB RAM\nGraphics: 8GB Vram or better (Example AMD 5700 XT o. Nvidia RTX 3060)\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 18 GB available space\nAdditional Notes: SSD Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11 - 64Bit",
+     "islemci": "8 Cores or better (Example Ryzen 7 o. Intel Core i7)",
+     "ram": "12 GB RAM",
+     "ekran_karti": "8GB Vram or better (Example AMD 5700 XT o. Nvidia RTX 3060)",
+     "directx": "Version 12",
+     "depolama": "18 GB available space"
+    }
+   }
+  },
+  "pop": 9.923,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
  }
 ]

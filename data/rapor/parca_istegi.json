@@ -183,6 +183,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i3-9100",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-10300H",
    "kisi": 1
   },
@@ -398,12 +403,17 @@
   },
   {
    "tur": "gpu",
+   "ad": "RX 9070 XT",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "Radeon 610M",
    "kisi": 1
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 291,
+ "kuyrukta": 289,
  "eklenen": [
   {
    "tur": "gpu",
