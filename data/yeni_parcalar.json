@@ -129,7 +129,9 @@
   {"ad": "Intel Core i7-720QM", "marka": "Intel", "puan": 14, "laptop": true, "eslesme": ["I7-720QM"], "kaynak": "Parça kataloğu: Technical City 14, Notebookcheck 14 (kıyas: Core 2 Quad Q6600, Core i3-2100, Core i5-750)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "Intel Pentium E5700", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 9.6, Wikipedia (hız, çekirdek, bellek) 10 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "AMD A8-5500", "marka": "AMD", "puan": 17, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 17, Wikipedia (hız, çekirdek, bellek) 16 (kıyas: FX-4100, FX-4300, Phenom II X4 965)", "eklenme": "2026-12-30", "katalog": true},
-  {"ad": "Intel Core i7-6600U", "marka": "Intel", "puan": 30, "laptop": true, "eslesme": ["I7-6600U"], "kaynak": "Parça kataloğu: Technical City 29, Notebookcheck 30, Wikipedia (hız, çekirdek, bellek) 31 (kıyas: Core i7-6500U, Core i5-7200U, Core i7-7500U)", "eklenme": "2026-12-30", "katalog": true}
+  {"ad": "Intel Core i7-6600U", "marka": "Intel", "puan": 30, "laptop": true, "eslesme": ["I7-6600U"], "kaynak": "Parça kataloğu: Technical City 29, Notebookcheck 30, Wikipedia (hız, çekirdek, bellek) 31 (kıyas: Core i7-6500U, Core i5-7200U, Core i7-7500U)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "Intel Core i5-4570S", "marka": "Intel", "puan": 40, "laptop": false, "eslesme": ["I5-4570S"], "kaynak": "Parça kataloğu: Technical City 39, Wikipedia (hız, çekirdek, bellek) 40 (kıyas: Core i5-4440, Core i5-4570, Core i5-3570K)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "Intel Core i3-3110M", "marka": "Intel", "puan": 18, "laptop": true, "eslesme": ["I3-3110M"], "kaynak": "Parça kataloğu: Technical City 17, Notebookcheck 18 (kıyas: Core i5-3337U, Core i3-2100, Core i3-5005U)", "eklenme": "2026-12-30", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

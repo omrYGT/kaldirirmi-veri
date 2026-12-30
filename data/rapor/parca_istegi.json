@@ -4,7 +4,7 @@
   {
    "tur": "gpu",
    "ad": "R7 240",
-   "kisi": 6
+   "kisi": 7
   },
   {
    "tur": "gpu",
@@ -30,6 +30,11 @@
    "tur": "gpu",
    "ad": "RTX 4050 Laptop",
    "kisi": 3
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 7500F",
+   "kisi": 2
   },
   {
    "tur": "cpu",
@@ -104,16 +109,6 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 7235HS",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 7500F",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 7600",
    "kisi": 1
   },
   {
@@ -353,11 +348,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 560 4GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 590",
    "kisi": 1
   },
@@ -398,7 +388,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 292,
+ "kuyrukta": 293,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1058,6 +1048,18 @@
    "tur": "gpu",
    "ad": "HD 7560D",
    "puan": 3.0,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-4570S",
+   "puan": 40,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-3110M",
+   "puan": 18,
    "tarih": "2026-12-30"
   }
  ]
