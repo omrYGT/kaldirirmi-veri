@@ -389,7 +389,8 @@
   "R7 M440": 387,
   "315M": 388,
   "HD 5570": 389,
-  "Arc A530M": 390
+  "Arc A530M": 390,
+  "HD 7560D": 391
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -1005,6 +1006,7 @@
   "Intel Pentium P6100": 611,
   "Intel Core i7-720QM": 612,
   "Intel Pentium E5700": 613,
-  "AMD A8-5500": 614
+  "AMD A8-5500": 614,
+  "Intel Core i7-6600U": 615
  }
 }
