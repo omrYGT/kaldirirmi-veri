@@ -178,11 +178,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "Intel Core i5-12400F",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core i5-14400F",
    "kisi": 1
   },
@@ -219,11 +214,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i7-7700HQ",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i7-920",
    "kisi": 1
   },
   {
@@ -388,7 +378,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 296,
+ "kuyrukta": 300,
  "eklenen": [
   {
    "tur": "gpu",
