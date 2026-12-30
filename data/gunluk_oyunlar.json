@@ -15139,5 +15139,38 @@
   "pop": 7.726,
   "eklenme": "2026-12-30",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1382070,
+  "ad": "Viewfinder",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "18 Jul, 2023",
+  "yakinda": false,
+  "inceleme": 12699,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1382070/a69eb56f73446624325dec8a4fe74dc4ae09fb96/header.jpg?t=1764842475",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel i5-9600K / AMD Ryzen 5\nMemory: 8 GB RAM\nGraphics: GeForce GTX 970\nDirectX: Version 11\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel i5-9600K / AMD Ryzen 5",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 970",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.709,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
  }
 ]

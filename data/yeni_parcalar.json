@@ -125,7 +125,8 @@
   {"ad": "Intel Core i7-3632QM", "marka": "Intel", "puan": 33, "laptop": true, "eslesme": ["I7-3632QM"], "kaynak": "Parça kataloğu: Technical City 33, Notebookcheck 33 (kıyas: Core i7-4700HQ, Core i7-4710HQ, Core i5-6300HQ)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "Intel N97", "marka": "Intel", "puan": 41, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 41, Notebookcheck 40, Wikipedia (hız, çekirdek, bellek) 44 (kıyas: Core i5-7300HQ, Core i5-10210U, Core i5-8265U)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "Intel Pentium P6100", "marka": "Intel", "puan": 8, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 7.5, Notebookcheck 8.9 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-30", "katalog": true},
-  {"ad": "Intel Core i7-720QM", "marka": "Intel", "puan": 14, "laptop": true, "eslesme": ["I7-720QM"], "kaynak": "Parça kataloğu: Technical City 14, Notebookcheck 14 (kıyas: Core 2 Quad Q6600, Core i3-2100, Core i5-750)", "eklenme": "2026-12-30", "katalog": true}
+  {"ad": "Intel Core i7-720QM", "marka": "Intel", "puan": 14, "laptop": true, "eslesme": ["I7-720QM"], "kaynak": "Parça kataloğu: Technical City 14, Notebookcheck 14 (kıyas: Core 2 Quad Q6600, Core i3-2100, Core i5-750)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "Intel Pentium E5700", "marka": "Intel", "puan": 10, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 9.6, Wikipedia (hız, çekirdek, bellek) 10 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-30", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

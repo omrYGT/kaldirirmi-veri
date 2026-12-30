@@ -12,6 +12,11 @@
    "kisi": 6
   },
   {
+   "tur": "gpu",
+   "ad": "RX 580 8GB",
+   "kisi": 5
+  },
+  {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X3D",
    "kisi": 4
@@ -19,11 +24,6 @@
   {
    "tur": "gpu",
    "ad": "GT 730 4GB",
-   "kisi": 4
-  },
-  {
-   "tur": "gpu",
-   "ad": "RX 580 8GB",
    "kisi": 4
   },
   {
@@ -393,7 +393,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 276,
+ "kuyrukta": 277,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1029,6 +1029,12 @@
    "tur": "cpu",
    "ad": "Intel Core i7-720QM",
    "puan": 14,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Pentium E5700",
+   "puan": 10,
    "tarih": "2026-12-30"
   }
  ]
