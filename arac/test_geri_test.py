@@ -99,7 +99,8 @@ class MotorAyni(Ortak):
 
     def test_yumusak_minimum(self):
         """Yumuşak minimum hiçbir zaman sert minimumdan büyük değil; p büyüdükçe ona yaklaşır."""
-        pc = F.pc_olustur(self.gpular[3], self.cpular[2], 16)
+        # Sabit işlemci: listeye daha zayıf bir işlemci eklenince dengeli (kart = işlemci) oyun kalmayabilir
+        pc = F.pc_olustur(self.gpular[3], self.veri.cpu["Intel Core 2 Duo E8400"], 16)
         oranlar = {3: [], 60: []}
         for o in self.oyunlar:
             sert = G.ham(o, pc, "yuksek", 1080)[0]
