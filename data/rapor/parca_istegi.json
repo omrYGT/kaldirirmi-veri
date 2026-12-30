@@ -28,6 +28,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 210",
+   "kisi": 3
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 3050 8GB",
    "kisi": 3
   },
@@ -49,11 +54,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i7-10750H",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 210",
    "kisi": 2
   },
   {
@@ -154,6 +154,11 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 5 210H",
    "kisi": 1
   },
   {
@@ -393,7 +398,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 295,
+ "kuyrukta": 291,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1083,6 +1088,36 @@
    "tur": "cpu",
    "ad": "Intel Celeron G1610",
    "puan": 17,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 150",
+   "puan": 78,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "gpu",
+   "ad": "HD 8570M",
+   "puan": 3.0,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 220",
+   "puan": 87,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-4700MQ",
+   "puan": 36,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-4600M",
+   "puan": 28,
    "tarih": "2026-12-30"
   }
  ]

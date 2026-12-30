@@ -29,7 +29,8 @@
   {"ad": "315M", "marka": "NVIDIA", "puan": 1.0, "vram": 0.5, "laptop": true, "watt": 14, "diger_adlar": ["GeForce 315M"], "eslesme": ["315M"], "kaynak": "Parça kataloğu: Technical City 0.9, Notebookcheck 0.8 (kıyas: HD 5450, HD 6450, R5 230)", "eklenme": "2026-12-28", "katalog": true},
   {"ad": "HD 5570", "marka": "AMD", "puan": 3.0, "vram": 2, "laptop": false, "eslesme": ["HD 5570"], "kaynak": "Parça kataloğu: Technical City 3.4, Notebookcheck 3.1, Wikipedia (hız, çekirdek, bellek) 2.7 (kıyas: HD 6570, HD 7670M, HD 6670)", "eklenme": "2026-12-29", "katalog": true},
   {"ad": "Arc A530M", "marka": "Intel", "puan": 40, "vram": 8, "laptop": true, "watt": 65, "diger_adlar": ["Arc A530M"], "eslesme": ["ARC A530M"], "kaynak": "Parça kataloğu: Technical City 39, Notebookcheck 41 (kıyas: Arc A550M, Arc A730M, Arc A380)", "eklenme": "2026-12-29", "katalog": true},
-  {"ad": "HD 7560D", "marka": "AMD", "puan": 3.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["HD 7560D"], "kaynak": "Parça kataloğu: Technical City 3.2, Notebookcheck 3.2 (kıyas: HD 6570, HD 6670, HD 4000)", "eklenme": "2026-12-30", "katalog": true}
+  {"ad": "HD 7560D", "marka": "AMD", "puan": 3.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["HD 7560D"], "kaynak": "Parça kataloğu: Technical City 3.2, Notebookcheck 3.2 (kıyas: HD 6570, HD 6670, HD 4000)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "HD 8570M", "marka": "AMD", "puan": 3.0, "vram": 1, "laptop": true, "diger_adlar": ["Radeon HD 8570M"], "eslesme": ["HD 8570M"], "kaynak": "Parça kataloğu: Technical City 3.1, Notebookcheck 3.3 (kıyas: HD 7670M, R5 M330, HD 6570)", "eklenme": "2026-12-30", "katalog": true}
  ],
  "cpu": [
   {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true},
@@ -134,7 +135,11 @@
   {"ad": "Intel Core i3-3110M", "marka": "Intel", "puan": 18, "laptop": true, "eslesme": ["I3-3110M"], "kaynak": "Parça kataloğu: Technical City 17, Notebookcheck 18 (kıyas: Core i5-3337U, Core i3-2100, Core i3-5005U)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "Intel Celeron N4020", "marka": "Intel", "puan": 12, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 13, Notebookcheck 11 (kıyas: Celeron G4900, A6-7400K, Pentium G3258)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "AMD Ryzen 3 2200U", "marka": "AMD", "puan": 26, "laptop": true, "eslesme": ["RYZEN 3 2200U"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 30, Wikipedia (hız, çekirdek, bellek) 25 (kıyas: Athlon 200GE, Core i7-7500U, Core i5-7200U)", "eklenme": "2026-12-30", "katalog": true},
-  {"ad": "Intel Celeron G1610", "marka": "Intel", "puan": 17, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 16, Wikipedia (hız, çekirdek, bellek) 17 (kıyas: Core i3-2100, A6-7400K, Core i3-2120)", "eklenme": "2026-12-30", "katalog": true}
+  {"ad": "Intel Celeron G1610", "marka": "Intel", "puan": 17, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 16, Wikipedia (hız, çekirdek, bellek) 17 (kıyas: Core i3-2100, A6-7400K, Core i3-2120)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "AMD Ryzen 5 150", "marka": "AMD", "puan": 78, "laptop": true, "eslesme": ["RYZEN 5 150"], "kaynak": "Parça kataloğu: Technical City 77, Wikipedia (hız, çekirdek, bellek) 79 (kıyas: Ryzen 5 7535HS, Ryzen 5 7535U, Ryzen AI 5 340)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "AMD Ryzen 5 220", "marka": "AMD", "puan": 87, "laptop": true, "eslesme": ["RYZEN 5 220"], "kaynak": "Parça kataloğu: Technical City 86, Wikipedia (hız, çekirdek, bellek) 87 (kıyas: Ryzen AI 5 340, Ryzen 5 8540U, Ryzen 5 7535HS)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "Intel Core i7-4700MQ", "marka": "Intel", "puan": 36, "laptop": true, "eslesme": ["I7-4700MQ"], "kaynak": "Parça kataloğu: Technical City 36, Notebookcheck 37 (kıyas: Core i7-4700HQ, Core i7-4710HQ, Core i7-4720HQ)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "Intel Core i7-4600M", "marka": "Intel", "puan": 28, "laptop": true, "eslesme": ["I7-4600M"], "kaynak": "Parça kataloğu: Technical City 27, Notebookcheck 30 (kıyas: Core i7-6500U, Core i5-6200U, Core i3-4130)", "eklenme": "2026-12-30", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

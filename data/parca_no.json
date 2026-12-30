@@ -390,7 +390,8 @@
   "315M": 388,
   "HD 5570": 389,
   "Arc A530M": 390,
-  "HD 7560D": 391
+  "HD 7560D": 391,
+  "HD 8570M": 392
  },
  "cpu": {
   "Intel Core Ultra 9 285K": 1,
@@ -1012,6 +1013,10 @@
   "Intel Core i5-4570S": 617,
   "Intel Celeron N4020": 618,
   "AMD Ryzen 3 2200U": 619,
-  "Intel Celeron G1610": 620
+  "Intel Celeron G1610": 620,
+  "Intel Core i7-4700MQ": 621,
+  "Intel Core i7-4600M": 622,
+  "AMD Ryzen 5 220": 623,
+  "AMD Ryzen 5 150": 624
  }
 }
