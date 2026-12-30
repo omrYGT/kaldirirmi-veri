@@ -53,6 +53,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 1060 6GB",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "HD 6570",
    "kisi": 2
   },
@@ -249,11 +254,6 @@
   {
    "tur": "gpu",
    "ad": "GTX 1050 3GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "GTX 1060 6GB",
    "kisi": 1
   },
   {
