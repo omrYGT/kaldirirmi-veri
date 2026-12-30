@@ -144,7 +144,8 @@
   {"ad": "Intel Core i7-4600M", "marka": "Intel", "puan": 28, "laptop": true, "eslesme": ["I7-4600M"], "kaynak": "Parça kataloğu: Technical City 27, Notebookcheck 30 (kıyas: Core i7-6500U, Core i5-6200U, Core i3-4130)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "Intel Core 5 205H", "marka": "Intel", "puan": 93, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 95, Notebookcheck (hız, çekirdek) 90 (kıyas: Core Ultra 7 268V, Core 5 210H, Core Ultra 7 258V)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "AMD Ryzen 7 PRO 5750G", "marka": "AMD", "puan": 91, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 93, Notebookcheck 90 (kıyas: Ryzen 7 5700G, Ryzen 7 5700, Ryzen 7 3800XT)", "eklenme": "2026-12-30", "katalog": true},
-  {"ad": "Intel Core i3-6006U", "marka": "Intel", "puan": 19, "laptop": true, "eslesme": ["I3-6006U"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 17, Wikipedia (hız, çekirdek, bellek) 19 (kıyas: Core i5-6200U, Core i3-3220, Core i3-3240)", "eklenme": "2026-12-30", "katalog": true}
+  {"ad": "Intel Core i3-6006U", "marka": "Intel", "puan": 19, "laptop": true, "eslesme": ["I3-6006U"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 17, Wikipedia (hız, çekirdek, bellek) 19 (kıyas: Core i5-6200U, Core i3-3220, Core i3-3240)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "AMD Ryzen 3 4300G", "marka": "AMD", "puan": 62, "laptop": false, "eslesme": ["RYZEN 3 4300G"], "kaynak": "Parça kataloğu: Technical City 63, Wikipedia (hız, çekirdek, bellek) 62 (kıyas: Ryzen 5 3400G, Ryzen 3 3100, Ryzen 5 2500X)", "eklenme": "2026-12-30", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

@@ -48,6 +48,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 9800X3D",
+   "kisi": 2
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-3470",
    "kisi": 2
   },
@@ -138,17 +143,7 @@
   },
   {
    "tur": "cpu",
-   "ad": "AMD Ryzen 7 9800X3D",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "AMD Ryzen 9 8940HX",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 9 9950X",
    "kisi": 1
   },
   {
@@ -209,6 +204,11 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i7-11700K",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-13620H",
    "kisi": 1
   },
   {
@@ -388,7 +388,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 295,
+ "kuyrukta": 296,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1138,6 +1138,12 @@
    "tur": "gpu",
    "ad": "RX 7400",
    "puan": 79,
+   "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 3 4300G",
+   "puan": 62,
    "tarih": "2026-12-30"
   }
  ]
