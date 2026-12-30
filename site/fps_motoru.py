@@ -20,6 +20,7 @@ Site bu alanları ancak uygulama yayındayken kullanır (site/uret.py karma_acik
 
 Laptop watt sınırı (uygulama 0.12.2+, isteğe bağlı): parcalar.json "wattTavan" (watt_siniri). Site 0.12.2 yayınlanınca okur.
 Dahili grafik (uygulama 0.12.2+, isteğe bağlı): oyunlar.json min.dahili (dahili_yeter). Eski tavan kuralıyla okunmaz.
+Tek RAM modülü (uygulama 0.12.3+): TEK_KANAL, yalnız pc_olustur(tek_modul=True) ile. Site tek kanal seçimi sunmaz.
 """
 import math
 import re
@@ -30,6 +31,16 @@ AYAR_SIRA = ["dusuk", "orta", "yuksek", "ultra"]
 TAVAN_AYAR = {"dusuk": 1.10, "orta": 1.05, "yuksek": 1.0, "ultra": 0.95}
 TAVAN_SURUMU = (0, 12, 2)   # TAVAN_AYAR ve "kcAyar"ı kullanan ilk uygulama sürümü
 _US, _K_IKISI, _K_ONER, _K_MIN, _MAKS_ORAN, _BILGISIZ_GPU = 0.9, 46.0, 59.0, 31.0, 2.5, 4.0
+# Tek RAM modülünde (tek kanal) dahili grafiğin ekran kartı tarafındaki FPS çarpanı (uygulama: tekKanalCarpanlari,
+# lib/motor/modeller.dart; tabloda olmayan grafiklerin nedeni orada). 0,65 ölçüme dayanır (Notebookcheck, Radeon 780M,
+# aynı laptop: %33-48 kayıp, temkinli ucu); 0,80 ve 0,70 sistemli ölçüm değil, temkinli tahmin.
+TEK_KANAL = {ad: carpan for carpan, adlar in (
+    (0.80, ("HD 4000", "HD 4200", "HD 4400", "HD 4600", "HD 5000", "HD 5300", "HD 5500", "HD 5600", "HD 6000",
+            "HD 520", "HD 530", "HD 615", "HD 620", "HD 630", "UHD 620", "UHD 630", "Radeon Vega 3")),
+    (0.70, ("UHD 730", "UHD 750", "UHD 770", "Radeon Vega 6", "Radeon Vega 7", "Radeon Vega 8", "Radeon Vega 10",
+            "Radeon Vega 11", "Radeon 740M")),
+    (0.65, ("Radeon 660M", "Radeon 680M", "Radeon 760M", "Radeon 780M", "Radeon 840M", "Radeon 860M", "Radeon 880M",
+            "Radeon 890M"))) for ad in adlar}
 _VRAM_MIN = {"ultra": 0.75, "yuksek": 0.85, "orta": 0.93, "dusuk": 1.0}
 _VRAM_REC = {"ultra": 0.88, "yuksek": 0.95, "orta": 1.0, "dusuk": 1.0}
 
@@ -48,15 +59,17 @@ def watt_siniri(gpu, watt):
     return min(watt, tavan) if type(tavan) is int and tavan > 0 else watt
 
 
-def pc_olustur(gpu, cpu, ram=16, watt=None):
+def pc_olustur(gpu, cpu, ram=16, watt=None, tek_modul=False):
     """gpu/cpu: parcalar.json kayıtları. Laptop kartında watt verilirse puan (watt/kart watt)^0.33 ile ölçeklenir; kartta
-    "wattTavan" varsa üstü sayılmaz (uygulama 0.12.2+, Parca.wattTavan)."""
+    "wattTavan" varsa üstü sayılmaz (uygulama 0.12.2+, Parca.wattTavan). tek_modul: tek RAM modülü biliniyor (uygulama
+    0.12.3+, Pc.kanalCarpani); yalnız TEK_KANAL'daki dahili grafikte FPS'i değiştirir."""
     puan = gpu["puan"]
     if gpu.get("laptop") and watt and gpu.get("watt"):
         puan = puan * (watt_siniri(gpu, watt) / gpu["watt"]) ** 0.33
     fk = gpu.get("fk")   # kart düzeltmesi (uygulama Parca.fk): 0,7-1,4 arası sayı, yoksa ya da bozuksa 1; puana girmez
     return {"gpu": puan, "cpu": cpu["puan"], "ram": float(ram), "vram": float(gpu.get("vram") or 0),
-            "fk": float(fk) if _sayi(fk) and 0.7 <= fk <= 1.4 else 1.0}
+            "fk": float(fk) if _sayi(fk) and 0.7 <= fk <= 1.4 else 1.0,
+            "kanal": TEK_KANAL.get(gpu.get("ad"), 1.0) if tek_modul and gpu.get("dahili") else 1.0}
 
 
 def _gereksinim(d):
@@ -307,6 +320,7 @@ def _ham(o, pc, ayar, coz):
     gpu_fps *= (k if k is not None else 1.0) * ek_gpu * _coz_carpani(coz)
     if fk_uygulanir(o):
         gpu_fps *= pc["fk"]
+    gpu_fps *= pc["kanal"]
 
     cpu_tavan = islemci_tavani(o, pc, ayar)
     fps = gpu_fps * ayar_carpani(o, ayar)   # ölçekleme kapalı
@@ -365,7 +379,8 @@ def etkin_hedef(o, hedef=60):
 def taban_uygula(o, pc, ayar, fps, sinir, ham_dusuk):
     """Ölçümü olmayan oyunda 30 FPS tabanı -> (fps, sınırlayan). ham_dusuk(oyun): Düşük 1080p ham FPS.
     Minimumu karşılayan bilgisayarda bütün ayarlar 30 / Düşük oranıyla çarpılır. Karşılamıyor ama min.dahili'ye yetiyorsa
-    (dahili_yeter) aynı oran, o ayarın işlemci tavanını geçmeden. İkisi birlikte sağlanırsa ilki geçerli: hiç küçük değil."""
+    (dahili_yeter) aynı oran, o ayarın işlemci tavanını geçmeden. İkisi birlikte sağlanırsa ilki geçerli: hiç küçük değil.
+    fps'te RAM kanalının çarpanı (pc["kanal"]) varken ham_dusuk'ta yoktur: tek modülde sonuç 30'un altında kalabilir."""
     if kaynak(o) != "gereksinim":
         return fps, sinir
     minimum = karsilar(pc, _gereksinim(o.get("min")))
@@ -387,7 +402,8 @@ def taban_uygula(o, pc, ayar, fps, sinir, ham_dusuk):
 def tahmin(o, pc, ayar="yuksek", coz=1080):
     """Uygulamadaki FpsMotoru.tahmin ile aynı (ölçekleme kapalı, kullanıcı düzeltmesi yok). -> (fps, sınırlayan)"""
     fps, sinir, _ = _ham(o, pc, ayar, coz)
-    fps, sinir = taban_uygula(o, pc, ayar, fps, sinir, lambda x: _ham(x, pc, "dusuk", 1080)[0])
+    # Taban RAM kanalının çarpanı olmadan: yoksa tek modülün etkisini geri alırdı
+    fps, sinir = taban_uygula(o, pc, ayar, fps, sinir, lambda x: _ham(x, {**pc, "kanal": 1.0}, "dusuk", 1080)[0])
     # Dart: (h.fps * carpan).round() — Dart round() yarıyı sıfırdan uzağa yuvarlar
     sonuc = max(1, min(999, int(math.floor(fps + 0.5))))
     kilit = _kilit_degeri(o)

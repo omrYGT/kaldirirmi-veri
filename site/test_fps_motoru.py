@@ -300,7 +300,7 @@ def karsilastir(dart_sonuc, oyunlar, durum_listesi, gpu, cpu, seviye=F.seviye, e
     seviye_eski); ek: "hedefte" ve minimum altı da karşılaştırılsın mı (eski sürümler bilmez).
     -> (karşılaştırma sayısı, farklar)"""
     oyun = {o["id"]: o for o in oyunlar}
-    pcler = [F.pc_olustur(gpu[d["gpu"]], cpu[d["cpu"]], d["ram"], d["watt"]) for d in durum_listesi]
+    pcler = [F.pc_olustur(gpu[d["gpu"]], cpu[d["cpu"]], d["ram"], d["watt"], d.get("tek", False)) for d in durum_listesi]
     farklar, sayi = [], 0
     for i, oyun_id, cozler, d_fps, d_sinir, d_seviye, d_kaynak, d_olcum, *kalan in dart_sonuc:
         o, pc, d = oyun[oyun_id], pcler[i], durum_listesi[i]
