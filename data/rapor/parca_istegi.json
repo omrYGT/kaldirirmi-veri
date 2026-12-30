@@ -1078,6 +1078,12 @@
    "ad": "AMD Ryzen 3 2200U",
    "puan": 26,
    "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Celeron G1610",
+   "puan": 17,
+   "tarih": "2026-12-30"
   }
  ]
 }

@@ -133,7 +133,8 @@
   {"ad": "Intel Core i5-4570S", "marka": "Intel", "puan": 40, "laptop": false, "eslesme": ["I5-4570S"], "kaynak": "Parça kataloğu: Technical City 39, Wikipedia (hız, çekirdek, bellek) 40 (kıyas: Core i5-4440, Core i5-4570, Core i5-3570K)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "Intel Core i3-3110M", "marka": "Intel", "puan": 18, "laptop": true, "eslesme": ["I3-3110M"], "kaynak": "Parça kataloğu: Technical City 17, Notebookcheck 18 (kıyas: Core i5-3337U, Core i3-2100, Core i3-5005U)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "Intel Celeron N4020", "marka": "Intel", "puan": 12, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 13, Notebookcheck 11 (kıyas: Celeron G4900, A6-7400K, Pentium G3258)", "eklenme": "2026-12-30", "katalog": true},
-  {"ad": "AMD Ryzen 3 2200U", "marka": "AMD", "puan": 26, "laptop": true, "eslesme": ["RYZEN 3 2200U"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 30, Wikipedia (hız, çekirdek, bellek) 25 (kıyas: Athlon 200GE, Core i7-7500U, Core i5-7200U)", "eklenme": "2026-12-30", "katalog": true}
+  {"ad": "AMD Ryzen 3 2200U", "marka": "AMD", "puan": 26, "laptop": true, "eslesme": ["RYZEN 3 2200U"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 30, Wikipedia (hız, çekirdek, bellek) 25 (kıyas: Athlon 200GE, Core i7-7500U, Core i5-7200U)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "Intel Celeron G1610", "marka": "Intel", "puan": 17, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 16, Wikipedia (hız, çekirdek, bellek) 17 (kıyas: Core i3-2100, A6-7400K, Core i3-2120)", "eklenme": "2026-12-30", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
