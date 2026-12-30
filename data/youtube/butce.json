@@ -3,7 +3,7 @@
  "saniye": 22976,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 114,
+ "istek": 115,
  "populer": 7,
  "populer_oyunlar": [
   3159330,
@@ -25,17 +25,17 @@
  },
  "model_istek": {
   "gemini-3.8-flash": 20,
-  "gemini-4-hydrogen": 18,
+  "gemini-4-hydrogen": 19,
   "gemini-3.5-flash-lite": 76
  },
  "model_dolu": {},
- "ornek_istek": 15,
+ "ornek_istek": 16,
  "kanal_dogrulama": 1,
  "kanal_istek": {
   "UCAB89lnjc4d84tWcJ3T01gw": 11
  },
  "laptop_saniye": 1698,
- "yt_birim": 3465,
+ "yt_birim": 3700,
  "kart_aranan": [
   "320M",
   "GT 420M",
