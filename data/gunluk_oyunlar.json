@@ -15172,5 +15172,238 @@
   "pop": 13.709,
   "eklenme": "2026-12-30",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3616550,
+  "ad": "Car Dealership Simulator 2",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "26 Sep, 2025",
+  "yakinda": false,
+  "inceleme": 2592,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3616550/98379314e9a328675014399a1de9e897661472bd/header.jpg?t=1789776836",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows(64-bit)\nProcessor: İntel Core i5 3.0 GHz\nMemory: 8 GB RAM\nGraphics: NVidia GeForce GTX 1060 6GB\nDirectX: Version 11\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows(64-bit)",
+     "islemci": "İntel Core i5 3.0 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVidia GeForce GTX 1060 6GB",
+     "directx": "Version 11",
+     "depolama": "8 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows(64-bit)\nProcessor: İntel Core i7 3.5 GHz\nMemory: 16 GB RAM\nGraphics: NVidia GeForce GTX 2060 6GB\nDirectX: Version 11\nStorage: 8 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows(64-bit)",
+     "islemci": "İntel Core i7 3.5 GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVidia GeForce GTX 2060 6GB",
+     "directx": "Version 11",
+     "depolama": "8 GB available space"
+    }
+   }
+  },
+  "pop": 11.639,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2878980,
+  "ad": "NBA 2K25",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "3 Sep, 2024",
+  "yakinda": false,
+  "inceleme": 31063,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2878980/header.jpg?t=1793379972",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-Bit (latest update)\nProcessor: Intel® Core™ i3-9100 or AMD Ryzen™ 3 1200\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 4 GB or AMD Radeon™ RX 570 4 GB or Intel® Arc™ A580\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 150 GB available space\nAdditional Notes: SSD Required.  Dual-analog Gamepad recommended.  Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2019.  In order to play NBA 2K25 on PC, you need a processor capable of supporting AVX2 and a graphics card capable of supporting DirectX feature level 12.0.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-Bit (latest update)",
+     "islemci": "Intel® Core™ i3-9100 or AMD Ryzen™ 3 1200",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 960 4 GB or AMD Radeon™ RX 570 4 GB or Intel® Arc™ A580",
+     "directx": "Version 12",
+     "depolama": "150 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-Bit (latest update)\nProcessor: Intel® Core™ i5-10600 or AMD Ryzen™ 5 3600X\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce® RTX 2070 8 GB or AMD Radeon™ RX 5700 8 GB or Intel® Arc™ A770\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 150 GB available space\nAdditional Notes: SSD Required.  Dual-analog Gamepad recommended.  Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2019.  In order to play NBA 2K25 on PC, you need a processor capable of supporting AVX2 and a graphics card capable of supporting DirectX feature level 12.0.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-Bit (latest update)",
+     "islemci": "Intel® Core™ i5-10600 or AMD Ryzen™ 5 3600X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® RTX 2070 8 GB or AMD Radeon™ RX 5700 8 GB or Intel® Arc™ A770",
+     "directx": "Version 12",
+     "depolama": "150 GB available space"
+    }
+   }
+  },
+  "pop": 14.875,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2287220,
+  "ad": "F1® Manager 2023",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "31 Jul, 2023",
+  "yakinda": false,
+  "inceleme": 2202,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2287220/header.jpg?t=1785146413",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-4590 or AMD FX-8370\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 960 or AMD R9 280x (3GB VRAM)\nStorage: 30 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-4590 or AMD FX-8370",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GeForce GTX 960 or AMD R9 280x (3GB VRAM)",
+     "depolama": "30 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10, 11 64-bit\nProcessor: Intel Core i7-7700 or AMD Ryzen 7 2700\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1080 or Radeon RX 580 (4GB VRAM)\nStorage: 30 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10, 11 64-bit",
+     "islemci": "Intel Core i7-7700 or AMD Ryzen 7 2700",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce GTX 1080 or Radeon RX 580 (4GB VRAM)",
+     "depolama": "30 GB available space"
+    }
+   }
+  },
+  "pop": 11.427,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1334010,
+  "ad": "Last Room",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "14 Jun, 2021",
+  "yakinda": false,
+  "inceleme": 980,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1334010/0f2d3b885589bda8590a0d6588da35acdc6b7372/header.jpg?t=1772130033",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7/8/10\nProcessor: Intel i5-6600 Series @ 3,5 ГГц / Intel i7-4760 @ 3 ГГц\nMemory: 4 GB RAM\nGraphics: Nvidia GTX 1050 TI\nStorage: 5 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10",
+     "islemci": "Intel i5-6600 Series @ 3,5 ГГц / Intel i7-4760 @ 3 ГГц",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia GTX 1050 TI",
+     "depolama": "5 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel i5 9600K @ 3,7 ГГц\nMemory: 8 GB RAM\nGraphics: Nvidia GTX 1060 6GB\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel i5 9600K @ 3,7 ГГц",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia GTX 1060 6GB",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 10.373,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 564230,
+  "ad": "Fire Pro Wrestling World",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "18 Dec, 2017",
+  "yakinda": false,
+  "inceleme": 3159,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/564230/header.jpg?t=1715700536",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: Intel(R) Core(TM) i5\nMemory: 4 GB RAM GB RAM\nGraphics: DirectX 9.0c compatible video card with minimum 512MB of VRAM\nDirectX: Version 9.0\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "Intel(R) Core(TM) i5",
+     "ram": "4 GB RAM GB RAM",
+     "ekran_karti": "DirectX 9.0c compatible video card with minimum 512MB of VRAM",
+     "directx": "Version 9.0",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.897,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 555950,
+  "ad": "Danganronpa Another Episode: Ultra Despair Girls",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "27 Jun, 2017",
+  "yakinda": false,
+  "inceleme": 7867,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/555950/header.jpg?t=1715701294",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit\nProcessor: Intel Core i3-530 CPU 2.93GHz or above\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX650 1GB or AMD HD 7700 1GB(DirectX 11 graphic card required)\nDirectX: Version 11\nStorage: 18 GB available space\nSound Card: DirectX 9.0c compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit",
+     "islemci": "Intel Core i3-530 CPU 2.93GHz or above",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX650 1GB or AMD HD 7700 1GB(DirectX 11 graphic card required)",
+     "directx": "Version 11",
+     "depolama": "18 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 64-bit\nProcessor: Intel Core i3-530 CPU 2.93GHz or above\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX650 1GB or AMD HD 7700 1GB(DirectX 11 graphic card required)\nDirectX: Version 11\nStorage: 18 GB available space\nSound Card: DirectX 9.0c compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit",
+     "islemci": "Intel Core i3-530 CPU 2.93GHz or above",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX650 1GB or AMD HD 7700 1GB(DirectX 11 graphic card required)",
+     "directx": "Version 11",
+     "depolama": "18 GB available space"
+    }
+   }
+  },
+  "pop": 13.085,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
  }
 ]

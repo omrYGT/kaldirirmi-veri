@@ -198,7 +198,7 @@
    "tur": "cpu",
    "durum": "tahmin",
    "ad": "I3-530",
-   "sayi": 18,
+   "sayi": 19,
    "oyunlar": [
     "Stellaris",
     "Call of Duty®: Black Ops III",
@@ -474,6 +474,16 @@
    "sayi": 1,
    "oyunlar": [
     "Nocturnal"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I7-4760",
+   "sayi": 1,
+   "oyunlar": [
+    "Last Room"
    ],
    "yeni": true
   },
