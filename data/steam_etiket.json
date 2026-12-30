@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 44,
-  "tarih": "2026-12-29"
+  "sayi": 16,
+  "tarih": "2026-12-30"
  },
  "oyunlar": {
   "10": {
@@ -4943,6 +4943,31 @@
    ],
    "tarih": "2026-12-23"
   },
+  "1279510": {
+   "etiket": [
+    "Building",
+    "Physics",
+    "Multiplayer",
+    "Automobile Sim",
+    "Racing",
+    "Crafting",
+    "Simulation",
+    "Driving",
+    "Free to Play",
+    "Destruction",
+    "3D",
+    "Indie",
+    "Singleplayer",
+    "Family Friendly",
+    "Action",
+    "Realistic",
+    "PvP",
+    "Colorful",
+    "Early Access",
+    "Logic"
+   ],
+   "tarih": "2026-12-30"
+  },
   "1280770": {
    "etiket": [
     "Free to Play",
@@ -5818,6 +5843,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1334010": {
+   "etiket": [
+    "Exploration",
+    "Hidden Object",
+    "Strategy",
+    "3D",
+    "Horror",
+    "Action",
+    "Choices Matter",
+    "Historical",
+    "Medieval",
+    "Fantasy",
+    "Logic",
+    "Crafting",
+    "Atmospheric",
+    "Adventure",
+    "Singleplayer",
+    "Soundtrack",
+    "Puzzle",
+    "First-Person",
+    "Difficult",
+    "Runner"
+   ],
+   "tarih": "2026-12-30"
+  },
   "1335200": {
    "etiket": [
     "Sexual Content",
@@ -6391,6 +6441,31 @@
    ],
    "tarih": "2026-12-14"
   },
+  "1382070": {
+   "etiket": [
+    "Puzzle Platformer",
+    "Puzzle",
+    "First-Person",
+    "Singleplayer",
+    "Abstract",
+    "Surreal",
+    "Psychological",
+    "Adventure",
+    "Physics",
+    "Atmospheric",
+    "Dark Humor",
+    "Action-Adventure",
+    "Exploration",
+    "3D Platformer",
+    "Colorful",
+    "Story Rich",
+    "Platformer",
+    "Stylized",
+    "Retro",
+    "Experimental"
+   ],
+   "tarih": "2026-12-30"
+  },
   "1382330": {
    "etiket": [
     "Anime",
@@ -6590,6 +6665,31 @@
     "Short"
    ],
    "tarih": "2026-12-14"
+  },
+  "1397390": {
+   "etiket": [
+    "VR",
+    "Stealth",
+    "Multiplayer",
+    "Simulation",
+    "Crime",
+    "Heist",
+    "Online Co-Op",
+    "Funny",
+    "Action",
+    "Horror",
+    "Exploration",
+    "Co-op",
+    "Platformer",
+    "3D Platformer",
+    "Physics",
+    "Immersive Sim",
+    "First-Person",
+    "Action-Adventure",
+    "Co-op Campaign",
+    "Dark Comedy"
+   ],
+   "tarih": "2026-12-30"
   },
   "1397920": {
    "etiket": [
@@ -10202,7 +10302,7 @@
   },
   "1809530": {
    "etiket": [],
-   "tarih": "2026-12-23"
+   "tarih": "2026-12-30"
   },
   "1809540": {
    "etiket": [
@@ -10472,6 +10572,27 @@
     "Immersive"
    ],
    "tarih": "2026-12-14"
+  },
+  "1850160": {
+   "etiket": [
+    "Simulation",
+    "Puzzle",
+    "Building",
+    "Physics",
+    "3D",
+    "Cartoon",
+    "Colorful",
+    "Level Editor",
+    "Singleplayer",
+    "Stylized",
+    "Crafting",
+    "Funny",
+    "Moddable",
+    "Sandbox",
+    "Casual",
+    "Multiplayer"
+   ],
+   "tarih": "2026-12-30"
   },
   "1850570": {
    "etiket": [
@@ -11296,6 +11417,56 @@
     "LGBTQ+"
    ],
    "tarih": "2026-12-14"
+  },
+  "1973530": {
+   "etiket": [
+    "Story Rich",
+    "Lore-Rich",
+    "Free to Play",
+    "Turn-Based Combat",
+    "Visual Novel",
+    "Great Soundtrack",
+    "Turn-Based Tactics",
+    "Singleplayer",
+    "Strategy",
+    "RPG",
+    "Turn-Based Strategy",
+    "Strategy RPG",
+    "Anime",
+    "Dark Fantasy",
+    "2D",
+    "PvE",
+    "Action",
+    "Sci-fi",
+    "Roguelite",
+    "Colorful"
+   ],
+   "tarih": "2026-12-30"
+  },
+  "1977530": {
+   "etiket": [
+    "Multiplayer",
+    "Free to Play",
+    "Co-op",
+    "Cooking",
+    "Simulation",
+    "Funny",
+    "Online Co-Op",
+    "Casual",
+    "First-Person",
+    "3D",
+    "VR",
+    "Singleplayer",
+    "Physics",
+    "Sandbox",
+    "Indie",
+    "Stylized",
+    "Psychological Horror",
+    "PvE",
+    "PvP",
+    "Souls-like"
+   ],
+   "tarih": "2026-12-30"
   },
   "1985810": {
    "etiket": [
@@ -12411,6 +12582,31 @@
     "Singleplayer"
    ],
    "tarih": "2026-12-15"
+  },
+  "2085660": {
+   "etiket": [
+    "Simulation",
+    "Strategy",
+    "Sandbox",
+    "Capitalism",
+    "Realistic",
+    "Life Sim",
+    "RTS",
+    "Time Management",
+    "2D",
+    "Isometric",
+    "Trading",
+    "Management",
+    "Stylized",
+    "Game Development",
+    "Modern",
+    "Economy",
+    "PvE",
+    "Artificial Intelligence",
+    "6DOF",
+    "Score Attack"
+   ],
+   "tarih": "2026-12-30"
   },
   "208580": {
    "etiket": [
@@ -14946,6 +15142,31 @@
     "Atmospheric"
    ],
    "tarih": "2026-12-14"
+  },
+  "2287220": {
+   "etiket": [
+    "Simulation",
+    "Strategy",
+    "Sports",
+    "Automobile Sim",
+    "Immersive Sim",
+    "Time Management",
+    "3D",
+    "Management",
+    "Realistic",
+    "Driving",
+    "Economy",
+    "Racing",
+    "Family Friendly",
+    "Tactical",
+    "Base Building",
+    "Choices Matter",
+    "PvE",
+    "Resource Management",
+    "Team-Based",
+    "Singleplayer"
+   ],
+   "tarih": "2026-12-30"
   },
   "2288340": {
    "etiket": [],
@@ -20282,6 +20503,31 @@
    ],
    "tarih": "2026-12-13"
   },
+  "2878980": {
+   "etiket": [
+    "Sports",
+    "Basketball",
+    "Simulation",
+    "eSports",
+    "3D",
+    "Controller",
+    "Management",
+    "PvP",
+    "Character Customization",
+    "Immersive Sim",
+    "Team-Based",
+    "Trading",
+    "Co-op",
+    "Local Co-Op",
+    "Multiplayer",
+    "Local Multiplayer",
+    "Online Co-Op",
+    "Singleplayer",
+    "4 Player Local",
+    "Gambling"
+   ],
+   "tarih": "2026-12-30"
+  },
   "287980": {
    "etiket": [
     "Strategy",
@@ -21309,7 +21555,7 @@
   },
   "3045200": {
    "etiket": [],
-   "tarih": "2026-12-23"
+   "tarih": "2026-12-30"
   },
   "304930": {
    "etiket": [
@@ -24086,6 +24332,10 @@
     "Indie"
    ],
    "tarih": "2026-12-12"
+  },
+  "3616550": {
+   "etiket": [],
+   "tarih": "2026-12-30"
   },
   "362490": {
    "etiket": [
@@ -33837,7 +34087,7 @@
   },
   "5246700": {
    "etiket": [],
-   "tarih": "2026-12-23"
+   "tarih": "2026-12-30"
   },
   "526870": {
    "etiket": [
@@ -34667,6 +34917,31 @@
    ],
    "tarih": "2026-12-13"
   },
+  "555950": {
+   "etiket": [
+    "Anime",
+    "Female Protagonist",
+    "Action",
+    "Third-Person Shooter",
+    "Story Rich",
+    "Singleplayer",
+    "Sexual Content",
+    "Great Soundtrack",
+    "Visual Novel",
+    "Violent",
+    "Psychological Horror",
+    "Horror",
+    "Puzzle",
+    "Nudity",
+    "Adventure",
+    "Detective",
+    "Dark",
+    "Survival Horror",
+    "Mystery",
+    "Shooter"
+   ],
+   "tarih": "2026-12-30"
+  },
   "557340": {
    "etiket": [
     "Action",
@@ -34857,6 +35132,22 @@
   "5641690": {
    "etiket": [],
    "tarih": "2026-12-26"
+  },
+  "564230": {
+   "etiket": [
+    "Simulation",
+    "Sports",
+    "Wrestling",
+    "Character Customization",
+    "Fighting",
+    "Multiplayer",
+    "2D",
+    "Retro",
+    "Singleplayer",
+    "Action",
+    "Local Multiplayer"
+   ],
+   "tarih": "2026-12-30"
   },
   "5659500": {
    "etiket": [

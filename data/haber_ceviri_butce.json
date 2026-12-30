@@ -1,1 +1,1 @@
-{"tarih": "2026-12-29", "istek": 15, "tekrar": 3, "hata": 3, "uyusmaz": 1, "hata_turu": {"HTTP 503": 3}, "uyusmaz_neden": {"çevrilmemiş (İngilizceyle aynı)": 1}}
+{"tarih": "2026-12-30", "istek": 13, "tekrar": 2, "hata": 3, "uyusmaz": 0, "hata_turu": {"HTTP 400": 1, "zaman aşımı": 2}, "uyusmaz_neden": {}}
