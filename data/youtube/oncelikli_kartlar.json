@@ -88,18 +88,31 @@
   },
   "320M": {
    "eklenme": "2026-12-27",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-30"
   },
   "GT 420M": {
    "eklenme": "2026-12-28",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-30"
   },
   "R7 M440": {
    "eklenme": "2026-12-28",
-   "deneme": 0
+   "deneme": 1,
+   "bulunamadi": "2026-12-30"
   },
   "315M": {
    "eklenme": "2026-12-28",
+   "deneme": 1,
+   "bulunamadi": "2026-12-30"
+  },
+  "HD 5570": {
+   "eklenme": "2026-12-29",
+   "deneme": 1,
+   "bulunamadi": "2026-12-30"
+  },
+  "Arc A530M": {
+   "eklenme": "2026-12-29",
    "deneme": 0
   }
  },

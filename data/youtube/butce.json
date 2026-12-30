@@ -1,76 +1,302 @@
 {
- "tarih": "2026-12-29",
- "saniye": 26268,
+ "tarih": "2026-12-30",
+ "saniye": 22518,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 120,
- "populer": 4,
+ "istek": 102,
+ "populer": 7,
  "populer_oyunlar": [
-  2767030,
-  221100
+  3159330,
+  271590,
+  1293830
  ],
  "populer_kanal": {
-  "2767030": "Benchmark Blitzz",
-  "221100": "zWORMz Gaming"
+  "3159330": "Benchmark Blitzz",
+  "271590": "zWORMz Gaming",
+  "1293830": "zWORMz Gaming"
  },
- "arama": 15,
+ "arama": 20,
  "yeni_nesil": 3,
  "gpu_dagilim": {
-  "yuksek": 33,
-  "dusuk": 3,
-  "diger": 26,
-  "normal": 5
+  "yuksek": 29,
+  "diger": 25,
+  "normal": 5,
+  "dusuk": 3
  },
  "model_istek": {
+  "gemini-3.8-flash": 17,
   "gemini-4-hydrogen": 14,
-  "gemini-3.8-flash": 14,
-  "gemini-3.5-flash-lite": 91
+  "gemini-3.5-flash-lite": 71
  },
- "model_dolu": {
-  "gemini-3.8-flash": 14
- },
- "ornek_istek": 10,
- "kanal_dogrulama": 3,
+ "model_dolu": {},
+ "ornek_istek": 8,
+ "kanal_dogrulama": 1,
  "kanal_istek": {
-  "UCAB89lnjc4d84tWcJ3T01gw": 10
+  "UCAB89lnjc4d84tWcJ3T01gw": 11
  },
- "laptop_saniye": 887,
- "yt_birim": 2478,
+ "laptop_saniye": 1698,
+ "yt_birim": 2760,
  "kart_aranan": [
-  "GT 430",
-  "HD 4870",
-  "820M",
-  "GT 130M",
-  "9650M GT"
+  "320M",
+  "GT 420M",
+  "R7 M440",
+  "315M",
+  "HD 5570"
  ],
- "kart_istek": 1,
+ "kart_istek": 3,
+ "oyun_video": {
+  "2417610": [
+   "OMbSUM12Sls"
+  ],
+  "-5": [
+   "L_PGNzbda4A",
+   "EgdvbYSQhM8"
+  ],
+  "444090": [
+   "CtBYfYFjHY0",
+   "uMC6Hc2iHd0"
+  ],
+  "17300": [
+   "tcziYDFfCVU"
+  ],
+  "230410": [
+   "xB7q57zi1SU",
+   "YyxBHcE5pqw"
+  ],
+  "304930": [
+   "VSFxdxYVcJ8",
+   "xv_qhQMNBds"
+  ],
+  "367520": [
+   "YMAAA-Ou7ww",
+   "OKuEXDFkdYU"
+  ],
+  "3932890": [
+   "TfnqRVY2ITI",
+   "kWo-dSdgxWk"
+  ],
+  "-8": [
+   "xmWRkgWqLBA",
+   "DqW2Hf2Ojhs"
+  ],
+  "648800": [
+   "C8-YlxV6Vq8",
+   "mybJXZlQkFg"
+  ],
+  "438100": [
+   "5bQWTBtj0Mw"
+  ],
+  "1426210": [
+   "A-EwNM0JAzc"
+  ],
+  "220": [
+   "STGFvH1fDHg",
+   "My9GAKlBHDs"
+  ],
+  "1794680": [
+   "QJB79wha1u8"
+  ],
+  "3159330": [
+   "3Za2HKXXhWU"
+  ],
+  "2246340": [
+   "PnUknNN0YNA"
+  ],
+  "686810": [
+   "VWLg51Z_ksk"
+  ],
+  "1088850": [
+   "9OZPaO3n_R4"
+  ],
+  "3280350": [
+   "bFISYNVP9qM"
+  ],
+  "271590": [
+   "a3hallwcA5k"
+  ],
+  "1293830": [
+   "AGyQly4nDH8",
+   "nPhStHxgtyw"
+  ],
+  "241930": [
+   "Ei7EnnzG_IE",
+   "4u1rBQZSH_k"
+  ],
+  "310560": [
+   "K2gPKTJfKAk",
+   "ym9Mv0Fy4E8"
+  ],
+  "232090": [
+   "HqAvjuOMoYE"
+  ],
+  "646910": [
+   "_0ebSFeaeZo"
+  ],
+  "365590": [
+   "apibmA0T5Co",
+   "kYFrQUnHP74"
+  ],
+  "202970": [
+   "AlB_Zr9Arp0",
+   "8Cd-ggrg6JM"
+  ],
+  "238090": [
+   "lQWc1AiTT_Q"
+  ],
+  "292730": [
+   "oIJRZwmaKcU"
+  ],
+  "227940": [
+   "q7A9ez1uGbU"
+  ],
+  "4465480": [
+   "g3jcPyU-lNA"
+  ],
+  "2399830": [
+   "b3cjWA2nB2s"
+  ],
+  "4435490": [
+   "Z8C8bPMPGC0"
+  ],
+  "2406770": [
+   "VzRV5cKOuCY"
+  ]
+ },
+ "oyun_saniye": {
+  "379430": 120,
+  "3321460": 42,
+  "1151640": 242,
+  "2417610": 120,
+  "-5": 1408,
+  "444090": 1097,
+  "17300": 260,
+  "230410": 980,
+  "304930": 776,
+  "367520": 1049,
+  "3932890": 666,
+  "-8": 1211,
+  "648800": 1530,
+  "438100": 1802,
+  "1426210": 548,
+  "220": 1798,
+  "1794680": 873,
+  "1091500": 130,
+  "3159330": 31,
+  "2246340": 868,
+  "686810": 310,
+  "1088850": 198,
+  "3280350": 171,
+  "271590": 60,
+  "1293830": 210,
+  "241930": 372,
+  "310560": 614,
+  "232090": 602,
+  "646910": 644,
+  "365590": 1563,
+  "202970": 578,
+  "238090": 272,
+  "292730": 523,
+  "227940": 299,
+  "4465480": 240,
+  "2399830": 60,
+  "4435490": 120,
+  "2406770": 106,
+  "8190": 25,
+  "-2": 25,
+  "3606480": 77,
+  "239140": 120,
+  "1326470": 120,
+  "10": 165,
+  "1237970": 70,
+  "107410": 70,
+  "1238840": 96,
+  "1332010": 360,
+  "393380": 120,
+  "1962700": 56,
+  "220240": 60,
+  "412020": 140,
+  "1196590": 120
+ },
+ "dagilim": [
+  27,
+  17,
+  2,
+  2
+ ],
+ "genis": {
+  "saniye": 12181,
+  "kontrol_istek": 7,
+  "aranan": [
+   -5,
+   4000,
+   230410,
+   304930,
+   367520,
+   -12,
+   322170,
+   3932890,
+   -8,
+   291550,
+   238960,
+   648800,
+   444090,
+   438100,
+   10,
+   1426210,
+   261550,
+   220,
+   389430,
+   1794680
+  ],
+  "bulunamayan": [
+   4000,
+   -12,
+   322170,
+   291550,
+   238960,
+   10,
+   261550,
+   389430
+  ],
+  "bulunan": 28,
+  "video": [
+   "EgdvbYSQhM8",
+   "xB7q57zi1SU",
+   "YyxBHcE5pqw",
+   "VSFxdxYVcJ8",
+   "xv_qhQMNBds",
+   "YMAAA-Ou7ww",
+   "OKuEXDFkdYU",
+   "TfnqRVY2ITI",
+   "kWo-dSdgxWk",
+   "xmWRkgWqLBA",
+   "DqW2Hf2Ojhs",
+   "C8-YlxV6Vq8",
+   "mybJXZlQkFg",
+   "uMC6Hc2iHd0",
+   "5bQWTBtj0Mw",
+   "A-EwNM0JAzc",
+   "STGFvH1fDHg",
+   "My9GAKlBHDs",
+   "QJB79wha1u8"
+  ]
+ },
  "atlanan_503": 1,
- "bekleyen": 1272,
- "kontrol_yeniden_saniye": 2917,
+ "bekleyen": 1289,
+ "yeniden_istek": 4,
+ "kontrol_yeniden_saniye": 1599,
  "kontrol_yeniden": {
-  "okunan": 33,
-  "kabul": 19,
-  "okunamadi": 1,
+  "okunan": 20,
+  "kabul": 7,
+  "okunamadi": 2,
   "fark": [
-   9.7,
-   8.3,
-   3.8,
-   2.8,
-   6.7,
-   8.7,
-   2.7,
-   15.0,
-   3.5,
-   18.2,
-   2.7,
-   12.8,
-   8.9,
-   0.0,
-   15.7,
-   5.9,
-   6.2,
-   14.6,
-   0.0
+   15.6,
+   49.4,
+   44.2,
+   39.1,
+   8.6,
+   7.9,
+   78.6
   ]
  }
 }

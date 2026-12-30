@@ -4,10 +4,20 @@
   "son": "2026-12-26",
   "neden": "Gemini videoda bölüm bulamadı"
  },
+ "3Za2HKXXhWU": {
+  "sayi": 1,
+  "son": "2026-12-30",
+  "neden": "Gemini videoda bölüm bulamadı"
+ },
  "6j0fZd9bVd0": {
   "sayi": 1,
   "son": "2026-12-24",
   "neden": "bölüm numaraları 0..1 değil: [0]"
+ },
+ "DqW2Hf2Ojhs": {
+  "sayi": 1,
+  "son": "2026-12-30",
+  "neden": "Gemini videoda bölüm bulamadı"
  },
  "HunCTm9nt04": {
   "sayi": 1,
@@ -19,14 +29,14 @@
   "son": "2026-12-29",
   "neden": "Gemini videoda bölüm bulamadı"
  },
- "OMbSUM12Sls": {
-  "sayi": 0,
-  "gecici": "2026-12-29"
- },
  "SeRz4119xVg": {
   "sayi": 1,
   "son": "2026-12-27",
   "neden": "Gemini hatası: Remote end closed connection without response"
+ },
+ "TiTQcwiE7uc": {
+  "sayi": 0,
+  "gecici": "2026-12-30"
  },
  "WnkkRZnBOXg": {
   "sayi": 1,
