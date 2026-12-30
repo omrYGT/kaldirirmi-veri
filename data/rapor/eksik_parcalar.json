@@ -27,6 +27,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "8700 GT",
+   "sayi": 1,
+   "oyunlar": [
+    "Modern Warships"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "ARC A570",
    "sayi": 1,
    "oyunlar": [
@@ -131,6 +141,16 @@
    "sayi": 1,
    "oyunlar": [
     "Baldi's Basics Classic Remastered"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "HD 8700",
+   "sayi": 1,
+   "oyunlar": [
+    "Modern Warships"
    ],
    "yeni": true
   },

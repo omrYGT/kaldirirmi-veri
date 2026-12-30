@@ -15444,5 +15444,45 @@
   "pop": 0.0,
   "eklenme": "2026-12-30",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3144230,
+  "ad": "Modern Warships",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Massively Multiplayer",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "4 Jun, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3144230/c7d7de121a7329688849256b1dbb9418819c1132/header.jpg?t=1790873757",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 (64bit)\nProcessor: 2.2 GHz\nMemory: 4 GB RAM\nGraphics: Compatible with DirectX 10.1: AMD Radeon HD 77XX / NVIDIA GeForce GTX 660. Minimum resolution – 720p\nNetwork: Broadband Internet connection\nStorage: 13 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64bit)",
+     "islemci": "2.2 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Compatible with DirectX 10.1: AMD Radeon HD 77XX / NVIDIA GeForce GTX 660. Minimum resolution – 720p",
+     "depolama": "13 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 (64bit)\nProcessor: 2.8 GHz\nMemory: 7 GB RAM\nGraphics: Compatible with DirectX 11: AMD Radeon HD 87XX / NVIDIA GeForce GTX 1060. Recommended resolution – 1080p\nNetwork: Broadband Internet connection\nStorage: 13 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64bit)",
+     "islemci": "2.8 GHz",
+     "ram": "7 GB RAM",
+     "ekran_karti": "Compatible with DirectX 11: AMD Radeon HD 87XX / NVIDIA GeForce GTX 1060. Recommended resolution – 1080p",
+     "depolama": "13 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
  }
 ]
