@@ -42,10 +42,14 @@ def oku(yol):
         return json.load(f)
 
 
+# Kural A'nın almadığı üç boyutlu oyunlar (uygulama_verisi.HAFIF_DISI ile aynı olmalı: HafifOyunlar)
+UC_BOYUTLU = {1971650, 2066020, 769950, 35720, 35700, 423230, 314660, 250320, 557340, 1046930, 489520, 880940, 1455840, 1258080}
+
+
 def hafif_mi(o):
     """Kural A'nın bağımsız yazımı: oyun kendiliğinden "ek": {"gpu": 1.6} alır mı (yayındaki satırdan; "ek"ine bakılmaz)"""
     kal = o.get("kalibrasyon") or {}
-    if "k" in o or "karma" in o or "k" in kal or "kc" in kal:
+    if "k" in o or "karma" in o or "k" in kal or "kc" in kal or o["id"] in UC_BOYUTLU:
         return False
     hafif = ("metroidvania pixel_graphics 2d_platformer side_scroller card_game deckbuilding roguelike_deckbuilder hand_drawn "
              "board_game idler visual_novel bullet_hell").split()
@@ -1303,6 +1307,20 @@ class HafifOyunlar(unittest.TestCase):
                      {"k": 1.0}, {"kalibrasyon": {"k": 1.0, "kc": 1.0}},
                      {"karma": {"k": 1.1, "ayar": KarmaAlani.AYAR, "yuksek": False}}, {"surumlu": {1}}):
             self.assertIsNone(self.ek(**alan), alan)
+
+    def test_uc_boyutlu_oyunlar_almaz(self):
+        self.assertEqual(uygulama_verisi.HAFIF_DISI, UC_BOYUTLU)
+        yayin = [{a: v for a, v in o.items() if a != "ek" or v != self.EK}
+                 for o in oku(os.path.join(topluluk_kalibrasyon.KOK, "yayin", "oyunlar.json"))]
+        self.assertLessEqual(UC_BOYUTLU, {o["id"] for o in yayin})
+        alan = {}
+        for ad, haric in (("listesiz", set()), ("listeli", UC_BOYUTLU)):
+            liste = [dict(o) for o in yayin]
+            with mock.patch.object(uygulama_verisi, "HAFIF_DISI", haric):
+                uygulama_verisi.hafif_ekle(liste)
+            alan[ad] = {o["id"] for o in liste if o.get("ek") == self.EK}
+        self.assertFalse(alan["listeli"] & UC_BOYUTLU)
+        self.assertEqual(alan["listesiz"] - alan["listeli"], alan["listesiz"] & UC_BOYUTLU)   # başka oyun etkilenmez
 
     def test_elle_yazilan_ek_degismez(self):
         self.assertEqual(self.ek(ek={"gpu": 0.9}), {"gpu": 0.9})

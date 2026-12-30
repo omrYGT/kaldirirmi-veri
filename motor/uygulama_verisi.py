@@ -390,16 +390,33 @@ AGIR_ETIKETLER = {'first_person', 'third_person', 'third_person_shooter', 'fps',
                   'walking_simulator', 'massively_multiplayer', 'mmorpg', 'voxel', 'cinematic', 'space',
                   'character_action_game', 'spectacle_fighter', '2d_fighter', 'fighting'}
 HAFIF_MIN_GPU = 20      # minimum ekran kartı puanı bunun üstündeyse oyun hafif sayılmaz
+# Etiketleri uyan ama üç boyutlu olan ölçümsüz oyunlar (elle bakıldı, 30.12.2026): çarpan almaz
+HAFIF_DISI = {
+    1971650,   # OCTOPATH TRAVELER II
+    2066020,   # Soulstone Survivors
+    769950,    # Panzer Strategy
+    35720,     # Trine 2: Complete Story
+    35700,     # Trine Enchanted Edition
+    423230,    # Furi
+    314660,    # Oddworld: New 'n' Tasty
+    250320,    # The Wolf Among Us
+    557340,    # My Friend Pedro
+    1046930,   # Dota Underlords
+    489520,    # Minion Masters
+    880940,    # Pummel Party
+    1455840,   # Dorfromantik
+    1258080,   # Shop Titans
+}
 
 
 def hafif_ekle(out, surumlu=()):
     """30.12.2026+: ölçümsüz iki boyutlu ve hafif oyunlara "ek": {"gpu": 1.6} (topluluk_kalibrasyon.HAFIF_EK). Geliştiriciler bu
     oyunlara gerçek ihtiyacın çok üstünde kart yazıyor (Dead Cells, GT 1030, Yüksek: ölçülen 307, tahmin 55; Hollow Knight,
     Vega 8, Orta: 45'e karşı 36). Yalnız kaynağı "gereksinim" olan (k, kc, karma yok), elle yazılmış "ek"i olmayan oyuna;
-    surumlu: Minecraft ailesi, almaz. Her üretimde yeniden yazılır: oyun ölçülünce kendiliğinden kalkar."""
+    HAFIF_DISI ve surumlu (Minecraft ailesi) almaz. Her üretimde yeniden yazılır: oyun ölçülünce kendiliğinden kalkar."""
     for o in out:
         etiket, gpu = set(o.get('etiket') or ()), (o.get('min') or {}).get('gpu')
-        if (kanit.F.kaynak(o) == 'gereksinim' and not o.get('ek') and o['id'] not in surumlu
+        if (kanit.F.kaynak(o) == 'gereksinim' and not o.get('ek') and o['id'] not in surumlu and o['id'] not in HAFIF_DISI
                 and etiket & HAFIF_ETIKETLER and not etiket & AGIR_ETIKETLER and (gpu is None or gpu <= HAFIF_MIN_GPU)):
             o['ek'] = dict(topluluk_kalibrasyon.HAFIF_EK)
 

@@ -119,6 +119,7 @@ SERI = {"cod black ops", "cod modern warfare", "cod modern warfare 2", "civ v", 
 # Adlarda geçen ve takma ad yüzünden de sonuç getiren kelimeler (29.12.2026'da tek tek bakıldı)
 KABUL = {
     "2015",                 # Need for Speed (2015)
+    "2019",                 # Call of Duty: Modern Warfare (2019); ayrıca Airport Simulator 2019
     "delta", "remake", "ww2", "online", "line",     # MGS Delta, yeniden yapımlar, WWII, GTA Online
     "she", "sun",           # "nfs heat" / "nfs unbound" içinde rastlantı; iki ad da gerekli
 }
