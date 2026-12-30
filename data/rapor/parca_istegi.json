@@ -1024,6 +1024,12 @@
    "ad": "Intel Pentium P6100",
    "puan": 8,
    "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-720QM",
+   "puan": 14,
+   "tarih": "2026-12-30"
   }
  ]
 }
