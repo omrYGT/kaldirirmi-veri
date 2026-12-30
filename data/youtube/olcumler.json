@@ -12368,9 +12368,11 @@
   "low1": 91.0,
   "okuma": 7,
   "yayilim": 0.02,
-  "durum": "otomatik",
+  "durum": "kontrol",
   "tarih": "2026-12-17",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "celiski": "bekliyor",
+  "not": "tahminle çelişiyor"
  },
  {
   "video": "Cl8xNvbMMLg",
