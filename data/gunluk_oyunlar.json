@@ -15566,5 +15566,82 @@
   "pop": 12.034,
   "eklenme": "2026-12-30",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2948190,
+  "ad": "World of Sea Battle",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Massively Multiplayer",
+   "RPG",
+   "Free To Play",
+   "Early Access"
+  ],
+  "cikis_tarihi": "21 Oct, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2948190/831f39f088adb6b5d69af9602b2067041ccc2783/header.jpg?t=1797517192",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit)\nProcessor: Intel Core i5-4570 3.2 GHz or AMD Phenom II X4 B60 3.3 GHz\nMemory: 4 GB RAM\nGraphics: GeForce GTX 460 1GB or AMD Radeon HD 6850 1GB (Shader Model 5.0 support required)\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Intel Core i5-4570 3.2 GHz or AMD Phenom II X4 B60 3.3 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 460 1GB or AMD Radeon HD 6850 1GB (Shader Model 5.0 support required)",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 (64-bit)\nProcessor: Intel Core i7-3770 3.4 GHz or AMD FX-9370 4.4 GHz\nMemory: 8 GB RAM\nGraphics: GeForce GTX 660 2GB or AMD Radeon HD 7850 2GB (Shader Model 5.0 support required)\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 (64-bit)",
+     "islemci": "Intel Core i7-3770 3.4 GHz or AMD FX-9370 4.4 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 660 2GB or AMD Radeon HD 7850 2GB (Shader Model 5.0 support required)",
+     "directx": "Version 11",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2368190,
+  "ad": "Bem Feito",
+  "ucretsiz": false,
+  "turler": [
+   "Indie"
+  ],
+  "cikis_tarihi": "8 Nov, 2023",
+  "yakinda": false,
+  "inceleme": 102,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2368190/98db777d86712d24f6d1e6c64c5fd3629e156b69/header.jpg?t=1772743889",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: 64-bit Windows 7 / Windows 10\nProcessor: 1.7+ GHz or better\nMemory: 4 GB RAM\nGraphics: Intel HD 3000 or better\nDirectX: Version 11\nStorage: 1500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 7 / Windows 10",
+     "islemci": "1.7+ GHz or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD 3000 or better",
+     "directx": "Version 11",
+     "depolama": "1500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nMemory: 8 GB RAM",
+    "alanlar": {
+     "ram": "8 GB RAM"
+    }
+   }
+  },
+  "pop": 7.432,
+  "eklenme": "2026-12-30",
+  "kaynak": "gunluk"
  }
 ]

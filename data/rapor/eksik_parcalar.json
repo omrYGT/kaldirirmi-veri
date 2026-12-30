@@ -1553,8 +1553,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Intel/AMD"
+  },
+  {
+   "oyun": "Bem Feito",
+   "id": 2368190,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "1.7+ GHz or better"
   }
  ],
- "okunamayan_toplam": 270,
+ "okunamayan_toplam": 271,
  "guven_tutarsiz": []
 }
