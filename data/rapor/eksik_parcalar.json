@@ -327,6 +327,19 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "RYZEN 3 3300U",
+   "sayi": 4,
+   "oyunlar": [
+    "Brick Rigs",
+    "Asphalt Legends ",
+    "Palia",
+    "Fortnite"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-3250",
    "sayi": 3,
    "oyunlar": [
@@ -345,18 +358,6 @@
     "We Were Here Forever",
     "Old Money – Build Your Dynasty",
     "Footy Manager"
-   ],
-   "yeni": true
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "RYZEN 3 3300U",
-   "sayi": 3,
-   "oyunlar": [
-    "Brick Rigs",
-    "Asphalt Legends ",
-    "Fortnite"
    ],
    "yeni": true
   },
@@ -494,6 +495,16 @@
    "sayi": 1,
    "oyunlar": [
     "Death Fungeon"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
+   "ad": "I5-7300",
+   "sayi": 1,
+   "oyunlar": [
+    "Palia"
    ],
    "yeni": true
   },

@@ -58,6 +58,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core 5 210H",
+   "kisi": 2
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-3470",
    "kisi": 2
   },
@@ -69,6 +74,11 @@
   {
    "tur": "gpu",
    "ad": "GTX 1050 3GB",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
+   "ad": "GTX 750 Ti 4GB",
    "kisi": 2
   },
   {
@@ -119,11 +129,6 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 8940HX",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core 5 210H",
    "kisi": 1
   },
   {
@@ -183,6 +188,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "930MX",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 1060 6GB",
    "kisi": 1
   },
@@ -199,11 +209,6 @@
   {
    "tur": "gpu",
    "ad": "GTX 750",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "GTX 750 Ti 4GB",
    "kisi": 1
   },
   {
