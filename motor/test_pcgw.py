@@ -243,6 +243,16 @@ class GercekVeri(unittest.TestCase):
         # Sonic Adventure DX: PCGW "Gameplay is capped at 60 FPS" (29.12.2026, Ömer sayfadan doğruladı)
         self.assertEqual(etkin.get("71250"), 60)
         self.assertIn("Gameplay is capped at 60 FPS", fk["notlar"]["71250"])
+        # 0.12.3 (31.12.2026): 20 yeni kilit; config'ten açılabilenler ve GTA V Enhanced (kaynağı forum) kilit değil
+        for kilit, liste in ((30, "359870 377840"),
+                             (60, "2417610 485510 1382330 1237320 851850 349040 1384160 257850 881100 460950 1337520 "
+                                  "813230 3717070"),
+                             (120, "2513280 1888160 2909400 1448440 1971650")):
+            for a in liste.split():
+                self.assertEqual(etkin.get(a), kilit, a)
+                self.assertIn(f"{kilit} FPS", fk["notlar"].get(a, ""), a)
+        for a in ("3240220", "489830", "377160", "1151340", "1222140", "208650", "287700", "1790600", "268910", "367520"):
+            self.assertNotIn(a, etkin)
         self.assertIn("mod", fk["_aciklama"])
         self.assertTrue(set(fk.get("haric_notlar", {})) <= haric)
 
