@@ -172,7 +172,8 @@
   {"ad": "Intel Core i7-12650HX", "marka": "Intel", "puan": 107, "laptop": true, "eslesme": ["I7-12650HX"], "kaynak": "Parça kataloğu: Technical City 105, Wikipedia (hız, çekirdek) 109 (kıyas: Core i7-12800H, Core Ultra 5 135H, Core i7-12700H)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "Intel Core i7-3930K", "marka": "Intel", "puan": 44, "laptop": false, "eslesme": ["I7-3930K"], "kaynak": "Parça kataloğu: Technical City 46, Wikipedia (hız, çekirdek, bellek) 42 (kıyas: Core i7-5820K, Core i7-4790K, Core i7-6700)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "AMD Ryzen 3 2300X", "marka": "AMD", "puan": 54, "laptop": false, "eslesme": ["RYZEN 3 2300X"], "kaynak": "Parça kataloğu: Technical City 52, Wikipedia (hız, çekirdek, bellek) 56 (kıyas: Ryzen 3 2200G, Ryzen 3 3200G, Ryzen 3 1300X)", "eklenme": "2026-12-31", "katalog": true},
-  {"ad": "Intel Core i5-7300U", "marka": "Intel", "puan": 32, "laptop": true, "eslesme": ["I5-7300U"], "kaynak": "Parça kataloğu: Technical City 31, Notebookcheck 32 (kıyas: Core i7-7500U, Core i5-7200U, Pentium G4560)", "eklenme": "2026-12-31", "katalog": true}
+  {"ad": "Intel Core i5-7300U", "marka": "Intel", "puan": 32, "laptop": true, "eslesme": ["I5-7300U"], "kaynak": "Parça kataloğu: Technical City 31, Notebookcheck 32 (kıyas: Core i7-7500U, Core i5-7200U, Pentium G4560)", "eklenme": "2026-12-31", "katalog": true},
+  {"ad": "Intel Core Ultra 5 250KF Plus", "marka": "Intel", "puan": 145, "laptop": false, "eslesme": ["ULTRA 5 250KF PLUS"], "kaynak": "Parça kataloğu: Technical City 143, Wikipedia (hız, çekirdek, bellek) 146 (kıyas: Core Ultra 7 265F, Core Ultra 7 265, Core i7-14700K)", "eklenme": "2026-12-31", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

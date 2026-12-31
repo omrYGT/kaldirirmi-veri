@@ -37,11 +37,6 @@
    "kisi": 3
   },
   {
-   "tur": "gpu",
-   "ad": "RTX 4050 Laptop",
-   "kisi": 3
-  },
-  {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 7500F",
    "kisi": 2
@@ -88,6 +83,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 4050 Laptop",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 4060",
    "kisi": 2
   },
@@ -104,11 +104,6 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 5600",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 7235HS",
    "kisi": 1
   },
   {
@@ -333,7 +328,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 306,
+ "kuyrukta": 307,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1179,6 +1174,12 @@
    "tur": "gpu",
    "ad": "R7 M265",
    "puan": 4.0,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core Ultra 5 250KF Plus",
+   "puan": 145,
    "tarih": "2026-12-31"
   }
  ]
