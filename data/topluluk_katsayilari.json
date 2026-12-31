@@ -325,11 +325,11 @@
   "youtube": 2
  },
  "1182900": {
-  "cihaz": 9,
-  "grup": 3,
-  "k": 0.701,
+  "cihaz": 12,
+  "grup": 4,
+  "k": 0.685,
   "kullanici": 0,
-  "youtube": 3
+  "youtube": 4
  },
  "1190000": {
   "cihaz": 9,
@@ -339,11 +339,11 @@
   "youtube": 3
  },
  "1196590": {
-  "cihaz": 12,
-  "grup": 4,
-  "k": 1.272,
+  "cihaz": 24,
+  "grup": 8,
+  "k": 1.282,
   "kullanici": 0,
-  "youtube": 4
+  "youtube": 8
  },
  "1203220": {
   "cihaz": 9,
@@ -527,11 +527,11 @@
   "youtube": 17
  },
  "1293830": {
-  "cihaz": 6,
-  "grup": 2,
-  "k": 0.738,
+  "cihaz": 12,
+  "grup": 4,
+  "k": 0.839,
   "kullanici": 0,
-  "youtube": 2
+  "youtube": 4
  },
  "1325200": {
   "cihaz": 6,
@@ -919,6 +919,16 @@
   "kullanici": 0,
   "youtube": 3
  },
+ "202970": {
+  "cihaz": 3,
+  "eski": null,
+  "grup": 1,
+  "k": 1.265,
+  "kc": 1.425,
+  "kcAyar": 1.5,
+  "kullanici": 0,
+  "youtube": 1
+ },
  "203160": {
   "cihaz": 6,
   "grup": 2,
@@ -983,6 +993,16 @@
   "k": 0.751,
   "kullanici": 0,
   "youtube": 2
+ },
+ "2101960": {
+  "cihaz": 3,
+  "eski": null,
+  "grup": 1,
+  "k": 1.804,
+  "kc": 1.06,
+  "kcAyar": 1.0,
+  "kullanici": 0,
+  "youtube": 1
  },
  "2124490": {
   "cihaz": 9,
@@ -1088,6 +1108,13 @@
   "kcAyar": 1.286,
   "kullanici": 0,
   "youtube": 3
+ },
+ "2277560": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.847,
+  "kullanici": 0,
+  "youtube": 1
  },
  "2300320": {
   "cihaz": 6,
@@ -1258,11 +1285,20 @@
   "youtube": 5
  },
  "2456740": {
-  "cihaz": 6,
-  "grup": 2,
-  "k": 1.409,
+  "cihaz": 9,
+  "eski": {
+   "cihaz": 6,
+   "grup": 2,
+   "k": 1.409,
+   "kullanici": 0,
+   "youtube": 2
+  },
+  "grup": 3,
+  "k": 1.548,
+  "kc": 1.329,
+  "kcAyar": 1.208,
   "kullanici": 0,
-  "youtube": 2
+  "youtube": 3
  },
  "2479810": {
   "cihaz": 48,
@@ -1549,11 +1585,20 @@
   "youtube": 4
  },
  "3017860": {
-  "cihaz": 9,
-  "grup": 3,
-  "k": 0.968,
+  "cihaz": 12,
+  "eski": {
+   "cihaz": 9,
+   "grup": 3,
+   "k": 0.968,
+   "kullanici": 0,
+   "youtube": 3
+  },
+  "grup": 4,
+  "k": 1.049,
+  "kc": 1.019,
+  "kcAyar": 1.073,
   "kullanici": 0,
-  "youtube": 3
+  "youtube": 4
  },
  "304390": {
   "cihaz": 12,
@@ -1846,6 +1891,13 @@
   "k": 1.705,
   "kullanici": 0,
   "youtube": 2
+ },
+ "393380": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 1.349,
+  "kullanici": 0,
+  "youtube": 1
  },
  "397540": {
   "cihaz": 15,

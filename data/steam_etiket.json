@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 12,
+  "sayi": 15,
   "tarih": "2026-12-31"
  },
  "oyunlar": {
@@ -7391,6 +7391,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "1460220": {
+   "etiket": [
+    "Horror",
+    "Survival Horror",
+    "Stealth",
+    "First-Person",
+    "Violent",
+    "Artificial Intelligence",
+    "Atmospheric",
+    "Psychological Horror",
+    "Adventure",
+    "Villain Protagonist",
+    "Multiple Endings",
+    "Mystery",
+    "Dark",
+    "Singleplayer",
+    "Immersive Sim",
+    "Realistic",
+    "Thriller",
+    "Physics",
+    "Action",
+    "Early Access"
+   ],
+   "tarih": "2026-12-31"
+  },
   "1462040": {
    "etiket": [
     "RPG",
@@ -14056,6 +14081,18 @@
     "RPG"
    ],
    "tarih": "2026-12-12"
+  },
+  "2202880": {
+   "etiket": [
+    "Racing",
+    "Casual",
+    "Automobile Sim",
+    "3D",
+    "Driving",
+    "Singleplayer",
+    "Indie"
+   ],
+   "tarih": "2026-12-31"
   },
   "220440": {
    "etiket": [
@@ -21181,6 +21218,10 @@
   "2943740": {
    "etiket": [],
    "tarih": "2026-12-27"
+  },
+  "2947440": {
+   "etiket": [],
+   "tarih": "2026-12-31"
   },
   "2948190": {
    "etiket": [],

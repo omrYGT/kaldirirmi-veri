@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 3,
+  "sayi": 6,
   "tarih": "2026-12-31"
  },
  "oyunlar": {
@@ -2040,6 +2040,10 @@
    "sayfa": "Pacific Drive",
    "tarih": "2026-12-07"
   },
+  "1460220": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
+  },
   "1462040": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -3997,6 +4001,10 @@
    "motor": "Dunia 2",
    "sayfa": "Far Cry 3",
    "tarih": "2026-12-07"
+  },
+  "2202880": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "220440": {
    "bulundu": true,
@@ -6053,6 +6061,10 @@
    "bulundu": true,
    "sayfa": "Prologue: Go Wayback!",
    "tarih": "2026-12-27"
+  },
+  "2947440": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "2948190": {
    "bulundu": false,
