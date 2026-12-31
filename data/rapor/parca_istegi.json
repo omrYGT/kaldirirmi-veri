@@ -23,12 +23,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "GT 730 4GB",
-   "kisi": 4
+   "ad": "GT 210",
+   "kisi": 3
   },
   {
    "tur": "gpu",
-   "ad": "GT 210",
+   "ad": "GT 730 4GB",
    "kisi": 3
   },
   {
@@ -114,11 +114,6 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 7235HS",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 7600X",
    "kisi": 1
   },
   {
@@ -363,7 +358,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 295,
+ "kuyrukta": 298,
  "eklenen": [
   {
    "tur": "gpu",

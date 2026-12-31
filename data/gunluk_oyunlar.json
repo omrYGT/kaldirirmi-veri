@@ -15801,5 +15801,77 @@
   "pop": 14.392,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1460220,
+  "ad": "Evil Nun: The Broken Mask",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "7 Dec, 2023",
+  "yakinda": false,
+  "inceleme": 1120,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1460220/49c4680ded5dfb89706b67802765b5724e3ddb75/header.jpg?t=1754641948",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 64-bit, Windows 8.1, Windows 10\nProcessor: Intel Core i3-2100 / AMD® FX-6300\nMemory: 2 GB RAM\nGraphics: NVIDIA® GeForce GTX 750 Ti / ATI Radeon HD 7950\nStorage: 5 GB available space\nAdditional Notes: Controller support: Microsoft Xbox ® Controller for Windows® (or equivalent) recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-bit, Windows 8.1, Windows 10",
+     "islemci": "Intel Core i3-2100 / AMD® FX-6300",
+     "ram": "2 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce GTX 750 Ti / ATI Radeon HD 7950",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: 64-bit Windows 7, Windows 8.1, or Windows 10\nProcessor: Intel Core i7-3770 / AMD® FX-8350\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce GTX 970 / ATI Radeon R9 series\nStorage: 5 GB available space\nAdditional Notes: Controller support: Microsoft Xbox ® Controller for Windows® (or equivalent) recommended",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 7, Windows 8.1, or Windows 10",
+     "islemci": "Intel Core i7-3770 / AMD® FX-8350",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce GTX 970 / ATI Radeon R9 series",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 10.546,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2202880,
+  "ad": "Car Parking",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Racing"
+  ],
+  "cikis_tarihi": "17 Nov, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2202880/header.jpg?t=1668704689",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7/8/10\nProcessor: Intel Core 2 Duo E6320 (2*1866) or equivalent\nMemory: 2 GB RAM\nGraphics: Geforce 750/Radeon R9 270X or higher\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10",
+     "islemci": "Intel Core 2 Duo E6320 (2*1866) or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Geforce 750/Radeon R9 270X or higher",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]
