@@ -57,11 +57,6 @@
    "kisi": 2
   },
   {
-   "tur": "cpu",
-   "ad": "Intel Core i7-10750H",
-   "kisi": 2
-  },
-  {
    "tur": "gpu",
    "ad": "GT 630",
    "kisi": 2
@@ -199,6 +194,11 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-9400",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-10750H",
    "kisi": 1
   },
   {
@@ -368,7 +368,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 302,
+ "kuyrukta": 304,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1148,6 +1148,12 @@
    "tur": "cpu",
    "ad": "AMD Ryzen 7 8840HX",
    "puan": 132,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD A10-7870K",
+   "puan": 17,
    "tarih": "2026-12-31"
   }
  ]
