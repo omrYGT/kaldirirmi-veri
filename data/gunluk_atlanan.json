@@ -50,6 +50,12 @@
   "tarih": "2026-12-29",
   "istendi": true
  },
+ "450240": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "Bullet Force",
+  "istendi": true
+ },
  "715130": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -84,6 +90,18 @@
   "neden": "cikmadi",
   "tarih": "2026-12-31",
   "ad": "Deadlock",
+  "istendi": true
+ },
+ "1515370": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "Smuggler Simulator",
+  "istendi": true
+ },
+ "1728620": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "IKUMA - The Frozen Compass",
   "istendi": true
  },
  "1731290": {
@@ -163,6 +181,12 @@
   "neden": "cikmadi",
   "tarih": "2026-12-31",
   "ad": "Car Mechanic Simulator 2027",
+  "istendi": true
+ },
+ "2730860": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "FREELIFE",
   "istendi": true
  },
  "2764530": {
