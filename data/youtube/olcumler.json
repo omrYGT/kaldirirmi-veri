@@ -32356,6 +32356,7 @@
  {
   "video": "Z8C8bPMPGC0",
   "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "not": "ayar uygulamada yok",
   "bas": 52,
   "oyun_id": 4435490,
   "gpu": "GTX 750 Ti 2GB",
@@ -32373,7 +32374,7 @@
   "low1": 15.0,
   "okuma": 5,
   "yayilim": 0.14,
-  "durum": "otomatik",
+  "durum": "kontrol",
   "yontem": 2,
   "avg": 20.0,
   "anlik": 21.0,
@@ -45090,7 +45091,7 @@
   "ornek_fark": 0.211,
   "ornek_tarih": "2026-12-31",
   "ornek_avg": null,
-  "not": "örneklem kontrolünde gemini-4-hydrogen 102.7 okudu (fark %21)"
+  "not": "örneklem kontrolünde gemini-4-hydrogen 102.7 okudu (fark %21); ayar uygulamada yok"
  },
  {
   "video": "lQxj1ZWqmlw",
