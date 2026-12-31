@@ -1171,6 +1171,18 @@
    "ad": "Intel Core Ultra 5 250KF Plus",
    "puan": 145,
    "tarih": "2026-12-31"
+  },
+  {
+   "tur": "gpu",
+   "ad": "UHD 610",
+   "puan": 2.5,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "gpu",
+   "ad": "R5 M430",
+   "puan": 4.0,
+   "tarih": "2026-12-31"
   }
  ]
 }

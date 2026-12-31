@@ -540,6 +540,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "RYZEN 3 2200",
+   "sayi": 1,
+   "oyunlar": [
+    "MOUSE: P.I. For Hire"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "RYZEN 3 4300G",
    "sayi": 1,
    "oyunlar": [

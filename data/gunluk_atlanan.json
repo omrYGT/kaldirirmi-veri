@@ -80,6 +80,12 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-29"
  },
+ "1422450": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "Deadlock",
+  "istendi": true
+ },
  "1731290": {
   "neden": "cikmadi",
   "tarih": "2026-12-31",
@@ -124,13 +130,31 @@
   "ad": "Cuttlefish",
   "istendi": true
  },
+ "2302120": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "Infinitum: The Backrooms Story",
+  "istendi": true
+ },
  "2381520": {
   "neden": "cikmadi",
   "tarih": "2026-12-31",
   "ad": "Unrecord",
   "istendi": true
  },
+ "2513270": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "UvsU: You vs You",
+  "istendi": true
+ },
  "2607340": "2026-12-24",
+ "2692660": {
+  "neden": "cikmadi",
+  "tarih": "2026-12-31",
+  "ad": "Car Mechanic Simulator 2027",
+  "istendi": true
+ },
  "2764530": {
   "neden": "cikmadi",
   "tarih": "2026-12-31",
