@@ -6,10 +6,13 @@
   3. FPS hesabı hiç değişmez; engellenmeyen her oyunda seviye ve hedef de şartsız kayıtla aynı.
   4. Çelişki denetimi: tahmine katılan bir ölçümün kartı ya da işlemcisi o oyunda "açılmaz" çıkamaz.
   5. Eski biçimli ya da bozuk veri hata vermez, hiçbir şeyi engellemez.
+  6. Site: oyun ve kart sayfalarında FPS yerine "Açılmaz"; örnek cümle, soru-cevap ve arama açıklaması açılan kartlardan.
 Veri dosyaları ve üretimi: motor/test_acilmama.py. Ağa çıkmaz.  Kullanım:  python site/test_acilmaz.py
 """
 import os
+import re
 import sys
+import tempfile
 import unittest
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +20,7 @@ sys.path[:0] = [os.path.join(KOK, k) for k in ("site", "motor")]
 import acilmama  # noqa: E402
 import fps_motoru as F  # noqa: E402
 import test_fps_motoru as E  # noqa: E402
+import uret  # noqa: E402
 
 VERI = E._oku(os.path.join(KOK, "data", "acilmama.json"))
 KART = {int(a): k for a, k in VERI["kart"].items()}
@@ -254,6 +258,93 @@ class EskiVeri(Ortak):
         _, farklar = E.karsilastir(sonuc, oyunlar, durumlar, {a["ad"]: a for a in p["gpu"]}, {b["ad"]: b for b in p["cpu"]})
         self.assertEqual(farklar[:10], [])
         self.assertEqual(sum(1 for s in sonuc if s[-1]), 3 * 2 + 3)     # kart: 2 kayıt x 3 işlemci; işlemci: 1 kayıt x 3 kart
+
+
+class Site(unittest.TestCase):
+    """Sitedeki sayfalar (site/uret.py), sitenin kendi kartlarıyla"""
+    @classmethod
+    def setUpClass(cls):
+        cls.site = s = uret.Site(os.path.join(tempfile.gettempdir(), "kullanilmaz"))
+        for o in s.oyunlar:
+            if o["id"] in KART:
+                o["kartSarti"] = {a: KART[o["id"]][a] for a in ("neden", "acilmaz")}
+            if o["id"] in ISLEMCI:
+                o["islemciSarti"] = ISLEMCI[o["id"]]
+        cls.oyun = {o["id"]: o for o in s.oyunlar}
+        cls.sartli = [o for i, o in cls.oyun.items() if i in KART or i in ISLEMCI]
+
+    def satirlar(self, sayfa):
+        """{ilk hücredeki ad: satırın geri kalanı}"""
+        govde = sayfa.split('<table class="tablo">')[1].split("</tbody>")[0].split("<tbody>")[1]
+        return {uret.html.unescape(re.search(r">([^<]+)</a>", s).group(1)): s.split("</td>", 1)[1]
+                for s in govde.split("<tr>")[1:]}
+
+    def test_oyun_sayfasi(self):
+        kapanan = 0
+        for o in self.sartli:
+            for dil, acilmaz in (("tr", "Açılmaz"), ("en", "Won't launch")):
+                sayfa = self.site.oyun_sayfasi(o, dil, [])[2]
+                satir = self.satirlar(sayfa)
+                self.assertEqual(len(satir), len(self.site.kartlar))
+                kapali = {k["ad"] for k in self.site.kartlar if F.acilmaz(o, k["pc"])}
+                for ad, s in satir.items():
+                    if ad in kapali:
+                        self.assertEqual(s, f'<td class="f k" colspan="5">{acilmaz}</td></tr>', (o["ad"], ad))
+                    else:
+                        self.assertEqual(len(re.findall(r'<td class="f [yak]">\d+\+?', s)), 5, (o["ad"], ad))
+                self.assertEqual(uret.M[dil]["acilmaz_not"] in sayfa, bool(kapali), o["ad"])
+                # Arama sonucundaki açıklama yalnız FPS gösterilen kartları sayar
+                aciklama = re.search(r'<meta name="description" content="([^"]*)"', sayfa).group(1)
+                self.assertRegex(aciklama, rf"\b{len(self.site.kartlar) - len(kapali)} (ekran kartında|graphics cards)")
+                kapanan += len(kapali)
+        self.assertGreater(kapanan, 40)
+
+    def test_ornek_acilan_karttan(self):
+        """Örnek cümle, açıklama ve soru-cevap hiçbir zaman açılmayan kartın FPS'ini yazmaz"""
+        doom, tum = self.oyun[DOOM], self.site.kartlar
+        self.addCleanup(setattr, self.site, "kartlar", tum)
+        self.site.kartlar = [k for k in tum if k["ad"] in ("GTX 1050 Ti", "GTX 1650", "GTX 1660 Super", "RTX 2060 6GB")]
+        for dil in ("tr", "en"):
+            sayfa = self.site.oyun_sayfasi(doom, dil, [])[2]
+            tablo = sayfa.split("</table>")[0].split('<table class="tablo">')[1]
+            for ad in ("GTX 1050 Ti", "GTX 1650", "GTX 1660 Super"):
+                self.assertNotIn(ad, sayfa.replace(tablo, ""), ad)
+            self.assertIn("RTX 2060 6GB", sayfa.replace(tablo, ""))
+        # Örnek bulunabilsin: her oyun sitedeki kartların en az birinde açılır
+        for o in self.sartli:
+            self.assertTrue(any(F.acilmaz(o, k["pc"]) is None for k in tum), o["ad"])
+
+    def test_kart_sayfasi(self):
+        k = next(k for k in self.site.kartlar if k["ad"] == "Iris Xe")
+        for dil, acilmaz in (("tr", "Açılmaz"), ("en", "Won't launch")):
+            sayfa = self.site.kart_sayfasi(k, dil)[2]
+            satir = self.satirlar(sayfa)
+            self.assertEqual(satir["Marvel Rivals"], f'<td class="f k" colspan="5">{acilmaz}</td></tr>')
+            self.assertNotIn(acilmaz, satir["ELDEN RING"])
+            self.assertIn(uret.M[dil]["acilmaz_not"], sayfa)
+        # Açılmayan oyun "Kaldırmaz" sayacına girer, "Rahat oynar"a girmez
+        say = [int(n) for n in re.findall(r'<strong class="f [yak]">(\d+)</strong>', self.site.kart_sayfasi(k, "tr")[2])]
+        self.assertEqual(sum(say), len(self.site.oyunlar))
+        self.assertEqual(say[2], sum(1 for o in self.site.oyunlar if F.seviye(o, k["pc"]) == "kaldirmaz"))
+        # Hiçbir popüler oyunu kapanmayan kartta not yok
+        k = next(k for k in self.site.kartlar if k["ad"] == "RTX 4060")
+        self.assertNotIn(uret.M["tr"]["acilmaz_not"], self.site.kart_sayfasi(k, "tr")[2])
+
+    def test_ana_sayfada_acilmayan_ornek_yok(self):
+        """Canlı örnek, "parça parça kur" ve popüler tablo FPS çizer: buradaki oyunlar o kartlarda açılmalı"""
+        s = self.site
+        for i in uret.CANLI_OYUNLAR + (uret.KUR_OYUN,):
+            for ad in uret.CANLI_KARTLAR + (uret.KUR_KART,):
+                self.assertIsNone(F.acilmaz(self.oyun[i], s.kart_bul(ad)["pc"]), (i, ad))
+        for o in s.oyunlar[:uret.ANA_TABLO_OYUN]:
+            self.assertIsNone(F.acilmaz(o, s.kart_bul(uret.TABLO_KART)["pc"]), o["ad"])
+
+    def test_sartsiz_oyunun_sayfasi_ayni(self):
+        o = next(o for o in self.site.oyunlar if o["id"] not in KART and o["id"] not in ISLEMCI)
+        for dil in ("tr", "en"):
+            sayfa = self.site.oyun_sayfasi(o, dil, [])[2]
+            self.assertNotIn(uret.M[dil]["acilmaz"], sayfa)
+            self.assertNotIn('colspan="5"', sayfa)
 
 
 if __name__ == "__main__":

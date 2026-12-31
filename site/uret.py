@@ -100,6 +100,9 @@ M = {
         "kart_aciklama": "{kart} ile {n} PC oyununun {rahat} tanesi 1080p Yüksek ayarda rahat çalışır. Popüler oyunlarda Düşük–Ultra ayarda tahmini FPS.",
         "kart_ozet": "<b>{kart}</b> ({cpu}, {ram} GB RAM) ile {n} oyunun:",
         "rahat": "Rahat oynar", "ayar_dusurerek": "Ayar düşürerek", "kaldirmaz": "Kaldırmaz",
+        # F.acilmaz: FPS'in yerine (uygulamadaki l10n.acilmaz ile aynı söz) ve tablonun altındaki açıklaması
+        "acilmaz": "Açılmaz",
+        "acilmaz_not": "Açılmaz: oyun bu ekran kartını ya da işlemciyi desteklemiyor, resmî olarak açılmıyor. Ayar düşürmek işe yaramaz.",
         "kart_tablo": "Popüler oyunlarda {kart} FPS", "oyun": "Oyun", "sonuc": "Sonuç",
         "seviye": {"ultra": "Ultra'da rahat", "yuksek": "Yüksek'te rahat", "orta": "Orta ayarda", "dusuk": "Düşük ayarda", "kaldirmaz": "Kaldırmaz"},
         "alt": "FPS değerleri tahminidir; gerçek sonuç sürücüye, oyun sahnesine ve ayarlara göre değişebilir. Veriler her gün güncellenir.",
@@ -177,6 +180,8 @@ M = {
         "kart_aciklama": "{kart} runs {rahat} of {n} PC games smoothly at 1080p High. Estimated FPS at Low to Ultra in popular games.",
         "kart_ozet": "With <b>{kart}</b> ({cpu}, {ram} GB RAM), out of {n} games:",
         "rahat": "Runs smoothly", "ayar_dusurerek": "With lower settings", "kaldirmaz": "Won't run",
+        "acilmaz": "Won't launch",
+        "acilmaz_not": "Won't launch: the game doesn't support this graphics card or processor and officially doesn't launch. Lowering the settings won't help.",
         "kart_tablo": "{kart} FPS in popular games", "oyun": "Game", "sonuc": "Result",
         "seviye": {"ultra": "Smooth on Ultra", "yuksek": "Smooth on High", "orta": "On Medium", "dusuk": "On Low", "kaldirmaz": "Won't run"},
         "alt": "FPS values are estimates; real results vary with drivers, game scenes and settings. Data is updated daily.",
@@ -263,6 +268,7 @@ p{color:var(--soluk)}b{color:var(--beyaz);font-weight:600}
 .tablo th:first-child,.tablo td:first-child{text-align:left;white-space:normal}
 .tablo th{color:var(--silik);font-weight:500;font-size:13px}
 .tablo td{font-variant-numeric:tabular-nums}
+.tablo td[colspan]{text-align:left}
 .tablo tr:last-child td{border-bottom:0}.tablo tbody tr:hover{background:#141416}
 .kaydir{overflow-x:auto;border:1px solid #1F1F22;border-radius:14px}
 .f.y{color:var(--yesil)}.f.a{color:var(--amber)}.f.k{color:var(--kirmizi)}
@@ -516,6 +522,16 @@ def hucre(fps, sinir, o=None):
     kilitli = bool(o and o.get("fpsKilidi") and fps >= o["fpsKilidi"])
     isaret = '<sup title="CPU">◆</sup>' if sinir == "cpu" and not kilitli else ""
     return f'<td class="f {renk(fps)}">{fps_yazi(fps, o)}{isaret}</td>'
+
+
+def acilmaz_hucre(m):
+    """Oyun bu sistemde hiç açılmıyor (F.acilmaz): satırdaki FPS hücrelerinin (iki tabloda da 5 sütun) yerine"""
+    return f'<td class="f k" colspan="5">{m["acilmaz"]}</td>'
+
+
+def acilmaz_notu(satirlar, m):
+    """Tabloda açılmayan satır varsa altına açıklaması; yoksa boş"""
+    return f'\n<p class="kucuk">{m["acilmaz_not"]}</p>' if any(acilmaz_hucre(m) in s for s in satirlar) else ""
 
 
 KARMA_SURUMU = (0, 12, 0)   # oyunlar.json "karma" ve parcalar.json "fk" alanlarını okuyan ilk uygulama sürümü
@@ -803,21 +819,26 @@ class Site:
     # ---------------------------------------------------------- oyun sayfası
     def oyun_sayfasi(self, o, dil, benzerler):
         m = M[dil]
-        satirlar, ornek = [], None
+        satirlar, ornek, acilan = [], None, []
         for k in self.kartlar:
+            bas = (f'<tr><td><a href="{self.yol(dil, m["kart_yol"], k["slug"])}">{e(k["ad"])}</a>'
+                   f'<br><span class="kucuk">{e(k["cpu"])}</span></td>')
+            if F.acilmaz(o, k["pc"]):
+                satirlar.append(f"{bas}{acilmaz_hucre(m)}</tr>")
+                continue
+            acilan.append(k)
             t = {a: F.tahmin(o, k["pc"], a) for a in F.AYAR_SIRA}
             f = {a: t[a][0] for a in t}
             q = F.tahmin(o, k["pc"], "yuksek", 1440)
             if ornek is None and k["ad"] in ("RTX 3060 12GB", "RTX 4060"):
                 ornek = (k["ad"], f)
             hucreler = "".join(hucre(*t[a], o) for a in F.AYAR_SIRA)
-            satirlar.append(f'<tr><td><a href="{self.yol(dil, m["kart_yol"], k["slug"])}">{e(k["ad"])}</a>'
-                            f'<br><span class="kucuk">{e(k["cpu"])}</span></td>{hucreler}{hucre(*q, o)}</tr>')
+            satirlar.append(f"{bas}{hucreler}{hucre(*q, o)}</tr>")
         if ornek is None:
-            k = self.kartlar[len(self.kartlar) // 2]
+            k = acilan[len(acilan) // 2]
             ornek = (k["ad"], {a: F.tahmin(o, k["pc"], a)[0] for a in F.AYAR_SIRA})
         ad = o["ad"]
-        n = len(self.kartlar)
+        n = len(acilan)   # açıklamadaki "n ekran kartında tahmini FPS"
         # güven rozeti
         kd = F.kaynak_durumu(o)
         rozet = f'<span class="rozet {ROZET_SINIFI[kd["seviye"]]}">{rozet_metni(kd, m)}</span>'
@@ -854,7 +875,7 @@ class Site:
 <p>{m['oyun_giris'].format(ad=e(ad), kart=e(ornek[0]), fps=fps_yazi(ornek[1]['yuksek'], o))}</p>
 <div class="kaydir"><table class="tablo"><thead><tr><th>{m['kart']}</th><th>{m['dusuk']}</th><th>{m['orta']}</th>
 <th>{m['yuksek']}</th><th>{m['ultra']}</th><th>{m['q_yuksek']}</th></tr></thead><tbody>{''.join(satirlar)}</tbody></table></div>
-<p class="kucuk">◆ {m['cpu_isaret']} {m['varsayim'].format(ram=self.ayar['ram'])} {m['guven_aciklama']}</p>
+<p class="kucuk">◆ {m['cpu_isaret']} {m['varsayim'].format(ram=self.ayar['ram'])} {m['guven_aciklama']}</p>{acilmaz_notu(satirlar, m)}
 {self.magaza(dil)}
 {f'<h2>{m["gereksinim"]}</h2><div class="kutu ikili">{ger}</div>' if ger else ''}
 {self.oyun_izgarasi(dil, benzerler, m['benzer'])}
@@ -891,10 +912,12 @@ class Site:
         n = len(self.oyunlar)
         satirlar = []
         for o in self.oyunlar[:POPULER_OYUN]:
-            s = F.seviye(o, k["pc"])
-            hucreler = "".join(hucre(*F.tahmin(o, k["pc"], a), o) for a in F.AYAR_SIRA)
-            satirlar.append(f'<tr><td><a href="{self.yol(dil, m["oyun_yol"], o["_slug"])}">{e(o["ad"])}</a></td>'
-                            f'{hucreler}<td>{m["seviye"][s]}</td></tr>')
+            if F.acilmaz(o, k["pc"]):
+                hucreler = acilmaz_hucre(m)
+            else:
+                hucreler = ("".join(hucre(*F.tahmin(o, k["pc"], a), o) for a in F.AYAR_SIRA)
+                            + f'<td>{m["seviye"][F.seviye(o, k["pc"])]}</td>')
+            satirlar.append(f'<tr><td><a href="{self.yol(dil, m["oyun_yol"], o["_slug"])}">{e(o["ad"])}</a></td>{hucreler}</tr>')
         diger = "en" if dil == "tr" else "tr"
         yol = self.yol(dil, m["kart_yol"], k["slug"])
         diger_yol = self.yol(diger, M[diger]["kart_yol"], k["slug"])
@@ -907,7 +930,7 @@ class Site:
 <h2>{e(m['kart_tablo'].format(kart=k['ad']))}</h2>
 <div class="kaydir"><table class="tablo"><thead><tr><th>{m['oyun']}</th><th>{m['dusuk']}</th><th>{m['orta']}</th>
 <th>{m['yuksek']}</th><th>{m['ultra']}</th><th>{m['sonuc']}</th></tr></thead><tbody>{''.join(satirlar)}</tbody></table></div>
-<p class="kucuk">◆ {m['cpu_isaret']} {m['guven_aciklama']}</p>
+<p class="kucuk">◆ {m['cpu_isaret']} {m['guven_aciklama']}</p>{acilmaz_notu(satirlar, m)}
 {self.magaza(dil)}
 {self.kart_izgarasi(dil, haric=k['ad'])}
 """
