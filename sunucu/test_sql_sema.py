@@ -13,7 +13,7 @@ import unittest
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql",
-        "guncelleme_v5_laptop_dogrulama.sql", "gunluk_tetik.sql", "parca_istegi.sql")
+        "guncelleme_v5_laptop_dogrulama.sql", "guncelleme_v6_cozunurluk.sql", "gunluk_tetik.sql", "parca_istegi.sql")
 
 
 def _yorumsuz(metin):
@@ -100,6 +100,40 @@ class VerilerimiSil(unittest.TestCase):
                 silinen = re.findall(r"delete from public\.(\w+) where cihaz = p_cihaz;", m.group(1))
                 self.assertEqual(sorted(silinen), ["fps_bildirimleri", "oyun_istekleri", "parca_istekleri", "tahmin_oylari"], ad)
         self.assertEqual(tanimli, ["kurulum.sql", "guncelleme_v3_v4_ve_koruma.sql", "parca_istegi.sql"])
+
+
+class Cozunurluk(unittest.TestCase):
+    """guncelleme_v6_cozunurluk.sql'in davranışı gerçek Postgres'te sınanır: sunucu/cozunurluk_test.ts (deno). Burada metin."""
+    SUZGEC = " and x.cozunurluk in (1080, 1440)"
+
+    def setUp(self):
+        self.v3, self.v6 = (_yorumsuz(open(os.path.join(KLASOR, ad), encoding="utf-8").read())
+                            for ad in ("guncelleme_v3_v4_ve_koruma.sql", "guncelleme_v6_cozunurluk.sql"))
+
+    @staticmethod
+    def tanim(metin, ad):
+        (t,) = re.findall(rf"create or replace function public\.{ad}\(.*?\$\$.*?\$\$;", metin, re.S)
+        return t
+
+    def test_eski_ozetler_yalniz_suzgec_kadar_degisir(self):
+        for ad in ("fps_ozeti4", "fps_ozeti3", "fps_ozeti2"):
+            yeni = self.tanim(self.v6, ad)
+            self.assertEqual(yeni.count(self.SUZGEC), 1, ad)
+            self.assertEqual(yeni.replace(self.SUZGEC, ""), self.tanim(self.v3, ad), ad)
+
+    def test_fps_ozeti5_fps_ozeti4_ile_ayni_bicimde_ve_suzgecsiz(self):
+        self.assertEqual(self.tanim(self.v6, "fps_ozeti5").replace("fps_ozeti5", "fps_ozeti4"), self.tanim(self.v3, "fps_ozeti4"))
+
+    def test_kisit_izin_ve_yenileme(self):
+        islem = re.search(r"\bbegin;(.*?)\bcommit;", self.v6, re.S)
+        for tablo in ("fps_bildirimleri", "tahmin_oylari"):
+            ad = f"{tablo}_cozunurluk_check"
+            self.assertRegex(islem.group(1), rf"drop constraint if exists {ad};\s*alter table public\.{tablo}\s+add constraint {ad}\s+"
+                                             r"check \(cozunurluk in \(720, 900, 1080, 1440, 2160\)\) not valid;")
+            self.assertIn(f"alter table public.{tablo} validate constraint {ad};", self.v6[islem.end():])
+        self.assertIn("revoke execute on function public.fps_ozeti5(integer) from public;", islem.group(1))
+        self.assertIn("notify pgrst, 'reload schema';", self.v6[islem.end():])
+        self.assertNotRegex(self.v6.lower(), r"drop function|drop table|truncate|delete from|drop column")
 
 
 class ParcaIstegi(unittest.TestCase):

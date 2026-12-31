@@ -3,8 +3,9 @@
 --   1. kurulum.sql
 --   2. guncelleme_v2_cozunurluk.sql
 --   3. guncelleme_v3_v4_ve_koruma.sql  (bu dosya)
---   4. oyun_istegi_tetik.sql, sonra parca_istegi.sql
--- Mevcut canlı veritabanında doğrudan çalıştırmak güvenlidir (var olan tabloları ve verileri silmez).
+--   4. oyun_istegi_tetik.sql, guncelleme_v5_laptop_dogrulama.sql, guncelleme_v6_cozunurluk.sql, sonra parca_istegi.sql
+-- Mevcut canlı veritabanında doğrudan çalıştırmak güvenlidir (var olan tabloları ve verileri silmez). Ama fps_ozeti4, 3 ve
+-- 2'yi çözünürlük süzgeci olmadan geri yazar: v6 uygulanmışsa ardından guncelleme_v6_cozunurluk.sql'i yeniden çalıştır.
 
 -- ================================================================================================
 -- 1) GİZLİLİK DOSTU GÜNLÜK IP HIZ SINIRI (ham IP saklanmaz, sadece günlük tuzlu özet tutulur)
