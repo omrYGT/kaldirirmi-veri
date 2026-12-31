@@ -1,9 +1,9 @@
 {
  "tarih": "2026-12-31",
- "saniye": 19442,
+ "saniye": 20504,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 82,
+ "istek": 94,
  "populer": 2,
  "populer_oyunlar": [
   3159330,
@@ -22,18 +22,20 @@
   "dusuk": 3
  },
  "model_istek": {
-  "gemini-3.8-flash": 15,
-  "gemini-4-hydrogen": 13,
-  "gemini-3.5-flash-lite": 54
+  "gemini-3.8-flash": 20,
+  "gemini-4-hydrogen": 18,
+  "gemini-3.5-flash-lite": 55
  },
- "model_dolu": {},
- "ornek_istek": 2,
+ "model_dolu": {
+  "gemini-4-hydrogen": 18
+ },
+ "ornek_istek": 13,
  "kanal_dogrulama": 0,
  "kanal_istek": {
   "UCAB89lnjc4d84tWcJ3T01gw": 11
  },
  "laptop_saniye": 2124,
- "yt_birim": 2559,
+ "yt_birim": 2794,
  "kart_aranan": [
   "Arc A530M",
   "HD 8570M",
@@ -160,7 +162,7 @@
  "oyun_saniye": {
   "1934570": 331,
   "1259420": 309,
-  "271590": 1297,
+  "271590": 1357,
   "-5": 300,
   "230410": 120,
   "304930": 361,
@@ -188,19 +190,22 @@
   "310560": 277,
   "241930": 1290,
   "365590": 562,
-  "202970": 148,
+  "202970": 268,
   "1888930": 60,
   "3017860": 60,
-  "1293830": 180,
+  "1293830": 300,
   "393380": 120,
   "2101960": 120,
   "2456740": 25,
-  "1196590": 573,
+  "1196590": 791,
   "418370": 120,
-  "418460": 551,
+  "418460": 621,
   "2277560": 108,
   "612880": 70,
-  "4465480": 114
+  "4465480": 228,
+  "4435490": 120,
+  "238090": 120,
+  "1938090": 120
  },
  "dagilim": [
   30,
@@ -278,7 +283,7 @@
  "kontrol_yeniden": {
   "okunan": 19,
   "kabul": 10,
-  "okunamadi": 1,
+  "okunamadi": 2,
   "fark": [
    35.0,
    28.2,
