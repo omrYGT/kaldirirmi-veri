@@ -148,7 +148,7 @@ class KalibrasyonAyni(Ortak):
                "ayar": "yuksek", "olcekleme": "kapali", "fg": False, "rt": False,
                "fps": 1.2 * TK.gpu_tahmini(o, TK.pc_olustur(self.veri.gpu[gpu], self.veri.cpu[cpu], 16, None), "yuksek")[0]}
               for i, gpu in enumerate(("GTX 1650", "RTX 3060 12GB"))]
-        olcumler = self.veri.olcumler + ek
+        olcumler = [k for k in self.veri.olcumler if not k.get("onaysiz")] + ek      # gerçek onaysız okumalar deneyi bozmasın
         veri = G.Veri(olcumler, list(self.veri.oyun.values()),
                       {"gpu": list(self.veri.gpu.values()), "cpu": list(self.veri.cpu.values()), "eskiAdlar": self.veri.eski}, self.veri.elle)
         for kat, beklenen in ((True, ["onaysiz0", "onaysiz1"]), (False, [])):

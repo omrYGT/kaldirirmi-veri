@@ -110,6 +110,7 @@ class OnaysizTahmineKapali(unittest.TestCase):
 
     def uret(self, ek, kat):
         olcumler, elle = (oku(os.path.join(uygulama_verisi.KOK, "data", "youtube", a)) for a in ("olcumler.json", "elle_okumalar.json"))
+        olcumler = [k for k in olcumler if not k.get("onaysiz")]     # gerçek onaysız okumalar deneyi bozmasın
         asil = oku(os.path.join(uygulama_verisi.KOK, "data", "youtube", "ayar.json"))
         with tempfile.TemporaryDirectory() as g, contextlib.redirect_stdout(io.StringIO()), \
                 gunluk_hat(g, olcumler + ek, elle, {**asil, "genis_arama": {"acik": True, "tahmine_kat": kat}}):
