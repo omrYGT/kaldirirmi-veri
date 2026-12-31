@@ -16827,5 +16827,39 @@
   "pop": 14.673,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 513790,
+  "ad": "DEADLOCK",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "15 Aug, 2016",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/513790/header.jpg?t=1765868316",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 3.3 Ghz Intel Core i5-2500k\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 970\nDirectX: Version 11\nStorage: 500 MB available space\nVR Support: SteamVR. Room Scale 2m by 1.5m area required\nAdditional Notes: HTC Vive headset required to play",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "3.3 Ghz Intel Core i5-2500k",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 970",
+     "directx": "Version 11",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]

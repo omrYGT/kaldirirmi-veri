@@ -179,7 +179,8 @@
   {"ad": "Intel Core Ultra 5 250KF Plus", "marka": "Intel", "puan": 145, "laptop": false, "eslesme": ["ULTRA 5 250KF PLUS"], "kaynak": "Parça kataloğu: Technical City 143, Wikipedia (hız, çekirdek, bellek) 146 (kıyas: Core Ultra 7 265F, Core Ultra 7 265, Core i7-14700K)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "Intel Core i7-3610QM", "marka": "Intel", "puan": 33, "laptop": true, "eslesme": ["I7-3610QM"], "kaynak": "Parça kataloğu: Technical City 34, Notebookcheck 33 (kıyas: Core i7-4700HQ, Core i7-4710HQ, Core i7-2600)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "Intel Core i7-1365U", "marka": "Intel", "puan": 78, "laptop": true, "eslesme": ["I7-1365U"], "kaynak": "Parça kataloğu: Technical City 74, Notebookcheck 83 (kıyas: Core i5-1335U, Core i7-1355U, Core i7-1255U)", "eklenme": "2026-12-31", "katalog": true},
-  {"ad": "Intel Core Ultra 5 250K Plus", "marka": "Intel", "puan": 144, "laptop": false, "eslesme": ["ULTRA 5 250K PLUS"], "kaynak": "Parça kataloğu: Technical City 144, Notebookcheck 142, Wikipedia (hız, çekirdek, bellek) 146 (kıyas: Core Ultra 7 265F, Core Ultra 7 265, Core i7-14700K)", "eklenme": "2026-12-31", "katalog": true}
+  {"ad": "Intel Core Ultra 5 250K Plus", "marka": "Intel", "puan": 144, "laptop": false, "eslesme": ["ULTRA 5 250K PLUS"], "kaynak": "Parça kataloğu: Technical City 144, Notebookcheck 142, Wikipedia (hız, çekirdek, bellek) 146 (kıyas: Core Ultra 7 265F, Core Ultra 7 265, Core i7-14700K)", "eklenme": "2026-12-31", "katalog": true},
+  {"ad": "Intel Core i7-930", "marka": "Intel", "puan": 23, "laptop": false, "eslesme": ["I7-930"], "kaynak": "Parça kataloğu: Technical City 23, Wikipedia (hız, çekirdek, bellek) 23 (kıyas: Core i7-920, Core i5-2300, Core i5-750)", "eklenme": "2026-12-31", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

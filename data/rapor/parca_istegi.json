@@ -8,6 +8,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 730 4GB",
+   "kisi": 6
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5090",
    "kisi": 6
   },
@@ -28,28 +33,18 @@
   },
   {
    "tur": "gpu",
-   "ad": "GT 210",
-   "kisi": 3
+   "ad": "RTX 4050 Laptop",
+   "kisi": 4
   },
   {
    "tur": "gpu",
-   "ad": "GT 730 4GB",
+   "ad": "GT 210",
    "kisi": 3
   },
   {
    "tur": "gpu",
    "ad": "RTX 3050 8GB",
    "kisi": 3
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 4050 Laptop",
-   "kisi": 3
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 7500F",
-   "kisi": 2
   },
   {
    "tur": "cpu",
@@ -104,6 +99,11 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 5600",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 7500F",
    "kisi": 1
   },
   {
@@ -313,7 +313,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 320,
+ "kuyrukta": 321,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1201,6 +1201,12 @@
    "tur": "cpu",
    "ad": "Intel Core Ultra 5 250K Plus",
    "puan": 144,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-930",
+   "puan": 23,
    "tarih": "2026-12-31"
   }
  ]
