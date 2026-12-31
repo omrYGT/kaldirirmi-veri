@@ -68,6 +68,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 740",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 1050 3GB",
    "kisi": 2
   },
@@ -234,11 +239,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i9-13900H",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 740",
    "kisi": 1
   },
   {
