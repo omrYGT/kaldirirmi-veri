@@ -1,7 +1,142 @@
 {
  "sema": 1,
- "tarih": "2026-12-30",
+ "tarih": "2026-12-31",
  "haberler": [
+  {
+   "id": "steam-1852363463780838",
+   "tur": "oyun",
+   "baslik": "Marvel Rivals Sürüm 20261231 Güncelleme Notları",
+   "ozet": "Selamlar, Rakipler! 31 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'de yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Peni…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463780838",
+   "tarih": 1798697340,
+   "kaynak": "Marvel Rivals",
+   "oyunId": 2767030,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/c82a472adcccdc8ad28c3a764150fb9629998a87/header_alt_assets_11.jpg?t=1795685356",
+   "diller": {
+    "en": {
+     "baslik": "Marvel Rivals Version 20261231 Patch Notes",
+     "ozet": "Greetings, Rivals! We're thrilled to announce the upcoming patch drops on December 31st, 2026, at 09 : 00 : 00 (UTC)! No server downtime; just patch and play! Here's what's coming your way: All-New Content New In Store - Peni…"
+    },
+    "tr": {
+     "baslik": "Marvel Rivals Sürüm 20261231 Güncelleme Notları",
+     "ozet": "Selamlar, Rakipler! 31 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'de yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Peni…"
+    },
+    "es": {
+     "baslik": "Notas del parche de Marvel Rivals, versión 20261231",
+     "ozet": "¡Hola, rivales! ¡Estamos encantados de anunciar que la próxima actualización se lanzará el 31 de diciembre de 2026 a las 09:00:00 (UTC)! No habrá interrupción del servicio; ¡solo tendrás que actualizar y jugar! Esto es lo que te espera: Contenido totalmente nuevo. Novedades en la tienda: Peni…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização do Marvel Rivals, versão 20261231",
+     "ozet": "Olá, rivais! Estamos muito animados em anunciar que a próxima atualização será lançada em 31 de dezembro de 2026, às 09:00:00 (UTC)! Sem interrupção no servidor; basta atualizar e jogar! Veja o que está por vir: Conteúdo totalmente novo Novidades na loja - Peni…"
+    },
+    "de": {
+     "baslik": "Marvel Rivals Version 20261231 – Patch-Hinweise",
+     "ozet": "Hallo, Rivalen! Wir freuen uns riesig, euch mitteilen zu können, dass der nächste Patch am 31. Dezember 2026 um 09:00:00 Uhr (UTC) erscheint! Keine Serverausfälle – einfach patchen und loslegen! Das erwartet euch: Brandneue Inhalte Neu im Shop – Peni…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261231",
+     "ozet": "Bonjour à tous, rivaux ! Nous sommes ravis de vous annoncer la sortie prochaine d'une mise à jour le 31 décembre 2026 à 09 h 00 min 00 s (UTC) ! Pas d'indisponibilité des serveurs : il suffit de télécharger la mise à jour et de jouer ! Voici ce qui vous attend : Du contenu inédit Nouveautés dans la boutique - Peni…"
+    },
+    "ru": {
+     "baslik": "Marvel Rivals, версия 20261231: список изменений",
+     "ozet": "Привет, соперники! Мы рады объявить о выходе нового обновления 31 декабря 2026 года в 09:00:00 (UTC)! Серверы не будут отключаться — просто установите обновление и играйте! Вот что вас ждёт: Совершенно новый контент Новинки в магазине — Пени…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463780647",
+   "tur": "oyun",
+   "baslik": "[Güncelleme Notları] Zindan ve Aksesuar Güçlendirmelerinin İyileştirilmesi – v1.0.13",
+   "ozet": "Herkese merhaba! Bu güncellemeyle, ekipmanlarınızı geliştirmek için malzeme toplayabileceğiniz yepyeni bir Geliştirme Zindanı geliyor! Ayrıca Ruh Zindanı'nı daha hızlı ve daha kazançlı hale getirdik; Kolyeler, Küpeler ve Bileziklere de bazı…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463780647",
+   "tarih": 1798691455,
+   "kaynak": "DPS: Desktop Pension Squad",
+   "oyunId": 5135440,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46286709/2c614c2924c215ae05ca189b82efb47dda6bdf61.png",
+   "diller": {
+    "en": {
+     "baslik": "[Patch Notes] Refining Dungeon & Accessory Buffs – v1.0.13",
+     "ozet": "Hey everyone! This update brings a brand-new Refining Dungeon, where you can farm materials to refine your equipment! We've also made Soul Dungeon runs faster and more rewarding, given Necklaces, Earrings, and Bracelets some…"
+    },
+    "tr": {
+     "baslik": "[Güncelleme Notları] Zindan ve Aksesuar Güçlendirmelerinin İyileştirilmesi – v1.0.13",
+     "ozet": "Herkese merhaba! Bu güncellemeyle, ekipmanlarınızı geliştirmek için malzeme toplayabileceğiniz yepyeni bir Geliştirme Zindanı geliyor! Ayrıca Ruh Zindanı'nı daha hızlı ve daha kazançlı hale getirdik; Kolyeler, Küpeler ve Bileziklere de bazı…"
+    },
+    "es": {
+     "baslik": "[Notas del parche] Mejoras en las mazmorras y las bonificaciones de los accesorios – v1.0.13",
+     "ozet": "¡Hola a todos! ¡Esta actualización trae una nueva mazmorra de refinado, donde podréis conseguir materiales para refinar vuestro equipo! También hemos hecho que las partidas en la Mazmorra de las Almas sean más rápidas y gratificantes, y hemos dado a los collares, pendientes y pulseras un poco de…"
+    },
+    "pt": {
+     "baslik": "[Notas da atualização] Ajustes nos bônus de masmorras e acessórios – v1.0.13",
+     "ozet": "Olá, pessoal! Esta atualização traz uma nova Masmorra de Refinamento, onde vocês podem coletar materiais para refinar seus equipamentos! Também tornamos as corridas na Masmorra das Almas mais rápidas e gratificantes, além de termos dado aos colares, brincos e pulseiras um pouco de…"
+    },
+    "de": {
+     "baslik": "[Patch-Hinweise] Optimierung der Dungeon- und Accessoire-Boni – v1.0.13",
+     "ozet": "Hallo zusammen! Dieses Update bringt einen brandneuen Veredelungsdungeon mit sich, in dem ihr Materialien sammeln könnt, um eure Ausrüstung zu veredeln! Außerdem haben wir die Durchläufe im Seelendungeon beschleunigt und lohnender gestaltet und Halsketten, Ohrringe und Armbänder mit einigen…"
+    },
+    "fr": {
+     "baslik": "[Notes de mise à jour] Amélioration des bonus des donjons et des accessoires – v1.0.13",
+     "ozet": "Salut à tous ! Cette mise à jour introduit un tout nouveau donjon de raffinage, où vous pourrez récolter des matériaux pour améliorer votre équipement ! Nous avons également rendu les parties dans le donjon des âmes plus rapides et plus gratifiantes, et avons apporté quelques modifications aux colliers, boucles d'oreilles et bracelets…"
+    },
+    "ru": {
+     "baslik": "[Изменения в обновлении] Усовершенствование подземелий и усилений аксессуаров — версия 1.0.13",
+     "ozet": "Привет всем! В этом обновлении появилось совершенно новое Подземелье усовершенствования, где вы сможете добывать материалы для усовершенствования своего снаряжения! Мы также сделали прохождение Подземелья душ более быстрым и выгодным, а также добавили для ожерелий, сережек и браслетов некоторые…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463780507",
+   "tur": "oyun",
+   "baslik": "Zero Barajı'ndaki Yılbaşı Havai Fişek Gösterisini Kaçırmayın",
+   "ozet": "Taj bütün hafta boyunca patlayıcılarla uğraştı. Bu seferlik, bunun iyi bir nedeni var. 31 Aralık’ta, Zero Barajı’nı tek seferlik, yaklaşık 5 dakikalık bir Yılbaşı gösterisi için aydınlatacak. Boş gökyüzüne bakıp kalmamanız için işte size bir özet…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463780507",
+   "tarih": 1798687832,
+   "kaynak": "Delta Force",
+   "oyunId": 2507950,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/d478b384d515fe951d46496519302d3a81fa023f.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Don't Miss the New Year's Fireworks at Zero Dam",
+     "ozet": "Taj has been messing with explosives all week. For once, it's for a good reason. On December 31 , he's lighting up Zero Dam for a one-time, ~5-minute New Year's show. Here's your cheat sheet so you're not staring at an empty sky…"
+    },
+    "tr": {
+     "baslik": "Zero Barajı'ndaki Yılbaşı Havai Fişek Gösterisini Kaçırmayın",
+     "ozet": "Taj bütün hafta boyunca patlayıcılarla uğraştı. Bu seferlik, bunun iyi bir nedeni var. 31 Aralık’ta, Zero Barajı’nı tek seferlik, yaklaşık 5 dakikalık bir Yılbaşı gösterisi için aydınlatacak. Boş gökyüzüne bakıp kalmamanız için işte size bir özet…"
+    },
+    "es": {
+     "baslik": "No te pierdas los fuegos artificiales de Año Nuevo en Zero Dam",
+     "ozet": "Taj lleva toda la semana trasteando con explosivos. Por una vez, es por una buena razón. El 31 de diciembre iluminará la presa Zero Dam con un espectáculo de Año Nuevo único, de unos 5 minutos de duración. Aquí tienes una guía rápida para que no te quedes mirando al cielo en blanco…"
+    },
+    "pt": {
+     "baslik": "Não perca os fogos de artifício de Ano Novo na Barragem Zero",
+     "ozet": "O Taj tem mexido com explosivos a semana toda. Pela primeira vez, é por um bom motivo. No dia 31 de dezembro, ele vai iluminar a Barragem Zero para um show único de Ano Novo, com cerca de 5 minutos de duração. Aqui vai o seu guia rápido para você não ficar olhando para um céu vazio…"
+    },
+    "de": {
+     "baslik": "Verpassen Sie nicht das Silvesterfeuerwerk am Zero Dam",
+     "ozet": "Taj hat sich die ganze Woche mit Sprengstoff beschäftigt. Ausnahmsweise einmal aus gutem Grund. Am 31. Dezember wird er den Zero Dam für eine einmalige, etwa fünfminütige Silvestershow zum Leuchten bringen. Hier ist dein Spickzettel, damit du nicht in den leeren Himmel starrst …"
+    },
+    "fr": {
+     "baslik": "Ne manquez pas le feu d'artifice du Nouvel An à Zero Dam",
+     "ozet": "Taj a passé toute la semaine à bricoler des explosifs. Pour une fois, c'est pour une bonne raison. Le 31 décembre, il va illuminer le barrage de Zero pour un spectacle unique de la Saint-Sylvestre, d'une durée d'environ 5 minutes. Voici un petit guide pour que vous ne restiez pas là à regarder un ciel vide…"
+    },
+    "ru": {
+     "baslik": "Не пропустите новогодний фейерверк у плотины «Zero Dam»",
+     "ozet": "Тадж всю неделю возился со взрывчаткой. На этот раз у него есть веская причина. 31 декабря он устроит на плотине «Зеро» уникальное новогоднее шоу продолжительностью около 5 минут. Вот вам памятка, чтобы вам не пришлось смотреть на пустое небо…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463778598",
    "tur": "oyun",
@@ -536,51 +671,6 @@
     "ru": {
      "baslik": "29.12 Известные проблемы",
      "ozet": "Здравствуйте, это SUPERCAT. Мы хотели бы проинформировать вас о проблемах, выявленных после проведения технического обслуживания. В настоящее время мы выясняем точные причины перечисленных ниже проблем и сделаем всё возможное, чтобы устранить их как можно скорее…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463770804",
-   "tur": "oyun",
-   "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-   "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463770804",
-   "tarih": 1798449855,
-   "kaynak": "Delta Force",
-   "oyunId": 2507950,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/45050610/7a39bae44846c340f1996f092008d48586592eab.jpg",
-   "diller": {
-    "en": {
-     "baslik": "G.T.I. Security | Notice of penalties for violations",
-     "ozet": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience,and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we…"
-    },
-    "tr": {
-     "baslik": "G.T.I. Security | İhlallere ilişkin ceza bildirimi",
-     "ozet": "Merhaba Operatörler, Delta Force güvenlik ekibi, adil bir oyun deneyimini sürdürmeye kararlıdır ve hile yaptığı veya hizmet şartlarımızı ihlal ettiği tespit edilenlere uygun kısıtlamalar uygulayacaktır. Geliştiriciler olarak biz…"
-    },
-    "es": {
-     "baslik": "G.T.I. Security | Aviso sobre sanciones por infracciones",
-     "ozet": "Hola, jugadores: El equipo de seguridad de Delta Force se compromete a garantizar una experiencia de juego justa e impondrá las restricciones oportunas a aquellos que hagan trampa o incumplan nuestras condiciones de servicio. Como desarrolladores, nosotros…"
-    },
-    "pt": {
-     "baslik": "G.T.I. Security | Aviso sobre penalidades por infrações",
-     "ozet": "Olá, operadores, A equipe de segurança do Delta Force está empenhada em garantir uma experiência de jogo justa e aplicará as restrições cabíveis àqueles que forem flagrados trapaceando ou violando nossos termos de serviço. Como desenvolvedores, nós…"
-    },
-    "de": {
-     "baslik": "G.T.I. Security | Hinweis auf Sanktionen bei Verstößen",
-     "ozet": "Hallo Spieler, das Sicherheitsteam von Delta Force setzt sich für ein faires Spielerlebnis ein und wird angemessene Sanktionen gegen diejenigen verhängen, die beim Betrug erwischt werden oder gegen unsere Nutzungsbedingungen verstoßen. Als Entwickler werden wir…"
-    },
-    "fr": {
-     "baslik": "G.T.I. Security | Avis relatif aux sanctions en cas d'infraction",
-     "ozet": "Bonjour à tous les joueurs, L'équipe de sécurité de Delta Force s'engage à garantir une expérience de jeu équitable et appliquera les sanctions appropriées à l'encontre de toute personne prise en flagrant délit de triche ou d'infraction à nos conditions d'utilisation. En tant que développeurs, nous…"
-    },
-    "ru": {
-     "baslik": "G.T.I. Security | Уведомление о штрафных санкциях за нарушения",
-     "ozet": "Здравствуйте, игроки! Команда безопасности Delta Force стремится обеспечить справедливые условия игры и будет применять соответствующие ограничения к тем, кто будет уличен в мошенничестве или нарушении наших условий предоставления услуг. Как разработчики, мы…"
     }
    },
    "ceviri": true
@@ -3773,96 +3863,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463728175",
-   "tur": "oyun",
-   "baslik": "Marvel Rivals Sürüm 20261217 Yama Notları",
-   "ozet": "Selamlar, Rakipler! 17 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Kaptan…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728175",
-   "tarih": 1797494014,
-   "kaynak": "Marvel Rivals",
-   "oyunId": 2767030,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://r.res.easebar.com/pic/20261216/b3981225-cd8a-4227-9b0e-82c9b1508a7b.png",
-   "diller": {
-    "en": {
-     "baslik": "Marvel Rivals Version 20261217 Patch Notes",
-     "ozet": "Greetings, Rivals! We're thrilled to announce the upcoming patch drops on December 17th, 2026, at 09 : 00 : 00 (UTC)! No server downtime; just patch and play! Here's what's coming your way: All-New Content New In Store - Captain…"
-    },
-    "tr": {
-     "baslik": "Marvel Rivals Sürüm 20261217 Yama Notları",
-     "ozet": "Selamlar, Rakipler! 17 Aralık 2026 tarihinde saat 09:00:00 (UTC) 'da yayınlanacak olan yeni güncellemeyi duyurmaktan büyük heyecan duyuyoruz! Sunucu kesintisi olmayacak; güncellemeyi yükleyin ve oynamaya devam edin! İşte sizleri bekleyen yenilikler: Yepyeni İçerikler Mağazada Yeni Ürünler - Kaptan…"
-    },
-    "es": {
-     "baslik": "Notas del parche de Marvel Rivals, versión 20261217",
-     "ozet": "¡Hola, rivales! ¡Estamos encantados de anunciar que la próxima actualización se lanzará el 17 de diciembre de 2026 a las 09:00:00 (UTC)! No habrá interrupción del servicio; ¡solo tendrás que actualizar y jugar! Esto es lo que te espera: Contenido totalmente nuevo. Novedades en la tienda: Capitán…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização do Marvel Rivals, versão 20261217",
-     "ozet": "Olá, rivais! Estamos muito animados em anunciar que a próxima atualização será lançada em 17 de dezembro de 2026, às 09:00:00 (UTC)! Sem interrupção nos servidores; basta atualizar e jogar! Veja o que está por vir: Conteúdo totalmente novo Novidades na loja – Capitão…"
-    },
-    "de": {
-     "baslik": "Marvel Rivals Version 20261217 – Patch-Hinweise",
-     "ozet": "Hallo, Rivalen! Wir freuen uns riesig, euch mitteilen zu können, dass der nächste Patch am 17. Dezember 2026 um 09:00:00 Uhr (UTC) erscheint! Keine Serverausfälle – einfach patchen und loslegen! Das erwartet euch: Brandneue Inhalte Neu im Shop – Captain…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de Marvel Rivals, version 20261217",
-     "ozet": "Bonjour à tous, rivaux ! Nous sommes ravis de vous annoncer la sortie prochaine d'une mise à jour le 17 décembre 2026 à 09 h 00 min 00 s (UTC) ! Pas d'interruption de service : installez la mise à jour et jouez ! Voici ce qui vous attend : Du contenu inédit Nouveautés dans la boutique - Capitaine…"
-    },
-    "ru": {
-     "baslik": "Marvel Rivals, версия 20261217: список изменений",
-     "ozet": "Привет, соперники! Мы рады объявить о выходе нового обновления 17 декабря 2026 года в 09:00:00 (UTC)! Серверы не будут отключаться — просто установите обновление и играйте! Вот что вас ждёт: Совершенно новый контент Новинки в магазине — Капитан…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463727877",
-   "tur": "oyun",
-   "baslik": "[Geliştiricinin Notu] Yıl Sonu Yol Haritası Güncellemesi",
-   "ozet": "Merhaba arkadaşlar, Daha önce duyurduğumuz yıl sonu yol haritasında yapılan bazı değişiklikleri sizlerle paylaşmak istedik. Bu değişikliklerin bir kısmını önceki güncelleme duyurularında da belirtmiştik, ancak her şeyi tek bir yerde toplamak istedik ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463727877",
-   "tarih": 1797488024,
-   "kaynak": "DPS: Desktop Pension Squad",
-   "oyunId": 5135440,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5135440/d3fcdb6ee90fdb554d3c573f849e5c4a93334d10/header_alt_assets_1.jpg?t=1795393417",
-   "diller": {
-    "en": {
-     "baslik": "[Developer's Note] Year-End Roadmap Update",
-     "ozet": "Hey everyone, We wanted to share some changes to the year-end roadmap we announced earlier. We've mentioned some of these changes in previous update announcements, but we wanted to bring everything together in one place and…"
-    },
-    "tr": {
-     "baslik": "[Geliştiricinin Notu] Yıl Sonu Yol Haritası Güncellemesi",
-     "ozet": "Merhaba arkadaşlar, Daha önce duyurduğumuz yıl sonu yol haritasında yapılan bazı değişiklikleri sizlerle paylaşmak istedik. Bu değişikliklerin bir kısmını önceki güncelleme duyurularında da belirtmiştik, ancak her şeyi tek bir yerde toplamak istedik ve…"
-    },
-    "es": {
-     "baslik": "[Nota del desarrollador] Actualización de la hoja de ruta de fin de año",
-     "ozet": "Hola a todos: Queríamos compartir con vosotros algunos cambios en la hoja de ruta de fin de año que anunciamos anteriormente. Ya hemos mencionado algunos de estos cambios en anuncios de actualizaciones anteriores, pero queríamos reunirlo todo en un solo lugar y…"
-    },
-    "pt": {
-     "baslik": "[Nota do desenvolvedor] Atualização do roteiro de fim de ano",
-     "ozet": "Olá a todos, gostaríamos de compartilhar algumas mudanças no roteiro de fim de ano que anunciamos anteriormente. Já mencionamos algumas dessas mudanças em comunicados de atualização anteriores, mas queríamos reunir tudo em um só lugar e…"
-    },
-    "de": {
-     "baslik": "[Anmerkung des Entwicklers] Aktualisierung der Roadmap zum Jahresende",
-     "ozet": "Hallo zusammen, wir möchten euch über einige Änderungen an der zuvor angekündigten Roadmap für das Jahresende informieren. Einige dieser Änderungen haben wir bereits in früheren Update-Meldungen erwähnt, aber wir wollten nun alles an einem Ort zusammenfassen und…"
-    },
-    "fr": {
-     "baslik": "[Note des développeurs] Mise à jour de la feuille de route de fin d'année",
-     "ozet": "Bonjour à tous, nous souhaitions vous faire part de quelques modifications apportées à la feuille de route de fin d'année que nous avions annoncée précédemment. Nous avons déjà évoqué certaines de ces modifications dans nos précédentes annonces, mais nous avons souhaité rassembler toutes ces informations en un seul endroit et…"
-    },
-    "ru": {
-     "baslik": "[Примечание разработчика] Обновление плана развития на конец года",
-     "ozet": "Привет всем! Мы хотели бы рассказать о некоторых изменениях в планах на конец года, о которых мы объявляли ранее. О некоторых из этих изменений мы уже упоминали в предыдущих объявлениях, но хотели бы собрать всю информацию в одном месте и…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463727412",
    "tur": "oyun",
    "baslik": "2.0.0a ve 2.0.0b sürümleri",
@@ -4800,51 +4800,6 @@
     "ru": {
      "baslik": "Версия 1.0 — игра вышла из раннего доступа!",
      "ozet": "Epic Auto Towers вышла из раннего доступа! Игра появилась в раннем доступе в 2024 году и, в итоге, пробыла там примерно на год дольше, чем я планировал. Но в итоге я добавил в неё гораздо больше, чем ожидал: игра вышла с двумя…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137112094",
-   "tur": "oyun",
-   "baslik": "Yeni Kahraman: Bex & Bogg",
-   "ozet": "Hayatı boyunca herkes, Bex’e (ikinci sınıf genç cadı) Bogg Shuggoth’u (Dünya Yiyici) bizim dünyamıza çağırmamasını söylemişti; oysa Bogg Shuggoth, karanlıkta ona fısıldayarak onu bizim dünyamıza çağırmasını istediğinde her zaman gerçekten kibar görünüyordu…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094",
-   "tarih": 1796854132,
-   "kaynak": "Dota 2",
-   "oyunId": 570,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1791407503",
-   "diller": {
-    "en": {
-     "baslik": "New Hero: Bex & Bogg",
-     "ozet": "Her whole life, everyone's told Bex (junior witch second class) not to summon Bogg Shuggoth (the World Devourer) into our world, even though he always seemed really nice when he whispered to her in the dark to summon him into our…"
-    },
-    "tr": {
-     "baslik": "Yeni Kahraman: Bex & Bogg",
-     "ozet": "Hayatı boyunca herkes, Bex’e (ikinci sınıf genç cadı) Bogg Shuggoth’u (Dünya Yiyici) bizim dünyamıza çağırmamasını söylemişti; oysa Bogg Shuggoth, karanlıkta ona fısıldayarak onu bizim dünyamıza çağırmasını istediğinde her zaman gerçekten kibar görünüyordu…"
-    },
-    "es": {
-     "baslik": "Nuevo héroe: Bex y Bogg",
-     "ozet": "Durante toda su vida, todo el mundo le ha dicho a Bex (bruja novata de segunda clase) que no invoque a Bogg Shuggoth (el Devorador del Mundo) a nuestro mundo, aunque él siempre parecía muy simpático cuando le susurraba en la oscuridad que lo invocara a nuestro…"
-    },
-    "pt": {
-     "baslik": "Novo herói: Bex & Bogg",
-     "ozet": "Durante toda a vida, todos disseram à Bex (bruxa júnior de segunda classe) para não invocar Bogg Shuggoth (o Devorador do Mundo) para o nosso mundo, embora ele sempre parecesse muito simpático quando sussurrava para ela no escuro, pedindo que ela o invocasse para o nosso…"
-    },
-    "de": {
-     "baslik": "Neuer Held: Bex & Bogg",
-     "ozet": "Ihr ganzes Leben lang haben alle Bex (eine junge Hexe der zweiten Klasse) gewarnt, Bogg Shuggoth (den Weltenverschlinger) nicht in unsere Welt zu beschwören, obwohl er immer so nett wirkte, wenn er ihr im Dunkeln zuflüsterte, sie solle ihn in unsere …"
-    },
-    "fr": {
-     "baslik": "Nouveaux héros : Bex et Bogg",
-     "ozet": "Toute sa vie, tout le monde a répété à Bex (jeune sorcière de deuxième classe) de ne pas invoquer Bogg Shuggoth (le Dévoreur du Monde) dans notre monde, même s’il avait toujours l’air vraiment gentil quand il lui murmurait dans l’obscurité de l’invoquer dans notre…"
-    },
-    "ru": {
-     "baslik": "Новый герой: Бекс и Богг",
-     "ozet": "Всю свою жизнь всем приходилось повторять Бекс (юной ведьме второго класса), чтобы она не вызывала Богга Шуггота (Пожирателя Миров) в наш мир, хотя он всегда казался ей очень милым, когда шептал ей в темноте, чтобы она вызвала его в наш…"
     }
    },
    "ceviri": true

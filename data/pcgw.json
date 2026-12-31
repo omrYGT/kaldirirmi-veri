@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 18,
-  "tarih": "2026-12-30"
+  "sayi": 3,
+  "tarih": "2026-12-31"
  },
  "oyunlar": {
   "-1": {
@@ -1626,6 +1626,10 @@
   "1326470": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1328660": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "1328670": {
    "bulundu": true,
@@ -6469,6 +6473,10 @@
    "sayfa": "Double Action: Boogaloo",
    "tarih": "2026-12-07"
   },
+  "3180070": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
+  },
   "319510": {
    "bulundu": true,
    "motor": "Clickteam Fusion",
@@ -8266,6 +8274,10 @@
    "motor": "Unity",
    "sayfa": "Hot Dogs, Horseshoes & Hand Grenades",
    "tarih": "2026-12-07"
+  },
+  "4508340": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "451340": {
    "bulundu": true,

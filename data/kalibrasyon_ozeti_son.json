@@ -1,6 +1,6 @@
 {
  "_aciklama": "Supabase kalibrasyon_ozeti'nin son cevabı (en az 3 cihazlık toplu gruplar). Supabase'e ulaşılamayan günlerde kullanılır.",
- "degisti": "2026-12-30",
+ "degisti": "2026-12-31",
  "gruplar": [
   {
    "ayar": "yuksek",
@@ -15,9 +15,9 @@
   },
   {
    "ayar": "yuksek",
-   "cihaz_sayisi": 5,
-   "cpu": "AMD Ryzen 5 5600",
-   "fps": 350,
+   "cihaz_sayisi": 6,
+   "cpu": "AMD Ryzen 5 5500",
+   "fps": 305,
    "gpu": "RTX 5060",
    "gpu_watt": null,
    "harita": "",

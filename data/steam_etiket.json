@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 21,
-  "tarih": "2026-12-30"
+  "sayi": 12,
+  "tarih": "2026-12-31"
  },
  "oyunlar": {
   "10": {
@@ -5793,6 +5793,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1328660": {
+   "etiket": [
+    "Racing",
+    "Driving",
+    "Open World",
+    "Multiplayer",
+    "Combat Racing",
+    "Competitive",
+    "Vehicular Combat",
+    "Action",
+    "Action-Adventure",
+    "Crime",
+    "Realistic",
+    "Destruction",
+    "Cinematic",
+    "Singleplayer",
+    "Co-op",
+    "Transportation",
+    "Replay Value",
+    "Third Person",
+    "Classic",
+    "Game Development"
+   ],
+   "tarih": "2026-12-31"
+  },
   "1328670": {
    "etiket": [
     "Story Rich",
@@ -11016,8 +11041,29 @@
    "tarih": "2026-12-12"
   },
   "1905180": {
-   "etiket": [],
-   "tarih": "2026-12-24"
+   "etiket": [
+    "Software",
+    "Video Production",
+    "Utilities",
+    "Free to Play",
+    "Audio Production",
+    "Emotional",
+    "Capitalism",
+    "Psychedelic",
+    "Perma Death",
+    "Romance",
+    "Dark",
+    "Dark Humor",
+    "Dinosaurs",
+    "Competitive",
+    "eSports",
+    "Realistic",
+    "2D",
+    "VR",
+    "Platformer",
+    "Third Person"
+   ],
+   "tarih": "2026-12-31"
   },
   "1922560": {
    "etiket": [
@@ -22482,6 +22528,10 @@
    ],
    "tarih": "2026-12-15"
   },
+  "3180070": {
+   "etiket": [],
+   "tarih": "2026-12-31"
+  },
   "319510": {
    "etiket": [
     "Horror",
@@ -23549,7 +23599,7 @@
   },
   "3382070": {
    "etiket": [],
-   "tarih": "2026-12-24"
+   "tarih": "2026-12-31"
   },
   "33930": {
    "etiket": [
@@ -23861,7 +23911,7 @@
   },
   "3478870": {
    "etiket": [],
-   "tarih": "2026-12-24"
+   "tarih": "2026-12-31"
   },
   "3480": {
    "etiket": [
@@ -24060,7 +24110,7 @@
   },
   "3550490": {
    "etiket": [],
-   "tarih": "2026-12-24"
+   "tarih": "2026-12-31"
   },
   "355180": {
    "etiket": [
@@ -27160,7 +27210,7 @@
   },
   "4190960": {
    "etiket": [],
-   "tarih": "2026-12-24"
+   "tarih": "2026-12-31"
   },
   "420110": {
    "etiket": [
@@ -28577,6 +28627,10 @@
    ],
    "tarih": "2026-12-16"
   },
+  "4508340": {
+   "etiket": [],
+   "tarih": "2026-12-31"
+  },
   "451340": {
    "etiket": [
     "Simulation",
@@ -28958,7 +29012,7 @@
   },
   "4668220": {
    "etiket": [],
-   "tarih": "2026-12-24"
+   "tarih": "2026-12-31"
   },
   "4672480": {
    "etiket": [
@@ -34089,7 +34143,7 @@
   },
   "5189160": {
    "etiket": [],
-   "tarih": "2026-12-24"
+   "tarih": "2026-12-31"
   },
   "519860": {
    "etiket": [
@@ -34508,8 +34562,28 @@
    "tarih": "2026-12-15"
   },
   "5457010": {
-   "etiket": [],
-   "tarih": "2026-12-24"
+   "etiket": [
+    "RPG",
+    "Idler",
+    "Pixel Graphics",
+    "Pinball",
+    "Incremental",
+    "Indie",
+    "Physics",
+    "PvE",
+    "2D",
+    "Story Rich",
+    "Immersive Sim",
+    "Simulation",
+    "Casual",
+    "Fantasy",
+    "Combat",
+    "Singleplayer",
+    "Early Access",
+    "Arcade",
+    "Artificial Intelligence"
+   ],
+   "tarih": "2026-12-31"
   },
   "5460910": {
    "etiket": [],
@@ -34541,8 +34615,24 @@
    "tarih": "2026-12-13"
   },
   "5472150": {
-   "etiket": [],
-   "tarih": "2026-12-24"
+   "etiket": [
+    "Building",
+    "Simulation",
+    "Action",
+    "Strategy",
+    "Physics",
+    "Tanks",
+    "Vehicular Combat",
+    "Sandbox",
+    "2D",
+    "Indie",
+    "Casual",
+    "PvE",
+    "PvP",
+    "Singleplayer",
+    "Multiplayer"
+   ],
+   "tarih": "2026-12-31"
   },
   "548430": {
    "etiket": [
