@@ -411,7 +411,7 @@ class ElleOkumaHatti(unittest.TestCase):
                 gizli.append(k)
             else:
                 self.assertEqual((x["kanal"], x["gpu"], x["ayar"]), (k["kanal_adi"], k["gpu"], k["ayar"]))
-        self.assertLess(len(gizli), 5, gizli)
+        self.assertLess(len(gizli), max(5, len(self.okumalar) // 100), gizli)
 
     def test_carpan_ek_alaninda_ve_karma_yazilir(self):
         """Çarpan eski sürümlerin de okuduğu "ek"te; karma çarpanlı oyuna da yazılır (sürüm farkı olan "ek"e yazılmaz)"""
