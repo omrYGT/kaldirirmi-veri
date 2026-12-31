@@ -24,11 +24,16 @@
   {
    "tur": "gpu",
    "ad": "GT 210",
-   "kisi": 3
+   "kisi": 4
   },
   {
    "tur": "gpu",
    "ad": "GT 730 4GB",
+   "kisi": 3
+  },
+  {
+   "tur": "gpu",
+   "ad": "GT 740",
    "kisi": 3
   },
   {
@@ -54,11 +59,6 @@
   {
    "tur": "gpu",
    "ad": "GT 630",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 740",
    "kisi": 2
   },
   {
@@ -104,11 +104,6 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 5600",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 7 4700G",
    "kisi": 1
   },
   {
@@ -248,11 +243,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "MX110",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "MX450",
    "kisi": 1
   },
@@ -318,7 +308,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 312,
+ "kuyrukta": 314,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1181,6 +1171,12 @@
   {
    "tur": "gpu",
    "ad": "R5 M430",
+   "puan": 4.0,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "gpu",
+   "ad": "R7 M360",
    "puan": 4.0,
    "tarih": "2026-12-31"
   }

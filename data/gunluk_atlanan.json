@@ -92,6 +92,11 @@
   "ad": "SPINE - This is Gun Fu",
   "istendi": true
  },
+ "1817490": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31",
+  "istendi": true
+ },
  "1846700": {
   "neden": "cikmadi",
   "tarih": "2026-12-31",
@@ -148,6 +153,11 @@
   "ad": "UvsU: You vs You",
   "istendi": true
  },
+ "2555190": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31",
+  "istendi": true
+ },
  "2607340": "2026-12-24",
  "2692660": {
   "neden": "cikmadi",
@@ -194,6 +204,11 @@
   "neden": "cikmadi",
   "tarih": "2026-12-31",
   "ad": "Chalk Warfare",
+  "istendi": true
+ },
+ "3008670": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31",
   "istendi": true
  },
  "3023930": {
@@ -312,6 +327,11 @@
  "4051340": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "4100940": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31",
   "istendi": true
  },
  "4124760": {
