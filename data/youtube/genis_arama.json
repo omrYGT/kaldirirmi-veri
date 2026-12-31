@@ -63,6 +63,26 @@
    "Games Hub Benchmarks": 1.23,
    "54 FPS": 3.54
   },
+  "648800": {
+   "Aryan Satya": 0.72,
+   "ByArdanTR Benchmark": 0.93,
+   "SamKnighted": 0.94,
+   "Thami Bro": 0.98,
+   "MN Benchmarks": 1.15
+  },
+  "230410": {
+   "ByArdanTR Benchmark": 1.35,
+   "The FPS Tester": 0.72,
+   "Games Hub Benchmarks": 0.65,
+   "Panda Benchmarks": 0.9,
+   "54 FPS": 0.7,
+   "MeisterSane": 1.92
+  },
+  "367520": {
+   "ByArdanTR Benchmark": 1.5,
+   "Sr. BenchMark": 1.27,
+   "Benchmarks & Games ": 2.55
+  },
   "271590": {
    "Hubwood": 0.42,
    "PC Support & Gaming Test": 0.58,
@@ -81,9 +101,9 @@
    "500": 283
   },
   "2026-12-31": {
-   "100": 29,
-   "200": 83,
-   "500": 282
+   "100": 25,
+   "200": 78,
+   "500": 271
   }
  }
 }

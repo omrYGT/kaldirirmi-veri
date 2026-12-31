@@ -3,7 +3,7 @@
  "saniye": 20504,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 94,
+ "istek": 96,
  "populer": 2,
  "populer_oyunlar": [
   3159330,
@@ -24,7 +24,7 @@
  "model_istek": {
   "gemini-3.8-flash": 20,
   "gemini-4-hydrogen": 18,
-  "gemini-3.5-flash-lite": 55
+  "gemini-3.5-flash-lite": 57
  },
  "model_dolu": {
   "gemini-4-hydrogen": 18
@@ -35,7 +35,7 @@
   "UCAB89lnjc4d84tWcJ3T01gw": 11
  },
  "laptop_saniye": 2124,
- "yt_birim": 2794,
+ "yt_birim": 3028,
  "kart_aranan": [
   "Arc A530M",
   "HD 8570M",
@@ -205,7 +205,8 @@
   "4465480": 228,
   "4435490": 120,
   "238090": 120,
-  "1938090": 120
+  "1938090": 120,
+  "2073850": 154
  },
  "dagilim": [
   30,
@@ -279,9 +280,9 @@
  "atlanan_503": 1,
  "bekleyen": 1283,
  "yeniden_istek": 5,
- "kontrol_yeniden_saniye": 1644,
+ "kontrol_yeniden_saniye": 1798,
  "kontrol_yeniden": {
-  "okunan": 19,
+  "okunan": 21,
   "kabul": 10,
   "okunamadi": 2,
   "fark": [
