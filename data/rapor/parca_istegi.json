@@ -208,11 +208,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "Intel Core i7-7500U",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core i7-7700HQ",
    "kisi": 1
   },
@@ -368,7 +363,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 306,
+ "kuyrukta": 307,
  "eklenen": [
   {
    "tur": "gpu",
