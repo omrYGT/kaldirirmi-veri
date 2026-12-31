@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 6,
+  "sayi": 20,
   "tarih": "2026-12-31"
  },
  "oyunlar": {
@@ -359,6 +359,12 @@
    "sayfa": "Arma 3",
    "tarih": "2026-12-07"
   },
+  "1080020": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Electrician Simulator",
+   "tarih": "2026-12-31"
+  },
   "1084600": {
    "bulundu": true,
    "motor": "Unity",
@@ -537,6 +543,12 @@
    "motor": "Toylo Engine",
    "sayfa": "NieR Replicant",
    "tarih": "2026-12-07"
+  },
+  "1114150": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "CarX Street",
+   "tarih": "2026-12-31"
   },
   "1115690": {
    "bulundu": true,
@@ -1691,6 +1703,10 @@
    "sayfa": "RuneScape",
    "tarih": "2026-12-07"
   },
+  "1351240": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
+  },
   "1353230": {
    "bulundu": true,
    "motor": "Unity",
@@ -2317,6 +2333,22 @@
    "sayfa": "Forza Horizon 5",
    "tarih": "2026-12-07"
   },
+  "1551980": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Clive Barker's Hellraiser: Revival",
+   "tarih": "2026-12-31"
+  },
   "1556790": {
    "bulundu": true,
    "motor": "Unity",
@@ -2686,6 +2718,10 @@
    "motor": "Unity",
    "sayfa": "Granny 3",
    "tarih": "2026-12-25"
+  },
+  "1709180": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "1712830": {
    "bulundu": true,
@@ -3099,6 +3135,11 @@
   "1905180": {
    "bulundu": false,
    "tarih": "2026-12-24"
+  },
+  "1912410": {
+   "bulundu": true,
+   "sayfa": "Minecraft Dungeons II",
+   "tarih": "2026-12-31"
   },
   "1922560": {
    "bulundu": false,
@@ -4055,6 +4096,10 @@
    "sayfa": "Age of Empires II: HD Edition",
    "tarih": "2026-12-07"
   },
+  "2215200": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
+  },
   "2215430": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -4089,6 +4134,11 @@
   "2221490": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "2223980": {
+   "bulundu": true,
+   "sayfa": "Nomad Drive",
+   "tarih": "2026-12-31"
   },
   "2225070": {
    "bulundu": false,
@@ -4408,6 +4458,12 @@
    "kilitNotu": "120 fps=false: Game is locked to 60 FPS",
    "sayfa": "WWE 2K24",
    "tarih": "2026-12-25"
+  },
+  "2320": {
+   "bulundu": true,
+   "motor": "id Tech 2",
+   "sayfa": "Quake II",
+   "tarih": "2026-12-31"
   },
   "232090": {
    "bulundu": true,
@@ -4811,6 +4867,10 @@
    "motor": "XNA",
    "sayfa": "Rogue Legacy",
    "tarih": "2026-12-07"
+  },
+  "2416450": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "2417610": {
    "bulundu": true,
@@ -5568,6 +5628,10 @@
    "motor": "GameMaker",
    "sayfa": "Hero Siege",
    "tarih": "2026-12-07"
+  },
+  "2692990": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "2694490": {
    "bulundu": true,
@@ -6341,6 +6405,10 @@
    "motor": "Unity",
    "sayfa": "Enter the Gungeon",
    "tarih": "2026-12-07"
+  },
+  "3117160": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "3117820": {
    "bulundu": true,
@@ -9111,6 +9179,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "5030470": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
+  },
   "5031210": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -9703,6 +9775,10 @@
   "5659500": {
    "bulundu": false,
    "tarih": "2026-12-22"
+  },
+  "5672650": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "567640": {
    "bulundu": true,

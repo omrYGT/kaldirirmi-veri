@@ -3,6 +3,96 @@
  "tarih": "2026-12-31",
  "haberler": [
   {
+   "id": "steam-1852363463781857",
+   "tur": "oyun",
+   "baslik": "2.63.0.54 Güncellemesi",
+   "ozet": "En son büyük güncellemenin yayınlanmasından bu yana J-35’in performansını yakından takip ediyoruz. Diğer üst seviye uçaklara kıyasla yakın mesafeli çatışmalardaki bazı sınırlamalarını göz önünde bulundurarak, …’ye…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463781857",
+   "tarih": 1798721277,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/a1456441fdd90eab1363996b1783f3865e1926d2.jpg",
+   "diller": {
+    "en": {
+     "baslik": "Update 2.63.0.54",
+     "ozet": "We’ve been closely monitoring the J-35’s performance since the release of the latest major update. Taking into account some of its limitations in close-range combat compared to other top-tier aircraft, we’ve decided to give the…"
+    },
+    "tr": {
+     "baslik": "2.63.0.54 Güncellemesi",
+     "ozet": "En son büyük güncellemenin yayınlanmasından bu yana J-35’in performansını yakından takip ediyoruz. Diğer üst seviye uçaklara kıyasla yakın mesafeli çatışmalardaki bazı sınırlamalarını göz önünde bulundurarak, …’ye…"
+    },
+    "es": {
+     "baslik": "Actualización 2.63.0.54",
+     "ozet": "Hemos estado supervisando de cerca el rendimiento del J-35 desde el lanzamiento de la última actualización importante. Teniendo en cuenta algunas de sus limitaciones en el combate a corta distancia en comparación con otros aviones de nivel superior, hemos decidido concederle…"
+    },
+    "pt": {
+     "baslik": "Atualização 2.63.0.54",
+     "ozet": "Temos acompanhado de perto o desempenho do J-35 desde o lançamento da última grande atualização. Levando em conta algumas de suas limitações no combate a curta distância em comparação com outras aeronaves de nível superior, decidimos conceder ao…"
+    },
+    "de": {
+     "baslik": "Update 2.63.0.54",
+     "ozet": "Seit der Veröffentlichung des letzten großen Updates haben wir die Leistung der J-35 genau beobachtet. Angesichts einiger Einschränkungen im Nahkampf im Vergleich zu anderen Flugzeugen der obersten Klasse haben wir beschlossen, der…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 2.63.0.54",
+     "ozet": "Nous suivons de près les performances du J-35 depuis la sortie de la dernière mise à jour majeure. Compte tenu de certaines de ses limites en combat rapproché par rapport à d'autres appareils de haut niveau, nous avons décidé d'accorder au…"
+    },
+    "ru": {
+     "baslik": "Обновление 2.63.0.54",
+     "ozet": "Мы внимательно следим за характеристиками J-35 с момента выхода последнего крупного обновления. Учитывая некоторые его ограничения в ближнем бою по сравнению с другими самолётами высшего уровня, мы решили предоставить…"
+    }
+   },
+   "ceviri": true
+  },
+  {
+   "id": "steam-1852363463781650",
+   "tur": "oyun",
+   "baslik": "V1.1.9 Güncelleme Notları | Yeni Yılınız Kutlu Olsun!",
+   "ozet": "Yepyeni bir yıl başladı! Geçtiğimiz yıl boyunca Legend of Defenders’da gösterdiğiniz destek ve bize eşlik ettiğiniz için hepinize teşekkür ederiz! Yeni yıl için, herkes için cömert Yeni Yıl hediyeleri ve yepyeni Rift görevleri hazırladık! Gelin katılın…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463781650",
+   "tarih": 1798716820,
+   "kaynak": "Legend of Defenders",
+   "oyunId": 4740930,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4740930/4750650c77b00fab7a7393fac34d624e01e0de41/header.jpg?t=1795574269",
+   "diller": {
+    "en": {
+     "baslik": "V1.1.9 Update Notes | Happy New Year!",
+     "ozet": "A brand-new year is here! Thank you all for your support and company in Legend of Defenders over the past year! For the new year, we've prepared generous New Year gifts as well as brand-new Rift challenges for everyone! Come join…"
+    },
+    "tr": {
+     "baslik": "V1.1.9 Güncelleme Notları | Yeni Yılınız Kutlu Olsun!",
+     "ozet": "Yepyeni bir yıl başladı! Geçtiğimiz yıl boyunca Legend of Defenders’da gösterdiğiniz destek ve bize eşlik ettiğiniz için hepinize teşekkür ederiz! Yeni yıl için, herkes için cömert Yeni Yıl hediyeleri ve yepyeni Rift görevleri hazırladık! Gelin katılın…"
+    },
+    "es": {
+     "baslik": "Notas de la actualización V1.1.9 | ¡Feliz Año Nuevo!",
+     "ozet": "¡Ya está aquí un nuevo año! ¡Gracias a todos por vuestro apoyo y compañía en Legend of Defenders durante el año pasado! Para el nuevo año, hemos preparado generosos regalos de Año Nuevo, así como nuevos desafíos de la Grieta para todos. Venid a uniros…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização V1.1.9 | Feliz Ano Novo!",
+     "ozet": "Chegou um ano totalmente novo! Obrigado a todos pelo apoio e pela companhia no Legend of Defenders ao longo do ano que passou! Para o ano novo, preparamos presentes generosos de Ano Novo, além de novos desafios do Rift para todos! Venham participar…"
+    },
+    "de": {
+     "baslik": "Versionshinweise zu V1.1.9 | Frohes Neues Jahr!",
+     "ozet": "Ein brandneues Jahr hat begonnen! Vielen Dank an euch alle für eure Unterstützung und eure Treue bei „Legend of Defenders“ im vergangenen Jahr! Zum Jahreswechsel haben wir großzügige Neujahrsgeschenke sowie brandneue „Rift“-Herausforderungen für euch alle vorbereitet! Seid dabei…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour V1.1.9 | Bonne année !",
+     "ozet": "Une toute nouvelle année commence ! Merci à tous pour votre soutien et votre présence dans Legend of Defenders au cours de l'année écoulée ! Pour cette nouvelle année, nous vous avons préparé de généreux cadeaux du Nouvel An ainsi que de tout nouveaux défis « Rift » pour tout le monde ! Venez nous rejoindre…"
+    },
+    "ru": {
+     "baslik": "Примечания к обновлению V1.1.9 | С Новым годом!",
+     "ozet": "Наступил новый год! Спасибо всем за поддержку и за то, что были с нами в игре «Legend of Defenders» в течение прошлого года! К новому году мы подготовили для всех щедрые новогодние подарки, а также совершенно новые испытания в «Rift»! Присоединяйтесь…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463781416",
    "tur": "oyun",
    "baslik": "Güncelleme 12.10.0",
@@ -539,51 +629,6 @@
    },
    "detay": true,
    "kapak": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-2/kapak.webp"
-  },
-  {
-   "id": "steam-1852363463775142",
-   "tur": "oyun",
-   "baslik": "2.63.0.50 Güncellemesi",
-   "ozet": "Su-30SM uçağı — uçağın radarı RWR veritabanlarına eklendi. RWR’ler artık Su-30SM’yi doğru bir şekilde tanıyacak ve pilotlara kendilerine bir füze fırlatıldığında uyarıda bulunabilecek. ( Rapor ). P-47 (N hariç tüm varyantlar) — yaw…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463775142",
-   "tarih": 1798559549,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/e66f43eccf872a1c26ae4ddbed208c8b3cbdc440.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Update 2.63.0.50",
-     "ozet": "Aircraft Su-30SM — the aircraft’s radar has been added to RWR databases. RWRs will now correctly identify the Su-30SM and can alert pilots when a missile is launched at them. ( Report ). P-47 (all variants except the N) — the yaw…"
-    },
-    "tr": {
-     "baslik": "2.63.0.50 Güncellemesi",
-     "ozet": "Su-30SM uçağı — uçağın radarı RWR veritabanlarına eklendi. RWR’ler artık Su-30SM’yi doğru bir şekilde tanıyacak ve pilotlara kendilerine bir füze fırlatıldığında uyarıda bulunabilecek. ( Rapor ). P-47 (N hariç tüm varyantlar) — yaw…"
-    },
-    "es": {
-     "baslik": "Actualización 2.63.0.50",
-     "ozet": "Avión Su-30SM: se ha añadido el radar de este avión a las bases de datos de los RWR. Ahora, los RWR identificarán correctamente el Su-30SM y podrán alertar a los pilotos cuando se les lance un misil. (Informe). P-47 (todas las variantes excepto la N): el giro…"
-    },
-    "pt": {
-     "baslik": "Atualização 2.63.0.50",
-     "ozet": "Aeronave Su-30SM — o radar da aeronave foi adicionado aos bancos de dados dos RWRs. Os RWRs agora identificarão corretamente o Su-30SM e poderão alertar os pilotos quando um míssil for lançado contra eles. (Relatório). P-47 (todas as variantes, exceto a N) — o guinada…"
-    },
-    "de": {
-     "baslik": "Update 2.63.0.50",
-     "ozet": "Flugzeug Su-30SM – Das Radar des Flugzeugs wurde in die RWR-Datenbanken aufgenommen. RWRs erkennen die Su-30SM nun korrekt und können Piloten warnen, wenn eine Rakete auf sie abgefeuert wird. (Bericht). P-47 (alle Varianten außer der N) – Die Gier…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 2.63.0.50",
-     "ozet": "Avion Su-30SM — le radar de cet appareil a été ajouté aux bases de données des avertisseurs de missiles (RWR). Les RWR identifieront désormais correctement le Su-30SM et pourront alerter les pilotes lorsqu'un missile est lancé dans leur direction. ( Rapport ). P-47 (toutes les versions sauf la N) — le lacet…"
-    },
-    "ru": {
-     "baslik": "Обновление 2.63.0.50",
-     "ozet": "Самолет Су-30СМ — данные о радиолокационной станции самолета добавлены в базы данных систем предупреждения о ракетном нападении (RWR). Теперь системы RWR будут корректно распознавать Су-30СМ и смогут предупреждать пилотов о запуске ракеты в их сторону. (Отчет). P-47 (все модификации, кроме N) — угол рыскания…"
-    }
-   },
-   "ceviri": true
   },
   {
    "id": "steam-1852363463774556",
@@ -2918,51 +2963,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1852363463736583",
-   "tur": "oyun",
-   "baslik": "V1.1.7 Güncelleme Notları",
-   "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.7 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463736583",
-   "tarih": 1797591856,
-   "kaynak": "Legend of Defenders",
-   "oyunId": 4740930,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4740930/4750650c77b00fab7a7393fac34d624e01e0de41/header.jpg?t=1795574269",
-   "diller": {
-    "en": {
-     "baslik": "V1.1.7 Update Notes",
-     "ozet": "Greetings, Castle Lords! Thank you so much for your love and support for Legend of Defenders! The V1.1.7 update is now live, bringing new content, quality-of-life improvements, and bug fixes. Thank you for all your feedback and…"
-    },
-    "tr": {
-     "baslik": "V1.1.7 Güncelleme Notları",
-     "ozet": "Selamlar, Kale Efendileri! Legend of Defenders’a gösterdiğiniz sevgi ve destek için çok teşekkür ederiz! V1.1.7 güncellemesi artık yayında; yeni içerikler, kullanım kolaylığı iyileştirmeleri ve hata düzeltmeleri getiriyor. Tüm geri bildirimleriniz için teşekkür ederiz ve…"
-    },
-    "es": {
-     "baslik": "Notas de la actualización V1.1.7",
-     "ozet": "¡Saludos, señores del castillo! ¡Muchísimas gracias por vuestro cariño y apoyo a Legend of Defenders! Ya está disponible la actualización V1.1.7, que incluye nuevo contenido, mejoras en la experiencia de juego y correcciones de errores. Gracias por todos vuestros comentarios y…"
-    },
-    "pt": {
-     "baslik": "Notas de atualização da versão 1.1.7",
-     "ozet": "Saudações, Senhores do Castelo! Muito obrigado pelo carinho e apoio a Legend of Defenders! A atualização V1.1.7 já está disponível, trazendo novos conteúdos, melhorias de usabilidade e correções de bugs. Agradecemos por todos os comentários e…"
-    },
-    "de": {
-     "baslik": "Versionshinweise zu V1.1.7",
-     "ozet": "Seid gegrüßt, Burgherren! Vielen Dank für eure Begeisterung und Unterstützung für „Legend of Defenders“! Das Update V1.1.7 ist nun verfügbar und bringt neue Inhalte, Verbesserungen der Benutzerfreundlichkeit sowie Fehlerbehebungen mit sich. Vielen Dank für all euer Feedback und…"
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 1.1.7",
-     "ozet": "Bonjour à tous, seigneurs des châteaux ! Un grand merci pour votre soutien et votre passion pour Legend of Defenders ! La mise à jour V1.1.7 est désormais disponible. Elle apporte du nouveau contenu, des améliorations de confort de jeu et des corrections de bugs. Merci pour tous vos commentaires et…"
-    },
-    "ru": {
-     "baslik": "Примечания к обновлению V1.1.7",
-     "ozet": "Привет, владельцы замков! Огромное спасибо за вашу любовь и поддержку игры «Legend of Defenders»! Обновление V1.1.7 уже доступно — в нем вас ждут новый контент, улучшения удобства игры и исправления ошибок. Спасибо за все ваши отзывы и…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "steam-1852363463736397",
    "tur": "oyun",
    "baslik": "2026 Steam Ödülleri'nde Phantom Blade Zero'ya oy verin",
@@ -4755,51 +4755,6 @@
     "ru": {
      "baslik": "«Ведьмак 4 — Мир на грани» | Кинематографический трейлер The Game Awards 2026",
      "ozet": "Над миром нависает зловещая перемена… Возвращается «Соединение сфер». По континенту прокатываются мрачные аномалии, принося с собой странных существ. По мере появления этих ужасов Цири решает отправиться в своё собственное…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137114655",
-   "tur": "oyun",
-   "baslik": "Sürüm 1.0 - Oyun Erken Erişim aşamasından çıktı!",
-   "ozet": "Epic Auto Towers, Erken Erişim aşamasından çıktı! Oyun, 2024 yılında Erken Erişim’de yayınlanmıştı ve sonuçta, planladığımdan yaklaşık bir yıl daha uzun süre bu aşamada kaldı. Ancak sonunda beklediğimden daha fazla içerik eklemiş oldum: oyun, iki…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114655",
-   "tarih": 1796911616,
-   "kaynak": "Epic Auto Towers",
-   "oyunId": 2116060,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2116060/header.jpg?t=1796904865",
-   "diller": {
-    "en": {
-     "baslik": "Version 1.0 - the game is out of Early Access!",
-     "ozet": "Epic Auto Towers has left Early Access! The game launched in Early Access in 2024 and, in the end, stayed there about a year longer than I’d planned. But I also ended up adding more than I expected: the game launched with two…"
-    },
-    "tr": {
-     "baslik": "Sürüm 1.0 - Oyun Erken Erişim aşamasından çıktı!",
-     "ozet": "Epic Auto Towers, Erken Erişim aşamasından çıktı! Oyun, 2024 yılında Erken Erişim’de yayınlanmıştı ve sonuçta, planladığımdan yaklaşık bir yıl daha uzun süre bu aşamada kaldı. Ancak sonunda beklediğimden daha fazla içerik eklemiş oldum: oyun, iki…"
-    },
-    "es": {
-     "baslik": "Versión 1.0: ¡el juego ya ha salido del acceso anticipado!",
-     "ozet": "¡Epic Auto Towers ha salido del Acceso Anticipado! El juego se lanzó en Acceso Anticipado en 2024 y, al final, se quedó ahí aproximadamente un año más de lo que había previsto. Pero también acabé añadiendo más contenido del que esperaba: el juego se lanzó con dos…"
-    },
-    "pt": {
-     "baslik": "Versão 1.0 — o jogo saiu do Acesso Antecipado!",
-     "ozet": "Epic Auto Towers saiu do Acesso Antecipado! O jogo foi lançado no Acesso Antecipado em 2024 e, no fim das contas, ficou nessa fase cerca de um ano a mais do que eu havia planejado. Mas acabei adicionando mais coisas do que esperava: o jogo foi lançado com duas…"
-    },
-    "de": {
-     "baslik": "Version 1.0 – Das Spiel ist nun aus dem Early Access heraus!",
-     "ozet": "„Epic Auto Towers“ hat den Early Access verlassen! Das Spiel startete 2024 im Early Access und blieb letztendlich etwa ein Jahr länger dort, als ich geplant hatte. Aber ich habe letztendlich auch mehr hinzugefügt, als ich erwartet hatte: Das Spiel startete mit zwei…"
-    },
-    "fr": {
-     "baslik": "Version 1.0 - Le jeu n'est plus en accès anticipé !",
-     "ozet": "Epic Auto Towers est sorti de l'accès anticipé ! Le jeu a été lancé en accès anticipé en 2024 et, au final, y est resté environ un an de plus que prévu. Mais j'ai aussi fini par y ajouter plus de contenu que prévu : le jeu est sorti avec deux…"
-    },
-    "ru": {
-     "baslik": "Версия 1.0 — игра вышла из раннего доступа!",
-     "ozet": "Epic Auto Towers вышла из раннего доступа! Игра появилась в раннем доступе в 2024 году и, в итоге, пробыла там примерно на год дольше, чем я планировал. Но в итоге я добавил в неё гораздо больше, чем ожидал: игра вышла с двумя…"
     }
    },
    "ceviri": true
