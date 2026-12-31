@@ -15719,5 +15719,47 @@
   "pop": 14.807,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4508340,
+  "ad": "NTE: Neverness to Everness",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "RPG",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "7 Jul, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4508340/7bc8d8544b206238862d700a74c8d68f0db759fb/header.jpg?t=1797979779",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i7-10700 (10th Gen) / Snapdragon® X\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660 / AMD Radeon RX 5600 / Qualcomm® Adreno X1 GPU\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 110 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i7-10700 (10th Gen) / Snapdragon® X",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660 / AMD Radeon RX 5600 / Qualcomm® Adreno X1 GPU",
+     "directx": "Version 11",
+     "depolama": "110 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit or above\nProcessor: Intel Core i7-12700 (12th Gen) / Snapdragon® X2 Elite\nMemory: 32 GB RAM\nGraphics: NVIDIA GeForce RTX 3060 / AMD Radeon RX 6700 / Qualcomm® Adreno X2 GPU\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 110 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit or above",
+     "islemci": "Intel Core i7-12700 (12th Gen) / Snapdragon® X2 Elite",
+     "ram": "32 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 / AMD Radeon RX 6700 / Qualcomm® Adreno X2 GPU",
+     "directx": "Version 12",
+     "depolama": "110 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]
