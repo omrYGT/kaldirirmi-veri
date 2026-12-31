@@ -1045,6 +1045,8 @@
   "Intel Core i5-1035G4": 634,
   "Intel Core i3-2310M": 635,
   "Intel Celeron J4105": 636,
-  "AMD Athlon 300U": 637
+  "AMD Athlon 300U": 637,
+  "Intel Core i7-12650HX": 638,
+  "Intel Core i7-3930K": 639
  }
 }

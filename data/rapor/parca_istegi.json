@@ -153,11 +153,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "Intel Core i3-7100",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core i3-9100",
    "kisi": 1
   },
@@ -353,7 +348,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 302,
+ "kuyrukta": 303,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1169,6 +1164,18 @@
    "tur": "cpu",
    "ad": "AMD Athlon 300U",
    "puan": 24,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-12650HX",
+   "puan": 107,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-3930K",
+   "puan": 44,
    "tarih": "2026-12-31"
   }
  ]
