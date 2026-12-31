@@ -103,6 +103,9 @@ M = {
         # F.acilmaz: FPS'in yerine (uygulamadaki l10n.acilmaz ile aynı söz) ve tablonun altındaki açıklaması
         "acilmaz": "Açılmaz",
         "acilmaz_not": "Açılmaz: oyun bu ekran kartını ya da işlemciyi desteklemiyor, resmî olarak açılmıyor. Ayar düşürmek işe yaramaz.",
+        # Oyun listedeki hiçbir kartta açılmıyorsa: örnek kartlı "oyun_giris" ve "oyun_aciklama" yerine
+        "oyun_giris_acilmaz": "{ad} aşağıdaki ekran kartlarının hiçbirinde açılmıyor.",
+        "oyun_aciklama_acilmaz": "{ad} listemizdeki ekran kartlarının hiçbirinde açılmıyor. Sistem gereksinimleri ve SSD/VRAM bilgisi.",
         "kart_tablo": "Popüler oyunlarda {kart} FPS", "oyun": "Oyun", "sonuc": "Sonuç",
         "seviye": {"ultra": "Ultra'da rahat", "yuksek": "Yüksek'te rahat", "orta": "Orta ayarda", "dusuk": "Düşük ayarda", "kaldirmaz": "Kaldırmaz"},
         "alt": "FPS değerleri tahminidir; gerçek sonuç sürücüye, oyun sahnesine ve ayarlara göre değişebilir. Veriler her gün güncellenir.",
@@ -182,6 +185,8 @@ M = {
         "rahat": "Runs smoothly", "ayar_dusurerek": "With lower settings", "kaldirmaz": "Won't run",
         "acilmaz": "Won't launch",
         "acilmaz_not": "Won't launch: the game doesn't support this graphics card or processor and officially doesn't launch. Lowering the settings won't help.",
+        "oyun_giris_acilmaz": "{ad} won't launch on any of the graphics cards below.",
+        "oyun_aciklama_acilmaz": "{ad} won't launch on any of the graphics cards we list. System requirements, SSD and VRAM info.",
         "kart_tablo": "{kart} FPS in popular games", "oyun": "Game", "sonuc": "Result",
         "seviye": {"ultra": "Smooth on Ultra", "yuksek": "Smooth on High", "orta": "On Medium", "dusuk": "On Low", "kaldirmaz": "Won't run"},
         "alt": "FPS values are estimates; real results vary with drivers, game scenes and settings. Data is updated daily.",
@@ -834,7 +839,7 @@ class Site:
                 ornek = (k["ad"], f)
             hucreler = "".join(hucre(*t[a], o) for a in F.AYAR_SIRA)
             satirlar.append(f"{bas}{hucreler}{hucre(*q, o)}</tr>")
-        if ornek is None:
+        if ornek is None and acilan:
             k = acilan[len(acilan) // 2]
             ornek = (k["ad"], {a: F.tahmin(o, k["pc"], a)[0] for a in F.AYAR_SIRA})
         ad = o["ad"]
@@ -868,11 +873,22 @@ class Site:
         diger = "en" if dil == "tr" else "tr"
         yol = self.yol(dil, m["oyun_yol"], o["_slug"])
         diger_yol = self.yol(diger, M[diger]["oyun_yol"], o["_slug"])
+        sss = None
+        if ornek:
+            kart, f = ornek
+            giris = m["oyun_giris"].format(ad=e(ad), kart=e(kart), fps=fps_yazi(f["yuksek"], o))
+            aciklama = m["oyun_aciklama"].format(ad=ad, n=n, kart=kart, fps=fps_yazi(f["yuksek"], o))
+            sss = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": m["sss_soru"].format(kart=kart, ad=ad),
+                 "acceptedAnswer": {"@type": "Answer", "text": m["sss_cevap"].format(
+                     kart=kart, ad=ad, d=fps_yazi(f["dusuk"], o), y=fps_yazi(f["yuksek"], o), u=fps_yazi(f["ultra"], o))}}]}
+        else:            # hiçbir kart açmıyor: örnek FPS yok
+            giris, aciklama = m["oyun_giris_acilmaz"].format(ad=e(ad)), m["oyun_aciklama_acilmaz"].format(ad=ad)
         govde = f"""
 <h1>{e(m['oyun_h1'].format(ad=ad))}</h1>
 <div class="cipler">{''.join(cipler)}</div>
 {tek_olcum_notu(o, kd, m)}
-<p>{m['oyun_giris'].format(ad=e(ad), kart=e(ornek[0]), fps=fps_yazi(ornek[1]['yuksek'], o))}</p>
+<p>{giris}</p>
 <div class="kaydir"><table class="tablo"><thead><tr><th>{m['kart']}</th><th>{m['dusuk']}</th><th>{m['orta']}</th>
 <th>{m['yuksek']}</th><th>{m['ultra']}</th><th>{m['q_yuksek']}</th></tr></thead><tbody>{''.join(satirlar)}</tbody></table></div>
 <p class="kucuk">◆ {m['cpu_isaret']} {m['varsayim'].format(ram=self.ayar['ram'])} {m['guven_aciklama']}</p>{acilmaz_notu(satirlar, m)}
@@ -880,14 +896,9 @@ class Site:
 {f'<h2>{m["gereksinim"]}</h2><div class="kutu ikili">{ger}</div>' if ger else ''}
 {self.oyun_izgarasi(dil, benzerler, m['benzer'])}
 """
-        sss = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": m["sss_soru"].format(kart=k_ad, ad=ad),
-             "acceptedAnswer": {"@type": "Answer", "text": m["sss_cevap"].format(
-                 kart=k_ad, ad=ad, d=fps_yazi(f["dusuk"], o), y=fps_yazi(f["yuksek"], o), u=fps_yazi(f["ultra"], o))}}
-            for k_ad, f in [ornek]]}
         return yol, diger_yol, self.sayfa(
             dil, yol, diger_yol, m["oyun_baslik"].format(ad=ad) + f" | {m['ad']}",
-            m["oyun_aciklama"].format(ad=ad, n=n, kart=ornek[0], fps=fps_yazi(ornek[1]["yuksek"], o)), govde, sss)
+            aciklama, govde, sss)
 
     def oyun_izgarasi(self, dil, oyunlar, baslik):
         if not oyunlar:

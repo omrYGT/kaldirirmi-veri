@@ -1,4 +1,5 @@
 """site/uret.py: işaretsiz adresler, eski adres yönlendirmesi, lastmod. python site/test_site.py"""
+import html
 import json
 import os
 import re
@@ -244,6 +245,21 @@ class DusukPuanliKart(unittest.TestCase):
                     sayfa = f.read()
                 self.assertIn("Battlefield", sayfa)
                 self.assertIsNone(re.search(r"(?<![\d.,])0 FPS|\bnan\b|\binf\b", sayfa, re.I))
+
+    def test_hicbir_kartta_acilmayan_oyunun_sayfasi(self):
+        """Örnek kart yok: örnekli cümle, açıklama ve soru-cevap yerine oyunun açılmadığı yazılır"""
+        with tempfile.TemporaryDirectory() as d:
+            s = kucuk_site(d)
+            s.kartlar = [s.kart_kaydi("GT 210")]
+            o = next(o for o in s.oyunlar if uret.F.acilmaz(o, s.kartlar[0]["pc"]))
+            for dil, cumle in (("tr", "hiçbirinde açılmıyor"), ("en", "won't launch on any")):
+                sayfa = s.oyun_sayfasi(o, dil, [])[2]
+                aciklama = re.search(r'<meta name="description" content="([^"]*)"', sayfa).group(1)
+                self.assertIn(cumle, sayfa.split("<h1>")[1])
+                self.assertIn(cumle, html.unescape(aciklama))
+                self.assertIn(uret.M[dil]["acilmaz"], sayfa.split("<tbody>")[1])
+                self.assertNotIn("FAQPage", sayfa)
+                self.assertIsNone(re.search(r"\d FPS|~|None|<b></b>|\{\w+\}", sayfa.split("<h1>")[1].split("</table>")[0] + aciklama))
 
 
 class AnaSayfa(unittest.TestCase):
