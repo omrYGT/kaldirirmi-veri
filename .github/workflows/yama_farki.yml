@@ -1,0 +1,49 @@
+# Kaldırır Mı? - Yama farkı: büyük yamadan önce çekilmiş testler bugünkü oyundan belirgin farklı mı? (arac/yama_farki.py)
+# Yalnız elle başlatılır: Actions > "Yama farkı" > Run workflow. Hiçbir ölçümü ve ayarı değiştirmez.
+# "YouTube FPS" ile aynı anda çalışmaz (aynı concurrency grubu): ikisi de aynı ölçümleri ve anahtarı kullanır.
+# Sonuç "Summary" sayfasında ve data/rapor/yama_farki.md / .json'da; yalnız toplu sayılar (video, kanal ve tarih yazılmaz).
+# Anahtar GitHub Secrets'tan gelir (YT_API_KEY); koda ASLA yazılmaz.
+name: Yama farkı
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-fps
+  cancel-in-progress: false
+
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Testleri yamadan önce / sonra diye karşılaştır
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          python arac/yama_farki.py
+          cat data/rapor/yama_farki.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rapor/yama_farki.json data/rapor/yama_farki.md
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "Yama farkı raporu $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi

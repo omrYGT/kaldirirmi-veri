@@ -61,6 +61,7 @@ Sonuçlar her çalıştırmanın Actions özetinde, **Öncelik** başlığının
 | `arac/oyun_istegi.py`, `arac/parca_istegi.py` | Uygulamadan gelen oyun ve parça istekleri |
 | `arac/youtube_fps.py` | YouTube videolarından FPS ölçümü |
 | `arac/okuma_denemesi.py` | Elle başlatılan deneme: FPS sayacı yüksek çözünürlükte daha doğru okunuyor mu? Sonucu hesaba girmez |
+| `arac/yama_farki.py` | Elle başlatılan ölçüm (Actions > **Yama farkı** > Run workflow): büyük yamadan önce ve sonra çekilmiş testler farklı mı? Sonucu `data/rapor/yama_farki.md`; hesaba girmez |
 | `motor/uygulama_verisi.py` | Oyun listelerini birleştirir, uygulamanın okuduğu listeyi üretir (`--cikti klasör`) |
 | `motor/parcalar.py`, `motor/parca_uret.py` | Gereksinimlerdeki donanım adlarını eşleştirir, parça listesini üretir |
 | `motor/olcekleme_eslestir.py` | DLSS / FSR / XeSS destek listelerini oyunlarla eşleştirir |
