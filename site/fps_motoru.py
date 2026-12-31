@@ -22,6 +22,8 @@ Laptop watt sınırı (uygulama 0.12.2+, isteğe bağlı): parcalar.json "wattTa
 Dahili grafik (uygulama 0.12.2+, isteğe bağlı): oyunlar.json min.dahili (dahili_yeter). Eski tavan kuralıyla okunmaz.
 Tek RAM modülü (uygulama 0.12.3+): TEK_KANAL, yalnız pc_olustur(tek_modul=True) ile. Site tek kanal seçimi sunmaz.
 720p, 900p ve 4K (uygulama 0.12.3+): COZ_CARPANI, VRAM_EKI. Site bu çözünürlükleri göstermez.
+Açılmaz (uygulama 0.12.3+, isteğe bağlı): oyunlar.json "kartSarti", "islemciSarti"; parcalar.json "nesil", "komut" (acilmaz).
+Yalnız karar değişir (seviye, hedefte); tahmin() FPS'i olduğu gibi verir: kalibrasyon ve geri test etkilenmez.
 """
 import math
 import re
@@ -73,14 +75,15 @@ def watt_siniri(gpu, watt):
 def pc_olustur(gpu, cpu, ram=16, watt=None, tek_modul=False):
     """gpu/cpu: parcalar.json kayıtları. Laptop kartında watt verilirse puan (watt/kart watt)^0.33 ile ölçeklenir; kartta
     "wattTavan" varsa üstü sayılmaz (uygulama 0.12.2+, Parca.wattTavan). tek_modul: tek RAM modülü biliniyor (uygulama
-    0.12.3+, Pc.kanalCarpani); yalnız TEK_KANAL'daki dahili grafikte FPS'i değiştirir."""
+    0.12.3+, Pc.kanalCarpani); yalnız TEK_KANAL'daki dahili grafikte FPS'i değiştirir. nesil ve komut yalnız acilmaz() için."""
     puan = gpu["puan"]
     if gpu.get("laptop") and watt and gpu.get("watt"):
         puan = puan * (watt_siniri(gpu, watt) / gpu["watt"]) ** 0.33
     fk = gpu.get("fk")   # kart düzeltmesi (uygulama Parca.fk): 0,7-1,4 arası sayı, yoksa ya da bozuksa 1; puana girmez
     return {"gpu": puan, "cpu": cpu["puan"], "ram": float(ram), "vram": float(gpu.get("vram") or 0),
             "fk": float(fk) if _sayi(fk) and 0.7 <= fk <= 1.4 else 1.0,
-            "kanal": TEK_KANAL.get(gpu.get("ad"), 1.0) if tek_modul and gpu.get("dahili") else 1.0}
+            "kanal": TEK_KANAL.get(gpu.get("ad"), 1.0) if tek_modul and gpu.get("dahili") else 1.0,
+            "nesil": gpu.get("nesil"), "komut": cpu.get("komut")}
 
 
 def _gereksinim(d):
@@ -423,12 +426,33 @@ def tahmin(o, pc, ayar="yuksek", coz=1080):
     return sonuc, sinir
 
 
+ACILMAMA_NEDENLERI = ("isin", "dx12u", "dx12", "vulkan", "surum")
+KOMUT_SIRASI = ("yok", "avx", "f16c", "avx2")     # azdan çoğa
+
+
+def acilmaz(o, pc):
+    """Oyun bu bilgisayarda hiç açılmıyor mu (uygulama: FpsMotoru.acilmaz) -> None ya da {"kart": neden, "islemci": gereken
+    komut seti}; engellemeyen yan None. Kartın nesli oyunun "acilmaz" listesindeyse kart, işlemcinin komut seti gerekenden
+    azsa işlemci engeller. Eksik ya da bozuk alan hiçbir zaman engellemez."""
+    kart, sart = None, o.get("kartSarti")
+    if isinstance(sart, dict) and isinstance(sart.get("neden"), str) and isinstance(sart.get("acilmaz"), list):
+        if isinstance(pc.get("nesil"), str) and pc["nesil"] in sart["acilmaz"]:
+            # Bu sürümün tanımadığı neden: genel metin ("... kartını desteklemiyor")
+            kart = sart["neden"] if sart["neden"] in ACILMAMA_NEDENLERI else "surum"
+    islemci, gereken, var = None, o.get("islemciSarti"), pc.get("komut")
+    if gereken in KOMUT_SIRASI and var in KOMUT_SIRASI and KOMUT_SIRASI.index(var) < KOMUT_SIRASI.index(gereken):
+        islemci = gereken
+    return {"kart": kart, "islemci": islemci} if kart or islemci else None
+
+
 def rahat_esigi(hedef=60):
     return hedef * 55 / 60
 
 
 def seviye(o, pc, hedef=60):
-    """'ultra' | 'yuksek' | 'orta' | 'dusuk' | 'kaldirmaz' (uygulamadaki Seviye)"""
+    """'ultra' | 'yuksek' | 'orta' | 'dusuk' | 'kaldirmaz' (uygulamadaki Seviye). Açılmayan oyun FPS'e bakılmadan kaldirmaz."""
+    if acilmaz(o, pc):
+        return "kaldirmaz"
     h = etkin_hedef(o, hedef)
     f = {a: tahmin(o, pc, a)[0] for a in AYAR_SIRA}
     if f["ultra"] >= rahat_esigi(h):

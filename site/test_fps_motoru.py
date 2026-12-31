@@ -25,6 +25,7 @@ Karşılaştırılanlar, her oyun ve her PC için:
   * akıllı (0), 30, 60 ve 144 FPS hedefinde seviye (Ultra'da rahat ... Kaldırmaz) ve "hedefte" (hedefe en geç
     Düşük'te ulaşılıyor mu)
   * minimum altı (ekran kartı / VRAM minimumun %3'ten fazla altında)
+  * açılmaz (FpsMotoru.acilmaz: kart ve işlemci nedeni; ayrıntılı tablolar site/test_acilmaz.py)
   * tahmin kaynağı (FpsMotoru.kaynak = fps_motoru.kaynak) ve rozetin ölçüm sayısı (Oyun.dogrulama = fps_motoru.guven)
 PC'ler: sitedeki bütün kartlar, sitenin kullandığı işlemci ve RAM'le (data/site.json) + kenar durumlar
 (işlemci sınırı, RAM ve VRAM cezası, laptop watt'ı, dahili grafik).
@@ -51,6 +52,7 @@ BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(BURASI)
 sys.path.insert(0, BURASI)
 sys.path.insert(0, os.path.join(KOK, "motor"))
+import acilmama  # noqa: E402
 import fps_motoru as F  # noqa: E402
 import kanit  # noqa: E402
 import parca_uret  # noqa: E402
@@ -111,18 +113,25 @@ void main(List<String> a) {
       final seviye = [for (final hp in hedefPc) FpsMotoru.seviye(o, hp).name];
       final hedefte = [for (final hp in hedefPc) FpsMotoru.hedefte(o, hp)];
       final ma = FpsMotoru.minimumAlti(o, pc);
+      final az = FpsMotoru.acilmaz(o, pc);
       sonuc.add([i, o.id, [for (final c in Cozunurluk.values) c.deger], fps, sinir, seviye,
-          FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1, hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);
+          FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1, hedefte, ma == null ? [] : [ma.gpu, ma.vram],
+          az == null ? [] : [az.kart?.name ?? '', az.islemci?.name ?? '']]);
     }
   }
   File(a[3]).writeAsStringSync(jsonEncode(sonuc));
 }
 """
 
+# 0.12.2 ve öncesi "Açılmaz" kararını ("kartSarti", "islemciSarti", "nesil", "komut") bilmez
+DART_SARTSIZ = DART_ANA.replace("      final az = FpsMotoru.acilmaz(o, pc);\n", "").replace(
+    ",\n          az == null ? [] : [az.kart?.name ?? '', az.islemci?.name ?? '']]);", "]);")
+assert "acilmaz" not in DART_SARTSIZ and "az." not in DART_SARTSIZ
+
 # Eski sürümlerin motoru için (FpsMotoru.kaynak yok): o sürümlerde tahmin, o.k varsa ölçümden (taban yok) sayılır;
 # rozet guven.olcum'dan (dogrulamaSeviyesi). -> [..., kaynak ("kalibre" = o.k var), guven.olcum, rozet seviyesi,
 # gösterilen YouTube testi sayısı, guven.youtube ("YouTube testleri: n")]
-DART_ESKI = DART_ANA.replace(
+DART_ESKI = DART_SARTSIZ.replace(
     "      final hedefte = [for (final hp in hedefPc) FpsMotoru.hedefte(o, hp)];\n"
     "      final ma = FpsMotoru.minimumAlti(o, pc);\n", "").replace(
     "FpsMotoru.kaynak(o).name, o.dogrulama?.olcum ?? -1, hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);",
@@ -152,16 +161,16 @@ void main(List<String> a) {
 """
 KAYNAK_ALANLARI = ("tur", "ytBulunan", "ytKatilan", "kullanici", "gelistirici", "katilmayanKodlar", "islemciAyarli",
                    "toplam", "seviye", "aralik")
-assert DART_ESKI != DART_ANA and "hedefte" not in DART_ESKI and "minimumAlti" not in DART_ESKI
+assert DART_ESKI != DART_SARTSIZ and "hedefte" not in DART_ESKI and "minimumAlti" not in DART_ESKI
 
 # 0.10.4: FpsMotoru.kaynak var (dogrulamaSeviyesi modeller.dart'tan çıktı), "hedefte" ve minimum altı yok
-DART_0104 = DART_ANA.replace(
+DART_0104 = DART_SARTSIZ.replace(
     "      final hedefte = [for (final hp in hedefPc) FpsMotoru.hedefte(o, hp)];\n"
     "      final ma = FpsMotoru.minimumAlti(o, pc);\n", "").replace(
     ", hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);", "]);")
-assert DART_0104 != DART_ANA and "hedefte" not in DART_0104 and "minimumAlti" not in DART_0104
+assert DART_0104 != DART_SARTSIZ and "hedefte" not in DART_0104 and "minimumAlti" not in DART_0104
 # 0.10.4 kalibrasyon nesnesini (kc) okur: yayının tamamıyla karşılaştırılır; rozet alanlarını üretmez
-ESKI_SURUCU = {"0.10.4": DART_0104, "0.12.1": DART_ANA}  # verilmeyen sürümler DART_ESKI ile ve kalibrasyonsuz görünümle
+ESKI_SURUCU = {"0.10.4": DART_0104, "0.12.1": DART_SARTSIZ}  # verilmeyen sürümler DART_ESKI ile ve kalibrasyonsuz görünümle
 
 # Yayındaki eski sürümlerin (0.10.2, 0.10.3, 0.10.4, 0.12.1) uygulama deposundaki commit'leri
 ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1", "0.10.4": "237001f", "0.12.1": "c4ef9f9"}
@@ -184,15 +193,23 @@ def karmasiz(oyunlar, parcalar):
             {**parcalar, "gpu": [{a: v for a, v in g.items() if a != "fk"} for g in parcalar["gpu"]]})
 
 
+def sartsiz(oyunlar):
+    """"Açılmaz" şartlarını bilmeyen sürümün gördüğü oyunlar"""
+    return [{a: v for a, v in o.items() if a not in ("kartSarti", "islemciSarti")} for o in oyunlar]
+
+
 def karmali_yayin():
-    """yayin/ (oyunlar, parcalar), günlük işin data/karma_katsayilari.json'dan yazacağı "karma" ve "fk" ile (aynı
-    işlevler). Böylece eşitlik, alanlar yayına henüz yazılmamışken de gerçek karma verisiyle denetlenir. kc'li oyunda
+    """yayin/ (oyunlar, parcalar), günlük işin data/karma_katsayilari.json'dan yazacağı "karma" ve "fk", data/acilmama.json
+    ve data/parca_nesli.json'dan yazacağı "Açılmaz" alanlarıyla (aynı işlevler). Böylece eşitlik, alanlar yayına henüz yazılmamışken de gerçek karma verisiyle denetlenir. kc'li oyunda
     "kcAyar" yayında henüz yoksa örnek değerle (Düşük'te ölçülmüş gibi: kc / 1,1)."""
     oyunlar, p = karmasiz(_oku(os.path.join(KOK, "yayin", "oyunlar.json")),
                           _oku(os.path.join(KOK, "yayin", "parcalar.json")))
     karma = TK.karma_oku()
     parca_uret.fk_ekle(p["gpu"], karma["kart"])
     uygulama_verisi.karma_ekle(oyunlar, karma["oyun"], kanit.guven_olcutleri())
+    oyunlar = sartsiz(oyunlar)
+    acilmama.oyunlara_ekle(oyunlar)
+    acilmama.parcalara_ekle(p["gpu"], p["cpu"])
     for o in oyunlar:
         kal = o.get("kalibrasyon") or {}
         if kal.get("kc", 1) > 1:
@@ -338,6 +355,12 @@ def karsilastir(dart_sonuc, oyunlar, durum_listesi, gpu, cpu, seviye=F.seviye, e
                 farklar.append(f"{o['ad']} ({oyun_id}) | {d['gpu']} + {d['cpu']} | minimum altı: Dart {d_min}, "
                                f"Python {p_min}")
             sayi += 1
+            if len(kalan) > 2:   # "Açılmaz" nedenleri (0.12.3+)
+                az = F.acilmaz(o, pc)
+                p_az = [az["kart"] or "", az["islemci"] or ""] if az else []
+                if p_az != kalan[2]:
+                    farklar.append(f"{o['ad']} ({oyun_id}) | {d['gpu']} + {d['cpu']} | açılmaz: Dart {kalan[2]}, Python {p_az}")
+                sayi += 1
     return sayi, farklar
 
 
@@ -831,7 +854,8 @@ class EskiSurumUyumu(unittest.TestCase):
     def test_eski_surumler(self):
         # Eski sürümler "karma" ve "fk" alanlarını okumaz: Python tarafı alansız kayıtla hesaplar
         # 0.12.2 öncesinde işlemci tavanı ayara göre değişmez ve "kcAyar" okunmaz: Python eski tavan kuralıyla
-        yeni_oyunlar = F.tavan_kurali(self.oyunlar, False)
+        # "Açılmaz" şartlarını da okumaz: o oyunlarda bugünkü gibi FPS ve seviye gösterir
+        yeni_oyunlar = sartsiz(F.tavan_kurali(self.oyunlar, False))
         self.assertGreater(sum("kcAyar" in (o.get("kalibrasyon") or {}) for o in yeni_oyunlar), 20)
         yayin_gorunumu, p = karmasiz(yeni_oyunlar, self.parcalar)
         eski_gorunum = [{a: v for a, v in o.items() if a != "kalibrasyon"} for o in yayin_gorunumu]
