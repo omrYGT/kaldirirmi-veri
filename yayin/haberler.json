@@ -3,6 +3,51 @@
  "tarih": "2026-12-31",
  "haberler": [
   {
+   "id": "steam-1852363463781416",
+   "tur": "oyun",
+   "baslik": "Güncelleme 12.10.0",
+   "ozet": "Bu hafta Arena’da ÖRF’nin sayısız yaramazlığı ve OSPUZE’nin gösterileri programda yer alıyor. Ayrıca herkese mutlu yıllar diliyoruz! MAĞAZA | ÖRF-BIT BREAKER İstasyonu’ndan ÖRFicer’a, duyuyor musun? Bir maceraya atılıyoruz…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463781416",
+   "tarih": 1798711252,
+   "kaynak": "THE FINALS",
+   "oyunId": 2073850,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/a130fcff227f497df1e25c40c3dc5bda775d068d.png",
+   "diller": {
+    "en": {
+     "baslik": "Update 12.10.0",
+     "ozet": "Uncontrolled amounts of ÖRF’s shenanigans and OSPUZE is what’s scheduled for this week in the Arena. We’d also like to wish everyone a happy New Year! STORE | ÖRF-BIT BREAKER Station to ÖRFicer, do you copy? Embarking on a…"
+    },
+    "tr": {
+     "baslik": "Güncelleme 12.10.0",
+     "ozet": "Bu hafta Arena’da ÖRF’nin sayısız yaramazlığı ve OSPUZE’nin gösterileri programda yer alıyor. Ayrıca herkese mutlu yıllar diliyoruz! MAĞAZA | ÖRF-BIT BREAKER İstasyonu’ndan ÖRFicer’a, duyuyor musun? Bir maceraya atılıyoruz…"
+    },
+    "es": {
+     "baslik": "Actualización 12.10.0",
+     "ozet": "Esta semana, en la Arena, nos esperan un sinfín de travesuras de ÖRF y OSPUZE. ¡También queremos desearos a todos un feliz Año Nuevo! TIENDA | ÖRF-BIT BREAKER: Estación a ÖRFicer, ¿me recibes? Embarcándonos en un…"
+    },
+    "pt": {
+     "baslik": "Atualização 12.10.0",
+     "ozet": "Uma enxurrada de travessuras da ÖRF e do OSPUZE é o que está programado para esta semana na Arena. Também gostaríamos de desejar a todos um feliz Ano Novo! LOJA | ÖRF-BIT BREAKER: Estação para ÖRFicer, você está me ouvindo? Embarcando em uma…"
+    },
+    "de": {
+     "baslik": "Update 12.10.0",
+     "ozet": "Diese Woche stehen in der Arena jede Menge ÖRF-Spielereien und OSPUZE auf dem Programm. Außerdem möchten wir allen ein frohes neues Jahr wünschen! STORE | ÖRF-BIT BREAKER Station an ÖRFicer, hörst du mich? Auf zu einem…"
+    },
+    "fr": {
+     "baslik": "Mise à jour 12.10.0",
+     "ozet": "Au programme cette semaine à l'Arena : une avalanche de pitreries de l'ÖRF et d'OSPUZE. Nous souhaitons également à tous une bonne année ! BOUTIQUE | ÖRF-BIT BREAKER : Station à ÖRFicer, vous me recevez ? Nous nous lançons dans une…"
+    },
+    "ru": {
+     "baslik": "Обновление 12.10.0",
+     "ozet": "На этой неделе в «Арене» вас ждет целая куча выходок от ÖRF и OSPUZE. Также хотим поздравить всех с Новым годом! МАГАЗИН | ÖRF-BIT BREAKER: Станция вызывает ÖRFicer, принимаете? Приступаем к…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463780913",
    "tur": "oyun",
    "baslik": "[Yılbaşı Kutlamaları] Yeni Yılınız Kutlu Olsun, Maceracılar!",
@@ -3813,51 +3858,6 @@
     "ru": {
      "baslik": "Сведения об обновлении версии 2.07.03",
      "ozet": "Дорогие Греймены! Ниже приведены исправления и улучшения, добавленные в этом обновлении. График обновлений Обновление постепенно распространяется на все платформы. Пожалуйста, ознакомьтесь с разделом «Обновления» ниже, чтобы узнать о статусе обновления для каждой…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463728594",
-   "tur": "oyun",
-   "baslik": "12.8.0 Güncellemesi",
-   "ozet": "Bayram sezonu hâlâ tüm hızıyla devam ediyor ve bununla birlikte yeni bir Mağaza, ücretsiz bir paket ve bazı dengeleme değişiklikleri de geliyor! Bir sonraki istemci güncellememiz 12.11 tarihinde yayınlanacak ve uzun bir hata düzeltme listesi ile küçük çaplı bir dengeleme getirecek. Ne zaman…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728594",
-   "tarih": 1797501673,
-   "kaynak": "THE FINALS",
-   "oyunId": 2073850,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/42849803/b54694ed5a2b9063d56f1a2c0d2ce4ac588a1eb0.png",
-   "diller": {
-    "en": {
-     "baslik": "Update 12.8.0",
-     "ozet": "The festive season is still going full blast and with it, a new Store alongside a free bundle and some balance changes! Our next client update will land on 12.11, bringing a long list of bug-fixes and a small balance pass. When…"
-    },
-    "tr": {
-     "baslik": "12.8.0 Güncellemesi",
-     "ozet": "Bayram sezonu hâlâ tüm hızıyla devam ediyor ve bununla birlikte yeni bir Mağaza, ücretsiz bir paket ve bazı dengeleme değişiklikleri de geliyor! Bir sonraki istemci güncellememiz 12.11 tarihinde yayınlanacak ve uzun bir hata düzeltme listesi ile küçük çaplı bir dengeleme getirecek. Ne zaman…"
-    },
-    "es": {
-     "baslik": "Actualización 12.8.0",
-     "ozet": "La temporada festiva sigue en pleno apogeo y, con ella, ¡una nueva tienda, un paquete gratuito y algunos ajustes de equilibrio! Nuestra próxima actualización del cliente llegará el 12 de noviembre, con una larga lista de correcciones de errores y unos pequeños ajustes de equilibrio. Cuando…"
-    },
-    "pt": {
-     "baslik": "Atualização 12.8.0",
-     "ozet": "A época festiva continua a todo vapor e, com ela, uma nova Loja, além de um pacote gratuito e alguns ajustes de equilíbrio! Nossa próxima atualização do cliente será lançada no dia 12/11, trazendo uma longa lista de correções de bugs e um pequeno ajuste de equilíbrio. Quando…"
-    },
-    "de": {
-     "baslik": "Update 12.8.0",
-     "ozet": "Die Festtage sind noch in vollem Gange – und mit ihnen gibt es einen neuen Shop, ein kostenloses Bundle und einige Anpassungen am Spielgleichgewicht! Unser nächstes Client-Update erscheint am 12.11. und bringt eine lange Liste von Fehlerbehebungen sowie eine kleine Anpassung am Spielgleichgewicht mit sich. Wenn…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 12.8.0",
-     "ozet": "Les fêtes battent toujours leur plein et, pour l'occasion, nous vous proposons une nouvelle boutique, un pack gratuit et quelques ajustements d'équilibrage ! Notre prochaine mise à jour client sera disponible le 12 novembre et apportera une longue liste de corrections de bugs ainsi qu'un petit ajustement d'équilibrage. Quand…"
-    },
-    "ru": {
-     "baslik": "Обновление 12.8.0",
-     "ozet": "Праздничный сезон по-прежнему в самом разгаре, и вместе с ним появился новый магазин, бесплатный набор предметов и некоторые изменения в балансе! Следующее обновление клиента выйдет 12 ноября и принесет с собой длинный список исправлений ошибок и небольшую доработку баланса. Когда…"
     }
    },
    "ceviri": true
