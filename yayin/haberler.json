@@ -3,6 +3,51 @@
  "tarih": "2026-12-31",
  "haberler": [
   {
+   "id": "steam-1852363463782828",
+   "tur": "oyun",
+   "baslik": "1.20.4 Sürümü Güncelleme Yama Notları",
+   "ozet": "Hoop hayranları, mutlu Yılbaşı gecesi (ya da Yeni Yıl günü!) Hoop Land Güncellemesi Sürüm 1.20.4, diğer adıyla “Yılbaşı Güncellemesi” artık kullanıma hazır! Bu güncelleme, CPU’yu artırıp azaltabilmeniz için yeni oyun ve simülasyon kaydırma çubukları ekliyor…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463782828",
+   "tarih": 1798737136,
+   "kaynak": "Hoop Land",
+   "oyunId": 2453660,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/45473359/9a11e557eda5462603bea8eb93e5eac1f047d220.png",
+   "diller": {
+    "en": {
+     "baslik": "Update Version 1.20.4 Patch Notes",
+     "ozet": "Happy New Year's Eve (or New Year's Day!) Hoop Fans! Hoop Land Update Version 1.20.4 AKA The 'New Year's Update' is now available! This update adds new gameplay and simulation sliders so that you can increase or decrease CPU…"
+    },
+    "tr": {
+     "baslik": "1.20.4 Sürümü Güncelleme Yama Notları",
+     "ozet": "Hoop hayranları, mutlu Yılbaşı gecesi (ya da Yeni Yıl günü!) Hoop Land Güncellemesi Sürüm 1.20.4, diğer adıyla “Yılbaşı Güncellemesi” artık kullanıma hazır! Bu güncelleme, CPU’yu artırıp azaltabilmeniz için yeni oyun ve simülasyon kaydırma çubukları ekliyor…"
+    },
+    "es": {
+     "baslik": "Notas del parche de la actualización versión 1.20.4",
+     "ozet": "¡Feliz Nochevieja (o Año Nuevo!) a todos los aficionados al baloncesto! Ya está disponible la actualización de Hoop Land, versión 1.20.4, también conocida como la «Actualización de Año Nuevo». Esta actualización incorpora nuevos controles deslizantes de jugabilidad y simulación para que puedas aumentar o disminuir la CPU…"
+    },
+    "pt": {
+     "baslik": "Notas da atualização da versão 1.20.4",
+     "ozet": "Feliz Véspera de Ano Novo (ou Dia de Ano Novo!) aos fãs do Hoop! A atualização do Hoop Land, versão 1.20.4, também conhecida como “Atualização de Ano Novo”, já está disponível! Essa atualização traz novos controles deslizantes de jogabilidade e simulação para que você possa aumentar ou diminuir a CPU…"
+    },
+    "de": {
+     "baslik": "Update Version 1.20.4 – Patch-Hinweise",
+     "ozet": "Einen schönen Silvesterabend (oder Neujahrstag!) an alle Hoop-Fans! Das „Hoop Land Update“ Version 1.20.4, auch bekannt als „Neujahrs-Update“, ist jetzt verfügbar! Dieses Update enthält neue Schieberegler für das Gameplay und die Simulation, mit denen ihr die CPU erhöhen oder verringern könnt…"
+    },
+    "fr": {
+     "baslik": "Notes de mise à jour de la version 1.20.4",
+     "ozet": "Bonne Saint-Sylvestre (ou bonne année !) à tous les fans de basket ! La mise à jour 1.20.4 de Hoop Land, également appelée « mise à jour du Nouvel An », est désormais disponible ! Cette mise à jour ajoute de nouveaux curseurs de gameplay et de simulation qui vous permettent d'augmenter ou de réduire la puissance de l'IA…"
+    },
+    "ru": {
+     "baslik": "Обновление версии 1.20.4: список изменений",
+     "ozet": "С Новогодней ночью (или с Новым годом!) поклонники баскетбола! Доступно обновление Hoop Land версии 1.20.4, также известное как «Новогоднее обновление»! В этом обновлении добавлены новые ползунки управления игровым процессом и симуляцией, с помощью которых вы можете увеличить или уменьшить мощность процессора…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463781857",
    "tur": "oyun",
    "baslik": "2.63.0.54 Güncellemesi",
@@ -4398,51 +4443,6 @@
     "ru": {
      "baslik": "Выпущена версия патча 1.1.33404",
      "ozet": "Список изменений: Исправлены проблемы с ножом «Моряк» при вступлении в бой с некоторыми боссами. Исправлена ошибка, из-за которой механизмы дверей Гаморги переставали работать, если сохранять игру и выходить из неё сразу после их активации. Исправлена проблема, возникавшая при попадании «какашки» гролла…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1851729137127355",
-   "tur": "oyun",
-   "baslik": "1.20.2 Sürümü Güncelleme Yama Notları",
-   "ozet": "Atış zamanlaması ve oyun mekaniği değişiklikleriyle ilgili geri bildirimlerinizi aldım; bu yüzden bu özellikler geri geldi! Atış çubuğu için lütfen Ayarlar menüsündeki “Oyun Mekaniği” bölümüne gidin. Artık… ile bağlantılı olmadığı için, tüm atış çubuğu ayarlarınızı buradan özelleştirebilirsiniz.",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137127355",
-   "tarih": 1797199990,
-   "kaynak": "Hoop Land",
-   "oyunId": 2453660,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2453660/header.jpg?t=1796925619",
-   "diller": {
-    "en": {
-     "baslik": "Update Version 1.20.2 Patch Notes",
-     "ozet": "I heard your feedback on the shot timing and gameplay changes so now they are back! For the shot bar, please go to the Settings menu under Gameplay. All of your shot bar settings can be customized here as it is no longer tied to…"
-    },
-    "tr": {
-     "baslik": "1.20.2 Sürümü Güncelleme Yama Notları",
-     "ozet": "Atış zamanlaması ve oyun mekaniği değişiklikleriyle ilgili geri bildirimlerinizi aldım; bu yüzden bu özellikler geri geldi! Atış çubuğu için lütfen Ayarlar menüsündeki “Oyun Mekaniği” bölümüne gidin. Artık… ile bağlantılı olmadığı için, tüm atış çubuğu ayarlarınızı buradan özelleştirebilirsiniz."
-    },
-    "es": {
-     "baslik": "Notas del parche de la actualización versión 1.20.2",
-     "ozet": "He tenido en cuenta vuestros comentarios sobre la sincronización de los disparos y los cambios en la jugabilidad, ¡así que ahora vuelven a estar disponibles! Para la barra de disparos, id al menú «Configuración», en la sección «Jugabilidad». Aquí podéis personalizar todos los ajustes de la barra de disparos, ya que ya no está vinculada a…"
-    },
-    "pt": {
-     "baslik": "Notas da atualização da versão 1.20.2",
-     "ozet": "Ouvi seus comentários sobre o tempo de disparo e as mudanças na jogabilidade, então agora eles estão de volta! Para a barra de disparo, acesse o menu Configurações, na seção Jogabilidade. Todas as configurações da barra de disparo podem ser personalizadas aqui, já que ela não está mais vinculada a…"
-    },
-    "de": {
-     "baslik": "Update Version 1.20.2 – Patch-Hinweise",
-     "ozet": "Ich habe euer Feedback zum Schuss-Timing und zu den Änderungen am Gameplay zur Kenntnis genommen – daher sind diese Funktionen nun wieder verfügbar! Die Schussleiste findet ihr im Menü „Einstellungen“ unter „Gameplay“. Dort könnt ihr alle Einstellungen für die Schussleiste individuell anpassen, da sie nicht mehr an … gebunden ist."
-    },
-    "fr": {
-     "baslik": "Notes de mise à jour de la version 1.20.2",
-     "ozet": "J'ai pris en compte vos commentaires concernant le timing des tirs et les modifications apportées au gameplay, et ces options sont donc de retour ! Pour la jauge de tir, rendez-vous dans le menu « Paramètres », sous la rubrique « Gameplay ». Vous pouvez y personnaliser tous les paramètres de la jauge de tir, car celle-ci n'est plus liée à…"
-    },
-    "ru": {
-     "baslik": "Обновление версии 1.20.2: список изменений",
-     "ozet": "Я учёл ваши отзывы о времени выстрела и изменениях в игровом процессе, поэтому теперь эти настройки вернулись! Чтобы настроить индикатор заряда, перейдите в меню «Настройки» в разделе «Игровой процесс». Здесь можно настроить все параметры индикатора заряда, так как он больше не привязан к…"
     }
    },
    "ceviri": true

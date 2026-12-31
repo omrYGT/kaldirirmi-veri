@@ -477,7 +477,10 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
  },
- "4925870": "2026-12-17",
+ "4925870": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31"
+ },
  "4934160": {
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
@@ -492,7 +495,10 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
  },
- "5002710": "2026-12-17",
+ "5002710": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31"
+ },
  "5004900": {
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
@@ -537,7 +543,10 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-31"
  },
- "5208130": "2026-12-17",
+ "5208130": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31"
+ },
  "5232750": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -552,7 +561,10 @@
   "tarih": "2026-12-31",
   "ad": "LiveWallpaper Pro"
  },
- "5277090": "2026-12-17",
+ "5277090": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31"
+ },
  "5283600": {
   "neden": "gereksinim_yok",
   "tarih": "2026-12-31",
@@ -580,7 +592,10 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-31"
  },
- "5333260": "2026-12-17",
+ "5333260": {
+  "neden": "oyun_degil",
+  "tarih": "2026-12-31"
+ },
  "5346510": {
   "neden": "gereksinim_yok",
   "tarih": "2026-12-30",

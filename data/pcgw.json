@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 20,
+  "sayi": 33,
   "tarih": "2026-12-31"
  },
  "oyunlar": {
@@ -526,6 +526,10 @@
    "motor": "Unity",
    "sayfa": "Power Rangers: Battle for the Grid",
    "tarih": "2026-12-07"
+  },
+  "1112400": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "1113000": {
    "bulundu": true,
@@ -1145,6 +1149,12 @@
   "1238000": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1238080": {
+   "bulundu": true,
+   "motor": "RenderWare",
+   "sayfa": "Burnout Paradise Remastered",
+   "tarih": "2026-12-31"
   },
   "1238810": {
    "bulundu": true,
@@ -4100,6 +4110,12 @@
    "bulundu": false,
    "tarih": "2026-12-31"
   },
+  "2215390": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Five Nights at Freddy's: Secret of the Mimic",
+   "tarih": "2026-12-31"
+  },
   "2215430": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -5000,6 +5016,12 @@
    "sayfa": "Skullgirls 2nd Encore",
    "tarih": "2026-12-07"
   },
+  "2453060": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Dreamcore",
+   "tarih": "2026-12-31"
+  },
   "2453200": {
    "bulundu": false,
    "tarih": "2026-12-25"
@@ -5512,6 +5534,12 @@
    "bulundu": false,
    "tarih": "2026-12-27"
   },
+  "2661300": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Grounded 2",
+   "tarih": "2026-12-31"
+  },
   "266410": {
    "bulundu": true,
    "motor": "Papy3D",
@@ -5643,6 +5671,11 @@
    "sayfa": "Path of Exile 2",
    "tarih": "2026-12-11"
   },
+  "2698940": {
+   "bulundu": true,
+   "sayfa": "The Crew Motorfest",
+   "tarih": "2026-12-31"
+  },
   "269950": {
    "bulundu": true,
    "sayfa": "X-Plane 11",
@@ -5656,6 +5689,12 @@
    "bulundu": true,
    "sayfa": "Night-Runners Prologue",
    "tarih": "2026-12-07"
+  },
+  "2707930": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Palia",
+   "tarih": "2026-12-31"
   },
   "270880": {
    "bulundu": true,
@@ -6847,6 +6886,17 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "3354750": {
+   "bulundu": true,
+   "motor": "Frostbite",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Skate",
+   "tarih": "2026-12-31"
+  },
   "335670": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -7045,6 +7095,10 @@
    "sayfa": "Peak",
    "tarih": "2026-12-07"
   },
+  "3533100": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
+  },
   "354140": {
    "bulundu": true,
    "motor": "Clickteam Fusion",
@@ -7118,6 +7172,10 @@
   "3590": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "3590040": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "359320": {
    "bulundu": true,
@@ -8218,6 +8276,10 @@
    "sayfa": "Friday the 13th: The Game",
    "tarih": "2026-12-26"
   },
+  "4389960": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
+  },
   "440": {
    "bulundu": true,
    "motor": "Source",
@@ -9276,6 +9338,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "506500": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Party Panic",
+   "tarih": "2026-12-31"
+  },
   "506610": {
    "bulundu": true,
    "motor": "Clickteam Fusion",
@@ -9398,6 +9466,10 @@
    ],
    "sayfa": "Scum",
    "tarih": "2026-12-07"
+  },
+  "513790": {
+   "bulundu": false,
+   "tarih": "2026-12-31"
   },
   "514460": {
    "bulundu": true,

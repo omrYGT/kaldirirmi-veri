@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 29,
+  "sayi": 42,
   "tarih": "2026-12-31"
  },
  "oyunlar": {
@@ -1764,6 +1764,22 @@
     "Superhero"
    ],
    "tarih": "2026-12-12"
+  },
+  "1112400": {
+   "etiket": [
+    "Racing",
+    "Free to Play",
+    "Massively Multiplayer",
+    "Automobile Sim",
+    "Multiplayer",
+    "Open World",
+    "Controller",
+    "Simulation",
+    "Sports",
+    "Singleplayer",
+    "Action"
+   ],
+   "tarih": "2026-12-31"
   },
   "1113000": {
    "etiket": [
@@ -4035,6 +4051,30 @@
     "Romance"
    ],
    "tarih": "2026-12-15"
+  },
+  "1238080": {
+   "etiket": [
+    "Racing",
+    "Action",
+    "Arcade",
+    "Multiplayer",
+    "Adventure",
+    "Driving",
+    "Destruction",
+    "Open World",
+    "Automobile Sim",
+    "Third Person",
+    "Co-op",
+    "Singleplayer",
+    "First-Person",
+    "Combat Racing",
+    "Remake",
+    "Great Soundtrack",
+    "Motorbike",
+    "Controller",
+    "Split Screen"
+   ],
+   "tarih": "2026-12-31"
   },
   "1238810": {
    "etiket": [
@@ -14444,6 +14484,10 @@
    "etiket": [],
    "tarih": "2026-12-31"
   },
+  "2215390": {
+   "etiket": [],
+   "tarih": "2026-12-31"
+  },
   "2215430": {
    "etiket": [
     "Open World",
@@ -17654,6 +17698,31 @@
    ],
    "tarih": "2026-12-14"
   },
+  "2453060": {
+   "etiket": [
+    "Exploration",
+    "Walking Simulator",
+    "Psychological Horror",
+    "3D",
+    "Nonlinear",
+    "First-Person",
+    "Horror",
+    "Surreal",
+    "Relaxing",
+    "Underwater",
+    "Realistic",
+    "Minimalist",
+    "Atmospheric",
+    "Investigation",
+    "Mystery",
+    "Adventure",
+    "Singleplayer",
+    "Indie",
+    "Dark",
+    "Escape Room"
+   ],
+   "tarih": "2026-12-31"
+  },
   "2453200": {
    "etiket": [],
    "tarih": "2026-12-25"
@@ -19438,6 +19507,10 @@
    ],
    "tarih": "2026-12-27"
   },
+  "2661300": {
+   "etiket": [],
+   "tarih": "2026-12-31"
+  },
   "266410": {
    "etiket": [
     "Racing",
@@ -19818,6 +19891,28 @@
    ],
    "tarih": "2026-12-12"
   },
+  "2698940": {
+   "etiket": [
+    "Racing",
+    "Open World",
+    "Arcade",
+    "Multiplayer",
+    "Driving",
+    "Sandbox",
+    "Singleplayer",
+    "Sports",
+    "PvP",
+    "Online Co-Op",
+    "Co-op",
+    "3D",
+    "Motorbike",
+    "Sexual Content",
+    "Automobile Sim",
+    "Simulation",
+    "Hentai"
+   ],
+   "tarih": "2026-12-31"
+  },
   "269950": {
    "etiket": [
     "Simulation",
@@ -19892,6 +19987,10 @@
     "Character Customization"
    ],
    "tarih": "2026-12-15"
+  },
+  "2707930": {
+   "etiket": [],
+   "tarih": "2026-12-31"
   },
   "270880": {
    "etiket": [
@@ -23751,6 +23850,10 @@
    ],
    "tarih": "2026-12-13"
   },
+  "3354750": {
+   "etiket": [],
+   "tarih": "2026-12-31"
+  },
   "335670": {
    "etiket": [
     "Dark Humor",
@@ -24332,6 +24435,10 @@
    "etiket": [],
    "tarih": "2026-12-26"
   },
+  "3533100": {
+   "etiket": [],
+   "tarih": "2026-12-31"
+  },
   "354140": {
    "etiket": [
     "Horror",
@@ -24551,6 +24658,10 @@
     "Post-apocalyptic"
    ],
    "tarih": "2026-12-12"
+  },
+  "3590040": {
+   "etiket": [],
+   "tarih": "2026-12-31"
   },
   "359320": {
    "etiket": [
@@ -28438,6 +28549,10 @@
     "Nudity"
    ],
    "tarih": "2026-12-26"
+  },
+  "4389960": {
+   "etiket": [],
+   "tarih": "2026-12-31"
   },
   "440": {
    "etiket": [
@@ -33618,6 +33733,29 @@
    ],
    "tarih": "2026-12-16"
   },
+  "506500": {
+   "etiket": [
+    "Multiplayer",
+    "4 Player Local",
+    "Casual",
+    "Funny",
+    "Minigames",
+    "Local Multiplayer",
+    "Indie",
+    "Action",
+    "Party",
+    "Split Screen",
+    "Party Game",
+    "Early Access",
+    "Co-op",
+    "Controller",
+    "Board Game",
+    "Online Co-Op",
+    "Family Friendly",
+    "Singleplayer"
+   ],
+   "tarih": "2026-12-31"
+  },
   "506610": {
    "etiket": [
     "Horror",
@@ -34217,6 +34355,17 @@
     "Character Customization"
    ],
    "tarih": "2026-12-13"
+  },
+  "513790": {
+   "etiket": [
+    "Action",
+    "Early Access",
+    "Indie",
+    "VR",
+    "Great Soundtrack",
+    "Arcade"
+   ],
+   "tarih": "2026-12-31"
   },
   "514460": {
    "etiket": [
