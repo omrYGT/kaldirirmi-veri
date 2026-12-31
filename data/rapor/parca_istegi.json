@@ -29,7 +29,7 @@
   {
    "tur": "gpu",
    "ad": "GT 210",
-   "kisi": 4
+   "kisi": 3
   },
   {
    "tur": "gpu",
@@ -100,11 +100,6 @@
    "tur": "gpu",
    "ad": "RTX 5070",
    "kisi": 2
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 3500U",
-   "kisi": 1
   },
   {
    "tur": "cpu",
@@ -209,6 +204,11 @@
   {
    "tur": "gpu",
    "ad": "GTX 750",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "GTX 960 4GB",
    "kisi": 1
   },
   {
@@ -323,7 +323,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 314,
+ "kuyrukta": 316,
  "eklenen": [
   {
    "tur": "gpu",
