@@ -363,7 +363,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 307,
+ "kuyrukta": 306,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1149,6 +1149,12 @@
    "tur": "cpu",
    "ad": "AMD A10-7870K",
    "puan": 17,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-4702MQ",
+   "puan": 35,
    "tarih": "2026-12-31"
   }
  ]
