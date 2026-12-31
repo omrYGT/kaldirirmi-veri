@@ -123,6 +123,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 5700X",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 7 5800",
    "kisi": 1
   },
@@ -179,11 +184,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-9400",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i7-10750H",
    "kisi": 1
   },
   {
@@ -348,7 +348,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 303,
+ "kuyrukta": 304,
  "eklenen": [
   {
    "tur": "gpu",
