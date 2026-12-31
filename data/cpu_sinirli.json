@@ -73,6 +73,21 @@
   "yakinlik": 0.994
  },
  {
+  "ayar": "yuksek",
+  "bas": 651,
+  "cihaz": 3,
+  "cpu": "Intel Core i5-10400F",
+  "fps": 145.0,
+  "gpu": "RTX 4070",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.45,
+  "oyun_id": 261550,
+  "ram": 16.0,
+  "video": "i9jHiFAVj6c",
+  "yakinlik": 1.45
+ },
+ {
   "ayar": "dusuk",
   "bas": 262,
   "cihaz": 3,
@@ -161,6 +176,21 @@
  },
  {
   "ayar": "ultra",
+  "bas": 1046,
+  "cihaz": 3,
+  "cpu": "Intel Core i7-6700",
+  "fps": 124.0,
+  "gpu": "RTX 2060 6GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.669,
+  "oyun_id": 424840,
+  "ram": 16.0,
+  "video": "VRbhY9rAE64",
+  "yakinlik": 1.669
+ },
+ {
+  "ayar": "ultra",
   "bas": 40,
   "cihaz": 3,
   "cpu": "Intel Core i5-10400F",
@@ -187,6 +217,20 @@
   "ram": 16.0,
   "video": "pU_JEEYfbX8",
   "yakinlik": 0.965
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 390,
+  "cihaz": 3,
+  "cpu": "AMD FX-8300",
+  "fps": 84.0,
+  "gpu": "GTX 1050 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 552500,
+  "ram": 8.0,
+  "video": "guHOF_4wKtc",
+  "yakinlik": 0.924
  },
  {
   "ayar": "ultra",
@@ -217,6 +261,36 @@
   "ram": 32.0,
   "video": "XJMTJzfYzQU",
   "yakinlik": 1.148
+ },
+ {
+  "ayar": "orta",
+  "bas": 172,
+  "cihaz": 3,
+  "cpu": "Intel Core i5-3570",
+  "fps": 89.0,
+  "gpu": "GTX 1650",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.246,
+  "oyun_id": 648800,
+  "ram": 8.0,
+  "video": "z80YJLYWaq8",
+  "yakinlik": 1.246
+ },
+ {
+  "ayar": "ultra",
+  "bas": 13,
+  "cihaz": 3,
+  "cpu": "Intel Core i5-10400F",
+  "fps": 188.6,
+  "gpu": "RTX 3060 Ti",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.246,
+  "oyun_id": 648800,
+  "ram": 16.0,
+  "video": "qaPk6cregJs",
+  "yakinlik": 1.185
  },
  {
   "ayar": "ultra",
