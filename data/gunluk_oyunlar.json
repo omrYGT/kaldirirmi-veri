@@ -16891,5 +16891,44 @@
   "pop": 0.0,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 703180,
+  "ad": "Ben 10",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "15 Nov, 2017",
+  "yakinda": false,
+  "inceleme": 460,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/703180/header.jpg?t=1670259406",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: 7 / 8 / 10\nProcessor: Intel Core 2 Quad Q6600 (2.4 GHz) or AMD equivalent\nMemory: 4 GB RAM\nGraphics: GeForce GT 430 (1024 MB)/ Radeon HD 6850 (1024 MB)\nDirectX: Version 9.0c\nStorage: 3 GB available space\nSound Card: DirectX compatible\nAdditional Notes: Windows Vista and DirectX® 9.0b and below not supported",
+    "alanlar": {
+     "isletim_sistemi": "7 / 8 / 10",
+     "islemci": "Intel Core 2 Quad Q6600 (2.4 GHz) or AMD equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GT 430 (1024 MB)/ Radeon HD 6850 (1024 MB)",
+     "directx": "Version 9.0c",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: 10\nProcessor: Intel i5, 4 x 2.6 GHz or AMD equivalent\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 480 or ATI Radeon HD 5850 or better, 1Gb RAM\nDirectX: Version 11\nStorage: 5 GB available space\nSound Card: DirectX compatible\nAdditional Notes: Windows Vista and DirectX® 9.0b and below not supported",
+    "alanlar": {
+     "isletim_sistemi": "10",
+     "islemci": "Intel i5, 4 x 2.6 GHz or AMD equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 480 or ATI Radeon HD 5850 or better, 1Gb RAM",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 9.388,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]
