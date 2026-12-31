@@ -16059,5 +16059,47 @@
   "pop": 12.275,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1114150,
+  "ad": "CarX Street",
+  "ucretsiz": false,
+  "turler": [
+   "Massively Multiplayer",
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "29 Aug, 2024",
+  "yakinda": false,
+  "inceleme": 18324,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1114150/0934c303e92228bee29d7b0c58a75cc0f4710b2b/header.jpg?t=1797509763",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or higher\nProcessor: Ryzen 5 2600 @ 3.4 GHz / Intel® Core™ I5-8400 @ 2.5 GHz\nMemory: 8 GB RAM\nGraphics: Nvidia Geforce GTX 1050 TI 4 Gb / Radeon RX 570 8 Gb\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: Sound card compatible with DirectX® 9.0с\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or higher",
+     "islemci": "Ryzen 5 2600 @ 3.4 GHz / Intel® Core™ I5-8400 @ 2.5 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Nvidia Geforce GTX 1050 TI 4 Gb / Radeon RX 570 8 Gb",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or higher\nProcessor: Ryzen 7 5800x @ 3.8 GHz / Intel® Core™ i5-10600 @ 4.1 GHz\nMemory: 16 GB RAM\nGraphics: Nvidia Geforce RTX 2060 Super 8 Gb / Radeon RX 5700 XT 8 Gb\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: Sound card compatible with DirectX® 9.0с\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or higher",
+     "islemci": "Ryzen 7 5800x @ 3.8 GHz / Intel® Core™ i5-10600 @ 4.1 GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia Geforce RTX 2060 Super 8 Gb / Radeon RX 5700 XT 8 Gb",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 14.187,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]
