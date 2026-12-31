@@ -153,6 +153,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core Ultra 9 285K",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i3-10100F",
    "kisi": 1
   },
@@ -378,7 +383,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 301,
+ "kuyrukta": 300,
  "eklenen": [
   {
    "tur": "gpu",
