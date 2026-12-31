@@ -1472,6 +1472,11 @@ class KarmaGunluk(unittest.TestCase):
         self.assertIn("1091500", s)
         self.assertEqual(gunluk.karma_satiri({"durum": "eski katsayılar korundu", "oyun": None}), "")
 
+    def test_kullanici_grubu_satiri_yalniz_sayi(self):
+        self.assertEqual(gunluk.kullanici_grubu_satiri({"kullanici_grup": {"gelen": 41, "giren": 12, "uzak": 7}}),
+                         "\n- Kullanıcı grupları: gelen 41, k'ya giren 12, tahminden uzak olduğu için elenen 7")
+        self.assertEqual(gunluk.kullanici_grubu_satiri({"durum": "eski katsayılar korundu", "oyun": None}), "")
+
     def test_kanal_degisim_satiri(self):
         self.assertEqual(gunluk.kanal_degisim_satiri({"kanal_degisen": []}), "")
         self.assertEqual(gunluk.kanal_degisim_satiri({"durum": "eski katsayılar korundu", "oyun": None}), "")

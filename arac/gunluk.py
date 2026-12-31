@@ -719,6 +719,13 @@ def karma_satiri(kal):
                if k else ""))
 
 
+def kullanici_grubu_satiri(kal):
+    """Kullanıcı bildirimi gruplarının yalnız sayıları (hangi oyun, kart ya da cihaz olduğu yazılmaz)."""
+    s = kal.get("kullanici_grup")
+    return (f"\n- Kullanıcı grupları: gelen {s['gelen']}, k'ya giren {s['giren']}, "
+            f"tahminden uzak olduğu için elenen {s['uzak']}" if s else "")
+
+
 def kanal_degisim_satiri(kal):
     """Onay durumu değişen YouTube kanalı: canlı FPS'ler oynar, raporda uyarı (değişen yoksa "")."""
     return "".join(f"\n- ⚠️ Kanal durumu değişti: {x['ad']}, {x['sayi']} ölçüm "
@@ -870,6 +877,7 @@ def main():
                       + (f" — {kal['durum']}" if kal["durum"] != "tamam" else "")
                       if kal["oyun"] is not None else f"- Topluluk kalibrasyonu: {kal['durum']}")
         kal_satiri += cpu_uyari_satiri(kal.get("cpu_taninmayan") or [])
+        kal_satiri += kullanici_grubu_satiri(kal)
         kal_satiri += karma_satiri(kal)
         kal_satiri += kanal_degisim_satiri(kal)
     except Exception as e:  # noqa: BLE001 - kalibrasyon oyun listesini durdurmamalı

@@ -27,6 +27,7 @@ Nasıl çalışır:
      alt sınırdır); düşükse ölçümü işlemci de belirlemiş olabilir, sadece tavanı düzeltir ("kc" kararı).
      kc yalnızca doğrulanmış kanalların YouTube ölçümlerinden çıkar; anonim kullanıcı grupları tavanı değiştiremez
      (günlük sıçrama sınırı yalnız k'da), tavanı aşan bildirimleri eskisi gibi işlemci sınırlı sayılır.
+     YouTube testi olan oyunda kullanıcı grupları k'yi toplamda en çok x1.25 / ÷1.25 oynatır (MAKS_KULLANICI_ETKISI).
      Önceden tavanı aşan ölçüm de "işlemci sınırlı" sayılıp atılıyordu (Overwatch 2: RTX 3050 + Ryzen 7 5700G,
      Ultra 151 ve Düşük 377 FPS, motorun tavanı 145): oyun hiç kalibre edilmiyor, tahmin 145'te kalıyordu.
      Supabase'e ulaşılamazsa son başarılı çalıştırmanın kullanıcı grupları (data/kalibrasyon_ozeti_son.json)
@@ -127,6 +128,7 @@ YT_AGIRLIK = 3   # bir YouTube benchmark ölçümü = 3 cihazlık kullanıcı bi
 EN_AZ_CIHAZ = 5  # anonim kullanıcı grupları için gereken en az farklı cihaz sayısı (Sybil koruması)
 MAKS_GRUP_AGIRLIK = 10       # tek bir anonim kullanıcı grubunun alabileceği en yüksek ağırlık
 MAKS_SICRAMA = 1.35          # kullanıcı bildirimleriyle tek günde en fazla x1.35 / ÷1.35 değişim
+MAKS_KULLANICI_ETKISI = 1.25  # YouTube testi olan oyunda kullanıcı grupları k'yi toplamda en fazla x1.25 / ÷1.25 oynatır
 
 SINIR = (0.35, 3.0)
 ORAN_SINIRI = (0.2, 5.0)     # YouTube benchmark grupları için uç oran sınırı
@@ -293,13 +295,17 @@ def _karar(kararlar, s, karar):
 
 
 def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_sinirli=None, onceki=None,
-                        kilit_sinirli=None, kararlar=None, tavan_duzeltmesi=True, karma_satirlari=None):
+                        kilit_sinirli=None, kararlar=None, tavan_duzeltmesi=True, karma_satirlari=None, sayim=None):
     """gruplar: kalibrasyon_ozeti satırları. Dönüş: {appid: {"k", ["kc", "kcAyar"], "cihaz", "grup", ["haritalar"]}}
     cpu_sinirli: liste verilirse işlemci sınırlı (k'ya girmeyen) gruplar buna eklenir.
     kilit_sinirli: liste verilirse oyunun FPS kilidine dayanmış (k'ya girmeyen) gruplar buna eklenir.
     onceki: bir önceki topluluk_katsayilari.json sözlüğü verilirse kullanıcı kaynaklı ani sıçramalar sınırlanır.
     kararlar: sözlük verilirse her YouTube grubunun kararı ("k", "kc", "cpu", "diger") "video@bas" anahtarıyla yazılır.
     karma_satirlari: liste verilirse k'ya giren her YouTube ölçümü karma eğitim satırı olarak eklenir (karma_model.ogren).
+    sayim: sözlük verilirse kullanıcı gruplarının sayıları yazılır: "gelen", "giren" (k'ya), "uzak" (oranı
+    ORAN_SINIRI_KULLANICI dışında; k'ya girmez).
+    k'sine YouTube ölçümü giren oyunda kullanıcı grupları k'yi, onlarsız hesaplanan k'den en çok MAKS_KULLANICI_ETKISI kat
+    uzaklaştırabilir (günlere yayılsa da; MAKS_SICRAMA yalnız bir günü sınırlar).
     İki geçiş: 1) oyun başına işlemci tavanı katsayısı kc = en büyük (ölçülen / motorun tavanı), sadece tavanı aşan
     ve oranı makul (ORAN_SINIRI) ölçümlerden; 2) k, tavanı kc ile düzeltilmiş motora göre (modül açıklaması).
     kcAyar: aynı ölçümlerden en büyük (ölçülen / (tavan x TAVAN_AYAR)); tavanı ayara göre değişen motor (0.12.2+) kc yerine
@@ -310,7 +316,10 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     cpu = {c["ad"]: c for c in parcalar.get("cpu", [])}
     eski = parcalar.get("eskiAdlar", {}) or {}
     oyun = {o["id"]: o for o in oyunlar}
+    sayim = {} if sayim is None else sayim
+    sayim.update(gelen=0, giren=0, uzak=0)
     toplam = {}   # appid -> [(log oran, ağırlık)]        (harita etkisi çıkarılmış)
+    yt_toplam = {}  # appid -> aynı listenin yalnız YouTube ölçümleri
     cihaz_toplam = {}  # appid -> gerçek toplam cihaz/ağırlık sayısı
     harita = {}   # appid -> harita -> [(log ham oran, ağırlık)]
     harita_cihaz = {}  # appid -> harita -> gerçek cihaz sayısı
@@ -331,6 +340,8 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     kc_ham = {}   # appid -> en büyük ölçülen / tavan (sadece tavanı aşan, oranı makul ölçümler)
     kc_ayar = {}  # appid -> aynı ölçümlerde en büyük ölçülen / (tavan x TAVAN_AYAR)
     for s in gruplar:
+        yt_mi = s.get("kaynak") == "youtube"
+        sayim["gelen"] += not yt_mi
         try:
             o = oyun.get(int(s["oyun_id"]))
             g = gpu.get(eski.get(s["gpu"], s["gpu"]))
@@ -340,7 +351,6 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
         except (KeyError, TypeError, ValueError):
             _karar(kararlar, s, "diger")
             continue
-        yt_mi = s.get("kaynak") == "youtube"
         en_az = YT_AGIRLIK if yt_mi else EN_AZ_CIHAZ
         if not o or not g or not c or ayar not in AYAR or fps <= 0 or n < en_az:
             _karar(kararlar, s, "diger")
@@ -355,7 +365,9 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
         tavan = olcum_tavani(o, pc, ayar)
         tahmin, sin = gpu_tahmini(o, pc, ayar)
         alt_oran, ust_oran = ORAN_SINIRI if yt_mi else ORAN_SINIRI_KULLANICI
-        makul = sin == "GPU" and tahmin > 0 and alt_oran <= fps / tahmin <= ust_oran
+        uzak = tahmin > 0 and not alt_oran <= fps / tahmin <= ust_oran
+        makul = sin == "GPU" and tahmin > 0 and not uzak
+        sayim["uzak"] += uzak and not yt_mi
         if tavan and fps > tavan and makul and yt_mi:   # kc yalnızca doğrulanmış kanalların ölçümlerinden
             kc_ham[o["id"]] = max(kc_ham.get(o["id"], 1.0), fps / tavan)
             kc_ayar[o["id"]] = max(kc_ayar.get(o["id"], 1.0), fps / (tavan * TAVAN_AYAR[ayar]))
@@ -405,6 +417,10 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
             harita_cihaz.setdefault(o["id"], {})[h] = harita_cihaz.get(o["id"], {}).get(h, 0) + n
             oran /= tablo[h]        # oyun katsayısı için harita etkisini çıkar
         toplam.setdefault(o["id"], []).append((math.log(oran), agirlik))
+        if yt_mi:
+            yt_toplam.setdefault(o["id"], []).append((math.log(oran), agirlik))
+        else:
+            sayim["giren"] += 1
         say_ekle(o, n, yt_mi)
         if karma_satirlari is not None and yt_mi and not s.get("onaysiz"):
             karma_satirlari.append({"oyun": o["id"], "kart": g["ad"], "ayar": ayar, "y": math.log(oran), "agirlik": 1.0})
@@ -413,7 +429,8 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
     for appid in sorted(set(toplam) | set(kc)):
         liste = toplam.get(appid, [])
         k0 = elle.get(str(appid))
-        k = _agirlikli(k0 or 1.0, ON_AGIRLIK_ELLE if k0 else ON_AGIRLIK_YOK, liste)
+        on = (k0 or 1.0, ON_AGIRLIK_ELLE if k0 else ON_AGIRLIK_YOK)
+        k = _agirlikli(*on, liste)
         say = kaynak_sayisi.get(appid, {})
         if onceki is not None and say.get("kullanici", 0) > 0:
             eski_kayit = onceki.get(str(appid)) if isinstance(onceki, dict) else None
@@ -424,6 +441,9 @@ def katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, haritalar=None, cpu_si
                 ref_k = float(k0 or 1.0)
             if ref_k is not None and ref_k > 0:
                 k = min(ref_k * MAKS_SICRAMA, max(ref_k / MAKS_SICRAMA, k))
+        if appid in yt_toplam:
+            k_yt = _agirlikli(*on, yt_toplam[appid])   # kullanıcı grubu yoksa k'nin kendisi
+            k = min(k_yt * MAKS_KULLANICI_ETKISI, max(k_yt / MAKS_KULLANICI_ETKISI, k))
         k = min(SINIR[1], max(SINIR[0], k))
         kayit = {"k": round(k, 3), "cihaz": cihaz_toplam.get(appid, sum(n for _, n in liste)), "grup": len(liste),
                  **say}
@@ -1028,10 +1048,10 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
     except (OSError, ValueError):
         onceki_katsayilar = {}
     oyunlar = surumleri_kur(gruplar, oyunlar, parcalar, elle, onceki=onceki_katsayilar)
-    cpu_sinirli, kilit_sinirli, karma_satirlari = [], [], []
+    cpu_sinirli, kilit_sinirli, karma_satirlari, sayim = [], [], [], {}
     sonuc = katsayilari_hesapla(gruplar, oyunlar, parcalar, elle, harita_tablosu(), cpu_sinirli,
                                 onceki=onceki_katsayilar, kilit_sinirli=kilit_sinirli, kararlar=kararlar,
-                                karma_satirlari=karma_satirlari)
+                                karma_satirlari=karma_satirlari, sayim=sayim)
     karma = karma_hesapla(karma_satirlari, sonuc, parcalar, elle)
     eski_kayitlari_ekle(sonuc, gruplar, oyunlar, parcalar, elle, onceki_katsayilar)
     _yaz_degistiyse(cikti, sonuc)
@@ -1046,7 +1066,7 @@ def calistir(ozet_getir, yayin_klasoru, cikti=CIKTI, cpu_cikti=CPU_SINIRLI, son_
             "harita": sum(len(v.get("haritalar", {})) for v in sonuc.values()), "cpu_sinirli": len(cpu_sinirli),
             "kilit_sinirli": len(kilit_sinirli), "tavan": sum(1 for v in sonuc.values() if "kc" in v),
             "cpu_taninmayan": cpu_taninmayan, "karma": len(karma["oyun"]), "karma_kullanici": karma["kullanici"],
-            "kanal_degisen": kanal_degisen}
+            "kanal_degisen": kanal_degisen, "kullanici_grup": sayim}
 
 
 def _eski_anlam(v):

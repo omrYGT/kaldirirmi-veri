@@ -114,6 +114,7 @@ class SupabaseYoksa(unittest.TestCase):
         sonuc = self.calistir(lambda: [])   # bildirim yok ama Supabase cevap verdi
         self.assertEqual(sonuc["durum"], "tamam")
         self.assertEqual(sonuc["grup"], 0)
+        self.assertEqual(sonuc["kullanici_grup"], {"gelen": 0, "giren": 0, "uzak": 0})
         self.assertEqual(self.oku(self.son)["gruplar"], [])
 
 
@@ -882,6 +883,63 @@ class SybilKorumasi(unittest.TestCase):
         ikinci = TK.katsayilari_hesapla(saldiri, [self.OYUN], self.PARCA, {},
                                         onceki={"1": {"k": 0.9, "youtube": 0}})
         self.assertAlmostEqual(ikinci["1"]["k"], round(0.9 * TK.MAKS_SICRAMA, 3), places=3)
+
+    def _grup(self, oran, cihaz=5, **ek):
+        """Tahmini 60 FPS olan kartla, tahminin [oran] katını ölçen kullanıcı grubu"""
+        return {"oyun_id": 1, "gpu": "G", "cpu": "C", "ram": 16, "ayar": "yuksek", "fps": 60 * oran, "cihaz_sayisi": cihaz, **ek}
+
+    def _youtube(self, oran):
+        return self._grup(oran, TK.YT_AGIRLIK, kaynak="youtube", video="abcDEF12345", bas=0)
+
+    def _k(self, *gruplar, elle=None, **ek):
+        return TK.katsayilari_hesapla(list(gruplar), [self.OYUN], self.PARCA, elle or {}, **ek)["1"]["k"]
+
+    def test_tahminden_uzak_kullanici_grubu_girmez(self):
+        for oran in (0.34, 3.05, 999 / 60, 1 / 60):
+            sayim = {}
+            self.assertEqual(TK.katsayilari_hesapla([self._grup(oran, 500)], [self.OYUN], self.PARCA, {}, sayim=sayim), {}, oran)
+            self.assertEqual(sayim, {"gelen": 1, "giren": 0, "uzak": 1}, oran)
+        for oran in (0.36, 2.95):
+            sayim = {}
+            self.assertIn("1", TK.katsayilari_hesapla([self._grup(oran)], [self.OYUN], self.PARCA, {}, sayim=sayim), oran)
+            self.assertEqual(sayim, {"gelen": 1, "giren": 1, "uzak": 0}, oran)
+
+    def test_uzak_grup_diger_gruplarin_sonucunu_degistirmez(self):
+        durust = [self._grup(1.2), self._youtube(1.1)]
+        self.assertEqual(self._k(*durust, self._grup(999 / 60, 500), self._grup(1 / 60, 500)), self._k(*durust))
+
+    def test_sayim_yalniz_kullanici_gruplarini_sayar(self):
+        sayim = {}
+        TK.katsayilari_hesapla([self._grup(1.2), self._grup(1.1, 4), self._grup(9), self._youtube(1.1), {"oyun_id": "x"}],
+                               [self.OYUN], self.PARCA, {}, sayim=sayim)
+        self.assertEqual(sayim, {"gelen": 4, "giren": 1, "uzak": 1})   # 4 cihazlık ve bozuk grup: yalnız "gelen"
+
+    def test_youtube_testi_olan_oyunda_kullanicilar_en_cok_yuzde_25_oynatir(self):
+        sinir = TK.MAKS_KULLANICI_ETKISI
+        self.assertEqual(sinir, 1.25)
+        for elle in ({}, {"1": 0.8}):
+            yalniz = self._k(self._youtube(1.1), elle=elle)
+            for oran, kat in ((2.9, sinir), (0.36, 1 / sinir)):
+                saldiri = [self._grup(oran, 500) for _ in range(6)]
+                self.assertAlmostEqual(self._k(self._youtube(1.1), *saldiri, elle=elle), yalniz * kat, places=2)
+                # Günlere yayılsa da: her gün bir öncekinin üstüne eklenmez
+                onceki = {"1": {"k": yalniz, "youtube": 1}}
+                for _ in range(10):
+                    onceki = TK.katsayilari_hesapla([self._youtube(1.1), *saldiri], [self.OYUN], self.PARCA, elle, onceki=onceki)
+                self.assertAlmostEqual(onceki["1"]["k"], yalniz * kat, places=2)
+            # Sınırın içindeki kullanıcı grubu bugünkü gibi tam ağırlığıyla
+            beklenen = TK._agirlikli(elle.get("1", 1.0), TK.ON_AGIRLIK_ELLE if elle else TK.ON_AGIRLIK_YOK,
+                                     [(math.log(1.1), 3), (math.log(1.15), 5)])
+            self.assertAlmostEqual(self._k(self._youtube(1.1), self._grup(1.15), elle=elle), beklenen, places=3)
+
+    def test_youtube_testi_olmayan_oyunda_yuzde_25_siniri_yok(self):
+        self.assertGreater(self._k(self._grup(2.5, 10)), 1.25)
+
+    def test_kc_li_oyunun_eski_kaydi_da_sinirli(self):
+        gruplar = [self._youtube(1.1), *[self._grup(2.9, 500) for _ in range(6)]]
+        yalniz = TK.katsayilari_hesapla(gruplar[:1], [self.OYUN], self.PARCA, {}, tavan_duzeltmesi=False)["1"]["k"]
+        eski = TK.katsayilari_hesapla(gruplar, [self.OYUN], self.PARCA, {}, tavan_duzeltmesi=False)["1"]["k"]
+        self.assertAlmostEqual(eski, yalniz * TK.MAKS_KULLANICI_ETKISI, places=2)
 
 
 class Karma(unittest.TestCase):
