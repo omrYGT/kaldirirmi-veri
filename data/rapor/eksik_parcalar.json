@@ -1608,8 +1608,16 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "Intel HD Graphics"
+  },
+  {
+   "oyun": "Project Torque - Free 2 Play MMO Racing Game",
+   "id": 1112400,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Core 2 Duo"
   }
  ],
- "okunamayan_toplam": 273,
+ "okunamayan_toplam": 274,
  "guven_tutarsiz": []
 }

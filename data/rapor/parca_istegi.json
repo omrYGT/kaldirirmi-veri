@@ -13,6 +13,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 740",
+   "kisi": 5
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 580 8GB",
    "kisi": 5
   },
@@ -24,11 +29,6 @@
   {
    "tur": "gpu",
    "ad": "GT 210",
-   "kisi": 4
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 740",
    "kisi": 4
   },
   {
