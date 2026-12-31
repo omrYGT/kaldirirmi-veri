@@ -511,6 +511,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I5-8700K",
+   "sayi": 1,
+   "oyunlar": [
+    "Wrap House Simulator🌯"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I7-3610QM",
    "sayi": 1,
    "oyunlar": [
