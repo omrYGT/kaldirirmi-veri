@@ -169,7 +169,8 @@
   {"ad": "Intel Core i3-2310M", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": ["I3-2310M"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 11 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "AMD Athlon 300U", "marka": "AMD", "puan": 24, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 27, Wikipedia (hız, çekirdek) 24 (kıyas: Athlon 200GE, Athlon 3000G, Core i7-7500U)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "Intel Core i7-12650HX", "marka": "Intel", "puan": 107, "laptop": true, "eslesme": ["I7-12650HX"], "kaynak": "Parça kataloğu: Technical City 105, Wikipedia (hız, çekirdek) 109 (kıyas: Core i7-12800H, Core Ultra 5 135H, Core i7-12700H)", "eklenme": "2026-12-31", "katalog": true},
-  {"ad": "Intel Core i7-3930K", "marka": "Intel", "puan": 44, "laptop": false, "eslesme": ["I7-3930K"], "kaynak": "Parça kataloğu: Technical City 46, Wikipedia (hız, çekirdek, bellek) 42 (kıyas: Core i7-5820K, Core i7-4790K, Core i7-6700)", "eklenme": "2026-12-31", "katalog": true}
+  {"ad": "Intel Core i7-3930K", "marka": "Intel", "puan": 44, "laptop": false, "eslesme": ["I7-3930K"], "kaynak": "Parça kataloğu: Technical City 46, Wikipedia (hız, çekirdek, bellek) 42 (kıyas: Core i7-5820K, Core i7-4790K, Core i7-6700)", "eklenme": "2026-12-31", "katalog": true},
+  {"ad": "AMD Ryzen 3 2300X", "marka": "AMD", "puan": 54, "laptop": false, "eslesme": ["RYZEN 3 2300X"], "kaynak": "Parça kataloğu: Technical City 52, Wikipedia (hız, çekirdek, bellek) 56 (kıyas: Ryzen 3 2200G, Ryzen 3 3200G, Ryzen 3 1300X)", "eklenme": "2026-12-31", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

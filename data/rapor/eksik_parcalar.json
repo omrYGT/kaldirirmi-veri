@@ -1582,5 +1582,12 @@
   }
  ],
  "okunamayan_toplam": 272,
- "guven_tutarsiz": []
+ "guven_tutarsiz": [
+  {
+   "id": 1196590,
+   "ad": "Resident Evil Village",
+   "guven": 8,
+   "katilan": 7
+  }
+ ]
 }

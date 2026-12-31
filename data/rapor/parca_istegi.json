@@ -153,11 +153,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "Intel Core i3-10100F",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core i3-9100",
    "kisi": 1
   },
@@ -288,11 +283,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 3050 Ti Laptop",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RTX 3080 Ti",
    "kisi": 1
   },
@@ -309,6 +299,11 @@
   {
    "tur": "gpu",
    "ad": "RTX 4070 Ti",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "RX 480 8GB",
    "kisi": 1
   },
   {
@@ -1176,6 +1171,12 @@
    "tur": "cpu",
    "ad": "Intel Core i7-3930K",
    "puan": 44,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 3 2300X",
+   "puan": 54,
    "tarih": "2026-12-31"
   }
  ]
