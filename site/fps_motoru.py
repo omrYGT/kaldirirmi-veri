@@ -21,6 +21,7 @@ Site bu alanları ancak uygulama yayındayken kullanır (site/uret.py karma_acik
 Laptop watt sınırı (uygulama 0.12.2+, isteğe bağlı): parcalar.json "wattTavan" (watt_siniri). Site 0.12.2 yayınlanınca okur.
 Dahili grafik (uygulama 0.12.2+, isteğe bağlı): oyunlar.json min.dahili (dahili_yeter). Eski tavan kuralıyla okunmaz.
 Tek RAM modülü (uygulama 0.12.3+): TEK_KANAL, yalnız pc_olustur(tek_modul=True) ile. Site tek kanal seçimi sunmaz.
+720p, 900p ve 4K (uygulama 0.12.3+): COZ_CARPANI, VRAM_EKI. Site bu çözünürlükleri göstermez.
 """
 import math
 import re
@@ -45,12 +46,19 @@ _VRAM_MIN = {"ultra": 0.75, "yuksek": 0.85, "orta": 0.93, "dusuk": 1.0}
 _VRAM_REC = {"ultra": 0.88, "yuksek": 0.95, "orta": 1.0, "dusuk": 1.0}
 
 
+# Çözünürlüğün ekran kartı tarafındaki çarpanı ve ekran belleği eki (GB); işlemci tavanı değişmez. Uygulamadaki kopyası ve
+# ölçüm dayanağı: lib/motor/fps_motoru.dart _cozunurlukCarpani, _vramEki. Tabloda olmayan çözünürlük hata verir: 1080p
+# sayılırsa sonuç sessizce yanlış olurdu.
+COZ_CARPANI = {720: 1.45, 900: 1.20, 1080: 1.0, 1440: 0.71, 2160: 0.45}
+VRAM_EKI = {720: 0.0, 900: 0.0, 1080: 0.0, 1440: 0.5, 2160: 1.5}
+
+
 def _coz_carpani(coz):
-    return 0.71 if coz == 1440 else 1.0
+    return COZ_CARPANI[coz]
 
 
 def _vram_eki(coz):
-    return 0.5 if coz == 1440 else 0.0
+    return VRAM_EKI[coz]
 
 
 def watt_siniri(gpu, watt):

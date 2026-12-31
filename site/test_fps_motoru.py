@@ -20,7 +20,8 @@ hiç kullanılmadığı için testte yerine boş bir dil.dart konur. Oyunlar ve 
 yayin/oyunlar.json ve yayin/parcalar.json'dan okunur.
 
 Karşılaştırılanlar, her oyun ve her PC için:
-  * 1080p ve 1440p'de Düşük / Orta / Yüksek / Ultra FPS (tam sayı, birebir) ve sınırlayan parça
+  * uygulamadaki bütün çözünürlüklerde (Cozunurluk: 720p, 900p, 1080p, 1440p, 4K; eski sürümlerde 1080p, 1440p)
+    Düşük / Orta / Yüksek / Ultra FPS (tam sayı, birebir) ve sınırlayan parça
   * akıllı (0), 30, 60 ve 144 FPS hedefinde seviye (Ultra'da rahat ... Kaldırmaz) ve "hedefte" (hedefe en geç
     Düşük'te ulaşılıyor mu)
   * minimum altı (ekran kartı / VRAM minimumun %3'ten fazla altında)
