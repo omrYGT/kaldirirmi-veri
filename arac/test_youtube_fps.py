@@ -620,7 +620,8 @@ class Akis(unittest.TestCase):
                             "w": video("w", baslik="RTX 4060 - GTA 6 - Can it run?"),
                             "x": video("x", baslik="PS5 Pro - Gears Of War: E-Day - 4K"),
                             "y": video("y", baslik="Some Unknown Game - 1080p")}
-        Y._yaz(self.yollar["istenen"], {"godfall": "2026-12-01"})
+        onceki = (Y.datetime.date.today() - Y.datetime.timedelta(days=5)).isoformat()    # ISTEK_GUN geçince istek silinir
+        Y._yaz(self.yollar["istenen"], {"godfall": onceki})
         cikti = os.path.join(self.gecici.name, "cikti.txt")
         with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": cikti}):
             _, gem = self.calistir(adet=3)
