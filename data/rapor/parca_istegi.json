@@ -93,11 +93,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 5060",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
    "ad": "RTX 5070",
    "kisi": 2
   },
@@ -338,7 +333,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 305,
+ "kuyrukta": 306,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1178,6 +1173,12 @@
    "tur": "cpu",
    "ad": "Intel Core i5-7300U",
    "puan": 32,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "gpu",
+   "ad": "R7 M265",
+   "puan": 4.0,
    "tarih": "2026-12-31"
   }
  ]
