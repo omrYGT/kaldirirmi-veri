@@ -3,6 +3,51 @@
  "tarih": "2026-12-31",
  "haberler": [
   {
+   "id": "steam-1852363463780913",
+   "tur": "oyun",
+   "baslik": "[Yılbaşı Kutlamaları] Yeni Yılınız Kutlu Olsun, Maceracılar!",
+   "ozet": "Merhaba, Maceracılar! 2026 yılı boyunca Desktop Wallet Heroes’un bir parçası olduğunuz için teşekkür ederiz. Heyecan verici savaşlardan yeni keşiflere ve oyunda paylaştığımız pek çok anlara kadar, bu yılı gerçekten unutulmaz kıldınız. Tüm Maceracılara…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463780913",
+   "tarih": 1798700443,
+   "kaynak": "Desktop Wallet Heroes",
+   "oyunId": 5052450,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/46519611/bfd8fa7776596e36af69db7343dbc439465ab5be.png",
+   "diller": {
+    "en": {
+     "baslik": "[New Year's Greetings] Happy New Year, Adventurers!",
+     "ozet": "Hello, Adventurers! Thank you for being part of Desktop Wallet Heroes throughout 2026. From exciting battles and new discoveries to the many moments shared in the game, you've made this year truly memorable. To all Adventurers…"
+    },
+    "tr": {
+     "baslik": "[Yılbaşı Kutlamaları] Yeni Yılınız Kutlu Olsun, Maceracılar!",
+     "ozet": "Merhaba, Maceracılar! 2026 yılı boyunca Desktop Wallet Heroes’un bir parçası olduğunuz için teşekkür ederiz. Heyecan verici savaşlardan yeni keşiflere ve oyunda paylaştığımız pek çok anlara kadar, bu yılı gerçekten unutulmaz kıldınız. Tüm Maceracılara…"
+    },
+    "es": {
+     "baslik": "[Felicitaciones de Año Nuevo] ¡Feliz Año Nuevo, aventureros!",
+     "ozet": "¡Hola, aventureros! Gracias por formar parte de Desktop Wallet Heroes a lo largo de 2026. Desde emocionantes batallas y nuevos descubrimientos hasta los numerosos momentos compartidos en el juego, habéis hecho que este año sea realmente memorable. A todos los aventureros…"
+    },
+    "pt": {
+     "baslik": "[Mensagem de Ano Novo] Feliz Ano Novo, aventureiros!",
+     "ozet": "Olá, Aventureiros! Obrigado por fazerem parte do Desktop Wallet Heroes ao longo de 2026. Desde batalhas emocionantes e novas descobertas até os muitos momentos compartilhados no jogo, vocês tornaram este ano verdadeiramente memorável. A todos os Aventureiros…"
+    },
+    "de": {
+     "baslik": "[Neujahrsgrüße] Frohes Neues Jahr, Abenteurer!",
+     "ozet": "Hallo, Abenteurer! Vielen Dank, dass ihr das ganze Jahr 2026 über Teil von „Desktop Wallet Heroes“ wart. Von spannenden Kämpfen und neuen Entdeckungen bis hin zu den vielen gemeinsamen Momenten im Spiel – ihr habt dieses Jahr zu einem wahrhaft unvergesslichen Erlebnis gemacht. An alle Abenteurer…"
+    },
+    "fr": {
+     "baslik": "[Vœux de nouvelle année] Bonne année, aventuriers !",
+     "ozet": "Bonjour à tous, aventuriers ! Merci d’avoir fait partie de Desktop Wallet Heroes tout au long de l’année 2026. Entre les combats passionnants, les nouvelles découvertes et les nombreux moments partagés dans le jeu, vous avez rendu cette année vraiment inoubliable. À tous les aventuriers…"
+    },
+    "ru": {
+     "baslik": "[Новогодние поздравления] С Новым годом, искатели приключений!",
+     "ozet": "Привет, искатели приключений! Спасибо, что были с нами в «Desktop Wallet Heroes» на протяжении всего 2026 года. От захватывающих сражений и новых открытий до множества моментов, которые мы провели вместе в игре, — вы сделали этот год по-настоящему незабываемым. Всем искателям приключений…"
+    }
+   },
+   "ceviri": true
+  },
+  {
    "id": "steam-1852363463780838",
    "tur": "oyun",
    "baslik": "Marvel Rivals Sürüm 20261231 Güncelleme Notları",
@@ -626,51 +671,6 @@
     "ru": {
      "baslik": "Обновление магазина 2.12.0",
      "ozet": "Привет, Рейдеры! Обновление магазина 2.12.0 выходит прямо сейчас и приносит два новых цветовых варианта набора «Песчаный странник» (красный и бело-синий). Для этого обновления перезапуск не требуется! Кроме того, были внесены небольшие изменения в…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463773275",
-   "tur": "oyun",
-   "baslik": "29 Aralık Bilinen Sorunlar",
-   "ozet": "Merhaba, biz SUPERCAT’iz. Bakım çalışmasının ardından tespit edilen sorunlar hakkında sizi bilgilendirmek istiyoruz. Şu anda aşağıda listelenen sorunların ayrıntılı nedenlerini araştırıyoruz ve bunları bir an önce çözmek için elimizden geleni yapacağız…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463773275",
-   "tarih": 1798510367,
-   "kaynak": "Desktop Wallet Heroes",
-   "oyunId": 5052450,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/46519611/a91c64a50358b77a03a0c7f6614fbc978be1736d.jpg",
-   "diller": {
-    "en": {
-     "baslik": "12/29 Known Issues",
-     "ozet": "Hello, this is SUPERCAT. We would like to inform you of the issues identified after the maintenance. We are currently investigating the detailed cause of the issues listed below, and will do our best to resolve them as soon as…"
-    },
-    "tr": {
-     "baslik": "29 Aralık Bilinen Sorunlar",
-     "ozet": "Merhaba, biz SUPERCAT’iz. Bakım çalışmasının ardından tespit edilen sorunlar hakkında sizi bilgilendirmek istiyoruz. Şu anda aşağıda listelenen sorunların ayrıntılı nedenlerini araştırıyoruz ve bunları bir an önce çözmek için elimizden geleni yapacağız…"
-    },
-    "es": {
-     "baslik": "29/12 Problemas conocidos",
-     "ozet": "Hola, somos SUPERCAT. Nos gustaría informaros de los problemas detectados tras el mantenimiento. Actualmente estamos investigando la causa concreta de los problemas que se enumeran a continuación y haremos todo lo posible por resolverlos lo antes posible…"
-    },
-    "pt": {
-     "baslik": "29/12 Problemas conhecidos",
-     "ozet": "Olá, aqui é a SUPERCAT. Gostaríamos de informá-los sobre os problemas identificados após a manutenção. No momento, estamos investigando a causa detalhada dos problemas listados abaixo e faremos o possível para resolvê-los o mais rápido possível…"
-    },
-    "de": {
-     "baslik": "29.12. Bekannte Probleme",
-     "ozet": "Hallo, hier ist SUPERCAT. Wir möchten Sie über die Probleme informieren, die nach der Wartung festgestellt wurden. Wir untersuchen derzeit die genauen Ursachen der unten aufgeführten Probleme und werden unser Bestes tun, um sie so schnell wie möglich zu beheben…"
-    },
-    "fr": {
-     "baslik": "29/12 Problèmes connus",
-     "ozet": "Bonjour, ici SUPERCAT. Nous souhaitons vous informer des problèmes détectés à la suite de la maintenance. Nous enquêtons actuellement sur les causes précises des problèmes énumérés ci-dessous et ferons de notre mieux pour les résoudre dès que possible…"
-    },
-    "ru": {
-     "baslik": "29.12 Известные проблемы",
-     "ozet": "Здравствуйте, это SUPERCAT. Мы хотели бы проинформировать вас о проблемах, выявленных после проведения технического обслуживания. В настоящее время мы выясняем точные причины перечисленных ниже проблем и сделаем всё возможное, чтобы устранить их как можно скорее…"
     }
    },
    "ceviri": true
