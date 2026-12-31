@@ -24,6 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import parcalar as P  # noqa: E402
+import acilmama  # noqa: E402
 from arama_takma import ARAMA_TAKMA  # noqa: E402
 import kapak_duzelt  # noqa: E402
 import kanit  # noqa: E402
@@ -617,6 +618,7 @@ def main(cikti=None):
     dahili_ekle(out)           # hafif_ekle'den önce: yalnız onun yazdığı "ek" engel değil
     hafif_ekle(out, surumlu)   # karmadan sonra: yalnız hiç ölçümü olmayan oyuna
     gizlenen_kanit = kanit_ekle(out, yt_olcumler)
+    acilmama.oyunlara_ekle(out)   # isteğe bağlı "kartSarti" ve "islemciSarti" (uygulama 0.12.3+)
 
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
     if ist:

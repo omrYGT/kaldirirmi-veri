@@ -28,7 +28,7 @@ import gunluk  # noqa: E402  (arac/; kanit yolu ekler)
 import youtube_fps  # noqa: E402
 
 ZWORMZ = "UCYcVUqtQ0Bjl_h9qyWu969Q"
-YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi", "rekabetci", "karma"}
+YENI_ALANLAR = {"kanit", "steam", "aralik", "lowOran", "fpsKilidi", "rekabetci", "karma", "kartSarti", "islemciSarti"}
 
 
 def tam_kanit(o):

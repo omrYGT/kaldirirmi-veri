@@ -281,20 +281,20 @@
   "youtube": 2
  },
  "1172470": {
-  "cihaz": 48,
+  "cihaz": 42,
   "eski": {
-   "cihaz": 33,
-   "grup": 11,
-   "k": 1.052,
+   "cihaz": 27,
+   "grup": 9,
+   "k": 1.062,
    "kullanici": 0,
-   "youtube": 11
+   "youtube": 9
   },
-  "grup": 15,
-  "k": 1.094,
+  "grup": 13,
+  "k": 1.108,
   "kc": 1.649,
   "kcAyar": 1.499,
   "kullanici": 0,
-  "youtube": 16
+  "youtube": 14
  },
  "1172620": {
   "cihaz": 9,
