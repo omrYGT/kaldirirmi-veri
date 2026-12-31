@@ -33,12 +33,14 @@ TAVAN_AYAR = {"dusuk": 1.10, "orta": 1.05, "yuksek": 1.0, "ultra": 0.95}
 TAVAN_SURUMU = (0, 12, 2)   # TAVAN_AYAR ve "kcAyar"ı kullanan ilk uygulama sürümü
 _US, _K_IKISI, _K_ONER, _K_MIN, _MAKS_ORAN, _BILGISIZ_GPU = 0.9, 46.0, 59.0, 31.0, 2.5, 4.0
 # Tek RAM modülünde (tek kanal) dahili grafiğin ekran kartı tarafındaki FPS çarpanı (uygulama: tekKanalCarpanlari,
-# lib/motor/modeller.dart; tabloda olmayan grafiklerin nedeni orada). 0,65 ölçüme dayanır (Notebookcheck, Radeon 780M,
-# aynı laptop: %33-48 kayıp, temkinli ucu); 0,80 ve 0,70 sistemli ölçüm değil, temkinli tahmin.
+# lib/motor/modeller.dart; tabloda olmayan grafiklerin nedeni orada). Dayanak (12.2026), tek / çift modül FPS'i:
+#   A 0,80: 8 test, ortanca 0,86, aralık 0,68-0,94
+#   B 0,65: aynı toplam RAM'le tek temiz test Vega 8'de 0,51; toplam RAM'i farklı üç test 0,37-0,62; bilerek temkinli
+#   C 0,65: Radeon 760M'de 0,65 ve 0,69; Radeon 780M'de aynı laptopta %33-48 kayıp (Notebookcheck)
 TEK_KANAL = {ad: carpan for carpan, adlar in (
     (0.80, ("HD 4000", "HD 4200", "HD 4400", "HD 4600", "HD 5000", "HD 5300", "HD 5500", "HD 5600", "HD 6000",
             "HD 520", "HD 530", "HD 615", "HD 620", "HD 630", "UHD 620", "UHD 630", "Radeon Vega 3")),
-    (0.70, ("UHD 730", "UHD 750", "UHD 770", "Radeon Vega 6", "Radeon Vega 7", "Radeon Vega 8", "Radeon Vega 10",
+    (0.65, ("UHD 730", "UHD 750", "UHD 770", "Radeon Vega 6", "Radeon Vega 7", "Radeon Vega 8", "Radeon Vega 10",
             "Radeon Vega 11", "Radeon 740M")),
     (0.65, ("Radeon 660M", "Radeon 680M", "Radeon 760M", "Radeon 780M", "Radeon 840M", "Radeon 860M", "Radeon 880M",
             "Radeon 890M"))) for ad in adlar}
@@ -47,9 +49,10 @@ _VRAM_REC = {"ultra": 0.88, "yuksek": 0.95, "orta": 1.0, "dusuk": 1.0}
 
 
 # Çözünürlüğün ekran kartı tarafındaki çarpanı ve ekran belleği eki (GB); işlemci tavanı değişmez. Uygulamadaki kopyası ve
-# ölçüm dayanağı: lib/motor/fps_motoru.dart _cozunurlukCarpani, _vramEki. Tabloda olmayan çözünürlük hata verir: 1080p
+# ölçüm dayanağı: lib/motor/fps_motoru.dart _cozunurlukCarpani, _vramEki (4K 0,42: 19 çift, ortanca 0,38, geometrik
+# ortalama 0,41; TechPowerUp RTX 5070 0,42). Tabloda olmayan çözünürlük hata verir: 1080p
 # sayılırsa sonuç sessizce yanlış olurdu.
-COZ_CARPANI = {720: 1.45, 900: 1.20, 1080: 1.0, 1440: 0.71, 2160: 0.45}
+COZ_CARPANI = {720: 1.45, 900: 1.20, 1080: 1.0, 1440: 0.71, 2160: 0.42}
 VRAM_EKI = {720: 0.0, 900: 0.0, 1080: 0.0, 1440: 0.5, 2160: 1.5}
 
 

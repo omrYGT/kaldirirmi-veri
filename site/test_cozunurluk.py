@@ -50,7 +50,7 @@ class Kural(unittest.TestCase):
         return {"gpu": gpu, "cpu": cpu, "ram": 16.0, "vram": vram, "fk": 1.0}
 
     def test_carpanlar(self):
-        self.assertEqual([F.tahmin(self.KART, self.pc(100.0), "yuksek", c)[0] for c in COZLER], [67, 55, 46, 33, 21])
+        self.assertEqual([F.tahmin(self.KART, self.pc(100.0), "yuksek", c)[0] for c in COZLER], [67, 55, 46, 33, 19])
         self.assertEqual({F.tahmin(self.ISLEMCI, self.pc(500.0, 50.0), "yuksek", c) for c in COZLER}, {(50, "cpu")})
 
     def test_ekran_bellegi_eki(self):

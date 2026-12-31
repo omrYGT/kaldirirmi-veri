@@ -68,7 +68,7 @@ class Kural(unittest.TestCase):
         o = {"id": 1, "min": {"gpu": 10, "cpu": 100}}
         self.assertEqual(fpsler(o, self.pc("Radeon Vega 8", 40, True, 30)), fpsler(o, self.pc("Radeon Vega 8", 40, False, 30)))
         agir = {"id": 1, "min": {"gpu": 20, "cpu": 10}}
-        self.assertEqual([F.tahmin(agir, self.pc("Radeon Vega 8", 40, t))[0] for t in (False, True)], [58, 40])
+        self.assertEqual([F.tahmin(agir, self.pc("Radeon Vega 8", 40, t))[0] for t in (False, True)], [58, 38])
 
     def test_minimum_tabani_carpandan_once(self):
         o = {"id": 1, "min": {"gpu": 20, "cpu": 10}, "oner": {"gpu": 50, "cpu": 20}, "ek": {"gpu": 0.6}}
