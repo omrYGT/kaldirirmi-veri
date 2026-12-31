@@ -28,17 +28,22 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 740",
+   "kisi": 4
+  },
+  {
+   "tur": "gpu",
    "ad": "GT 730 4GB",
    "kisi": 3
   },
   {
    "tur": "gpu",
-   "ad": "GT 740",
+   "ad": "RTX 3050 8GB",
    "kisi": 3
   },
   {
    "tur": "gpu",
-   "ad": "RTX 3050 8GB",
+   "ad": "RTX 4050 Laptop",
    "kisi": 3
   },
   {
@@ -68,22 +73,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "GTX 1060 6GB",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
    "ad": "HD 6570",
    "kisi": 2
   },
   {
    "tur": "gpu",
    "ad": "HD 8570",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 4050 Laptop",
    "kisi": 2
   },
   {
@@ -188,6 +183,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 1060 6GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 560",
    "kisi": 1
   },
@@ -248,6 +248,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 2060 6GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 3080 Ti",
    "kisi": 1
   },
@@ -293,6 +298,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RX 9060",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 9070",
    "kisi": 1
   },
@@ -308,7 +318,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 314,
+ "kuyrukta": 312,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1178,6 +1188,12 @@
    "tur": "gpu",
    "ad": "R7 M360",
    "puan": 4.0,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-3610QM",
+   "puan": 33,
    "tarih": "2026-12-31"
   }
  ]

@@ -16396,5 +16396,37 @@
   "pop": 0.0,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 506500,
+  "ad": "Party Panic",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "7 Aug, 2017",
+  "yakinda": false,
+  "inceleme": 2885,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/506500/header.jpg?t=1573184475",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7, 8, or 10\nMemory: 4 GB RAM\nGraphics: Dedicated GPU Recommended\nStorage: 500 MB available space\nAdditional Notes: OpenGL 3.2+",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, or 10",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Dedicated GPU Recommended",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.779,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]
