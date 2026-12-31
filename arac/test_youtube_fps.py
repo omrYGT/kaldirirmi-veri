@@ -3535,7 +3535,7 @@ class AltBaslik(unittest.TestCase):
             "RTX 4060 - Kingdom Come Deliverance - Still Great": 379430,
             "GTX 1660 - Rayman Legends Retold - Minimum Requirements GPU Tested!": 4084710,   # 26.12.2026: listeye girdi
             "Rayman Legends Retold PC Requirements - I'm Sorry, WHAT?": 4084710,
-            "RTX 5090 - LEGO Batman: Legacy of the Dark Knight - Runs well, Has some issues": None,
+            "RTX 5090 - LEGO Batman: Legacy of the Dark Knight - Runs well, Has some issues": 2215200,   # 31.12.2026: listeye girdi
             "Destroying the RTX 5080 in Minecraft with DLSS 5 and Path Tracing!": None,
             "RTX 3060 - Minecraft - 32 Chunks Tested": -4,            # tek sözcüklü takma ad bölüm başında: geçerli
             "GTX 1060 - Enshrouded - The Minimum Requirements GPU!": 1203620,

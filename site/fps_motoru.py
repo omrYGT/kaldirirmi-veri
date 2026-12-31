@@ -41,7 +41,7 @@ _US, _K_IKISI, _K_ONER, _K_MIN, _MAKS_ORAN, _BILGISIZ_GPU = 0.9, 46.0, 59.0, 31.
 #   C 0,65: Radeon 760M'de 0,65 ve 0,69; Radeon 780M'de aynı laptopta %33-48 kayıp (Notebookcheck)
 TEK_KANAL = {ad: carpan for carpan, adlar in (
     (0.80, ("HD 4000", "HD 4200", "HD 4400", "HD 4600", "HD 5000", "HD 5300", "HD 5500", "HD 5600", "HD 6000",
-            "HD 520", "HD 530", "HD 615", "HD 620", "HD 630", "UHD 620", "UHD 630", "Radeon Vega 3")),
+            "HD 520", "HD 530", "HD 615", "HD 620", "HD 630", "UHD 610", "UHD 620", "UHD 630", "Radeon Vega 3")),
     (0.65, ("UHD 730", "UHD 750", "UHD 770", "Radeon Vega 6", "Radeon Vega 7", "Radeon Vega 8", "Radeon Vega 10",
             "Radeon Vega 11", "Radeon 740M")),
     (0.65, ("Radeon 660M", "Radeon 680M", "Radeon 760M", "Radeon 780M", "Radeon 840M", "Radeon 860M", "Radeon 880M",
