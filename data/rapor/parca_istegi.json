@@ -103,17 +103,17 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 5070",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 9070",
    "kisi": 2
   },
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 3500U",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 5500U",
    "kisi": 1
   },
   {
@@ -183,11 +183,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "Intel Core i5-1235U",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core i5-14400F",
    "kisi": 1
   },
@@ -224,11 +219,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i7-7700HQ",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i7-9750H",
    "kisi": 1
   },
   {
@@ -338,11 +328,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 5070",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 560 4GB",
    "kisi": 1
   },
@@ -383,7 +368,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 301,
+ "kuyrukta": 302,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1152,6 +1137,18 @@
    "ad": "AMD A6-5200",
    "puan": 10,
    "tarih": "2026-12-30"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-4200M",
+   "puan": 24,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 7 8840HX",
+   "puan": 132,
+   "tarih": "2026-12-31"
   }
  ]
 }

@@ -147,7 +147,9 @@
   {"ad": "AMD Ryzen 7 PRO 5750G", "marka": "AMD", "puan": 91, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 93, Notebookcheck 90 (kıyas: Ryzen 7 5700G, Ryzen 7 5700, Ryzen 7 3800XT)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "Intel Core i3-6006U", "marka": "Intel", "puan": 19, "laptop": true, "eslesme": ["I3-6006U"], "kaynak": "Parça kataloğu: Technical City 21, Notebookcheck 17, Wikipedia (hız, çekirdek, bellek) 19 (kıyas: Core i5-6200U, Core i3-3220, Core i3-3240)", "eklenme": "2026-12-30", "katalog": true},
   {"ad": "AMD Ryzen 3 4300G", "marka": "AMD", "puan": 62, "laptop": false, "eslesme": ["RYZEN 3 4300G"], "kaynak": "Parça kataloğu: Technical City 63, Wikipedia (hız, çekirdek, bellek) 62 (kıyas: Ryzen 5 3400G, Ryzen 3 3100, Ryzen 5 2500X)", "eklenme": "2026-12-30", "katalog": true},
-  {"ad": "AMD A6-5200", "marka": "AMD", "puan": 10, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 10, Notebookcheck 9.1 (kıyas: A6-7400K, Core 2 Quad Q6600, Athlon II X4 640)", "eklenme": "2026-12-30", "katalog": true}
+  {"ad": "AMD A6-5200", "marka": "AMD", "puan": 10, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 10, Notebookcheck 9.1 (kıyas: A6-7400K, Core 2 Quad Q6600, Athlon II X4 640)", "eklenme": "2026-12-30", "katalog": true},
+  {"ad": "Intel Core i5-4200M", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I5-4200M"], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 25 (kıyas: Core i5-6200U, Core i7-6500U, Core i3-4130)", "eklenme": "2026-12-31", "katalog": true},
+  {"ad": "AMD Ryzen 7 8840HX", "marka": "AMD", "puan": 132, "laptop": true, "eslesme": ["RYZEN 7 8840HX"], "kaynak": "Parça kataloğu: Technical City 132, Notebookcheck 129, Wikipedia (hız, çekirdek, bellek) 139 (kıyas: Ryzen AI Max 390, Ryzen 9 9850HX, Ryzen AI 9 HX 375)", "eklenme": "2026-12-31", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
