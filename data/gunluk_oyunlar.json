@@ -16790,5 +16790,42 @@
   "pop": 8.793,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2698940,
+  "ad": "The Crew Motorfest",
+  "ucretsiz": false,
+  "turler": [
+   "Racing"
+  ],
+  "cikis_tarihi": "18 Apr, 2024",
+  "yakinda": false,
+  "inceleme": 26617,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2698940/715d1f1e53a55a46ca00e689a1b7651c17fa592f/header.jpg?t=1791551745",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS:  Windows 10 (64 bit only)\nProcessor: Intel Core i5-4460, AMD Ryzen5 1400\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6GB or AMD Radeon RX 480 8GB\nNetwork: Broadband Internet connection\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64 bit only)",
+     "islemci": "Intel Core i5-4460, AMD Ryzen5 1400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 6GB or AMD Radeon RX 480 8GB",
+     "depolama": "40 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS:  Windows 10 (64 bit only)\nProcessor:  Intel Core i5-8400, AMD Ryzen7 2700X\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 6GB  or AMD Radeon RX 5700XT 8GB\nNetwork: Broadband Internet connection\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64 bit only)",
+     "islemci": "Intel Core i5-8400, AMD Ryzen7 2700X",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2060 6GB  or AMD Radeon RX 5700XT 8GB",
+     "depolama": "40 GB available space"
+    }
+   }
+  },
+  "pop": 14.673,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]

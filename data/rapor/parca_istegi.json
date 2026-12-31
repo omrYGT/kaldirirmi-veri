@@ -13,12 +13,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "GT 740",
-   "kisi": 5
+   "ad": "RX 580 8GB",
+   "kisi": 6
   },
   {
    "tur": "gpu",
-   "ad": "RX 580 8GB",
+   "ad": "GT 740",
    "kisi": 5
   },
   {
@@ -213,11 +213,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "HD 4000",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "HD 5450",
    "kisi": 1
   },
@@ -249,11 +244,6 @@
   {
    "tur": "gpu",
    "ad": "RTX 2060 6GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 3080 Ti",
    "kisi": 1
   },
   {
@@ -323,7 +313,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 318,
+ "kuyrukta": 320,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1199,6 +1189,18 @@
    "tur": "cpu",
    "ad": "Intel Core i7-3610QM",
    "puan": 33,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-1365U",
+   "puan": 78,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core Ultra 5 250K Plus",
+   "puan": 144,
    "tarih": "2026-12-31"
   }
  ]

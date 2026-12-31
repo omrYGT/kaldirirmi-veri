@@ -1055,6 +1055,8 @@
   "AMD Ryzen 3 2300X": 640,
   "Intel Core i5-7300U": 641,
   "Intel Core Ultra 5 250KF Plus": 642,
-  "Intel Core i7-3610QM": 643
+  "Intel Core i7-3610QM": 643,
+  "Intel Core Ultra 5 250K Plus": 644,
+  "Intel Core i7-1365U": 645
  }
 }
