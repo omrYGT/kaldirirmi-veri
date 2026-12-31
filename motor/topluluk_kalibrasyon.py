@@ -149,6 +149,7 @@ TAVAN_AYAR = {"dusuk": 1.10, "orta": 1.05, "yuksek": 1.0, "ultra": 0.95}   # iş
 VMIN = {"ultra": .75, "yuksek": .85, "orta": .93, "dusuk": 1.0}
 VREC = {"ultra": .88, "yuksek": .95, "orta": 1.0, "dusuk": 1.0}
 K_IKISI, K_ONER, K_MIN, BILGISIZ_GPU, US, MAKS_ORAN = 46.0, 59.0, 31.0, 4, 0.9, 2.5
+WATT_USSU = 0.44               # laptop kartında puan = liste puanı x (watt / listedeki watt)^WATT_USSU (uygulama 0.12.3+)
 
 
 def pc_olustur(gpu, cpu, ram, watt):
@@ -156,7 +157,7 @@ def pc_olustur(gpu, cpu, ram, watt):
     if gpu.get("laptop") and watt and gpu.get("watt"):
         tavan = gpu.get("wattTavan")            # bu watt'ın üstü FPS kazandırmaz (uygulama 0.12.2+, Pc.gpuPuan)
         w = min(watt, tavan) if type(tavan) is int and tavan > 0 else watt
-        g_puan = gpu["puan"] * (w / gpu["watt"]) ** 0.33
+        g_puan = gpu["puan"] * (w / gpu["watt"]) ** WATT_USSU
     return {"g": g_puan, "c": cpu["puan"], "r": float(ram), "v": gpu.get("vram", 0) or 0}
 
 

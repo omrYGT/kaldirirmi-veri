@@ -47,6 +47,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(BURASI)
@@ -860,8 +861,9 @@ class EskiSurumUyumu(unittest.TestCase):
         yayin_gorunumu, p = karmasiz(yeni_oyunlar, self.parcalar)
         eski_gorunum = [{a: v for a, v in o.items() if a != "kalibrasyon"} for o in yayin_gorunumu]
         kalibrasyonlu = {o["id"] for o in self.oyunlar if "kalibrasyon" in o}
+        # 0.12.3 öncesinde laptop watt üssü 0,33'tü
         for surum, ref in ESKI_SURUMLER.items():
-            with self.subTest(surum=surum):
+            with self.subTest(surum=surum), mock.patch.object(F, "WATT_USSU", 0.33):
                 yeni_kc, karma_bilen = surum in ESKI_SURUCU, surum in KARMA_BILEN
                 gpu = {g["ad"]: g for g in (self.parcalar if karma_bilen else p)["gpu"]}
                 sonuc = dart_calistir(self.dart, self.oyunlar, self.parcalar, self.durumlar,

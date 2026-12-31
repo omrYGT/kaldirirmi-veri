@@ -34,6 +34,9 @@ AYAR_SIRA = ["dusuk", "orta", "yuksek", "ultra"]
 TAVAN_AYAR = {"dusuk": 1.10, "orta": 1.05, "yuksek": 1.0, "ultra": 0.95}
 TAVAN_SURUMU = (0, 12, 2)   # TAVAN_AYAR ve "kcAyar"ı kullanan ilk uygulama sürümü
 _US, _K_IKISI, _K_ONER, _K_MIN, _MAKS_ORAN, _BILGISIZ_GPU = 0.9, 46.0, 59.0, 31.0, 2.5, 4.0
+# Laptop kartının puanı girilen watt'ın listedeki watt'a oranının bu üssüyle değişir (uygulama 0.12.3+: wattUssu; önce 0,33).
+# Dayanak: aynı laptopta farklı güç limitiyle kontrollü testler (site/test_watt_tavani.py Us).
+WATT_USSU = 0.44
 # Tek RAM modülünde (tek kanal) dahili grafiğin ekran kartı tarafındaki FPS çarpanı (uygulama: tekKanalCarpanlari,
 # lib/motor/modeller.dart; tabloda olmayan grafiklerin nedeni orada). Dayanak (12.2026), tek / çift modül FPS'i:
 #   A 0,80: 8 test, ortanca 0,86, aralık 0,68-0,94
@@ -73,12 +76,12 @@ def watt_siniri(gpu, watt):
 
 
 def pc_olustur(gpu, cpu, ram=16, watt=None, tek_modul=False):
-    """gpu/cpu: parcalar.json kayıtları. Laptop kartında watt verilirse puan (watt/kart watt)^0.33 ile ölçeklenir; kartta
+    """gpu/cpu: parcalar.json kayıtları. Laptop kartında watt verilirse puan (watt/kart watt)^WATT_USSU ile ölçeklenir; kartta
     "wattTavan" varsa üstü sayılmaz (uygulama 0.12.2+, Parca.wattTavan). tek_modul: tek RAM modülü biliniyor (uygulama
     0.12.3+, Pc.kanalCarpani); yalnız TEK_KANAL'daki dahili grafikte FPS'i değiştirir. nesil ve komut yalnız acilmaz() için."""
     puan = gpu["puan"]
     if gpu.get("laptop") and watt and gpu.get("watt"):
-        puan = puan * (watt_siniri(gpu, watt) / gpu["watt"]) ** 0.33
+        puan = puan * (watt_siniri(gpu, watt) / gpu["watt"]) ** WATT_USSU
     fk = gpu.get("fk")   # kart düzeltmesi (uygulama Parca.fk): 0,7-1,4 arası sayı, yoksa ya da bozuksa 1; puana girmez
     return {"gpu": puan, "cpu": cpu["puan"], "ram": float(ram), "vram": float(gpu.get("vram") or 0),
             "fk": float(fk) if _sayi(fk) and 0.7 <= fk <= 1.4 else 1.0,

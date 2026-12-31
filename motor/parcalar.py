@@ -122,12 +122,14 @@ LAPTOP_TIPIK_WATT = {"RTX 3050 LAPTOP": 75, "RTX 3050 TI LAPTOP": 75, "RTX 3060 
                      "RTX 4050 LAPTOP": 100, "RTX 4060 LAPTOP": 115, "RTX 4070 LAPTOP": 115, "RTX 2060 LAPTOP": 90,
                      "GTX 1650 LAPTOP": 50, "GTX 1660 TI LAPTOP": 80}
 
+WATT_USSU = 0.44   # performans watt ile doğrusal değil (site/fps_motoru.py ve uygulamayla aynı)
+
 
 def laptop_gpu_puani(ad, watt=None):
     puan = GPU[ad][0]
     tipik = LAPTOP_TIPIK_WATT.get(ad)
-    if watt and tipik:  # performans watt ile doğrusal değil; ~0.33 üssüyle ölçekle (Dart ile aynı)
-        puan *= (watt / tipik) ** 0.33
+    if watt and tipik:
+        puan *= (watt / tipik) ** WATT_USSU
     return round(puan)
 
 

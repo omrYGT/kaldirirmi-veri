@@ -1,15 +1,18 @@
 """
 Laptop watt üst sınırı (uygulama 0.12.2+): parcalar.json'da isteğe bağlı "wattTavan". Girilen watt bunun üstündeyse hesapta
-sınır kullanılır; altında ve alanı olmayan kartta eski formül (watt / kart watt)^0,33 aynen kalır.
+sınır kullanılır; altında ve alanı olmayan kartta puan (watt / kart watt)^WATT_USSU ile değişir (uygulama 0.12.3+: 0,44).
   1. Veri: yalnız RTX 4050 / 4060 / 4070 Laptop'ta, listedeki watt kadar.
   2. Kural: sınırın altı, eşiti, üstü; bozuk alan yok sayılır.
   3. Motorun üç kopyası (Dart, site, kalibrasyon) aynı puanı ve FPS'i verir.
-  4. Kapı: site alanı 0.12.2 iki mağazada da yayınlanınca okur.
+  4. Üs: her kopyada aynı; kontrollü testlere uyar; watt girilmeyen ve listedeki watt'taki kart hiç değişmez.
+  5. Kapı: site alanı 0.12.2 iki mağazada da yayınlanınca okur.
 Ağa çıkmaz.  Kullanım:  python site/test_watt_tavani.py
 """
 import json
 import os
+import re
 import shutil
+import statistics
 import sys
 import tempfile
 import unittest
@@ -18,6 +21,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(KOK, k) for k in ("site", "motor", "arac")]
 import fps_motoru as F  # noqa: E402
 import parca_uret  # noqa: E402
+import parcalar  # noqa: E402
 import test_fps_motoru as E  # noqa: E402
 import topluluk_kalibrasyon as TK  # noqa: E402
 import uret  # noqa: E402
@@ -32,8 +36,8 @@ def puan(gpu, watt):
     return F.pc_olustur(gpu, CPU, 16, watt)["gpu"]
 
 
-def eski_puan(gpu, watt):
-    return gpu["puan"] * (watt / gpu["watt"]) ** 0.33 if watt else gpu["puan"]
+def beklenen_puan(gpu, watt):
+    return gpu["puan"] * (watt / gpu["watt"]) ** 0.44 if watt else gpu["puan"]
 
 
 class Veri(unittest.TestCase):
@@ -61,21 +65,53 @@ class Kural(unittest.TestCase):
         for w in (100, 101, 115, 140, 300):
             self.assertEqual(puan(self.G, w), 82, w)
         for w in (None, 35, 80, 99):
-            self.assertEqual(puan(self.G, w), eski_puan(self.G, w), w)
+            self.assertEqual(puan(self.G, w), beklenen_puan(self.G, w), w)
         self.assertLess(puan(self.G, 80), 82)
 
-    def test_alani_olmayan_kart_eskisi_gibi(self):
+    def test_alani_olmayan_kartta_sinir_yok(self):
         for g in parca_uret.gpular():
             if g.get("laptop") and g.get("watt") and "wattTavan" not in g:
                 for w in (g["watt"] // 2, g["watt"], g["watt"] + 40):
-                    self.assertEqual(puan(g, w), eski_puan(g, w), (g["ad"], w))
+                    self.assertEqual(puan(g, w), beklenen_puan(g, w), (g["ad"], w))
 
     def test_bozuk_alan_yok_sayilir(self):
         for b in BOZUK:
-            self.assertEqual(puan({**self.G, "wattTavan": b}, 140), eski_puan(self.G, 140), repr(b))
+            self.assertEqual(puan({**self.G, "wattTavan": b}, 140), beklenen_puan(self.G, 140), repr(b))
 
     def test_masaustu_kartta_watt_sayilmaz(self):
         self.assertEqual(puan({**self.G, "laptop": False}, 60), 82)
+
+
+class Us(unittest.TestCase):
+    # Aynı laptop, farklı güç limiti (31.12.2026): {watt: FPS}. RTX 5070'inki göreli.
+    KONTROLLU = ({35: 43, 50: 52, 65: 58, 80: 63, 100: 65}, {35: 61, 50: 73, 65: 80, 80: 86, 100: 89},   # RTX 4050
+                 {42: 26.6, 80: 38.9, 100: 42.7},                                                         # RTX 4060
+                 {35: 53, 50: 66, 65: 73, 80: 79, 105: 91}, {80: 116, 105: 124},                          # RTX 4070
+                 {55: 86, 90: 118, 105: 127, 115: 130}, {55: 79, 90: 106, 105: 114, 115: 118},            # RTX 5070 Ti
+                 {55: 61, 90: 80, 105: 87, 115: 89}, {60: 79, 85: 90, 105: 99, 115: 100}, {85: 99, 130: 122})   # 5070, 3070
+
+    def hatalar(self, us):
+        """Her serinin en yüksek wattından hesaplanan FPS'in yüzde hatası (FPS puanın 0,9 üssüyle artar)"""
+        return [abs(s[max(s)] * (w / max(s)) ** (us * F._US) / fps - 1) * 100
+                for s in self.KONTROLLU for w, fps in s.items() if w != max(s)]
+
+    def test_her_kopyada_ayni(self):
+        self.assertEqual((F.WATT_USSU, TK.WATT_USSU, parcalar.WATT_USSU), (0.44,) * 3)
+        yol = os.path.join(E.MOTOR, "modeller.dart")
+        if not os.path.isfile(yol):
+            self.skipTest("uygulama reposu yok")
+        with open(yol, encoding="utf-8") as f:
+            self.assertEqual(re.findall(r"^const double wattUssu = ([\d.]+);", f.read(), re.M), ["0.44"])
+
+    def test_kontrollu_testlere_eskisinden_iyi_uyar(self):
+        yeni, eski = self.hatalar(F.WATT_USSU), self.hatalar(0.33)
+        self.assertLess(statistics.mean(yeni), 5)
+        self.assertLess(max(yeni), 15)
+        self.assertGreater(statistics.mean(eski), statistics.mean(yeni) + 2)
+
+    def test_watt_girilmeyen_ve_listedeki_wattaki_kart_degismez(self):
+        for g in parca_uret.gpular():
+            self.assertEqual((puan(g, None), puan(g, g.get("watt"))), (g["puan"], g["puan"]), g["ad"])
 
 
 class UcKopyaAyni(unittest.TestCase):
