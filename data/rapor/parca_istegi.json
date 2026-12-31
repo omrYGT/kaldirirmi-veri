@@ -328,11 +328,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 6700",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 6750 XT",
    "kisi": 1
   },
@@ -358,7 +353,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 298,
+ "kuyrukta": 299,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1156,6 +1151,24 @@
    "tur": "cpu",
    "ad": "Intel Core i5-1035G4",
    "puan": 51,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Celeron J4105",
+   "puan": 19,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-2310M",
+   "puan": 11,
+   "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Athlon 300U",
+   "puan": 24,
    "tarih": "2026-12-31"
   }
  ]

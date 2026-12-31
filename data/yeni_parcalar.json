@@ -164,7 +164,10 @@
   {"ad": "AMD Ryzen 7 8840HX", "marka": "AMD", "puan": 132, "laptop": true, "eslesme": ["RYZEN 7 8840HX"], "kaynak": "Parça kataloğu: Technical City 132, Notebookcheck 129, Wikipedia (hız, çekirdek, bellek) 139 (kıyas: Ryzen AI Max 390, Ryzen 9 9850HX, Ryzen AI 9 HX 375)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "AMD A10-7870K", "marka": "AMD", "puan": 17, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 18, Wikipedia (hız, çekirdek, bellek) 17 (kıyas: Athlon X4 860K, A10-7850K, A10-9700)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "Intel Core i7-4702MQ", "marka": "Intel", "puan": 35, "laptop": true, "eslesme": ["I7-4702MQ"], "kaynak": "Parça kataloğu: Technical City 35, Notebookcheck 36 (kıyas: Core i7-4700HQ, Core i7-4710HQ, Core i7-4720HQ)", "eklenme": "2026-12-31", "katalog": true},
-  {"ad": "Intel Core i5-1035G4", "marka": "Intel", "puan": 51, "laptop": true, "eslesme": ["I5-1035G4"], "kaynak": "Parça kataloğu: Technical City 55, Notebookcheck 48 (kıyas: Core i5-9300H, Core i5-9300HF, Core i5-1035G1)", "eklenme": "2026-12-31", "katalog": true}
+  {"ad": "Intel Core i5-1035G4", "marka": "Intel", "puan": 51, "laptop": true, "eslesme": ["I5-1035G4"], "kaynak": "Parça kataloğu: Technical City 55, Notebookcheck 48 (kıyas: Core i5-9300H, Core i5-9300HF, Core i5-1035G1)", "eklenme": "2026-12-31", "katalog": true},
+  {"ad": "Intel Celeron J4105", "marka": "Intel", "puan": 19, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 18, Notebookcheck 19 (kıyas: Core 2 Quad Q9550, A8-7650K, A10-9700)", "eklenme": "2026-12-31", "katalog": true},
+  {"ad": "Intel Core i3-2310M", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": ["I3-2310M"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 11 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2026-12-31", "katalog": true},
+  {"ad": "AMD Athlon 300U", "marka": "AMD", "puan": 24, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 24, Notebookcheck 27, Wikipedia (hız, çekirdek) 24 (kıyas: Athlon 200GE, Athlon 3000G, Core i7-7500U)", "eklenme": "2026-12-31", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
