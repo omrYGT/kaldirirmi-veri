@@ -1579,15 +1579,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Intel Core 2 Duo E6320 (2*1866) or equivalent"
+  },
+  {
+   "oyun": "Red Ball 4",
+   "id": 5030470,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel HD Graphics"
   }
  ],
- "okunamayan_toplam": 272,
- "guven_tutarsiz": [
-  {
-   "id": 1196590,
-   "ad": "Resident Evil Village",
-   "guven": 8,
-   "katilan": 7
-  }
- ]
+ "okunamayan_toplam": 273,
+ "guven_tutarsiz": []
 }

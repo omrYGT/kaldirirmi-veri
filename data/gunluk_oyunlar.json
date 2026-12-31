@@ -15873,5 +15873,36 @@
   "pop": 0.0,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5030470,
+  "ad": "Red Ball 4",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "6 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 207,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5030470/0b023a9823ad5680bc66dac1c77364714f378281/header.jpg?t=1796626976",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (x64)\nProcessor: 2.0 GHz dual-core\nMemory: 4 GB RAM\nGraphics: Intel HD Graphics\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (x64)",
+     "islemci": "2.0 GHz dual-core",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Intel HD Graphics",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 8.35,
+  "eklenme": "2026-12-31",
+  "kaynak": "gunluk"
  }
 ]
