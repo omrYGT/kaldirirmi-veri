@@ -311,6 +311,26 @@ class GercekVeri(unittest.TestCase):
             self.assertEqual(self.bul("gpu", metin)[0], "listede", metin)
         self.assertEqual(self.bul("gpu", "NVIDIA GeForce GT 820M laptop"), ("listede", "820M"))
 
+    def test_gt_620m_ve_eski_laptop_kartlari_listede(self):
+        """31.12.2026'da onaylandı (yalnız Wikipedia hesabı ayrışıyordu). Liste burada üretilir: yayin/ günlük işte yenilenir"""
+        with tempfile.TemporaryDirectory() as k, contextlib.redirect_stdout(io.StringIO()):
+            G.parca_uret.yaz(k, os.path.join(k, "no.json"))
+            parcalar = json.loads(icerik(os.path.join(k, "parcalar.json")).decode("utf-8"))
+        liste, e = {g["ad"]: g for g in parcalar["gpu"]}, PI.Eslestirici(parcalar, self.katalog)
+        kartlar = {"GT 620M": 2.5, "GT 525M": 2.5, "GT 540M": 2.5, "GT 630M": 2.5, "GT 635M": 3, "GT 640M": 3.5, "GT 645M": 3.5,
+                   "GT 650M": 4, "GT 720M": 2.5, "GT 730M": 3, "GT 745M": 3.5, "710M": 2.5}
+        self.assertFalse(set(kartlar) & {p["ad"] for p in self.katalog["gpu"]})
+        for ad, puan in kartlar.items():
+            with self.subTest(ad):
+                self.assertEqual([liste[ad][a] for a in ("marka", "puan", "laptop")], ["NVIDIA", puan, True])
+                self.assertEqual(parcalar["eskiAdlar"][f"NVIDIA GeForce {ad}"], ad)
+                for metin in (f"NVIDIA GeForce {ad}", ad):
+                    s, p = e.bul("gpu", PI.sade(metin, "gpu"), PI.laptop_mu(metin))
+                    self.assertEqual((s, p and p["ad"]), ("listede", ad), metin)
+                # Masaüstü kart ("GT 620") laptop kartına gitmez
+                p = e.bul("gpu", PI.sade(f"NVIDIA GeForce {ad[:-1]}", "gpu"), False)[1]
+                self.assertNotIn(p and p["ad"], kartlar)
+
     def test_yazim_hatalari(self):
         for tur, metin, model in (("gpu", "rtx 3006", "RTX 3060"), ("gpu", "rx 58o", "RX 580"),
                                   ("cpu", "ryzn 5 5600", "AMD Ryzen 5 5600")):
