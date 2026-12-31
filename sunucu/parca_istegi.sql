@@ -1,7 +1,7 @@
 -- Kaldırır Mı? - Parça isteği (ekran kartı / işlemci): "listede yok" diyen kullanıcının isteği
 -- Supabase > SQL Editor'de bir kez çalıştırılır. Tekrar çalıştırmak zararsızdır; var olan veriyi silmez.
 -- Önce kurulum.sql, guncelleme_v3_v4_ve_koruma.sql, oyun_istegi_tetik.sql ve gunluk_tetik.sql (pg_cron'u kurar)
--- çalışmış olmalı (canlıda çalıştı).
+-- çalışmış olmalı (canlıda çalıştı). guncelleme_v7_bildirim_guvenligi.sql uygulanmışsa ardından onu yeniden çalıştır.
 --
 -- Akış: uygulama parca_iste() ile public.parca_istekleri'ne satır yazar -> oyun isteğiyle AYNI 30 dakikalık sıra ve
 -- aynı Edge Function -> oyun_istegi.yml -> arac/parca_istegi.py parca_istekleri_ozeti()'ni okur, parça katalogda kesin

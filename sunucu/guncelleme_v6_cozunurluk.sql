@@ -10,7 +10,7 @@
 -- fps_bildir4 ve fps_bildir3 değişmez. fps_ozeti (1080p), kalibrasyon_ozeti ve laptop_dogrulama_ozeti zaten yalnız 1080p.
 --
 -- DİKKAT: guncelleme_v3_v4_ve_koruma.sql bundan sonra yeniden çalıştırılırsa eski özetler süzgeçsiz hâline döner;
--- ardından bu dosyayı da yeniden çalıştır.
+-- ardından bu dosyayı da yeniden çalıştır. Bu dosya yeniden çalıştırılırsa ardından guncelleme_v7_bildirim_guvenligi.sql.
 
 -- ================================================================================================
 -- 1) Tek işlem: süzgeçler, yeni özet, izinler ve kısıt birlikte devreye girer (biri olmazsa hiçbiri olmaz)

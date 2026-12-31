@@ -1,5 +1,6 @@
 -- Kaldırır Mı? - v5: laptop YouTube kanallarının topluluk doğrulaması
 -- Sıra: kurulum.sql -> guncelleme_v2_cozunurluk.sql -> guncelleme_v3_v4_ve_koruma.sql -> oyun_istegi_tetik.sql -> bu dosya
+-- guncelleme_v7_bildirim_guvenligi.sql uygulanmışsa bu dosyadan sonra onu yeniden çalıştır (süzgeç orada).
 --
 -- laptop_dogrulama_ozeti: SADECE laptop kartlarının toplu verisi. Oyun + kart + ayar için 1080p, ölçeklemesiz,
 -- DLSS 5 kapalı bildirimlerin ortanca FPS'i ve cihaz sayısı; en az p_en_az (en az 2) farklı cihaz.

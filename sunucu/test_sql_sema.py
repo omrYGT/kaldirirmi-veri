@@ -13,7 +13,8 @@ import unittest
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql",
-        "guncelleme_v5_laptop_dogrulama.sql", "guncelleme_v6_cozunurluk.sql", "gunluk_tetik.sql", "parca_istegi.sql")
+        "guncelleme_v5_laptop_dogrulama.sql", "guncelleme_v6_cozunurluk.sql", "gunluk_tetik.sql", "parca_istegi.sql",
+        "guncelleme_v7_bildirim_guvenligi.sql")
 
 
 def _yorumsuz(metin):
@@ -54,7 +55,7 @@ def benzersizler(metin, onceki):
 def cakismalar(metin):
     """[(tablo, sütun kümesi)] her insert ... on conflict (...) için"""
     sonuc = []
-    for m in re.finditer(r"insert into public\.(\w+)(?:\s+as\s+\w+)?\s*\(.*?on conflict\s*\(([^)]*)\)", metin, re.S | re.I):
+    for m in re.finditer(r"insert into public\.(\w+)(?:\s+as\s+\w+)?\s*\([^;]*?on conflict\s*\(([^)]*)\)", metin, re.I):
         sonuc.append((m.group(1), _kume(m.group(2))))
     return sonuc
 
@@ -98,8 +99,11 @@ class VerilerimiSil(unittest.TestCase):
             for m in re.finditer(r"function public\.fps_sil\(p_cihaz uuid\).*?\$\$(.*?)\$\$", metin, re.S):
                 tanimli.append(ad)
                 silinen = re.findall(r"delete from public\.(\w+) where cihaz = p_cihaz;", m.group(1))
-                self.assertEqual(sorted(silinen), ["fps_bildirimleri", "oyun_istekleri", "parca_istekleri", "tahmin_oylari"], ad)
-        self.assertEqual(tanimli, ["kurulum.sql", "guncelleme_v3_v4_ve_koruma.sql", "parca_istegi.sql"])
+                yeni = ["fps_guvenilmez"] if ad.startswith("guncelleme_v7") else []     # tabloyu v7 kurar
+                self.assertEqual(sorted(silinen),
+                                 sorted(["fps_bildirimleri", "oyun_istekleri", "parca_istekleri", "tahmin_oylari"] + yeni), ad)
+        self.assertEqual(tanimli, ["kurulum.sql", "guncelleme_v3_v4_ve_koruma.sql", "parca_istegi.sql",
+                                   "guncelleme_v7_bildirim_guvenligi.sql"])
 
 
 class Cozunurluk(unittest.TestCase):
@@ -134,6 +138,39 @@ class Cozunurluk(unittest.TestCase):
         self.assertIn("revoke execute on function public.fps_ozeti5(integer) from public;", islem.group(1))
         self.assertIn("notify pgrst, 'reload schema';", self.v6[islem.end():])
         self.assertNotRegex(self.v6.lower(), r"drop function|drop table|truncate|delete from|drop column")
+
+
+class BildirimGuvenligi(unittest.TestCase):
+    """guncelleme_v7_bildirim_guvenligi.sql'in davranışı ve saldırı denemeleri gerçek Postgres'te sınanır:
+    sunucu/bildirim_guvenligi_test.ts (deno). Burada metin kuralları."""
+    IC = ("istek_agi", "fps_gizli_ozet", "fps_degerlendir", "fps_gecerli", "fps_guvenilmez_yenile")
+    OZETLER = ("fps_ozeti", "fps_ozeti2", "fps_ozeti3", "fps_ozeti4", "fps_ozeti5", "kalibrasyon_ozeti", "laptop_dogrulama_ozeti")
+
+    def setUp(self):
+        with open(os.path.join(KLASOR, "guncelleme_v7_bildirim_guvenligi.sql"), encoding="utf-8") as f:
+            self.ham = f.read()
+        self.metin = re.sub(r"/\*.*?\*/", "", _yorumsuz(self.ham), flags=re.S)
+
+    def test_butun_ozetler_yalniz_tek_suzgecten_okur(self):
+        for ad in self.OZETLER:
+            (t,) = re.findall(rf"create or replace function public\.{ad}\(.*?\$\$(.*?)\$\$;", self.metin, re.S)
+            self.assertIn("from public.fps_gecerli(", t, ad)
+            self.assertNotIn("fps_bildirimleri", t, ad)
+
+    def test_her_fonksiyon_kilitli_ve_ic_olanlar_kapali(self):
+        adlar = re.findall(r"create or replace function public\.(\w+)\(", self.metin)
+        self.assertEqual(self.metin.count("security definer\nset search_path = ''"), len(adlar))
+        for ad in self.IC + ("fps_bildir5",):
+            self.assertRegex(self.metin, rf"revoke all on function public\.{ad}\([^)]*\) from public, anon, authenticated, service_role;")
+        self.assertEqual(re.findall(r"grant execute on function public\.(\w+)", self.metin), ["fps_bildir5"])
+        self.assertIn("revoke all on table public.fps_gizli, public.fps_guvenilmez from public, anon, authenticated, service_role;", self.metin)
+
+    def test_tek_islem_silme_yok_gizli_deger_dosyada_yok(self):
+        govde = re.search(r"^begin;(.*?)^commit;(.*)", self.metin, re.S | re.M)
+        self.assertIn("set local lock_timeout", govde.group(1))
+        self.assertEqual(govde.group(2).split(), ["notify", "pgrst,", "'reload", "schema';"])
+        self.assertNotRegex(self.metin.lower(), r"\bdrop\b|\btruncate\b|create extension")
+        self.assertNotRegex(self.ham, r"md5\(v_|[0-9a-f]{32}|returning deger|raise notice")
 
 
 class ParcaIstegi(unittest.TestCase):
