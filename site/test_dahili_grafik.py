@@ -102,7 +102,7 @@ class Veri(unittest.TestCase):
         oyunlar, _ = yeni_alanlarla()
         var = {o["ad"]: o["min"]["dahili"] for o in oyunlar if "dahili" in o["min"]}
         self.assertTrue(50 <= len(var) <= 90, len(var))      # 30.12.2026: 65
-        self.assertEqual([var.get(a) for a in ("Factorio", "Hades II", "Mount & Blade II: Bannerlord")], [4.0] * 3)
+        self.assertEqual([var.get(a) for a in ("Factorio", "Hades II", "Two Point Hospital")], [4.0] * 3)
         for o in oyunlar:
             if "dahili" in o["min"]:
                 self.assertEqual(F.kaynak(o), "gereksinim", o["ad"])
