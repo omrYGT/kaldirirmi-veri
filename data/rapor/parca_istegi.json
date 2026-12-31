@@ -228,6 +228,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GTX 660 3GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "GTX 745",
    "kisi": 1
   },
@@ -333,11 +338,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 7700 XT",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 9070",
    "kisi": 1
   },
@@ -353,7 +353,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 299,
+ "kuyrukta": 302,
  "eklenen": [
   {
    "tur": "gpu",
