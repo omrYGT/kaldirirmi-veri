@@ -25,6 +25,7 @@ import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLCUMLER = os.path.join(KOK, "data", "youtube", "olcumler.json")
+LOW_INCELEMELER = os.path.join(KOK, "data", "low_incelemeler.json")   # elle yazılır: yazılı incelemelerin %1 low oranları
 GUVEN_OLCUTLERI = os.path.join(KOK, "data", "guven_olcutleri.json")   # arac/geri_test.py olcutleri_yaz
 sys.path.insert(0, os.path.join(KOK, "site"))
 import fps_motoru as F  # noqa: E402  (uygulamadaki tahminin aynısı)
@@ -39,7 +40,7 @@ UZAK_ORAN = 1.5            # tahmine katılmayan test, yayınlanan tahminden bu 
 YUKSEK_OLCUM, YUKSEK_VIDEO, YUKSEK_HATA = 5, 3, 15.0
 VARSAYILAN_LOW = 0.75
 LOW_EN_AZ, LOW_EN_COK = 0.4, 0.95
-LOW_EN_AZ_OLCUM = 3        # oyunun kendi ortancası için gereken ölçüm sayısı
+LOW_ON_AGIRLIK = 3         # genel oranın ağırlığı: 3 gözlem (low_oranlari)
 
 
 def olcumleri_oku(yol=OLCUMLER):
@@ -218,15 +219,35 @@ def _sikistir(x):
     return round(min(LOW_EN_COK, max(LOW_EN_AZ, x)), 2)
 
 
-def low_oranlari(olcumler):
-    """({appid: oran}, genel oran). Oyunun en az 3 ölçümü varsa kendi low1/fps ortancası; genel oran bütün
-    ölçümlerin ortancası (hiç ölçüm yoksa 0.75). Hepsi 0.4–0.95 arasına sıkıştırılır.
-    Kare üretimi (FG) açık ölçümler katılmaz: low1/fps oranını bozar."""
-    oranlar = {}
+def low_incelemeler(yol=LOW_INCELEMELER):
+    """{appid: [oran, ...]}: yazılı incelemelerin %1 low / ortalama oranları, kaynak başına bir. Yalnız lowOran'a girer.
+    Dosya yoksa ya da bozuksa boş; bozuk kayıt atlanır."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            kayitlar = json.load(f)["oyunlar"]
+        sonuc = {k["appid"]: [x for x in k["oranlar"].values() if _sayi(x) and x <= 1] for k in kayitlar
+                 if isinstance(k, dict) and isinstance(k.get("appid"), int) and isinstance(k.get("oranlar"), dict)}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+    return {a: liste for a, liste in sonuc.items() if liste}
+
+
+def low_oranlari(olcumler, incelemeler=None):
+    """({appid: oran}, genel oran). Gözlem: bir videonun low1/fps ortancası (aynı videonun ölçümleri birbirine benzer, tek
+    sayılır) ya da bir yazılı inceleme (incelemeler: low_incelemeler()). Az gözlemli oyunun ortancası gürültülüdür, genel
+    orana çekilir: (n x gözlemlerin ortancası + LOW_ON_AGIRLIK x genel) / (n + LOW_ON_AGIRLIK). Gözlemi olmayan oyun
+    sözlükte yoktur (genel oran kullanılır). Genel oran bütün ölçümlerin ortancası (hiç ölçüm yoksa 0.75). Hepsi 0.4–0.95
+    arasına sıkıştırılır. Kare üretimi (FG) açık ölçümler katılmaz: low1/fps oranını bozar.
+    Videoyu dışarıda bırakan denemede (31.12.2026, 154 oyun) oyun başına ortalama hata, "en az 3 ölçüm, yoksa genel" diyen
+    eski kuralın %21,9'undan %21,3'e indi."""
+    videolar = {}
     for k in olcumler:
         if _onayli(k) and _sayi(k.get("low1")) and not k.get("fg") and not k.get("mod") and not k.get("eski_surum"):
-            oranlar.setdefault(k["oyun_id"], []).append(k["low1"] / k["fps"])
-    hepsi = [o for liste in oranlar.values() for o in liste]
+            videolar.setdefault(k["oyun_id"], {}).setdefault(k.get("video"), []).append(k["low1"] / k["fps"])
+    hepsi = [o for v in videolar.values() for liste in v.values() for o in liste]
     genel = _sikistir(statistics.median(hepsi)) if hepsi else VARSAYILAN_LOW
-    return {a: _sikistir(statistics.median(liste)) for a, liste in oranlar.items()
-            if len(liste) >= LOW_EN_AZ_OLCUM}, genel
+    gozlemler = {a: [statistics.median(liste) for liste in v.values()] for a, v in videolar.items()}
+    for a, liste in (incelemeler or {}).items():
+        gozlemler[a] = gozlemler.get(a, []) + liste
+    return {a: _sikistir((len(g) * statistics.median(g) + LOW_ON_AGIRLIK * genel) / (len(g) + LOW_ON_AGIRLIK))
+            for a, g in gozlemler.items()}, genel

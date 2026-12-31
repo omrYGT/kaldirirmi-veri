@@ -1,0 +1,144 @@
+{
+ "aciklama": "Yazılı incelemelerden %1 low / ortalama FPS oranı (Gemini Deep Research, 31.12.2026). Her kaynak, oyun başına kendi satırlarının ortancasıyla TEK gözlemdir. PurePC bilerek alınmadı: bizde çok ölçümü olan oyunlarda oranı YouTube testlerinden ortanca 0,13 yüksek (Starfield, Hogwarts Legacy, Black Myth: Wukong, AC Valhalla, Cyberpunk 2077, STALKER 2), yani başka türlü hesaplıyor. VRAM taşan satır (TechSpot, Monster Hunter Wilds) ve Destiny 2'nin 2017 betası da alınmadı.",
+ "oyunlar": [
+  {
+   "appid": 3764200,
+   "ad": "Resident Evil Requiem",
+   "oranlar": {
+    "ComputerBase": 0.858
+   }
+  },
+  {
+   "appid": 3606480,
+   "ad": "Call of Duty: Black Ops 7",
+   "oranlar": {
+    "Notebookcheck": 0.756,
+    "ComputerBase": 0.751,
+    "Migovi": 0.75
+   }
+  },
+  {
+   "appid": 3159330,
+   "ad": "Assassin's Creed Shadows",
+   "oranlar": {
+    "Notebookcheck": 0.853
+   }
+  },
+  {
+   "appid": 2246340,
+   "ad": "Monster Hunter Wilds",
+   "oranlar": {
+    "ComputerBase": 0.798
+   }
+  },
+  {
+   "appid": 1643320,
+   "ad": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+   "oranlar": {
+    "ComputerBase": 0.798
+   }
+  },
+  {
+   "appid": 1449110,
+   "ad": "The Outer Worlds 2",
+   "oranlar": {
+    "ComputerBase": 0.738,
+    "Notebookcheck": 0.875
+   }
+  },
+  {
+   "appid": 949230,
+   "ad": "Cities: Skylines II",
+   "oranlar": {
+    "ComputerBase": 0.73
+   }
+  },
+  {
+   "appid": 2183900,
+   "ad": "Warhammer 40,000: Space Marine 2",
+   "oranlar": {
+    "Notebookcheck": 0.862,
+    "ComputerBase": 0.912
+   }
+  },
+  {
+   "appid": 2050650,
+   "ad": "Resident Evil 4",
+   "oranlar": {
+    "ComputerBase": 0.858
+   }
+  },
+  {
+   "appid": 3059520,
+   "ad": "F1 25",
+   "oranlar": {
+    "ComputerBase": 0.895,
+    "Notebookcheck": 0.699
+   }
+  },
+  {
+   "appid": 534380,
+   "ad": "Dying Light 2 Stay Human: Reloaded Edition",
+   "oranlar": {
+    "Notebookcheck": 0.913
+   }
+  },
+  {
+   "appid": 1240440,
+   "ad": "Halo Infinite",
+   "oranlar": {
+    "Notebookcheck": 0.859,
+    "ComputerBase": 0.794
+   }
+  },
+  {
+   "appid": 594650,
+   "ad": "Hunt: Showdown 1896",
+   "oranlar": {
+    "ComputerBase": 0.912
+   }
+  },
+  {
+   "appid": 1144200,
+   "ad": "Ready or Not",
+   "oranlar": {
+    "Notebookcheck": 0.693
+   }
+  },
+  {
+   "appid": 1326470,
+   "ad": "Sons Of The Forest",
+   "oranlar": {
+    "Notebookcheck": 0.815
+   }
+  },
+  {
+   "appid": 1361210,
+   "ad": "Warhammer 40,000: Darktide",
+   "oranlar": {
+    "ComputerBase": 0.741
+   }
+  },
+  {
+   "appid": -7,
+   "ad": "World of Warcraft",
+   "oranlar": {
+    "ComputerBase": 0.88
+   }
+  },
+  {
+   "appid": 526870,
+   "ad": "Satisfactory",
+   "oranlar": {
+    "ComputerBase": 0.771
+   }
+  },
+  {
+   "appid": 2124490,
+   "ad": "SILENT HILL 2",
+   "oranlar": {
+    "ComputerBase": 0.661
+   }
+  }
+ ]
+}

@@ -671,16 +671,36 @@ class AralikVeLow(unittest.TestCase):
     def test_olcutler_dosyasi_yoksa_bos(self):
         self.assertEqual(kanit.guven_olcutleri(os.path.join("yok", "yok.json")), {})
 
-    def test_oyunun_kendi_ortancasi_en_az_3_olcumle(self):
-        oyun, genel = kanit.low_oranlari([olcum(low1=70, bas=1), olcum(low1=80, bas=2), olcum(low1=90, bas=3),
-                                          olcum(oyun_id=200, low1=50)])
-        self.assertEqual(oyun, {100: 0.8})
-        self.assertEqual(genel, 0.75)   # 0.5, 0.7, 0.8, 0.9 -> ortanca 0.75
+    def test_low_az_gozlem_genele_yakin_cok_gozlem_kendine(self):
+        """oran = (n x gözlemlerin ortancası + 3 x genel) / (n + 3); video = tek gözlem, 0 gözlemde kayıt yok"""
+        genelci = [olcum(oyun_id=200, video=f"g{i}", low1=75, fps=100) for i in range(99)]
+        for n, bekle in ((0, None), (1, 0.69), (3, 0.62), (12, 0.55)):
+            oyun, genel = kanit.low_oranlari(genelci + [olcum(video=f"v{i}", low1=50, fps=100) for i in range(n)])
+            self.assertEqual((oyun.get(100), genel), (bekle, 0.75), n)      # 0,6875 / 0,625 / 0,55
 
-    def test_3ten_az_olcumde_genel_ortanca(self):
-        oyun, genel = kanit.low_oranlari([olcum(low1=60), olcum(low1=70, bas=2), olcum(oyun_id=5, low1=90)])
-        self.assertNotIn(100, oyun)
-        self.assertEqual(genel, 0.7)
+    def test_low_ayni_videonun_olcumleri_tek_gozlem(self):
+        genelci = [olcum(oyun_id=200, video=f"g{i}", low1=75, fps=100) for i in range(99)]
+        bes = [olcum(bas=i, low1=x, fps=100) for i, x in enumerate((50, 50, 50, 90, 90))]
+        self.assertEqual(kanit.low_oranlari(genelci + bes)[0][100], kanit.low_oranlari(genelci + bes[:1])[0][100])
+        # Başka video ikinci gözlemdir: (2 x 0,60 + 3 x 0,75) / 5
+        self.assertEqual(kanit.low_oranlari(genelci + bes + [olcum(video="b", low1=70, fps=100)])[0][100], 0.69)
+
+    def test_low_yazili_inceleme_tek_gozlem(self):
+        genelci = [olcum(oyun_id=200, video=f"g{i}", low1=75, fps=100) for i in range(99)]
+        oyun, genel = kanit.low_oranlari(genelci + [olcum(low1=50, fps=100)], {100: [0.7], 300: [0.9, 0.8]})
+        self.assertEqual((oyun[100], oyun[300], genel), (0.69, 0.79, 0.75))      # (2x0,60+2,25)/5, (2x0,85+2,25)/5
+
+    def test_low_incelemeler_dosyasi(self):
+        with tempfile.TemporaryDirectory() as d:
+            yol = os.path.join(d, "x.json")
+            self.assertEqual(kanit.low_incelemeler(yol), {})
+            for bozuk in ("{", "[]", "null", '{"oyunlar": 5}', '{"oyunlar": [5, {"appid": 1}, {"appid": "2", "oranlar": {"A": 0.8}},'
+                          ' {"appid": 3, "oranlar": {"A": "0.8", "B": true, "C": 0, "D": 1.7}}]}'):
+                with open(yol, "w", encoding="utf-8") as f:
+                    f.write(bozuk)
+                self.assertEqual(kanit.low_incelemeler(yol), {}, bozuk)
+        gercek = kanit.low_incelemeler()
+        self.assertEqual((len(gercek), sorted(gercek[3606480])), (19, [0.75, 0.751, 0.756]))
 
     def test_hic_olcum_yoksa_075(self):
         self.assertEqual(kanit.low_oranlari([]), ({}, 0.75))
@@ -1088,6 +1108,18 @@ class YayinDosyalari(unittest.TestCase):
             self.assertEqual(set(g), {"id", "ad", "video", "bas", "gpu", "ayar", "fps", "tahmin"})
             self.assertGreater(max(g["fps"] / g["tahmin"], g["tahmin"] / g["fps"]), 1.5)
             self.assertNotIn((g["id"], g["video"], g["bas"], g["gpu"], g["ayar"]), gorunen)
+
+    def test_yazili_incelemeler_yalniz_low_oranini_degistirir(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(kanit, "low_incelemeler", dict), \
+                contextlib.redirect_stdout(io.StringIO()):
+            shutil.copytree(self.gecici.name, d, dirs_exist_ok=True)
+            uygulama_verisi.main(d)
+            dosyasiz = {o["id"]: o for o in oku(os.path.join(d, "oyunlar.json"))}
+        degisen = {o["id"] for o in self.oyunlar if o != dosyasiz[o["id"]]}
+        self.assertTrue(degisen)
+        self.assertLessEqual(degisen, set(kanit.low_incelemeler()))
+        for o in self.oyunlar:
+            self.assertEqual({**o, "lowOran": 0}, {**dosyasiz[o["id"]], "lowOran": 0}, o["ad"])
 
     def test_ust_duzey_kanit_eski_surum_kurali(self):
         """kc'yi, "kalibrasyon"u ve "dis"i bilmeyen sürümler (0.10.3 ve öncesi) üst düzey "kanit"i notsuz gösterir:
@@ -1627,7 +1659,7 @@ class ParcaVeGereksinimDuzeltmeleri(unittest.TestCase):
         self.assertEqual(kanit.kanitlar(kayitlar)[100][0]["gpu"], "RTX 4060")
         oyun, _ = kanit.low_oranlari([olcum(bas=10, tur="cpu", low1=50, fps=100),
                                       olcum(bas=20, low1=80, fps=100)])
-        self.assertEqual(oyun, {})
+        self.assertEqual(oyun, {100: 0.8})      # yalnız ikinci ölçüm: 0,65 olsaydı işlemci ölçümü sayılmış olurdu
 
 
 class Gt210(unittest.TestCase):

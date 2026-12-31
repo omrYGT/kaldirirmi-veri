@@ -56,6 +56,7 @@ Sonuçlar her çalıştırmanın Actions özetinde, **Öncelik** başlığının
 | `data/youtube/genis_arama.json` | Geniş aramanın durumu ("Ölçümsüz oyunları bütün YouTube'da aramak"); YouTube işi yazar |
 | `data/youtube/celiskiler.json` | Tahminle 1,8 kattan fazla çelişen testler (`arac/celiski.py`). Günlük iş yazar; bu testler doğrulanana kadar hesaba girmez, YouTube işi onları güçlü modelle yeniden okur |
 | `data/gereksinim_duzeltme.json` | Gereksinimi yanıltıcı oyunların ekran kartı çarpanı ve işlemci tavanı düzeltmesi; günlük iş değiştirmez |
+| `data/low_incelemeler.json` | Yazılı incelemelerin %1 low / ortalama FPS oranları; yalnız `lowOran`'a girer, günlük iş değiştirmez |
 | `data/rapor/eksik_parcalar.json` | Günlük işin raporu: tanınmayan parçalar ve okunamayan gereksinimler |
 | `arac/gunluk.py` | Günlük iş |
 | `arac/oyun_istegi.py`, `arac/parca_istegi.py` | Uygulamadan gelen oyun ve parça istekleri |

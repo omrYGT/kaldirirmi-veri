@@ -485,7 +485,7 @@ def main(cikti=None):
     carpanlar = topluluk_kalibrasyon.gereksinim_duzeltmeleri()
     # 0.10.0+: YouTube ölçümlerinden kanıt listesi ve %1 low oranı, Steam inceleme oranı ve oyun modları
     yt_olcumler = kanit.olcumleri_oku()
-    low_oyun, low_genel = kanit.low_oranlari(yt_olcumler)
+    low_oyun, low_genel = kanit.low_oranlari(yt_olcumler, kanit.low_incelemeler())
     steam_bilgi = steam_ek.bilgiler()
     # Steam kullanıcı etiketleri (benzer oyun önerileri; motor/steam_etiket.py, data/steam_etiket.json)
     steam_etiketleri = steam_etiket.etiketler()
