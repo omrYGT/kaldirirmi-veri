@@ -168,6 +168,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-7300HQ",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-9400",
    "kisi": 1
   },
@@ -328,7 +333,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 322,
+ "kuyrukta": 324,
  "eklenen": [
   {
    "tur": "gpu",

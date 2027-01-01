@@ -194,6 +194,12 @@
   "ad": "NO LAW",
   "istendi": true
  },
+ "2215050": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "Backrooms Chained Together",
+  "istendi": true
+ },
  "2231770": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -371,6 +377,12 @@
  "3588520": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "3608830": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "Flip-Flop Fury",
   "istendi": true
  },
  "3714450": {
@@ -687,6 +699,12 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-31"
  },
+ "5243010": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "REMORFIN",
+  "istendi": true
+ },
  "5251640": {
   "neden": "gereksinim_yok",
   "tarih": "2026-12-31",
@@ -713,6 +731,12 @@
   "neden": "gereksinim_yok",
   "tarih": "2026-12-31",
   "ad": "Mini Chess"
+ },
+ "5313210": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "FragField",
+  "istendi": true
  },
  "5321100": {
   "neden": "oyun_degil",

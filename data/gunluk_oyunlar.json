@@ -18529,5 +18529,85 @@
   "pop": 0.0,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 4131730,
+  "ad": "VHOLUME",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "21 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 5832,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4131730/1b262360aa9cfa7ce376b2677b3c641556a7254f/header.jpg?t=1787478152",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: 64-bit Windows 10 Home, Pro, Enterprise, or Education, version 1903 or newer\nProcessor: Intel Core i5-4460 or AMD Ryzen 3 1200\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 960 or AMD Radeon R7 370\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10 Home, Pro, Enterprise, or Education, version 1903 or newer",
+     "islemci": "Intel Core i5-4460 or AMD Ryzen 3 1200",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 960 or AMD Radeon R7 370",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: 64-bit Windows 10 Home, Pro, Enterprise, or Education, version 1903 or newer\nProcessor: Intel Core i7-7700 or AMD Ryzen 7 1700\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 or AMD Radeon RX 580\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10 Home, Pro, Enterprise, or Education, version 1903 or newer",
+     "islemci": "Intel Core i7-7700 or AMD Ryzen 7 1700",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 12.696,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4428790,
+  "ad": "Rest Area Simulator: Prologue",
+  "ucretsiz": true,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "17 Mar, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4428790/66967b101ae6c30eee025842d6cd033d6b270f05/header.jpg?t=1795474668",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 - 64 Bit\nProcessor: 2.5 Ghz Dual Core CPU\nMemory: 4 GB RAM\nGraphics: NVIDIA® GeForce® GTX 1060 6GB / AMD RX 580 8GB\nDirectX: Version 12\nStorage: 3 GB available space\nAdditional Notes: Minimum system requirements target 60 fps at low graphics settings and 1920x1080 screen resolution. For co-op gameplay, a stable internet connection with at least 1 Mbps download and 0.5 Mbps upload speed is required.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 - 64 Bit",
+     "islemci": "2.5 Ghz Dual Core CPU",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 1060 6GB / AMD RX 580 8GB",
+     "directx": "Version 12",
+     "depolama": "3 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 - 64 Bit\nProcessor: 2.5 Ghz Quad Core CPU or faster\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 1070-8GB / AMD RX 6700 12GB\nDirectX: Version 12\nStorage: 3 GB available space\nAdditional Notes: Recommended system requirements target 60 fps at epic graphics settings and 1920x1080 screen resolution. For co-op gameplay, a stable internet connection with at least 2 Mbps download and 1 Mbps upload speed is recommended.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 - 64 Bit",
+     "islemci": "2.5 Ghz Quad Core CPU or faster",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 1070-8GB / AMD RX 6700 12GB",
+     "directx": "Version 12",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
