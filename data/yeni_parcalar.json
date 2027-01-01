@@ -187,7 +187,9 @@
   {"ad": "AMD Ryzen 5 9500F", "marka": "AMD", "puan": 140, "laptop": false, "eslesme": ["RYZEN 5 9500F"], "kaynak": "Parça kataloğu: Technical City 140, Wikipedia (hız, çekirdek, bellek) 141 (kıyas: Ryzen 5 7400F, Ryzen 5 9600X, Ryzen 5 7600)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "Intel Core i7-3667U", "marka": "Intel", "puan": 24, "laptop": true, "eslesme": ["I7-3667U"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 23 (kıyas: Core i3-3240, Core i3-3220, Core i5-6200U)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "Intel Core 2 Quad Q8300", "marka": "Intel", "puan": 15, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 16, Wikipedia (hız, çekirdek, bellek) 14 (kıyas: Core i5-750, Core i3-2120, Core i3-2100)", "eklenme": "2027-01-01", "katalog": true},
-  {"ad": "AMD A10-5800B", "marka": "AMD", "puan": 20, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 20, Wikipedia (hız, çekirdek, bellek) 20 (kıyas: FX-4300, FX-4350, A8-7600)", "eklenme": "2027-01-01", "katalog": true}
+  {"ad": "AMD A10-5800B", "marka": "AMD", "puan": 20, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 20, Wikipedia (hız, çekirdek, bellek) 20 (kıyas: FX-4300, FX-4350, A8-7600)", "eklenme": "2027-01-01", "katalog": true},
+  {"ad": "AMD Athlon II X3 440", "marka": "AMD", "puan": 11, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 11, Wikipedia (hız, çekirdek, bellek) 11 (kıyas: Athlon II X4 640, A6-7400K, Core i3-2100)", "eklenme": "2027-01-01", "katalog": true},
+  {"ad": "Intel Core i3-3227U", "marka": "Intel", "puan": 13, "laptop": true, "eslesme": ["I3-3227U"], "kaynak": "Parça kataloğu: Technical City 13, Notebookcheck 13 (kıyas: Core i5-3337U, Core i3-5005U, Core i3-2100)", "eklenme": "2027-01-01", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

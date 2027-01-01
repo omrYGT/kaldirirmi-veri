@@ -17671,5 +17671,158 @@
   "pop": 10.947,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1136160,
+  "ad": "Internet Cafe Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "25 Oct, 2019",
+  "yakinda": false,
+  "inceleme": 8864,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1136160/header.jpg?t=1794413256",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 2 GHz Dual Core CPU\nMemory: 2 GB RAM\nGraphics: Intel HD Graphics 4000 or better\nStorage: 4500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "2 GHz Dual Core CPU",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Intel HD Graphics 4000 or better",
+     "depolama": "4500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: 2.5 GHz Dual Core CPU\nMemory: 4 GB RAM\nGraphics: Geforce GTX 970/Radeon RX470 or better\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "2.5 GHz Dual Core CPU",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Geforce GTX 970/Radeon RX470 or better",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 13.241,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3589030,
+  "ad": "StandOff",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "Strategy",
+   "Early Access"
+  ],
+  "cikis_tarihi": "4 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3589030/8efb2a6863002146a15552eda5533e3f16c4d748/header.jpg?t=1793839220",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 11\nProcessor: Core i5‑8400 (Coffee Lake, 2017)\nMemory: 4 MB RAM\nGraphics:  NVIDIA GeForce GTX 1060 6 GB\nStorage: 16 MB available space\nSound Card: Any integrated audio (e.g. Realtek ALC887 or better)\nVR Support: N/A",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Core i5‑8400 (Coffee Lake, 2017)",
+     "ram": "4 MB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 6 GB",
+     "depolama": "16 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nMemory: 4 MB RAM\nStorage: 16 MB available space",
+    "alanlar": {
+     "ram": "4 MB RAM",
+     "depolama": "16 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3620720,
+  "ad": "Buckle Up!",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual"
+  ],
+  "cikis_tarihi": "30 Mar, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3620720/e463912783b118a7071ea86f8918fdd94fea7c4b/header.jpg?t=1794406496",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 or later\nProcessor: 2.0 GHz\nMemory: 8 GB RAM\nGraphics: OpenGL 2.0 support, 256 MB VRAM\nNetwork: Broadband Internet connection\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or later",
+     "islemci": "2.0 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "OpenGL 2.0 support, 256 MB VRAM",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4126040,
+  "ad": "Aniimo",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "RPG",
+   "Simulation",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "15 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/f2b4f7746305a58ed8025206aea05f4ab61aad97/header.jpg?t=1796994190",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows10\nProcessor: Intel Core i7-4770 / AMD Ryzen 7 2700\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 970 / AMD Radeon RX 5600\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows10",
+     "islemci": "Intel Core i7-4770 / AMD Ryzen 7 2700",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 970 / AMD Radeon RX 5600",
+     "directx": "Version 11",
+     "depolama": "40 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows10 or above\nProcessor: Intel Core i7-10700 / AMD Ryzen 5 5600 or better\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 3060 / AMD Radeon RX 6700 or better\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows10 or above",
+     "islemci": "Intel Core i7-10700 / AMD Ryzen 5 5600 or better",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 / AMD Radeon RX 6700 or better",
+     "directx": "Version 11",
+     "depolama": "40 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

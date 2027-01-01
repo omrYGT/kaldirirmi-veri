@@ -1065,6 +1065,8 @@
   "Intel Core i7-3667U": 650,
   "Intel Core 2 Quad Q8300": 651,
   "AMD Ryzen 5 9500F": 652,
-  "AMD A10-5800B": 653
+  "AMD A10-5800B": 653,
+  "Intel Core i3-3227U": 654,
+  "AMD Athlon II X3 440": 655
  }
 }

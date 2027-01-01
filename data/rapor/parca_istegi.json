@@ -8,12 +8,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "GT 730 4GB",
-   "kisi": 6
+   "ad": "GT 740",
+   "kisi": 7
   },
   {
    "tur": "gpu",
-   "ad": "GT 740",
+   "ad": "GT 730 4GB",
    "kisi": 6
   },
   {
@@ -34,7 +34,7 @@
   {
    "tur": "gpu",
    "ad": "RTX 4050 Laptop",
-   "kisi": 4
+   "kisi": 5
   },
   {
    "tur": "gpu",
@@ -148,6 +148,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-12450H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-3470",
    "kisi": 1
   },
@@ -159,11 +164,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-9400",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i7-11700K",
    "kisi": 1
   },
   {
@@ -199,11 +199,6 @@
   {
    "tur": "gpu",
    "ad": "GTX 745",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "GTX 750",
    "kisi": 1
   },
   {
@@ -333,7 +328,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 319,
+ "kuyrukta": 318,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1269,6 +1264,18 @@
    "tur": "cpu",
    "ad": "AMD A10-5800B",
    "puan": 20,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Athlon II X3 440",
+   "puan": 11,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i3-3227U",
+   "puan": 13,
    "tarih": "2027-01-01"
   }
  ]
