@@ -17049,5 +17049,253 @@
   "pop": 0.0,
   "eklenme": "2026-12-31",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3064370,
+  "ad": "Dark Hours: Prologue",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "18 Jul, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3064370/bb714006813574d21467e5d32950c3b3d084fb58/header.jpg?t=1796210323",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64Bit\nProcessor: Intel Core i5-4590 / AMD Ryzen 5 2600\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 970 / AMD Radeon R9 390\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64Bit",
+     "islemci": "Intel Core i5-4590 / AMD Ryzen 5 2600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 970 / AMD Radeon R9 390",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64Bit\nProcessor: Intel Core i5-4590 / AMD Ryzen 5 2600\nMemory: 16 GB RAM\nGraphics: NVIDIA RTX 2060 / AMD Radeon RX 5700\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64Bit",
+     "islemci": "Intel Core i5-4590 / AMD Ryzen 5 2600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA RTX 2060 / AMD Radeon RX 5700",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2796010,
+  "ad": "Party Club",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "17 Mar, 2025",
+  "yakinda": false,
+  "inceleme": 202,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2796010/c6d312b211ffbc2fb5e104073915d611180aef8a/header.jpg?t=1787646860",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i3 or equivalent\nMemory: 4 GB RAM\nGraphics: GeForce GT 730 / AMD Radeon R7 240 / Intel HD Graphics 4400 or above\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 6 GB available space\nAdditional Notes: Gamepads Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i3 or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GT 730 / AMD Radeon R7 240 / Intel HD Graphics 4400 or above",
+     "directx": "Version 11",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5 or equivalent\nMemory: 8 GB RAM\nGraphics: GeForce GTX 750 Ti / AMD Radeon RX 460 / Intel Iris Xe Graphics or above\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 6 GB available space\nAdditional Notes: Gamepads Recommended",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5 or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 750 Ti / AMD Radeon RX 460 / Intel Iris Xe Graphics or above",
+     "directx": "Version 11",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 8.318,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1911390,
+  "ad": "Knightfall: A Daring Journey",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Indie",
+   "Racing",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "1 Apr, 2022",
+  "yakinda": false,
+  "inceleme": 2670,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1911390/header.jpg?t=1730715407",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Win 7 64 bit\nProcessor: Intel i5 @2.5 GHz or equivalent\nMemory: 8 GB RAM\nGraphics: GTX 770 or AMD R9 280\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win 7 64 bit",
+     "islemci": "Intel i5 @2.5 GHz or equivalent",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GTX 770 or AMD R9 280",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Win 10 64 bit\nProcessor: Intel i5 @3.0 GHz or AMD Ryzen 5\nMemory: 8 GB RAM\nGraphics: GeForce GTX 1650 or AMD RX 470\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Win 10 64 bit",
+     "islemci": "Intel i5 @3.0 GHz or AMD Ryzen 5",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 1650 or AMD RX 470",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 11.678,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1625450,
+  "ad": "Muck",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Free To Play",
+   "Indie"
+  ],
+  "cikis_tarihi": "5 Jun, 2021",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1625450/header.jpg?t=1625163481",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: dual core 2.00GHz\nMemory: 2 GB RAM\nGraphics: intel hd 520\nStorage: 100 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "dual core 2.00GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "intel hd 520",
+     "depolama": "100 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: i5\nMemory: 8 GB RAM\nGraphics: GeForce GTX 660\nStorage: 100 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "i5",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 660",
+     "depolama": "100 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1239300,
+  "ad": "Gravewood High",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "3 May, 2023",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239300/header.jpg?t=1768389972",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 8.1, Windows 10 (64-bit versions)\nProcessor: 2.5 GHz CPU, 4 cores\nMemory: 4 GB RAM\nGraphics: GeForce 950\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8.1, Windows 10 (64-bit versions)",
+     "islemci": "2.5 GHz CPU, 4 cores",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce 950",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: Windows 8.1, Windows 10 (64-bit versions)\nProcessor: Intel® Core™ i5-8400\nMemory: 8 GB RAM\nGraphics: GeForce RTX 2060\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 8.1, Windows 10 (64-bit versions)",
+     "islemci": "Intel® Core™ i5-8400",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce RTX 2060",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 331370,
+  "ad": "Dauntless",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "5 Dec, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/331370/header.jpg?t=1748587583",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5\nMemory: 4 GB RAM\nGraphics: Nvidia 660Ti\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 17 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Nvidia 660Ti",
+     "directx": "Version 11",
+     "depolama": "17 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: Intel Core i7\nMemory: 16 GB RAM\nGraphics: Nvidia GTX 970\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "Intel Core i7",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Nvidia GTX 970",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
