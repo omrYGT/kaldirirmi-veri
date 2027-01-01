@@ -1682,8 +1682,24 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "700MHz (minimum, lo-res mode); 1+GHz (recommended, hi-res mode)"
+  },
+  {
+   "oyun": "Big Theft Valkeala",
+   "id": 3814250,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "nvidia 1000 series"
+  },
+  {
+   "oyun": "Big Theft Valkeala",
+   "id": 3814250,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "nvidia 2000 series"
   }
  ],
- "okunamayan_toplam": 281,
+ "okunamayan_toplam": 283,
  "guven_tutarsiz": []
 }
