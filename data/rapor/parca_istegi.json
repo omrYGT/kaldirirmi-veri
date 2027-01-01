@@ -23,17 +23,17 @@
   },
   {
    "tur": "gpu",
+   "ad": "RTX 4050 Laptop",
+   "kisi": 6
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 5090",
    "kisi": 6
   },
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 9 9950X3D",
-   "kisi": 5
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 4050 Laptop",
    "kisi": 5
   },
   {
@@ -95,11 +95,6 @@
    "tur": "gpu",
    "ad": "RX 9060 XT 16GB",
    "kisi": 2
-  },
-  {
-   "tur": "cpu",
-   "ad": "AMD Ryzen 5 5600",
-   "kisi": 1
   },
   {
    "tur": "cpu",
@@ -298,7 +293,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 327,
+ "kuyrukta": 328,
  "eklenen": [
   {
    "tur": "gpu",

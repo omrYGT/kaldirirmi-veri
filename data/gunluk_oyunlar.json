@@ -18858,5 +18858,359 @@
   "pop": 13.941,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 340,
+  "ad": "Half-Life 2: Lost Coast",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "27 Oct, 2005",
+  "yakinda": false,
+  "inceleme": 10477,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/340/header.jpg?t=1745368547",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: Pentium 4 2.4GHz or AMD 2800+ Processor, 1GB RAM, DirectX 9 level graphics card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.459,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1238060,
+  "ad": "Dead Space™ 3",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "18 Jun, 2020",
+  "yakinda": false,
+  "inceleme": 12915,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238060/header.jpg?t=1794430344",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: FOR (SP3), Vista (SP1) or WINDOWS 7\nProcessor: 2.8 GHz processor or equivalent\nMemory: 1 GB RAM\nGraphics: NVIDIA GeForce 6800 or better (7300, 7600 GS, and 8500 are below minimum system requirements), ATI X1600 Pro or better (X1300, X1300 Pro and HD2400 are below minimum system requirements), 256MB Video Card and Shader Model 3.0 required\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 10 GB available space\nAdditional Notes: Please note that attempting to play the game using video hardware that isn’t listed above may result in reduced performance, graphical issues or cause the game to not run at all.",
+    "alanlar": {
+     "isletim_sistemi": "FOR (SP3), Vista (SP1) or WINDOWS 7",
+     "islemci": "2.8 GHz processor or equivalent",
+     "ram": "1 GB RAM",
+     "ekran_karti": "NVIDIA GeForce 6800 or better (7300, 7600 GS, and 8500 are below minimum system requirements), ATI X1600 Pro or better (X1300, X1300 Pro and HD2400 are below minimum system requirements), 256MB Video Card and Shader Model 3.0 required",
+     "directx": "Version 9.0c",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.731,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1715130,
+  "ad": "Crysis Remastered",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "17 Sep, 2021",
+  "yakinda": false,
+  "inceleme": 17376,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1715130/0c28c46e93f734d31b035e13057472b51b377936/header.jpg?t=1785838535",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64 bit\nProcessor: Intel(R) Core(TM) i5-3450 / AMD Ryzen 3\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 TI /AMD Radeon 470\nNetwork: Broadband Internet connection\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64 bit",
+     "islemci": "Intel(R) Core(TM) i5-3450 / AMD Ryzen 3",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050 TI /AMD Radeon 470",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 64-Bit latest update\nProcessor: Intel(R) Core(TM) i5-7600k or higher / AMD Ryzen 5 or higher\nMemory: 12 GB RAM\nGraphics: NVIDIA GeForce GTX 1660 TI / AMD Radeon Vega 56\nNetwork: Broadband Internet connection\nStorage: 20 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-Bit latest update",
+     "islemci": "Intel(R) Core(TM) i5-7600k or higher / AMD Ryzen 5 or higher",
+     "ram": "12 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660 TI / AMD Radeon Vega 56",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 14.118,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 21980,
+  "ad": "Call of Juarez: Bound in Blood",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "2 Jul, 2009",
+  "yakinda": false,
+  "inceleme": 4509,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21980/header.jpg?t=1685519805",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS *: Windows® XP SP2 and SP3/Windows Vista® (only)\nProcessor: 3.2 GHz Intel® Pentium® 4 or 2.66 GHz Pentium D/AMD® Athlon™64 3500+\nMemory: 1024 MB RAM (2 GB recommended)\nGraphics: 256 MB DirectX 10.0/9.0-compliant video card with Shader Model 3.0 or higher (see supported list*)\nDirectX®: 9.0c/10.0 (included)\nHard Drive: 4 GB free\nSound: DirectX 9-compatible sound card\nPeripherals Supported: Windows-compliant keyboard, mouse, gamepads\nMultiplayer: Broadband connection with 128 kbps upstream or faster\n*Supported Video Cards at Time of Release\nATI RADEON X1650-1950 / HD 2400-2900 / 3650-3870 / 4650-4870 series\nNVIDIA GeForce 6800 / 7600-7950 / 8600-8800 / GTX 260-280 series\nLaptop versions of these cards may work but are NOT supported. These chipsets are the only ones that will run this game.  For the most up-to-date minimum requirement listings, please visit the FAQ for this game on our support website at: .",
+    "alanlar": {
+     "isletim_sistemi": "Windows® XP SP2 and SP3/Windows Vista® (only)",
+     "islemci": "3.2 GHz Intel® Pentium® 4 or 2.66 GHz Pentium D/AMD® Athlon™64 3500+",
+     "ram": "1024 MB RAM (2 GB recommended)",
+     "ekran_karti": "256 MB DirectX 10.0/9.0-compliant video card with Shader Model 3.0 or higher (see supported list*)",
+     "depolama": "4 GB free"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.36,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 926140,
+  "ad": "CHANGE: A Homeless Survival Experience",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Casual",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "1 May, 2020",
+  "yakinda": false,
+  "inceleme": 2656,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/926140/header.jpg?t=1752957286",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 2.3 Ghz\nMemory: 1 GB RAM\nGraphics: 256mb Graphics card\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "2.3 Ghz",
+     "ram": "1 GB RAM",
+     "ekran_karti": "256mb Graphics card",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.671,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 382560,
+  "ad": "Hot Lava",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Racing"
+  ],
+  "cikis_tarihi": "19 Sep, 2019",
+  "yakinda": false,
+  "inceleme": 5369,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/382560/header.jpg?t=1781206854",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7\nMemory: 4 GB RAM\nDirectX: Version 11\nStorage: 10 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "ram": "4 GB RAM",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nMemory: 8 GB RAM\nDirectX: Version 11\nStorage: 15 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "ram": "8 GB RAM",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   }
+  },
+  "pop": 12.588,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4453160,
+  "ad": "Thor - God of Thunder",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "18 Dec, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4453160/571059b6a49ba4086b86ce79c2fa35cdcdc5236b/header.jpg?t=1797602870",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: 10\nMemory: 4 MB RAM\nGraphics:  NVIDIA GeForce GTX 1650 SUPER/AMD Radeon RX 5500 XT\nSound Card:  Integrated or dedicated DirectX 11 compatible soundcard",
+    "alanlar": {
+     "isletim_sistemi": "10",
+     "ram": "4 MB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1650 SUPER/AMD Radeon RX 5500 XT"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: 10\nProcessor:  Intel i3-6100/AMD Ryzen 3 1200, FX4350 or greater\nMemory: 8 MB RAM\nGraphics:  NVIDIA GeForce GTX 1650 SUPER/AMD Radeon RX 5500 XT\nSound Card:  Integrated or dedicated DirectX 11 compatible soundcard",
+    "alanlar": {
+     "isletim_sistemi": "10",
+     "islemci": "Intel i3-6100/AMD Ryzen 3 1200, FX4350 or greater",
+     "ram": "8 MB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1650 SUPER/AMD Radeon RX 5500 XT"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 256330,
+  "ad": "WRC 4 FIA World Rally Championship",
+  "ucretsiz": false,
+  "turler": [
+   "Racing"
+  ],
+  "cikis_tarihi": "25 Oct, 2013",
+  "yakinda": false,
+  "inceleme": 1964,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256330/header.jpg?t=1779890016",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows®XP™ SP2, Windows®Vista™ or Windows®7\nProcessor: Intel™ 2.4 GHz or similar\nMemory: 1 GB RAM\nGraphics: NVIDIA® Geforce 8800 GT or AMD® Radeon™ HD 3870 or above (has to run Pixel Shader 3.0) with at least 512 MB video memory\nDirectX: Version 9.0c\nStorage: 4100 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows®XP™ SP2, Windows®Vista™ or Windows®7",
+     "islemci": "Intel™ 2.4 GHz or similar",
+     "ram": "1 GB RAM",
+     "ekran_karti": "NVIDIA® Geforce 8800 GT or AMD® Radeon™ HD 3870 or above (has to run Pixel Shader 3.0) with at least 512 MB video memory",
+     "directx": "Version 9.0c",
+     "depolama": "4100 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows®XP™, Windows®Vista™, Windows®7\nProcessor: Intel™ Core 2 Duo / AMD™ Athlon 64 X2 or above\nMemory: 4 GB RAM\nGraphics: NVIDIA® GeForce™ 9000 series or above, AMD® Radeon™ HD4000 or above (has to run Pixel Shader 3.0) with at least 1 GB video memory. Laptop versions of these cards are not fully supported.\nDirectX: Version 9.0c\nNetwork: Broadband Internet connection\nStorage: 4100 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows®XP™, Windows®Vista™, Windows®7",
+     "islemci": "Intel™ Core 2 Duo / AMD™ Athlon 64 X2 or above",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce™ 9000 series or above, AMD® Radeon™ HD4000 or above (has to run Pixel Shader 3.0) with at least 1 GB video memory. Laptop versions of these cards are not fully supported.",
+     "directx": "Version 9.0c",
+     "depolama": "4100 MB available space"
+    }
+   }
+  },
+  "pop": 11.278,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 354160,
+  "ad": "WRC 5 FIA World Rally Championship",
+  "ucretsiz": false,
+  "turler": [
+   "Racing"
+  ],
+  "cikis_tarihi": "8 Oct, 2015",
+  "yakinda": false,
+  "inceleme": 1585,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/354160/header.jpg?t=1750429321",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows® 7\nProcessor: Intel® Core i3 / AMD Phenom™ II X2\nMemory: 4 GB RAM\nGraphics: NVIDIA® GeForce® 9800 GTX / AMD Radeon™ HD 5750\nDirectX: Version 9.0c\nStorage: 25 GB available space\nSound Card: DirectX Compatible Soundcard",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7",
+     "islemci": "Intel® Core i3 / AMD Phenom™ II X2",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® 9800 GTX / AMD Radeon™ HD 5750",
+     "directx": "Version 9.0c",
+     "depolama": "25 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows® 7 / Windows® 8\nProcessor: Intel® Core i5 2500 / AMD FX 8150\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX780 / AMD Radeon™ R9 290\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 25 GB available space\nSound Card: DirectX Compatible Soundcard",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7 / Windows® 8",
+     "islemci": "Intel® Core i5 2500 / AMD FX 8150",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX780 / AMD Radeon™ R9 290",
+     "directx": "Version 11",
+     "depolama": "25 GB available space"
+    }
+   }
+  },
+  "pop": 10.999,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 458770,
+  "ad": "WRC 6 FIA World Rally Championship",
+  "ucretsiz": false,
+  "turler": [
+   "Racing"
+  ],
+  "cikis_tarihi": "7 Oct, 2016",
+  "yakinda": false,
+  "inceleme": 1332,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/458770/header.jpg?t=1725354005",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows® 7 64bits\nProcessor: Intel® Core i3 / AMD Phenom™ II X2\nMemory: 4 GB RAM\nGraphics: NVIDIA® GeForce® GTX 650 / AMD Radeon™ HD 7750\nDirectX: Version 11\nStorage: 20 GB available space\nSound Card: DirectX Compatible Soundcard",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7 64bits",
+     "islemci": "Intel® Core i3 / AMD Phenom™ II X2",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 650 / AMD Radeon™ HD 7750",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows® 10 64bits\nProcessor: Intel® Core i5 / AMD FX 8150\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 780 / AMD Radeon™ R9 290 2 GB\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: DirectX Compatible Soundcard",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10 64bits",
+     "islemci": "Intel® Core i5 / AMD FX 8150",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 780 / AMD Radeon™ R9 290 2 GB",
+     "directx": "Version 11",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 10.772,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
