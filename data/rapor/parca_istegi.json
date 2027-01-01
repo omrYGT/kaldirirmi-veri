@@ -98,6 +98,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 3 1200",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 5 5600G",
    "kisi": 1
   },
@@ -283,7 +288,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 331,
+ "kuyrukta": 330,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1321,6 +1326,12 @@
    "tur": "gpu",
    "ad": "UHD 605",
    "puan": 2.0,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 2 Duo E8500",
+   "puan": 11,
    "tarih": "2027-01-01"
   }
  ]
