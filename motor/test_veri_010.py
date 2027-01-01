@@ -338,9 +338,9 @@ class ElleOkumaKaniti(unittest.TestCase):
 
 
 class TavanDuzeltmesi(unittest.TestCase):
-    """27.12.2026'da düzeltilen 7 oyun (data/gereksinim_duzeltme.json): düzeltme tahmini indirir ama kimseyi haksız yere
+    """27.12.2026'da düzeltilen 7, 01.01.2027'de düzeltilen 3 oyun (data/gereksinim_duzeltme.json): düzeltme tahmini indirir ama kimseyi haksız yere
     "Kaldırmaz"a düşürmez. Bütün hat, düzeltmelerle ve onlarsız."""
-    OYUNLAR = (570, 289070, 49520, 304930, 264710, 255710, 1030300)
+    OYUNLAR = (570, 289070, 49520, 304930, 264710, 255710, 1030300, 949230, 1142710, 364360)
 
     def test_minimumu_karsilayan_hicbir_sistem_28in_altina_inmez(self):
         sys.path.insert(0, os.path.join(uygulama_verisi.KOK, "site"))
@@ -421,7 +421,10 @@ class ElleOkumaHatti(unittest.TestCase):
         self.assertTrue(carpanlar)
         olculen = set()
         for a, ek in carpanlar.items():
-            self.assertEqual(oyunlar[a]["ek"], ek, a)
+            if oyunlar[a]["ek"].get("yazili"):      # üstüne yazılı inceleme çarpanı hesaplanan (YaziliIncelemeHatti)
+                self.assertEqual((ek, oyunlar[a]["ek"]["tum"]), (topluluk_kalibrasyon.yazili_temelleri().get(a), ek["tum"]), a)
+            else:
+                self.assertEqual(oyunlar[a]["ek"], ek, a)
             if "k" in oyunlar[a] or "kc" in oyunlar[a].get("kalibrasyon", {}):   # yalnız tavana dayanan testi olan oyunda k yok
                 olculen.add(a)
             self.assertEqual("karma" in oyunlar[a], a in olculen, a)
@@ -1156,20 +1159,22 @@ class YayinDosyalari(unittest.TestCase):
         def sade(o):
             kal = {a: v for a, v in (o.get("kalibrasyon") or {}).items() if a != "kanit"}
             return {**{a: v for a, v in o.items() if a not in ("ek", "kalibrasyon")}, **({"kalibrasyon": kal} if kal else {})}
-        duzeltilen = set()
+        duzeltilen, temeller = set(), topluluk_kalibrasyon.yazili_temelleri()
         for o in self.oyunlar:
-            eski = dosyasiz[o["id"]]
+            eski, temel = dosyasiz[o["id"]], temeller.get(o["id"])
             if not (o.get("ek") or {}).get("yazili"):
                 self.assertEqual(o, eski, o["ad"])
                 continue
             duzeltilen.add(o["id"])
-            self.assertNotIn("ek", eski, o["ad"])
+            self.assertEqual(eski.get("ek"), temel, o["ad"])
+            temel = temel or {"gpu": 1.0}
             self.assertEqual(sade(o), sade(eski), o["ad"])
-            self.assertEqual((set(o["ek"]), kanit.F.kaynak(o), o["aralik"]), ({"gpu", "yazili"}, "gereksinim", 0.4), o["ad"])
-            self.assertTrue(0.4 <= o["ek"]["gpu"] <= 2.5, o["ad"])
+            self.assertEqual((o["ek"], kanit.F.kaynak(o), o["aralik"]),
+                             ({**temel, "gpu": o["ek"]["gpu"], "yazili": True}, "gereksinim", 0.4), o["ad"])
+            self.assertTrue(0.4 <= o["ek"]["gpu"] / temel["gpu"] <= 2.5, o["ad"])
             self.assertFalse({"k", "karma", "guven", "kanit"} & set(o), o["ad"])
         self.assertLessEqual(duzeltilen, set(yazili_inceleme.oku()))
-        self.assertFalse(duzeltilen & set(topluluk_kalibrasyon.gereksinim_duzeltmeleri()))
+        self.assertLessEqual(duzeltilen & set(topluluk_kalibrasyon.gereksinim_duzeltmeleri()), set(temeller))
 
     def test_ust_duzey_kanit_eski_surum_kurali(self):
         """kc'yi, "kalibrasyon"u ve "dis"i bilmeyen sürümler (0.10.3 ve öncesi) üst düzey "kanit"i notsuz gösterir:
@@ -1205,9 +1210,10 @@ class YayinDosyalari(unittest.TestCase):
         # Gereksinim çarpanı (data/gereksinim_duzeltme.json) yayına ertesi günlük işte girer
         # Kalan "ek"ler yalnız hafif_ekle'nin (HafifOyunlar) ve yazılı incelemelerin (YaziliIncelemeHatti) yazdığı
         carpanlar, yazili = topluluk_kalibrasyon.gereksinim_duzeltmeleri(), yazili_inceleme.oku()
+        temeller = topluluk_kalibrasyon.yazili_temelleri()
         for o in self.oyunlar:
             if (o.get("ek") or {}).get("yazili"):
-                self.assertIn(o["id"], set(yazili) - set(carpanlar) - temelli, o["ad"])
+                self.assertIn(o["id"], set(yazili) - (set(carpanlar) - set(temeller)) - temelli, o["ad"])
             elif o["id"] not in temelli:
                 bekle = carpanlar.get(o["id"]) or (topluluk_kalibrasyon.HAFIF_EK if hafif_mi(o) else None)
                 self.assertEqual(o.get("ek"), bekle, o["ad"])
@@ -1475,6 +1481,56 @@ class YaziliIncelemeHatti(unittest.TestCase):
         self.assertEqual(testli[0], testli[2])
         self.assertIn("k", testli[0][0])
         self.assertNotIn("ek", testli[0][0])
+
+    def test_tavan_kaydiyla_birlikte(self):
+        """Cities: Skylines II: yazılı çarpan işlemci tavanı kaydının üstüne yazılır, yayına tek "ek" çıkar. Yayında kayıt henüz
+        yokken başlayan iki gün aynı sonucu verir; ekran kartı sınırındaki tahmin en çok %3 değişir. Far Cry 4 aynen kalır."""
+        TK, F, cities = topluluk_kalibrasyon, kanit.F, 949230
+        kayitlar = TK.gereksinim_duzeltmeleri()
+        gunler = []
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            yayin = os.path.join(d, "kok", "yayin")
+            os.makedirs(yayin)
+            oyunlar = [{**o, "ek": {"gpu": 0.477, "yazili": True}} if o["id"] == cities else
+                       {a: v for a, v in o.items() if a != "ek" or o["id"] not in kayitlar}
+                       for o in oku(os.path.join(TK.KOK, "yayin", "oyunlar.json"))]
+            with open(os.path.join(yayin, "oyunlar.json"), "w", encoding="utf-8") as f:
+                json.dump(oyunlar, f)
+            shutil.copy(os.path.join(TK.KOK, "yayin", "surum.json"), yayin)
+            no = os.path.join(d, "no.json")
+            parca_uret.yaz(yayin, no_yol=no)
+            for gun in ("1", "2"):
+                g = os.path.join(d, gun)
+                os.makedirs(g)
+                with mock.patch.object(TK, "KOK", os.path.join(d, "kok")), gunluk_hat(g):
+                    parca_uret.yaz(yayin, no_yol=no)
+                    uygulama_verisi.main(yayin)
+                gunler.append([oku(os.path.join(yayin, "oyunlar.json"))] +
+                              [oku(os.path.join(g, f"hat_{a}.json")) for a in ("katsayi", "karma", "karar", "cpu")])
+            p = oku(os.path.join(yayin, "parcalar.json"))
+        self.assertEqual(gunler[0], gunler[1])
+        son = {o["id"]: o for o in gunler[1][0]}
+        o, temel = son[cities], TK.yazili_temelleri()[cities]
+        self.assertEqual((set(o["ek"]), o["ek"]["tum"], o["ek"]["yazili"]), ({"gpu", "tum", "yazili"}, 0.62, True))
+        self.assertEqual(son[298110]["ek"], kayitlar[298110])
+        # Tavan kaydı olmadan bulunacak çarpanla karşılaştırma
+        eski = {a: v for a, v in o.items() if a != "ek"}
+        with mock.patch.object(TK, "yazili_temelleri", dict):
+            yazili_inceleme.oyunlara_ekle([eski], p)
+        self.assertEqual(set(eski["ek"]), {"gpu", "yazili"})
+        kart, islemci = 0, 0
+        for g in p["gpu"]:
+            for c in p["cpu"][::10]:
+                for ayar in F.AYAR:
+                    pc = F.pc_olustur(g, c, 16)
+                    (a, _), (b, sinir) = (F._ham(x, pc, ayar, 1080)[:2] for x in (eski, o))
+                    if sinir == "cpu":
+                        islemci += b < a * 0.97
+                        self.assertLess(b, a * 1.002)        # sınırda çarpanın yuvarlama payı
+                    else:
+                        kart += 1
+                        self.assertAlmostEqual(b / a, 1, delta=0.03)
+        self.assertGreater(min(kart, islemci), 100)
 
 
 class KarmaGunluk(unittest.TestCase):

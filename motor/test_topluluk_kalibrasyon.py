@@ -16,6 +16,7 @@ import math
 import os
 import re
 import shutil
+import statistics
 import sys
 import tempfile
 import unittest
@@ -1390,6 +1391,14 @@ class GereksinimDuzeltme(unittest.TestCase):
                          [{"gpu": 2.5}, {"gpu": 2.5}, {"gpu": 2.5}, {"gpu": 0.9}, None, {"gpu": 0.35}])
         self.assertNotIn("ek", oyunlar[0], "verilen liste değişmez")
 
+    def test_yazili_pay_ayiklaninca_tavan_kaydi_kalir(self):
+        """Yazılı inceleme çarpanı gereksinim kaydının üstündeyse geriye kayıt kalır; kaydı olmayan oyunda hiçbir şey kalmaz"""
+        kayit = {"gpu": 1.6129, "tum": 0.62}
+        oyunlar = [{"id": 949230, "ek": {"gpu": 0.77, "tum": 0.62, "yazili": True}}, {"id": 949230, "ek": {"gpu": 0.477, "yazili": True}},
+                   {"id": 949230}, {"id": 5, "ek": {"gpu": 0.5, "yazili": True}}]
+        self.assertEqual([o.get("ek") for o in TK.surum_farklari(oyunlar)], [kayit, kayit, kayit, None])
+        self.assertEqual([o.get("ek") for o in TK.surum_farklari(oyunlar, [], {})], [None] * 4)
+
     def iki_gun(self, oyun, *gruplar):
         """Yayında çarpan yokken (ilk gün) ve varken (sonraki gün) calistir -> [katsayılar, kararlar] (ikisi aynı olmalı)"""
         self.enterContext(_sabit_youtube(*gruplar))
@@ -1434,7 +1443,8 @@ class GereksinimDuzeltme(unittest.TestCase):
 
     def test_dosyadaki_her_kayit_kurala_uyar(self):
         """Yükselten çarpan: en az 2 kart ve 2 videodan okunan (elle ya da onaylı otomatik), ham oranlarının geometrik ortalaması
-        2,2'den büyük oyuna. "tavan" ve düşüren çarpan: dayandığı en az iki video ve gerekçe dosyada yazılı."""
+        2,2'den büyük oyuna. "tavan" ve düşüren çarpan: dayandığı en az iki video ve gerekçe dosyada yazılı
+        (ikinci yol: test_incelemeye_dayanan_tavan)."""
         carpanlar = TK.gereksinim_duzeltmeleri()
         with open(TK.GEREKSINIM_DUZELTME, encoding="utf-8") as f:
             dosya = {int(a): v for a, v in json.load(f)["oyunlar"].items()}
@@ -1451,17 +1461,33 @@ class GereksinimDuzeltme(unittest.TestCase):
                 self.assertGreaterEqual(len({k["gpu"] for k, _ in liste}), 2, a)
                 self.assertGreaterEqual(len({k["video"] for k, _ in liste}), 2, a)
                 self.assertGreater(math.exp(sum(y for _, y in liste) / len(liste)), 2.2, a)
-            if "tavan" in v or v.get("gpu", 1) < 1:
+            if "islemciTesti" not in v and ("tavan" in v or v.get("gpu", 1) < 1):
                 self.assertGreaterEqual(len(set(v["videolar"])), 2, a)
                 self.assertTrue(all(re.fullmatch(r"[A-Za-z0-9_-]{11}", x) for x in v["videolar"]), a)
                 self.assertTrue(v["not"].strip(), a)
 
+    def test_incelemeye_dayanan_tavan(self):
+        """Videosuz "tavan": tek incelemede en az 5 işlemci (364360 elle istisna: 3), değer inceleme / tavan oranının yaklaşık
+        1,8-2 katı; "gpu" yazılmaz."""
+        with open(TK.GEREKSINIM_DUZELTME, encoding="utf-8") as f:
+            dosya = {int(a): v for a, v in json.load(f)["oyunlar"].items() if "islemciTesti" in v}
+        self.assertEqual(set(dosya), {949230, 1142710, 364360})
+        oyunlar = {o["id"]: {**o, "kalibrasyon": None} for o in _yayin_oku("oyunlar.json")}
+        cpu = {c["ad"]: c["puan"] for c in _yayin_oku("parcalar.json")["cpu"]}
+        for a, v in dosya.items():
+            t = v["islemciTesti"]
+            self.assertFalse({"gpu", "videolar"} & set(v), a)
+            self.assertTrue(t["kaynak"] and t["sahne"] and t["kart"] and v["not"].strip(), a)
+            self.assertGreaterEqual(len(t["fps"]), 3 if a == 364360 else 5, a)
+            oran = statistics.median(fps / F.islemci_tavani(oyunlar[a], {"cpu": cpu[c]}, t["ayar"]) for c, fps in t["fps"].items())
+            self.assertTrue(1.7 <= v["tavan"] / oran <= 2.05, (a, v["tavan"] / oran))
+
     def test_duzeltilen_oyunlar(self):
-        """28.12.2026: 11 oyunun değerleri (yayındaki "ek" biçiminde)"""
+        """28.12.2026: 11 oyunun, 01.01.2027: 3 strateji oyununun değerleri (yayındaki "ek" biçiminde)"""
         c = TK.gereksinim_duzeltmeleri()
         for a, gpu, tavan in ((570, 0.43, 0.6), (289070, 1, 0.5), (49520, 1, 0.5), (304930, 0.65, 0.35), (264710, 1, 0.45),
                               (255710, 1, 0.35), (1030300, 4.0, 1), (231430, 0.6, 1), (394360, 1, 0.3),
-                              (12210, 1, 0.48), (252490, 1, 0.65)):
+                              (12210, 1, 0.48), (252490, 1, 0.65), (949230, 1, 0.62), (1142710, 1, 0.62), (364360, 1, 0.7)):
             self.assertAlmostEqual(c[a]["gpu"] * c[a].get("tum", 1), gpu, places=3, msg=a)
             self.assertEqual(c[a].get("tum", 1), tavan, a)
 

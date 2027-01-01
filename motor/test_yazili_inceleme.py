@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import yazili_inceleme as Y  # noqa: E402
@@ -152,6 +153,32 @@ class Carpan(unittest.TestCase):
         self.assertEqual(self.ekle(self.olculen(0.5), self.olculen(0.5, "G2"), haric={1}), (self.oyun(), []))
         # Yalnız tahmine katılmayan test listesi olan oyun ölçümsüzdür
         self.assertEqual(len(self.ekle(self.olculen(0.5), self.olculen(0.5, "G2"), oyun=self.oyun(kalibrasyon={"kanit": []}))[1]), 1)
+
+    def test_gereksinim_kaydinin_ustune_hesaplanir(self):
+        """"ek" yalnız yazili_temelleri'ndeki kayıtla aynıysa engel değil: çarpan onun üstüne yazılır, işlemci tavanı durur"""
+        temel = {"gpu": 2.0, "tum": 0.5}
+        o = self.oyun(ek=dict(temel), oner={"gpu": 50, "cpu": 20})               # tavan 500, düzeltilmiş 250
+        satirlar = [self.olculen(0.5, oyun=o), self.olculen(0.5, "G2", oyun=self.oyun())]
+        with mock.patch.object(Y.topluluk_kalibrasyon, "yazili_temelleri", lambda: {1: temel}):
+            yeni, [(_, f, c)] = self.ekle(*satirlar, oyun=dict(o))
+            self.yakin(f, 0.5)
+            self.assertEqual(yeni["ek"], {"gpu": round(2.0 * c, 3), "tum": 0.5, "yazili": True})
+            self.assertEqual(temel, {"gpu": 2.0, "tum": 0.5}, "kayıt değişmez")
+            # Başka "ek" (elle yazılan, kaydı değişmiş ya da daha önce çarpılmış) yine engel
+            for ek in ({"gpu": 2.0}, {"gpu": 1.0, "tum": 0.5}, yeni["ek"]):
+                self.assertFalse(Y.uygun(self.oyun(ek=ek)), ek)
+            # Çarpan 1'e çok yakınsa kayıt olduğu gibi kalır; gerçek testi olan oyuna yine dokunulmaz
+            self.assertEqual(self.ekle(self.olculen(1.0, oyun=o), self.olculen(1.0, "G2", oyun=o), oyun=dict(o))[0], o)
+            self.assertFalse(Y.uygun({**o, "k": 1.0}))
+        self.assertFalse(Y.uygun(o))
+
+    def test_gercek_kayitlar(self):
+        """Yalnız Cities: Skylines II kaydında "yazili" yazar; kaydı aynı dosyadan gelen Far Cry 4'e dokunulmaz"""
+        TK = Y.topluluk_kalibrasyon
+        kayitlar = TK.gereksinim_duzeltmeleri()
+        self.assertEqual(TK.yazili_temelleri(), {949230: {"gpu": 1.6129, "tum": 0.62}})
+        self.assertEqual({a for a in Y.oku() if a in kayitlar and Y.uygun({"id": a, "ek": kayitlar[a]})}, {949230})
+        self.assertIn(298110, set(Y.oku()) & set(kayitlar))
 
     def test_rozet_guven_ve_aralik_degismez(self):
         o, _ = self.ekle(self.olculen(0.5), self.olculen(0.5, "G2"))

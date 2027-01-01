@@ -993,6 +993,17 @@ def gereksinim_duzeltmeleri(yol=GEREKSINIM_DUZELTME):
     return sonuc
 
 
+def yazili_temelleri(yol=GEREKSINIM_DUZELTME):
+    """gereksinim_duzeltmeleri'nden yalnız kaydında "yazili": true olanlar: yazılı inceleme çarpanı (motor/yazili_inceleme.py)
+    bu "ek"in üstüne hesaplanır. Öteki kayıtlar (ör. Far Cry 4) o çarpanı hiç almaz."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            secili = {int(a) for a, v in json.load(f)["oyunlar"].items() if v.get("yazili") is True}
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {a: ek for a, ek in gereksinim_duzeltmeleri(yol).items() if a in secili}
+
+
 def surum_farklari(oyunlar, elle_oyunlar=None, carpanlar=None):
     """Sürüm satırlarında ve ana oyunlarında yayındaki "ek" yerine elle yazılan fark (ana oyunda başlangıç çarpanı:
     Minecraft gpu 4,0).
@@ -1001,7 +1012,8 @@ def surum_farklari(oyunlar, elle_oyunlar=None, carpanlar=None):
     Yayındaki "ek" ana oyunun k / kc'sini de içerir (temel_eki); hesap her gün yalnız farktan başlar, yoksa ana oyunun
     katsayısı üst üste binerdi. Hafif oyunun kendiliğinden yazılan "ek"i (HAFIF_EK) çıkarılır: ölçüm gelince yayından
     kalkar, k onun üstüne öğrenilirse tahmin 1,6 kat düşük kalırdı. Yazılı inceleme çarpanı ("yazili" işaretli "ek",
-    motor/yazili_inceleme.py) aynı nedenle çıkarılır. Verilen liste değişmez."""
+    motor/yazili_inceleme.py) aynı nedenle çıkarılır; gereksinim kaydının üstüne hesaplanmışsa geriye o kayıt kalır.
+    Verilen liste değişmez."""
     if elle_oyunlar is None:
         elle_oyunlar = _elle_oyunlar()
     aile = {i for e in elle_oyunlar if e.get("temel") is not None for i in (e["appid"], e["temel"])}

@@ -30,7 +30,7 @@ def hatalar(o, olcumler, fk):
 def carpanli(o, olcumler, agirlik=None):
     """Oyunun bu ölçümlerle yayına yazılacak hali"""
     c = Y.carpan(o, olcumler, agirlik)
-    ek = Y.ek_alani(c[1]) if c else None
+    ek = Y.ek_alani(c[1], o.get("ek")) if c else None
     return {**o, "ek": ek} if ek else o
 
 
@@ -61,7 +61,7 @@ def main():
     oyunlar, atlanan = [], []
     for a, liste in satirlar.items():
         o, olcumler = tum.get(a), Y.olcumlere_cevir(liste, parcalar)
-        neden = ("listede yok" if not o else "kendi testi var" if Y.F.kaynak(o) != "gereksinim" else "elle \"ek\"i var" if o.get("ek")
+        neden = ("listede yok" if not o else "kendi testi var" if Y.F.kaynak(o) != "gereksinim" else "elle \"ek\"i var" if not Y.uygun(o)
                  else "tek kart" if len({x["kart"] for x in olcumler}) < Y.EN_AZ_KART else
                  "çarpan bulunamadı" if not Y.carpan(o, olcumler) else None)
         if neden:

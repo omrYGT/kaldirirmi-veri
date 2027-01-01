@@ -7,7 +7,9 @@ ortalama hata %34, Alien: Isolation, Cities: Skylines II, DiRT Rally ve Ryse'da 
 
 Kural
   * Yalnız kalibrasyonu (k, kc, karma) ve elle yazılmış "ek"i olmayan oyuna. Her üretimde yeniden hesaplanır: oyun gerçek test
-    kazanınca çarpan kendiliğinden kalkar.
+    kazanınca çarpan kendiliğinden kalkar. Tek istisna: data/gereksinim_duzeltme.json kaydında "yazili": true olan oyun
+    (Cities: Skylines II). Çarpan o kaydın "ek"inin ÜSTÜNE hesaplanır (işlemci tavanı düzeltilmiş tahminle) ve yayına tek
+    "ek" çıkar: {"gpu": kaydınki x çarpan, "tum": kaydınki, "yazili": true}. Çarpan kalkınca kaydın "ek"i durur.
   * En az EN_AZ_KART farklı (listede tanınan) kart gerekir.
   * Her satırda ln(tahmin / gerçek); kaynak içinde ortanca, sonra kaynakların ortalaması. f, bu ortalamayı sıfırlayan
     çarpandır ve motorun kendisiyle aranır (işlemci tavanı, VRAM, FPS kilidi ve 30 FPS tabanı hesapta). Ortalama hiçbir f ile
@@ -34,6 +36,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSYA = os.path.join(KOK, "data", "yazili_incelemeler.json")
 sys.path.insert(0, os.path.join(KOK, "site"))
 import fps_motoru as F  # noqa: E402  (uygulamadaki tahminin aynısı)
+import topluluk_kalibrasyon  # noqa: E402
 
 EN_AZ_KART = 2
 AGIRLIK_TEK, AGIRLIK_COK = 0.6, 0.8     # tek kaynak / iki ve üstü kaynak
@@ -99,9 +102,12 @@ def ortalama_fark(o, olcumler):
 
 
 def sifirlayan(o, olcumler):
-    """ortalama_fark'ı sıfırlayan, 1'e en yakın ekran kartı çarpanı f; ARAMA içinde yoksa None (ikili arama)"""
+    """ortalama_fark'ı sıfırlayan, 1'e en yakın ekran kartı çarpanı f; ARAMA içinde yoksa None (ikili arama). Oyunun
+    "ek"i varsa f onun üstünedir."""
+    temel = o.get("ek") or {}
+
     def fark(ln_f):
-        return ortalama_fark({**o, "ek": {"gpu": math.exp(ln_f)}}, olcumler)
+        return ortalama_fark({**o, "ek": {**temel, "gpu": temel.get("gpu", 1.0) * math.exp(ln_f)}}, olcumler)
     ilk = fark(0.0)
     if ilk == 0:
         return 1.0
@@ -126,29 +132,36 @@ def carpan(o, olcumler, agirlik=None):
     return f, min(SINIR[1], max(SINIR[0], f ** w))
 
 
-def ek_alani(uygulanan):
-    """Yayındaki "ek" ya da None (düzeltme ETKISIZ'den küçük)"""
-    return {"gpu": round(uygulanan, 3), "yazili": True} if abs(uygulanan - 1) > ETKISIZ else None
+def ek_alani(uygulanan, temel=None):
+    """Yayındaki "ek" ya da None (düzeltme ETKISIZ'den küçük). temel: oyunun gereksinim kaydından gelen "ek"i"""
+    temel = temel or {}
+    return {**temel, "gpu": round(temel.get("gpu", 1.0) * uygulanan, 3), "yazili": True} if abs(uygulanan - 1) > ETKISIZ else None
 
 
-def uygun(o, haric=()):
-    """Oyun yazılı incelemeyle düzeltilebilir mi: kalibrasyonu ve "ek"i yok, sürümlü aileden (Minecraft) değil"""
-    return F.kaynak(o) == "gereksinim" and not o.get("ek") and o["id"] not in haric
+def uygun(o, haric=(), temeller=None):
+    """Oyun yazılı incelemeyle düzeltilebilir mi: kalibrasyonu ve "ek"i yok, sürümlü aileden (Minecraft) değil. "ek" yalnız
+    temeller'deki (None: topluluk_kalibrasyon.yazili_temelleri) kayıtla birebir aynıysa engel değildir."""
+    if F.kaynak(o) != "gereksinim" or o["id"] in haric:
+        return False
+    if not o.get("ek"):
+        return True
+    return o["ek"] == (topluluk_kalibrasyon.yazili_temelleri() if temeller is None else temeller).get(o["id"])
 
 
 def oyunlara_ekle(out, parcalar, haric=(), satirlar=None):
     """Uygun oyunlara "ek" yazar (kayıtlar yerinde değişir; başka alana dokunulmaz). satirlar: oku() çıktısı.
     Dönüş: [(oyun, f, uygulanan çarpan)]: çarpanı hesaplanan oyunlar, ETKISIZ yüzünden yazılmayanlar dahil."""
     satirlar = oku() if satirlar is None else satirlar
+    temeller = topluluk_kalibrasyon.yazili_temelleri()
     sonuc = []
     for o in out:
-        if o["id"] not in satirlar or not uygun(o, haric):
+        if o["id"] not in satirlar or not uygun(o, haric, temeller):
             continue
         olcumler = olcumlere_cevir(satirlar[o["id"]], parcalar)
         c = carpan(o, olcumler) if len({x["kart"] for x in olcumler}) >= EN_AZ_KART else None
         if c:
             sonuc.append((o, *c))
-            ek = ek_alani(c[1])
+            ek = ek_alani(c[1], o.get("ek"))
             if ek:
                 o["ek"] = ek
     return sonuc

@@ -214,7 +214,9 @@ def karmali_yayin():
     oyunlar = sartsiz(oyunlar)
     acilmama.oyunlara_ekle(oyunlar)
     acilmama.parcalara_ekle(p["gpu"], p["cpu"])
-    oyunlar = [{a: v for a, v in o.items() if a != "ek" or not v.get("yazili")} for o in oyunlar]
+    temeller = TK.yazili_temelleri()     # işlemci tavanı kaydı olan oyunda çarpan o kaydın üstüne yazılır
+    oyunlar = [{**{a: v for a, v in o.items() if a != "ek"}, **({"ek": temeller[o["id"]]} if o["id"] in temeller else {})}
+               if (o.get("ek") or {}).get("yazili") or o["id"] in temeller else o for o in oyunlar]
     yazili_inceleme.oyunlara_ekle(oyunlar, p)
     for o in oyunlar:
         kal = o.get("kalibrasyon") or {}
