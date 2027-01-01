@@ -1075,6 +1075,9 @@
   "AMD Ryzen 3 3200U": 660,
   "Intel Pentium 2020M": 661,
   "Intel Core i7-2600S": 662,
-  "Intel Core i5-4200H": 663
+  "Intel Core i5-4200H": 663,
+  "Intel Core Ultra 9 290HX Plus": 664,
+  "Intel Core i3-2328M": 665,
+  "Intel Core i5-760": 666
  }
 }
