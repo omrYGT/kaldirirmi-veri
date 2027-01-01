@@ -1,0 +1,360 @@
+{
+ "_aciklama": "arac/yama_farki.py: yamadan önce / sonra çekilmiş testlerin ölçülen / tahmin oranı. Hesaba katılmaz.",
+ "oyunlar": [
+  {
+   "oyun_id": 1091500,
+   "yama": "2023-09-21",
+   "once": {
+    "test": 68,
+    "oran": 1.0
+   },
+   "sonra": {
+    "test": 68,
+    "oran": 0.99
+   },
+   "fark": -1.0,
+   "marka": {
+    "AMD": {
+     "once": 19,
+     "sonra": 16,
+     "fark": -6.2
+    },
+    "Intel": {
+     "once": 3,
+     "sonra": 4,
+     "fark": 6.3
+    },
+    "NVIDIA": {
+     "once": 46,
+     "sonra": 48,
+     "fark": 2.9
+    }
+   },
+   "islemci_tavani": {
+    "once": 1,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": -3,
+   "yama": "2025-08-07",
+   "once": {
+    "test": 52,
+    "oran": 0.997
+   },
+   "sonra": {
+    "test": 2,
+    "oran": 0.901
+   },
+   "fark": -9.6,
+   "marka": {
+    "AMD": {
+     "once": 10,
+     "sonra": 0,
+     "fark": null
+    },
+    "NVIDIA": {
+     "once": 42,
+     "sonra": 2,
+     "fark": -10.2
+    }
+   },
+   "islemci_tavani": {
+    "once": 2,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 1938090,
+   "yama": "2022-11-16",
+   "once": {
+    "test": 1,
+    "oran": 0.809
+   },
+   "sonra": {
+    "test": 11,
+    "oran": 1.071
+   },
+   "fark": 32.3,
+   "marka": {
+    "AMD": {
+     "once": 0,
+     "sonra": 1,
+     "fark": null
+    },
+    "NVIDIA": {
+     "once": 1,
+     "sonra": 10,
+     "fark": 35.5
+    }
+   },
+   "islemci_tavani": {
+    "once": 0,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 1172470,
+   "yama": "2025-03-25",
+   "once": {
+    "test": 5,
+    "oran": 1.049
+   },
+   "sonra": {
+    "test": 8,
+    "oran": 0.924
+   },
+   "fark": -11.9,
+   "marka": {
+    "AMD": {
+     "once": 0,
+     "sonra": 3,
+     "fark": null
+    },
+    "NVIDIA": {
+     "once": 5,
+     "sonra": 5,
+     "fark": -4.7
+    }
+   },
+   "islemci_tavani": {
+    "once": 1,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 1716740,
+   "yama": "2023-11-20",
+   "once": {
+    "test": 35,
+    "oran": 0.946
+   },
+   "sonra": {
+    "test": 2,
+    "oran": 1.633
+   },
+   "fark": 72.6,
+   "marka": {
+    "AMD": {
+     "once": 12,
+     "sonra": 1,
+     "fark": 46.9
+    },
+    "NVIDIA": {
+     "once": 23,
+     "sonra": 1,
+     "fark": 83.3
+    }
+   },
+   "islemci_tavani": {
+    "once": 0,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 578080,
+   "yama": "2023-09-06",
+   "once": {
+    "test": 14,
+    "oran": 1.115
+   },
+   "sonra": {
+    "test": 8,
+    "oran": 0.858
+   },
+   "fark": -23.0,
+   "marka": {
+    "AMD": {
+     "once": 2,
+     "sonra": 2,
+     "fark": -11.6
+    },
+    "NVIDIA": {
+     "once": 12,
+     "sonra": 6,
+     "fark": -23.0
+    }
+   },
+   "islemci_tavani": {
+    "once": 0,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 1643320,
+   "yama": "2025-11-17",
+   "once": {
+    "test": 25,
+    "oran": 0.979
+   },
+   "sonra": {
+    "test": 4,
+    "oran": 1.17
+   },
+   "fark": 19.5,
+   "marka": {
+    "AMD": {
+     "once": 6,
+     "sonra": 1,
+     "fark": 29.3
+    },
+    "NVIDIA": {
+     "once": 19,
+     "sonra": 3,
+     "fark": 20.7
+    }
+   },
+   "islemci_tavani": {
+    "once": 0,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 1643320,
+   "yama": "2026-08-20",
+   "once": {
+    "test": 26,
+    "oran": 0.982
+   },
+   "sonra": {
+    "test": 3,
+    "oran": 1.231
+   },
+   "fark": 25.4,
+   "marka": {
+    "AMD": {
+     "once": 6,
+     "sonra": 1,
+     "fark": 29.3
+    },
+    "NVIDIA": {
+     "once": 20,
+     "sonra": 2,
+     "fark": 26.6
+    }
+   },
+   "islemci_tavani": {
+    "once": 0,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 1285190,
+   "yama": "2026-03-24",
+   "once": {
+    "test": 17,
+    "oran": 1.075
+   },
+   "sonra": {
+    "test": 0,
+    "oran": null
+   },
+   "fark": null,
+   "marka": {
+    "AMD": {
+     "once": 1,
+     "sonra": 0,
+     "fark": null
+    },
+    "NVIDIA": {
+     "once": 16,
+     "sonra": 0,
+     "fark": null
+    }
+   },
+   "islemci_tavani": {
+    "once": 0,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 2479810,
+   "yama": "2025-11-06",
+   "once": {
+    "test": 16,
+    "oran": 1.055
+   },
+   "sonra": {
+    "test": 0,
+    "oran": null
+   },
+   "fark": null,
+   "marka": {
+    "AMD": {
+     "once": 4,
+     "sonra": 0,
+     "fark": null
+    },
+    "NVIDIA": {
+     "once": 12,
+     "sonra": 0,
+     "fark": null
+    }
+   },
+   "islemci_tavani": {
+    "once": 0,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": 252490,
+   "yama": "2026-06-04",
+   "once": {
+    "test": 6,
+    "oran": 0.961
+   },
+   "sonra": {
+    "test": 0,
+    "oran": null
+   },
+   "fark": null,
+   "marka": {
+    "NVIDIA": {
+     "once": 6,
+     "sonra": 0,
+     "fark": null
+    }
+   },
+   "islemci_tavani": {
+    "once": 1,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  },
+  {
+   "oyun_id": -4,
+   "yama": "2026-12-08",
+   "once": {
+    "test": 1,
+    "oran": 1.217
+   },
+   "sonra": {
+    "test": 0,
+    "oran": null
+   },
+   "fark": null,
+   "marka": {
+    "NVIDIA": {
+     "once": 1,
+     "sonra": 0,
+     "fark": null
+    }
+   },
+   "islemci_tavani": {
+    "once": 1,
+    "sonra": 0
+   },
+   "tarihsiz": 0
+  }
+ ]
+}
