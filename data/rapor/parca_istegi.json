@@ -113,6 +113,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 7700",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 7 8845HS",
    "kisi": 1
   },
