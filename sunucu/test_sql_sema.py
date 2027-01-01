@@ -14,7 +14,7 @@ import unittest
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 SIRA = ("kurulum.sql", "guncelleme_v2_cozunurluk.sql", "guncelleme_v3_v4_ve_koruma.sql", "oyun_istegi_tetik.sql",
         "guncelleme_v5_laptop_dogrulama.sql", "guncelleme_v6_cozunurluk.sql", "gunluk_tetik.sql", "parca_istegi.sql",
-        "guncelleme_v7_bildirim_guvenligi.sql")
+        "guncelleme_v7_bildirim_guvenligi.sql", "guncelleme_v8_pro_ilgi.sql")
 
 
 def _yorumsuz(metin):
@@ -99,11 +99,13 @@ class VerilerimiSil(unittest.TestCase):
             for m in re.finditer(r"function public\.fps_sil\(p_cihaz uuid\).*?\$\$(.*?)\$\$", metin, re.S):
                 tanimli.append(ad)
                 silinen = re.findall(r"delete from public\.(\w+) where cihaz = p_cihaz;", m.group(1))
-                yeni = ["fps_guvenilmez"] if ad.startswith("guncelleme_v7") else []     # tabloyu v7 kurar
+                # Tabloyu kuran dosyadan önce tanımlananlar onu bilemez
+                yeni = {"guncelleme_v7_bildirim_guvenligi.sql": ["fps_guvenilmez"],
+                        "guncelleme_v8_pro_ilgi.sql": ["fps_guvenilmez", "pro_ilgi"]}.get(ad, [])
                 self.assertEqual(sorted(silinen),
                                  sorted(["fps_bildirimleri", "oyun_istekleri", "parca_istekleri", "tahmin_oylari"] + yeni), ad)
         self.assertEqual(tanimli, ["kurulum.sql", "guncelleme_v3_v4_ve_koruma.sql", "parca_istegi.sql",
-                                   "guncelleme_v7_bildirim_guvenligi.sql"])
+                                   "guncelleme_v7_bildirim_guvenligi.sql", "guncelleme_v8_pro_ilgi.sql"])
 
 
 class Cozunurluk(unittest.TestCase):
@@ -171,6 +173,38 @@ class BildirimGuvenligi(unittest.TestCase):
         self.assertEqual(govde.group(2).split(), ["notify", "pgrst,", "'reload", "schema';"])
         self.assertNotRegex(self.metin.lower(), r"\bdrop\b|\btruncate\b|create extension")
         self.assertNotRegex(self.ham, r"md5\(v_|[0-9a-f]{32}|returning deger|raise notice")
+
+
+class ProIlgi(unittest.TestCase):
+    """guncelleme_v8_pro_ilgi.sql'in davranışı gerçek Postgres'te sınanır: sunucu/pro_ilgi_test.ts (deno). Burada metin kuralları."""
+
+    def setUp(self):
+        def oku(ad):
+            with open(os.path.join(KLASOR, ad), encoding="utf-8") as f:
+                return f.read()
+        self.ham = oku("guncelleme_v8_pro_ilgi.sql")
+        self.metin = re.sub(r"/\*.*?\*/", "", _yorumsuz(self.ham), flags=re.S)
+        self.v7 = _yorumsuz(oku("guncelleme_v7_bildirim_guvenligi.sql"))
+
+    def test_fps_sil_v7_ile_ayni_yalniz_bir_satir_fazla(self):
+        ek = "  delete from public.pro_ilgi where cihaz = p_cihaz;\n"
+        yeni = Cozunurluk.tanim(self.metin, "fps_sil")
+        self.assertEqual(yeni.count(ek), 1)
+        self.assertEqual(yeni.replace(ek, ""), Cozunurluk.tanim(self.v7, "fps_sil"))
+
+    def test_basligi_ve_tek_islem(self):
+        self.assertIn("v7 yeniden çalıştırılırsa bu da çalıştırılmalı", self.ham.split("begin;")[0])
+        self.assertEqual((self.metin.count("\nbegin;"), self.metin.count("\ncommit;")), (1, 1))
+        self.assertIn("notify pgrst, 'reload schema';", self.metin.split("\ncommit;")[1])
+        self.assertNotRegex(self.metin.lower(), r"drop |truncate")
+
+    def test_disariya_yalniz_ayarla_acik_sayi_veren_islev_yok(self):
+        self.assertEqual(re.findall(r"create or replace function public\.(\w+)\(", self.metin), ["pro_ilgi_ayarla", "fps_sil"])
+        self.assertEqual(self.metin.count("set search_path = ''"), 2)
+        self.assertEqual(re.findall(r"grant [^;]*;", self.metin),
+                         ["grant execute on function public.pro_ilgi_ayarla(uuid, text, boolean) to anon, authenticated;"])
+        for ad in ("table public.pro_ilgi", "function public.pro_ilgi_ayarla(uuid, text, boolean)"):
+            self.assertIn(f"revoke all on {ad} from public, anon, authenticated, service_role;", self.metin)
 
 
 class ParcaIstegi(unittest.TestCase):
