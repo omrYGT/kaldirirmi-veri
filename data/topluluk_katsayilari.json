@@ -448,11 +448,11 @@
   "youtube": 2
  },
  "1238840": {
-  "cihaz": 33,
-  "grup": 11,
-  "k": 1.509,
+  "cihaz": 42,
+  "grup": 14,
+  "k": 1.469,
   "kullanici": 0,
-  "youtube": 11
+  "youtube": 14
  },
  "1238860": {
   "cihaz": 12,
@@ -1611,6 +1611,13 @@
   "kullanici": 0,
   "youtube": 3
  },
+ "2842040": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.912,
+  "kullanici": 0,
+  "youtube": 1
+ },
  "286690": {
   "cihaz": 6,
   "eski": {
@@ -2060,6 +2067,13 @@
   "kcAyar": 1.375,
   "kullanici": 0,
   "youtube": 6
+ },
+ "4126040": {
+  "cihaz": 3,
+  "grup": 1,
+  "k": 0.794,
+  "kullanici": 0,
+  "youtube": 1
  },
  "414340": {
   "cihaz": 6,
