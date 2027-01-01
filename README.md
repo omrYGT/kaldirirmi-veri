@@ -78,6 +78,7 @@ Sonuçlar her çalıştırmanın Actions özetinde, **Öncelik** başlığının
 Uygulamanın yeni bir sürümü mağazaya (Play / Microsoft Store) çıktıktan sonra:
 
 - [ ] `yayin/uygulama.json`: iki platformda da `"son"` yeni sürüm olsun (`"enAz"` sadece eski sürümler zorla güncellenecekse değişir). Güncellenmezse Windows'ta ve Play dışı kurulumlarda "yeni sürüm var" şeridi çıkmaz.
+  - Pro çıkınca, yeni sürüm iki mağazada da yayındayken aynı dosyaya `"pro": "cikti"` eklenir: "Pro çıkınca haber ver" diyenlere bir kez haber gider (geri alınamaz).
 - [ ] `data/surum_notlari.json`: yeni sürümün `{"baslik", "ozet"}` kaydı olsun. Günlük iş duyuruyu buradan `data/duyurular.json`'a ekler (diğer diller `data/surum_haberleri/`'nden gelir); kayıt yoksa raporda "Sürüm notu eksik" uyarısı çıkar. Elle silinen sürüm duyurusu (`data/surum_duyurusu.json`'da görülmüş) tekrar eklenmez.
 - [ ] `data/surum_haberleri/X-Y-Z.json` ve `yayin/duyuru/X-Y-Z/`: haberin 7 dilde metni, kapağı ve görselleri. Görselleri `python arac/haber_gorseli/uret.py X.Y.Z` üretir. Eksikse haber düz özetle görünür, raporda "Sürüm haberi görseli eksik" uyarısı çıkar.
 - [ ] Sembol yedeği: Flutter projesindeki `semboller/<sürüm>/` klasörü (`--split-debug-info` çıktısı) depoya girmez; yedeklenmezse yayındaki sürümün çökme kayıtları `flutter symbolize` ile okunamaz.

@@ -21,6 +21,9 @@ DUYURU_METNI = """{
 }
 """
 
+# uygulama.json'a gerektiğinde elle eklenen alanlar (uygulama: lib/guncelleme.dart, dort_k.dart, uzaktan_ayar.dart)
+ISTEGE_BAGLI = {"veriSemasi", "dortK", "dortKTarih", "topluluk", "pro"}
+
 
 class Ortam(unittest.TestCase):
     def setUp(self):
@@ -110,10 +113,27 @@ class Ekleme(Ortam):
         self.assertEqual(h[0]["diller"], {"tr": {"baslik": "0.10 yayında", "ozet": "Ekip modu \"x\""}})
 
 
+class IstegeBagliAlanlar(Ortam):
+    def test_gunluk_is_elle_eklenen_alanlari_silmez(self):
+        """"pro", "dortK" gibi alanlar elle yazılır; günlük iş ve site dosyayı yalnız okur, tek baytı değişmez"""
+        veri = {"sema": 1, "android": {"enAz": "0.8.0", "son": "0.10.1"}, "windows": {"enAz": "0.8.0", "son": "0.10.1"},
+                "dortK": "acik", "dortKTarih": "2027-03-15", "topluluk": "acik", "pro": "cikti", "veriSemasi": 1, "yeniAlan": [1]}
+        with open(self.uyg, "w", encoding="utf-8") as f:
+            json.dump(veri, f)
+        with open(self.uyg, "rb") as f:
+            once = f.read()
+        for beklenen in ("eklendi", "var"):
+            r = S.surum_duyurusu_ekle("2027-01-01", self.uyg, self.duy, self.notlar, self.durum)
+            self.assertEqual(r, {"surum": "0.10.1", "durum": beklenen})
+        self.assertTrue(S.magazada(veri, (0, 10, 1)))
+        with open(self.uyg, "rb") as f:
+            self.assertEqual(f.read(), once)
+
+
 class GercekDosyalar(unittest.TestCase):
     def test_uygulama_json(self):
         u = json.load(open(os.path.join(KOK, "yayin", "uygulama.json"), encoding="utf-8"))
-        self.assertEqual(set(u), {"sema", "android", "windows"})
+        self.assertEqual(set(u) - ISTEGE_BAGLI, {"sema", "android", "windows"})
         for p in ("android", "windows"):
             self.assertEqual(u[p]["enAz"], "0.8.0")
             self.assertGreaterEqual(S.surum_sayisi(u[p]["son"]), (0, 12, 1), "0.12.1 iki mağazada da yayında (2026-12-26)")
