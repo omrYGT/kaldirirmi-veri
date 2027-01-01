@@ -20305,5 +20305,188 @@
   "pop": 11.623,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 404790,
+  "ad": "Godot Engine",
+  "ucretsiz": true,
+  "turler": [
+   "Game Development"
+  ],
+  "cikis_tarihi": "23 Feb, 2016",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404790/c729c37f6f294e20b5873a560a58e5164ab35a04/header.jpg?t=1759433471",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: x86_64 CPU with SSE4.2, or x86_32 CPU with SSE2\nMemory: 4 GB RAM\nGraphics: Support for OpenGL 3.3\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "x86_64 CPU with SSE4.2, or x86_32 CPU with SSE2",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Support for OpenGL 3.3",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nGraphics: Support for Vulkan 1.2 or DirectX 12",
+    "alanlar": {
+     "ekran_karti": "Support for Vulkan 1.2 or DirectX 12"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3739730,
+  "ad": "Skull Hotel",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Indie",
+   "Massively Multiplayer",
+   "Simulation",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "15 Jul, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3739730/c3f9088f09dabf6f07eb3595b6687b680a1cacbf/header.jpg?t=1793535468",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit)\nProcessor: Intel Core i3-6100 / AMD Ryzen 3 1200\nMemory: 6 GB RAM\nGraphics: Intel HD Graphics 530 / NVIDIA GeForce GTX 650 / AMD Radeon HD 7750\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 2 GB available space\nSound Card: DirectX compatible sound card\nAdditional Notes: Requires WebGL 2.0 support. Intel HD Graphics 4000 or older NOT supported. NVIDIA 9xxx series NOT supported.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Intel Core i3-6100 / AMD Ryzen 3 1200",
+     "ram": "6 GB RAM",
+     "ekran_karti": "Intel HD Graphics 530 / NVIDIA GeForce GTX 650 / AMD Radeon HD 7750",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11 (64-bit)\nProcessor: Intel Core i5-8400 / AMD Ryzen 5 2600\nMemory: 8 GB RAM\nGraphics: Intel Iris Xe Graphics / AMD Radeon RX 570 / NVIDIA GeForce GTX 1050 Ti\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 3 GB available space\nSound Card: DirectX compatible sound card\nAdditional Notes: Requires WebGL 2.0 support. Intel HD Graphics 4000 or older NOT supported. NVIDIA 9xxx series NOT supported.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 (64-bit)",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 5 2600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Intel Iris Xe Graphics / AMD Radeon RX 570 / NVIDIA GeForce GTX 1050 Ti",
+     "directx": "Version 12",
+     "depolama": "3 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3468160,
+  "ad": "Soccer Field Pro 3D",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Massively Multiplayer",
+   "Simulation",
+   "Sports",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "2 Apr, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3468160/311a442fbb3c85ed1d28b4d74ae26152348ff029/header.jpg?t=1772235883",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows® 7 or Newer\nProcessor: 2 GHz Processor\nMemory: 4 MB RAM\nGraphics: DirectX® 11 level Graphics Card\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 100 MB available space\nSound Card: DirectX® 11 compatible",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7 or Newer",
+     "islemci": "2 GHz Processor",
+     "ram": "4 MB RAM",
+     "ekran_karti": "DirectX® 11 level Graphics Card",
+     "directx": "Version 11",
+     "depolama": "100 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3431300,
+  "ad": "Slow Roads",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Simulation"
+  ],
+  "cikis_tarihi": "23 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 1501,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3431300/3cb295b7e9e7d2eedf4b474d151e60edb7210338/header.jpg?t=1796214568",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel Core i5, 2.2Hz dual core\nMemory: 8 GB RAM\nGraphics: Intel UHD 630, Vega 7\nStorage: 600 MB available space\nAdditional Notes: If in doubt, try the demo",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i5, 2.2Hz dual core",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Intel UHD 630, Vega 7",
+     "depolama": "600 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.928,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1118310,
+  "ad": "RetroArch",
+  "ucretsiz": true,
+  "turler": [
+   "Free To Play"
+  ],
+  "cikis_tarihi": "27 May, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1118310/header.jpg?t=1717271255",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Microsoft Windows 10\nProcessor: Intel Pentium 4 and up (CPU with SSE2 instructions required)\nMemory: 32 MB RAM\nGraphics: Any compliant OpenGL 2.x or Direct3D11 GPU. For shaders to work properly, should support at least Shader Model 2.0.\nDirectX: Version 11\nAdditional Notes: For OpenGL: Intel HD 2K/3K GPUs on Windows 10 will have to fall back to an OpenGL 1.1 driver.",
+    "alanlar": {
+     "isletim_sistemi": "Microsoft Windows 10",
+     "islemci": "Intel Pentium 4 and up (CPU with SSE2 instructions required)",
+     "ram": "32 MB RAM",
+     "ekran_karti": "Any compliant OpenGL 2.x or Direct3D11 GPU. For shaders to work properly, should support at least Shader Model 2.0.",
+     "directx": "Version 11"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Microsoft Windows 10\nProcessor: Intel Core series or AMD equivalent\nMemory: 512 MB RAM\nGraphics: Intel: At least Intel HD 4K required for OpenGL, any compliant D3D11 GPU for Direct3D 11. Should support at least Shader Model 3.0 and/or 4.0.\nDirectX: Version 11\nAdditional Notes: For OpenGL: Intel HD 2K/3K GPUs on Windows 10 will have to fall back to an OpenGL 1.1 driver.",
+    "alanlar": {
+     "isletim_sistemi": "Microsoft Windows 10",
+     "islemci": "Intel Core series or AMD equivalent",
+     "ram": "512 MB RAM",
+     "ekran_karti": "Intel: At least Intel HD 4K required for OpenGL, any compliant D3D11 GPU for Direct3D 11. Should support at least Shader Model 3.0 and/or 4.0.",
+     "directx": "Version 11"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

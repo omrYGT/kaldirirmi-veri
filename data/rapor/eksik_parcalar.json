@@ -1797,8 +1797,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "2.0+ GHZ Dual Core Processor"
+  },
+  {
+   "oyun": "RetroArch",
+   "id": 1118310,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "Intel Core series or AMD equivalent"
   }
  ],
- "okunamayan_toplam": 294,
+ "okunamayan_toplam": 295,
  "guven_tutarsiz": []
 }
