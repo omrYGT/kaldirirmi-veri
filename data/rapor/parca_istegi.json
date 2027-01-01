@@ -143,6 +143,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-1035G1",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-1135G7",
    "kisi": 1
   },

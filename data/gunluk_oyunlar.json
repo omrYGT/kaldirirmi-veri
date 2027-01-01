@@ -19256,5 +19256,46 @@
   "pop": 10.761,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1279920,
+  "ad": "Cobra Kai: The Karate Kid Saga Continues",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual"
+  ],
+  "cikis_tarihi": "5 Jan, 2021",
+  "yakinda": false,
+  "inceleme": 420,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1279920/header.jpg?t=1746025394",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7/8/10 (64-bit OS required)\nProcessor: AMD FX-4350, 4.2 GHz / Intel Core i5-3470, 3.20 GHz\nMemory: 4 GB RAM\nGraphics: Radeon HD 6870, 1 GB / GeForce GTX 650 Ti, 1 GB\nDirectX: Version 11\nStorage: 6 GB available space\nSound Card: DirectX compatible soundcard or onboard chipset",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7/8/10 (64-bit OS required)",
+     "islemci": "AMD FX-4350, 4.2 GHz / Intel Core i5-3470, 3.20 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Radeon HD 6870, 1 GB / GeForce GTX 650 Ti, 1 GB",
+     "directx": "Version 11",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit OS required)\nProcessor: AMD Ryzen™ 3 1200 / Intel® Core™ i5 2.5GHz\nMemory: 8 GB RAM\nGraphics: AMD Radeon™ RX 470 / NVIDIA® GeForce® GTX 1050 Ti\nDirectX: Version 11\nStorage: 6 GB available space\nSound Card: DirectX compatible soundcard or onboard chipset",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit OS required)",
+     "islemci": "AMD Ryzen™ 3 1200 / Intel® Core™ i5 2.5GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "AMD Radeon™ RX 470 / NVIDIA® GeForce® GTX 1050 Ti",
+     "directx": "Version 11",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 9.27,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
