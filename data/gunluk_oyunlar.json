@@ -18683,5 +18683,36 @@
   "pop": 8.356,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 217200,
+  "ad": "Worms Armageddon",
+  "ucretsiz": false,
+  "turler": [
+   "Strategy"
+  ],
+  "cikis_tarihi": "19 Mar, 2013",
+  "yakinda": false,
+  "inceleme": 7950,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/217200/header.jpg?t=1798035233",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP or above\nProcessor: Intel Core 2 Duo, AMD 64x2 or above\nMemory: 2 GB RAM\nGraphics: Nvidia GeForce 8600GT (256MB), AMD/ATI Radeon HD3650 (256MB), Intel HD3000 or above\nDirectX®: 9.0\nHard Drive: 2 GB HD space\nSound: DirectX 9 compliant sound card or above\nOther Requirements: Broadband Internet connection",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP or above",
+     "islemci": "Intel Core 2 Duo, AMD 64x2 or above",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Nvidia GeForce 8600GT (256MB), AMD/ATI Radeon HD3650 (256MB), Intel HD3000 or above",
+     "depolama": "2 GB HD space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.099,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

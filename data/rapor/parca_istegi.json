@@ -258,21 +258,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 4070",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 4070 Super",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 4070 Ti",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RTX 5060",
    "kisi": 1
   },
@@ -323,7 +308,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 327,
+ "kuyrukta": 328,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1301,6 +1286,18 @@
    "tur": "cpu",
    "ad": "AMD Ryzen 3 3200U",
    "puan": 26,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Pentium 2020M",
+   "puan": 15,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-2600S",
+   "puan": 33,
    "tarih": "2027-01-01"
   }
  ]

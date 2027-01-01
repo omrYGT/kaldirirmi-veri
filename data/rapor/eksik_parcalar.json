@@ -1730,8 +1730,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "500 mhz processor"
+  },
+  {
+   "oyun": "Worms Armageddon",
+   "id": 217200,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel Core 2 Duo, AMD 64x2 or above"
   }
  ],
- "okunamayan_toplam": 287,
+ "okunamayan_toplam": 288,
  "guven_tutarsiz": []
 }
