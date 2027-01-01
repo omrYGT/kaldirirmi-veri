@@ -1,0 +1,544 @@
+{
+ "_aciklama": "Masaüstü kart özellikleri. Yalnız elle değişir; hiçbir betik yazmaz. tdp/psu watt, pcie ör. \"4.0 x8\", surucu: guncel | guvenlik. Boş alan yazılmaz. teknoloji: ada göre kural listesi; uygulama kodları çevirir. Laptop ve dahili grafikte teknoloji yok. GTX, RX 400/500, GT ve ötekilerde kural yok.",
+ "kartlar": {
+  "GTX 1050 Ti": {
+   "tdp": 75,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1060 6GB": {
+   "tdp": 120,
+   "psu": 400,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1060.html",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1070": {
+   "tdp": 150,
+   "psu": 500,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1070-ti.html",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1080": {
+   "tdp": 180,
+   "psu": 500,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1080.html",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1080 Ti": {
+   "tdp": 250,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1650": {
+   "tdp": 75,
+   "psu": 300,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-ph/geforce/graphics-cards/gtx-1650/",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1650 Super": {
+   "tdp": 100,
+   "psu": 350,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-my/geforce/graphics-cards/gtx-1650-super/",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1660": {
+   "tdp": 120,
+   "psu": 450,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-ph/geforce/graphics-cards/gtx-1660-ti/",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1660 Super": {
+   "tdp": 125,
+   "psu": 450,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-my/geforce/graphics-cards/gtx-1660-super/",
+   "tarih": "2027-01-01"
+  },
+  "GTX 1660 Ti": {
+   "tdp": 120,
+   "psu": 450,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-ph/geforce/graphics-cards/gtx-1660-ti/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 2060 6GB": {
+   "tdp": 160,
+   "psu": 500,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-gb/geforce/graphics-cards/rtx-2060/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 2060 Super": {
+   "tdp": 175,
+   "psu": 550,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-gb/geforce/graphics-cards/rtx-2060-super/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 2070 Super": {
+   "tdp": 215,
+   "psu": 650,
+   "pcie": "3.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-gb/geforce/graphics-cards/rtx-2070-super/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 2080 Super": {
+   "tdp": 250,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-gb/geforce/graphics-cards/rtx-2080-super/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 3050 6GB": {
+   "tdp": 70,
+   "psu": 300,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 3050 8GB": {
+   "tdp": 130,
+   "psu": 550,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-3050-8-gb.c3858",
+   "tarih": "2027-01-01"
+  },
+  "RTX 3060 12GB": {
+   "tdp": 170,
+   "psu": 550,
+   "pcie": "4.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-3060-12-gb.c3682",
+   "tarih": "2027-01-01"
+  },
+  "RTX 3060 Ti": {
+   "tdp": 200,
+   "psu": 600,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 3070": {
+   "tdp": 220,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3070-3070ti/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 3080 10GB": {
+   "tdp": 320,
+   "psu": 750,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4060": {
+   "tdp": 115,
+   "psu": 550,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-4060.c4107",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4060 Ti 8GB": {
+   "tdp": 160,
+   "psu": 550,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4060 Ti 16GB": {
+   "tdp": 165,
+   "psu": 550,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4070": {
+   "tdp": 200,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4070 Super": {
+   "tdp": 220,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4070 Ti Super": {
+   "tdp": 285,
+   "psu": 700,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4080 Super": {
+   "tdp": 320,
+   "psu": 750,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 4090": {
+   "tdp": 450,
+   "psu": 850,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5050": {
+   "tdp": 130,
+   "psu": 550,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5050/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5060": {
+   "tdp": 145,
+   "psu": 550,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5060 Ti 8GB": {
+   "tdp": 180,
+   "psu": 600,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5060 Ti 16GB": {
+   "tdp": 180,
+   "psu": 600,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5070": {
+   "tdp": 250,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5070 Ti": {
+   "tdp": 300,
+   "psu": 750,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5080": {
+   "tdp": 360,
+   "psu": 850,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/",
+   "tarih": "2027-01-01"
+  },
+  "RTX 5090": {
+   "tdp": 575,
+   "psu": 1000,
+   "surucu": "guncel",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+   "tarih": "2027-01-01"
+  },
+  "RX 570 4GB": {
+   "tdp": 150,
+   "psu": 450,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-600-500-400/radeon-rx-500-series/radeon-rx-570.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 570 8GB": {
+   "tdp": 150,
+   "psu": 450,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-600-500-400/radeon-rx-500-series/radeon-rx-570.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 580 8GB": {
+   "tdp": 185,
+   "psu": 500,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-600-500-400/radeon-rx-500-series/radeon-rx-580.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 580 4GB": {
+   "tdp": 185,
+   "psu": 500,
+   "surucu": "guvenlik",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-600-500-400/radeon-rx-500-series/radeon-rx-580.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 5500 XT 8GB": {
+   "tdp": 130,
+   "psu": 450,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-5000-series/amd-radeon-rx-5500-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 5500 XT 4GB": {
+   "tdp": 130,
+   "psu": 450,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-5000-series/amd-radeon-rx-5500-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 5600 XT": {
+   "tdp": 150,
+   "psu": 550,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-5000-series/amd-radeon-rx-5600-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 5700 XT": {
+   "tdp": 225,
+   "psu": 600,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-5000-series/amd-radeon-rx-5700-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6400": {
+   "tdp": 53,
+   "psu": 350,
+   "pcie": "4.0 x4",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6400.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6500 XT 8GB": {
+   "tdp": 113,
+   "psu": 400,
+   "pcie": "4.0 x4",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-6000-series/amd-radeon-rx-6500-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6500 XT 4GB": {
+   "tdp": 113,
+   "psu": 400,
+   "pcie": "4.0 x4",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-6000-series/amd-radeon-rx-6500-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6600": {
+   "tdp": 132,
+   "psu": 450,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html ; TechPowerUp: https://www.techpowerup.com/gpu-specs/radeon-rx-6600.c3696",
+   "tarih": "2027-01-01"
+  },
+  "RX 6600 XT": {
+   "tdp": 160,
+   "psu": 500,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6650 XT": {
+   "tdp": 180,
+   "psu": 500,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6650-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6700 XT": {
+   "tdp": 230,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6750 XT": {
+   "tdp": 250,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6750-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6800": {
+   "tdp": 250,
+   "psu": 650,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 6800 XT": {
+   "tdp": 300,
+   "psu": 750,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 7600": {
+   "tdp": 165,
+   "psu": 550,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 7600 XT": {
+   "tdp": 190,
+   "psu": 600,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 7700 XT": {
+   "tdp": 245,
+   "psu": 700,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 7800 XT": {
+   "tdp": 263,
+   "psu": 700,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 7900 GRE": {
+   "tdp": 260,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900-gre.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 7900 XT": {
+   "tdp": 315,
+   "psu": 750,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 7900 XTX": {
+   "tdp": 355,
+   "psu": 800,
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 9060 XT 8GB": {
+   "tdp": 150,
+   "psu": 450,
+   "pcie": "5.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 9060 XT 16GB": {
+   "tdp": 160,
+   "psu": 450,
+   "pcie": "5.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 9070": {
+   "tdp": 220,
+   "psu": 650,
+   "pcie": "5.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 9070 XT": {
+   "tdp": 304,
+   "psu": 750,
+   "pcie": "5.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+   "tarih": "2027-01-01"
+  },
+  "Arc A380": {
+   "tdp": 75,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.intel.com/content/www/us/en/products/sku/227959/intel-arc-a380-graphics/specifications.html",
+   "tarih": "2027-01-01"
+  },
+  "Arc A580": {
+   "tdp": 185,
+   "pcie": "4.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.intel.com/content/www/us/en/products/sku/227961/intel-arc-a580-graphics/specifications.html",
+   "tarih": "2027-01-01"
+  },
+  "Arc A750": {
+   "tdp": 225,
+   "pcie": "4.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.intel.com/content/www/us/en/products/sku/227954/intel-arc-a750-graphics/specifications.html",
+   "tarih": "2027-01-01"
+  },
+  "Arc A770 8GB": {
+   "tdp": 225,
+   "pcie": "4.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html",
+   "tarih": "2027-01-01"
+  },
+  "Arc A770 16GB": {
+   "tdp": 225,
+   "pcie": "4.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html",
+   "tarih": "2027-01-01"
+  },
+  "Arc B570": {
+   "tdp": 150,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html",
+   "tarih": "2027-01-01"
+  },
+  "Arc B580": {
+   "tdp": 190,
+   "psu": 600,
+   "pcie": "4.0 x8",
+   "surucu": "guncel",
+   "kaynak": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
+   "tarih": "2027-01-01"
+  },
+  "RX 9070 GRE": {
+   "tdp": 220,
+   "psu": 650,
+   "pcie": "5.0 x16",
+   "surucu": "guncel",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html",
+   "tarih": "2027-01-01"
+  }
+ },
+ "teknoloji": [
+  {"seri": "RTX 50", "kodlar": ["dlss", "kareUretimi", "cokluKareUretimi"]},
+  {"seri": "RTX 40", "kodlar": ["dlss", "kareUretimi"]},
+  {"seri": "RTX 30", "kodlar": ["dlss"]},
+  {"seri": "RTX 20", "kodlar": ["dlss"]},
+  {"seri": "RX 9000", "kodlar": ["fsr41", "yzKareUretimi"]},
+  {"seri": "RX 7000", "kodlar": ["fsr41", "fsr31KareUretimi"]},
+  {"seri": "RX 6000", "kodlar": ["fsr41", "fsr31KareUretimi"]},
+  {"seri": "RX 5000", "kodlar": ["fsr31"]},
+  {"seri": "Arc A", "kodlar": ["xess3", "cokluKareUretimi"]},
+  {"seri": "Arc B", "kodlar": ["xess3", "cokluKareUretimi"]}
+ ]
+}

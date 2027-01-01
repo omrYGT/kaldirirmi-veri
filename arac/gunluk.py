@@ -57,6 +57,7 @@ import kapak_duzelt  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 import olcekleme_eslestir  # noqa: E402
 import oyun_adi  # noqa: E402
+import kart_ozellik  # noqa: E402
 import parca_uret  # noqa: E402
 import pcgw  # noqa: E402
 import steam_ek  # noqa: E402
@@ -966,6 +967,7 @@ def main():
         etiket_satiri,
         dikey_satiri,
         pcgw_satiri,
+        *kart_ozellik.ozet_satirlari(bugun),
         surum_satiri,
         haber_satiri,
     ]

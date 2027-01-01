@@ -1,0 +1,4 @@
+{
+ "_aciklama": "Masaüstü kartların yaklaşık Türkiye fiyat aralığı (TL). Elle girilir; hiçbir betik yazmaz, internetten fiyat çekilmez. Biçim: {\"RTX 5060\": {\"alt\": 24000, \"ust\": 28000, \"tarih\": \"2027-01-01\"}}. Boş bırakıldı.",
+ "fiyatlar": {}
+}

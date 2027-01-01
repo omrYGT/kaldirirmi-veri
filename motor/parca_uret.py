@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import acilmama  # noqa: E402
+import kart_ozellik  # noqa: E402
 import parca_no  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 
@@ -588,6 +589,7 @@ def yaz(klasor=None, no_yol=None):
     dlss5_ekle(g)
     fk_ekle(g, topluluk_kalibrasyon.karma_oku()["kart"])
     acilmama.parcalara_ekle(g, c)   # isteğe bağlı "nesil" ve "komut" (uygulama 0.12.3+)
+    kart_ozellik.ekle(g)   # isteğe bağlı tdp / psu / pcie / surucu / teknoloji / fiyat (0.12.3+)
     yeni_no = parca_no.numarala(g, c, eski, no_yol or parca_no.DOSYA)
     if yeni_no:
         print(f"{yeni_no} parçaya yeni kalıcı numara verildi")

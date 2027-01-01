@@ -50,6 +50,8 @@ Sonuçlar her çalıştırmanın Actions özetinde, **Öncelik** başlığının
 | `yayin/` | Uygulamanın indirdiği oyun listesi (`oyunlar.json`), parça listesi (`parcalar.json`) ve sürüm bilgisi (`surum.json`) |
 | `data/yeni_parcalar.json` | Sonradan eklenen ekran kartları ve işlemciler |
 | `data/parca_katalogu.json` | Listemizde olmayan parçalar: istenince kendiliğinden eklenir ya da onay bekler |
+| `data/kart_ozellik.json` | Masaüstü kartların güç tüketimi, önerilen güç kaynağı, PCIe, sürücü durumu ve teknoloji kuralları; yalnız elle değişir, günlük iş değiştirmez |
+| `data/kart_fiyat.json` | Masaüstü kartların yaklaşık TL fiyat aralığı; elle girilir, günlük iş değiştirmez |
 | `data/amd_adlari.json` | AMD işlemcilerin Windows'ta görünen adları ("w/ Radeon 780M Graphics", "Eight-Core Processor"); uygulama işlemciyi bu adlarla tanır. Parça isteğiyle otomatik eklenip adı burada olmayanlar `data/rapor/parca_istegi.json` içinde `windows_adi_eksik` listesinde ve iş özetinde görünür |
 | `data/cikis_duzeltme.json` | Elle doğrulanmış çıkış tarihleri; Steam'in tarihini ezer, günlük iş değiştirmez |
 | `data/youtube/elle_okumalar.json` | Elle okunan FPS testleri ("Elle FPS okuması eklemek"); günlük iş değiştirmez |
