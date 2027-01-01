@@ -203,6 +203,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "HD 4600",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "HD 5450",
    "kisi": 1
   },
@@ -318,7 +323,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 324,
+ "kuyrukta": 322,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1224,6 +1229,12 @@
    "tur": "cpu",
    "ad": "Intel Core Ultra 7 356H",
    "puan": 115,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-4210M",
+   "puan": 25,
    "tarih": "2027-01-01"
   }
  ]

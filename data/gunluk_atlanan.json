@@ -35,6 +35,11 @@
   "ad": "Classroom Aquatic",
   "istendi": true
  },
+ "304212": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
  "366580": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -56,6 +61,21 @@
   "ad": "Bullet Force",
   "istendi": true
  },
+ "461242": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
+ "531130": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
+ "558244": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
  "715130": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -67,9 +87,19 @@
   "ad": "Black Powder",
   "istendi": true
  },
+ "1056760": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
  "1176257": {
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
+ },
+ "1209460": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
  },
  "1239190": {
   "neden": "oyun_degil",
@@ -126,6 +156,11 @@
   "tarih": "2026-12-29",
   "istendi": true
  },
+ "2004210": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
  "2015890": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -176,6 +211,11 @@
   "tarih": "2026-12-31",
   "istendi": true
  },
+ "2604420": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
  "2607340": "2026-12-24",
  "2692660": {
   "neden": "cikmadi",
@@ -199,6 +239,11 @@
   "neden": "cikmadi",
   "tarih": "2027-01-01",
   "ad": "Fable",
+  "istendi": true
+ },
+ "2780810": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
   "istendi": true
  },
  "2861080": {
@@ -403,6 +448,11 @@
  "4399600": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29"
+ },
+ "4400930": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
+  "istendi": true
  },
  "4407750": {
   "neden": "oyun_degil",
