@@ -18182,5 +18182,268 @@
   "pop": 13.803,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2100,
+  "ad": "Dark Messiah of Might & Magic",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "cikis_tarihi": "25 Oct, 2006",
+  "yakinda": false,
+  "inceleme": 9515,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2100/header.jpg?t=1790190232",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: AMD Athlon™, Pentium® 2.4 GHz, 512MB RAM, 128MB video card, 7GB HDD Space, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: AMD Athlon™, Pentium® 3.0 GHz, 256mb dx9 video card, 7GB HDD Space, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.333,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 280,
+  "ad": "Half-Life: Source",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 Jun, 2004",
+  "yakinda": false,
+  "inceleme": 14747,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/280/header.jpg?t=1721932678",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 1.2 GHz Processor, 256MB RAM, DirectX 7 level graphics card, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: 2.4 GHz Processor, 512MB RAM, DirectX 9 level graphics card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 13.904,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 60,
+  "ad": "Ricochet",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 Nov, 2000",
+  "yakinda": false,
+  "inceleme": 4579,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/60/header.jpg?t=1745368568",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 500 mhz processor, 96mb ram, 16mb video card, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: 800 mhz processor, 128mb ram, 32mb+ video card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.38,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 40,
+  "ad": "Deathmatch Classic",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 Jun, 2001",
+  "yakinda": false,
+  "inceleme": 2463,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/40/header.jpg?t=1745368570",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 500 mhz processor, 96mb ram, 16mb video card, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: 800 mhz processor, 128mb ram, 32mb+ video card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.573,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 30,
+  "ad": "Day of Defeat",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 May, 2003",
+  "yakinda": false,
+  "inceleme": 4527,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/30/header.jpg?t=1745368580",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 500 mhz processor, 96mb ram, 16mb video card, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: 800 mhz processor, 128mb ram, 32mb+ video card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.366,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 20,
+  "ad": "Team Fortress Classic",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "1 Apr, 1999",
+  "yakinda": false,
+  "inceleme": 7136,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/20/header.jpg?t=1745368565",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 500 mhz processor, 96mb ram, 16mb video card, Windows XP, Mouse, Keyboard, Internet Connection\nRecommended: 800 mhz processor, 128mb ram, 32mb+ video card, Windows XP, Mouse, Keyboard, Internet Connection",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 12.958,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3512640,
+  "ad": "and yet, we dream",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "10 Mar, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3512640/e5c7a65547fc4028a1c61d999f03c055c95920c9/header.jpg?t=1798766821",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: windows 7 or higher\nProcessor: 2.0 ghz 64-bit intel-compatible\nMemory: 1 GB RAM\nGraphics: opengl 3.0 or directx 11\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "windows 7 or higher",
+     "islemci": "2.0 ghz 64-bit intel-compatible",
+     "ram": "1 GB RAM",
+     "ekran_karti": "opengl 3.0 or directx 11",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1812620,
+  "ad": "DSX",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Simulation",
+   "Utilities"
+  ],
+  "cikis_tarihi": "24 Jun, 2022",
+  "yakinda": false,
+  "inceleme": 9053,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812620/37d8d208f3f53e9148402c319712771b1d37045c/header.jpg?t=1796728593",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: x64\nNetwork: Broadband Internet connection\nStorage: 600 MB available space\nAdditional Notes: An internet connection is required for ownership verification, firmware update checks, and driver downloads. However, a 4-week caching system allows offline use without needing internet access.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "x64",
+     "depolama": "600 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 11\nProcessor: x64\nNetwork: Broadband Internet connection\nStorage: 1 GB available space\nAdditional Notes: An internet connection is required for ownership verification, firmware update checks, and driver downloads. However, a 4-week caching system allows offline use without needing internet access.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 11",
+     "islemci": "x64",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 13.268,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1153410,
+  "ad": "JDM: Japanese Drift Master",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Racing",
+   "Simulation",
+   "Sports"
+  ],
+  "cikis_tarihi": "21 May, 2025",
+  "yakinda": false,
+  "inceleme": 5522,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1153410/ac9c8b45e84c99bef6b6d26dd1fc82624faadd47/header.jpg?t=1795510428",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10/11\nProcessor: Intel i5-9400F or Ryzen 5 2600\nMemory: 16 GB RAM\nGraphics: Intel Arc A580 or GeForce GTX1660 or Radeon Rx590 8gb\nDirectX: Version 12\nStorage: 18 GB available space\nAdditional Notes: Playing on minimum requirements should enable to play on Low quality settings in FullHD (1080p) in stable 60 FPS. SSD is recommended.",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10/11",
+     "islemci": "Intel i5-9400F or Ryzen 5 2600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "Intel Arc A580 or GeForce GTX1660 or Radeon Rx590 8gb",
+     "directx": "Version 12",
+     "depolama": "18 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10/11\nProcessor: Intel i7 11700k or Ryzen 5 7600\nMemory: 32 GB RAM\nGraphics: Intel Arc B580 or GeForce RTX3060Ti or AMD Radeon RX6700\nDirectX: Version 12\nStorage: 18 GB available space\nAdditional Notes: Playing on recommended requirements should enable to play on High quality settings in 60 FPS in FullHD. SSD is recommended.",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10/11",
+     "islemci": "Intel i7 11700k or Ryzen 5 7600",
+     "ram": "32 GB RAM",
+     "ekran_karti": "Intel Arc B580 or GeForce RTX3060Ti or AMD Radeon RX6700",
+     "directx": "Version 12",
+     "depolama": "18 GB available space"
+    }
+   }
+  },
+  "pop": 12.624,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

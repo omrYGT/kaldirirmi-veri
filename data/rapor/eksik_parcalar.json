@@ -1698,8 +1698,40 @@
    "gereksinim": "önerilen",
    "alan": "gpu",
    "metin": "nvidia 2000 series"
+  },
+  {
+   "oyun": "Ricochet",
+   "id": 60,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "500 mhz processor"
+  },
+  {
+   "oyun": "Deathmatch Classic",
+   "id": 40,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "500 mhz processor"
+  },
+  {
+   "oyun": "Day of Defeat",
+   "id": 30,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "500 mhz processor"
+  },
+  {
+   "oyun": "Team Fortress Classic",
+   "id": 20,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "500 mhz processor"
   }
  ],
- "okunamayan_toplam": 283,
+ "okunamayan_toplam": 287,
  "guven_tutarsiz": []
 }
