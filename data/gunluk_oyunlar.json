@@ -18820,5 +18820,43 @@
   "pop": 9.832,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1331550,
+  "ad": "Big Ambitions",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "28 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 15170,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1331550/6ef350077eee961864c78ac396a16195ef385fae/header.jpg?t=1788186935",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel i5 or similar\nMemory: 8 GB RAM\nGraphics: NVIDIA Geforce GTX 960 or similar (Minimum 2GB vram)\nStorage: 12 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel i5 or similar",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA Geforce GTX 960 or similar (Minimum 2GB vram)",
+     "depolama": "12 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel i7 or similar\nMemory: 12 GB RAM\nGraphics: NVIDIA Geforce RTX 2060 or similar (Minimum 8GB vram)\nStorage: 12 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel i7 or similar",
+     "ram": "12 GB RAM",
+     "ekran_karti": "NVIDIA Geforce RTX 2060 or similar (Minimum 8GB vram)",
+     "depolama": "12 GB available space"
+    }
+   }
+  },
+  "pop": 13.941,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

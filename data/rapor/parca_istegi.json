@@ -4,7 +4,12 @@
   {
    "tur": "gpu",
    "ad": "R7 240",
-   "kisi": 13
+   "kisi": 14
+  },
+  {
+   "tur": "gpu",
+   "ad": "RX 580 8GB",
+   "kisi": 8
   },
   {
    "tur": "gpu",
@@ -19,11 +24,6 @@
   {
    "tur": "gpu",
    "ad": "RTX 5090",
-   "kisi": 6
-  },
-  {
-   "tur": "gpu",
-   "ad": "RX 580 8GB",
    "kisi": 6
   },
   {
@@ -99,6 +99,11 @@
   {
    "tur": "cpu",
    "ad": "AMD Ryzen 5 5600",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 5600G",
    "kisi": 1
   },
   {
@@ -288,17 +293,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 9070",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 9070 XT",
    "kisi": 1
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 329,
+ "kuyrukta": 327,
  "eklenen": [
   {
    "tur": "gpu",
