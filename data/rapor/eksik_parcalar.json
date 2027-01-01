@@ -1746,8 +1746,40 @@
    "gereksinim": "minimum",
    "alan": "gpu",
    "metin": "Intel HD Graphics"
+  },
+  {
+   "oyun": "Megabonk",
+   "id": 3405340,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "no"
+  },
+  {
+   "oyun": "Megabonk",
+   "id": 3405340,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "potato"
+  },
+  {
+   "oyun": "Megabonk",
+   "id": 3405340,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "yes"
+  },
+  {
+   "oyun": "Megabonk",
+   "id": 3405340,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "potato 2"
   }
  ],
- "okunamayan_toplam": 289,
+ "okunamayan_toplam": 293,
  "guven_tutarsiz": []
 }

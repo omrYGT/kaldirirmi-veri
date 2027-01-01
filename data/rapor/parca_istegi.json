@@ -9,7 +9,7 @@
   {
    "tur": "gpu",
    "ad": "RX 580 8GB",
-   "kisi": 8
+   "kisi": 9
   },
   {
    "tur": "gpu",
@@ -303,7 +303,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 327,
+ "kuyrukta": 328,
  "eklenen": [
   {
    "tur": "gpu",
