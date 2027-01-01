@@ -408,6 +408,17 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I5-5287U",
+   "sayi": 2,
+   "oyunlar": [
+    "Death Fungeon",
+    "Paradox Soul"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I5-6402P",
    "sayi": 2,
    "oyunlar": [
@@ -495,16 +506,6 @@
    "sayi": 1,
    "oyunlar": [
     "How to Fish"
-   ],
-   "yeni": true
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I5-5287U",
-   "sayi": 1,
-   "oyunlar": [
-    "Death Fungeon"
    ],
    "yeni": true
   },

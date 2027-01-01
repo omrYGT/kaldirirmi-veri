@@ -50,7 +50,8 @@
   {"ad": "UHD 610", "marka": "Intel", "puan": 2.5, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["UHD 610"], "kaynak": "Parça kataloğu: Technical City 2.9, Notebookcheck 2.6 (kıyas: HD 4600, HD 520, HD 6000)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "R5 M430", "marka": "AMD", "puan": 4.0, "vram": 2, "laptop": true, "watt": 18, "diger_adlar": ["Radeon R5 M430"], "eslesme": ["R5 M430"], "kaynak": "Parça kataloğu: Technical City 4.1, Notebookcheck 3.8 (kıyas: HD 6670, HD 6570, R7 240)", "eklenme": "2026-12-31", "katalog": true},
   {"ad": "R7 M360", "marka": "AMD", "puan": 4.0, "vram": 4, "laptop": true, "diger_adlar": ["Radeon R7 M360"], "eslesme": ["R7 M360"], "kaynak": "Parça kataloğu: Technical City 4.1, Notebookcheck 4.2 (kıyas: HD 6570, HD 6670, R7 240)", "eklenme": "2026-12-31", "katalog": true},
-  {"ad": "R7 M340", "marka": "AMD", "puan": 4.0, "vram": 4, "laptop": true, "diger_adlar": ["Radeon R7 M340"], "eslesme": ["R7 M340"], "kaynak": "Parça kataloğu: Technical City 3.8, Notebookcheck 4.2 (kıyas: R5 M330, HD 7670M, HD 6670)", "eklenme": "2027-01-01", "katalog": true}
+  {"ad": "R7 M340", "marka": "AMD", "puan": 4.0, "vram": 4, "laptop": true, "diger_adlar": ["Radeon R7 M340"], "eslesme": ["R7 M340"], "kaynak": "Parça kataloğu: Technical City 3.8, Notebookcheck 4.2 (kıyas: R5 M330, HD 7670M, HD 6670)", "eklenme": "2027-01-01", "katalog": true},
+  {"ad": "UHD 605", "marka": "Intel", "puan": 2.0, "vram": 0, "laptop": false, "dahili": true, "eslesme": ["UHD 605"], "kaynak": "Parça kataloğu: Technical City 2.0, Notebookcheck 2.1 (kıyas: HD 4000, HD 4400, UHD 600)", "eklenme": "2027-01-01", "katalog": true}
  ],
  "cpu": [
   {"ad": "AMD Ryzen 5 7500X3D", "marka": "AMD", "puan": 159, "laptop": false, "eslesme": ["RYZEN 5 7500X3D"], "kaynak": "Parça kataloğu: Technical City 157, Wikipedia (hız, çekirdek, bellek) 159, Club386 oyun testleri (7 oyun, 1080p: 7800X3D'nin %93'ü) 163 (kıyas: Ryzen 5 7600X3D, Ryzen 5 5500X3D, Ryzen 7 5700X3D)", "eklenme": "2026-12-25", "katalog": true},
@@ -202,7 +203,8 @@
   {"ad": "Intel Core Ultra 9 290HX Plus", "marka": "Intel", "puan": 151, "laptop": true, "eslesme": ["ULTRA 9 290HX PLUS"], "kaynak": "Parça kataloğu: Technical City 151, Notebookcheck 154, Wikipedia (hız, çekirdek, bellek) 146 (kıyas: Core Ultra 9 285HX, Core Ultra 9 275HX, Core Ultra 9 285)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "Intel Core i5-760", "marka": "Intel", "puan": 19, "laptop": false, "eslesme": ["I5-760"], "kaynak": "Parça kataloğu: Technical City 19, Wikipedia (hız, çekirdek, bellek) 19 (kıyas: Core i5-750, FX-4100, Core i7-920)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "Intel Core i3-2328M", "marka": "Intel", "puan": 12, "laptop": true, "eslesme": ["I3-2328M"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 13 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2027-01-01", "katalog": true},
-  {"ad": "Intel Core i5-8257U", "marka": "Intel", "puan": 49, "laptop": true, "eslesme": ["I5-8257U"], "kaynak": "Parça kataloğu: Technical City 54, Notebookcheck 45 (kıyas: Core i5-9300H, Core i5-9300HF, Core i5-1035G1)", "eklenme": "2027-01-01", "katalog": true}
+  {"ad": "Intel Core i5-8257U", "marka": "Intel", "puan": 49, "laptop": true, "eslesme": ["I5-8257U"], "kaynak": "Parça kataloğu: Technical City 54, Notebookcheck 45 (kıyas: Core i5-9300H, Core i5-9300HF, Core i5-1035G1)", "eklenme": "2027-01-01", "katalog": true},
+  {"ad": "Intel Pentium Silver N5000", "marka": "Intel", "puan": 16, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 16, Notebookcheck 15 (kıyas: Core 2 Quad Q9550, Core i5-6200U, Core 2 Quad Q6600)", "eklenme": "2027-01-01", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

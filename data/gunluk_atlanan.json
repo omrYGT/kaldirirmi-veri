@@ -71,6 +71,11 @@
   "tarih": "2027-01-01",
   "istendi": true
  },
+ "541180": {
+  "neden": "magazada_yok",
+  "tarih": "2027-01-01",
+  "istendi": true
+ },
  "558244": {
   "neden": "oyun_degil",
   "tarih": "2027-01-01",
@@ -203,6 +208,18 @@
   "ad": "Backrooms Chained Together",
   "istendi": true
  },
+ "2228250": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "Endurance Motorsport Series",
+  "istendi": true
+ },
+ "2231020": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "Chronicles: Medieval",
+  "istendi": true
+ },
  "2231770": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -235,6 +252,12 @@
  "2555190": {
   "neden": "oyun_degil",
   "tarih": "2026-12-31",
+  "istendi": true
+ },
+ "2590240": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "METRO 2039",
   "istendi": true
  },
  "2604420": {
