@@ -467,6 +467,25 @@ def cpular():
     return _yenileri_ekle(tekil, yeni_parcalar().get("cpu", []), False)
 
 
+# Ölçümle düzeltilen işlemci puanları (01.01.2027): 18 oyunda 137 satırlık işlemci testi (PurePC, ComputerBase, GamersNexus;
+# RTX 4090 / 5090). Yalnız kullanıcının seçtiği işlemcinin puanıdır (olcum_puani_yaz). Oyun gereksinimlerindeki puan (cpular(),
+# motor/parcalar.py onu okur) bilerek eski kalır: değişseydi bu işlemcileri anan oyunların tahmini herkes için kayardı.
+ISLEMCI_OLCUM = {
+ "AMD Ryzen 5 5500": 90,            # 6 oyunda 6 kez %7-14 düşük; çip 5600G ile aynı (16 MB L3, puanı 90)
+ "Intel Core i5-14600K": 142, "Intel Core i5-14600KF": 142,   # 14 oyunun 13'ünde yüksek, ortanca +%13; testler DDR5-7200: farkın yarısı
+ "Intel Core i5-13600K": 138, "Intel Core i5-13600KF": 138,   # ölçüm değil: 14600K ile neredeyse aynı çip, aradaki fark korundu
+ "AMD Ryzen 5 3600": 79, "AMD Ryzen 5 3600X": 80, "AMD Ryzen 5 3600XT": 81,   # 3600: 8 oyunun 7'sinde yüksek, ortanca +%9
+}
+
+
+def olcum_puani_yaz(cpu_listesi):
+    """Uygulamaya giden işlemci listesine ISLEMCI_OLCUM puanlarını yazar (kayıtlar yerinde değişir)."""
+    eksik = set(ISLEMCI_OLCUM) - {c["ad"] for c in cpu_listesi}
+    assert not eksik, f"Listede olmayan işlemci: {eksik}"
+    for c in cpu_listesi:
+        c["puan"] = ISLEMCI_OLCUM.get(c["ad"], c["puan"])
+
+
 # Seçim listesinde en üstte gösterilen yaygın modeller (genel pazar bilgisine dayalı, yaklaşık)
 YAYGIN_GPU = {
  "RTX 3060 12GB", "RTX 4060", "GTX 1650", "RTX 3050 8GB", "GTX 1660 Super", "RTX 2060 6GB", "RTX 3060 Ti",
@@ -554,6 +573,7 @@ def yaz(klasor=None, no_yol=None):
     """parcalar.json'u yazar (varsayılan: flutter/assets/data). Yazılan dosyanın yolunu döndürür.
     0.10.0+: her parçaya data/parca_no.json'dan kalıcı "no" eklenir (motor/parca_no.py)."""
     g, c = gpular(), cpular()
+    olcum_puani_yaz(c)
     isaretle(g, c)
     for liste, tur in ((g, "GPU"), (c, "CPU")):
         adlar = [x["ad"] for x in liste]

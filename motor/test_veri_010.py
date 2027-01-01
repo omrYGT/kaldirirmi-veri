@@ -1017,6 +1017,25 @@ class ParcaNo(unittest.TestCase):
         self.assertEqual(puan["AMD Ryzen 7 5800"], 108)
         self.assertEqual(puan["AMD Ryzen 9 5900XT"], 113)
 
+    def test_olcumle_duzeltilen_islemci_puanlari(self):
+        """Seçilen işlemcinin puanı değişir; oyun gereksinimlerindeki puanı ve öbür işlemciler değişmez, sıralama bozulmaz"""
+        beklenen = {"AMD Ryzen 5 5500": (100, 90), "Intel Core i5-14600K": (134, 142), "Intel Core i5-14600KF": (134, 142),
+                    "Intel Core i5-13600K": (131, 138), "Intel Core i5-13600KF": (131, 138), "AMD Ryzen 5 3600": (76, 79),
+                    "AMD Ryzen 5 3600X": (78, 80), "AMD Ryzen 5 3600XT": (79, 81)}
+        self.assertEqual(parca_uret.ISLEMCI_OLCUM, {ad: yeni for ad, (_, yeni) in beklenen.items()})
+        yol = parca_uret.yaz(os.path.join(self.gecici.name, "yayin"), no_yol=os.path.join(self.gecici.name, "no.json"))
+        eski = {c["ad"]: c["puan"] for c in parca_uret.cpular()}
+        for liste in (oku(yol)["cpu"], uygulama_verisi.parca_listesi()["cpu"]):
+            puan = {c["ad"]: c["puan"] for c in liste}
+            self.assertEqual({ad: (eski[ad], p) for ad, p in puan.items() if p != eski[ad]}, beklenen)
+            for sira in (("AMD Ryzen 5 3600", "AMD Ryzen 5 3600X", "AMD Ryzen 5 3600XT", "AMD Ryzen 7 3700X"),
+                         ("Intel Core i5-13600", "Intel Core i5-13600K", "Intel Core i5-14600K", "Intel Core i7-12700K",
+                          "Intel Core i7-13700K"), ("AMD Ryzen 5 5600G", "AMD Ryzen 5 5500", "AMD Ryzen 5 5600")):
+                self.assertEqual([puan[a] for a in sira], sorted(puan[a] for a in sira), sira)
+        for ad, (gereksinim, _) in beklenen.items():
+            kisa = ad.replace("Intel Core ", "").replace("AMD ", "").upper()
+            self.assertEqual(parcalar.CPU[kisa], gereksinim, "gereksinim eşleştirme puanı değişmez")
+
     def test_referans_sistem_site_jsondan(self):
         # Gerçek site.json: referans işlemciler parça listesinde olmalı, parcalar.json'a yazılır
         yol = os.path.join(self.gecici.name, "yayin")

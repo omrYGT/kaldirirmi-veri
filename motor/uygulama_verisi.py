@@ -274,6 +274,7 @@ def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
 def parca_listesi():
     """Yayındaki parcalar.json'un tahmin için gereken bölümü, kart düzeltmesi (fk) dahil"""
     gpu, cpu = parca_uret.gpular(), parca_uret.cpular()
+    parca_uret.olcum_puani_yaz(cpu)
     parca_uret.fk_ekle(gpu, topluluk_kalibrasyon.karma_oku()['kart'])
     return {'gpu': gpu, 'cpu': cpu, 'eskiAdlar': parca_uret.eski_adlar(gpu, cpu)}
 
