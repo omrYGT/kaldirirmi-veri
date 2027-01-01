@@ -9,7 +9,7 @@ FPS motorunun üç kopyası aynı sonucu veriyor mu?
   4. Mağazadaki / incelemedeki eski sürümlerin (0.10.2, 0.10.3; kc'yi ve "kalibrasyon" nesnesini bilmez) motoru
      yeni yayında: tahmini "kalibrasyon"suz kayıtla Python motoruyla aynı, rozeti tahminle çelişmiyor, gösterdiği
      YouTube testleri rozetle ve tahminle çelişmiyor; 0.12.1 "kcAyar"lı yayını eskisi gibi okuyor (Python'un eski tavan
-     kuralı, F.tavan_kurali) -> EskiSurumUyumu
+     kuralı, F.tavan_kurali); 0.12.2 bugünkü tavan kuralıyla -> EskiSurumUyumu
   5. Tahmin kaynağı (rozet, güven seviyesi, ölçüm sayıları, aralık): uygulamanın kaynakDurumu (lib/motor/
      kaynak_durumu.dart) ile site/fps_motoru.kaynak_durumu her oyunda ve bozuk veri örneklerinde aynı; sitenin rozet
      metni uygulamanın rozet metniyle (app_tr.arb / app_en.arb) aynı -> KaynakDurumuAyni
@@ -59,6 +59,7 @@ import kanit  # noqa: E402
 import parca_uret  # noqa: E402
 import topluluk_kalibrasyon as TK  # noqa: E402
 import uygulama_verisi  # noqa: E402
+import yazili_inceleme  # noqa: E402
 
 UYGULAMA = os.environ.get("KALDIRIRMI_UYGULAMA") or os.path.join(os.path.dirname(KOK), "kaldirirmi")
 MOTOR = os.path.join(UYGULAMA, "lib", "motor")
@@ -171,11 +172,12 @@ DART_0104 = DART_SARTSIZ.replace(
     ", hedefte, ma == null ? [] : [ma.gpu, ma.vram]]);", "]);")
 assert DART_0104 != DART_SARTSIZ and "hedefte" not in DART_0104 and "minimumAlti" not in DART_0104
 # 0.10.4 kalibrasyon nesnesini (kc) okur: yayının tamamıyla karşılaştırılır; rozet alanlarını üretmez
-ESKI_SURUCU = {"0.10.4": DART_0104, "0.12.1": DART_SARTSIZ}  # verilmeyen sürümler DART_ESKI ile ve kalibrasyonsuz görünümle
+ESKI_SURUCU = {"0.10.4": DART_0104, "0.12.1": DART_SARTSIZ, "0.12.2": DART_SARTSIZ}  # verilmeyen sürümler DART_ESKI ile ve kalibrasyonsuz görünümle
 
-# Yayındaki eski sürümlerin (0.10.2, 0.10.3, 0.10.4, 0.12.1) uygulama deposundaki commit'leri
-ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1", "0.10.4": "237001f", "0.12.1": "c4ef9f9"}
-KARMA_BILEN = {"0.12.1"}             # "karma" / "fk"yi okur; seviye, "hedefte" ve minimum altı bugünkü kuralla
+# Yayındaki eski sürümlerin (0.10.2, 0.10.3, 0.10.4, 0.12.1, 0.12.2) uygulama deposundaki commit'leri
+ESKI_SURUMLER = {"0.10.2": "cca49e7", "0.10.3": "cb9e4f1", "0.10.4": "237001f", "0.12.1": "c4ef9f9", "0.12.2": "4a18998"}
+KARMA_BILEN = {"0.12.1", "0.12.2"}   # "karma" / "fk"yi okur; seviye, "hedefte" ve minimum altı bugünkü kuralla
+YENI_TAVAN = {"0.12.2"}              # işlemci tavanının ayar çarpanını ve "kcAyar"ı bilir (F.TAVAN_AYAR)
 
 # Motor, ../dil.dart'tan sadece l10n'u kullanır (enum etiketleri, Seviye adları gibi görünen metinler).
 DART_DIL = """// Test için boş dil dosyası: hesaplarda l10n hiç çağrılmaz; çağrılırsa test hata verir.
@@ -202,7 +204,8 @@ def sartsiz(oyunlar):
 def karmali_yayin():
     """yayin/ (oyunlar, parcalar), günlük işin data/karma_katsayilari.json'dan yazacağı "karma" ve "fk", data/acilmama.json
     ve data/parca_nesli.json'dan yazacağı "Açılmaz" alanlarıyla (aynı işlevler). Böylece eşitlik, alanlar yayına henüz yazılmamışken de gerçek karma verisiyle denetlenir. kc'li oyunda
-    "kcAyar" yayında henüz yoksa örnek değerle (Düşük'te ölçülmüş gibi: kc / 1,1)."""
+    "kcAyar" yayında henüz yoksa örnek değerle (Düşük'te ölçülmüş gibi: kc / 1,1). Yazılı incelemelerin çarpanı ("yazili"
+    işaretli "ek") data/yazili_incelemeler.json'dan yeniden hesaplanır."""
     oyunlar, p = karmasiz(_oku(os.path.join(KOK, "yayin", "oyunlar.json")),
                           _oku(os.path.join(KOK, "yayin", "parcalar.json")))
     karma = TK.karma_oku()
@@ -211,6 +214,8 @@ def karmali_yayin():
     oyunlar = sartsiz(oyunlar)
     acilmama.oyunlara_ekle(oyunlar)
     acilmama.parcalara_ekle(p["gpu"], p["cpu"])
+    oyunlar = [{a: v for a, v in o.items() if a != "ek" or not v.get("yazili")} for o in oyunlar]
+    yazili_inceleme.oyunlara_ekle(oyunlar, p)
     for o in oyunlar:
         kal = o.get("kalibrasyon") or {}
         if kal.get("kc", 1) > 1:
@@ -599,6 +604,17 @@ class DartIleAyni(unittest.TestCase):
         degisen = sum(1 for o in karmali if F.tahmin(o, pc, "dusuk") != F.tahmin({**o, "karma": None}, pc, "dusuk"))
         self.assertGreater(degisen, len(karmali) / 2)
 
+    def test_yazili_inceleme_carpanlari_var(self):
+        """Eşitlik yazılı incelemelerin çarpanını da deniyor: çarpan Python'da tahmini değiştirir, kaynağı değiştirmez"""
+        yazili = [o for o in self.oyunlar if (o.get("ek") or {}).get("yazili")]
+        if not yazili:
+            self.skipTest("yazılı incelemeyle düzeltilen oyun yok")
+        pc = F.pc_olustur(self.gpu["GTX 1060 6GB"], self.cpu["AMD Ryzen 5 5600"], 16)
+        for o in yazili:
+            eksiz = {a: v for a, v in o.items() if a != "ek"}
+            self.assertEqual(F.kaynak_durumu(o), F.kaynak_durumu(eksiz), o["ad"])
+        self.assertTrue(any(F.tahmin(o, pc) != F.tahmin({**o, "ek": None}, pc) for o in yazili))
+
     def test_her_oyun_her_pc(self):
         self.assertEqual(len(self.dart_sonuc), len(self.durumlar) * len(self.oyunlar))
         sayi, farklar = karsilastir(self.dart_sonuc, self.oyunlar, self.durumlar, self.gpu, self.cpu)
@@ -856,6 +872,7 @@ class EskiSurumUyumu(unittest.TestCase):
         # Eski sürümler "karma" ve "fk" alanlarını okumaz: Python tarafı alansız kayıtla hesaplar
         # 0.12.2 öncesinde işlemci tavanı ayara göre değişmez ve "kcAyar" okunmaz: Python eski tavan kuralıyla
         # "Açılmaz" şartlarını da okumaz: o oyunlarda bugünkü gibi FPS ve seviye gösterir
+        # (0.12.2 ikisini de bilir, yalnız "Açılmaz" şartlarını bilmez)
         yeni_oyunlar = sartsiz(F.tavan_kurali(self.oyunlar, False))
         self.assertGreater(sum("kcAyar" in (o.get("kalibrasyon") or {}) for o in yeni_oyunlar), 20)
         yayin_gorunumu, p = karmasiz(yeni_oyunlar, self.parcalar)
@@ -870,7 +887,7 @@ class EskiSurumUyumu(unittest.TestCase):
                                       motor=self.motor(ref), ana=ESKI_SURUCU.get(surum, DART_ESKI))
                 self.assertEqual(len(sonuc), len(self.durumlar) * len(self.oyunlar))
                 sayi, farklar = karsilastir(
-                    sonuc, yeni_oyunlar if karma_bilen else yayin_gorunumu if yeni_kc else eski_gorunum, self.durumlar, gpu,
+                    sonuc, sartsiz(self.oyunlar) if surum in YENI_TAVAN else yeni_oyunlar if karma_bilen else yayin_gorunumu if yeni_kc else eski_gorunum, self.durumlar, gpu,
                     self.cpu, seviye=F.seviye if karma_bilen else seviye_eski, ek=karma_bilen)
                 print(f"\n{surum} ({ref}) yeni yayında: {sayi} karşılaştırma, {len(farklar)} fark", file=sys.stderr)
                 if farklar:

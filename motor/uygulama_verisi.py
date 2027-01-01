@@ -36,6 +36,7 @@ import rekabetci as R  # noqa: E402
 import gorunen_ad  # noqa: E402
 import steam_dikey  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
+import yazili_inceleme  # noqa: E402
 import yetiskin  # noqa: E402
 
 KOK = os.path.join(os.path.dirname(__file__), "..")
@@ -270,14 +271,19 @@ def kalibrasyon_nesnesi(t, elle, harita_listesi=None):
     return n
 
 
-def kanit_ekle(out, olcumler):
+def parca_listesi():
+    """Yayındaki parcalar.json'un tahmin için gereken bölümü, kart düzeltmesi (fk) dahil"""
+    gpu, cpu = parca_uret.gpular(), parca_uret.cpular()
+    parca_uret.fk_ekle(gpu, topluluk_kalibrasyon.karma_oku()['kart'])
+    return {'gpu': gpu, 'cpu': cpu, 'eskiAdlar': parca_uret.eski_adlar(gpu, cpu)}
+
+
+def kanit_ekle(out, olcumler, parcalar):
     """0.10.0+: YouTube'da ölçülmüş FPS'ler (en fazla 12). Üst düzeyde eski sürümler için süzülmüş liste (eski_surum_kanitlari);
     farklıysa tam liste (katılmayanlar "dis" notuyla, data/kalibrasyon_kararlari.json) "kalibrasyon.kanit"te, k / kc'siz
     nesnede de. Kayıtların bütün tahmin alanları yazıldıktan sonra çağrılır: tahmine katılmayıp yayınlanan tahminden uzak
-    olan test yazılmaz (kanit.uzaklik_denetimi). Dönüş: gizlenenler (günlük rapor için)."""
-    gpu, cpu = parca_uret.gpular(), parca_uret.cpular()
-    parca_uret.fk_ekle(gpu, topluluk_kalibrasyon.karma_oku()['kart'])
-    uzak = kanit.uzaklik_denetimi(out, {'gpu': gpu, 'cpu': cpu, 'eskiAdlar': parca_uret.eski_adlar(gpu, cpu)})
+    olan test yazılmaz (kanit.uzaklik_denetimi). parcalar: parca_listesi(). Dönüş: gizlenenler (günlük rapor için)."""
+    uzak = kanit.uzaklik_denetimi(out, parcalar)
     gizlenen, idler = [], {o['id']: o for o in out}
     liste = kanit.kanitlar(olcumler, topluluk_kalibrasyon.kararlari_oku(), uzak, gizlenen)
     for o in out:
@@ -615,9 +621,11 @@ def main(cikti=None):
         if gv and kanit.yuksek_guven(gv['olcum'], olcutler.get(str(o['id']))):
             gv['yuksek'] = True
     karma_ekle(out, topluluk_kalibrasyon.karma_oku()['oyun'], olcutler)
-    dahili_ekle(out)           # hafif_ekle'den önce: yalnız onun yazdığı "ek" engel değil
+    dahili_ekle(out)           # aşağıdaki ikisinden önce: yalnız onların yazdığı "ek" engel değil
+    parcalar = parca_listesi()
+    yazili = yazili_inceleme.oyunlara_ekle(out, parcalar, surumlu)   # hafif_ekle'den önce: ölçüm genel çarpandan iyidir
     hafif_ekle(out, surumlu)   # karmadan sonra: yalnız hiç ölçümü olmayan oyuna
-    gizlenen_kanit = kanit_ekle(out, yt_olcumler)
+    gizlenen_kanit = kanit_ekle(out, yt_olcumler, parcalar)
     acilmama.oyunlara_ekle(out)   # isteğe bağlı "kartSarti" ve "islemciSarti" (uygulama 0.12.3+)
 
     # Popülerlik sırası: istatistik varsa ona göre, yoksa Steam'den gelen sıraya göre
@@ -681,7 +689,7 @@ def main(cikti=None):
     gpu_yok = sum(1 for o in out if not (o['min'] or {}).get('gpu') and not (o['oner'] or {}).get('gpu'))
     olc_var = sum(1 for o in out if o.get('olc'))
     print(f"{len(out)} oyun yazıldı | ekran kartı bilgisi olmayan: {gpu_yok} | popülerlik verisi: {'var' if ist else 'yok'}"
-          f" | ölçekleme desteği bilinen: {olc_var}")
+          f" | ölçekleme desteği bilinen: {olc_var} | yazılı incelemeyle düzeltilen: {sum(1 for o, *_ in yazili if 'ek' in o)}")
     taninmayan = [x for x in rapor['parcalar'] if x['durum'] == 'taninmadi']
     print(f"Tanınmayan parça adı: {len(taninmayan)} | okunamayan gereksinim: {len(okunamayan)}")
     return rapor

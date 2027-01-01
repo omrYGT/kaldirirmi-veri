@@ -24,6 +24,7 @@ import parcalar  # noqa: E402
 import steam_ek  # noqa: E402
 import topluluk_kalibrasyon  # noqa: E402
 import uygulama_verisi  # noqa: E402
+import yazili_inceleme  # noqa: E402
 import gunluk  # noqa: E402  (arac/; kanit yolu ekler)
 import youtube_fps  # noqa: E402
 
@@ -432,7 +433,8 @@ class ElleOkumaHatti(unittest.TestCase):
         aile = {*temeller, *temeller.values()}
         elle = {o["id"]: o.get("ek") for o in TK.surum_farklari([{"id": a} for a in aile])}
         for hat in (self.once[0], oyunlar):
-            self.assertEqual({a for a, o in hat.items() if "ek" in o and a not in carpanlar and not hafif_mi(o)}, aile)
+            self.assertEqual({a for a, o in hat.items() if "ek" in o and a not in carpanlar and not hafif_mi(o)
+                              and not o["ek"].get("yazili")}, aile)
         self.assertEqual({a: self.once[0][a]["ek"] for a in aile}, elle)
         tum = oyunlar[-4]["ek"]["tum"]
         for a in aile:
@@ -1121,6 +1123,35 @@ class YayinDosyalari(unittest.TestCase):
         for o in self.oyunlar:
             self.assertEqual({**o, "lowOran": 0}, {**dosyasiz[o["id"]], "lowOran": 0}, o["ad"])
 
+    def test_yazili_inceleme_carpani_yalniz_kendi_oyunlarini_degistirir(self):
+        """data/yazili_incelemeler.json olmadan üretilen listeyle: öteki bütün oyunlar birebir aynı; düzeltilen oyunda yalnız "ek"
+        ve (tahmine katılmayan testler tahmine uzaklığına göre gizlendiği için) test listesi değişir. Rozet, güven, aralık aynı."""
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as c, \
+                mock.patch.object(yazili_inceleme, "oku", functools.partial(yazili_inceleme.oku, os.path.join(d, "yok.json"))):
+            shutil.copytree(self.gecici.name, d, dirs_exist_ok=True)
+            uygulama_verisi.main(d)
+            dosyasiz = {o["id"]: o for o in oku(os.path.join(d, "oyunlar.json"))}
+        self.assertIn("UYARI: yok.json okunamadı", c.getvalue())
+        self.assertEqual(len(dosyasiz), len(self.oyunlar))
+
+        def sade(o):
+            kal = {a: v for a, v in (o.get("kalibrasyon") or {}).items() if a != "kanit"}
+            return {**{a: v for a, v in o.items() if a not in ("ek", "kalibrasyon")}, **({"kalibrasyon": kal} if kal else {})}
+        duzeltilen = set()
+        for o in self.oyunlar:
+            eski = dosyasiz[o["id"]]
+            if not (o.get("ek") or {}).get("yazili"):
+                self.assertEqual(o, eski, o["ad"])
+                continue
+            duzeltilen.add(o["id"])
+            self.assertNotIn("ek", eski, o["ad"])
+            self.assertEqual(sade(o), sade(eski), o["ad"])
+            self.assertEqual((set(o["ek"]), kanit.F.kaynak(o), o["aralik"]), ({"gpu", "yazili"}, "gereksinim", 0.4), o["ad"])
+            self.assertTrue(0.4 <= o["ek"]["gpu"] <= 2.5, o["ad"])
+            self.assertFalse({"k", "karma", "guven", "kanit"} & set(o), o["ad"])
+        self.assertLessEqual(duzeltilen, set(yazili_inceleme.oku()))
+        self.assertFalse(duzeltilen & set(topluluk_kalibrasyon.gereksinim_duzeltmeleri()))
+
     def test_ust_duzey_kanit_eski_surum_kurali(self):
         """kc'yi, "kalibrasyon"u ve "dis"i bilmeyen sürümler (0.10.3 ve öncesi) üst düzey "kanit"i notsuz gösterir:
         üst düzeyde k yoksa boş; varsa yalnız tahmine katılan testler, en fazla guven.youtube kadar. Tam liste (farklıysa)
@@ -1153,10 +1184,12 @@ class YayinDosyalari(unittest.TestCase):
         temelli = {i for o in oku(os.path.join(uygulama_verisi.KOK, "data", "elle_oyunlar.json"))
                    if o.get("temel") is not None for i in (o["appid"], o["temel"])}
         # Gereksinim çarpanı (data/gereksinim_duzeltme.json) yayına ertesi günlük işte girer
-        # Kalan "ek"ler yalnız hafif_ekle'nin yazdığı (HafifOyunlar)
-        carpanlar = topluluk_kalibrasyon.gereksinim_duzeltmeleri()
+        # Kalan "ek"ler yalnız hafif_ekle'nin (HafifOyunlar) ve yazılı incelemelerin (YaziliIncelemeHatti) yazdığı
+        carpanlar, yazili = topluluk_kalibrasyon.gereksinim_duzeltmeleri(), yazili_inceleme.oku()
         for o in self.oyunlar:
-            if o["id"] not in temelli:
+            if (o.get("ek") or {}).get("yazili"):
+                self.assertIn(o["id"], set(yazili) - set(carpanlar) - temelli, o["ad"])
+            elif o["id"] not in temelli:
                 bekle = carpanlar.get(o["id"]) or (topluluk_kalibrasyon.HAFIF_EK if hafif_mi(o) else None)
                 self.assertEqual(o.get("ek"), bekle, o["ad"])
 
@@ -1381,6 +1414,48 @@ class HafifOyunlar(unittest.TestCase):
         self.assertEqual(sonuc[0], sonuc[1])
         self.assertIn("k", sonuc[1])
         self.assertNotIn("ek", sonuc[1])
+
+
+class YaziliIncelemeHatti(unittest.TestCase):
+    """01.01.2027: yazılı incelemelerin çarpanı günlük hatta (kuralın kendisi: motor/test_yazili_inceleme.py)."""
+
+    def test_olcum_gelince_kalkar_ve_hesaba_karismaz(self):
+        """Oyun gerçek test kazanır: yazılı inceleme satırları olsa da olmasa da, yayında çarpanı dursa da durmasa da katsayılar
+        (k, kc, karma, fk) ve yeni liste aynıdır; "ek" kalkar."""
+        yayin = [{a: v for a, v in o.items() if a != "ek" or not v.get("yazili")}
+                 for o in oku(os.path.join(topluluk_kalibrasyon.KOK, "yayin", "oyunlar.json"))]
+        parcalar = oku(os.path.join(topluluk_kalibrasyon.KOK, "yayin", "parcalar.json"))
+
+        def satirlari(o):      # iki kartta da tahminin 1,5 katı ölçülmüş
+            s = [{"oyun_id": o["id"], "gpu": g, "cpu": "AMD Ryzen 5 5600", "coz": 1080, "ayar": "yuksek", "fps": 1, "kaynak": "S"}
+                 for g in ("GTX 1650", "GTX 1060 6GB")]
+            return [{**x, "fps": 1.5 * kanit.F.tahmin(o, y["pc"])[0]} for x, y in zip(s, yazili_inceleme.olcumlere_cevir(s, parcalar))]
+        oyun = next(o for o in yayin if yazili_inceleme.uygun(o) and not hafif_mi(o)
+                    and yazili_inceleme.carpan(o, yazili_inceleme.olcumlere_cevir(satirlari(o), parcalar)))
+        hedef, satirlar = oyun["id"], {oyun["id"]: satirlari(oyun)}
+        testler = [olcum(oyun_id=hedef, video=f"yazili{i}", gpu=g, fps=f) for i, (g, f) in
+                   enumerate((("GTX 1650", 60.0), ("GTX 1060 6GB", 84.0), ("RTX 3060", 130.0)))]
+        sonuc = []
+        for olcumler, ek, yazili in (([], None, satirlar), (testler, None, {}), (testler, None, satirlar),
+                                     (testler, {"gpu": 0.5, "yazili": True}, satirlar)):
+            with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+                kok = os.path.join(d, "kok")
+                os.makedirs(os.path.join(kok, "yayin"))
+                with open(os.path.join(kok, "yayin", "oyunlar.json"), "w", encoding="utf-8") as f:
+                    json.dump([{**o, "ek": ek} if ek and o["id"] == hedef else o for o in yayin], f)
+                shutil.copy(os.path.join(topluluk_kalibrasyon.KOK, "yayin", "parcalar.json"), os.path.join(kok, "yayin"))
+                with mock.patch.object(topluluk_kalibrasyon, "KOK", kok), mock.patch.object(yazili_inceleme, "oku", lambda y=yazili: y), \
+                        gunluk_hat(d, olcumler):
+                    uygulama_verisi.main(d)
+                sonuc.append((next(o for o in oku(os.path.join(d, "oyunlar.json")) if o["id"] == hedef),
+                              oku(os.path.join(d, "hat_katsayi.json")), oku(os.path.join(d, "hat_karma.json"))))
+        testsiz, *testli = sonuc
+        self.assertAlmostEqual(testsiz[0]["ek"]["gpu"], 1.5 ** 0.6, delta=0.02)
+        self.assertEqual(("k" in testsiz[0], testsiz[1]), (False, {}))
+        self.assertEqual(testli[0], testli[1])
+        self.assertEqual(testli[0], testli[2])
+        self.assertIn("k", testli[0][0])
+        self.assertNotIn("ek", testli[0][0])
 
 
 class KarmaGunluk(unittest.TestCase):
