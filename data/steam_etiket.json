@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 65,
+  "sayi": 67,
   "tarih": "2027-01-01"
  },
  "oyunlar": {
@@ -22747,6 +22747,31 @@
    ],
    "tarih": "2026-12-13"
   },
+  "3070520": {
+   "etiket": [
+    "Horror",
+    "Survival Horror",
+    "Atmospheric",
+    "Hidden Object",
+    "Puzzle",
+    "PvP",
+    "Stealth",
+    "Logic",
+    "3D",
+    "First-Person",
+    "Psychological Horror",
+    "Action",
+    "Multiple Endings",
+    "Multiplayer",
+    "Realistic",
+    "Loot",
+    "Thriller",
+    "Adventure",
+    "Survival",
+    "Cinematic"
+   ],
+   "tarih": "2027-01-01"
+  },
   "307690": {
    "etiket": [
     "Open World",
@@ -27502,6 +27527,31 @@
     "Great Soundtrack"
    ],
    "tarih": "2026-12-16"
+  },
+  "4031280": {
+   "etiket": [
+    "2D",
+    "Pixel Graphics",
+    "Cozy",
+    "Building",
+    "Sandbox",
+    "Moddable",
+    "Crafting",
+    "Cute",
+    "Character Customization",
+    "Multiplayer",
+    "Design & Illustration",
+    "Romance",
+    "Relaxing",
+    "Casual",
+    "Comedy",
+    "Colorful",
+    "Retro",
+    "God Game",
+    "RPG",
+    "2D Platformer"
+   ],
+   "tarih": "2027-01-01"
   },
   "403640": {
    "etiket": [

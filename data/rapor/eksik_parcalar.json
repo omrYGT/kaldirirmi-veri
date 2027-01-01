@@ -1738,8 +1738,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Intel Core 2 Duo, AMD 64x2 or above"
+  },
+  {
+   "oyun": "Boku Boku",
+   "id": 4031280,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel HD Graphics"
   }
  ],
- "okunamayan_toplam": 288,
+ "okunamayan_toplam": 289,
  "guven_tutarsiz": []
 }
