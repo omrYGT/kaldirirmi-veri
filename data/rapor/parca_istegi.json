@@ -1259,6 +1259,12 @@
    "ad": "Intel Core 2 Quad Q8300",
    "puan": 15,
    "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD A10-5800B",
+   "puan": 20,
+   "tarih": "2027-01-01"
   }
  ]
 }
