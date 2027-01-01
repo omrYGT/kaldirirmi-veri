@@ -1789,8 +1789,16 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "potato 2"
+  },
+  {
+   "oyun": "Revolution Ace",
+   "id": 274560,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "2.0+ GHZ Dual Core Processor"
   }
  ],
- "okunamayan_toplam": 293,
+ "okunamayan_toplam": 294,
  "guven_tutarsiz": []
 }

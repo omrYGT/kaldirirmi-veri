@@ -20032,5 +20032,278 @@
   "pop": 13.467,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3217240,
+  "ad": "Soccer Manager 2027",
+  "ucretsiz": true,
+  "turler": [
+   "Simulation",
+   "Sports",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "23 Oct, 2024",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3217240/aa5941a594b2936fda7746e41ba13e30d29e8ed2/header.jpg?t=1791397045",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: 1 GHz or higher\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 1650 / AMD Radeon 5500 XT\nDirectX: Version 11\nStorage: 2 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "1 GHz or higher",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1650 / AMD Radeon 5500 XT",
+     "directx": "Version 11",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 439700,
+  "ad": "Z1 Battle Royale: Test Server",
+  "ucretsiz": false,
+  "turler": [
+   "Massively Multiplayer"
+  ],
+  "cikis_tarihi": "24 Feb, 2016",
+  "yakinda": false,
+  "inceleme": 1915,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/439700/header.jpg?t=1623781388",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 SP1 64 bit\nProcessor: Intel i3 Dual-Core with Hyper-Threading (required)\nMemory: 4 GB RAM\nGraphics: nVidia GeForce GTX 275 series or higher\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 SP1 64 bit",
+     "islemci": "Intel i3 Dual-Core with Hyper-Threading (required)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 275 series or higher",
+     "directx": "Version 10",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7 SP1 64 bit\nProcessor: Intel i5 Quad Core or higher / AMD Phenom II X6 or higher\nMemory: 8 GB RAM\nGraphics: nVidia GeForce GTX 560 series or higher / AMD HD 6870 or higher\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 SP1 64 bit",
+     "islemci": "Intel i5 Quad Core or higher / AMD Phenom II X6 or higher",
+     "ram": "8 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 560 series or higher / AMD HD 6870 or higher",
+     "directx": "Version 10",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 11.245,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 362300,
+  "ad": "Just Survive Test Server",
+  "ucretsiz": false,
+  "turler": [
+   "Massively Multiplayer"
+  ],
+  "cikis_tarihi": "16 Apr, 2015",
+  "yakinda": false,
+  "inceleme": 298,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/362300/header.jpg?t=1625078517",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 64 bit\nProcessor: Intel i3 Dual-Core with Hyper-Threading (required)\nMemory: 4 GB RAM\nGraphics: nVidia GeForce GTX 275 series or higher\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64 bit",
+     "islemci": "Intel i3 Dual-Core with Hyper-Threading (required)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 275 series or higher",
+     "directx": "Version 10",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7 64 bit\nProcessor: Intel i5 Quad Core or higher / AMD Phenom II X6 or higher\nMemory: 8 GB RAM\nGraphics: nVidia GeForce GTX 560 series or higher / AMD HD 6870 or higher\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: DirectX compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64 bit",
+     "islemci": "Intel i5 Quad Core or higher / AMD Phenom II X6 or higher",
+     "ram": "8 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 560 series or higher / AMD HD 6870 or higher",
+     "directx": "Version 10",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 8.824,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 300400,
+  "ad": "Unpossible",
+  "ucretsiz": false,
+  "turler": [
+   "Racing"
+  ],
+  "cikis_tarihi": "3 Jul, 2015",
+  "yakinda": false,
+  "inceleme": 119,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/300400/header.jpg?t=1447361785",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP or newer\nProcessor: 2GHz\nMemory: 2 GB RAM\nGraphics: DX9 / Shader Model 2.0 or newer graphics card\nStorage: 200 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP or newer",
+     "islemci": "2GHz",
+     "ram": "2 GB RAM",
+     "ekran_karti": "DX9 / Shader Model 2.0 or newer graphics card",
+     "depolama": "200 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 7.632,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 295110,
+  "ad": "Just Survive",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer"
+  ],
+  "cikis_tarihi": "15 Jan, 2015",
+  "yakinda": false,
+  "inceleme": 62691,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/295110/header.jpg?t=1540317442",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7, 8, 8.1, 10 (64 bit only)\nProcessor: Intel i3 Dual-Core with Hyper-Threading (required)\nMemory: 4 GB RAM\nGraphics: nVidia GeForce GTX 275 series or higher / AMD Radeon HD 4870 X2 series or higher\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: DirectX Compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, 8.1, 10 (64 bit only)",
+     "islemci": "Intel i3 Dual-Core with Hyper-Threading (required)",
+     "ram": "4 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 275 series or higher / AMD Radeon HD 4870 X2 series or higher",
+     "directx": "Version 10",
+     "depolama": "20 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7, 8, 8.1, 10 (64 bit only)\nProcessor: Intel i5 Quad Core or higher / AMD Phenom II X6 or higher\nMemory: 8 GB RAM\nGraphics: nVidia GeForce GTX 960 series or higher / AMD Radeon R9 280X series or higher\nDirectX: Version 10\nNetwork: Broadband Internet connection\nStorage: 20 GB available space\nSound Card: DirectX compatible Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8, 8.1, 10 (64 bit only)",
+     "islemci": "Intel i5 Quad Core or higher / AMD Phenom II X6 or higher",
+     "ram": "8 GB RAM",
+     "ekran_karti": "nVidia GeForce GTX 960 series or higher / AMD Radeon R9 280X series or higher",
+     "directx": "Version 10",
+     "depolama": "20 GB available space"
+    }
+   }
+  },
+  "pop": 15.79,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 274560,
+  "ad": "Revolution Ace",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "19 Mar, 2014",
+  "yakinda": false,
+  "inceleme": 1480,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/274560/header.jpg?t=1572476830",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows XP SP2 or greater\nProcessor: 2.0+ GHZ Dual Core Processor\nMemory: 1 GB RAM\nGraphics: 256 MB Video Card\nStorage: 2 GB available space\nSound Card: Windows Supported Sound Card",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP SP2 or greater",
+     "islemci": "2.0+ GHZ Dual Core Processor",
+     "ram": "1 GB RAM",
+     "ekran_karti": "256 MB Video Card",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nGraphics: Video Card with Shader Model 3 support",
+    "alanlar": {
+     "ekran_karti": "Video Card with Shader Model 3 support"
+    }
+   }
+  },
+  "pop": 10.909,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2420,
+  "ad": "The Ship: Single Player",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "20 Nov, 2006",
+  "yakinda": false,
+  "inceleme": 397,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420/header.jpg?t=1447350944",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 1.8 GHz Processor, 512MB RAM, DirectX 8 level graphics card (1024x768), Windows 2000/XP/ME/98, Mouse, Keyboard, Internet Connection, DirectX 9.0c\nRecommended: 2.8 GHz Processor, 1024MB RAM, DirectX 9 capable Graphics Card (1024x768), Windows 2000/XP/ME/98, Mouse, Keyboard, Internet Connection, DirectX 9.0c",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.197,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2400,
+  "ad": "The Ship: Murder Party",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "11 Jul, 2006",
+  "yakinda": false,
+  "inceleme": 2560,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2400/header.jpg?t=1594373405",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum: 1.8 GHz Processor, 512MB RAM, DirectX 8 level graphics card (1024x768), Windows 2000/XP/ME/98, Mouse, Keyboard, Internet Connection, DirectX 9.0c\nRecommended: 2.8 GHz Processor, 1024MB RAM, DirectX 9 capable Graphics Card (1024x768), Windows 2000/XP/ME/98, Mouse, Keyboard, Internet Connection, DirectX 9.0c",
+    "alanlar": {}
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.623,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

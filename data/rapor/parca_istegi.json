@@ -4,7 +4,7 @@
   {
    "tur": "gpu",
    "ad": "R7 240",
-   "kisi": 14
+   "kisi": 15
   },
   {
    "tur": "gpu",
@@ -79,11 +79,6 @@
   {
    "tur": "gpu",
    "ad": "HD 6570",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "HD 8570",
    "kisi": 2
   },
   {
@@ -288,7 +283,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 329,
+ "kuyrukta": 331,
  "eklenen": [
   {
    "tur": "gpu",
