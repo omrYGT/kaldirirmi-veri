@@ -153,11 +153,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "Intel Core i5-3470",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core i5-7200U",
    "kisi": 1
   },
@@ -320,15 +315,10 @@
    "tur": "gpu",
    "ad": "RX 9070 XT",
    "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "Radeon 610M",
-   "kisi": 1
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 317,
+ "kuyrukta": 319,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1282,6 +1272,18 @@
    "tur": "cpu",
    "ad": "AMD Ryzen 5 40",
    "puan": 45,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Pentium N3710",
+   "puan": 9,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core Ultra 7 270K Plus",
+   "puan": 156,
    "tarih": "2027-01-01"
   }
  ]

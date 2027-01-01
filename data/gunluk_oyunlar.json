@@ -17864,5 +17864,203 @@
   "pop": 15.165,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3285700,
+  "ad": "Life is Feudal: Arden",
+  "ucretsiz": true,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Massively Multiplayer",
+   "RPG",
+   "Simulation",
+   "Free To Play",
+   "Early Access"
+  ],
+  "cikis_tarihi": "25 Feb, 2025",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3285700/45ceea988453e2e5b86e9782c517ae2cf4fc3f0d/header.jpg?t=1796042565",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: 64-bit - Windows 8.1, 10, 11\nProcessor: Intel - Core i5 2.5 GHz, AMD - Phenom II X4 2.5 GHz\nMemory: 8 GB RAM\nGraphics: NVIDIA - GeForce® GTX 660, AMD - Radeon™ HD 6970\nDirectX: Version 11\nNetwork: Broadband Internet connection\nStorage: 50 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "64-bit - Windows 8.1, 10, 11",
+     "islemci": "Intel - Core i5 2.5 GHz, AMD - Phenom II X4 2.5 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA - GeForce® GTX 660, AMD - Radeon™ HD 6970",
+     "directx": "Version 11",
+     "depolama": "50 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: 64-bit - Windows 8.1, 10, 11\nProcessor: Intel - Core i7 3.0 GHz\nMemory: 16 GB RAM\nGraphics: NVIDIA - GeForce® GTX 980, AMD - Radeon™ RX 480\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 50 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "64-bit - Windows 8.1, 10, 11",
+     "islemci": "Intel - Core i7 3.0 GHz",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA - GeForce® GTX 980, AMD - Radeon™ RX 480",
+     "directx": "Version 12",
+     "depolama": "50 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2928640,
+  "ad": "Countryball: World 1930",
+  "ucretsiz": true,
+  "turler": [
+   "RPG",
+   "Strategy",
+   "Free To Play"
+  ],
+  "cikis_tarihi": "23 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2928640/12b870f6b411fa32ae31e689d2d386202a408dc5/header.jpg?t=1795461040",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 (64-bit) or later\nProcessor: Intel Core i3-3220 / AMD FX-4100 or equivalent\nMemory: 2 GB RAM\nGraphics: Intel HD Graphics 4000 / NVIDIA GeForce GT 710 / AMD Radeon HD 5450 (DirectX 11 compatible)\nDirectX: Version 11\nStorage: 500 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 (64-bit) or later",
+     "islemci": "Intel Core i3-3220 / AMD FX-4100 or equivalent",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Intel HD Graphics 4000 / NVIDIA GeForce GT 710 / AMD Radeon HD 5450 (DirectX 11 compatible)",
+     "directx": "Version 11",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 or Windows 11 (64-bit)\nProcessor: Intel Core i5-8400 / AMD Ryzen 3 3300X or better\nMemory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 1050 / AMD Radeon RX 560 or better\nDirectX: Version 12\nStorage: 1 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 or Windows 11 (64-bit)",
+     "islemci": "Intel Core i5-8400 / AMD Ryzen 3 3300X or better",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1050 / AMD Radeon RX 560 or better",
+     "directx": "Version 12",
+     "depolama": "1 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4045480,
+  "ad": "Drawquarium",
+  "ucretsiz": false,
+  "turler": [
+   "Simulation"
+  ],
+  "cikis_tarihi": "13 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 977,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4045480/84e76865a2649679dfb1687354ba0e5a05f44b0b/header.jpg?t=1797012384",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64bit\nProcessor: Quad-core Intel i5-8400 / AMD Ryzen 5 1600 (or equivalent)\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 1060 / AMD RX 580 (6 GB VRAM)\nDirectX: Version 12\nStorage: 700 MB available space\nSound Card: DirectX compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64bit",
+     "islemci": "Quad-core Intel i5-8400 / AMD Ryzen 5 1600 (or equivalent)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1060 / AMD RX 580 (6 GB VRAM)",
+     "directx": "Version 12",
+     "depolama": "700 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64bit\nProcessor: Quad-core Intel i5-8400 / AMD Ryzen 5 1600 (or equivalent)\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 1060 / AMD RX 580 (6 GB VRAM)\nDirectX: Version 12\nStorage: 700 MB available space\nSound Card: DirectX compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64bit",
+     "islemci": "Quad-core Intel i5-8400 / AMD Ryzen 5 1600 (or equivalent)",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1060 / AMD RX 580 (6 GB VRAM)",
+     "directx": "Version 12",
+     "depolama": "700 MB available space"
+    }
+   }
+  },
+  "pop": 10.369,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3819640,
+  "ad": "Megastore Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "2 Feb, 2026",
+  "yakinda": false,
+  "inceleme": 2519,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3819640/188e0b6ab9b1909d6da6c54e81856ff0d1401717/header.jpg?t=1796865332",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows (64-bit) 10\nProcessor:  i5 3550 / RYZEN 5 2500X\nMemory: 4 GB RAM\nGraphics: NVIDIA GTX 1050ti\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows (64-bit) 10",
+     "islemci": "i5 3550 / RYZEN 5 2500X",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1050ti",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows (64-bit) 10\nProcessor: i5 7600K / Ryzen 5 2600x\nMemory: 8 GB RAM\nGraphics:  NVIDIA GTX 1060 3GB\nDirectX: Version 11\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows (64-bit) 10",
+     "islemci": "i5 7600K / Ryzen 5 2600x",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 1060 3GB",
+     "directx": "Version 11",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 11.602,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3547270,
+  "ad": "Worming from Home",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "4 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 1307,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3547270/ee969d02d018bae0fb224a6cdbbd680774aa7ab4/header.jpg?t=1793127403",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 10.747,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

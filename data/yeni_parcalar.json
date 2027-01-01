@@ -190,7 +190,9 @@
   {"ad": "AMD A10-5800B", "marka": "AMD", "puan": 20, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 20, Wikipedia (hız, çekirdek, bellek) 20 (kıyas: FX-4300, FX-4350, A8-7600)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "AMD Athlon II X3 440", "marka": "AMD", "puan": 11, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 11, Wikipedia (hız, çekirdek, bellek) 11 (kıyas: Athlon II X4 640, A6-7400K, Core i3-2100)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "Intel Core i3-3227U", "marka": "Intel", "puan": 13, "laptop": true, "eslesme": ["I3-3227U"], "kaynak": "Parça kataloğu: Technical City 13, Notebookcheck 13 (kıyas: Core i5-3337U, Core i3-5005U, Core i3-2100)", "eklenme": "2027-01-01", "katalog": true},
-  {"ad": "AMD Ryzen 5 40", "marka": "AMD", "puan": 45, "laptop": true, "eslesme": ["RYZEN 5 40"], "kaynak": "Parça kataloğu: Technical City 46, Notebookcheck 45, Wikipedia (hız, çekirdek, bellek) 41 (kıyas: Ryzen 3 7330U, Ryzen 5 7520U, Ryzen AI 5 330)", "eklenme": "2027-01-01", "katalog": true}
+  {"ad": "AMD Ryzen 5 40", "marka": "AMD", "puan": 45, "laptop": true, "eslesme": ["RYZEN 5 40"], "kaynak": "Parça kataloğu: Technical City 46, Notebookcheck 45, Wikipedia (hız, çekirdek, bellek) 41 (kıyas: Ryzen 3 7330U, Ryzen 5 7520U, Ryzen AI 5 330)", "eklenme": "2027-01-01", "katalog": true},
+  {"ad": "Intel Pentium N3710", "marka": "Intel", "puan": 9, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 8.9, Notebookcheck 8.4, Wikipedia (hız, çekirdek, bellek) 9.5 (kıyas: Core 2 Quad Q6600, Core 2 Quad Q9550, Core i3-2100)", "eklenme": "2027-01-01", "katalog": true},
+  {"ad": "Intel Core Ultra 7 270K Plus", "marka": "Intel", "puan": 156, "laptop": false, "eslesme": ["ULTRA 7 270K PLUS"], "kaynak": "Parça kataloğu: Technical City 159, Notebookcheck 156, Wikipedia (hız, çekirdek, bellek) 152 (kıyas: Core Ultra 9 285K, Core Ultra 9 285, Core i9-14900KS)", "eklenme": "2027-01-01", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
