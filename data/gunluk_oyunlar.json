@@ -17824,5 +17824,45 @@
   "pop": 0.0,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 920210,
+  "ad": "LEGO® Star Wars™: The Skywalker Saga",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "5 Apr, 2022",
+  "yakinda": false,
+  "inceleme": 38819,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920210/header.jpg?t=1793839537",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-2400 or AMD Ryzen 3 1200\nMemory: 8 GB RAM\nGraphics: GeForce GTX 750 Ti or Radeon HD 7850\nDirectX: Version 11\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-2400 or AMD Ryzen 3 1200",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 750 Ti or Radeon HD 7850",
+     "directx": "Version 11",
+     "depolama": "40 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-6600 or AMD Ryzen 3 3100\nMemory: 8 GB RAM\nGraphics: GeForce GTX 780 or Radeon R9 290\nDirectX: Version 11\nStorage: 40 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-6600 or AMD Ryzen 3 3100",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 780 or Radeon R9 290",
+     "directx": "Version 11",
+     "depolama": "40 GB available space"
+    }
+   }
+  },
+  "pop": 15.165,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

@@ -43,6 +43,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "GT 630",
+   "kisi": 3
+  },
+  {
+   "tur": "gpu",
    "ad": "RTX 3050 8GB",
    "kisi": 3
   },
@@ -54,11 +59,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core 5 210H",
-   "kisi": 2
-  },
-  {
-   "tur": "gpu",
-   "ad": "GT 630",
    "kisi": 2
   },
   {
@@ -328,7 +328,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 318,
+ "kuyrukta": 317,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1276,6 +1276,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-3227U",
    "puan": 13,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 40",
+   "puan": 45,
    "tarih": "2027-01-01"
   }
  ]
