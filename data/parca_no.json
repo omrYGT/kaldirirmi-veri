@@ -1061,6 +1061,9 @@
   "Intel Core i7-930": 646,
   "AMD A8-6410": 647,
   "Intel Core Ultra 7 356H": 648,
-  "Intel Core i5-4210M": 649
+  "Intel Core i5-4210M": 649,
+  "Intel Core i7-3667U": 650,
+  "Intel Core 2 Quad Q8300": 651,
+  "AMD Ryzen 5 9500F": 652
  }
 }

@@ -328,7 +328,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 322,
+ "kuyrukta": 319,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1240,6 +1240,24 @@
    "tur": "cpu",
    "ad": "Intel Core i5-4210M",
    "puan": 25,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "AMD Ryzen 5 9500F",
+   "puan": 140,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-3667U",
+   "puan": 24,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 2 Quad Q8300",
+   "puan": 15,
    "tarih": "2027-01-01"
   }
  ]
