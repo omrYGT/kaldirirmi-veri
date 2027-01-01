@@ -1626,8 +1626,16 @@
    "gereksinim": "minimum",
    "alan": "cpu",
    "metin": "Core 2 Duo"
+  },
+  {
+   "oyun": "Ludus",
+   "id": 1200230,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "3+ GHz Dual Core CPU"
   }
  ],
- "okunamayan_toplam": 274,
+ "okunamayan_toplam": 275,
  "guven_tutarsiz": []
 }

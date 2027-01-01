@@ -17339,5 +17339,124 @@
   "pop": 13.14,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 575600,
+  "ad": "2017 VR",
+  "ucretsiz": false,
+  "turler": [
+   "Gore",
+   "Action",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "8 May, 2017",
+  "yakinda": false,
+  "inceleme": 120,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/575600/header.jpg?t=1495877858",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7 - 64 bit\nProcessor: Intel i5-4590 equivalent or greater\nMemory: 8 GB RAM\nGraphics: NVIDIA GTX 970 / AMD equivalent or greater\nDirectX: Version 11\nStorage: 6 GB available space\nVR Support: SteamVR or Oculus PC",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 - 64 bit",
+     "islemci": "Intel i5-4590 equivalent or greater",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GTX 970 / AMD equivalent or greater",
+     "directx": "Version 11",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10\nProcessor: Intel Core i7 6700K equivalent or greater\nMemory: 16 GB RAM\nGraphics: NVIDIA GTX 980 / AMD equivalent or greater\nDirectX: Version 12\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel Core i7 6700K equivalent or greater",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GTX 980 / AMD equivalent or greater",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 7.643,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1200230,
+  "ad": "Ludus",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "20 Feb, 2020",
+  "yakinda": false,
+  "inceleme": 814,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1200230/header.jpg?t=1794413322",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS *: Windows 7\nProcessor: 2.8 GHz Dual Core CPU\nMemory: 4 GB RAM\nGraphics: GTX 750\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7",
+     "islemci": "2.8 GHz Dual Core CPU",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GTX 750",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS *: Windows 7+\nProcessor: 3+ GHz Dual Core CPU\nMemory: 4 GB RAM\nGraphics: Geforce GTX 970/Radeon RX470 or better\nStorage: 5 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7+",
+     "islemci": "3+ GHz Dual Core CPU",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Geforce GTX 970/Radeon RX470 or better",
+     "depolama": "5 GB available space"
+    }
+   }
+  },
+  "pop": 10.131,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1417590,
+  "ad": "The Legends of Tynedale",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "24 Feb, 2022",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1417590/header.jpg?t=1797847712",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10\nProcessor: Intel(R) Core(TM) i3\nMemory: 500 MB RAM\nGraphics: NVIDIA GeForce GT 740M\nDirectX: Version 10\nStorage: 500 MB available space\nSound Card: RealTek High Definition",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel(R) Core(TM) i3",
+     "ram": "500 MB RAM",
+     "ekran_karti": "NVIDIA GeForce GT 740M",
+     "directx": "Version 10",
+     "depolama": "500 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
