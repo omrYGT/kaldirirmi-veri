@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 33,
-  "tarih": "2026-12-31"
+  "sayi": 19,
+  "tarih": "2027-01-01"
  },
  "oyunlar": {
   "-1": {
@@ -976,6 +976,11 @@
    "sayfa": "Resident Evil Village",
    "tarih": "2026-12-07"
   },
+  "1200230": {
+   "bulundu": true,
+   "sayfa": "Ludus",
+   "tarih": "2027-01-01"
+  },
   "1201240": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -1187,6 +1192,12 @@
    "bulundu": true,
    "sayfa": "Door Kickers 2: Task Force North",
    "tarih": "2026-12-07"
+  },
+  "1239300": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Gravewood High",
+   "tarih": "2027-01-01"
   },
   "1239690": {
    "bulundu": true,
@@ -1911,6 +1922,10 @@
    "sayfa": "World of Tanks",
    "tarih": "2026-12-07"
   },
+  "1417590": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "1419130": {
    "bulundu": false,
    "tarih": "2026-12-27"
@@ -2541,6 +2556,10 @@
    "sayfa": "Palworld",
    "tarih": "2026-12-07"
   },
+  "1625450": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "1627720": {
    "bulundu": true,
    "fg": [
@@ -3146,6 +3165,11 @@
    "bulundu": false,
    "tarih": "2026-12-24"
   },
+  "1911390": {
+   "bulundu": true,
+   "sayfa": "Knightfall: A Daring Journey",
+   "tarih": "2027-01-01"
+  },
   "1912410": {
    "bulundu": true,
    "sayfa": "Minecraft Dungeons II",
@@ -3595,6 +3619,10 @@
    "sayfa": "Soulstone Survivors",
    "tarih": "2026-12-07"
   },
+  "2067020": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "2069250": {
    "bulundu": false,
    "tarih": "2026-12-14"
@@ -4040,6 +4068,10 @@
    "motor": "Source",
    "sayfa": "Half-Life 2",
    "tarih": "2026-12-07"
+  },
+  "2200780": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "220200": {
    "bulundu": true,
@@ -5130,6 +5162,10 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2498890": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "2500750": {
    "bulundu": false,
    "tarih": "2026-12-28"
@@ -5352,6 +5388,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Dispatch",
    "tarih": "2026-12-27"
+  },
+  "2592220": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "2593370": {
    "bulundu": true,
@@ -5860,6 +5900,12 @@
    "sayfa": "The WereCleaner",
    "tarih": "2026-12-07"
   },
+  "2796010": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Party Club",
+   "tarih": "2027-01-01"
+  },
   "2806050": {
    "bulundu": true,
    "fg": [
@@ -6221,6 +6267,12 @@
    "sayfa": "Dark Sector",
    "tarih": "2026-12-25"
   },
+  "2990600": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Fireside Feelings",
+   "tarih": "2027-01-01"
+  },
   "299740": {
    "bulundu": true,
    "motor": "CryEngine (4th generation)",
@@ -6372,6 +6424,10 @@
    ],
    "sayfa": "The Elder Scrolls Online",
    "tarih": "2026-12-07"
+  },
+  "3064370": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "3065940": {
    "bulundu": true,
@@ -6788,6 +6844,12 @@
    "motor": "Telltale Tool",
    "sayfa": "Tales from the Borderlands",
    "tarih": "2026-12-07"
+  },
+  "331370": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Dauntless",
+   "tarih": "2027-01-01"
   },
   "331470": {
    "bulundu": true,
@@ -7244,6 +7306,14 @@
    "bulundu": true,
    "sayfa": "Car Dealership Simulator 2",
    "tarih": "2026-12-30"
+  },
+  "3620": {
+   "bulundu": true,
+   "fpsKilidi": 100,
+   "kilitNotu": "120 fps=false: Locked at 100 FPS",
+   "motor": "PopCap Games Framework",
+   "sayfa": "Zuma's Revenge!",
+   "tarih": "2027-01-01"
   },
   "362490": {
    "bulundu": true,
@@ -8264,6 +8334,10 @@
    "sayfa": "Shakes and Fidget",
    "tarih": "2026-12-07"
   },
+  "4380750": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "438100": {
    "bulundu": true,
    "motor": "Unity",
@@ -8392,6 +8466,12 @@
    "motor": "GameMaker",
    "sayfa": "VA-11 Hall-A: Cyberpunk Bartender Action",
    "tarih": "2026-12-07"
+  },
+  "447700": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Crystal Crisis",
+   "tarih": "2027-01-01"
   },
   "447820": {
    "bulundu": true,
@@ -9909,6 +9989,11 @@
    "sayfa": "Let's Draw",
    "tarih": "2026-12-27"
   },
+  "575600": {
+   "bulundu": true,
+   "sayfa": "2017 VR",
+   "tarih": "2027-01-01"
+  },
   "578080": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -10716,6 +10801,12 @@
    "motor": "Cobra",
    "sayfa": "Planet Zoo",
    "tarih": "2026-12-07"
+  },
+  "703180": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Ben 10",
+   "tarih": "2027-01-01"
   },
   "704270": {
    "bulundu": true,
@@ -12136,6 +12227,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "Pacify",
    "tarih": "2026-12-28"
+  },
+  "973230": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "976310": {
    "bulundu": true,

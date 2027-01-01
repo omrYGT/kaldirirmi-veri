@@ -83,7 +83,7 @@
  },
  "760950": {
   "neden": "cikmadi",
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "ad": "Black Powder",
   "istendi": true
  },
@@ -132,6 +132,11 @@
   "neden": "cikmadi",
   "tarih": "2027-01-01",
   "ad": "Smuggler Simulator",
+  "istendi": true
+ },
+ "1690940": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01",
   "istendi": true
  },
  "1728620": {
@@ -277,7 +282,7 @@
  },
  "2935800": {
   "neden": "cikmadi",
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "ad": "Chalk Warfare",
   "istendi": true
  },
@@ -313,7 +318,7 @@
  },
  "3223070": {
   "neden": "cikmadi",
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "ad": "Thief Simulator 3",
   "istendi": true
  },
@@ -325,7 +330,7 @@
  },
  "3348370": {
   "neden": "cikmadi",
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "ad": "Ship Graveyard Simulator 3",
   "istendi": true
  },
@@ -425,7 +430,7 @@
  },
  "4258880": {
   "neden": "cikmadi",
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "ad": "Basement To The Sky",
   "istendi": true
  },
@@ -437,13 +442,19 @@
  },
  "4297900": {
   "neden": "cikmadi",
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "ad": "Let There Be Istanbul",
   "istendi": true
  },
  "4307740": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "4310270": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "CAPTCHA Hell",
   "istendi": true
  },
  "4312310": "2026-12-19",
@@ -504,6 +515,10 @@
   "tarih": "2026-12-29",
   "istendi": true
  },
+ "4619840": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "4626260": {
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
@@ -531,7 +546,7 @@
  },
  "4824610": {
   "neden": "cikmadi",
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "ad": "Resident Evil Veronica",
   "istendi": true
  },
@@ -546,6 +561,12 @@
  "4876450": {
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
+ },
+ "4877420": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "Rec Room: A New Semester",
+  "istendi": true
  },
  "4900890": {
   "neden": "cikmadi",
@@ -594,6 +615,12 @@
  "5054990": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29"
+ },
+ "5072600": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-01",
+  "ad": "Family Time",
+  "istendi": true
  },
  "5092380": {
   "neden": "oyun_degil",
@@ -712,7 +739,10 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-31"
  },
- "5456580": "2026-12-17",
+ "5456580": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "5457490": {
   "neden": "oyun_degil",
   "tarih": "2026-12-31"
@@ -762,7 +792,10 @@
   "istendi": true
  },
  "5547230": "2026-12-22",
- "5548340": "2026-12-17",
+ "5548340": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "5557300": {
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
@@ -777,9 +810,18 @@
   "tarih": "2026-12-29"
  },
  "5567550": "2026-12-25",
- "5568140": "2026-12-17",
- "5585240": "2026-12-17",
- "5589630": "2026-12-17",
+ "5568140": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
+ "5585240": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
+ "5589630": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "5590140": "2026-12-17",
  "5590380": {
   "neden": "oyun_degil",

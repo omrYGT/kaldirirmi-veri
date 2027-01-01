@@ -1634,8 +1634,56 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "3+ GHz Dual Core CPU"
+  },
+  {
+   "oyun": "Fireside Feelings",
+   "id": 2990600,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "x64 architecture"
+  },
+  {
+   "oyun": "Emerald Flower",
+   "id": 4380750,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "OS: Processor: Memory: 1 GB RAM Graphics: DirectX: Version 9.0 Storage: 400 MB available space"
+  },
+  {
+   "oyun": "Emerald Flower",
+   "id": 4380750,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "cpu",
+   "metin": "OS: Processor: Memory: 2 GB RAM Graphics: Storage: 400 MB available space"
+  },
+  {
+   "oyun": "BOOM! Buster",
+   "id": 2498890,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "Intel HD Graphics"
+  },
+  {
+   "oyun": "BOOM! Buster",
+   "id": 2498890,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "Intel or AMD Dual Core CPU"
+  },
+  {
+   "oyun": "Zuma's Revenge!",
+   "id": 3620,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "cpu",
+   "metin": "700MHz (minimum, lo-res mode); 1+GHz (recommended, hi-res mode)"
   }
  ],
- "okunamayan_toplam": 275,
+ "okunamayan_toplam": 281,
  "guven_tutarsiz": []
 }

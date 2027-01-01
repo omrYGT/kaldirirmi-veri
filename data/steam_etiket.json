@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 42,
-  "tarih": "2026-12-31"
+  "sayi": 35,
+  "tarih": "2027-01-01"
  },
  "oyunlar": {
   "10": {
@@ -3382,6 +3382,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1200230": {
+   "etiket": [
+    "Simulation",
+    "Action",
+    "Strategy",
+    "RPG",
+    "Indie",
+    "Adventure",
+    "Violent",
+    "Gore",
+    "Rome",
+    "Management",
+    "Open World",
+    "Singleplayer",
+    "Historical",
+    "First-Person",
+    "Economy",
+    "Difficult",
+    "Funny",
+    "Replay Value",
+    "Atmospheric",
+    "Exploration"
+   ],
+   "tarih": "2027-01-01"
+  },
   "1201240": {
    "etiket": [
     "Free to Play",
@@ -4200,6 +4225,31 @@
     "Early Access"
    ],
    "tarih": "2026-12-16"
+  },
+  "1239300": {
+   "etiket": [
+    "Horror",
+    "Stealth",
+    "Multiplayer",
+    "Survival Horror",
+    "Action-Adventure",
+    "Adventure",
+    "Singleplayer",
+    "First-Person",
+    "3D",
+    "Puzzle",
+    "Family Friendly",
+    "Atmospheric",
+    "Indie",
+    "Psychological Horror",
+    "Mystery",
+    "Dark",
+    "Controller",
+    "Procedural Generation",
+    "PvE",
+    "Action"
+   ],
+   "tarih": "2027-01-01"
   },
   "1239690": {
    "etiket": [
@@ -6931,6 +6981,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1417590": {
+   "etiket": [
+    "Exploration",
+    "Action-Adventure",
+    "Dungeon Crawler",
+    "Puzzle",
+    "Pixel Graphics",
+    "Top-Down",
+    "1990's",
+    "Collectathon",
+    "Action RPG",
+    "Old School",
+    "Character Action Game",
+    "RPG",
+    "2D",
+    "Open World",
+    "Story Rich",
+    "Action",
+    "Retro",
+    "Colorful",
+    "Logic",
+    "Adventure"
+   ],
+   "tarih": "2027-01-01"
+  },
   "1419130": {
    "etiket": [
     "Side Scroller",
@@ -9203,6 +9278,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "1625450": {
+   "etiket": [
+    "Survival",
+    "Multiplayer",
+    "Crafting",
+    "Free to Play",
+    "Roguelike",
+    "Building",
+    "Open World",
+    "Adventure",
+    "Exploration",
+    "Base Building",
+    "First-Person",
+    "Action",
+    "3D",
+    "Action-Adventure",
+    "Combat",
+    "Action Roguelike",
+    "Mining",
+    "Fantasy",
+    "RPG",
+    "Colorful"
+   ],
+   "tarih": "2027-01-01"
+  },
   "1627720": {
    "etiket": [
     "Souls-like",
@@ -11251,6 +11351,31 @@
    ],
    "tarih": "2026-12-31"
   },
+  "1911390": {
+   "etiket": [
+    "Indie",
+    "Online Co-Op",
+    "Battle Royale",
+    "Racing",
+    "Horses",
+    "Medieval",
+    "Funny",
+    "Shooter",
+    "Romance",
+    "Action",
+    "PvP",
+    "Team-Based",
+    "Adventure",
+    "Co-op",
+    "First-Person",
+    "Multiplayer",
+    "Combat",
+    "Dating Sim",
+    "Singleplayer",
+    "3D"
+   ],
+   "tarih": "2027-01-01"
+  },
   "1912410": {
    "etiket": [
     "Action",
@@ -11590,7 +11715,7 @@
   },
   "1961460": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "1962700": {
    "etiket": [],
@@ -12728,6 +12853,31 @@
    ],
    "tarih": "2026-12-15"
   },
+  "2067020": {
+   "etiket": [
+    "Zombies",
+    "Post-apocalyptic",
+    "Survival",
+    "Open World",
+    "RPG",
+    "Multiplayer",
+    "Exploration",
+    "Co-op",
+    "Sandbox",
+    "Adventure",
+    "Crafting",
+    "Action",
+    "Looter Shooter",
+    "Simulation",
+    "Idler",
+    "Massively Multiplayer",
+    "Third-Person Shooter",
+    "3D",
+    "Building",
+    "Driving"
+   ],
+   "tarih": "2027-01-01"
+  },
   "2069250": {
    "etiket": [],
    "tarih": "2026-12-28"
@@ -12966,8 +13116,29 @@
    "tarih": "2026-12-12"
   },
   "2087540": {
-   "etiket": [],
-   "tarih": "2026-12-25"
+   "etiket": [
+    "Early Access",
+    "Online Co-Op",
+    "Multiplayer",
+    "Horror",
+    "Survival Horror",
+    "Co-op",
+    "First-Person",
+    "Action",
+    "Adventure",
+    "Puzzle",
+    "Exploration",
+    "Dark",
+    "Cartoony",
+    "Comedy",
+    "Singleplayer",
+    "Stealth",
+    "Realistic",
+    "Action-Adventure",
+    "Lore-Rich",
+    "1980s"
+   ],
+   "tarih": "2027-01-01"
   },
   "20900": {
    "etiket": [
@@ -14218,6 +14389,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "2200780": {
+   "etiket": [
+    "Design & Illustration",
+    "Relaxing",
+    "Building",
+    "Simulation",
+    "Sandbox",
+    "Casual",
+    "Indie",
+    "Immersive Sim",
+    "Cute",
+    "Cozy",
+    "Atmospheric",
+    "Minimalist",
+    "3D",
+    "Stylized",
+    "Management",
+    "Isometric",
+    "Colorful",
+    "Singleplayer",
+    "Music",
+    "Replay Value"
+   ],
+   "tarih": "2027-01-01"
+  },
   "220200": {
    "etiket": [
     "Space",
@@ -14719,7 +14915,7 @@
   },
   "2229870": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "22300": {
    "etiket": [
@@ -17223,7 +17419,7 @@
   },
   "2417610": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "241910": {
    "etiket": [
@@ -17725,7 +17921,7 @@
   },
   "2453200": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "2453660": {
    "etiket": [],
@@ -18059,6 +18255,31 @@
     "Online Co-Op"
    ],
    "tarih": "2026-12-14"
+  },
+  "2498890": {
+   "etiket": [
+    "Action",
+    "Casual",
+    "Strategy",
+    "Arcade",
+    "Platformer",
+    "Puzzle",
+    "2D Platformer",
+    "Puzzle Platformer",
+    "2D",
+    "Hand-drawn",
+    "Pixel Graphics",
+    "1990's",
+    "Comedy",
+    "Family Friendly",
+    "Funny",
+    "PvP",
+    "Combat",
+    "Controller",
+    "Moddable",
+    "Tutorial"
+   ],
+   "tarih": "2027-01-01"
   },
   "2500750": {
    "etiket": [
@@ -18855,6 +19076,10 @@
   "2592160": {
    "etiket": [],
    "tarih": "2026-12-27"
+  },
+  "2592220": {
+   "etiket": [],
+   "tarih": "2027-01-01"
   },
   "2593370": {
    "etiket": [
@@ -20496,6 +20721,31 @@
    ],
    "tarih": "2026-12-16"
   },
+  "2796010": {
+   "etiket": [
+    "Online Co-Op",
+    "Singleplayer",
+    "Local Co-Op",
+    "Cooking",
+    "Casual",
+    "Management",
+    "Cute",
+    "Funny",
+    "4 Player Local",
+    "Simulation",
+    "Time Management",
+    "3D",
+    "Family Friendly",
+    "Local Multiplayer",
+    "Character Customization",
+    "Co-op",
+    "Multiplayer",
+    "Controller",
+    "Arcade",
+    "Cartoon"
+   ],
+   "tarih": "2027-01-01"
+  },
   "2806050": {
    "etiket": [],
    "tarih": "2026-12-26"
@@ -20581,7 +20831,7 @@
   },
   "2827200": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "282800": {
    "etiket": [
@@ -21544,7 +21794,7 @@
   },
   "2968420": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "297000": {
    "etiket": [
@@ -21666,6 +21916,10 @@
     "Survival Horror"
    ],
    "tarih": "2026-12-25"
+  },
+  "2990600": {
+   "etiket": [],
+   "tarih": "2027-01-01"
   },
   "299740": {
    "etiket": [
@@ -22144,6 +22398,10 @@
    ],
    "tarih": "2026-12-12"
   },
+  "3064370": {
+   "etiket": [],
+   "tarih": "2027-01-01"
+  },
   "3065940": {
    "etiket": [],
    "tarih": "2026-12-26"
@@ -22225,7 +22483,7 @@
   },
   "3089150": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "3097560": {
    "etiket": [
@@ -23049,7 +23307,7 @@
   },
   "3219630": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "322170": {
    "etiket": [
@@ -23515,7 +23773,7 @@
   },
   "3300410": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "330830": {
    "etiket": [
@@ -23541,6 +23799,31 @@
     "Casual"
    ],
    "tarih": "2026-12-15"
+  },
+  "331370": {
+   "etiket": [
+    "Action RPG",
+    "Hunting",
+    "Online Co-Op",
+    "PvE",
+    "Hack and Slash",
+    "Crafting",
+    "Loot",
+    "3D",
+    "Stylized",
+    "Third Person",
+    "Multiplayer",
+    "Character Customization",
+    "Team-Based",
+    "Magic",
+    "RPG",
+    "Co-op",
+    "Combat",
+    "Fantasy",
+    "Colorful",
+    "Action"
+   ],
+   "tarih": "2027-01-01"
   },
   "331470": {
    "etiket": [
@@ -24690,7 +24973,7 @@
   },
   "3595230": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "359550": {
    "etiket": [
@@ -24768,7 +25051,7 @@
   },
   "3602570": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "360430": {
    "etiket": [
@@ -24852,6 +25135,24 @@
   "3616550": {
    "etiket": [],
    "tarih": "2026-12-30"
+  },
+  "3620": {
+   "etiket": [
+    "Casual",
+    "Action",
+    "Singleplayer",
+    "Puzzle",
+    "Match 3",
+    "Classic",
+    "Arcade",
+    "Family Friendly",
+    "Difficult",
+    "Addictive",
+    "Indie",
+    "2D",
+    "Colorful"
+   ],
+   "tarih": "2027-01-01"
   },
   "362490": {
    "etiket": [
@@ -25317,11 +25618,11 @@
   },
   "3717070": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "3717330": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "371970": {
    "etiket": [
@@ -26725,7 +27026,7 @@
   },
   "3997240": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "400": {
    "etiket": [
@@ -26779,7 +27080,7 @@
   },
   "4001890": {
    "etiket": [],
-   "tarih": "2026-12-25"
+   "tarih": "2027-01-01"
   },
   "4004820": {
    "etiket": [],
@@ -28500,6 +28801,10 @@
    ],
    "tarih": "2026-12-14"
   },
+  "4380750": {
+   "etiket": [],
+   "tarih": "2027-01-01"
+  },
   "438100": {
    "etiket": [
     "VR",
@@ -28915,6 +29220,21 @@
     "Sci-fi"
    ],
    "tarih": "2026-12-14"
+  },
+  "447700": {
+   "etiket": [
+    "Casual",
+    "Puzzle",
+    "Multiplayer",
+    "Competitive",
+    "Action",
+    "Local Multiplayer",
+    "Anime",
+    "Arcade",
+    "Falling Blocks",
+    "Singleplayer"
+   ],
+   "tarih": "2027-01-01"
   },
   "447820": {
    "etiket": [
@@ -36048,6 +36368,17 @@
    ],
    "tarih": "2026-12-27"
   },
+  "575600": {
+   "etiket": [
+    "Action",
+    "RPG",
+    "Indie",
+    "Gore",
+    "VR",
+    "Zombies"
+   ],
+   "tarih": "2027-01-01"
+  },
   "578080": {
    "etiket": [
     "Survival",
@@ -39300,6 +39631,23 @@
     "Casual"
    ],
    "tarih": "2026-12-13"
+  },
+  "703180": {
+   "etiket": [
+    "Action",
+    "Family Friendly",
+    "Cartoony",
+    "Adventure",
+    "Cartoon",
+    "Fighting",
+    "Action-Adventure",
+    "Beat 'em up",
+    "Character Action Game",
+    "Singleplayer",
+    "Anime",
+    "Superhero"
+   ],
+   "tarih": "2027-01-01"
   },
   "704270": {
    "etiket": [
@@ -45152,6 +45500,31 @@
     "Time Management"
    ],
    "tarih": "2026-12-28"
+  },
+  "973230": {
+   "etiket": [
+    "Early Access",
+    "Action",
+    "Roguelite",
+    "Strategy",
+    "Simulation",
+    "RPG",
+    "Physics",
+    "Medieval",
+    "Singleplayer",
+    "Difficult",
+    "Sandbox",
+    "Combat",
+    "Hack and Slash",
+    "Replay Value",
+    "Swordplay",
+    "Immersive",
+    "Gore",
+    "Realistic",
+    "Historical",
+    "Rome"
+   ],
+   "tarih": "2027-01-01"
   },
   "976310": {
    "etiket": [

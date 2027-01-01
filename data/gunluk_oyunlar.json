@@ -17458,5 +17458,181 @@
   "pop": 0.0,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2990600,
+  "ad": "Fireside Feelings",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie"
+  ],
+  "cikis_tarihi": "7 Jun, 2025",
+  "yakinda": false,
+  "inceleme": 279,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2990600/89d745fd5604055c7b68b44ed28eba5b7df89d58/header.jpg?t=1795085580",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: x64 architecture\nMemory: 2 GB RAM\nGraphics: Graphic Card handling OpenGL 3.3\nStorage: 800 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "x64 architecture",
+     "ram": "2 GB RAM",
+     "ekran_karti": "Graphic Card handling OpenGL 3.3",
+     "depolama": "800 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10, 11\nProcessor: i5, Ryzen5\nMemory: 4 GB RAM\nGraphics: GeForce GTX 760\nStorage: 1 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10, 11",
+     "islemci": "i5, Ryzen5",
+     "ram": "4 GB RAM",
+     "ekran_karti": "GeForce GTX 760",
+     "depolama": "1 MB available space"
+    }
+   }
+  },
+  "pop": 8.738,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 447700,
+  "ad": "Crystal Crisis",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual"
+  ],
+  "cikis_tarihi": "31 Jul, 2019",
+  "yakinda": false,
+  "inceleme": 138,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447700/header.jpg?t=1789325105",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7 or above\nProcessor: 2.4 GHz Dual core\nMemory: 2 GB RAM\nGraphics: OpenGL 3.2 compliant video card\nStorage: 2 GB available space\nSound Card: DirectSound",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 or above",
+     "islemci": "2.4 GHz Dual core",
+     "ram": "2 GB RAM",
+     "ekran_karti": "OpenGL 3.2 compliant video card",
+     "depolama": "2 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 7.824,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4380750,
+  "ad": "Emerald Flower",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "RPG"
+  ],
+  "cikis_tarihi": "1 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4380750/754776642b1c5d02e95478cdcb52712147ef6004/header.jpg?t=1785604132",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS:\nProcessor:\nMemory: 1 GB RAM\nGraphics:\nDirectX: Version 9.0\nStorage: 400 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "",
+     "islemci": "",
+     "ram": "1 GB RAM",
+     "ekran_karti": "",
+     "directx": "Version 9.0",
+     "depolama": "400 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS:\nProcessor:\nMemory: 2 GB RAM\nGraphics:\nStorage: 400 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "",
+     "islemci": "",
+     "ram": "2 GB RAM",
+     "ekran_karti": "",
+     "depolama": "400 MB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 2498890,
+  "ad": "BOOM! Buster",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual",
+   "Indie",
+   "Strategy"
+  ],
+  "cikis_tarihi": "13 Nov, 2026",
+  "yakinda": false,
+  "inceleme": 456,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2498890/adc4f3e8d062b71b39645b4eef02540465eb35c5/header.jpg?t=1797883172",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10\nProcessor: Intel or AMD Dual Core CPU\nMemory: 8 GB RAM\nGraphics: Intel HD Graphics",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10",
+     "islemci": "Intel or AMD Dual Core CPU",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Intel HD Graphics"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system",
+    "alanlar": {}
+   }
+  },
+  "pop": 9.377,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 3620,
+  "ad": "Zuma's Revenge!",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Casual"
+  ],
+  "cikis_tarihi": "15 Sep, 2009",
+  "yakinda": false,
+  "inceleme": 3291,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3620/header.jpg?t=1628007882",
+  "gereksinim": {
+   "minimum": {
+    "ham": "OS *: Windows XP/Vista\nProcessor:700MHz (minimum, lo-res mode); 1+GHz (recommended, hi-res mode)\nMemory:256MB (minimum, lo-res mode); 768+MB (recommended, hi-res mode)\nGraphics: DirectX-compatible; 16MB (minimum, lo-res mode), 92+MB (recommended, hi-res mode)\n16-bit or 32-bit color mode (256 colors may not work) -\nNote: For hi-res mode, you need at least 768MB of RAM and at least 92MB of video RAM, as well as a desktop resolution greater than or equal to 1000 pixels in height.\nDirectX®: 8.1 (required, lo-res mode); 9.0c+ (required, hi-res mode)\nHard Drive: 250+MB\nSound: DirectX-compatible\nInternet: Internet connection is required to register/unlock game trials",
+    "alanlar": {
+     "isletim_sistemi": "Windows XP/Vista",
+     "islemci": "700MHz (minimum, lo-res mode); 1+GHz (recommended, hi-res mode)",
+     "ram": "256MB (minimum, lo-res mode); 768+MB (recommended, hi-res mode)",
+     "ekran_karti": "DirectX-compatible; 16MB (minimum, lo-res mode), 92+MB (recommended, hi-res mode)",
+     "depolama": "250+MB"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 11.95,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
