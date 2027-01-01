@@ -17297,5 +17297,47 @@
   "pop": 0.0,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 973230,
+  "ad": "We Who Are About To Die",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Indie",
+   "RPG",
+   "Simulation",
+   "Strategy",
+   "Early Access"
+  ],
+  "cikis_tarihi": "14 Nov, 2022",
+  "yakinda": false,
+  "inceleme": 8203,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/973230/b0e7fc1b7f1104a2c1458792a5958bc93428a58e/header.jpg?t=1789676297",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: 64-bit Windows 7 / Windows 10\nProcessor: Intel Core i5-750, 2.66 GHz\nMemory: 4 GB RAM\nGraphics: NVIDIA® GeForce™ GTX 670\nStorage: 6000 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 7 / Windows 10",
+     "islemci": "Intel Core i5-750, 2.66 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce™ GTX 670",
+     "depolama": "6000 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: 64-bit Windows 10\nProcessor: Intel Core i5-2500, 3.5 GHz\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce™ GTX 1060\nStorage: 6000 MB available space",
+    "alanlar": {
+     "isletim_sistemi": "64-bit Windows 10",
+     "islemci": "Intel Core i5-2500, 3.5 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce™ GTX 1060",
+     "depolama": "6000 MB available space"
+    }
+   }
+  },
+  "pop": 13.14,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
