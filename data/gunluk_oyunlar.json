@@ -18487,5 +18487,47 @@
   "pop": 13.684,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 5057380,
+  "ad": "GTS TD",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie",
+   "Early Access"
+  ],
+  "cikis_tarihi": "29 Oct, 2026",
+  "yakinda": false,
+  "inceleme": 0,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5057380/0b6e7e24b3881b6e5e082e0f3910c9558288a20b/header.jpg?t=1798271903",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: Intel i5 or AMD Ryzen 5\nMemory: 8 GB RAM\nGraphics: NVIDIA Geforce GTX1660 or AMD Radeon RX 5500 XT\nDirectX: Version 12\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "Intel i5 or AMD Ryzen 5",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA Geforce GTX1660 or AMD Radeon RX 5500 XT",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: Intel i5 or AMD Ryzen 5\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce RTX 3060 or AMD Radeon RX 6600 XT\nDirectX: Version 12\nStorage: 6 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "Intel i5 or AMD Ryzen 5",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 3060 or AMD Radeon RX 6600 XT",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 0.0,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

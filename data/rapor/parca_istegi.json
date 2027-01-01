@@ -128,6 +128,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 7 9850X3D",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 9 8940HX",
    "kisi": 1
   },
@@ -154,6 +159,11 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-12450H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-13420H",
    "kisi": 1
   },
   {
