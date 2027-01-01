@@ -283,11 +283,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 6750 XT",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 6800 XT",
    "kisi": 1
   },
@@ -1298,6 +1293,12 @@
    "tur": "cpu",
    "ad": "Intel Core i7-2600S",
    "puan": 33,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-4200H",
+   "puan": 28,
    "tarih": "2027-01-01"
   }
  ]
