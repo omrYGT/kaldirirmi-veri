@@ -192,16 +192,6 @@
    "kisi": 1
   },
   {
-   "tur": "cpu",
-   "ad": "Intel Core i9-13900",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i9-13900H",
-   "kisi": 1
-  },
-  {
    "tur": "gpu",
    "ad": "920M",
    "kisi": 1
@@ -283,11 +273,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 590",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 6800 XT",
    "kisi": 1
   },
@@ -303,7 +288,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 328,
+ "kuyrukta": 331,
  "eklenen": [
   {
    "tur": "gpu",

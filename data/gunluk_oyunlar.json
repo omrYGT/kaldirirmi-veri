@@ -19338,5 +19338,84 @@
   "pop": 16.457,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2868840,
+  "ad": "Slay the Spire 2",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Strategy",
+   "Early Access"
+  ],
+  "cikis_tarihi": "5 Mar, 2026",
+  "yakinda": false,
+  "inceleme": 247769,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg?t=1797608977",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit)\nProcessor: Dual-core 2.0 GHz\nMemory: 4 GB RAM\nGraphics: DirectX 12 or Vulkan compatible, 1 GB VRAM\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Dual-core 2.0 GHz",
+     "ram": "4 GB RAM",
+     "ekran_karti": "DirectX 12 or Vulkan compatible, 1 GB VRAM",
+     "depolama": "4 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 (64-bit)\nProcessor: Quad-core 3.0 GHz\nMemory: 8 GB RAM\nGraphics: DirectX 12 or Vulkan compatible, 2 GB VRAM\nStorage: 4 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Quad-core 3.0 GHz",
+     "ram": "8 GB RAM",
+     "ekran_karti": "DirectX 12 or Vulkan compatible, 2 GB VRAM",
+     "depolama": "4 GB available space"
+    }
+   }
+  },
+  "pop": 17.58,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 1854050,
+  "ad": "V696",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure"
+  ],
+  "cikis_tarihi": "11 Jan, 2022",
+  "yakinda": false,
+  "inceleme": 118,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854050/header.jpg?t=1775569583",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: WINDOWS® 7, 8, 8.1, 10\nProcessor: Intel Core™ i3 or AMD Ryzen™ 3\nMemory: 4096 MB RAM\nGraphics: NVIDIA GeForce 400 Series or AMD Radeon 530\nDirectX: Version 9.0\nStorage: 3200 MB available space\nAdditional Notes: Direct X 11 feature level 11 , shader model 5  required to run.",
+    "alanlar": {
+     "isletim_sistemi": "WINDOWS® 7, 8, 8.1, 10",
+     "islemci": "Intel Core™ i3 or AMD Ryzen™ 3",
+     "ram": "4096 MB RAM",
+     "ekran_karti": "NVIDIA GeForce 400 Series or AMD Radeon 530",
+     "directx": "Version 9.0",
+     "depolama": "3200 MB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS *: WINDOWS® 7, 8, 8.1,10 ,11\nProcessor: Intel Core™ i5 or Amd Ryzen™ 5\nMemory: 8192 MB RAM\nGraphics: NVIDIA® Gtx1060 or AMD Rx 580\nDirectX: Version 12\nStorage: 3200 MB available space\nAdditional Notes: Direct X 11 feature level 11 , shader model 5  required to run.",
+    "alanlar": {
+     "isletim_sistemi": "WINDOWS® 7, 8, 8.1,10 ,11",
+     "islemci": "Intel Core™ i5 or Amd Ryzen™ 5",
+     "ram": "8192 MB RAM",
+     "ekran_karti": "NVIDIA® Gtx1060 or AMD Rx 580",
+     "directx": "Version 12",
+     "depolama": "3200 MB available space"
+    }
+   }
+  },
+  "pop": 7.621,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

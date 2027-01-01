@@ -197,6 +197,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "RX 530",
+   "sayi": 1,
+   "oyunlar": [
+    "V696"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "RX 5600M",
    "sayi": 1,
    "oyunlar": [
