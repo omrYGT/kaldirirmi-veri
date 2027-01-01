@@ -21078,23 +21078,17 @@
   "kenar": "varsayilan",
   "cpu_ham": "",
   "cpu_denendi": "2026-12-25",
-  "fps": 44.0,
-  "low1": null,
-  "okuma": 5,
-  "yayilim": 0.43,
-  "durum": "kontrol",
-  "tarih": "2026-12-25",
+  "fps": 46.0,
+  "low1": 30.0,
+  "okuma": 3,
+  "yayilim": 0.05,
+  "durum": "otomatik",
+  "tarih": "2027-01-01",
   "model": "gemini-3.5-flash-lite",
-  "kesit": [
-   10,
-   105
-  ],
-  "yeniden_model": "gemini-3.8-flash",
-  "yeniden_fps": 31.0,
-  "yeniden_fark": 0.419,
-  "yeniden_deneme": 1,
-  "yeniden": "tutmadi",
-  "yontem_deneme": 1
+  "onceki_fps": 44.0,
+  "avg": 46.0,
+  "anlik": 43.0,
+  "yontem": 2
  },
  {
   "video": "LnmNTBDG7_U",
