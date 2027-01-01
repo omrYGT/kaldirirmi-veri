@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 19,
+  "sayi": 24,
   "tarih": "2027-01-01"
  },
  "oyunlar": {
@@ -658,6 +658,12 @@
    "motor": "Unity",
    "sayfa": "Unpacking",
    "tarih": "2026-12-07"
+  },
+  "1136160": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Internet Cafe Simulator",
+   "tarih": "2027-01-01"
   },
   "1139900": {
    "bulundu": true,
@@ -3406,6 +3412,10 @@
    "motor": "Unity",
    "sayfa": "Barro GT",
    "tarih": "2026-12-27"
+  },
+  "1995890": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "1999360": {
    "bulundu": false,
@@ -7231,6 +7241,10 @@
    "bulundu": false,
    "tarih": "2026-12-14"
   },
+  "3589030": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "3590": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -7313,6 +7327,10 @@
    "kilitNotu": "120 fps=false: Locked at 100 FPS",
    "motor": "PopCap Games Framework",
    "sayfa": "Zuma's Revenge!",
+   "tarih": "2027-01-01"
+  },
+  "3620720": {
+   "bulundu": false,
    "tarih": "2027-01-01"
   },
   "362490": {
@@ -8015,6 +8033,18 @@
   "412220": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4126040": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "Unity",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Aniimo",
+   "tarih": "2027-01-01"
   },
   "412830": {
    "bulundu": true,

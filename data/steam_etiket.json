@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 35,
+  "sayi": 40,
   "tarih": "2027-01-01"
  },
  "oyunlar": {
@@ -2305,6 +2305,31 @@
     "2D"
    ],
    "tarih": "2026-12-14"
+  },
+  "1136160": {
+   "etiket": [
+    "Simulation",
+    "Indie",
+    "Management",
+    "Sexual Content",
+    "Multiplayer",
+    "Singleplayer",
+    "Adventure",
+    "Nudity",
+    "First-Person",
+    "Economy",
+    "Open World",
+    "Funny",
+    "Action",
+    "Strategy",
+    "Replay Value",
+    "Walking Simulator",
+    "Hacking",
+    "Exploration",
+    "Atmospheric",
+    "Multiple Endings"
+   ],
+   "tarih": "2027-01-01"
   },
   "1139900": {
    "etiket": [
@@ -12044,6 +12069,31 @@
     "Funny"
    ],
    "tarih": "2026-12-27"
+  },
+  "1995890": {
+   "etiket": [
+    "Flight",
+    "Simulation",
+    "Racing",
+    "Exploration",
+    "Sports",
+    "VR",
+    "Realistic",
+    "Immersive Sim",
+    "Open World",
+    "Action",
+    "Physics",
+    "3D",
+    "First-Person",
+    "Third Person",
+    "Indie",
+    "Singleplayer",
+    "Military",
+    "Combat",
+    "Difficult",
+    "Shooter"
+   ],
+   "tarih": "2027-01-01"
   },
   "1999360": {
    "etiket": [
@@ -24917,6 +24967,10 @@
    "etiket": [],
    "tarih": "2026-12-29"
   },
+  "3589030": {
+   "etiket": [],
+   "tarih": "2027-01-01"
+  },
   "3590": {
    "etiket": [
     "Tower Defense",
@@ -25152,6 +25206,10 @@
     "2D",
     "Colorful"
    ],
+   "tarih": "2027-01-01"
+  },
+  "3620720": {
+   "etiket": [],
    "tarih": "2027-01-01"
   },
   "362490": {
@@ -27567,6 +27625,10 @@
     "Choices Matter"
    ],
    "tarih": "2026-12-13"
+  },
+  "4126040": {
+   "etiket": [],
+   "tarih": "2027-01-01"
   },
   "412830": {
    "etiket": [
