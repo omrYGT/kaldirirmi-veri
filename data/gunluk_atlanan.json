@@ -571,7 +571,10 @@
   "tarih": "2026-12-29",
   "istendi": true
  },
- "4490930": "2026-12-26",
+ "4490930": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "4530410": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
@@ -835,7 +838,10 @@
   "neden": "oyun_degil",
   "tarih": "2026-12-29"
  },
- "5407150": "2026-12-28",
+ "5407150": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "5407730": {
   "neden": "oyun_degil",
   "tarih": "2026-12-30"
@@ -1044,14 +1050,20 @@
   "neden": "oyun_degil",
   "tarih": "2027-01-01"
  },
- "5905560": "2026-12-27",
+ "5905560": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "5922490": {
   "neden": "cikmadi",
   "tarih": "2027-01-01",
   "ad": "The Last Elevator",
   "istendi": true
  },
- "5935970": "2026-12-29",
+ "5935970": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-01"
+ },
  "5938300": {
   "neden": "oyun_degil",
   "tarih": "2026-12-31"

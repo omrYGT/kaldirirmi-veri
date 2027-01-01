@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 49,
+  "sayi": 92,
   "tarih": "2027-01-01"
  },
  "oyunlar": {
@@ -167,6 +167,12 @@
    "bulundu": true,
    "sayfa": "War Selection",
    "tarih": "2026-12-14"
+  },
+  "1025440": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Fantasy General II",
+   "tarih": "2027-01-01"
   },
   "1029550": {
    "bulundu": false,
@@ -335,6 +341,12 @@
    "bulundu": true,
    "sayfa": "Transport Fever 2",
    "tarih": "2026-12-07"
+  },
+  "1066890": {
+   "bulundu": true,
+   "motor": "Madness Engine",
+   "sayfa": "Automobilista 2",
+   "tarih": "2027-01-01"
   },
   "10680": {
    "bulundu": true,
@@ -775,6 +787,12 @@
    "sayfa": "Horizon Zero Dawn",
    "tarih": "2026-12-28"
   },
+  "115320": {
+   "bulundu": true,
+   "motor": "Titanium",
+   "sayfa": "Prototype 2",
+   "tarih": "2027-01-01"
+  },
   "1153410": {
    "bulundu": true,
    "fg": [
@@ -1175,6 +1193,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "1238060": {
+   "bulundu": true,
+   "motor": "Visceral Engine",
+   "sayfa": "Dead Space 3",
+   "tarih": "2027-01-01"
+  },
   "1238080": {
    "bulundu": true,
    "motor": "RenderWare",
@@ -1461,6 +1485,12 @@
    "bulundu": false,
    "tarih": "2026-12-30"
   },
+  "1279920": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Cobra Kai: The Karate Kid Saga Continues",
+   "tarih": "2027-01-01"
+  },
   "1280770": {
    "bulundu": false,
    "tarih": "2026-12-26"
@@ -1693,6 +1723,11 @@
    ],
    "sayfa": "Mass Effect Legendary Edition",
    "tarih": "2026-12-07"
+  },
+  "1331550": {
+   "bulundu": true,
+   "sayfa": "Big Ambitions",
+   "tarih": "2027-01-01"
   },
   "1332010": {
    "bulundu": true,
@@ -2549,6 +2584,12 @@
    "sayfa": "WARNO",
    "tarih": "2026-12-07"
   },
+  "1619310": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "SWAT Commander",
+   "tarih": "2027-01-01"
+  },
   "1620730": {
    "bulundu": true,
    "fg": [
@@ -2781,6 +2822,15 @@
    "motor": "Unity",
    "sayfa": "Baldi's Basics Classic Remastered",
    "tarih": "2026-12-26"
+  },
+  "1715130": {
+   "bulundu": true,
+   "motor": "CryEngine 3",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Crysis Remastered",
+   "tarih": "2027-01-01"
   },
   "1716740": {
    "bulundu": true,
@@ -3071,6 +3121,10 @@
   "1850740": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1854050": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "1859910": {
    "bulundu": false,
@@ -4095,6 +4149,12 @@
    "sayfa": "Don't Starve",
    "tarih": "2026-12-07"
   },
+  "21980": {
+   "bulundu": true,
+   "motor": "Chrome Engine",
+   "sayfa": "Call of Juarez: Bound in Blood",
+   "tarih": "2027-01-01"
+  },
   "2198150": {
    "bulundu": true,
    "motor": "Bevy",
@@ -4383,6 +4443,10 @@
    "motor": "Buddha",
    "sayfa": "Brütal Legend",
    "tarih": "2026-12-07"
+  },
+  "2254990": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "225540": {
    "bulundu": true,
@@ -4925,6 +4989,10 @@
    "sayfa": "Counter-Strike: Source",
    "tarih": "2026-12-07"
   },
+  "2400": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "24010": {
    "bulundu": true,
    "sayfa": "Train Simulator",
@@ -4996,6 +5064,10 @@
    "motor": "LithTech Jupiter EX",
    "sayfa": "Middle-earth: Shadow of Mordor",
    "tarih": "2026-12-29"
+  },
+  "2420": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "24200": {
    "bulundu": true,
@@ -5285,6 +5357,11 @@
    "sayfa": "7 Days to Die",
    "tarih": "2026-12-07"
   },
+  "252410": {
+   "bulundu": true,
+   "sayfa": "SteamWorld Dig",
+   "tarih": "2027-01-01"
+  },
   "2524890": {
    "bulundu": true,
    "motor": "Unity",
@@ -5390,6 +5467,10 @@
    "motor": "UbiArt Framework",
    "sayfa": "Child of Light",
    "tarih": "2026-12-07"
+  },
+  "256330": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "2567870": {
    "bulundu": true,
@@ -5864,6 +5945,12 @@
    "sayfa": "Darkwood",
    "tarih": "2026-12-07"
   },
+  "274560": {
+   "bulundu": true,
+   "motor": "Unreal Engine 3",
+   "sayfa": "Revolution Ace",
+   "tarih": "2027-01-01"
+  },
   "274940": {
    "bulundu": true,
    "motor": "Unreal Engine 3",
@@ -6132,6 +6219,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "2868840": {
+   "bulundu": true,
+   "motor": "Godot",
+   "sayfa": "Slay the Spire 2",
+   "tarih": "2027-01-01"
+  },
   "287290": {
    "bulundu": true,
    "motor": "MT Framework",
@@ -6299,6 +6392,12 @@
    "bulundu": false,
    "tarih": "2026-12-30"
   },
+  "295110": {
+   "bulundu": true,
+   "motor": "Forgelight Engine",
+   "sayfa": "Just Survive",
+   "tarih": "2027-01-01"
+  },
   "2957720": {
    "bulundu": true,
    "motor": "Unity",
@@ -6359,6 +6458,22 @@
    "sayfa": "Miscreated",
    "tarih": "2026-12-07"
   },
+  "299970": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "motor": "GIANTS Engine 10",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Project Motor Racing",
+   "tarih": "2027-01-01"
+  },
   "30": {
    "bulundu": true,
    "motor": "GoldSrc",
@@ -6370,6 +6485,11 @@
    "motor": "Source",
    "sayfa": "Day of Defeat: Source",
    "tarih": "2026-12-07"
+  },
+  "300400": {
+   "bulundu": true,
+   "sayfa": "Unpossible",
+   "tarih": "2027-01-01"
   },
   "3008130": {
    "bulundu": true,
@@ -6474,6 +6594,10 @@
    "sayfa": "Unturned",
    "tarih": "2026-12-07"
   },
+  "3049550": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "305620": {
    "bulundu": true,
    "motor": "Unity",
@@ -6530,6 +6654,12 @@
    "sayfa": "TCG Card Shop Simulator",
    "tarih": "2026-12-07"
   },
+  "3070520": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Granny: Escape Together",
+   "tarih": "2027-01-01"
+  },
   "307690": {
    "bulundu": true,
    "sayfa": "Sleeping Dogs: Definitive Edition",
@@ -6544,6 +6674,12 @@
   "3089150": {
    "bulundu": false,
    "tarih": "2026-12-25"
+  },
+  "3094480": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Bad Cheese",
+   "tarih": "2027-01-01"
   },
   "3097560": {
    "bulundu": true,
@@ -6769,6 +6905,10 @@
    "motor": "Unity",
    "sayfa": "Car Mechanic Simulator 2015",
    "tarih": "2026-12-07"
+  },
+  "3217240": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "3219030": {
    "bulundu": false,
@@ -7107,9 +7247,21 @@
    "sayfa": "Resident Evil Zero HD Remaster",
    "tarih": "2026-12-07"
   },
+  "340": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Half-Life 2: Lost Coast",
+   "tarih": "2027-01-01"
+  },
   "34030": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "3405340": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Megabonk",
+   "tarih": "2027-01-01"
   },
   "3405690": {
    "bulundu": false,
@@ -7260,6 +7412,12 @@
    "motor": "Clickteam Fusion",
    "sayfa": "Five Nights at Freddy's 3",
    "tarih": "2026-12-26"
+  },
+  "354160": {
+   "bulundu": true,
+   "motor": "Kt Engine",
+   "sayfa": "WRC 5: FIA World Rally Championship",
+   "tarih": "2027-01-01"
   },
   "35450": {
    "bulundu": false,
@@ -7419,6 +7577,10 @@
    "tarih": "2027-01-01"
   },
   "3620720": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
+  "362300": {
    "bulundu": false,
    "tarih": "2027-01-01"
   },
@@ -7692,6 +7854,12 @@
    "sayfa": "Megastore Simulator",
    "tarih": "2027-01-01"
   },
+  "382560": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Hot Lava",
+   "tarih": "2027-01-01"
+  },
   "3830": {
    "bulundu": true,
    "sayfa": "Psychonauts",
@@ -7750,6 +7918,10 @@
    "motor": "Phoenix (Micro Forté)",
    "sayfa": "Fallout Tactics: Brotherhood of Steel",
    "tarih": "2026-12-22"
+  },
+  "384310": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "3844970": {
    "bulundu": false,
@@ -8012,6 +8184,10 @@
    "bulundu": true,
    "sayfa": "Rabi-Ribi",
    "tarih": "2026-12-07"
+  },
+  "4031280": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "403640": {
    "bulundu": true,
@@ -8502,6 +8678,10 @@
    "bulundu": false,
    "tarih": "2026-12-31"
   },
+  "439700": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "440": {
    "bulundu": true,
    "motor": "Source",
@@ -8578,6 +8758,10 @@
    "bulundu": true,
    "sayfa": "Stage Tour",
    "tarih": "2026-12-10"
+  },
+  "4453160": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "445980": {
    "bulundu": true,
@@ -8690,6 +8874,12 @@
   "458710": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "458770": {
+   "bulundu": true,
+   "motor": "Kt Engine",
+   "sayfa": "WRC 6: FIA World Rally Championship",
+   "tarih": "2027-01-01"
   },
   "459820": {
    "bulundu": true,
@@ -9773,6 +9963,10 @@
    "sayfa": "Hello Neighbor",
    "tarih": "2026-12-07"
   },
+  "523660": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "524220": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -9856,6 +10050,12 @@
   "5427600": {
    "bulundu": false,
    "tarih": "2026-12-12"
+  },
+  "544610": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Battlestar Galactica Deadlock",
+   "tarih": "2027-01-01"
   },
   "544810": {
    "bulundu": false,
@@ -10355,6 +10555,10 @@
    "sayfa": "Age of History II",
    "tarih": "2026-12-07"
   },
+  "604500": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "605740": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -10403,6 +10607,17 @@
    "motor": "Unity",
    "sayfa": "Desperados III",
    "tarih": "2026-12-07"
+  },
+  "610380": {
+   "bulundu": true,
+   "sayfa": "Ratty Catty",
+   "tarih": "2027-01-01"
+  },
+  "610570": {
+   "bulundu": true,
+   "motor": "GameMaker",
+   "sayfa": "Paradox Soul",
+   "tarih": "2027-01-01"
   },
   "611790": {
    "bulundu": true,
@@ -10595,6 +10810,10 @@
    "motor": "GEM 2",
    "sayfa": "Men of War: Assault Squad",
    "tarih": "2026-12-28"
+  },
+  "640700": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "640820": {
    "bulundu": false,
@@ -11039,6 +11258,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "729720": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Zomborg",
+   "tarih": "2027-01-01"
+  },
   "730": {
    "bulundu": true,
    "motor": "Source 2",
@@ -11120,6 +11345,15 @@
    "motor": "GameMaker",
    "sayfa": "Snake Eyes Dungeon",
    "tarih": "2026-12-27"
+  },
+  "742420": {
+   "bulundu": true,
+   "motor": "CTG",
+   "olc": [
+    "fsr"
+   ],
+   "sayfa": "Saints Row",
+   "tarih": "2027-01-01"
   },
   "743450": {
    "bulundu": true,
@@ -12311,6 +12545,10 @@
    ],
    "sayfa": "Back 4 Blood",
    "tarih": "2026-12-28"
+  },
+  "926140": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "928960": {
    "bulundu": false,
