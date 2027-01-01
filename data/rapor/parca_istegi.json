@@ -1219,6 +1219,12 @@
    "ad": "AMD A8-6410",
    "puan": 10,
    "tarih": "2026-12-31"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core Ultra 7 356H",
+   "puan": 115,
+   "tarih": "2027-01-01"
   }
  ]
 }
