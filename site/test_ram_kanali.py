@@ -20,7 +20,7 @@ import test_fps_motoru as E  # noqa: E402
 # Çarpanı bilerek olmayan dahili grafikler (nedeni: modeller.dart tekKanalCarpanlari)
 CARPANSIZ = {"Iris Xe", "Iris Plus", "Iris 550", "Arc Graphics (Core Ultra)", "Arc 130T", "Arc 140T",
              "Arc 130V (Lunar Lake)", "Arc 140V (Lunar Lake)", "Radeon 8050S", "Radeon 8060S", "Steam Deck GPU",
-             "Radeon 610M", "Radeon 820M", "UHD 600", "HD 505", "HD 2500", "HD 3000", "HD 7560D"}
+             "Radeon 610M", "Radeon 820M", "UHD 600", "UHD 605", "HD 505", "HD 2500", "HD 3000", "HD 7560D"}
 # Eşitlik testinin kartları: üç gruptan, çarpansız dahili ve ayrı kart; (kart, işlemci, RAM)
 PCLER = [("UHD 620", "Intel Core i5-8250U", 8), ("Radeon Vega 3", "AMD Ryzen 3 3200G", 6),
          ("Radeon Vega 8", "AMD Ryzen 3 3200G", 16), ("UHD 770", "Intel Core i5-12400F", 16),
