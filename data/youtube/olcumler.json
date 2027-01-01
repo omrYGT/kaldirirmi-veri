@@ -1536,17 +1536,17 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 126.0,
-  "low1": 111.0,
+  "fps": 130.0,
+  "low1": 110.0,
   "okuma": 7,
-  "yayilim": 0.6,
-  "durum": "kontrol",
-  "tarih": "2026-12-24",
+  "yayilim": 0.07,
+  "durum": "otomatik",
+  "tarih": "2027-01-01",
   "model": "gemini-3.5-flash-lite",
-  "kesit": [
-   36,
-   155
-  ]
+  "onceki_fps": 126.0,
+  "avg": 130.0,
+  "anlik": 122.0,
+  "yontem": 2
  },
  {
   "video": "0rpuZE9G7L8",
@@ -7954,6 +7954,33 @@
   "model": "gemini-3.5-flash-lite"
  },
  {
+  "video": "7Z1XUdPevLk",
+  "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "bas": 297,
+  "oyun_id": 2842040,
+  "gpu": "RTX 4080 Super",
+  "cpu": "AMD Ryzen 9 7950X3D",
+  "ram": 32,
+  "cozunurluk": 1080,
+  "ayar": "ultra",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 88.0,
+  "low1": 63.0,
+  "okuma": 7,
+  "yayilim": 0.07,
+  "durum": "otomatik",
+  "yontem": 2,
+  "avg": 88.0,
+  "anlik": 89.0,
+  "tarih": "2027-01-01",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
   "video": "7_SXW-oyMQs",
   "kanal": "UCTRVJFBQxb-aCNzBQ--g4pg",
   "bas": 12,
@@ -8678,9 +8705,11 @@
   "low1": 55.0,
   "okuma": 5,
   "yayilim": 0.22,
-  "durum": "otomatik",
+  "durum": "kontrol",
   "tarih": "2027-01-01",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "celiski": "bekliyor",
+  "not": "tahminle çelişiyor"
  },
  {
   "video": "8IJW45v5ypk",
@@ -12694,7 +12723,8 @@
   "yeniden_fps": 57.0,
   "yeniden_fark": 0.0,
   "yeniden_deneme": 1,
-  "yeniden": "tutmadi"
+  "yeniden": "tutmadi",
+  "yontem_deneme": 2
  },
  {
   "video": "CTs10acfOPE",
@@ -12725,7 +12755,8 @@
    144,
    228
   ],
-  "yeniden_deneme": 1
+  "yeniden_deneme": 1,
+  "yontem_deneme": 2
  },
  {
   "video": "CUZroF1U4Xg",
@@ -21062,7 +21093,8 @@
   "yeniden_fps": 31.0,
   "yeniden_fark": 0.419,
   "yeniden_deneme": 1,
-  "yeniden": "tutmadi"
+  "yeniden": "tutmadi",
+  "yontem_deneme": 1
  },
  {
   "video": "LnmNTBDG7_U",
@@ -34841,9 +34873,11 @@
   "low1": 102.0,
   "okuma": 5,
   "yayilim": 0.13,
-  "durum": "otomatik",
+  "durum": "kontrol",
   "tarih": "2027-01-01",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "celiski": "bekliyor",
+  "not": "tahminle çelişiyor"
  },
  {
   "video": "_yehhqydyIk",
@@ -34891,10 +34925,11 @@
   "low1": null,
   "okuma": 5,
   "yayilim": 0.18,
-  "durum": "otomatik",
-  "not": "low1 şüpheli (4, FPS 112), kaydedilmedi",
+  "durum": "kontrol",
+  "not": "low1 şüpheli (4, FPS 112), kaydedilmedi; tahminle çelişiyor",
   "tarih": "2027-01-01",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "celiski": "bekliyor"
  },
  {
   "video": "_yehhqydyIk",
@@ -34917,9 +34952,11 @@
   "low1": 81.0,
   "okuma": 5,
   "yayilim": 0.11,
-  "durum": "otomatik",
+  "durum": "kontrol",
   "tarih": "2027-01-01",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "celiski": "bekliyor",
+  "not": "tahminle çelişiyor"
  },
  {
   "video": "_z2oH5n43Gw",
@@ -47146,6 +47183,89 @@
   "model": "gemini-4-hydrogen"
  },
  {
+  "video": "mdhhc5xwzPk",
+  "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "bas": 91,
+  "oyun_id": 4126040,
+  "gpu": "RTX 3060 12GB",
+  "cpu": "Intel Core i5-12600KF",
+  "ram": 32,
+  "cozunurluk": 1080,
+  "ayar": "dusuk",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 54.0,
+  "low1": 27.0,
+  "okuma": 7,
+  "yayilim": 0.42,
+  "durum": "otomatik",
+  "yontem": 2,
+  "avg": 54.0,
+  "anlik": 60.0,
+  "tarih": "2027-01-01",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "video": "mdhhc5xwzPk",
+  "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "bas": 564,
+  "oyun_id": 4126040,
+  "gpu": "RTX 3060 12GB",
+  "cpu": "Intel Core i5-12600KF",
+  "ram": 32,
+  "cozunurluk": 1080,
+  "ayar": "orta",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 29.0,
+  "low1": 15.0,
+  "okuma": 7,
+  "yayilim": 0.03,
+  "durum": "kontrol",
+  "yontem": 2,
+  "avg": 29.0,
+  "anlik": 31.0,
+  "tarih": "2027-01-01",
+  "model": "gemini-3.5-flash-lite",
+  "not": "ayar sırası tutarsız"
+ },
+ {
+  "video": "mdhhc5xwzPk",
+  "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
+  "bas": 1076,
+  "oyun_id": 4126040,
+  "gpu": "RTX 3060 12GB",
+  "cpu": "Intel Core i5-12600KF",
+  "ram": 32,
+  "cozunurluk": 1080,
+  "ayar": "yuksek",
+  "olcekleme": "kapali",
+  "olcekleyici": null,
+  "fg": false,
+  "rt": false,
+  "dlss5": false,
+  "kenar": "varsayilan",
+  "fps": 69.0,
+  "low1": 53.0,
+  "okuma": 7,
+  "yayilim": 0.09,
+  "durum": "kontrol",
+  "yontem": 2,
+  "avg": 69.0,
+  "anlik": 69.0,
+  "tarih": "2027-01-01",
+  "model": "gemini-3.5-flash-lite",
+  "not": "ayar sırası tutarsız"
+ },
+ {
   "video": "meoBT2u5XjI",
   "kanal": "UCYcVUqtQ0Bjl_h9qyWu969Q",
   "bas": 19,
@@ -47410,21 +47530,21 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 165.0,
-  "low1": 130.0,
-  "okuma": 5,
-  "yayilim": 0.46,
-  "durum": "kontrol",
-  "tarih": "2026-12-16",
+  "fps": 151.0,
+  "low1": 89.0,
+  "okuma": 7,
+  "yayilim": 0.07,
+  "durum": "otomatik",
+  "tarih": "2027-01-01",
   "model": "gemini-3.5-flash-lite",
-  "ornek": "tuttu",
-  "ornek_model": "gemini-3.8-flash",
-  "ornek_fps": 158.0,
-  "ornek_fark": 0.044,
-  "ornek_tarih": "2026-12-16",
+  "onceki_fps": 165.0,
+  "avg": 151.0,
+  "anlik": 147.0,
+  "yontem": 2,
+  "ornek": "bekliyor",
   "kesit": [
-   30,
-   150
+   80,
+   183
   ]
  },
  {
@@ -50027,17 +50147,21 @@
   "rt": false,
   "dlss5": false,
   "kenar": "varsayilan",
-  "fps": 50.0,
-  "low1": 39.0,
-  "okuma": 5,
-  "yayilim": 0.26,
-  "durum": "kontrol",
-  "tarih": "2026-12-16",
+  "fps": 48.0,
+  "low1": 42.0,
+  "okuma": 7,
+  "yayilim": 0.34,
+  "durum": "otomatik",
+  "tarih": "2027-01-01",
   "model": "gemini-3.5-flash-lite",
+  "onceki_fps": 50.0,
+  "avg": 48.0,
+  "anlik": 47.0,
+  "yontem": 2,
   "ornek": "bekliyor",
   "kesit": [
-   655,
-   775
+   705,
+   825
   ]
  },
  {
@@ -53294,7 +53418,8 @@
   "kesit": [
    59,
    179
-  ]
+  ],
+  "yontem_deneme": 2
  },
  {
   "video": "uK25YvM8uKk",
@@ -54140,9 +54265,11 @@
   "low1": 49.0,
   "okuma": 5,
   "yayilim": 0.15,
-  "durum": "otomatik",
+  "durum": "kontrol",
   "tarih": "2027-01-01",
-  "model": "gemini-4-hydrogen"
+  "model": "gemini-4-hydrogen",
+  "celiski": "bekliyor",
+  "not": "tahminle çelişiyor"
  },
  {
   "video": "v4LZU3ajt7o",
