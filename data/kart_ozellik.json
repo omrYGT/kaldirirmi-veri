@@ -153,8 +153,9 @@
   "RTX 4060 Ti 8GB": {
    "tdp": 160,
    "psu": 550,
+   "pcie": "4.0 x8",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-4060-ti.c3890",
    "tarih": "2027-01-01"
   },
   "RTX 4060 Ti 16GB": {
@@ -203,57 +204,65 @@
   "RTX 5050": {
    "tdp": 130,
    "psu": 550,
+   "pcie": "5.0 x8",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5050/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5050/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5050.c4220",
    "tarih": "2027-01-01"
   },
   "RTX 5060": {
    "tdp": 145,
    "psu": 550,
+   "pcie": "5.0 x8",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5060.c4219",
    "tarih": "2027-01-01"
   },
   "RTX 5060 Ti 8GB": {
    "tdp": 180,
    "psu": 600,
+   "pcie": "5.0 x8",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5060-ti-8gb.c4246",
    "tarih": "2027-01-01"
   },
   "RTX 5060 Ti 16GB": {
    "tdp": 180,
    "psu": 600,
+   "pcie": "5.0 x8",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5060-ti-16gb.c4292",
    "tarih": "2027-01-01"
   },
   "RTX 5070": {
    "tdp": 250,
    "psu": 650,
+   "pcie": "5.0 x16",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5070.c4218",
    "tarih": "2027-01-01"
   },
   "RTX 5070 Ti": {
    "tdp": 300,
    "psu": 750,
+   "pcie": "5.0 x16",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5070-ti.c4243",
    "tarih": "2027-01-01"
   },
   "RTX 5080": {
    "tdp": 360,
    "psu": 850,
+   "pcie": "5.0 x16",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5080.c4217",
    "tarih": "2027-01-01"
   },
   "RTX 5090": {
    "tdp": 575,
    "psu": 1000,
+   "pcie": "5.0 x16",
    "surucu": "guncel",
-   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+   "kaynak": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/ ; TechPowerUp: https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216",
    "tarih": "2027-01-01"
   },
   "RX 570 4GB": {
@@ -392,8 +401,9 @@
   "RX 7600": {
    "tdp": 165,
    "psu": 550,
+   "pcie": "4.0 x8",
    "surucu": "guncel",
-   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html",
+   "kaynak": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html ; TechPowerUp: https://www.techpowerup.com/gpu-specs/radeon-rx-7600.c4153",
    "tarih": "2027-01-01"
   },
   "RX 7600 XT": {
