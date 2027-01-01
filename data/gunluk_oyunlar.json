@@ -18609,5 +18609,79 @@
   "pop": 0.0,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 209160,
+  "ad": "Call of Duty®: Ghosts",
+  "ucretsiz": false,
+  "turler": [
+   "Action"
+  ],
+  "cikis_tarihi": "25 Mar, 2014",
+  "yakinda": false,
+  "inceleme": 13271,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/209160/header.jpg?t=1780963043",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum\nOS: Windows 7 64-Bit / Windows 8 64-Bit\nCPU: Intel® Core™ 2 Duo E8200 2.66 GHZ / AMD Phenom™ X3 8750 2.4 GHZ or better\nRAM: 6 GB RAM\nHDD\t: 40 GB HD space\nVideo: NVIDIA® GeForce™ GTS 450 / ATI® Radeon™ HD 5870 or better\nSound: DirectX® compatible sound card\nDirectX®: DirectX® 11\nInternet: Broadband connection and service required for Multiplayer Connectivity. Internet connection required for activation.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-Bit / Windows 8 64-Bit",
+     "islemci": "Intel® Core™ 2 Duo E8200 2.66 GHZ / AMD Phenom™ X3 8750 2.4 GHZ or better",
+     "ram": "6 GB RAM"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended\nOS: Windows 7 64-Bit / Windows 8 64-Bit\nCPU: Intel® Core™ i5 – 680 @ 3.6GHz\nRAM: 8 GB RAM\nHDD\t: 40 GB HD space\nVideo: NVIDIA® GeForce™ GTX 760 @ 4GB\nSound: DirectX® compatible sound card\nDirectX®: DirectX® 11\nInternet: Broadband connection and service required for Multiplayer Connectivity. Internet connection required for activation.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7 64-Bit / Windows 8 64-Bit",
+     "islemci": "Intel® Core™ i5 – 680 @ 3.6GHz",
+     "ram": "8 GB RAM"
+    }
+   }
+  },
+  "pop": 13.767,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
+ },
+ {
+  "appid": 4274990,
+  "ad": "Minibus Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Indie",
+   "Simulation",
+   "Early Access"
+  ],
+  "cikis_tarihi": "22 Sep, 2026",
+  "yakinda": false,
+  "inceleme": 208,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4274990/b0eb149fd466d9c33d5ac2b6240a3fa0c1818408/header.jpg?t=1792864901",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-8400 or AMD Ryzen 5 2600\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 1060 6 GB or AMD Radeon RX 580 8 GB\nDirectX: Version 11\nStorage: 10 GB available space\nSound Card: DirectX compatible\nVR Support: N/A\nAdditional Notes: SSD recommended.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-8400 or AMD Ryzen 5 2600",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1060 6 GB or AMD Radeon RX 580 8 GB",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10/11 64-bit\nProcessor:  Intel Core i5-10400 or AMD Ryzen 5 3600\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce GTX 1660 Super, RTX 2060 or AMD Radeon RX 5600 XT\nDirectX: Version 11\nStorage: 10 GB available space\nSound Card: DirectX compatible\nVR Support: N/A\nAdditional Notes: SSD recommended.",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11 64-bit",
+     "islemci": "Intel Core i5-10400 or AMD Ryzen 5 3600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 1660 Super, RTX 2060 or AMD Radeon RX 5600 XT",
+     "directx": "Version 11",
+     "depolama": "10 GB available space"
+    }
+   }
+  },
+  "pop": 8.356,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]

@@ -243,11 +243,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "Iris Xe",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "MX450",
    "kisi": 1
   },
@@ -259,11 +254,6 @@
   {
    "tur": "gpu",
    "ad": "RTX 2060 6GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
-   "ad": "RTX 4060",
    "kisi": 1
   },
   {
@@ -333,7 +323,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 324,
+ "kuyrukta": 327,
  "eklenen": [
   {
    "tur": "gpu",
