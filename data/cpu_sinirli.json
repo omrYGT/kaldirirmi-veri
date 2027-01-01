@@ -70,7 +70,7 @@
   "oyun_id": 252490,
   "ram": 32.0,
   "video": "EeVJ-mI5lu4",
-  "yakinlik": 0.994
+  "yakinlik": 0.969
  },
  {
   "ayar": "yuksek",
@@ -438,6 +438,20 @@
   "ram": 32.0,
   "video": "jON2TIKFOB8",
   "yakinlik": 0.914
+ },
+ {
+  "ayar": "dusuk",
+  "bas": 708,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 3600X",
+  "fps": 77.0,
+  "gpu": "GTX 1060 6GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 1623730,
+  "ram": 16.0,
+  "video": "C4wWwRACZLU",
+  "yakinlik": 0.991
  },
  {
   "ayar": "ultra",

@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 24,
+  "sayi": 49,
   "tarih": "2027-01-01"
  },
  "oyunlar": {
@@ -774,6 +774,20 @@
    ],
    "sayfa": "Horizon Zero Dawn",
    "tarih": "2026-12-28"
+  },
+  "1153410": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "xess"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "xess"
+   ],
+   "sayfa": "JDM: Japanese Drift Master",
+   "tarih": "2027-01-01"
   },
   "1158160": {
    "bulundu": true,
@@ -2414,6 +2428,10 @@
    "sayfa": "Sanabi",
    "tarih": "2026-12-07"
   },
+  "1563180": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "1568590": {
    "bulundu": true,
    "motor": "Unity",
@@ -2957,6 +2975,10 @@
    "sayfa": "Nine Sols",
    "tarih": "2026-12-07"
   },
+  "1812620": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "1815780": {
    "bulundu": true,
    "motor": "Jet Engine",
@@ -3421,6 +3443,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "20": {
+   "bulundu": true,
+   "motor": "GoldSrc",
+   "sayfa": "Team Fortress Classic",
+   "tarih": "2027-01-01"
+  },
   "2000950": {
    "bulundu": true,
    "motor": "IW engine",
@@ -3743,6 +3771,12 @@
    "sayfa": "Batman: Arkham Origins",
    "tarih": "2026-12-07"
   },
+  "209160": {
+   "bulundu": true,
+   "motor": "IW engine",
+   "sayfa": "Call of Duty: Ghosts",
+   "tarih": "2027-01-01"
+  },
   "20920": {
    "bulundu": true,
    "motor": "REDengine",
@@ -3765,6 +3799,12 @@
    ],
    "sayfa": "Crysis 3 Remastered",
    "tarih": "2026-12-27"
+  },
+  "2100": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Dark Messiah of Might and Magic",
+   "tarih": "2027-01-01"
   },
   "21000": {
    "bulundu": false,
@@ -3978,6 +4018,11 @@
    "motor": "MT Framework",
    "sayfa": "Resident Evil 5",
    "tarih": "2026-12-07"
+  },
+  "217200": {
+   "bulundu": true,
+   "sayfa": "Worms Armageddon",
+   "tarih": "2027-01-01"
   },
   "217920": {
    "bulundu": true,
@@ -5916,6 +5961,12 @@
    "sayfa": "Party Club",
    "tarih": "2027-01-01"
   },
+  "280": {
+   "bulundu": true,
+   "motor": "Source",
+   "sayfa": "Half-Life: Source",
+   "tarih": "2027-01-01"
+  },
   "2806050": {
    "bulundu": true,
    "fg": [
@@ -6029,6 +6080,21 @@
    ],
    "sayfa": "BeamNG.drive",
    "tarih": "2026-12-07"
+  },
+  "2842040": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Snowdrop",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Star Wars Outlaws",
+   "tarih": "2027-01-01"
   },
   "2853730": {
    "bulundu": true,
@@ -6200,6 +6266,10 @@
    "sayfa": "Call of Duty: Infinite Warfare",
    "tarih": "2026-12-07"
   },
+  "2928640": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "2933620": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -6288,6 +6358,12 @@
    "motor": "CryEngine (4th generation)",
    "sayfa": "Miscreated",
    "tarih": "2026-12-07"
+  },
+  "30": {
+   "bulundu": true,
+   "motor": "GoldSrc",
+   "sayfa": "Day of Defeat",
+   "tarih": "2027-01-01"
   },
   "300": {
    "bulundu": true,
@@ -6831,6 +6907,10 @@
    "sayfa": "Death Stranding 2: On the Beach",
    "tarih": "2026-12-11"
   },
+  "3285700": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "329050": {
    "bulundu": true,
    "motor": "MT Framework",
@@ -7139,6 +7219,10 @@
    "sayfa": "Gambonanza",
    "tarih": "2026-12-27"
   },
+  "3512640": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "3513350": {
    "bulundu": true,
    "fg": [
@@ -7180,6 +7264,11 @@
   "35450": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "3547270": {
+   "bulundu": true,
+   "sayfa": "Worming from Home",
+   "tarih": "2027-01-01"
   },
   "3550490": {
    "bulundu": false,
@@ -7594,6 +7683,15 @@
    "sayfa": "Dead by Daylight",
    "tarih": "2026-12-07"
   },
+  "3814250": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
+  "3819640": {
+   "bulundu": true,
+   "sayfa": "Megastore Simulator",
+   "tarih": "2027-01-01"
+  },
   "3830": {
    "bulundu": true,
    "sayfa": "Psychonauts",
@@ -7871,6 +7969,12 @@
    "bulundu": false,
    "tarih": "2026-12-25"
   },
+  "40": {
+   "bulundu": true,
+   "motor": "GoldSrc",
+   "sayfa": "Deathmatch Classic",
+   "tarih": "2027-01-01"
+  },
   "400": {
    "bulundu": true,
    "fg": [
@@ -7914,6 +8018,10 @@
    "motor": "Void Engine",
    "sayfa": "Dishonored 2",
    "tarih": "2026-12-07"
+  },
+  "4045480": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "405310": {
    "bulundu": false,
@@ -8061,6 +8169,12 @@
    "motor": "MonoGame",
    "sayfa": "Stardew Valley",
    "tarih": "2026-12-07"
+  },
+  "4131730": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Vholume",
+   "tarih": "2027-01-01"
   },
   "413410": {
    "bulundu": true,
@@ -8246,6 +8360,10 @@
    "sayfa": "Abiotic Factor",
    "tarih": "2026-12-07"
   },
+  "4274990": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "427520": {
    "bulundu": true,
    "sayfa": "Factorio",
@@ -8397,6 +8515,10 @@
   "440900": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "4428790": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "44350": {
    "bulundu": true,
@@ -9432,6 +9554,10 @@
    "sayfa": "Dead of the Brain",
    "tarih": "2026-12-07"
   },
+  "5057380": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
+  },
   "5062560": {
    "bulundu": false,
    "tarih": "2026-12-07"
@@ -10171,6 +10297,12 @@
    "motor": "Unity",
    "sayfa": "Graveyard Keeper",
    "tarih": "2026-12-07"
+  },
+  "60": {
+   "bulundu": true,
+   "motor": "GoldSrc",
+   "sayfa": "Ricochet",
+   "tarih": "2027-01-01"
   },
   "6000": {
    "bulundu": true,
@@ -11920,6 +12052,12 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "826630": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Iron Harvest",
+   "tarih": "2027-01-01"
+  },
   "834910": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -12159,6 +12297,10 @@
    ],
    "sayfa": "Anno 1800",
    "tarih": "2026-12-07"
+  },
+  "920210": {
+   "bulundu": false,
+   "tarih": "2027-01-01"
   },
   "924970": {
    "bulundu": true,

@@ -4580,51 +4580,6 @@
    "ceviri": true
   },
   {
-   "id": "steam-1851729137119837",
-   "tur": "oyun",
-   "baslik": "1.0.13 Güncellemesi",
-   "ozet": "Naber Gleepers. Sizinle paylaşmak istediğim heyecan verici bir güncelleme var! Bugünkü yamada önemli performans iyileştirmeleri, değişken pencere boyutlandırma özelliği ve bazı çivilerde oranların işleyişine yönelik bazı değişiklikler yer alıyor. Değişiklik Günlüğü’ne Eklenenler: Ultrawide monitörler…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119837",
-   "tarih": 1797002078,
-   "kaynak": "JOHN GLEEP",
-   "oyunId": 4739500,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4739500/277e381de9e54a69696e3aa6c2d80035302777fc/header.jpg?t=1795121563",
-   "diller": {
-    "en": {
-     "baslik": "Patch 1.0.13",
-     "ozet": "What up Gleepers. I have an exciting update to share! Today's patch has some major performance improvements, variable window sizing, and some rework to how odds work for some pegs. Changelog Additions Ultrawide monitors are…"
-    },
-    "tr": {
-     "baslik": "1.0.13 Güncellemesi",
-     "ozet": "Naber Gleepers. Sizinle paylaşmak istediğim heyecan verici bir güncelleme var! Bugünkü yamada önemli performans iyileştirmeleri, değişken pencere boyutlandırma özelliği ve bazı çivilerde oranların işleyişine yönelik bazı değişiklikler yer alıyor. Değişiklik Günlüğü’ne Eklenenler: Ultrawide monitörler…"
-    },
-    "es": {
-     "baslik": "Parche 1.0.13",
-     "ozet": "¿Qué tal, Gleepers? ¡Tengo una novedad emocionante que compartir con vosotros! La actualización de hoy incluye importantes mejoras de rendimiento, el tamaño variable de las ventanas y algunos cambios en el funcionamiento de las probabilidades de algunos pegs. Novedades del registro de cambios: Los monitores ultrawide son…"
-    },
-    "pt": {
-     "baslik": "Atualização 1.0.13",
-     "ozet": "E aí, Gleepers. Tenho uma novidade empolgante para compartilhar! A atualização de hoje traz melhorias significativas de desempenho, redimensionamento variável da janela e algumas mudanças na forma como as probabilidades funcionam para alguns pinos. Adições ao registro de alterações: Os monitores ultrawide são…"
-    },
-    "de": {
-     "baslik": "Patch 1.0.13",
-     "ozet": "Was geht, Gleepers? Ich habe spannende Neuigkeiten für euch! Der heutige Patch bringt einige bedeutende Leistungsverbesserungen, variable Fenstergrößen und eine Überarbeitung der Quotenberechnung für bestimmte Pegs. Ergänzungen zum Changelog: Ultrawide-Monitore sind…"
-    },
-    "fr": {
-     "baslik": "Mise à jour 1.0.13",
-     "ozet": "Salut les Gleepers. J’ai une nouvelle passionnante à vous annoncer ! La mise à jour d’aujourd’hui apporte des améliorations majeures en termes de performances, la possibilité de redimensionner les fenêtres et une refonte du fonctionnement des cotes pour certains pegs. Nouveautés du journal des modifications : les écrans ultra-larges sont…"
-    },
-    "ru": {
-     "baslik": "Обновление 1.0.13",
-     "ozet": "Привет, Gleepers. У меня есть захватывающие новости! В сегодняшнем обновлении реализованы значительные улучшения производительности, возможность изменения размера окна, а также переработан механизм определения шансов для некоторых колышков. Дополнения к списку изменений: Ультраширокие мониторы…"
-    }
-   },
-   "ceviri": true
-  },
-  {
    "id": "duyuru-surum-0-10-1",
    "tur": "duyuru",
    "baslik": "0.10 yayında: Ekip modu, Steam'den içe aktarma ve fazlası",
