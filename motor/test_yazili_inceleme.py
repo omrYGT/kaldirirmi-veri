@@ -49,7 +49,7 @@ class Okuma(unittest.TestCase):
     def test_gercek_dosya(self):
         with contextlib.redirect_stdout(io.StringIO()) as c:
             satirlar = Y.oku()
-        self.assertEqual((c.getvalue(), len(satirlar), sum(len(v) for v in satirlar.values())), ("", 30, 184))
+        self.assertEqual((c.getvalue(), len(satirlar), sum(len(v) for v in satirlar.values())), ("", 33, 231))
         with open(Y.DOSYA, encoding="utf-8") as f:
             d = json.load(f)
         self.assertEqual(len(d["bilerekAlinmayan"]), 6)
