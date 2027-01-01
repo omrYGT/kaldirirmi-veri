@@ -1285,6 +1285,12 @@
    "ad": "Intel Core Ultra 7 270K Plus",
    "puan": 156,
    "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-3320M",
+   "puan": 25,
+   "tarih": "2027-01-01"
   }
  ]
 }
