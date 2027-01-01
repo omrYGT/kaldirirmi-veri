@@ -168,6 +168,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-9300H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i5-9400",
    "kisi": 1
   },
@@ -293,7 +298,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 328,
+ "kuyrukta": 327,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1307,6 +1312,12 @@
    "tur": "cpu",
    "ad": "Intel Core i3-2328M",
    "puan": 12,
+   "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-8257U",
+   "puan": 49,
    "tarih": "2027-01-01"
   }
  ]

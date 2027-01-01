@@ -200,7 +200,8 @@
   {"ad": "Intel Core i5-4200H", "marka": "Intel", "puan": 28, "laptop": true, "eslesme": ["I5-4200H"], "kaynak": "Parça kataloğu: Technical City 26, Notebookcheck 30 (kıyas: Core i5-6200U, Core i7-6500U, Core i3-4130)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "Intel Core Ultra 9 290HX Plus", "marka": "Intel", "puan": 151, "laptop": true, "eslesme": ["ULTRA 9 290HX PLUS"], "kaynak": "Parça kataloğu: Technical City 151, Notebookcheck 154, Wikipedia (hız, çekirdek, bellek) 146 (kıyas: Core Ultra 9 285HX, Core Ultra 9 275HX, Core Ultra 9 285)", "eklenme": "2027-01-01", "katalog": true},
   {"ad": "Intel Core i5-760", "marka": "Intel", "puan": 19, "laptop": false, "eslesme": ["I5-760"], "kaynak": "Parça kataloğu: Technical City 19, Wikipedia (hız, çekirdek, bellek) 19 (kıyas: Core i5-750, FX-4100, Core i7-920)", "eklenme": "2027-01-01", "katalog": true},
-  {"ad": "Intel Core i3-2328M", "marka": "Intel", "puan": 12, "laptop": true, "eslesme": ["I3-2328M"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 13 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2027-01-01", "katalog": true}
+  {"ad": "Intel Core i3-2328M", "marka": "Intel", "puan": 12, "laptop": true, "eslesme": ["I3-2328M"], "kaynak": "Parça kataloğu: Technical City 11, Notebookcheck 13 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2027-01-01", "katalog": true},
+  {"ad": "Intel Core i5-8257U", "marka": "Intel", "puan": 49, "laptop": true, "eslesme": ["I5-8257U"], "kaynak": "Parça kataloğu: Technical City 54, Notebookcheck 45 (kıyas: Core i5-9300H, Core i5-9300HF, Core i5-1035G1)", "eklenme": "2027-01-01", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }

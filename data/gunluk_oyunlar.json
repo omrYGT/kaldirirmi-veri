@@ -19212,5 +19212,49 @@
   "pop": 10.772,
   "eklenme": "2027-01-01",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 610380,
+  "ad": "Ratty Catty",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Casual",
+   "Indie",
+   "Simulation",
+   "Strategy"
+  ],
+  "cikis_tarihi": "19 Sep, 2017",
+  "yakinda": false,
+  "inceleme": 1321,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/610380/header.jpg?t=1767899174",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 (64-bit)\nProcessor: Intel Core i3-2100 / AMD FX-4300 or equivalent\nMemory: 4 GB RAM\nGraphics: Shader Model 3.0, 1 GB VRAM\nDirectX: Version 11\nStorage: 1 GB available space\nSound Card: DirectX-compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Intel Core i3-2100 / AMD FX-4300 or equivalent",
+     "ram": "4 GB RAM",
+     "ekran_karti": "Shader Model 3.0, 1 GB VRAM",
+     "directx": "Version 11",
+     "depolama": "1 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nOS: Windows 10 (64-bit)\nProcessor: Intel Core i5-4460 / AMD Ryzen 3 1200 or better\nMemory: 8 GB RAM\nGraphics: Shader Model 3.0, 2 GB VRAM\nDirectX: Version 12\nStorage: 2 GB available space\nSound Card: DirectX-compatible sound card",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 (64-bit)",
+     "islemci": "Intel Core i5-4460 / AMD Ryzen 3 1200 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "Shader Model 3.0, 2 GB VRAM",
+     "directx": "Version 12",
+     "depolama": "2 GB available space"
+    }
+   }
+  },
+  "pop": 10.761,
+  "eklenme": "2027-01-01",
+  "kaynak": "gunluk"
  }
 ]
