@@ -1,17 +1,46 @@
 """
-Kaldırır Mı? - Yazılı incelemeler (0.12.3, 01.01.2027)
-------------------------------------------------------
-data/yazili_incelemeler.json: YouTube testi olmayan oyunlarda donanım sitelerinin ölçümleri (elle yazılır, hiçbir betik
-değiştirmez). Bu modül dosyayı okur ve satırları denetler.
+Kaldırır Mı? - Yazılı incelemelerden oyun çarpanı (0.12.3, 01.01.2027)
+----------------------------------------------------------------------
+YouTube testi olmayan oyunun tahmini yalnız sistem gereksinimine dayanır; 30 oyunda donanım sitelerinin ölçümüne göre
+ortalama hata %34, Alien: Isolation, Cities: Skylines II, DiRT Rally ve Ryse'da yaklaşık 2 kattı. data/yazili_incelemeler.json
+(elle yazılır, hiçbir betik değiştirmez) bu ölçümleri taşır; burada zayıf ağırlıkla tek bir ekran kartı çarpanına çevrilir.
+
+Kural
+  * Yalnız kalibrasyonu (k, kc, karma) ve elle yazılmış "ek"i olmayan oyuna. Her üretimde yeniden hesaplanır: oyun gerçek test
+    kazanınca çarpan kendiliğinden kalkar.
+  * En az EN_AZ_KART farklı (listede tanınan) kart gerekir.
+  * Her satırda ln(tahmin / gerçek); kaynak içinde ortanca, sonra kaynakların ortalaması. f, bu ortalamayı sıfırlayan
+    çarpandır ve motorun kendisiyle aranır (işlemci tavanı, VRAM, FPS kilidi ve 30 FPS tabanı hesapta). Ortalama hiçbir f ile
+    sıfırlanmıyorsa (ölçümü işlemci tavanı ya da taban belirliyor) çarpan yazılmaz.
+  * Uygulanan: f^w, SINIR içinde. w tek kaynakta 0,6, iki ve üstünde 0,8: kaynaklar farklı sahne ölçüyor (Shadow of War:
+    PurePC 1,41, Notebookcheck 0,88); bir kaynakla ötekini tahmin ederken en iyi ağırlık 0,7 çıktı.
+Deneme (kartı dışarıda bırakma, w karşılaştırması): arac/yazili_deneme.py
+
+Yayındaki alan: "ek": {"gpu": çarpan, "yazili": true}. Neden k ya da karma değil: ikisi de (0.12.2 dahil bütün sürümlerde)
+oyunu "ölçümle ayarlandı" yapar, aralığı ±%40'tan ±%25'e indirir, güveni Düşük'ten Orta'ya çıkarır ve 30 FPS tabanını
+kaldırır. "ek" bunların hiçbirini değiştirmez ve 0.7.0'dan beri okunur. Bedeli: motor "ek"li oyunda kart düzeltmesini (fk)
+uygulamaz (Oyun.fkUygulanir). Bu yüzden f de fk'siz aranır ve ETKISIZ'den küçük düzeltme hiç yazılmaz: o oyunda fk'nin
+kapanması, çarpanın kazandırdığından çok kaybettirir.
+"yazili" işaretini uygulama okumaz; topluluk_kalibrasyon.surum_farklari onunla bu "ek"i hesaptan ayıklar. Böylece satırlar
+k / kc / karma / fk / genel ayar çarpanları / kanal doğrulaması hesaplarının hiçbirine girmez (lowOran'a da).
 """
 import json
+import math
 import os
+import statistics
 import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSYA = os.path.join(KOK, "data", "yazili_incelemeler.json")
 sys.path.insert(0, os.path.join(KOK, "site"))
 import fps_motoru as F  # noqa: E402  (uygulamadaki tahminin aynısı)
+
+EN_AZ_KART = 2
+AGIRLIK_TEK, AGIRLIK_COK = 0.6, 0.8     # tek kaynak / iki ve üstü kaynak
+SINIR = (0.40, 2.50)                    # uygulanan çarpan
+ARAMA = (0.05, 20.0)                    # f'nin arandığı aralık
+ETKISIZ = 0.02                          # 1'e bu kadar yakın çarpan yazılmaz
+RAM = 16
 
 
 def _pozitif(x):
@@ -42,4 +71,84 @@ def oku(yol=DOSYA):
     bozuk = len(satirlar) - sum(len(v) for v in sonuc.values())
     if bozuk:
         print(f"UYARI: {os.path.basename(yol)}: {bozuk} bozuk satır atlandı")
+    return sonuc
+
+
+def olcumlere_cevir(satirlar, parcalar):
+    """Satırlar -> [{"kaynak", "kart", "pc", "ayar", "coz", "fps"}]; kartı ya da işlemcisi listede olmayan satır girmez.
+    parcalar: parcalar.json içeriği. Bilgisayar fk'siz kurulur ("ek"li oyunda motor da uygulamaz)."""
+    eski = parcalar.get("eskiAdlar") or {}
+    gpu, cpu = ({p["ad"]: p for p in parcalar[a]} for a in ("gpu", "cpu"))
+    sonuc = []
+    for s in satirlar:
+        cpu_ad = s.get("cpu") or s["cpuVarsayilan"]
+        g, c = gpu.get(eski.get(s["gpu"], s["gpu"])), cpu.get(eski.get(cpu_ad, cpu_ad))
+        if g and c:
+            pc = {**F.pc_olustur(g, c, RAM, s.get("watt")), "fk": 1.0}
+            sonuc.append({"kaynak": s["kaynak"], "kart": g["ad"], "pc": pc, "ayar": s["ayar"], "coz": s["coz"], "fps": s["fps"]})
+    return sonuc
+
+
+def ortalama_fark(o, olcumler):
+    """ln(tahmin / gerçek): kaynak içinde ortanca, sonra kaynakların ortalaması"""
+    kaynak = {}
+    for x in olcumler:
+        t = F.tahmin(o, x["pc"], x["ayar"], x["coz"])[0]
+        kaynak.setdefault(x["kaynak"], []).append(math.log(t / x["fps"]))
+    return statistics.mean(statistics.median(v) for v in kaynak.values())
+
+
+def sifirlayan(o, olcumler):
+    """ortalama_fark'ı sıfırlayan, 1'e en yakın ekran kartı çarpanı f; ARAMA içinde yoksa None (ikili arama)"""
+    def fark(ln_f):
+        return ortalama_fark({**o, "ek": {"gpu": math.exp(ln_f)}}, olcumler)
+    ilk = fark(0.0)
+    if ilk == 0:
+        return 1.0
+    yakin, uzak = 0.0, math.log(ARAMA[0] if ilk > 0 else ARAMA[1])
+    if fark(uzak) * ilk > 0:
+        return None
+    for _ in range(40):
+        orta = (yakin + uzak) / 2
+        if fark(orta) * ilk > 0:
+            yakin = orta
+        else:
+            uzak = orta
+    return math.exp(uzak)
+
+
+def carpan(o, olcumler, agirlik=None):
+    """(f, uygulanan çarpan) ya da None. Kart sayısına bakmaz (kural: oyunlara_ekle). agirlik: yalnız deneme için."""
+    f = sifirlayan(o, olcumler) if olcumler else None
+    if f is None:
+        return None
+    w = agirlik if agirlik is not None else AGIRLIK_TEK if len({x["kaynak"] for x in olcumler}) == 1 else AGIRLIK_COK
+    return f, min(SINIR[1], max(SINIR[0], f ** w))
+
+
+def ek_alani(uygulanan):
+    """Yayındaki "ek" ya da None (düzeltme ETKISIZ'den küçük)"""
+    return {"gpu": round(uygulanan, 3), "yazili": True} if abs(uygulanan - 1) > ETKISIZ else None
+
+
+def uygun(o, haric=()):
+    """Oyun yazılı incelemeyle düzeltilebilir mi: kalibrasyonu ve "ek"i yok, sürümlü aileden (Minecraft) değil"""
+    return F.kaynak(o) == "gereksinim" and not o.get("ek") and o["id"] not in haric
+
+
+def oyunlara_ekle(out, parcalar, haric=(), satirlar=None):
+    """Uygun oyunlara "ek" yazar (kayıtlar yerinde değişir; başka alana dokunulmaz). satirlar: oku() çıktısı.
+    Dönüş: [(oyun, f, uygulanan çarpan)]: çarpanı hesaplanan oyunlar, ETKISIZ yüzünden yazılmayanlar dahil."""
+    satirlar = oku() if satirlar is None else satirlar
+    sonuc = []
+    for o in out:
+        if o["id"] not in satirlar or not uygun(o, haric):
+            continue
+        olcumler = olcumlere_cevir(satirlar[o["id"]], parcalar)
+        c = carpan(o, olcumler) if len({x["kart"] for x in olcumler}) >= EN_AZ_KART else None
+        if c:
+            sonuc.append((o, *c))
+            ek = ek_alani(c[1])
+            if ek:
+                o["ek"] = ek
     return sonuc
