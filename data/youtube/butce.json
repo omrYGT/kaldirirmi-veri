@@ -1,305 +1,271 @@
 {
- "tarih": "2026-12-31",
- "saniye": 20864,
+ "tarih": "2027-01-01",
+ "saniye": 15565,
  "cpu_saniye": 0,
  "cpu_istek": 0,
- "istek": 97,
- "populer": 2,
+ "istek": 80,
+ "populer": 3,
  "populer_oyunlar": [
-  3159330,
-  1293830
+  3764200,
+  3159330
  ],
  "populer_kanal": {
-  "3159330": "Benchmark Blitzz",
-  "1293830": "zWORMz Gaming"
+  "3764200": "Benchmark Blitzz",
+  "3159330": "Benchmark Blitzz"
  },
- "arama": 18,
+ "arama": 20,
  "yeni_nesil": 3,
  "gpu_dagilim": {
-  "yuksek": 26,
-  "diger": 16,
-  "normal": 8,
+  "yuksek": 23,
+  "normal": 6,
+  "diger": 11,
   "dusuk": 3
  },
  "model_istek": {
-  "gemini-3.8-flash": 20,
-  "gemini-4-hydrogen": 18,
-  "gemini-3.5-flash-lite": 58
+  "gemini-3.8-flash": 16,
+  "gemini-4-hydrogen": 16,
+  "gemini-3.5-flash-lite": 47
  },
  "model_dolu": {
-  "gemini-4-hydrogen": 18
+  "gemini-3.8-flash": 16
  },
- "ornek_istek": 13,
+ "ornek_istek": 20,
  "kanal_dogrulama": 0,
  "kanal_istek": {
-  "UCAB89lnjc4d84tWcJ3T01gw": 11
+  "UCAB89lnjc4d84tWcJ3T01gw": 10
  },
- "laptop_saniye": 2124,
- "yt_birim": 4659,
+ "laptop_saniye": 1734,
+ "yt_birim": 2759,
  "kart_aranan": [
-  "Arc A530M",
-  "HD 8570M",
   "R9 370",
-  "RX 7400",
-  "R5 M230"
+  "GT 620M",
+  "GT 525M",
+  "GT 540M",
+  "GT 630M"
  ],
- "kart_istek": 4,
+ "kart_istek": 0,
  "oyun_video": {
-  "1934570": [
-   "TiTQcwiE7uc"
-  ],
-  "1259420": [
-   "0cVYZcpwspw"
-  ],
-  "271590": [
-   "qhIWtjdAbE8",
-   "cd9zlAWlpPo"
-  ],
-  "-5": [
-   "13-njZL8fhg",
-   "LjG8wUuTwF4"
-  ],
-  "230410": [
-   "WhDJk1yMmSk"
-  ],
-  "304930": [
-   "nXEQCObdWj0"
-  ],
-  "3932890": [
-   "BvG6HJ1GV7c"
-  ],
-  "-8": [
-   "1Fl20keJ-MU"
-  ],
-  "648800": [
-   "wcdW0vZv_jA"
-  ],
-  "444090": [
-   "nW-awjXorYI",
-   "yAJl_aDzs-Y"
-  ],
-  "72850": [
-   "WtHSlh9U97M"
-  ],
-  "394360": [
-   "417xynKMoog"
-  ],
-  "477160": [
-   "AR7g3eT8wCM"
-  ],
-  "700330": [
-   "mIMGmpkWABk",
-   "PSLeJsk39Jk"
+  "4508340": [
+   "v-wLtiwon64"
   ],
   "1229490": [
-   "0CFgUXDhjcg",
-   "TReBb5ttOs4"
+   "1w1Mhr2-H5Q"
   ],
   "489830": [
-   "2-fehOj2weA",
-   "B3x0i8OipzI"
-  ],
-  "400": [
-   "roFZeSxmDN8",
-   "WuktcqdNiIY"
-  ],
-  "319630": [
-   "m5C6yvCYaUc"
-  ],
-  "444200": [
-   "IHyG3z3lVIE",
-   "snqf0pMJyf0"
+   "s_dKSU3eJc8"
   ],
   "2694490": [
-   "SKHmNsprGNs",
-   "sa7oHV05rFc"
+   "Jrzlw_lu5_c"
   ],
   "433850": [
-   "aC1WUphYjZo",
-   "vdSXvwwEjDg"
+   "9hSwGCh8CRE"
   ],
   "204360": [
-   "NWRcHTjQlCw"
+   "-nZlccDat04",
+   "FnxEWz0skP8"
+  ],
+  "1782210": [
+   "cU_r1wnuHoI",
+   "DCHkGwrjAL8"
+  ],
+  "386360": [
+   "olq-cQyP_wY",
+   "2ehPJFxksng"
+  ],
+  "262060": [
+   "zQ9wwPebDH0",
+   "G_zPkGN3C8o"
+  ],
+  "1677740": [
+   "cqyzuRIq89U",
+   "oeKgMlVwfA0"
+  ],
+  "1145350": [
+   "Hy5Es43jXqo",
+   "kbC-dTGVgf4"
+  ],
+  "949230": [
+   "Dp2z1Lungw4",
+   "4UJOLOzhHtY"
+  ],
+  "976730": [
+   "U3Ki6yYutM4"
+  ],
+  "387990": [
+   "KwSjE1Oy6lE"
+  ],
+  "677620": [
+   "dY4kwD6d1WE",
+   "SvSc3VxtcfA"
+  ],
+  "674940": [
+   "TKSHbTOG11A"
+  ],
+  "1665460": [
+   "dBYPuzLCxIo"
+  ],
+  "457140": [
+   "At7nZcboTc8",
+   "22tV5RGKepg"
+  ],
+  "3764200": [
+   "YqnXNib0C2w"
+  ],
+  "2947440": [
+   "HcfoNIjbxsQ",
+   "8IJW45v5ypk"
+  ],
+  "2416450": [
+   "_yehhqydyIk"
   ],
   "3159330": [
    "3Za2HKXXhWU"
   ],
-  "2069250": [
-   "pojfkKKod4c",
-   "M6h2L-pEUjA"
+  "2713000": [
+   "JxVUjduxbEc"
   ],
-  "3564740": [
-   "G7709GFicxs"
+  "3008130": [
+   "VPgtYE8Rk_U",
+   "VoFExcEXZw8"
   ],
-  "3751260": [
-   "W3xiJLEiBYM"
-  ],
-  "1182900": [
-   "Bq554NBUlWI"
-  ],
-  "310560": [
-   "RHIqJVfFcvA"
-  ],
-  "241930": [
-   "hl2SWEAQC_I"
-  ],
-  "365590": [
-   "UMDnPYomVBU"
-  ],
-  "202970": [
-   "cMssZ28EPKc"
-  ],
-  "1888930": [
-   "ekDmRPjHduM"
-  ],
-  "3017860": [
-   "QDCPpONEEes"
-  ],
-  "1293830": [
-   "mPVsGHx7bJ8"
-  ],
-  "513790": [
-   "7UBNd2EoDNs"
+  "2840770": [
+   "vRje-QCk71k"
   ]
  },
  "oyun_saniye": {
-  "1934570": 331,
-  "1259420": 309,
-  "271590": 1357,
-  "-5": 300,
-  "230410": 120,
-  "304930": 361,
-  "3932890": 180,
-  "-8": 1391,
-  "648800": 60,
-  "444090": 1523,
-  "72850": 332,
-  "394360": 201,
-  "477160": 240,
-  "700330": 1875,
-  "1229490": 678,
-  "489830": 1022,
-  "400": 1782,
-  "319630": 834,
-  "444200": 521,
-  "2694490": 183,
-  "433850": 990,
-  "204360": 732,
-  "3159330": 31,
-  "2069250": 254,
-  "3564740": 81,
-  "3751260": 229,
-  "1182900": 851,
-  "310560": 277,
-  "241930": 1290,
-  "365590": 562,
-  "202970": 268,
-  "1888930": 60,
-  "3017860": 60,
-  "1293830": 300,
-  "393380": 120,
-  "2101960": 120,
-  "2456740": 25,
-  "1196590": 791,
-  "418370": 120,
-  "418460": 621,
-  "2277560": 108,
-  "612880": 70,
-  "4465480": 228,
-  "4435490": 120,
-  "238090": 120,
-  "1938090": 120,
-  "2073850": 154,
-  "513790": 360
+  "513790": 360,
+  "1245620": 444,
+  "271590": 260,
+  "782330": 70,
+  "883710": 70,
+  "232090": 70,
+  "447040": 140,
+  "356190": 118,
+  "412020": 140,
+  "379430": 280,
+  "1091500": 223,
+  "-13": 131,
+  "1517290": 70,
+  "990080": 30,
+  "2073850": 60,
+  "4508340": 243,
+  "1229490": 336,
+  "489830": 707,
+  "2694490": 532,
+  "433850": 433,
+  "204360": 1984,
+  "1782210": 326,
+  "386360": 1771,
+  "262060": 921,
+  "1677740": 327,
+  "1145350": 563,
+  "949230": 758,
+  "976730": 240,
+  "387990": 47,
+  "677620": 446,
+  "674940": 276,
+  "1665460": 537,
+  "457140": 556,
+  "700330": 120,
+  "444200": 120,
+  "3764200": 112,
+  "2947440": 278,
+  "2416450": 480,
+  "3159330": 91,
+  "2713000": 378,
+  "3008130": 332,
+  "2840770": 245,
+  "2767030": 120,
+  "381210": 240,
+  "1326470": 176,
+  "275850": 70,
+  "377160": 480
  },
  "dagilim": [
-  31,
-  7,
+  30,
+  1,
   5,
-  3
+  0
  ],
  "genis": {
-  "saniye": 13445,
-  "kontrol_istek": 10,
+  "saniye": 11000,
+  "kontrol_istek": 3,
   "aranan": [
-   72850,
-   394360,
-   477160,
-   700330,
-   1229490,
-   489830,
-   255710,
-   1867240,
-   646570,
-   400,
-   319630,
-   444200,
-   70,
-   2694490,
-   433850,
-   588650,
-   393380,
-   204360
+   508440,
+   550900,
+   1782210,
+   386360,
+   262060,
+   1677740,
+   1145350,
+   949230,
+   976730,
+   387990,
+   677620,
+   2709570,
+   674940,
+   376210,
+   1665460,
+   3590,
+   550650,
+   457140,
+   1092790,
+   221380
   ],
   "bulunamayan": [
-   255710,
-   1867240,
-   646570,
-   70,
-   588650,
-   393380
+   508440,
+   550900,
+   2709570,
+   376210,
+   3590,
+   550650,
+   1092790,
+   221380
   ],
-  "bulunan": 25,
+  "bulunan": 27,
   "video": [
-   "13-njZL8fhg",
-   "LjG8wUuTwF4",
-   "WhDJk1yMmSk",
-   "nXEQCObdWj0",
-   "BvG6HJ1GV7c",
-   "1Fl20keJ-MU",
-   "wcdW0vZv_jA",
-   "nW-awjXorYI",
-   "yAJl_aDzs-Y",
-   "WtHSlh9U97M",
-   "417xynKMoog",
-   "AR7g3eT8wCM",
-   "mIMGmpkWABk",
-   "PSLeJsk39Jk",
-   "0CFgUXDhjcg",
-   "TReBb5ttOs4",
-   "2-fehOj2weA",
-   "B3x0i8OipzI",
-   "roFZeSxmDN8",
-   "WuktcqdNiIY",
-   "m5C6yvCYaUc",
-   "IHyG3z3lVIE",
-   "snqf0pMJyf0",
-   "SKHmNsprGNs",
-   "sa7oHV05rFc",
-   "aC1WUphYjZo",
-   "vdSXvwwEjDg",
-   "NWRcHTjQlCw"
+   "1w1Mhr2-H5Q",
+   "s_dKSU3eJc8",
+   "Jrzlw_lu5_c",
+   "9hSwGCh8CRE",
+   "-nZlccDat04",
+   "FnxEWz0skP8",
+   "cU_r1wnuHoI",
+   "DCHkGwrjAL8",
+   "olq-cQyP_wY",
+   "2ehPJFxksng",
+   "zQ9wwPebDH0",
+   "G_zPkGN3C8o",
+   "cqyzuRIq89U",
+   "oeKgMlVwfA0",
+   "Hy5Es43jXqo",
+   "kbC-dTGVgf4",
+   "Dp2z1Lungw4",
+   "4UJOLOzhHtY",
+   "U3Ki6yYutM4",
+   "KwSjE1Oy6lE",
+   "dY4kwD6d1WE",
+   "SvSc3VxtcfA",
+   "TKSHbTOG11A",
+   "dBYPuzLCxIo",
+   "At7nZcboTc8",
+   "22tV5RGKepg"
   ]
  },
- "atlanan_503": 1,
- "bekleyen": 1283,
- "yeniden_istek": 5,
- "kontrol_yeniden_saniye": 1798,
+ "atlanan_503": 2,
+ "bekleyen": 1290,
+ "kontrol_yeniden_saniye": 1146,
  "kontrol_yeniden": {
-  "okunan": 21,
-  "kabul": 10,
-  "okunamadi": 2,
+  "okunan": 11,
+  "kabul": 6,
+  "okunamadi": 0,
   "fark": [
-   35.0,
-   28.2,
-   4.3,
+   23.1,
+   0.0,
    6.8,
-   25.0,
-   8.8,
-   26.5,
-   4.3,
-   16.3,
-   0.0
+   17.1,
+   5.9,
+   12.7
   ]
  }
 }
