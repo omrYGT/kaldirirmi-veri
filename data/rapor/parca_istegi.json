@@ -48,11 +48,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "RTX 3050 8GB",
-   "kisi": 3
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 9060",
    "kisi": 3
   },
@@ -89,6 +84,11 @@
   {
    "tur": "gpu",
    "ad": "HD 6570",
+   "kisi": 2
+  },
+  {
+   "tur": "gpu",
+   "ad": "RTX 3050 8GB",
    "kisi": 2
   },
   {
@@ -1385,6 +1385,12 @@
    "tur": "cpu",
    "ad": "AMD Athlon II X4 620",
    "puan": 12,
+   "tarih": "2027-01-02"
+  },
+  {
+   "tur": "gpu",
+   "ad": "UHD 617",
+   "puan": 3.5,
    "tarih": "2027-01-02"
   }
  ]

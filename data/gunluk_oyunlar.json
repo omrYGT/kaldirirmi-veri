@@ -21182,5 +21182,46 @@
   "pop": 12.173,
   "eklenme": "2027-01-02",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1492070,
+  "ad": "Sker Ritual",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "Adventure",
+   "Indie"
+  ],
+  "cikis_tarihi": "18 Apr, 2024",
+  "yakinda": false,
+  "inceleme": 4972,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1492070/16bb66d9083829ad814401301abf906262a148d9/header_alt_assets_2.jpg?t=1797595070",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows 7, 8.1, 10 (64-bit required)\nProcessor: Intel Core i5-4460 / AMD FX-6300\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 760 / AMD Radeon R7 260x with 2GB Video RAM\nDirectX: Version 11\nStorage: 15 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 7, 8.1, 10 (64-bit required)",
+     "islemci": "Intel Core i5-4460 / AMD FX-6300",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 760 / AMD Radeon R7 260x with 2GB Video RAM",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 64-bit\nProcessor: Intel Core i5-10500 / AMD Ryzen 5 2600 or better\nMemory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 970 / AMD Radeon R9 290 or better\nDirectX: Version 11\nStorage: 15 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 64-bit",
+     "islemci": "Intel Core i5-10500 / AMD Ryzen 5 2600 or better",
+     "ram": "8 GB RAM",
+     "ekran_karti": "NVIDIA GeForce GTX 970 / AMD Radeon R9 290 or better",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   }
+  },
+  "pop": 12.488,
+  "eklenme": "2027-01-02",
+  "kaynak": "gunluk"
  }
 ]
