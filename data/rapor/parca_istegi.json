@@ -103,6 +103,11 @@
   },
   {
    "tur": "cpu",
+   "ad": "AMD Ryzen 5 3500",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "AMD Ryzen 5 5600G",
    "kisi": 1
   },
@@ -164,6 +169,11 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-7300HQ",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-8250U",
    "kisi": 1
   },
   {
@@ -268,6 +278,11 @@
   },
   {
    "tur": "gpu",
+   "ad": "RX 570 8GB",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
    "ad": "RX 6800 XT",
    "kisi": 1
   },
@@ -288,7 +303,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 331,
+ "kuyrukta": 328,
  "eklenen": [
   {
    "tur": "gpu",
