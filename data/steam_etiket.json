@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 68,
+  "sayi": 69,
   "tarih": "2027-01-02"
  },
  "oyunlar": {
@@ -503,6 +503,31 @@
     "Nudity"
    ],
    "tarih": "2026-12-12"
+  },
+  "1031120": {
+   "etiket": [
+    "Simulation",
+    "Time Management",
+    "Realistic",
+    "Economy",
+    "Indie",
+    "Singleplayer",
+    "Casual",
+    "Education",
+    "Life Sim",
+    "Crafting",
+    "First-Person",
+    "Cooking",
+    "Resource Management",
+    "Relaxing",
+    "Funny",
+    "Family Friendly",
+    "Management",
+    "Replay Value",
+    "Controller",
+    "3D"
+   ],
+   "tarih": "2027-01-02"
   },
   "1040200": {
    "etiket": [

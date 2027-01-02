@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 9,
+  "sayi": 10,
   "tarih": "2027-01-02"
  },
  "oyunlar": {
@@ -210,6 +210,12 @@
    "motor": "Fusion Engine",
    "sayfa": "Mafia: Definitive Edition",
    "tarih": "2026-12-07"
+  },
+  "1031120": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Bakery Simulator",
+   "tarih": "2027-01-02"
   },
   "1040200": {
    "bulundu": true,

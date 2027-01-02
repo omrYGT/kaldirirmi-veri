@@ -16,6 +16,17 @@
   {
    "ayar": "dusuk",
    "cihaz_sayisi": 5,
+   "cpu": "AMD Ryzen 5 5600H",
+   "fps": 120,
+   "gpu": "GTX 1650 Laptop",
+   "gpu_watt": 65,
+   "harita": "",
+   "oyun_id": -1,
+   "ram": 8
+  },
+  {
+   "ayar": "dusuk",
+   "cihaz_sayisi": 5,
    "cpu": "Intel Core i5-1135G7",
    "fps": 80,
    "gpu": "Iris Xe",
