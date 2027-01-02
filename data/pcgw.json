@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 92,
-  "tarih": "2027-01-01"
+  "sayi": 9,
+  "tarih": "2027-01-02"
  },
  "oyunlar": {
   "-1": {
@@ -582,6 +582,11 @@
    "motor": "Unity",
    "sayfa": "People Playground",
    "tarih": "2026-12-07"
+  },
+  "1118310": {
+   "bulundu": true,
+   "sayfa": "RetroArch",
+   "tarih": "2027-01-02"
   },
   "1119730": {
    "bulundu": false,
@@ -2365,6 +2370,15 @@
    "sayfa": "The Callisto Protocol",
    "tarih": "2026-12-07"
   },
+  "1546970": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "olc": [
+    "dlss"
+   ],
+   "sayfa": "Grand Theft Auto III – The Definitive Edition",
+   "tarih": "2027-01-02"
+  },
   "1546990": {
    "bulundu": true,
    "motor": "Unreal Engine 4",
@@ -4004,6 +4018,20 @@
    "sayfa": "Rematch",
    "tarih": "2026-12-28"
   },
+  "2139460": {
+   "bulundu": true,
+   "fg": [
+    "dlss"
+   ],
+   "motor": "NeoX",
+   "olc": [
+    "dlss",
+    "fsr",
+    "xess"
+   ],
+   "sayfa": "Once Human",
+   "tarih": "2027-01-02"
+  },
   "2141730": {
    "bulundu": true,
    "fg": [
@@ -4578,6 +4606,10 @@
    ],
    "sayfa": "Farming Simulator 25",
    "tarih": "2026-12-07"
+  },
+  "2300840": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "230290": {
    "bulundu": true,
@@ -5506,6 +5538,20 @@
    "motor": "Unity",
    "sayfa": "Deus Ex: The Fall",
    "tarih": "2026-12-29"
+  },
+  "2584270": {
+   "bulundu": true,
+   "fg": [
+    "dlss",
+    "fsr"
+   ],
+   "motor": "Unreal Engine 5",
+   "olc": [
+    "dlss",
+    "fsr"
+   ],
+   "sayfa": "Mortal Shell II",
+   "tarih": "2027-01-02"
   },
   "25890": {
    "bulundu": true,
@@ -7287,6 +7333,11 @@
    "bulundu": false,
    "tarih": "2026-12-07"
   },
+  "3431300": {
+   "bulundu": true,
+   "sayfa": "Slow Roads",
+   "tarih": "2027-01-02"
+  },
   "343780": {
    "bulundu": true,
    "motor": "GameMaker",
@@ -7315,6 +7366,10 @@
    "motor": "Unreal Engine 4",
    "sayfa": "ARK: Survival Evolved",
    "tarih": "2026-12-07"
+  },
+  "3468160": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "346900": {
    "bulundu": true,
@@ -7738,6 +7793,10 @@
    "motor": "Divinity Engine",
    "sayfa": "Divinity: Original Sin - Enhanced Edition",
    "tarih": "2026-12-07"
+  },
+  "3739730": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "374040": {
    "bulundu": true,
@@ -8198,6 +8257,10 @@
   "4045480": {
    "bulundu": false,
    "tarih": "2027-01-01"
+  },
+  "404790": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "405310": {
    "bulundu": false,

@@ -41,7 +41,7 @@
  },
  "293800": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Classroom Aquatic",
   "istendi": true
  },
@@ -98,7 +98,7 @@
  },
  "760950": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Black Powder",
   "istendi": true
  },
@@ -135,7 +135,7 @@
  },
  "1388550": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Human Fall Flat 2",
   "istendi": true
  },
@@ -179,7 +179,7 @@
  },
  "1846700": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Witchbrook",
   "istendi": true
  },
@@ -237,7 +237,7 @@
  },
  "2237220": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Cuttlefish",
   "istendi": true
  },
@@ -299,7 +299,7 @@
  },
  "2769570": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Fable",
   "istendi": true
  },
@@ -310,7 +310,7 @@
  },
  "2861080": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Haunted Paws",
   "istendi": true
  },
@@ -321,7 +321,7 @@
  },
  "2882720": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Koshmar: The Last Reverie",
   "istendi": true
  },
@@ -333,7 +333,7 @@
  },
  "2935800": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Chalk Warfare",
   "istendi": true
  },
@@ -356,7 +356,7 @@
  },
  "3035270": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Backrooms",
   "istendi": true
  },
@@ -372,25 +372,25 @@
  },
  "3199500": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "My Time at Evershine",
   "istendi": true
  },
  "3223070": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Thief Simulator 3",
   "istendi": true
  },
  "3255110": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Grave Seasons",
   "istendi": true
  },
  "3348370": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Ship Graveyard Simulator 3",
   "istendi": true
  },
@@ -443,7 +443,7 @@
  },
  "3754050": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Silvanis",
   "istendi": true
  },
@@ -470,7 +470,7 @@
  },
  "3845210": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Papa Needs a Headshot",
   "istendi": true
  },
@@ -495,7 +495,7 @@
  },
  "4190350": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Countryball Football Online",
   "istendi": true
  },
@@ -505,7 +505,7 @@
  },
  "4258880": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Basement To The Sky",
   "istendi": true
  },
@@ -517,7 +517,7 @@
  },
  "4297900": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Let There Be Istanbul",
   "istendi": true
  },
@@ -630,7 +630,7 @@
  },
  "4824610": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Resident Evil Veronica",
   "istendi": true
  },
@@ -660,7 +660,7 @@
  },
  "4900890": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "Grr Grr Gnomes",
   "istendi": true
  },
@@ -898,7 +898,7 @@
  },
  "5545700": {
   "neden": "cikmadi",
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "ad": "DEAD ZONE: Idle Arsenal RPG",
   "istendi": true
  },
@@ -1073,6 +1073,10 @@
  "5938300": {
   "neden": "oyun_degil",
   "tarih": "2026-12-31"
+ },
+ "5956460": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-02"
  },
  "5965630": {
   "neden": "oyun_degil",

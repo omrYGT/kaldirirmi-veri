@@ -395,6 +395,21 @@
   "yakinlik": 1.032
  },
  {
+  "ayar": "ultra",
+  "bas": 25,
+  "cihaz": 3,
+  "cpu": "Intel Xeon E3-1230 v2",
+  "fps": 121.1,
+  "gpu": "GTX 660 2GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 1.799,
+  "oyun_id": 1217060,
+  "ram": 16.0,
+  "video": "IzXEKbhiYv8",
+  "yakinlik": 1.799
+ },
+ {
   "ayar": "dusuk",
   "bas": 32,
   "cihaz": 3,
@@ -468,6 +483,20 @@
   "yakinlik": 0.929
  },
  {
+  "ayar": "dusuk",
+  "bas": 0,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 5 3400G",
+  "fps": 100.0,
+  "gpu": "GTX 1650",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2567870,
+  "ram": 16.0,
+  "video": "EBAELzYQd1I",
+  "yakinlik": 0.912
+ },
+ {
   "ayar": "ultra",
   "bas": 30,
   "cihaz": 3,
@@ -494,6 +523,21 @@
   "ram": 32.0,
   "video": "PqkO-dDVKFY",
   "yakinlik": 0.909
+ },
+ {
+  "ayar": "ultra",
+  "bas": 27,
+  "cihaz": 3,
+  "cpu": "AMD Ryzen 7 7735HS",
+  "fps": 292.1,
+  "gpu": "RTX 4060 Laptop",
+  "harita": "",
+  "kaynak": "youtube",
+  "kc": 2.232,
+  "oyun_id": 2709570,
+  "ram": 16.0,
+  "video": "Md1lPYk4YtA",
+  "yakinlik": 2.152
  },
  {
   "ayar": "ultra",

@@ -1,7 +1,7 @@
 {
  "gun": {
-  "sayi": 108,
-  "tarih": "2027-01-01"
+  "sayi": 68,
+  "tarih": "2027-01-02"
  },
  "oyunlar": {
   "10": {
@@ -2005,6 +2005,31 @@
     "Mod"
    ],
    "tarih": "2026-12-12"
+  },
+  "1118310": {
+   "etiket": [
+    "Free to Play",
+    "Retro",
+    "Software",
+    "Singleplayer",
+    "Arcade",
+    "Multiplayer",
+    "Classic",
+    "Local Multiplayer",
+    "Simulation",
+    "Old School",
+    "1990's",
+    "Pixel Graphics",
+    "2D",
+    "Utilities",
+    "1980s",
+    "Co-op",
+    "Controller",
+    "3D",
+    "Adventure",
+    "RPG"
+   ],
+   "tarih": "2027-01-02"
   },
   "1119730": {
    "etiket": [
@@ -8706,6 +8731,28 @@
    ],
    "tarih": "2026-12-14"
   },
+  "1546970": {
+   "etiket": [
+    "Open World",
+    "Action",
+    "Third-Person Shooter",
+    "Action-Adventure",
+    "Adventure",
+    "Third Person",
+    "Crime",
+    "Violent",
+    "Singleplayer",
+    "Combat",
+    "Sexual Content",
+    "Classic",
+    "Remake",
+    "Shooter",
+    "Silent Protagonist",
+    "Nudity",
+    "Sandbox"
+   ],
+   "tarih": "2027-01-02"
+  },
   "1546990": {
    "etiket": [
     "Open World",
@@ -10512,7 +10559,7 @@
   },
   "1752080": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "1755300": {
    "etiket": [
@@ -11922,8 +11969,29 @@
    "tarih": "2026-12-14"
   },
   "1941540": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Story Rich",
+    "Atmospheric",
+    "Stealth",
+    "Action",
+    "Third-Person Shooter",
+    "Crime",
+    "Cinematic",
+    "Immersive",
+    "Third Person",
+    "Shooter",
+    "Emotional",
+    "Linear",
+    "Singleplayer",
+    "Historical",
+    "Realistic",
+    "Action-Adventure",
+    "Controller",
+    "Combat",
+    "Open World",
+    "Adventure"
+   ],
+   "tarih": "2027-01-02"
   },
   "1942280": {
    "etiket": [
@@ -12034,12 +12102,54 @@
    "tarih": "2027-01-01"
   },
   "1962700": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Multiplayer",
+    "Survival",
+    "Underwater",
+    "Horror",
+    "Exploration",
+    "Co-op",
+    "Open World",
+    "Survival Horror",
+    "First-Person",
+    "Adventure",
+    "Atmospheric",
+    "Early Access",
+    "Psychological Horror",
+    "Sci-fi",
+    "Singleplayer",
+    "3D",
+    "Sandbox",
+    "Action",
+    "Base Building",
+    "Casual"
+   ],
+   "tarih": "2027-01-02"
   },
   "1963610": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Survival",
+    "FPS",
+    "Realistic",
+    "Singleplayer",
+    "Looter Shooter",
+    "Post-apocalyptic",
+    "First-Person",
+    "PvE",
+    "Shooter",
+    "Gun Customization",
+    "Loot",
+    "Perma Death",
+    "Inventory Management",
+    "Action",
+    "Early Access",
+    "Atmospheric",
+    "3D",
+    "Character Customization",
+    "Extraction Shooter",
+    "Violent"
+   ],
+   "tarih": "2027-01-02"
   },
   "1966720": {
    "etiket": [
@@ -13324,12 +13434,54 @@
    "tarih": "2026-12-15"
   },
   "2073620": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Free to Play",
+    "Extraction Shooter",
+    "Multiplayer",
+    "FPS",
+    "Realistic",
+    "Gun Customization",
+    "Shooter",
+    "First-Person",
+    "Tactical",
+    "Heist",
+    "Resource Management",
+    "Survival",
+    "Tactical RPG",
+    "Action",
+    "MOBA",
+    "War",
+    "Sniper",
+    "3D",
+    "Noir",
+    "Adventure"
+   ],
+   "tarih": "2027-01-02"
   },
   "2073850": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Destruction",
+    "Free to Play",
+    "FPS",
+    "Multiplayer",
+    "Shooter",
+    "PvP",
+    "Team-Based",
+    "Competitive",
+    "Action",
+    "First-Person",
+    "Arena Shooter",
+    "Tactical",
+    "Character Customization",
+    "Online Co-Op",
+    "Combat",
+    "Co-op",
+    "Class-Based",
+    "Atmospheric",
+    "Realistic",
+    "Battle Royale"
+   ],
+   "tarih": "2027-01-02"
   },
   "2075070": {
    "etiket": [
@@ -13707,8 +13859,29 @@
    "tarih": "2026-12-16"
   },
   "2101960": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Survival Horror",
+    "Horror",
+    "Sci-fi",
+    "Third-Person Shooter",
+    "Combat",
+    "Post-apocalyptic",
+    "Difficult",
+    "Atmospheric",
+    "Story Rich",
+    "Time Travel",
+    "Action",
+    "Singleplayer",
+    "Action-Adventure",
+    "Crafting",
+    "Dark",
+    "Gore",
+    "Futuristic",
+    "Third Person",
+    "Resource Management",
+    "Dystopian "
+   ],
+   "tarih": "2027-01-02"
   },
   "2103140": {
    "etiket": [
@@ -14163,6 +14336,31 @@
   "2138720": {
    "etiket": [],
    "tarih": "2026-12-28"
+  },
+  "2139460": {
+   "etiket": [
+    "Open World",
+    "Multiplayer",
+    "Free to Play",
+    "Survival",
+    "Co-op",
+    "Open World Survival Craft",
+    "Action",
+    "Building",
+    "Base Building",
+    "Exploration",
+    "Crafting",
+    "Adventure",
+    "Shooter",
+    "First-Person",
+    "Sandbox",
+    "Online Co-Op",
+    "PvP",
+    "Singleplayer",
+    "PvE",
+    "Casual"
+   ],
+   "tarih": "2027-01-02"
   },
   "2141730": {
    "etiket": [
@@ -15351,7 +15549,7 @@
   },
   "2225070": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "222880": {
    "etiket": [
@@ -15684,7 +15882,7 @@
   },
   "2239140": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "2239150": {
    "etiket": [
@@ -15713,7 +15911,7 @@
   },
   "2240620": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "224260": {
    "etiket": [
@@ -15975,7 +16173,7 @@
   },
   "2272360": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "227300": {
    "etiket": [
@@ -16187,7 +16385,7 @@
   },
   "2288340": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "2290180": {
    "etiket": [
@@ -16263,6 +16461,10 @@
     "Moddable"
    ],
    "tarih": "2026-12-13"
+  },
+  "2300840": {
+   "etiket": [],
+   "tarih": "2027-01-02"
   },
   "230290": {
    "etiket": [
@@ -16955,7 +17157,7 @@
   },
   "2357570": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "2358720": {
    "etiket": [
@@ -18433,7 +18635,7 @@
   },
   "2453660": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "2456740": {
    "etiket": [
@@ -18637,7 +18839,7 @@
   },
   "2483190": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "248390": {
    "etiket": [
@@ -18916,7 +19118,7 @@
   },
   "2507950": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "250900": {
    "etiket": [
@@ -19070,7 +19272,7 @@
   },
   "2524890": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "252490": {
    "etiket": [
@@ -19570,6 +19772,10 @@
     "Immersive Sim"
    ],
    "tarih": "2026-12-29"
+  },
+  "2584270": {
+   "etiket": [],
+   "tarih": "2027-01-02"
   },
   "25890": {
    "etiket": [
@@ -20076,7 +20282,7 @@
   },
   "2638890": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "264200": {
    "etiket": [
@@ -20815,7 +21021,7 @@
   },
   "2713000": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "271590": {
    "etiket": [
@@ -21343,11 +21549,11 @@
   },
   "2806050": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "2807960": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "281990": {
    "etiket": [
@@ -21455,7 +21661,7 @@
   },
   "2828020": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "2828860": {
    "etiket": [
@@ -22460,7 +22666,7 @@
   },
   "2957720": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "2958130": {
    "etiket": [],
@@ -22722,7 +22928,7 @@
   },
   "3008130": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "300840": {
    "etiket": [
@@ -23157,7 +23363,7 @@
   },
   "3065940": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3070070": {
    "etiket": [
@@ -23823,7 +24029,7 @@
   },
   "3156330": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3156770": {
    "etiket": [
@@ -23852,7 +24058,7 @@
   },
   "3159330": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3161220": {
    "etiket": [],
@@ -23889,7 +24095,7 @@
   },
   "3164960": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3168600": {
    "etiket": [
@@ -24010,7 +24216,7 @@
   },
   "3199170": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "320": {
    "etiket": [
@@ -24505,7 +24711,7 @@
   },
   "3280350": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3285700": {
    "etiket": [],
@@ -24642,7 +24848,7 @@
   },
   "3321460": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "33230": {
    "etiket": [
@@ -24954,7 +25160,7 @@
   },
   "3357650": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "33620": {
    "etiket": [
@@ -25157,7 +25363,7 @@
   },
   "3405690": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "341800": {
    "etiket": [
@@ -25236,7 +25442,11 @@
   },
   "3425460": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
+  },
+  "3431300": {
+   "etiket": [],
+   "tarih": "2027-01-02"
   },
   "343780": {
    "etiket": [
@@ -25362,6 +25572,10 @@
     "Indie"
    ],
    "tarih": "2026-12-12"
+  },
+  "3468160": {
+   "etiket": [],
+   "tarih": "2027-01-02"
   },
   "346900": {
    "etiket": [
@@ -25498,7 +25712,7 @@
   },
   "3502270": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3509230": {
    "etiket": [],
@@ -25510,7 +25724,7 @@
   },
   "3513350": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "35140": {
    "etiket": [
@@ -25539,7 +25753,7 @@
   },
   "3527290": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3533100": {
    "etiket": [],
@@ -25669,11 +25883,11 @@
   },
   "3561900": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3564740": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "356670": {
    "etiket": [
@@ -25925,7 +26139,7 @@
   },
   "3606480": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "361280": {
    "etiket": [
@@ -26557,6 +26771,10 @@
    ],
    "tarih": "2026-12-14"
   },
+  "3739730": {
+   "etiket": [],
+   "tarih": "2027-01-02"
+  },
   "374040": {
    "etiket": [
     "Adventure",
@@ -26634,7 +26852,7 @@
   },
   "3751260": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "376210": {
    "etiket": [
@@ -26663,11 +26881,11 @@
   },
   "3764200": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "3768760": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "377160": {
    "etiket": [
@@ -27149,7 +27367,7 @@
   },
   "3844970": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "385800": {
    "etiket": [
@@ -27632,7 +27850,7 @@
   },
   "3932890": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "393380": {
    "etiket": [
@@ -28018,7 +28236,7 @@
   },
   "4004820": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "400750": {
    "etiket": [
@@ -28144,6 +28362,26 @@
     "Hand-drawn"
    ],
    "tarih": "2027-01-01"
+  },
+  "404790": {
+   "etiket": [
+    "Game Development",
+    "Software",
+    "Utilities",
+    "3D",
+    "2D",
+    "Free to Play",
+    "Programming",
+    "Sandbox",
+    "Indie",
+    "Singleplayer",
+    "Story Rich",
+    "Anime",
+    "Puzzle",
+    "Female Protagonist",
+    "Sexual Content"
+   ],
+   "tarih": "2027-01-02"
   },
   "405310": {
    "etiket": [
@@ -28296,11 +28534,11 @@
   },
   "4080220": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "4084710": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "40970": {
    "etiket": [
@@ -28712,7 +28950,7 @@
   },
   "4150720": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "415200": {
    "etiket": [
@@ -28967,7 +29205,7 @@
   },
   "4214820": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "423230": {
    "etiket": [
@@ -29108,7 +29346,7 @@
   },
   "4252340": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "425580": {
    "etiket": [
@@ -30115,7 +30353,7 @@
   },
   "4452700": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "4453160": {
    "etiket": [],
@@ -30173,7 +30411,7 @@
   },
   "4465480": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "447020": {
    "etiket": [
@@ -30396,7 +30634,7 @@
   },
   "4530370": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "454650": {
    "etiket": [
@@ -36139,8 +36377,29 @@
    "tarih": "2026-12-15"
   },
   "5275590": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Simulation",
+    "Sandbox",
+    "Multiplayer",
+    "Physics",
+    "Driving",
+    "Building",
+    "Automobile Sim",
+    "3D",
+    "Colorful",
+    "Early Access",
+    "Stylized",
+    "Offroad",
+    "Co-op",
+    "Relaxing",
+    "Destruction",
+    "Third Person",
+    "Indie",
+    "Nature",
+    "Snow",
+    "Online Co-Op"
+   ],
+   "tarih": "2027-01-02"
   },
   "529340": {
    "etiket": [
@@ -36450,8 +36709,29 @@
    "tarih": "2026-12-31"
   },
   "5460910": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Multiplayer",
+    "Online Co-Op",
+    "Co-op",
+    "Action",
+    "Adventure",
+    "Funny",
+    "Comedy",
+    "Casual",
+    "Flight",
+    "Indie",
+    "Physics",
+    "First-Person",
+    "Party Game",
+    "3D",
+    "Simulation",
+    "Artificial Intelligence",
+    "Character Customization",
+    "Colorful",
+    "Management",
+    "Time Management"
+   ],
+   "tarih": "2027-01-02"
   },
   "546560": {
    "etiket": [
@@ -36524,8 +36804,19 @@
    "tarih": "2026-12-12"
   },
   "5484940": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Sports",
+    "Strategy",
+    "Football (Soccer)",
+    "Simulation",
+    "Management",
+    "2.5D",
+    "Tactical",
+    "Indie",
+    "Singleplayer",
+    "Artificial Intelligence"
+   ],
+   "tarih": "2027-01-02"
   },
   "550": {
    "etiket": [
@@ -37165,8 +37456,26 @@
    "tarih": "2026-12-14"
   },
   "5641690": {
-   "etiket": [],
-   "tarih": "2026-12-26"
+   "etiket": [
+    "Casual",
+    "Job Simulator",
+    "Sandbox",
+    "3D",
+    "Pixel Graphics",
+    "Building",
+    "Voxel",
+    "Free to Play",
+    "Cleaning",
+    "Cozy",
+    "Multiplayer",
+    "Indie",
+    "Co-op",
+    "Simulation",
+    "Online Co-Op",
+    "Singleplayer",
+    "Artificial Intelligence"
+   ],
+   "tarih": "2027-01-02"
   },
   "564230": {
    "etiket": [
@@ -41049,7 +41358,7 @@
   },
   "714210": {
    "etiket": [],
-   "tarih": "2026-12-26"
+   "tarih": "2027-01-02"
   },
   "717640": {
    "etiket": [

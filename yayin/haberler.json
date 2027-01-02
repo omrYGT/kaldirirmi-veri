@@ -1,7 +1,52 @@
 {
  "sema": 1,
- "tarih": "2027-01-01",
+ "tarih": "2027-01-02",
  "haberler": [
+  {
+   "id": "steam-1852363463786973",
+   "tur": "oyun",
+   "baslik": "Ekran Görüntüsü Yarışması – Maksimum Ateş Gücü!",
+   "ozet": "257. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen hafta ekran görüntülerini gönderen herkese teşekkür ederiz! Bu hafta, dikkatimizi “Maksimum Ateş Gücü”ne çeviriyoruz ve etkileyici…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463786973",
+   "tarih": 1798862886,
+   "kaynak": "War Thunder",
+   "oyunId": 236390,
+   "dil": "tr",
+   "orijinal": "en",
+   "detay": true,
+   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/d66fbf64694823ff8108572f51a5f97fb097c0db.png",
+   "diller": {
+    "en": {
+     "baslik": "Screenshot Competition – Maximum Firepower!",
+     "ozet": "Welcome to the 257th War Thunder Steam Screenshot Competition! Thank you to everyone who submitted screenshots last week! This week, we're turning our attention to Maximum Firepower, celebrating vehicles equipped with impressive…"
+    },
+    "tr": {
+     "baslik": "Ekran Görüntüsü Yarışması – Maksimum Ateş Gücü!",
+     "ozet": "257. War Thunder Steam Ekran Görüntüsü Yarışmasına hoş geldiniz! Geçen hafta ekran görüntülerini gönderen herkese teşekkür ederiz! Bu hafta, dikkatimizi “Maksimum Ateş Gücü”ne çeviriyoruz ve etkileyici…"
+    },
+    "es": {
+     "baslik": "Concurso de capturas de pantalla: ¡Máxima potencia de fuego!",
+     "ozet": "¡Bienvenidos al 257.º Concurso de capturas de pantalla de War Thunder en Steam! ¡Gracias a todos los que enviasteis capturas de pantalla la semana pasada! Esta semana centramos nuestra atención en «Potencia de fuego máxima», para rendir homenaje a los vehículos equipados con impresionantes…"
+    },
+    "pt": {
+     "baslik": "Concurso de Capturas de Tela – Potência de Fogo Máxima!",
+     "ozet": "Bem-vindos ao 257º Concurso de Capturas de Tela do War Thunder no Steam! Agradecemos a todos que enviaram capturas de tela na semana passada! Nesta semana, vamos focar no tema “Potência de Fogo Máxima”, celebrando veículos equipados com impressionantes…"
+    },
+    "de": {
+     "baslik": "Screenshot-Wettbewerb – Maximale Feuerkraft!",
+     "ozet": "Willkommen zum 257. War Thunder-Steam-Screenshot-Wettbewerb! Vielen Dank an alle, die letzte Woche Screenshots eingereicht haben! Diese Woche widmen wir uns dem Thema „Maximale Feuerkraft“ und stellen Fahrzeuge vor, die mit beeindruckender…"
+    },
+    "fr": {
+     "baslik": "Concours de captures d'écran – Puissance de feu maximale !",
+     "ozet": "Bienvenue au 257e concours de captures d'écran War Thunder sur Steam ! Merci à tous ceux qui ont envoyé des captures d'écran la semaine dernière ! Cette semaine, nous nous intéressons au thème « Puissance de feu maximale », qui met à l'honneur les véhicules dotés d'une impressionnante…"
+    },
+    "ru": {
+     "baslik": "Конкурс скриншотов — «Максимальная огневая мощь»!",
+     "ozet": "Добро пожаловать на 257-й конкурс скриншотов War Thunder в Steam! Спасибо всем, кто прислал скриншоты на прошлой неделе! На этой неделе мы уделяем внимание теме «Максимальная огневая мощь» и представляем технику, оснащённую впечатляющими…"
+    }
+   },
+   "ceviri": true
+  },
   {
    "id": "steam-1852363463782828",
    "tur": "oyun",
@@ -493,51 +538,6 @@
     "ru": {
      "baslik": "Новогоднее обновление | Полуночный фейерверк и возвращение красных «МандельБриков»",
      "ozet": "Здравствуйте, операторы! Поскольку 2026 год подходит к концу, мы хотим поблагодарить вас за то, что вы провели этот год вместе с нами. Вы сражались бок о бок, делились своими историями в сообществе и оставляли нам честные отзывы. Благодаря вашей поддержке этот год стал замечательным для…"
-    }
-   },
-   "ceviri": true
-  },
-  {
-   "id": "steam-1852363463777776",
-   "tur": "oyun",
-   "baslik": "Şenlikli bir yükleme ekranı edinin!",
-   "ozet": "Yeni Yıl kapıda ve Noel Baba son bir uçuş için hazırlanıyor! Kızağı titiz denetimlerden geçti ve son hediyeler de sağlam bir şekilde bağlandı. Bu yıl yapacağı son bir durak kaldı: sizin…",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463777776",
-   "tarih": 1798629881,
-   "kaynak": "War Thunder",
-   "oyunId": 236390,
-   "dil": "tr",
-   "orijinal": "en",
-   "detay": true,
-   "kapak": "https://clan.akamai.steamstatic.com/images/4649813/ae0b755352c9c31144537588f8a2153a6cba4e28.jpg",
-   "diller": {
-    "en": {
-     "baslik": "Get a Festive Loading Screen!",
-     "ozet": "The New Year is just around the corner, and Santa’s getting ready for one last flight! His sleigh has passed rigorous inspections, and the last bunch of presents are securely strapped in. He has one more stop left this year, your…"
-    },
-    "tr": {
-     "baslik": "Şenlikli bir yükleme ekranı edinin!",
-     "ozet": "Yeni Yıl kapıda ve Noel Baba son bir uçuş için hazırlanıyor! Kızağı titiz denetimlerden geçti ve son hediyeler de sağlam bir şekilde bağlandı. Bu yıl yapacağı son bir durak kaldı: sizin…"
-    },
-    "es": {
-     "baslik": "¡Consigue una pantalla de carga festiva!",
-     "ozet": "¡El Año Nuevo está a la vuelta de la esquina y Papá Noel se está preparando para su último vuelo! Su trineo ha superado rigurosas inspecciones y los últimos regalos ya están bien sujetos. Solo le queda una parada más este año: la tuya…"
-    },
-    "pt": {
-     "baslik": "Tenha uma tela de carregamento festiva!",
-     "ozet": "O Ano Novo está chegando, e o Papai Noel está se preparando para seu último voo! Seu trenó passou por rigorosas inspeções, e os últimos presentes já estão bem presos. Ele tem mais uma parada para fazer este ano: a sua…"
-    },
-    "de": {
-     "baslik": "Hol dir einen festlichen Ladebildschirm!",
-     "ozet": "Das neue Jahr steht vor der Tür, und der Weihnachtsmann bereitet sich auf seinen letzten Flug vor! Sein Schlitten hat strenge Kontrollen bestanden, und die letzten Geschenke sind sicher festgezurrt. Er hat dieses Jahr noch einen Stopp vor sich, nämlich bei euch…"
-    },
-    "fr": {
-     "baslik": "Profitez d'un écran de chargement festif !",
-     "ozet": "La nouvelle année approche à grands pas, et le Père Noël se prépare pour son dernier vol ! Son traîneau a passé avec succès des contrôles rigoureux, et les derniers paquets de cadeaux sont solidement arrimés. Il lui reste encore un arrêt à faire cette année, chez vous…"
-    },
-    "ru": {
-     "baslik": "Получите праздничный экран загрузки!",
-     "ozet": "Новый год уже не за горами, и Санта готовится к последнему полёту! Его сани прошли тщательную проверку, а последние подарки надёжно закреплены. В этом году у него осталась ещё одна остановка — у вас…"
     }
    },
    "ceviri": true

@@ -1,7 +1,18 @@
 {
  "_aciklama": "Supabase kalibrasyon_ozeti'nin son cevabı (en az 3 cihazlık toplu gruplar). Supabase'e ulaşılamayan günlerde kullanılır.",
- "degisti": "2027-01-01",
+ "degisti": "2027-01-02",
  "gruplar": [
+  {
+   "ayar": "ultra",
+   "cihaz_sayisi": 5,
+   "cpu": "Intel Core i5-13420H",
+   "fps": 260,
+   "gpu": "RTX 3050 Laptop 6GB",
+   "gpu_watt": 68,
+   "harita": "",
+   "oyun_id": -4,
+   "ram": 16
+  },
   {
    "ayar": "dusuk",
    "cihaz_sayisi": 5,
