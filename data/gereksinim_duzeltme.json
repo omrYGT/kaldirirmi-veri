@@ -32,6 +32,10 @@
   "252490": {"ad": "Rust", "tavan": 0.65, "videolar": ["34oV7CbAdG0", "MF1Jr2D05c4"], "not": "GTX 1660 Super + i3-10100F Yüksek 86 ve RTX 3060 + Ryzen 5 5600 Düşük 89 FPS (kart kullanımı %85'in altında): oyun işlemciyi bekliyor. Bu iki okuma elle_okumalar.json'a YAZILMAZ: işlemci sınırındaki FPS kart katsayısını bozar."},
   "949230": {"ad": "Cities: Skylines II", "tavan": 0.62, "yazili": true, "islemciTesti": {"kaynak": "PurePC", "sahne": "100.000 nüfus", "kart": "RTX 5090", "coz": 1080, "ayar": "yuksek", "fps": {"Intel Core i3-12100F": 26, "Intel Core i5-12400F": 33, "AMD Ryzen 5 5600": 33, "AMD Ryzen 7 5800X3D": 45, "Intel Core i5-14600K": 56, "AMD Ryzen 7 9800X3D": 64}}, "not": "Eski tavan incelemenin 2,4-3,1 katı."},
   "1142710": {"ad": "Total War: WARHAMMER III", "tavan": 0.62, "islemciTesti": {"kaynak": "PurePC", "sahne": "2v2 kuşatma", "kart": "RTX 4090", "coz": 1080, "ayar": "ultra", "fps": {"AMD Ryzen 5 3600": 38, "AMD Ryzen 5 5600": 48, "Intel Core i5-12400F": 65, "Intel Core i5-14600K": 93, "AMD Ryzen 7 9800X3D": 112}}, "not": "Eski tavan incelemenin 2,6-3,6 katı."},
-  "364360": {"ad": "Total War: WARHAMMER", "tavan": 0.7, "islemciTesti": {"kaynak": "PurePC", "sahne": "1v1 savaş", "kart": "GTX 1080", "coz": 1080, "ayar": "ultra", "fps": {"Intel Core i5-7400": 37, "AMD Ryzen 5 1600": 47, "Intel Core i7-8700K": 72}}, "not": "Eski tavan incelemenin 2,6-3,1 katı. İstisna: 5 değil 3 işlemci yazılı (01.01.2027, elle karar)."}
+  "364360": {"ad": "Total War: WARHAMMER", "tavan": 0.7, "islemciTesti": {"kaynak": "PurePC", "sahne": "1v1 savaş", "kart": "GTX 1080", "coz": 1080, "ayar": "ultra", "fps": {"Intel Core i5-7400": 37, "AMD Ryzen 5 1600": 47, "Intel Core i7-8700K": 72}}, "not": "Eski tavan incelemenin 2,6-3,1 katı. İstisna: 5 değil 3 işlemci yazılı (01.01.2027, elle karar)."},
+  "1217060": {"ad": "Gunfire Reborn", "gpu": 6.5},
+  "2709570": {"ad": "Supermarket Together", "gpu": 4.2},
+  "223750": {"ad": "DCS World Steam Edition", "gpu": 2.3},
+  "380600": {"ad": "Fishing Planet", "gpu": 2.0}
  }
 }
