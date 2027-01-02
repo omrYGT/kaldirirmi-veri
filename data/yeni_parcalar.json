@@ -212,7 +212,8 @@
   {"ad": "Intel Celeron N4000", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 12, Notebookcheck 11 (kıyas: A6-7400K, Pentium G3258, Celeron G4900)", "eklenme": "2027-01-02", "katalog": true},
   {"ad": "Intel Core i5-430M", "marka": "Intel", "puan": 11, "laptop": true, "eslesme": ["I5-430M"], "kaynak": "Parça kataloğu: Technical City 10, Notebookcheck 11 (kıyas: Core 2 Duo E8400, Core i3-2100, Core i3-2120)", "eklenme": "2027-01-02", "katalog": true},
   {"ad": "Intel Pentium G3240", "marka": "Intel", "puan": 21, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 20, Wikipedia (hız, çekirdek, bellek) 21 (kıyas: Pentium G3258, Core i3-2100, Core i3-2120)", "eklenme": "2027-01-02", "katalog": true},
-  {"ad": "Intel Core 5 315", "marka": "Intel", "puan": 67, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 72, Wikipedia (hız, çekirdek, bellek) 63 (kıyas: Core 7 150U, Core 5 120U, Core i5-11260H)", "eklenme": "2027-01-02", "katalog": true}
+  {"ad": "Intel Core 5 315", "marka": "Intel", "puan": 67, "laptop": true, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 72, Wikipedia (hız, çekirdek, bellek) 63 (kıyas: Core 7 150U, Core 5 120U, Core i5-11260H)", "eklenme": "2027-01-02", "katalog": true},
+  {"ad": "AMD Athlon II X4 620", "marka": "AMD", "puan": 12, "laptop": false, "eslesme": [], "kaynak": "Parça kataloğu: Technical City 12, Wikipedia (hız, çekirdek, bellek) 11 (kıyas: Athlon II X4 640, Phenom II X4 965, FX-4100)", "eklenme": "2027-01-02", "katalog": true}
  ],
  "yoksay": ["RTX 200"]
 }
