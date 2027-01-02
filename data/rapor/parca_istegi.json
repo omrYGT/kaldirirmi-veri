@@ -52,6 +52,11 @@
    "kisi": 3
   },
   {
+   "tur": "gpu",
+   "ad": "RX 9060",
+   "kisi": 3
+  },
+  {
    "tur": "cpu",
    "ad": "AMD Ryzen 7 9800X3D",
    "kisi": 2
@@ -64,6 +69,11 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-1155G7",
+   "kisi": 2
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-12450H",
    "kisi": 2
   },
   {
@@ -113,11 +123,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "AMD Ryzen 5 7500F",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "AMD Ryzen 7 5700X",
    "kisi": 1
   },
@@ -149,11 +154,6 @@
   {
    "tur": "cpu",
    "ad": "Intel Core i5-1135G7",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
-   "ad": "Intel Core i5-12450H",
    "kisi": 1
   },
   {
@@ -293,17 +293,12 @@
   },
   {
    "tur": "gpu",
-   "ad": "RX 9060",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "RX 9070 XT",
    "kisi": 1
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 327,
+ "kuyrukta": 329,
  "eklenen": [
   {
    "tur": "gpu",
