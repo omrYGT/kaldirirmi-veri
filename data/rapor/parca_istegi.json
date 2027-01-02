@@ -133,11 +133,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "AMD Ryzen 9 8940HX",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "Intel Core Ultra 9 285K",
    "kisi": 1
   },
@@ -203,11 +198,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "GTX 1060 6GB",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "GTX 1650 Ti Laptop",
    "kisi": 1
   },
@@ -239,6 +229,11 @@
   {
    "tur": "gpu",
    "ad": "HD 630",
+   "kisi": 1
+  },
+  {
+   "tur": "gpu",
+   "ad": "MX350",
    "kisi": 1
   },
   {
@@ -1365,6 +1360,18 @@
    "tur": "cpu",
    "ad": "Intel Core i5-3330S",
    "puan": 31,
+   "tarih": "2027-01-02"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Celeron N4000",
+   "puan": 11,
+   "tarih": "2027-01-02"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-430M",
+   "puan": 11,
    "tarih": "2027-01-02"
   }
  ]

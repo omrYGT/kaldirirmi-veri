@@ -67,6 +67,16 @@
   {
    "tur": "gpu",
    "durum": "taninmadi",
+   "ad": "GTX 1650 TI",
+   "sayi": 1,
+   "oyunlar": [
+    "Bakery Simulator"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
    "ad": "GTX 770M",
    "sayi": 1,
    "oyunlar": [
@@ -201,6 +211,16 @@
    "sayi": 1,
    "oyunlar": [
     "V696"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "gpu",
+   "durum": "taninmadi",
+   "ad": "RX 5500M",
+   "sayi": 1,
+   "oyunlar": [
+    "Bakery Simulator"
    ],
    "yeni": true
   },
@@ -1806,8 +1826,16 @@
    "gereksinim": "önerilen",
    "alan": "cpu",
    "metin": "Intel Core series or AMD equivalent"
+  },
+  {
+   "oyun": "Bakery Simulator",
+   "id": 1031120,
+   "yeni": true,
+   "gereksinim": "önerilen",
+   "alan": "gpu",
+   "metin": "GeForce GTX 1650 Ti / AMD Radeon RX 5500m"
   }
  ],
- "okunamayan_toplam": 295,
+ "okunamayan_toplam": 296,
  "guven_tutarsiz": []
 }

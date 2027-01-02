@@ -20649,5 +20649,46 @@
   "pop": 0.0,
   "eklenme": "2027-01-02",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 1031120,
+  "ad": "Bakery Simulator",
+  "ucretsiz": false,
+  "turler": [
+   "Casual",
+   "Indie",
+   "Simulation"
+  ],
+  "cikis_tarihi": "3 May, 2022",
+  "yakinda": false,
+  "inceleme": 2254,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1031120/header.jpg?t=1792501599",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS *: Windows® 7/8/10/11\nProcessor: Intel Core i5-4690K / AMD Phenom II X4\nMemory: 8 GB RAM\nGraphics: GeForce GTX 960 / AMD Radeon r9 280\nDirectX: Version 11\nStorage: 13 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 7/8/10/11",
+     "islemci": "Intel Core i5-4690K / AMD Phenom II X4",
+     "ram": "8 GB RAM",
+     "ekran_karti": "GeForce GTX 960 / AMD Radeon r9 280",
+     "directx": "Version 11",
+     "depolama": "13 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows® 10/11\nProcessor: Intel Core i5-7400 / AMD Ryzen 5 1600\nMemory: 16 GB RAM\nGraphics: GeForce GTX 1650 Ti / AMD Radeon RX 5500m\nDirectX: Version 11\nStorage: 15 GB available space",
+    "alanlar": {
+     "isletim_sistemi": "Windows® 10/11",
+     "islemci": "Intel Core i5-7400 / AMD Ryzen 5 1600",
+     "ram": "16 GB RAM",
+     "ekran_karti": "GeForce GTX 1650 Ti / AMD Radeon RX 5500m",
+     "directx": "Version 11",
+     "depolama": "15 GB available space"
+    }
+   }
+  },
+  "pop": 11.457,
+  "eklenme": "2027-01-02",
+  "kaynak": "gunluk"
  }
 ]
