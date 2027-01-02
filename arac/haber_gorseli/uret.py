@@ -55,6 +55,9 @@ SIMGELER = {
             '4-4zM8 11v3M6.5 12.5h3"/><circle cx="16" cy="12.5" r=".8"/>',
     "pc": '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.500v3.500M8 20h8"/>',
     "bildirim": '<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500a2 2 0 0 0 4 0"/>',
+    "ekran_karti": '<path d="M2.6 4.8v14.4h2.2"/><rect x="4.8" y="7.1" width="16.4" height="9.6" rx="1.3"/>'
+                   '<circle cx="9.6" cy="11.9" r="2.6"/><path d="M9.6 9.3v5.2M7 11.9h5.2"/>'
+                   '<path d="M14.2 10.1h4.6M14.2 13.7h4.6"/><path d="M7.4 16.7v2M11.2 16.7v2M15 16.7v2M18.4 16.7v2"/>',
 }
 
 # Yazı tipleri ve görseller yüklenince şeridi yeşile boyar; yüklenmeyen varsa kırmızı kalır
@@ -129,33 +132,39 @@ def cekim_plani(ayar, adlar):
         plan.append({"ad": ad, "ekran": ekran, "dil": dil, "en": en, "boy": boy, "keskinlik": keskinlik,
                      **({"tarih": tarih} if tarih else {}), **ek})
 
+    def ekler(g):
+        return {a: g[a] for a in ("oyun", "pc", "oyunlar", "cozunurluk", "hedef", "ayar", "kart") if a in g}
+
     def oyun(g):
         """Oyun sayfası: {"oyun": numara, "pc": {...}} verildiyse o oyun ve bilgisayar."""
-        return ("oyun", {a: g[a] for a in ("oyun", "pc") if a in g}) if "oyun" in g else ("cyberpunk_2077", {})
+        return ("oyun", ekler(g)) if "oyun" in g else ("cyberpunk_2077", {})
     if "kapak" in adlar:
-        tel = ayar["telefon"]           # ekran adı ya da {"oyun": numara, "pc": {...}}: karar cümlesi ve FPS kartı
-        if isinstance(tel, dict):
+        tel = ayar["telefon"]           # ekran adı, {"ekran": ...} ya da {"oyun": numara, "pc": {...}}
+        if isinstance(tel, dict) and "ekran" in tel:
+            ekle("kapak_telefon", tel["ekran"], "tr", 390, 844, 3, **ekler(tel))
+        elif isinstance(tel, dict):
             ekran, ek = oyun(tel)
             ekle("kapak_telefon", ekran, "tr", 390, 844, 3, **ek, kaydir=True)
         else:
             ekle("kapak_telefon", tel, "tr", 390, 844, 3)
-        ekle("kapak_arka", ayar["arka"]["ekran"], "tr", 390, 844, 3)
+        arka = ayar["arka"]
+        ekle("kapak_arka", arka["ekran"], "tr", 390, 844, 3, **ekler(arka))
         if ayar["tema"] == "yilbasi":
             ekle("kapak_atki", "atki", "tr", 1060, 140, 3, ayar["tarih"])
     for g in ayar["gorseller"]:
         if g["ad"] not in adlar:
             continue
         for dil in DILLER:
-            if g["sablon"] in ("fps", "karar"):
+            if g["sablon"] in ("fps", "karar", "cozunurluk"):
                 ekran, ek = oyun(g)
-                ekle(g["ad"], ekran, dil, 340 if g["sablon"] == "fps" else 390, 1000, 4, **ek)
+                ekle(g["ad"], ekran, dil, 340 if g["sablon"] == "fps" else 390, 1000, 4, sablon=g["sablon"], **ek)
             elif g["sablon"] == "liste":
                 ekle(g["ad"], "olcumlu_oyunlar", dil, 380, 900, 4)
             elif g["sablon"] == "arama":
                 ekle(g["ad"] + "_bul", "parca_arama", dil, 280, 640, 3)
                 ekle(g["ad"] + "_iste", "parca_iste", dil, 280, 640, 3)
             else:
-                ekle(g["ad"], g["ekran"], dil, g.get("en", 550), 900, 3, g.get("tarih"))
+                ekle(g["ad"], g["ekran"], dil, g.get("en", 550), 900, 3, g.get("tarih"), **ekler(g))
     return plan
 
 
@@ -261,8 +270,8 @@ def _oyun_solu(c, g):
 
 SOL = """.k{border-radius:27px;box-shadow:0 21px 45px #0009}
 .a{width:400px}.a b{display:block;font-size:50px;font-weight:600;margin:30px 0 8px;letter-spacing:-.9px;white-space:nowrap}
-.a i{display:block;font-style:normal;font-size:28px;color:#A1A1AA;margin:0 0 14px;white-space:nowrap}
-.a span{display:block;font-size:69px;font-weight:600;letter-spacing:-2px;white-space:nowrap}"""
+.a i{display:block;font-style:normal;font-size:28px;color:#A1A1AA;margin:0 0 14px;white-space:normal;line-height:1.25}
+.a span{display:block;font-size:69px;font-weight:600;letter-spacing:-2px;white-space:normal;line-height:1.05}"""
 
 
 def fps(g, dil, klasor):
@@ -277,16 +286,38 @@ def fps(g, dil, klasor):
 
 
 def karar(g, dil, klasor):
-    """Solda oyun, bilgisayar ve FPS'i, sağda sayfadaki karar cümlesi ve ayar çubuğu."""
+    """Solda oyun, bilgisayar ve FPS'i, sağda sayfadaki karar cümlesi ve ayar çubuğu.
+    Açılmayan oyunda ayar çubuğu yoktur: onun yerine neden kutusu kesilir."""
     c = Cekim(klasor, dil, g["ad"])
     k = c.keskinlik
     kx, ky, ks, ka = c.kutular["karar"]
-    _, ay, _, aa = c.kutular["ayarAdlari"]
     sag = max(ks, c.en - 20 * k)
+    if "ayarAdlari" in c.kutular:
+        _, ay, _, aa = c.kutular["ayarAdlari"]
+        alt = c.parca(kx, ay - 14 * k, sag, aa + 2 * k, 740)
+    else:
+        ax, ay, asag, aa = c.kutular["acilmazKutusu"]
+        alt = c.parca(ax, ay, asag, aa, 740)
     return f"""<style>{_zemin(g['renk'], '82% 24%')}#tuval{{gap:64px}}{SOL}
 .b{{background:#09090A;border-radius:39px;box-shadow:0 0 0 1.5px #ffffff26,0 45px 90px #000a;padding:44px 36px 40px}}.b img+img{{margin-top:44px}}</style>
 {_oyun_solu(c, g)}
-<div class="b">{c.parca(kx, ky, sag, ka, 740)}{c.parca(kx, ay - 14 * k, sag, aa + 2 * k, 740)}</div>""", 705
+<div class="b">{c.parca(kx, ky, sag, ka, 740)}{alt}</div>""", 705
+
+
+def cozunurluk(g, dil, klasor):
+    """Solda oyun ve 1080p FPS'i, sağda beş çözünürlüğün Yüksek ayar FPS'i (uygulamanın kendi hesabı)."""
+    c = Cekim(klasor, dil, g["ad"])
+    satir = "".join(
+        f'<div class="s"><b>{html.escape(s["etiket"])}</b><span style="color:{s["renk"]}">{html.escape(s["fps"])}</span></div>'
+        for s in c.yazilar["cozunurlukler"])
+    return f"""<style>{_zemin(g['renk'], '82% 24%')}#tuval{{gap:64px}}{SOL}
+.a b{{white-space:normal}}
+.b{{background:{KART};border-radius:39px;box-shadow:0 0 0 1.5px #ffffff26,0 45px 90px #000a;padding:28px 36px 24px;width:742px}}
+.s{{display:flex;justify-content:space-between;align-items:center;padding:18px 8px;border-bottom:1px solid #ffffff14}}
+.s:last-child{{border-bottom:0}}.s b{{font-size:36px;font-weight:500;color:#A1A1AA}}
+.s span{{font-size:40px;font-weight:600;letter-spacing:-1px}}</style>
+{_oyun_solu(c, g)}
+<div class="b">{satir}</div>""", 705
 
 
 def liste(g, dil, klasor):
@@ -333,7 +364,7 @@ def ekran(g, dil, klasor):
     return c.parca(0, 0, c.en, alt, EN), round(alt * EN / c.en)
 
 
-SABLONLAR = {"fps": fps, "karar": karar, "liste": liste, "arama": arama, "ekran": ekran}
+SABLONLAR = {"fps": fps, "karar": karar, "liste": liste, "arama": arama, "ekran": ekran, "cozunurluk": cozunurluk}
 
 
 # ---------------------------------------------------------------- çizim

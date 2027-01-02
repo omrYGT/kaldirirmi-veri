@@ -1,0 +1,148 @@
+{
+ "kapak": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kapak.webp",
+ "bloklar": [
+  {"t": "p", "x": "Bu sürümde tahminler ekranının çözünürlüğüne uyuyor, yeni ekran kartı seçmek de çok daha kolay."},
+  {"t": "h", "x": "720p'den 4K'ya"},
+  {"t": "p", "x": "Çözünürlüğünü PC'm sayfasından seç; oyun listesi, Yükselt ve Karşılaştır ona göre yenilensin. 720p, 900p ve 4K tahminleri 1080p'ye göre biraz daha kabadır, uygulamada da belirtiyoruz. 4K şimdilik ücretsiz, ileride Pro'ya geçecek."},
+  {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/cozunurluk-tr.webp"},
+  {"t": "h", "x": "Hangi kartla oynarım?"},
+  {"t": "p", "x": "Oyunlarını, hedef FPS'ini ve bilgisayarını seç. Uygulama hedefini tutturan kartı, biraz daha rahat olanı ve uzun süre yetecek olanı gösterir. Karta dokununca beklenen FPS'i, güç kaynağı ihtiyacını ve almadan önce bakman gerekenleri görürsün."},
+  {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kart-tr.webp"},
+  {"t": "h", "x": "Açılmayan oyunu baştan gör"},
+  {"t": "p", "x": "Bazı oyunlar eski ekran kartlarında ya da işlemcilerde hiç açılmıyor. Böyle oyunlarda artık FPS yerine \"Açılmaz\" yazıyor ve nedenini söylüyoruz. Sende açılıyorsa tek dokunuşla bize bildirebilirsin."},
+  {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/acilmaz-tr.webp"},
+  {"t": "h", "x": "Bunlar da yeni"},
+  {"t": "li", "x": "RAM için 2, 6, 10, 20, 40, 96 ve 128 GB seçenekleri eklendi; tek ya da çift modülü de seçebilirsin."},
+  {"t": "li", "x": "DLSS ve FSR'ın FPS'i artırmayacağı oyunlarda nedenini yazıyoruz."},
+  {"t": "li", "x": "30'dan fazla oyunun tahmini donanım sitelerinin ölçümleriyle düzeltildi."},
+  {"t": "li", "x": "İstersen \"Pro çıkınca haber ver\"i aç, Pro çıktığında tek bir bildirim al."}
+ ],
+ "diller": {
+  "en": {
+   "baslik": "0.12.3 is out: 4K estimates and a rebuilt card finder",
+   "ozet": "FPS estimates now cover 720p, 900p and 4K too. \"Which card do I need?\" finds a card that can handle your games in four steps. Games your card or CPU doesn't support now say \"Won't launch\".",
+   "bloklar": [
+    {"t": "p", "x": "In this version, estimates match your screen resolution, and picking a new graphics card is much easier."},
+    {"t": "h", "x": "From 720p to 4K"},
+    {"t": "p", "x": "Pick your resolution on My PC; the game list, Upgrade and Compare refresh to match. 720p, 900p and 4K estimates are a bit rougher than 1080p, and we say so in the app. 4K is free for now and will move to Pro later."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/cozunurluk-en.webp"},
+    {"t": "h", "x": "Which card do I need?"},
+    {"t": "p", "x": "Pick your games, target FPS and computer. The app shows a card that hits your target, one that's a bit more comfortable, and one that will last. Tap a card to see expected FPS, power supply needs, and what to check before you buy."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kart-en.webp"},
+    {"t": "h", "x": "See up front if a game won't launch"},
+    {"t": "p", "x": "Some games never launch on older graphics cards or CPUs. On those games we now write \"Won't launch\" instead of FPS and say why. If it does launch for you, you can tell us with one tap."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/acilmaz-en.webp"},
+    {"t": "h", "x": "Also new"},
+    {"t": "li", "x": "RAM options now include 2, 6, 10, 20, 40, 96 and 128 GB; you can also mark one stick or two."},
+    {"t": "li", "x": "In games where DLSS and FSR won't raise FPS, we now say why."},
+    {"t": "li", "x": "Estimates for more than 30 games were corrected with measurements from hardware sites."},
+    {"t": "li", "x": "If you want, turn on \"Notify me when Pro is out\" and get a single notification when Pro arrives."}
+   ]
+  },
+  "es": {
+   "baslik": "0.12.3 ya está aquí: estimaciones en 4K y un buscador de tarjetas renovado",
+   "ozet": "También hay estimación de FPS para 720p, 900p y 4K. \"¿Qué tarjeta necesito?\" encuentra en cuatro pasos la tarjeta que te alcanza. En los juegos que tu tarjeta o tu procesador no soportan ahora pone \"No arranca\".",
+   "bloklar": [
+    {"t": "p", "x": "En esta versión las estimaciones se adaptan a la resolución de tu pantalla, y elegir una tarjeta gráfica nueva es mucho más fácil."},
+    {"t": "h", "x": "De 720p a 4K"},
+    {"t": "p", "x": "Elige la resolución en Mi PC; la lista de juegos, Mejorar y Comparar se actualizan con ella. Las estimaciones de 720p, 900p y 4K son un poco más aproximadas que las de 1080p, y lo indicamos en la app. El 4K es gratis por ahora; más adelante pasará a Pro."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/cozunurluk-es.webp"},
+    {"t": "h", "x": "¿Qué tarjeta necesito?"},
+    {"t": "p", "x": "Elige tus juegos, el FPS objetivo y tu ordenador. La app muestra la tarjeta que alcanza tu objetivo, otra un poco más holgada y otra que te dure más tiempo. Si tocas una tarjeta, ves el FPS esperado, la fuente de alimentación que necesita y lo que debes revisar antes de comprar."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kart-es.webp"},
+    {"t": "h", "x": "Ve de entrada si un juego no arranca"},
+    {"t": "p", "x": "Algunos juegos no arrancan en tarjetas gráficas o procesadores antiguos. En esos juegos ahora pone \"No arranca\" en lugar de FPS y te decimos el motivo. Si en tu equipo sí arranca, puedes avisarnos con un toque."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/acilmaz-es.webp"},
+    {"t": "h", "x": "También es nuevo"},
+    {"t": "li", "x": "Hay opciones de RAM de 2, 6, 10, 20, 40, 96 y 128 GB; también puedes marcar si es un módulo o dos."},
+    {"t": "li", "x": "En los juegos donde DLSS y FSR no van a subir los FPS, ahora explicamos el motivo."},
+    {"t": "li", "x": "Hemos corregido con mediciones de sitios de hardware la estimación de más de 30 juegos."},
+    {"t": "li", "x": "Si quieres, activa \"Avísame cuando salga Pro\" y recibe un solo aviso cuando salga Pro."}
+   ]
+  },
+  "pt": {
+   "baslik": "0.12.3 chegou: estimativas em 4K e o buscador de placas renovado",
+   "ozet": "Também há estimativa de FPS para 720p, 900p e 4K. \"Qual placa eu preciso?\" encontra em quatro passos a placa que dá conta dos seus jogos. Nos jogos que a sua placa ou o processador não suportam, agora aparece \"Não abre\".",
+   "bloklar": [
+    {"t": "p", "x": "Nesta versão, as estimativas acompanham a resolução da sua tela, e escolher uma placa de vídeo nova ficou bem mais fácil."},
+    {"t": "h", "x": "De 720p a 4K"},
+    {"t": "p", "x": "Escolha a resolução em Meu PC; a lista de jogos, Upgrade e Comparar se atualizam com ela. As estimativas de 720p, 900p e 4K são um pouco mais aproximadas do que as de 1080p, e o app avisa isso. O 4K está grátis por enquanto; depois passa para o Pro."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/cozunurluk-pt.webp"},
+    {"t": "h", "x": "Qual placa eu preciso?"},
+    {"t": "p", "x": "Escolha seus jogos, o FPS alvo e o computador. O app mostra a placa que atinge sua meta, outra um pouco mais folgada e outra que dura mais tempo. Ao tocar numa placa, você vê o FPS esperado, a fonte necessária e o que conferir antes de comprar."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kart-pt.webp"},
+    {"t": "h", "x": "Veja logo se o jogo não abre"},
+    {"t": "p", "x": "Alguns jogos nem abrem em placas de vídeo ou processadores antigos. Nesses jogos, agora aparece \"Não abre\" no lugar do FPS e dizemos o motivo. Se no seu PC ele abre, você pode nos avisar com um toque."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/acilmaz-pt.webp"},
+    {"t": "h", "x": "Também é novo"},
+    {"t": "li", "x": "Entraram opções de RAM de 2, 6, 10, 20, 40, 96 e 128 GB; você também pode marcar se é um pente ou dois."},
+    {"t": "li", "x": "Nos jogos em que DLSS e FSR não aumentam o FPS, agora explicamos o motivo."},
+    {"t": "li", "x": "As estimativas de mais de 30 jogos foram corrigidas com medições de sites de hardware."},
+    {"t": "li", "x": "Se quiser, ative \"Avise-me quando o Pro sair\" e receba um único aviso quando o Pro chegar."}
+   ]
+  },
+  "de": {
+   "baslik": "0.12.3 ist da: 4K-Schätzungen und die erneuerte Kartensuche",
+   "ozet": "FPS-Schätzungen gibt es jetzt auch für 720p, 900p und 4K. \"Welche Grafikkarte brauche ich?\" findet in vier Schritten die Karte, die für deine Spiele reicht. Bei Spielen, die deine Karte oder dein Prozessor nicht unterstützt, steht jetzt \"Startet nicht\".",
+   "bloklar": [
+    {"t": "p", "x": "In dieser Version passen sich die Schätzungen an die Auflösung deines Bildschirms an, und eine neue Grafikkarte zu wählen ist viel einfacher."},
+    {"t": "h", "x": "Von 720p bis 4K"},
+    {"t": "p", "x": "Wähl die Auflösung auf Mein PC; Spieleliste, Aufrüsten und Vergleichen richten sich danach. Schätzungen für 720p, 900p und 4K sind etwas gröber als bei 1080p, das steht auch in der App. 4K ist vorerst kostenlos und kommt später zu Pro."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/cozunurluk-de.webp"},
+    {"t": "h", "x": "Welche Grafikkarte brauche ich?"},
+    {"t": "p", "x": "Wähl deine Spiele, die Ziel-FPS und deinen Computer. Die App zeigt die Karte, die dein Ziel schafft, eine etwas entspanntere und eine, die länger reicht. Tippst du auf eine Karte, siehst du die erwarteten FPS, das nötige Netzteil und worauf du vor dem Kauf achten solltest."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kart-de.webp"},
+    {"t": "h", "x": "Sieh gleich, wenn ein Spiel nicht startet"},
+    {"t": "p", "x": "Manche Spiele starten auf älteren Grafikkarten oder Prozessoren gar nicht. Bei solchen Spielen steht statt FPS jetzt \"Startet nicht\", und wir nennen den Grund. Startet es bei dir doch, kannst du uns das mit einem Tipp melden."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/acilmaz-de.webp"},
+    {"t": "h", "x": "Auch neu"},
+    {"t": "li", "x": "Für RAM gibt es jetzt 2, 6, 10, 20, 40, 96 und 128 GB; du kannst auch ein oder zwei Module wählen."},
+    {"t": "li", "x": "In Spielen, in denen DLSS und FSR die FPS nicht erhöhen, schreiben wir jetzt den Grund."},
+    {"t": "li", "x": "Die Schätzungen für mehr als 30 Spiele wurden mit Messungen von Hardware-Seiten korrigiert."},
+    {"t": "li", "x": "Wenn du willst, schalte \"Benachrichtigen, wenn Pro erscheint\" ein und erhalte eine einzige Meldung, sobald Pro da ist."}
+   ]
+  },
+  "fr": {
+   "baslik": "0.12.3 est disponible : estimations 4K et outil de carte renouvelé",
+   "ozet": "Les estimations de FPS existent aussi en 720p, 900p et 4K. « Quelle carte me faut-il ? » trouve en quatre étapes la carte qui suffit pour tes jeux. Sur les jeux que ta carte ou ton processeur ne prend pas en charge, on affiche maintenant « Ne démarre pas ».",
+   "bloklar": [
+    {"t": "p", "x": "Dans cette version, les estimations suivent la résolution de ton écran, et choisir une nouvelle carte graphique est beaucoup plus simple."},
+    {"t": "h", "x": "Du 720p à la 4K"},
+    {"t": "p", "x": "Choisis ta résolution sur Mon PC ; la liste des jeux, Upgrade et Comparer se mettent à jour avec elle. Les estimations 720p, 900p et 4K sont un peu plus approximatives qu'en 1080p, et on le dit dans l'appli. La 4K est gratuite pour l'instant ; plus tard, elle passera à Pro."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/cozunurluk-fr.webp"},
+    {"t": "h", "x": "Quelle carte me faut-il ?"},
+    {"t": "p", "x": "Choisis tes jeux, ton FPS cible et ton ordinateur. L'appli montre la carte qui atteint ton objectif, une un peu plus confortable et une qui tiendra plus longtemps. Touche une carte pour voir les FPS attendus, l'alimentation nécessaire et ce qu'il faut vérifier avant d'acheter."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kart-fr.webp"},
+    {"t": "h", "x": "Vois tout de suite si un jeu ne démarre pas"},
+    {"t": "p", "x": "Certains jeux ne démarrent pas du tout sur d'anciennes cartes graphiques ou d'anciens processeurs. Sur ces jeux, on affiche maintenant « Ne démarre pas » à la place des FPS et on en donne la raison. S'il démarre chez toi, tu peux nous le signaler d'un geste."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/acilmaz-fr.webp"},
+    {"t": "h", "x": "Autres nouveautés"},
+    {"t": "li", "x": "De nouvelles options de RAM : 2, 6, 10, 20, 40, 96 et 128 Go ; tu peux aussi indiquer une ou deux barrettes."},
+    {"t": "li", "x": "Dans les jeux où le DLSS et le FSR n'augmentent pas les FPS, on en écrit maintenant la raison."},
+    {"t": "li", "x": "Les estimations de plus de 30 jeux ont été corrigées avec les mesures de sites hardware."},
+    {"t": "li", "x": "Si tu veux, active « Me prévenir à la sortie de Pro » et reçois une seule notification quand Pro arrive."}
+   ]
+  },
+  "ru": {
+   "baslik": "0.12.3 уже вышла: оценки для 4K и обновлённый подбор видеокарты",
+   "ozet": "Оценка FPS теперь есть и для 720p, 900p и 4K. «Какая видеокарта мне нужна?» за четыре шага находит карту, которой хватит для твоих игр. В играх, которые не поддерживает твоя видеокарта или процессор, теперь пишется «Не запустится».",
+   "bloklar": [
+    {"t": "p", "x": "В этой версии оценки подстраиваются под разрешение экрана, а выбрать новую видеокарту стало гораздо проще."},
+    {"t": "h", "x": "От 720p до 4K"},
+    {"t": "p", "x": "Выбери разрешение на странице Мой ПК — список игр, Апгрейд и Сравнение обновятся под него. Оценки для 720p, 900p и 4K чуть грубее, чем для 1080p, и в приложении мы об этом пишем. 4K пока бесплатно, позже перейдёт в Pro."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/cozunurluk-ru.webp"},
+    {"t": "h", "x": "Какая видеокарта мне нужна?"},
+    {"t": "p", "x": "Выбери игры, целевой FPS и компьютер. Приложение покажет карту, которая держит цель, чуть более свободную и ту, которой хватит надолго. Нажми на карту — увидишь ожидаемый FPS, нужный блок питания и что проверить перед покупкой."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/kart-ru.webp"},
+    {"t": "h", "x": "Сразу видно, если игра не запустится"},
+    {"t": "p", "x": "Некоторые игры совсем не запускаются на старых видеокартах или процессорах. В таких играх вместо FPS теперь пишется «Не запустится», и мы указываем причину. Если у тебя игра всё же запускается, можно сообщить нам одним нажатием."},
+    {"t": "img", "u": "https://raw.githubusercontent.com/omrYGT/kaldirirmi-veri/main/yayin/duyuru/0-12-3/acilmaz-ru.webp"},
+    {"t": "h", "x": "Что ещё нового"},
+    {"t": "li", "x": "Для ОЗУ появились варианты 2, 6, 10, 20, 40, 96 и 128 ГБ; можно также отметить один модуль или два."},
+    {"t": "li", "x": "В играх, где DLSS и FSR не поднимут FPS, мы теперь пишем причину."},
+    {"t": "li", "x": "Оценки более чем 30 игр уточнены по замерам сайтов о железе."},
+    {"t": "li", "x": "Если хочешь, включи «Сообщить, когда выйдет Pro» — когда Pro выйдет, придёт одно уведомление."}
+   ]
+  }
+ }
+}

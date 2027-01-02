@@ -1,8 +1,18 @@
 {
- "aciklama": "Sürüm haberi görsellerinin ayarları (arac/haber_gorseli/uret.py). Sürüm burada yoksa 'varsayilan' ile yalnız kapak çizilir. renkler: iki vurgu rengi (sağ üst, sol alt). simgeler: uret.py'deki SIMGELER'den 2-3 tane. telefon / arka: uygulama reposundaki tool/ekran_goruntuleri.dart'ın ekran adları; 'kose' arka kartta görünen yerin sol üstü ([x, y] ya da 'fpsBasligi' gibi bir kutu), 'boy' kartın yüksekliği (satır ortasından kesilmesin). tema: sade | yilbasi. gorseller: metin içi görseller; ad dosya adıdır, sablon: fps | karar | liste | arama | ekran. fps ve karar: \"oyun\" (numarası) ve \"pc\" verilebilir; telefon da böyle bir nesne olabilir. tema sade iken tarih: bütün ekranların çekildiği gün.",
+ "aciklama": "Sürüm haberi görsellerinin ayarları (arac/haber_gorseli/uret.py). Sürüm burada yoksa 'varsayilan' ile yalnız kapak çizilir. renkler: iki vurgu rengi (sağ üst, sol alt). simgeler: uret.py'deki SIMGELER'den 2-3 tane. telefon / arka: uygulama reposundaki tool/ekran_goruntuleri.dart'ın ekran adları; 'kose' arka kartta görünen yerin sol üstü ([x, y] ya da 'fpsBasligi' gibi bir kutu), 'boy' kartın yüksekliği (satır ortasından kesilmesin). tema: sade | yilbasi. gorseller: metin içi görseller; ad dosya adıdır, sablon: fps | karar | liste | arama | ekran | cozunurluk. fps, karar ve cozunurluk: \"oyun\" (numarası) ve \"pc\" verilebilir; telefon da böyle bir nesne ya da {ekran, pc, oyunlar, ...} olabilir. tema sade iken tarih: bütün ekranların çekildiği gün.",
  "varsayilan": {
   "tema": "sade", "renkler": ["#1f7a48", "#123f6b"], "simgeler": ["fps", "oyun", "ara"],
   "telefon": "cyberpunk_2077", "arka": {"ekran": "oyunlar", "kose": [0, 188]}, "gorseller": []
+ },
+ "0.12.3": {
+  "tema": "sade", "renkler": ["#1d4ed8", "#b45309"], "simgeler": ["ekran_karti", "fps", "oyun"], "tarih": "2027-01-05T12:00:00",
+  "telefon": {"ekran": "hangi_kartla_oynarim", "oyunlar": [1091500, 1174180], "pc": {"gpu": "RTX 4060", "cpu": "AMD Ryzen 5 3600", "ram": 16}, "cozunurluk": "qhd", "hedef": 60, "ayar": "yuksek"},
+  "arka": {"ekran": "kart_sayfasi", "kose": [0, 56], "boy": 368, "oyunlar": [1091500, 1174180], "pc": {"gpu": "RTX 4060", "cpu": "AMD Ryzen 5 3600", "ram": 16}, "cozunurluk": "qhd", "hedef": 60, "ayar": "yuksek", "kart": "RTX 5070"},
+  "gorseller": [
+   {"ad": "cozunurluk", "sablon": "cozunurluk", "renk": "#1d4ed8", "oyun": 1174180, "pc": {"gpu": "RTX 4060", "cpu": "AMD Ryzen 5 5600", "ram": 16}, "ayar": "yuksek"},
+   {"ad": "kart", "sablon": "ekran", "renk": "#1e3a8a", "ekran": "hangi_kartla_oynarim", "en": 390, "oyunlar": [1091500, 1174180], "pc": {"gpu": "RTX 4060", "cpu": "AMD Ryzen 5 3600", "ram": 16}, "cozunurluk": "qhd", "hedef": 60, "ayar": "yuksek"},
+   {"ad": "acilmaz", "sablon": "karar", "renk": "#b45309", "oyun": 1172470, "pc": {"gpu": "GTX 750 Ti 2GB", "cpu": "Intel Core i5-4460", "ram": 8}}
+  ]
  },
  "0.12.2": {
   "tema": "sade", "renkler": ["#7c3aed", "#0e7490"], "simgeler": ["fps", "filtre", "oyun"], "tarih": "2027-01-05T12:00:00",
