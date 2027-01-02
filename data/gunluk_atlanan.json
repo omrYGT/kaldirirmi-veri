@@ -14,14 +14,39 @@
   "tarih": "2026-12-29",
   "istendi": true
  },
+ "202485": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-02",
+  "istendi": true
+ },
+ "203778": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-02",
+  "istendi": true
+ },
  "205930": {
   "neden": "magazada_yok",
   "tarih": "2026-12-29",
   "istendi": true
  },
+ "211720": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-02",
+  "istendi": true
+ },
+ "220760": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-02",
+  "istendi": true
+ },
  "222900": {
   "neden": "oyun_degil",
   "tarih": "2027-01-01",
+  "istendi": true
+ },
+ "226880": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-02",
   "istendi": true
  },
  "228980": {
@@ -94,6 +119,11 @@
  "715130": {
   "neden": "oyun_degil",
   "tarih": "2026-12-29",
+  "istendi": true
+ },
+ "721110": {
+  "neden": "oyun_degil",
+  "tarih": "2027-01-02",
   "istendi": true
  },
  "760950": {
