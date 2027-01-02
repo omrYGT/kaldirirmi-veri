@@ -118,11 +118,6 @@
   },
   {
    "tur": "cpu",
-   "ad": "AMD Ryzen 7 5800",
-   "kisi": 1
-  },
-  {
-   "tur": "cpu",
    "ad": "AMD Ryzen 7 7700",
    "kisi": 1
   },
@@ -293,7 +288,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 328,
+ "kuyrukta": 329,
  "eklenen": [
   {
    "tur": "gpu",
