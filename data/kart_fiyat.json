@@ -1,4 +1,4 @@
 {
- "_aciklama": "Masaüstü kartların yaklaşık Türkiye fiyat aralığı (TL). Elle girilir; hiçbir betik yazmaz, internetten fiyat çekilmez. Biçim: {\"RTX 5060\": {\"alt\": 24000, \"ust\": 28000, \"tarih\": \"2027-01-01\"}}. Boş bırakıldı.",
+ "_aciklama": "Masaüstü kartların yaklaşık Türkiye fiyat aralığı (TL). Elle girilir; hiçbir betik yazmaz, internetten fiyat çekilmez. Biçim: {\"RTX 5060\": {\"alt\": 24000, \"ust\": 28000, \"tarih\": \"2027-01-01\"}}. İsteğe bağlı mağaza: alt == ust, \"magaza\" ve https \"adres\" (yalnız vatanbilgisayar.com, mediamarkt.com.tr, teknosa.com, itopya.com, incehesap.com veya alt alanı; soru işaretinden sonrası yok). Boş bırakıldı.",
  "fiyatlar": {}
 }

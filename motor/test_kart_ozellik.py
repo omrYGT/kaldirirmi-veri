@@ -56,6 +56,19 @@ class Kaynak(unittest.TestCase):
         self.assertEqual(d["fiyatlar"], {})
         self.assertIn("_aciklama", d)
 
+    def test_fiyat_adresi_izinli_ve_izinsiz(self):
+        self.assertTrue(kart_ozellik.fiyat_adresi_gecerli("https://www.vatanbilgisayar.com/rtx-5060"))
+        self.assertTrue(kart_ozellik.fiyat_adresi_gecerli("https://vatanbilgisayar.com/rtx-5060"))
+        self.assertTrue(kart_ozellik.fiyat_adresi_gecerli("https://www.mediamarkt.com.tr/tr/product/x"))
+        self.assertTrue(kart_ozellik.fiyat_adresi_gecerli("https://www.teknosa.com/urun"))
+        self.assertTrue(kart_ozellik.fiyat_adresi_gecerli("https://www.itopya.com/urun"))
+        self.assertTrue(kart_ozellik.fiyat_adresi_gecerli("https://www.incehesap.com/urun"))
+        self.assertFalse(kart_ozellik.fiyat_adresi_gecerli("http://www.vatanbilgisayar.com/rtx-5060"))
+        self.assertFalse(kart_ozellik.fiyat_adresi_gecerli("https://www.vatanbilgisayar.com/rtx-5060?utm=1"))
+        self.assertFalse(kart_ozellik.fiyat_adresi_gecerli("https://www.amazon.com.tr/rtx-5060"))
+        self.assertFalse(kart_ozellik.fiyat_adresi_gecerli("https://evil-vatanbilgisayar.com/x"))
+        self.assertFalse(kart_ozellik.fiyat_adresi_gecerli("https://vatanbilgisayar.com.evil.com/x"))
+
     def test_guncel_21_kartta_tdp_var(self):
         d = oku("data", "kart_ozellik.json")["kartlar"]
         self.assertEqual(len(GUNCEL), 21)
@@ -169,6 +182,56 @@ class BozukKayit(unittest.TestCase):
             kart_ozellik.ekle(g, self.oz, self.fy)
         self.assertTrue(any(x["ad"] == "RTX 5060" for x in g))
         self.assertNotIn("tdp", next(x for x in g if x["ad"] == "RTX 5060"))
+
+    def test_magazali_fiyat_parcalara_gecer(self):
+        yaz_json(self.oz, {"kartlar": {}, "teknoloji": []})
+        yaz_json(self.fy, {"fiyatlar": {
+            "RTX 5060": {
+                "alt": 33499, "ust": 33499, "tarih": "2027-01-01",
+                "magaza": "Vatan Bilgisayar",
+                "adres": "https://www.vatanbilgisayar.com/rtx-5060",
+            },
+            "RTX 5070": {"alt": 24000, "ust": 28000, "tarih": "2027-01-01"},
+        }})
+        g = [{"ad": "RTX 5060", "laptop": False}, {"ad": "RTX 5070", "laptop": False}]
+        kart_ozellik.ekle(g, self.oz, self.fy, datetime.date(2027, 1, 1))
+        self.assertEqual(g[0]["fiyat"], {
+            "alt": 33499, "ust": 33499, "tarih": "2027-01-01",
+            "magaza": "Vatan Bilgisayar",
+            "adres": "https://www.vatanbilgisayar.com/rtx-5060",
+        })
+        self.assertEqual(g[1]["fiyat"], {"alt": 24000, "ust": 28000, "tarih": "2027-01-01"})
+        self.assertNotIn("magaza", g[1]["fiyat"])
+
+    def test_bozuk_magaza_atlanir(self):
+        yaz_json(self.oz, {"kartlar": {}, "teknoloji": []})
+        yaz_json(self.fy, {"fiyatlar": {
+            "RTX 5060": {
+                "alt": 33499, "ust": 33499, "tarih": "2027-01-01",
+                "magaza": "Vatan Bilgisayar",
+                "adres": "https://www.vatanbilgisayar.com/rtx-5060?utm=1",
+            },
+            "RTX 5070": {
+                "alt": 24000, "ust": 28000, "tarih": "2027-01-01",
+                "magaza": "Vatan Bilgisayar",
+                "adres": "https://www.vatanbilgisayar.com/rtx-5070",
+            },
+            "RTX 5080": {
+                "alt": 40000, "ust": 40000, "tarih": "2027-01-01",
+                "magaza": "Amazon",
+                "adres": "https://www.amazon.com.tr/x",
+            },
+            "RTX 5090": {
+                "alt": 50000, "ust": 50000, "tarih": "2027-01-01",
+                "adres": "https://www.vatanbilgisayar.com/rtx-5090",
+            },
+        }})
+        g = [{"ad": "RTX 5060", "laptop": False}, {"ad": "RTX 5070", "laptop": False},
+             {"ad": "RTX 5080", "laptop": False}, {"ad": "RTX 5090", "laptop": False}]
+        atlanan = kart_ozellik.ekle(g, self.oz, self.fy, datetime.date(2027, 1, 1))
+        for x in g:
+            self.assertNotIn("fiyat", x)
+        self.assertGreaterEqual(len(atlanan), 4)
 
 
 class Ozet(unittest.TestCase):

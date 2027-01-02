@@ -3,16 +3,17 @@ Kart sayfası için isteğe bağlı alanlar (uygulama 0.12.3+; eski sürümler o
 
 Kaynaklar (ikisini de yalnız insan değiştirir; hiçbir betik yazmaz):
   data/kart_ozellik.json  kart: tdp, psu, pcie, surucu; teknoloji kuralları
-  data/kart_fiyat.json    yaklaşık TL fiyat aralığı
+  data/kart_fiyat.json    yaklaşık TL fiyat aralığı; isteğe bağlı magaza ve adres
 
 Çıktı (yayin/parcalar.json, isteğe bağlı): "tdp", "psu", "pcie", "surucu", "teknoloji" (liste),
-"fiyat" ({"alt", "ust", "tarih"}). Bozuk kayıt üretimi durdurmaz, atlanır.
+"fiyat" ({"alt", "ust", "tarih"} ve isteğe bağlı "magaza", "adres"). Bozuk kayıt üretimi durdurmaz, atlanır.
 motor/uygulama_verisi.parca_listesi tahmin içindir; bu alanlar oraya yazılmaz.
 """
 import datetime
 import json
 import os
 import re
+from urllib.parse import urlparse
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OZELLIK = os.path.join(KOK, "data", "kart_ozellik.json")
@@ -22,6 +23,14 @@ PCIE = re.compile(r"\d+\.0 x\d+")
 SURUCU = ("guncel", "guvenlik")
 YENILE_GUN = 23     # günlük özet: fiyat tarihi bunu geçtiyse "yenilenecek"
 ALANLAR = ("tdp", "psu", "pcie", "surucu", "teknoloji", "fiyat")
+# Mağaza adresi: https, soru işareti yok, yalnız bu alan adları ve alt alanları
+FIYAT_ALANLARI = (
+    "vatanbilgisayar.com",
+    "mediamarkt.com.tr",
+    "teknosa.com",
+    "itopya.com",
+    "incehesap.com",
+)
 
 # seri adı -> kart adı kalıbı (masaüstü; laptop / dahili çağıran eler)
 _SERI = {
@@ -116,6 +125,22 @@ def _kart_kaydi(ad, k, atlanan):
     return y
 
 
+def fiyat_adresi_gecerli(adres):
+    """https, izinli alan adı (veya alt alanı), soru işaretinden sonrası yok."""
+    if not isinstance(adres, str) or not adres or "?" in adres:
+        return False
+    try:
+        u = urlparse(adres)
+    except ValueError:
+        return False
+    if u.scheme != "https" or u.query or u.username or u.password:
+        return False
+    host = (u.hostname or "").lower().rstrip(".")
+    if not host:
+        return False
+    return any(host == d or host.endswith("." + d) for d in FIYAT_ALANLARI)
+
+
 def _fiyat_kaydi(ad, k, bugun, atlanan):
     if not isinstance(k, dict):
         atlanan.append(f"{ad}: fiyat okunamadı")
@@ -133,7 +158,22 @@ def _fiyat_kaydi(ad, k, bugun, atlanan):
     if tarih > bugun:
         atlanan.append(f"{ad}: fiyat tarihi gelecekte")
         return None
-    return {"alt": alt, "ust": ust, "tarih": tarih.isoformat()}
+    y = {"alt": alt, "ust": ust, "tarih": tarih.isoformat()}
+    magaza, adres = k.get("magaza"), k.get("adres")
+    if magaza is None and adres is None:
+        return y
+    if not (isinstance(magaza, str) and magaza.strip()):
+        atlanan.append(f"{ad}: fiyat mağaza adı yok")
+        return None
+    if alt != ust:
+        atlanan.append(f"{ad}: mağazalı fiyatta alt != ust")
+        return None
+    if not fiyat_adresi_gecerli(adres):
+        atlanan.append(f"{ad}: fiyat adresi geçersiz")
+        return None
+    y["magaza"] = magaza.strip()
+    y["adres"] = adres
+    return y
 
 
 def ekle(gpular, ozellik_yol=None, fiyat_yol=None, bugun=None):
