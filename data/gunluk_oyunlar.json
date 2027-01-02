@@ -21264,5 +21264,44 @@
   "pop": 12.172,
   "eklenme": "2027-01-02",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 3292260,
+  "ad": "Amenti",
+  "ucretsiz": false,
+  "turler": [
+   "Adventure"
+  ],
+  "cikis_tarihi": "5 Jan, 2025",
+  "yakinda": false,
+  "inceleme": 2316,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3292260/header.jpg?t=1787131738",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: Intel® Core™ i5-3470 or AMD™ Ryzen 5 3600\nMemory: 6 GB RAM\nGraphics: NVIDIA® GeForce® GTX 970 or AMD Radeon R9 280\nDirectX: Version 12\nStorage: 6 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "Intel® Core™ i5-3470 or AMD™ Ryzen 5 3600",
+     "ram": "6 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 970 or AMD Radeon R9 280",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10/11\nProcessor: Intel® Core™ i7-3770 or AMD FX™-9590\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce® GTX 1660 or AMD Radeon™ RX 580\nDirectX: Version 12\nStorage: 6 GB available space\nAdditional Notes: Requires a 64-bit processor and operating system",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10/11",
+     "islemci": "Intel® Core™ i7-3770 or AMD FX™-9590",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA® GeForce® GTX 1660 or AMD Radeon™ RX 580",
+     "directx": "Version 12",
+     "depolama": "6 GB available space"
+    }
+   }
+  },
+  "pop": 11.493,
+  "eklenme": "2027-01-02",
+  "kaynak": "gunluk"
  }
 ]

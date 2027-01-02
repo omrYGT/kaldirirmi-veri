@@ -39,7 +39,7 @@
   {
    "tur": "gpu",
    "ad": "GT 210",
-   "kisi": 3
+   "kisi": 4
   },
   {
    "tur": "gpu",
@@ -178,7 +178,17 @@
   },
   {
    "tur": "cpu",
+   "ad": "Intel Core i5-9600K",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
    "ad": "Intel Core i7-13620H",
+   "kisi": 1
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i7-14650HX",
    "kisi": 1
   },
   {
