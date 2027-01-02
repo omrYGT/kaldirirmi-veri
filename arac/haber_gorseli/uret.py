@@ -299,6 +299,7 @@ def karar(g, dil, klasor):
         ax, ay, asag, aa = c.kutular["acilmazKutusu"]
         alt = c.parca(ax, ay, asag, aa, 740)
     return f"""<style>{_zemin(g['renk'], '82% 24%')}#tuval{{gap:64px}}{SOL}
+.a i{{font-size:26px;white-space:nowrap;line-height:1.2}}
 .b{{background:#09090A;border-radius:39px;box-shadow:0 0 0 1.5px #ffffff26,0 45px 90px #000a;padding:44px 36px 40px}}.b img+img{{margin-top:44px}}</style>
 {_oyun_solu(c, g)}
 <div class="b">{c.parca(kx, ky, sag, ka, 740)}{alt}</div>""", 705
