@@ -374,6 +374,18 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I7-6600K",
+   "sayi": 3,
+   "oyunlar": [
+    "Grand Theft Auto: San Andreas – The Definitive Edition",
+    "Grand Theft Auto: Vice City – The Definitive Edition",
+    "Grand Theft Auto III – The Definitive Edition"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "RYZEN 9 3900XT",
    "sayi": 3,
    "oyunlar": [
@@ -424,17 +436,6 @@
    "oyunlar": [
     "High On Life",
     "Dispatch"
-   ],
-   "yeni": true
-  },
-  {
-   "tur": "cpu",
-   "durum": "tahmin",
-   "ad": "I7-6600K",
-   "sayi": 2,
-   "oyunlar": [
-    "Grand Theft Auto: San Andreas – The Definitive Edition",
-    "Grand Theft Auto: Vice City – The Definitive Edition"
    ],
    "yeni": true
   },
