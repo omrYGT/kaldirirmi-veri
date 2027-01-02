@@ -658,6 +658,12 @@
   "ad": "Rec Room: A New Semester",
   "istendi": true
  },
+ "4885940": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-02",
+  "ad": "Combat Map",
+  "istendi": true
+ },
  "4900890": {
   "neden": "cikmadi",
   "tarih": "2027-01-02",
@@ -1043,6 +1049,12 @@
  "5835690": {
   "neden": "oyun_degil",
   "tarih": "2026-12-31"
+ },
+ "5836350": {
+  "neden": "cikmadi",
+  "tarih": "2027-01-02",
+  "ad": "ULUS",
+  "istendi": true
  },
  "5838740": {
   "neden": "oyun_degil",

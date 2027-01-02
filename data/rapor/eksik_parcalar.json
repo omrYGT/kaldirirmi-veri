@@ -473,6 +473,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I3-3120M",
+   "sayi": 1,
+   "oyunlar": [
+    "DEEEER Simulator: Your Average Everyday Deer Game"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I3-330M",
    "sayi": 1,
    "oyunlar": [
@@ -1834,8 +1844,16 @@
    "gereksinim": "önerilen",
    "alan": "gpu",
    "metin": "GeForce GTX 1650 Ti / AMD Radeon RX 5500m"
+  },
+  {
+   "oyun": "DEEEER Simulator: Your Average Everyday Deer Game",
+   "id": 1018800,
+   "yeni": true,
+   "gereksinim": "minimum",
+   "alan": "gpu",
+   "metin": "intel graphics 4000"
   }
  ],
- "okunamayan_toplam": 296,
+ "okunamayan_toplam": 297,
  "guven_tutarsiz": []
 }
