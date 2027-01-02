@@ -288,7 +288,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 330,
+ "kuyrukta": 329,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1345,6 +1345,12 @@
    "ad": "Intel Pentium G4600",
    "puan": 33,
    "tarih": "2027-01-01"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core i5-3330S",
+   "puan": 31,
+   "tarih": "2027-01-02"
   }
  ]
 }
