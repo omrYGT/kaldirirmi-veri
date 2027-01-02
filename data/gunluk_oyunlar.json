@@ -20526,5 +20526,38 @@
   "pop": 13.203,
   "eklenme": "2027-01-02",
   "kaynak": "gunluk"
+ },
+ {
+  "appid": 2584270,
+  "ad": "Mortal Shell II",
+  "ucretsiz": false,
+  "turler": [
+   "Action",
+   "RPG"
+  ],
+  "cikis_tarihi": "20 Aug, 2026",
+  "yakinda": false,
+  "inceleme": 23334,
+  "kapak": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2584270/0a4c23b70ced29fac344186ea564dae67c80cfd6/header.jpg?t=1795971855",
+  "gereksinim": {
+   "minimum": {
+    "ham": "Minimum:\nOS: Windows 10 / 11\nProcessor: Intel Core i7-10700K @ 3.8 GHz or better or AMD Ryzen 5 3600 @ 3.6 GHz or better\nMemory: 16 GB RAM\nGraphics: NVIDIA GeForce RTX 2060 SUPER 8 GB or AMD Radeon RX 6600 8 GB\nDirectX: Version 12\nStorage: 70 GB available space\nAdditional Notes: SSD required",
+    "alanlar": {
+     "isletim_sistemi": "Windows 10 / 11",
+     "islemci": "Intel Core i7-10700K @ 3.8 GHz or better or AMD Ryzen 5 3600 @ 3.6 GHz or better",
+     "ram": "16 GB RAM",
+     "ekran_karti": "NVIDIA GeForce RTX 2060 SUPER 8 GB or AMD Radeon RX 6600 8 GB",
+     "directx": "Version 12",
+     "depolama": "70 GB available space"
+    }
+   },
+   "onerilen": {
+    "ham": "",
+    "alanlar": {}
+   }
+  },
+  "pop": 14.502,
+  "eklenme": "2027-01-02",
+  "kaynak": "gunluk"
  }
 ]
