@@ -14,6 +14,10 @@
   "son": "2027-01-01",
   "neden": "Gemini videoda bölüm bulamadı"
  },
+ "54IijY4rLkg": {
+  "sayi": 0,
+  "gecici": "2027-01-02"
+ },
  "6j0fZd9bVd0": {
   "sayi": 1,
   "son": "2026-12-24",
@@ -29,10 +33,6 @@
   "son": "2026-12-27",
   "neden": "Gemini videoda bölüm bulamadı"
  },
- "InbRVi2l8Zs": {
-  "sayi": 0,
-  "gecici": "2027-01-01"
- },
  "JoEaZ-gZx6w": {
   "sayi": 3,
   "son": "2026-12-29",
@@ -43,13 +43,19 @@
   "son": "2026-12-27",
   "neden": "Gemini hatası: Remote end closed connection without response"
  },
+ "U0w12f1rBsU": {
+  "sayi": 1,
+  "son": "2027-01-02",
+  "neden": "Gemini videoda bölüm bulamadı"
+ },
  "WnkkRZnBOXg": {
   "sayi": 1,
   "son": "2026-12-26",
   "neden": "Gemini videoda bölüm bulamadı"
  },
- "YqnXNib0C2w": {
-  "sayi": 0,
-  "gecici": "2027-01-01"
+ "f9qbE_vVLd4": {
+  "sayi": 1,
+  "son": "2027-01-02",
+  "neden": "Gemini videoda bölüm bulamadı"
  }
 }
