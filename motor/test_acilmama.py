@@ -19,7 +19,7 @@ import parca_uret  # noqa: E402
 import uygulama_verisi  # noqa: E402
 
 NESIL_SAYISI = {"yeni": 147, "gtx16": 11, "nv_eski": 35, "nv_maxwell1": 17, "nv_kepler": 65, "rdna1": 11, "vega": 9,
-                "amd_eski": 40, "amd_dx11": 51, "intel_eski": 16, "intel_dx11": 7}
+                "amd_eski": 40, "amd_dx11": 51, "intel_eski": 17, "intel_dx11": 7}
 KOMUT_SAYISI = {"yok": 41, "avx": 23, "f16c": 47}
 KART_ORNEK = {"nv_eski": "GT 1030, GT 1030 DDR4, GTX 965M", "amd_eski": "HD 7790, R7 260X, R7 M360", "intel_eski": "HD 520, UHD 610, Iris Xe",
               "nv_maxwell1": "GTX 750 Ti 2GB, GTX 750 Ti 4GB, GTX 950M, GTX 960M 2GB, GTX 960M 4GB, MX110, MX130",
@@ -51,7 +51,7 @@ class Kaynak(unittest.TestCase):
                 self.assertEqual(nesil.get(ad), beklenen, ad)
         for ad, beklenen in ISLEMCI_ORNEK.items():
             self.assertEqual(komut.get(ad), beklenen, ad)
-        self.assertEqual(len(nesil), 409)
+        self.assertEqual(len(nesil), 410)
         self.assertNotIn("MX570", nesil)          # kaynaklar çelişiyor
         self.assertNotIn("R7 M265", nesil)        # aynı adla iki çip: Opal (11_1) ve Topaz (12_0)
 
