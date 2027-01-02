@@ -238,11 +238,6 @@
   },
   {
    "tur": "gpu",
-   "ad": "MX450",
-   "kisi": 1
-  },
-  {
-   "tur": "gpu",
    "ad": "R7 250",
    "kisi": 1
   },
@@ -293,7 +288,7 @@
   }
  ],
  "windows_adi_eksik": [],
- "kuyrukta": 332,
+ "kuyrukta": 333,
  "eklenen": [
   {
    "tur": "gpu",
@@ -1391,6 +1386,12 @@
    "tur": "gpu",
    "ad": "UHD 617",
    "puan": 3.5,
+   "tarih": "2027-01-02"
+  },
+  {
+   "tur": "cpu",
+   "ad": "Intel Core 2 Duo E8200",
+   "puan": 9,
    "tarih": "2027-01-02"
   }
  ]

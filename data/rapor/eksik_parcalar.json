@@ -563,6 +563,16 @@
   {
    "tur": "cpu",
    "durum": "tahmin",
+   "ad": "I7-12400",
+   "sayi": 1,
+   "oyunlar": [
+    "GONE Fishing"
+   ],
+   "yeni": true
+  },
+  {
+   "tur": "cpu",
+   "durum": "tahmin",
    "ad": "I7-3610QM",
    "sayi": 1,
    "oyunlar": [
