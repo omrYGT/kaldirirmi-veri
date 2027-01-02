@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 10,
+  "sayi": 22,
   "tarih": "2027-01-02"
  },
  "oyunlar": {
@@ -154,6 +154,10 @@
   "10180": {
    "bulundu": false,
    "tarih": "2026-12-07"
+  },
+  "1018800": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "10190": {
    "bulundu": false,
@@ -332,6 +336,10 @@
    "motor": "Unity",
    "sayfa": "Dinkum",
    "tarih": "2026-12-14"
+  },
+  "1063730": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "1065310": {
    "bulundu": true,
@@ -1902,6 +1910,12 @@
    "sayfa": "RuneScape: Dragonwilds",
    "tarih": "2026-12-07"
   },
+  "1377380": {
+   "bulundu": true,
+   "motor": "Unreal Engine 4",
+   "sayfa": "Night of the Dead",
+   "tarih": "2027-01-02"
+  },
   "1382070": {
    "bulundu": true,
    "motor": "Unity",
@@ -1991,6 +2005,10 @@
   "1417590": {
    "bulundu": false,
    "tarih": "2027-01-01"
+  },
+  "1418970": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "1419130": {
    "bulundu": false,
@@ -4153,6 +4171,10 @@
    "sayfa": "Payday 2",
    "tarih": "2026-12-07"
   },
+  "2186320": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
+  },
   "2186680": {
    "bulundu": true,
    "motor": "Unity",
@@ -4497,6 +4519,12 @@
    "motor": "GoldSrc",
    "sayfa": "Sven Co-op",
    "tarih": "2026-12-07"
+  },
+  "2262770": {
+   "bulundu": true,
+   "motor": "Unreal Engine 5",
+   "sayfa": "Garten of Banban 2",
+   "tarih": "2027-01-02"
   },
   "226700": {
    "bulundu": true,
@@ -7282,6 +7310,10 @@
    "motor": "RPG Maker",
    "sayfa": "Finding Paradise",
    "tarih": "2026-12-07"
+  },
+  "3381680": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "3382070": {
    "bulundu": false,
@@ -11111,6 +11143,12 @@
    "sayfa": "Gris",
    "tarih": "2026-12-07"
   },
+  "6850": {
+   "bulundu": true,
+   "motor": "Glacier",
+   "sayfa": "Hitman 2: Silent Assassin",
+   "tarih": "2027-01-02"
+  },
   "6860": {
    "bulundu": true,
    "motor": "Glacier",
@@ -11912,6 +11950,12 @@
    "sayfa": "One Deck Dungeon",
    "tarih": "2026-12-07"
   },
+  "770240": {
+   "bulundu": true,
+   "motor": "Fox Engine",
+   "sayfa": "Pro Evolution Soccer 2019",
+   "tarih": "2027-01-02"
+  },
   "770390": {
    "bulundu": true,
    "fpsKilidi": 100,
@@ -12367,6 +12411,10 @@
    "sayfa": "Atlas",
    "tarih": "2026-12-07"
   },
+  "835570": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
+  },
   "835960": {
    "bulundu": true,
    "fg": [
@@ -12673,6 +12721,12 @@
    "sayfa": "Resident Evil Resistance",
    "tarih": "2026-12-28"
   },
+  "954850": {
+   "bulundu": true,
+   "motor": "Unity",
+   "sayfa": "Kerbal Space Program 2",
+   "tarih": "2027-01-02"
+  },
   "960090": {
    "bulundu": true,
    "motor": "Unity",
@@ -12771,6 +12825,10 @@
    ],
    "sayfa": "Hogwarts Legacy",
    "tarih": "2026-12-07"
+  },
+  "997070": {
+   "bulundu": false,
+   "tarih": "2027-01-02"
   },
   "99900": {
    "bulundu": true,

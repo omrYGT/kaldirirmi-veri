@@ -1,4 +1,16 @@
 {
  "_aciklama": "Tahminden 1,8 kattan fazla ayrılan onaylı YouTube testleri. Günlük iş her gün baştan yazar (arac/celiski.py), elle değiştirme. Buradaki test tahmine katılmaz; YouTube işi daha güçlü modelle yeniden okur.",
- "kayitlar": []
+ "kayitlar": [
+  {
+   "video": "zTLVFSqSslk",
+   "bas": 60,
+   "oyun_id": 1517290,
+   "ad": "Battlefield 2042",
+   "gpu": "GTX 960 2GB",
+   "cpu": "AMD Ryzen 9 5900X",
+   "ayar": "dusuk",
+   "fps": 24.0,
+   "tahmin": 44
+  }
+ ]
 }

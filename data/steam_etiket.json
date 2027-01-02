@@ -1,6 +1,6 @@
 {
  "gun": {
-  "sayi": 69,
+  "sayi": 81,
   "tarih": "2027-01-02"
  },
  "oyunlar": {
@@ -253,6 +253,31 @@
     "Moddable"
    ],
    "tarih": "2026-12-13"
+  },
+  "1018800": {
+   "etiket": [
+    "Exploration",
+    "Sandbox",
+    "Funny",
+    "Physics",
+    "Third Person",
+    "Cute",
+    "Parody ",
+    "Surreal",
+    "Open World",
+    "Horses",
+    "Simulation",
+    "Action",
+    "Comedy",
+    "Memes",
+    "Casual",
+    "Fantasy",
+    "Destruction",
+    "Adventure",
+    "Singleplayer",
+    "Indie"
+   ],
+   "tarih": "2027-01-02"
   },
   "10190": {
    "etiket": [
@@ -1028,6 +1053,31 @@
     "Fishing"
    ],
    "tarih": "2026-12-14"
+  },
+  "1063730": {
+   "etiket": [
+    "Open World",
+    "Massively Multiplayer",
+    "MMORPG",
+    "RPG",
+    "Adventure",
+    "Action",
+    "PvP",
+    "PvE",
+    "Multiplayer",
+    "Fantasy",
+    "Character Customization",
+    "Walking Simulator",
+    "Crafting",
+    "Third Person",
+    "Co-op",
+    "Open World Survival Craft",
+    "Sandbox",
+    "Violent",
+    "Sexual Content",
+    "Singleplayer"
+   ],
+   "tarih": "2027-01-02"
   },
   "1065310": {
    "etiket": [
@@ -6881,6 +6931,31 @@
    ],
    "tarih": "2026-12-14"
   },
+  "1377380": {
+   "etiket": [
+    "Open World Survival Craft",
+    "Zombies",
+    "Tower Defense",
+    "Multiplayer",
+    "Online Co-Op",
+    "Singleplayer",
+    "Open World",
+    "Crafting",
+    "Survival",
+    "Sandbox",
+    "Base Building",
+    "Building",
+    "Hunting",
+    "RPG",
+    "Simulation",
+    "Third Person",
+    "PvP",
+    "First-Person",
+    "Survival Horror",
+    "Realistic"
+   ],
+   "tarih": "2027-01-02"
+  },
   "1382070": {
    "etiket": [
     "Puzzle Platformer",
@@ -7255,6 +7330,31 @@
     "Adventure"
    ],
    "tarih": "2027-01-01"
+  },
+  "1418970": {
+   "etiket": [
+    "Utilities",
+    "Video Production",
+    "Audio Production",
+    "Design & Illustration",
+    "Animation & Modeling",
+    "Education",
+    "Software Training",
+    "Photo Editing",
+    "Software",
+    "360 Video",
+    "Ambient",
+    "FMV",
+    "Tutorial",
+    "Soundtrack",
+    "Movie",
+    "Stylized",
+    "Singleplayer",
+    "Cinematic",
+    "Music",
+    "Web Publishing"
+   ],
+   "tarih": "2027-01-02"
   },
   "1419130": {
    "etiket": [
@@ -14828,6 +14928,31 @@
    ],
    "tarih": "2026-12-12"
   },
+  "2186320": {
+   "etiket": [
+    "Idler",
+    "Simulation",
+    "Sandbox",
+    "Level Editor",
+    "God Game",
+    "Alternate History",
+    "Early Access",
+    "Political Sim",
+    "Artificial Intelligence",
+    "Wargame",
+    "Political",
+    "Interactive Fiction",
+    "Historical",
+    "World War II",
+    "Diplomacy",
+    "Singleplayer",
+    "Fantasy",
+    "Casual",
+    "Pixel Graphics",
+    "Top-Down"
+   ],
+   "tarih": "2027-01-02"
+  },
   "2186680": {
    "etiket": [
     "RPG",
@@ -16145,6 +16270,31 @@
     "Multiplayer"
    ],
    "tarih": "2026-12-13"
+  },
+  "2262770": {
+   "etiket": [
+    "Horror",
+    "Singleplayer",
+    "First-Person",
+    "Puzzle",
+    "Cartoony",
+    "Psychological Horror",
+    "3D",
+    "Dark",
+    "Survival Horror",
+    "Atmospheric",
+    "Walking Simulator",
+    "Lore-Rich",
+    "Mystery",
+    "Action",
+    "Adventure",
+    "Surreal",
+    "Thriller",
+    "Story Rich",
+    "Casual",
+    "Action-Adventure"
+   ],
+   "tarih": "2027-01-02"
   },
   "226700": {
    "etiket": [
@@ -25277,6 +25427,10 @@
     "Sci-fi"
    ],
    "tarih": "2026-12-15"
+  },
+  "3381680": {
+   "etiket": [],
+   "tarih": "2027-01-02"
   },
   "3382070": {
    "etiket": [],
@@ -40647,6 +40801,31 @@
    ],
    "tarih": "2026-12-13"
   },
+  "6850": {
+   "etiket": [
+    "Stealth",
+    "Action",
+    "Assassins",
+    "Third Person",
+    "Singleplayer",
+    "Classic",
+    "Shooter",
+    "Sandbox",
+    "Great Soundtrack",
+    "Old School",
+    "Difficult",
+    "Gore",
+    "First-Person",
+    "Crime",
+    "Adventure",
+    "FPS",
+    "Tactical",
+    "Third-Person Shooter",
+    "Atmospheric",
+    "Story Rich"
+   ],
+   "tarih": "2027-01-02"
+  },
   "6860": {
    "etiket": [
     "Stealth",
@@ -43964,6 +44143,24 @@
    ],
    "tarih": "2026-12-16"
   },
+  "770240": {
+   "etiket": [
+    "Sports",
+    "Football (Soccer)",
+    "Football (American)",
+    "Multiplayer",
+    "Singleplayer",
+    "Simulation",
+    "Free to Play",
+    "Co-op",
+    "Action",
+    "Online Co-Op",
+    "Arcade",
+    "Casual",
+    "Local Multiplayer"
+   ],
+   "tarih": "2027-01-02"
+  },
   "770390": {
    "etiket": [
     "Story Rich",
@@ -45860,6 +46057,10 @@
    ],
    "tarih": "2026-12-15"
   },
+  "835570": {
+   "etiket": [],
+   "tarih": "2027-01-02"
+  },
   "835960": {
    "etiket": [
     "Puzzle",
@@ -47033,6 +47234,31 @@
    ],
    "tarih": "2026-12-28"
   },
+  "954850": {
+   "etiket": [
+    "Space",
+    "Sandbox",
+    "Exploration",
+    "Building",
+    "Physics",
+    "Science",
+    "Difficult",
+    "Simulation",
+    "Open World",
+    "Funny",
+    "Space Sim",
+    "Realistic",
+    "Sci-fi",
+    "Singleplayer",
+    "Early Access",
+    "Adventure",
+    "Atmospheric",
+    "Moddable",
+    "Indie",
+    "Multiplayer"
+   ],
+   "tarih": "2027-01-02"
+  },
   "960090": {
    "etiket": [
     "Tower Defense",
@@ -47407,6 +47633,31 @@
     "Family Friendly"
    ],
    "tarih": "2026-12-12"
+  },
+  "997070": {
+   "etiket": [
+    "Action",
+    "Adventure",
+    "RPG",
+    "Superhero",
+    "Multiplayer",
+    "Open World",
+    "Online Co-Op",
+    "Singleplayer",
+    "Third Person",
+    "Cinematic",
+    "Comic Book",
+    "Loot",
+    "Co-op",
+    "Sci-fi",
+    "PvE",
+    "Fantasy",
+    "Combat",
+    "Team-Based",
+    "Story Rich",
+    "Co-op Campaign"
+   ],
+   "tarih": "2027-01-02"
   },
   "99900": {
    "etiket": [

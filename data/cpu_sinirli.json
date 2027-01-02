@@ -484,6 +484,20 @@
  },
  {
   "ayar": "dusuk",
+  "bas": 19,
+  "cihaz": 3,
+  "cpu": "Intel Core i5-11400H",
+  "fps": 70.0,
+  "gpu": "RTX 3050 Laptop 4GB",
+  "harita": "",
+  "kaynak": "youtube",
+  "oyun_id": 2215200,
+  "ram": 16.0,
+  "video": "InbRVi2l8Zs",
+  "yakinlik": 0.969
+ },
+ {
+  "ayar": "dusuk",
   "bas": 0,
   "cihaz": 3,
   "cpu": "AMD Ryzen 5 3400G",
